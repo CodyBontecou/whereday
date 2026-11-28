@@ -280,6 +280,19 @@ PAGES.append({
 })
 
 PAGES.append({
+    "path": "/blog/183-day-rule/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "183-day rule",
+    "type": "BlogPosting",
+    "title": "The 183-Day Rule: What Counts as a Day — Whereday",
+    "headline": "The 183-day rule: what counts as a day and how to count yours",
+    "description": "“183 days” is several different tests, not one rule. Compare the US, UK and treaty tests, see what counts as a day and count an invented trip three ways.",
+    "lede": "The calendar-year count, the US substantial presence test, the UK Statutory Residence Test and the treaty rule each count days differently. See what counts, then keep a dated record you can check.",
+    "published": "2026-11-28", "modified": "2026-11-28",
+    "image": "/screenshots/country-days.webp",
+    "image_alt": "Country Days on iPhone, with period filters, country analysis, and Add stay controls",
+    "source": "183-day-rule.html",
+})
+
+PAGES.append({
     "path": "/blog/life360-location-history/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Life360 history",
     "type": "BlogPosting",
     "title": "Life360 Location History: How Far Back It Goes — Whereday",
@@ -570,6 +583,11 @@ RELATED = {
       'See the two Apple features that do remember places, and why neither exports.'),
      ('/blog/view-location-history-iphone/', 'Find any iPhone location history',
       'Check Apple Maps, Google Timeline and Whereday, and choose the right download.')],
+ '/blog/183-day-rule/': [
+     ('/tools/substantial-presence-test-calculator/', 'Apply the US weighted test', 'Use a Country Days CSV or US stays you type in.'),
+     ('/tools/country-days-calculator/', 'Count calendar years and rolling windows', 'Check 183-day totals, any window and Schengen 90/180.'),
+     ('/blog/track-days-in-country-iphone/', 'See how Whereday counts days', 'Travel days, time zones, manual stays and the CSV.'),
+     ('/blog/find-your-travel-history/', 'Rebuild past trips', 'Find dates from official and personal records.')],
  '/blog/life360-location-history/': [
      ('/blog/find-my-location-history/', 'Looking in Find My instead?', 'Find My keeps no history, only a current or last known location.'),
      ('/compare/location-history-apps-iphone/', 'Compare location history apps', 'Family sharing apps and personal journals, side by side.'),
@@ -607,6 +625,7 @@ RELATED = {
       'Shade the countries in a location file and see the dates behind each one.'),
      ('/blog/track-days-in-country-iphone/', 'Record the dates automatically',
       'See how Whereday records country days, adds a missing stay and analyses older records.'),
+     ('/blog/183-day-rule/', 'Which 183-day rule do you mean?', 'What counts as a day under the US, UK and treaty tests, with a worked count.'),
      ('/blog/back-up-iphone-location-history/', 'Keep the records behind the count',
       'A country-date CSV is a summary, not a backup of your visits and points.')],
  '/blog/track-days-in-country-iphone/': [
