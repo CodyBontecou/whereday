@@ -42,7 +42,7 @@ Date-first comparison of where a day might be recorded
 | Wallet transactions | Browse the list by date | Whatever Wallet keeps | Not covered here | Merchant and time, not GPS.
 | Whereday | Yes, date chips and Pick a day | From the day you installed and started tracking | GPX, CSV, JSON and more | Records on your iPhone. Can’t read Apple’s or Google’s history.
 
-Apple sources: [Visited Places (iOS 26)](https://support.apple.com/guide/iphone/view-and-manage-visited-places-iph0c2597c4f/26/ios/26), [Clear location history in Maps](https://support.apple.com/guide/iphone/clear-location-history-iph32b15b22f/26/ios/26) and [Location Services & Privacy](https://www.apple.com/legal/privacy/data/en/location-services/). Details of the first two features are in the [Significant Locations and Visited Places guide](https://whereday.com/blog/significant-locations-iphone/).
+Apple sources: [Visited Places (iOS 26)](https://support.apple.com/guide/iphone/view-and-manage-visited-places-iph0c2597c4f/26/ios/26), [Clear location history](https://support.apple.com/guide/iphone/clear-location-history-iph32b15b22f/26/ios/26) (Significant Locations) and [Location Services & Privacy](https://www.apple.com/legal/privacy/data/en/location-services/). Details of the first two features are in the [Significant Locations and Visited Places guide](https://whereday.com/blog/significant-locations-iphone/).
 
 ## Apple Maps: jump to a date in Visited Places
 
@@ -50,7 +50,7 @@ Apple sources: [Visited Places (iOS 26)](https://support.apple.com/guide/iphone/
 - Use the filter to narrow the list by date, category or city. You can also search by name, category, address or notes, or tap All Visits to see every visit.
 - Scroll to the bottom and check Keep Visits. It sets how long Maps keeps visits, so a date older than that choice won’t be there.
 
-Apple’s guide doesn’t spell out the filter controls, so labels on your screen may differ. It documents no export for Visited Places. To keep what you find, a screenshot is the only way; it’s a picture, not data you can import anywhere. Whereday can’t read or recover Visited Places.
+Apple’s guide doesn’t spell out the filter controls, so labels on your screen may differ. It documents no export for Visited Places. To keep what you find, a screenshot is the only way; it’s a picture, not data you can import anywhere. Whereday can’t read or recover Visited Places. For Recents and deleting Maps history, see [Apple Maps history](https://whereday.com/blog/apple-maps-history/).
 
 If Visited Places is missing from Maps on your iPhone, see [how to turn it on and what it needs](https://whereday.com/blog/significant-locations-iphone/#visited-places). Turning it on now saves visits from now on, not earlier dates.
 
@@ -144,6 +144,10 @@ Whereday records your own visits and routes on your iPhone from the day you inst
 Apple details checked November 22, 2026 against the iOS 26 Visited Places guide and the current iPhone User Guide pages for finding photos by date and seeing photo information. Maps menus follow iOS 26; labels can vary by iOS version and region. The Google steps follow the existing Timeline guide and the linked Google Maps Help page, which could not be re-opened for this check. Fitness, Calendar and Wallet are described generally, without menu paths. Whereday features follow its published timeline, places and export references. The screenshot shows Whereday with invented data.
 
 ## Read next
+
+- [See and clear Apple Maps history](https://whereday.com/blog/apple-maps-history/)
+
+Recents, Visited Places and Significant Locations compared.
 
 - [Check every kind of iPhone history](https://whereday.com/blog/view-location-history-iphone/)
 
