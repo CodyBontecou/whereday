@@ -119,6 +119,14 @@ Find the Photos map, fix photos missing from it, and place photos that have no G
 
 [Read the photos map guide](https://whereday.com/blog/iphone-photos-map/)
 
+Apple Maps
+
+### [Apple Maps history: see and clear what Maps remembers](https://whereday.com/blog/apple-maps-history/)
+
+Recents, Visited Places and Significant Locations compared, with Apple’s steps to view and delete each.
+
+[Read the Apple Maps history guide](https://whereday.com/blog/apple-maps-history/)
+
 Apple location features
 
 ### [Significant Locations and Visited Places on iPhone](https://whereday.com/blog/significant-locations-iphone/)

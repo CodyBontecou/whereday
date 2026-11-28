@@ -2,6 +2,7 @@
 const pages = {
   "/about": "/_markdown/about.md",
   "/blog/183-day-rule/": "/_markdown/blog/183-day-rule/index.md",
+  "/blog/apple-maps-history/": "/_markdown/blog/apple-maps-history/index.md",
   "/blog/apple-watch-location-history/": "/_markdown/blog/apple-watch-location-history/index.md",
   "/blog/back-up-iphone-location-history/": "/_markdown/blog/back-up-iphone-location-history/index.md",
   "/blog/check-gpx-file/": "/_markdown/blog/check-gpx-file/index.md",

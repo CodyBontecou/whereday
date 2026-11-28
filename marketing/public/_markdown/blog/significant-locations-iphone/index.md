@@ -59,6 +59,8 @@ What Apple documents for each feature
 | Export | None documented | None documented
 | iOS version | Long-standing System Service; older versions label it “Significant Locations” | iOS 26 or later, where available
 
+Maps also keeps a search and directions list called Recents, which neither feature covers; see [Apple Maps history](https://whereday.com/blog/apple-maps-history/).
+
 Sources: Apple’s [Visited Places guide for iOS 26](https://support.apple.com/guide/iphone/view-and-manage-visited-places-iph0c2597c4f/26/ios/26), [Clear location history in Maps](https://support.apple.com/guide/iphone/clear-location-history-iph32b15b22f/26/ios/26) and [Location Services & Privacy](https://www.apple.com/legal/privacy/data/en/location-services/).
 
 ## How to open and manage Significant Locations
@@ -235,6 +237,10 @@ Start recording today, review and correct each day on your iPhone, and save it a
 Apple steps checked November 25, 2026 against Apple’s iOS 26 iPhone User Guide (Visited Places; Clear location history in Maps), Apple’s Location Services & Privacy page, the Personal Safety guide and the Stolen Device Protection article. Apple’s iOS 27 guide uses the same Visited Places path. Menus can vary by version and region. Whereday features follow the published tracking, places, export and privacy references. The screenshot shows Whereday with invented data.
 
 ## Read next
+
+- [See and clear Apple Maps history](https://whereday.com/blog/apple-maps-history/)
+
+Recents, Visited Places and Significant Locations compared.
 
 - [Looking in Find My instead?](https://whereday.com/blog/find-my-location-history/)
 

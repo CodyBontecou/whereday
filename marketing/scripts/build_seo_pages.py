@@ -228,6 +228,19 @@ PAGES.append({
 })
 
 PAGES.append({
+    "path": "/blog/apple-maps-history/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Apple Maps history",
+    "type": "BlogPosting",
+    "title": "Apple Maps history: see and clear what Maps remembers — Whereday",
+    "headline": "Apple Maps history: see and clear what Maps remembers",
+    "description": "Apple Maps keeps Recents and Visited Places, and Settings has Significant Locations. See where each lives, how to clear it, and why there is no timeline or export.",
+    "lede": "Recents, Visited Places and Significant Locations side by side, with Apple’s steps to view and delete each, and a way to keep a history you can export.",
+    "published": "2026-11-28", "modified": "2026-11-28",
+    "source": "apple-maps-history.html",
+    "image": "/screenshots/map-home.png",
+    "image_alt": "Whereday’s map home, with an invented day’s route coloured by place",
+})
+
+PAGES.append({
     "path": "/blog/significant-locations-iphone/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Significant Locations",
     "type": "BlogPosting",
     "title": "Frequent Locations and Significant Locations on iPhone — Whereday",
@@ -573,6 +586,7 @@ RELATED = {
      ('/blog/gpx-kml-geojson-location-history/', 'Choose another file format',
       'Compare GPX, KML, GeoJSON and CSV with the same invented trip.')],
  '/blog/iphone-location-history-by-date/': [
+     ('/blog/apple-maps-history/', 'See and clear Apple Maps history', 'Recents, Visited Places and Significant Locations compared.'),
      ('/blog/view-location-history-iphone/', 'Check every kind of iPhone history', 'Apple Maps, Google Timeline and Whereday, by source.'),
      ('/blog/iphone-photos-map/', 'See your photos on a map', 'Use photos as dated evidence of where you were.'),
      ('/docs/timeline-outings/', 'Review a day in Whereday', 'Date chips, Pick a day and outings.')],
@@ -636,6 +650,7 @@ RELATED = {
      ('/blog/back-up-iphone-location-history/', 'Keep the underlying records',
       'A country-date summary is not a complete backup.')],
  '/blog/significant-locations-iphone/': [
+     ('/blog/apple-maps-history/', 'See and clear Apple Maps history', 'Recents, Visited Places and Significant Locations compared.'),
      ('/blog/find-my-location-history/', 'Looking in Find My instead?',
       'Find My keeps no history, only a current or last known location.'),
      ('/blog/view-location-history-iphone/', 'Find any iPhone location history',
@@ -644,7 +659,10 @@ RELATED = {
       'Export visits and points as Whereday JSON and check the files.'),
      ('/blog/iphone-photos-map/', 'See your photos on a map',
       'Use the Photos map and place photos that have no GPS.')],
- '/blog/view-location-history-iphone/': [('/blog/apple-watch-location-history/',
+ '/blog/view-location-history-iphone/': [('/blog/apple-maps-history/',
+                                          'See and clear Apple Maps history',
+                                          'Recents, Visited Places and Significant Locations compared.'),
+                                         ('/blog/apple-watch-location-history/',
                                           'Check what an Apple Watch keeps',
                                           'See where workout routes, Find My and the iPhone store '
                                           'Watch location data.'),

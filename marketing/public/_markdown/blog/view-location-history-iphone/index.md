@@ -75,7 +75,7 @@ Sources: [Apple Visited Places](https://support.apple.com/guide/iphone/view-and-
 - Choose Visited Places.
 - Search for a place or filter by date, category, or city. Use All Visits to browse.
 
-For older entries, review Keep Visits at the bottom of Visited Places. A retention choice may explain a missing date; changing it does not establish that an older visit still exists. For filters and why the list can look empty, read the [full guide](https://whereday.com/blog/significant-locations-iphone/#visited-places). Follow [Apple’s versioned instructions](https://support.apple.com/guide/iphone/view-and-manage-visited-places-iph0c2597c4f/26/ios/26) when labels differ.
+For older entries, review Keep Visits at the bottom of Visited Places. A retention choice may explain a missing date; changing it does not establish that an older visit still exists. For filters and why the list can look empty, read the [full guide](https://whereday.com/blog/significant-locations-iphone/#visited-places). Follow [Apple’s versioned instructions](https://support.apple.com/guide/iphone/view-and-manage-visited-places-iph0c2597c4f/26/ios/26) when labels differ. For Recents and deleting Maps history, see [Apple Maps history](https://whereday.com/blog/apple-maps-history/).
 
 ## Open Google Maps Timeline
 
@@ -162,7 +162,7 @@ A location record is data a service saved about your device. It shows where the 
 
 ### How do I delete it?
 
-In Maps, open Places → Visited Places, then choose Clear History, or use More → Remove on one place. See Apple’s [Clear location history in Maps](https://support.apple.com/guide/iphone/clear-location-history-iph32b15b22f/26/ios/26). Clearing cannot be undone, so export or back up anything else first.
+In Maps, open Places → Visited Places, then choose Clear History, or use More → Remove on one place. See Apple’s [Visited Places guide](https://support.apple.com/guide/iphone/view-and-manage-visited-places-iph0c2597c4f/26/ios/26), and [Apple Maps history](https://whereday.com/blog/apple-maps-history/#delete) for Recents and Significant Locations. Clearing cannot be undone, so export or back up anything else first.
 
 ### Can a new app recover a trip from before it was installed?
 
@@ -190,6 +190,10 @@ Check your tracking access, then record and review the route and visits on your 
 Reviewed November 24, 2026 against the linked Apple iOS 26 guides, Apple’s Location Services & Privacy page, Google’s iPhone Timeline help, and the published Whereday export and file-inspection guides. Earlier native workflow evidence retains its own dates; no new device-transfer test is claimed. Apple and Google steps follow their linked help pages; menus may vary by version and region. The screenshot illustrates Whereday.
 
 ## Read next
+
+- [See and clear Apple Maps history](https://whereday.com/blog/apple-maps-history/)
+
+Recents, Visited Places and Significant Locations compared.
 
 - [Check what an Apple Watch keeps](https://whereday.com/blog/apple-watch-location-history/)
 
