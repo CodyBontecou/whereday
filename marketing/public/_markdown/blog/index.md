@@ -211,6 +211,14 @@ Keep separate visit and point files. See the synthetic file-picker import, saved
 
 [Follow the backup checklist](https://whereday.com/blog/back-up-iphone-location-history/)
 
+Tax residency guide
+
+### [The 183-day rule: what counts as a day](https://whereday.com/blog/183-day-rule/)
+
+“183 days” is several different tests. Compare the US, UK and treaty counts and see one invented trip counted three ways.
+
+[Count your days](https://whereday.com/blog/183-day-rule/)
+
 Travel journal guide
 
 ### [Track days spent in each country](https://whereday.com/blog/track-days-in-country-iphone/)
