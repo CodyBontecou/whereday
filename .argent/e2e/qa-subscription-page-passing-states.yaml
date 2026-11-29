@@ -1,0 +1,67 @@
+# Settings › Subscription on Android stays open through passing billing states (PR #113 review fix).
+# Before the fix the page closed itself whenever billing wasn't a known plan, so a subscriber whose app Android
+# killed while they were in Google Play (billing restarts as "checking") was dropped back on the Settings overview.
+# Opens the page on a renewing yearly plan, then switches billing to checking, unverified and pending: each keeps
+# the page open with its notice. Back to renewing restores the plan; a settled "no plan" closes the page.
+# Prerequisites: the disposable QA package com.bontecou.whereday.mapqa (never the owner's com.bontecou.whereday),
+# built from a branch with the checking/pending/unverified fixture states, already onboarded (map home on launch),
+# English locale; an adb device reachable from this computer (ANDROID_SERIAL when several are attached).
+# Fixture: scripts/qa-subscription-*.mjs call the mapQa shell-only provider (adb shell content call ...
+# com.bontecou.whereday.mapqa.subscriptionpreview). The fixture is synthetic and in memory; no real billing.
+# Side effects (QA package only): none persistent. The last step clears the fixture, and `launch:` restarts the
+# process, which also drops it.
+# Authoring notes: recorded 2026-11-29 on a Pixel 7 (API 37). As in onboarding-pixel-unconfigured-billing, the live
+# describe/await-ui-element tools served a stale tree after in-window Compose navigation on this phone, so the
+# recorded waits after opening Subscription could not hold live although the screenshots showed each expected
+# screen. Those checks were written during polish from the observed screens and are proven by the CLI runner, which
+# reads the current tree. For the same reason the plan-card tap recorded as a point; it is the settings-plan id,
+# observed on that element (no coordinate exceptions remain).
+version: 2
+requires:
+  platform: android
+steps:
+  - echo: Restart the onboarded mapQa app; expect the map home.
+  - launch: com.bontecou.whereday.mapqa
+  - await: { visible: { id: map-header-title }, timeout: 15000 }
+  - await: { idle: true }
+  - echo: Set the mapQa fixture to a renewing yearly subscription, then open Archive › Settings; expect the plan card.
+  - script: { path: scripts/qa-subscription-renewing-yearly.mjs }
+  - tap: { id: navigation-archive }
+  - await: { visible: { id: archive-settings } }
+  - await: { idle: true }
+  - tap: { id: archive-settings }
+  - await: { visible: { id: settings-plan } }
+  - await: { idle: true }
+  - assert: { text: { in: { id: settings-plan }, contains: Yearly subscription } }
+  - echo: Settings shows the Yearly subscription plan card. Open it; expect Settings › Subscription with Manage or cancel.
+  - tap: { id: settings-plan }
+  - await: { visible: { id: subscription-screen } }
+  - await: { idle: true }
+  - await: { visible: { id: subscription-manage-or-cancel } }
+  - echo: On Subscription (renewing). Switch billing to checking, as after Android restores this page; expect the page
+      to stay open with the Checking notice and no Manage or cancel.
+  - script: { path: scripts/qa-subscription-checking.mjs }
+  - await: { text: { in: { id: subscription-notice }, contains: Checking purchase status } }
+  - assert: { visible: { id: subscription-screen } }
+  - assert: { hidden: { id: subscription-manage-or-cancel } }
+  - echo: Switch billing to unverified (verification failed, no cached grant); expect the page to stay open with the
+      could-not-be-verified notice.
+  - script: { path: scripts/qa-subscription-unverified.mjs }
+  - await: { text: { in: { id: subscription-notice }, contains: could not be verified } }
+  - assert: { visible: { id: subscription-screen } }
+  - echo: Switch billing to pending payment; expect the page to stay open with the pending-in-Google-Play notice.
+  - script: { path: scripts/qa-subscription-pending.mjs }
+  - await: { text: { in: { id: subscription-notice }, contains: pending in Google Play } }
+  - assert: { visible: { id: subscription-screen } }
+  - echo: Switch billing back to renewing; expect the plan page again with Manage or cancel and no notice.
+  - script: { path: scripts/qa-subscription-renewing-yearly.mjs }
+  - await: { visible: { id: subscription-manage-or-cancel } }
+  - assert: { hidden: { id: subscription-notice } }
+  - echo: Switch billing to a settled no-plan state; expect the page to close itself and return to the Settings overview.
+  - script: { path: scripts/qa-subscription-none.mjs }
+  - await: { hidden: { id: subscription-screen } }
+  - await: { visible: { id: settings-screen } }
+  - await: { idle: true }
+  - assert: { text: { in: { id: settings-plan }, contains: Choose a plan } }
+  - echo: Clear the billing fixture so the next run starts from the unconfigured mapQa baseline.
+  - script: { path: scripts/qa-subscription-clear.mjs }

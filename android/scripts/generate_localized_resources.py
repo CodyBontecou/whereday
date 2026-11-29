@@ -88,6 +88,19 @@ def merge_defaults(modules):
     return result
 
 
+def unique_object(pairs):
+    keys = [key for key, _ in pairs]
+    duplicates = sorted({key for key in keys if keys.count(key) > 1})
+    if duplicates:
+        raise ValueError(f"Duplicate JSON keys: {duplicates}")
+    return dict(pairs)
+
+
+def load_pack(text):
+    # json.loads keeps the last duplicate silently; a merge can leave one that hides a mismatch.
+    return json.loads(text, object_pairs_hook=unique_object)
+
+
 def defaults():
     return merge_defaults(module_defaults())
 
@@ -159,7 +172,7 @@ def main():
     for path in sorted((ANDROID / "localization").glob("*.json")):
         if path.name == "coverage.json":
             continue
-        pack = json.loads(path.read_text())
+        pack = load_pack(path.read_text())
         if "locale" not in pack:
             raise ValueError(f"Missing locale: {path.name}")
         source_hash = hashlib.sha256(json.dumps(source, ensure_ascii=False, sort_keys=True).encode()).hexdigest()

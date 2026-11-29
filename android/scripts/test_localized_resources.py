@@ -1,5 +1,5 @@
 import unittest
-from generate_localized_resources import generate, signature, validate, merge_defaults, split_generated
+from generate_localized_resources import load_pack, generate, signature, validate, merge_defaults, split_generated
 
 
 class LocalizedResourcesTest(unittest.TestCase):
@@ -27,6 +27,12 @@ class LocalizedResourcesTest(unittest.TestCase):
             generate({"map": "Map"}, pack, catalog)
         with self.assertRaises(ValueError):
             generate({"map": "Map", "new": "New"}, pack, catalog)
+
+    def test_duplicate_pack_keys_fail(self):
+        self.assertEqual(load_pack('{"locale": "es", "translations": {"a": "A"}}')["locale"], "es")
+        for text in ['{"locale": "es", "catalogLocale": "es", "catalogLocale": "es"}', '{"translations": {"a": "A", "a": "B"}}']:
+            with self.assertRaises(ValueError):
+                load_pack(text)
 
     def test_xml_and_android_quotes_are_escaped(self):
         text = generate({"label": "Label"}, {"locale": "es", "catalog": {}, "translations": {"label": 'A & B "quote" it\'s'}}, {})
