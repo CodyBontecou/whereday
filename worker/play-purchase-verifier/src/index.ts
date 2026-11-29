@@ -62,6 +62,12 @@ export interface Dependencies {
   now: () => number;
 }
 
+/** Logs why a verification was refused, without tokens, keys or account data, then refuses it. */
+function rejected(reason: string, details: Record<string, unknown> = {}): RequestError {
+  console.log(JSON.stringify({ event: "verify_rejected", reason, ...details }));
+  return new RequestError(403, reason);
+}
+
 async function verify(body: Record<string, unknown>, env: Env, deps: Dependencies): Promise<Response> {
   const now = Math.floor(deps.now() / 1000);
   const packageName = field(body, "packageName", 200);
@@ -75,15 +81,21 @@ async function verify(body: Record<string, unknown>, env: Env, deps: Dependencie
   // Each challenge is consumed by its first verification attempt, successful or not.
   const stored = await env.DB.prepare("DELETE FROM challenges WHERE id = ? RETURNING nonce, key_hash, package_name, expires_at").bind(challengeId)
     .first<{ nonce: string; key_hash: string; package_name: string; expires_at: number }>();
-  if (!stored || stored.expires_at < now || stored.key_hash !== publicKeyHash || stored.package_name !== packageName) throw new RequestError(403, "Challenge expired or unknown");
+  if (!stored || stored.expires_at < now || stored.key_hash !== publicKeyHash || stored.package_name !== packageName) throw rejected("Challenge expired or unknown", {
+    found: Boolean(stored), expired: stored ? stored.expires_at < now : undefined,
+    keyMatches: stored ? stored.key_hash === publicKeyHash : undefined, packageMatches: stored ? stored.package_name === packageName : undefined });
   const purchaseTokenHash = await sha256Hex(new TextEncoder().encode(purchaseToken));
   const message = verificationMessage({ challengeId, nonce: stored.nonce, packageName, productId, purchaseTokenHash, publicKeyHash });
-  if (!(await verifyDeviceSignature(publicKey, message, field(body, "signature")))) throw new RequestError(403, "Invalid device signature");
+  if (!(await verifyDeviceSignature(publicKey, message, field(body, "signature")))) throw rejected("Invalid device signature");
 
   const google = await accessToken(JSON.parse(env.GOOGLE_SERVICE_ACCOUNT) as ServiceAccount, deps.fetcher, deps.now());
   const verdict = await decodeIntegrityToken(google, packageName, field(body, "integrityToken", 16_384), deps.fetcher);
   const problem = integrityProblem(verdict, packageName, await requestHash(message), deps.now());
-  if (problem) throw new RequestError(403, `Integrity check failed: ${problem}`);
+  if (problem) throw rejected(`Integrity check failed: ${problem}`, {
+    appRecognition: verdict.appIntegrity?.appRecognitionVerdict ?? null,
+    deviceRecognition: verdict.deviceIntegrity?.deviceRecognitionVerdict ?? [],
+    appLicensing: verdict.accountDetails?.appLicensingVerdict ?? null,
+    requestAgeMs: Number.isFinite(Number(verdict.requestDetails?.timestampMillis)) ? deps.now() - Number(verdict.requestDetails?.timestampMillis) : null });
 
   const status: PurchaseStatus = productId === env.SUBSCRIPTION_PRODUCT_ID
     ? await subscriptionPurchase(google, packageName, productId, purchaseToken, deps.fetcher, deps.now())
@@ -93,7 +105,7 @@ async function verify(body: Record<string, unknown>, env: Env, deps: Dependencie
   await env.DB.prepare("INSERT OR IGNORE INTO purchase_devices (token_hash, key_hash, first_seen) VALUES (?, ?, ?)").bind(purchaseTokenHash, publicKeyHash, now).run();
   const allowed = await env.DB.prepare("SELECT key_hash FROM purchase_devices WHERE token_hash = ? ORDER BY first_seen, rowid LIMIT ?").bind(purchaseTokenHash, MAX_DEVICES_PER_PURCHASE)
     .all<{ key_hash: string }>();
-  if (!allowed.results.some((row) => row.key_hash === publicKeyHash)) throw new RequestError(403, "Device limit reached for this purchase");
+  if (!allowed.results.some((row) => row.key_hash === publicKeyHash)) throw rejected("Device limit reached for this purchase");
 
   const claims = leaseClaims({ packageName, deviceKeyHash: publicKeyHash, productId, purchaseTokenHash, now, accessEnds: status.accessEnds, id: crypto.randomUUID() });
   if (!claims) return json(200, { status: "revoked" });
