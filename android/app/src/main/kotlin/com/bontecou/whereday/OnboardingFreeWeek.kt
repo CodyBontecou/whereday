@@ -202,7 +202,8 @@ import java.util.Locale
             color=wd.textMuted,textAlign=TextAlign.Center)
         if(linkError) Text(stringResource(R.string.support_no_handler),style=MaterialTheme.typography.bodySmall,color=wd.inkRust,textAlign=TextAlign.Center)
         FlowRow(horizontalArrangement=Arrangement.Center) {
-            PaywallLink(stringResource(R.string.paywall_restore),onRestore,Modifier.testTag("paywall-restore"),enabled=enabled)
+            // With an unverified purchase the primary button is already Restore purchases.
+            if(!offer.state.unverifiedPurchase) PaywallLink(stringResource(R.string.paywall_restore),onRestore,Modifier.testTag("paywall-restore"),enabled=enabled)
             PaywallLink(stringResource(R.string.paywall_terms),{open(SupportLink.terms)},Modifier.testTag("paywall-terms"))
             PaywallLink(stringResource(R.string.paywall_privacy),{open(SupportLink.privacy)},Modifier.testTag("paywall-privacy"))
         }
@@ -239,7 +240,7 @@ import java.util.Locale
             PaywallIncludedCard()
             if(product!=null) {
                 WdButton(freeWeekCta(product),onBuy,Modifier.heightIn(min=56.dp).testTag("paywall-sheet-buy"),emphasis=WdEmphasis.primary,
-                    enabled=enabled && state.access!=AccessState.pending,busy=busy)
+                    enabled=enabled && state.access!=AccessState.pending && !state.unverifiedPurchase,busy=busy)
                 Text(freeWeekDisclosure(product,today),Modifier.fillMaxWidth(),style=MaterialTheme.typography.bodySmall.copy(fontSize=11.sp),color=wd.textMuted,textAlign=TextAlign.Center)
             }
         }

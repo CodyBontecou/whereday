@@ -370,6 +370,9 @@ private val includedRows=listOf(R.string.paywall_included_recording,R.string.pay
             purchase.access==AccessState.active->{}
             purchase.access==AccessState.pending->WdButton(stringResource(R.string.paywall_buy_pending),{},Modifier.heightIn(min=56.dp).testTag("paywall-buy"),
                 emphasis=WdEmphasis.primary,enabled=false,icon=Icons.Outlined.Schedule)
+            // Play already holds a purchase the verifier hasn't confirmed: buying again would charge twice, so retry verification instead.
+            purchase.unverifiedPurchase->WdButton(stringResource(R.string.paywall_restore),restore,Modifier.heightIn(min=56.dp).testTag("paywall-restore-primary"),
+                emphasis=WdEmphasis.primary,busy=busy,icon=Icons.Outlined.Restore)
             product!=null->WdButton(when {
                 product.freeTrialDays>0->stringResource(R.string.paywall_cta_trial,product.freeTrialDays)
                 product.isSubscription->stringResource(R.string.paywall_cta_subscribe)
@@ -381,7 +384,7 @@ private val includedRows=listOf(R.string.paywall_included_recording,R.string.pay
                 enabled=false,icon=Icons.Outlined.Lock)
         }
         FlowRow(horizontalArrangement=Arrangement.Center) {
-            PaywallLink(stringResource(R.string.paywall_restore),restore,Modifier.testTag("paywall-restore"),enabled=!busy)
+            if(!purchase.unverifiedPurchase) PaywallLink(stringResource(R.string.paywall_restore),restore,Modifier.testTag("paywall-restore"),enabled=!busy)
             PaywallLink(stringResource(R.string.paywall_privacy),{open(SupportLink.privacy)},Modifier.testTag("paywall-privacy"))
             PaywallLink(stringResource(R.string.paywall_terms),{open(SupportLink.terms)},Modifier.testTag("paywall-terms"))
         }

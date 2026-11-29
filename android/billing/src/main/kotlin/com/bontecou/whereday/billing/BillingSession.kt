@@ -46,7 +46,10 @@ data class BillingState(val access: AccessState=AccessState.checking,val product
     /** Play still reports an auto-renewing subscription, even while Lifetime is the verified product. */
     val subscriptionRenewing:Boolean=false,
     /** Renewal belongs to a fresh Play snapshot, not to the cached signed access lease. */
-    val renewalKnown:Boolean=false) {
+    val renewalKnown:Boolean=false,
+    /** Play reports a completed purchase that the verifier has not confirmed yet: buying again would charge twice,
+     *  so the paywall offers Restore purchases (which retries verification) instead of a new checkout. */
+    val unverifiedPurchase:Boolean=false) {
     val message:String? get()=notice?.diagnostic
     fun product(plan:StorePlan)=products.firstOrNull { it.plan==plan }
     /** Builds without Play billing keep recording free; only configured builds put tracking behind access. */
@@ -69,6 +72,7 @@ class BillingSession(private val productIds: List<String>,private val configured
     suspend fun refresh(userRestore:Boolean=false):BillingRefreshResult=mutex.withLock {
         mutable.value=mutable.value.copy(busy=true,notice=null)
         var renewalKnown=false
+        var sawPurchase=false
         try {
             loadCache()
             if(!configured) { mutable.value=BillingState(AccessState.unavailable,enforced=false); return@withLock BillingRefreshResult.unavailable }
@@ -76,7 +80,8 @@ class BillingSession(private val productIds: List<String>,private val configured
             val owned=snapshot.purchases.filter { it.productId in productIds }.sortedBy { productIds.indexOf(it.productId) }
             val purchased=owned.firstOrNull { it.state==StorePurchaseState.purchased }
             renewalKnown=true
-            mutable.value=mutable.value.copy(products=snapshot.products,renewalKnown=true,autoRenewing=purchased?.autoRenewing ?: false,
+            sawPurchase=purchased!=null
+            mutable.value=mutable.value.copy(products=snapshot.products,renewalKnown=true,unverifiedPurchase=false,autoRenewing=purchased?.autoRenewing ?: false,
                 subscriptionRenewing=owned.any { it.state==StorePurchaseState.purchased && it.autoRenewing })
             if(purchased==null) {
                 clearGrant()
@@ -106,7 +111,9 @@ class BillingSession(private val productIds: List<String>,private val configured
             mutable.value=mutable.value.copy(access=if(active) AccessState.active else AccessState.verificationRequired,
                 notice=if(active) BillingNotice.cached else BillingNotice.verificationFailed,activeProductId=if(active) grant?.product else null,
                 activePurchaseHash=if(active) grant?.purchaseTokenHash else null,renewalKnown=renewalKnown,
-                autoRenewing=renewalKnown && mutable.value.autoRenewing,subscriptionRenewing=renewalKnown && mutable.value.subscriptionRenewing)
+                autoRenewing=renewalKnown && mutable.value.autoRenewing,subscriptionRenewing=renewalKnown && mutable.value.subscriptionRenewing,
+                // Play's answer from this refresh wins; when Play itself could not be reached, keep what it said last time.
+                unverifiedPurchase=!active && (if(renewalKnown) sawPurchase else mutable.value.unverifiedPurchase))
             BillingRefreshResult.failed
         } finally { mutable.value=mutable.value.copy(busy=false) }
     }

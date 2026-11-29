@@ -88,6 +88,33 @@ class BillingSessionTest {
         val verified=session(cache,{ owned() },{ PurchaseVerification.Active(lease()) })
         assertEquals(BillingRefreshResult.verified,verified.refresh());assertEquals(BillingNotice.verified,verified.state.value.notice);verified.requireAccess(Capability.fileExport);assertNotNull(cache.value)
     }
+    @Test fun aPurchaseThatFailsVerificationIsMarkedSoThePaywallCannotSellItAgain()=runBlocking {
+        var verifierUp=false
+        var playReachable=true
+        var snapshot=owned()
+        val session=session(Cache(),{if(playReachable) snapshot else throw IOException("fixture Play offline")},
+            {if(verifierUp) PurchaseVerification.Active(lease()) else throw IOException("fixture verifier refused")})
+        assertFalse(session.state.value.unverifiedPurchase)
+        // Play reports the purchase, the verifier refuses it: access stays locked and the purchase is marked.
+        assertEquals(BillingRefreshResult.failed,session.refresh())
+        assertEquals(AccessState.verificationRequired,session.state.value.access);assertTrue(session.state.value.unverifiedPurchase)
+        // Play unreachable on a later refresh: what Play said last time still stands.
+        playReachable=false
+        assertEquals(BillingRefreshResult.failed,session.refresh());assertTrue(session.state.value.unverifiedPurchase)
+        // Restore once the verifier accepts it clears the mark.
+        playReachable=true;verifierUp=true
+        assertEquals(BillingRefreshResult.verified,session.refresh())
+        assertEquals(AccessState.active,session.state.value.access);assertFalse(session.state.value.unverifiedPurchase)
+        // A verifier failure without any purchase in Play (nothing to sell twice) never marks one.
+        val empty=session(Cache(),{StoreSnapshot(emptyList(),emptyList())},{fail("No purchase to verify");PurchaseVerification.Revoked})
+        empty.refresh();assertFalse(empty.state.value.unverifiedPurchase)
+        val offline=session(Cache(),{throw IOException("fixture Play offline")},{fail("Nothing to verify");PurchaseVerification.Revoked})
+        offline.refresh();assertEquals(AccessState.verificationRequired,offline.state.value.access);assertFalse(offline.state.value.unverifiedPurchase)
+        // Play no longer reporting the purchase (refunded, revoked) clears the mark too.
+        verifierUp=false;session.refresh()
+        snapshot=StoreSnapshot(snapshot.products,emptyList())
+        assertEquals(BillingRefreshResult.notFound,session.refresh());assertFalse(session.state.value.unverifiedPurchase)
+    }
     @Test fun transientFailurePreservesVerifiedAccessUntilExpiryAndClockRollbackIsRejected()=runBlocking {
         val cache=Cache();cache.value=CachedGrant(lease(),clock.now)
         val offline=session(cache,{ throw IOException("fixture offline") },{ PurchaseVerification.Revoked })

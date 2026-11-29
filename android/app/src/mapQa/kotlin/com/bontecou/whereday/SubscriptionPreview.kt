@@ -39,7 +39,8 @@ internal object SubscriptionPreview {
             // Passing states a subscriber sees, e.g. while Android restores Settings › Subscription after killing the app.
             "checking"->Value(BillingState(AccessState.checking),bought)
             "pending"->Value(BillingState(AccessState.pending,notice=BillingNotice.pendingPayment),bought)
-            "unverified"->Value(BillingState(AccessState.verificationRequired,notice=BillingNotice.verificationFailed),bought)
+            // Play holds the purchase but the verifier refused it, so the paywall must offer Restore, not a second checkout.
+            "unverified"->Value(BillingState(AccessState.verificationRequired,notice=BillingNotice.verificationFailed,unverifiedPurchase=true),bought)
             "clear"->null
             else->throw IllegalArgumentException("Unknown presentation state")
         }
