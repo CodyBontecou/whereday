@@ -17,7 +17,6 @@
     "recording_preset_routes_body": "Notes stops and records route points about every 25 m. Continues until you pause.",
     "recording_preset_routes_summary": "Stops and route points about every 25 m."
   },
-  "catalogLocale": "zh-Hans",
   "translations": {
     "active_recording_map_description": "锈红色路线仅显示当前记录，与所选日期无关。其起点旗标和当前位置标记独立于日期范围标记。",
     "active_recording_map_empty": "正在等待当前记录的位置点。",

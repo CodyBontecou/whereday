@@ -17,7 +17,6 @@
     "recording_preset_routes_body": "Notes stops and records route points about every 25 m. Continues until you pause.",
     "recording_preset_routes_summary": "Stops and route points about every 25 m."
   },
-  "catalogLocale": "pt-BR",
   "translations": {
     "active_recording_map_description": "O trajeto cor de ferrugem mostra apenas a gravação atual, independentemente das datas selecionadas. A bandeira de início e o marcador atual são separados dos marcadores do período.",
     "active_recording_map_empty": "Aguardando pontos da gravação atual.",
