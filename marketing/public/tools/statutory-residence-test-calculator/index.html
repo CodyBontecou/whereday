@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UK Statutory Residence Test Calculator (Midnight Days) — Whereday</title>
+  <meta name="description" content="Count UK midnight days by tax year from your own dates, then check the automatic tests, the 90-day and country ties and the deeming rule. Nothing is uploaded.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://whereday.com/tools/statutory-residence-test-calculator/">
+  <meta name="theme-color" content="#F3EFE6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F1626" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="UK Statutory Residence Test Calculator (Midnight Days) — Whereday">
+  <meta property="og:description" content="Count UK midnight days by tax year from your own dates, then check the automatic tests, the 90-day and country ties and the deeming rule. Nothing is uploaded.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://whereday.com/tools/statutory-residence-test-calculator/">
+  <meta property="og:image" content="https://whereday.com/screenshots/map-home.png">
+  <meta property="og:image:alt" content="Whereday’s map home, with today’s route coloured by place">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="UK Statutory Residence Test Calculator (Midnight Days) — Whereday">
+  <meta name="twitter:description" content="Count UK midnight days by tax year from your own dates, then check the automatic tests, the 90-day and country ties and the deeming rule. Nothing is uploaded.">
+  <meta name="twitter:image" content="https://whereday.com/screenshots/map-home.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <style>:root {
+  color-scheme: light dark;
+  --paper: #F3EFE6;
+  --card: #FBF9F4;
+  --ink: #1E2B45;
+  --muted: #66645D;
+  --rule: #D8D2C3;
+  --rule-soft: #E4DED0;
+  --accent: #A8381F;
+  --rust: #C2462A;
+  --serif: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); font-size: 17px; line-height: 1.6; }
+a { color: var(--accent); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--rust); outline-offset: 4px; }
+.skip-link { position: absolute; left: 16px; top: -80px; padding: 12px; background: var(--card); z-index: 10; }
+.skip-link:focus { top: 16px; }
+.site-nav, .site-footer { max-width: 1120px; margin: auto; padding: 24px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.brand { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); font-family: var(--serif); font-size: 1.3rem; font-weight: 500; text-decoration: none; }
+.brand img { border-radius: 7px; }
+.nav-links, .footer-links { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+.nav-links a, .footer-links a { font-size: 14px; line-height: 20px; }
+.footer-links a { color: var(--ink); }
+.button { display: inline-flex; justify-content: center; align-items: center; min-height: 44px; padding: 10px 20px; border: 1px solid var(--ink); border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 15px; line-height: 22px; font-weight: 600; text-decoration: none; }
+.button:hover { background: #8E2E19; border-color: #8E2E19; text-decoration: none; }
+.button:active { transform: translateY(1px); }
+main { max-width: 960px; margin: auto; padding: 32px 24px 72px; }
+.breadcrumbs { font-family: var(--mono); font-size: 12px; line-height: 20px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 32px; }
+.breadcrumbs a { color: var(--muted); }
+.breadcrumbs ol { padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.breadcrumbs li { margin: 0; }
+.breadcrumbs li + li::before { content: "·"; margin-right: 8px; }
+.eyebrow, .byline, .source-note { color: var(--muted); font-size: 14px; line-height: 20px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; }
+h1, h2, h3 { font-family: var(--serif); text-wrap: balance; letter-spacing: -0.01em; color: var(--ink); }
+h1 { max-width: 760px; font-size: 52px; line-height: 1.05; margin: 16px 0 24px; font-weight: 400; }
+h2 { font-size: 32px; line-height: 1.15; font-weight: 400; margin: 0 0 16px; }
+h3 { font-size: 22px; line-height: 1.25; font-weight: 500; margin: 0 0 12px; }
+p { text-wrap: pretty; margin: 0 0 16px; }
+.lede { max-width: 680px; font-size: 20px; line-height: 1.55; color: var(--ink-soft, #3A465F); }
+header { padding-bottom: 40px; border-bottom: 1px solid var(--rule); }
+section { margin-top: 56px; }
+li { margin-bottom: 12px; }
+ul, ol { padding-left: 24px; }
+li::marker { color: var(--rust); }
+.table-scroll { overflow-x: auto; border: 1px solid var(--rule); border-radius: 18px; margin-bottom: 16px; background: var(--card); }
+table { width: 100%; border-collapse: collapse; background: var(--card); }
+caption { text-align: left; font-family: var(--serif); font-size: 19px; font-weight: 500; padding: 16px; }
+th, td { text-align: left; vertical-align: top; padding: 16px; border-bottom: 1px solid var(--rule-soft); min-width: 160px; }
+th + th, td + td { border-left: 1px solid var(--rule-soft); }
+thead { background: var(--paper-deep, #ECE6D8); }
+thead th { font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.product-example { margin: 48px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
+.product-example img { width: 240px; max-width: 100%; height: auto; border-radius: 28px; border: 6px solid var(--ink); }
+.route-example { margin: 48px 0; }
+.route-example img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--rule); }
+.route-example figcaption { max-width: none; margin-top: 12px; }
+figcaption { max-width: 320px; color: var(--muted); font-size: 14px; line-height: 20px; }
+.closing { padding: 36px; border-radius: 22px; background: var(--ink); color: var(--paper); }
+.closing h2, .closing h3 { color: var(--paper); font-size: 36px; line-height: 1.1; }
+.closing a:not(.button) { color: #F08A6B; }
+.closing .button { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+.closing .button:hover { background: #ECE6D8; border-color: #ECE6D8; }
+.card { padding: 24px; border: 1px solid var(--rule); border-radius: 18px; background: var(--card); }
+.site-footer { border-top: 1px solid var(--rule); }
+.article-toc { padding: 24px; border: 1px solid var(--rule); border-radius: 18px; background: var(--card); margin-top: 24px; }
+.article-toc ol { margin-bottom: 0; }
+pre { padding: 16px; border: 1px solid var(--rule); border-radius: 14px; background: var(--card); overflow-x: auto; font-size: 14px; line-height: 20px; }
+code, pre { font-family: var(--mono); }
+code { overflow-wrap: anywhere; font-size: 0.92em; }
+pre code { overflow-wrap: normal; }
+@media (max-width: 640px) {
+  .site-nav, .site-footer { padding: 16px; gap: 16px; }
+  .nav-links { gap: 12px; }
+  .nav-links a:not(.button) { display: none; }
+  main { padding: 24px 16px 48px; }
+  h1 { font-size: 38px; line-height: 1.08; }
+  h2 { font-size: 26px; line-height: 1.2; }
+  .lede { font-size: 18px; line-height: 28px; }
+  .closing { padding: 24px; }
+  .closing h2 { font-size: 30px; line-height: 36px; }
+  .product-example { flex-direction: column; align-items: flex-start; }
+}
+</style>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://whereday.com/tools/statutory-residence-test-calculator/",
+      "url": "https://whereday.com/tools/statutory-residence-test-calculator/",
+      "name": "UK Statutory Residence Test Calculator (Midnight Days) — Whereday",
+      "description": "Count UK midnight days by tax year from your own dates, then check the automatic tests, the 90-day and country ties and the deeming rule. Nothing is uploaded.",
+      "inLanguage": "en",
+      "dateModified": "2026-11-29",
+      "author": {
+        "@type": "Person",
+        "name": "Cody Bontecou",
+        "url": "https://isolated.tech"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Whereday",
+          "item": "https://whereday.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tools",
+          "item": "https://whereday.com/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "UK statutory residence test",
+          "item": "https://whereday.com/tools/statutory-residence-test-calculator/"
+        }
+      ]
+    }
+  ]
+}</script>
+<style id="shared-navigation-styles">/* Whereday "Reimagined" theme — shared fonts, tokens and base type. Inlined on every page by build_navigation.py, after each page's own styles, so these tokens win. */
+@font-face { font-family: "Inter"; src: url("/assets/fonts/inter-latin-var.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Geist"; src: url("/assets/fonts/geist-var.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("/assets/fonts/ibm-plex-mono-latin-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "IBM Plex Mono"; src: url("/assets/fonts/ibm-plex-mono-latin-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+:root {
+  color-scheme: light dark;
+  --paper: #F3EFE6; --paper-deep: #ECE6D8; --paper-warm: #F7F4EC; --card: #FBF9F4;
+  --ink: #1E2B45; --ink-soft: #3A465F; --mute: #66645D; --muted: #66645D;
+  --rule: #D8D2C3; --rule-soft: #E4DED0;
+  --accent: #A8381F; --accent-deep: #8E2E19; --accent-soft: rgba(194, 70, 42, 0.10); --rust: #C2462A;
+  --ochre: #B7862B; --sage: #5E7F5A; --slate: #7A86A8;
+  --lcd: #3F5C3C; --lcd-bright: #5E7F5A; --lcd-bg: #DFE6D6;
+  --danger: #A8381F; --warning: #8A6420;
+  --serif: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --display: var(--serif);
+  --radius: 14px; --radius-lg: 22px;
+  --shadow: 0 18px 50px -30px rgba(30, 43, 69, 0.45);
+}
+html { background: var(--paper); }
+body { font-family: var(--sans); color: var(--ink); background: var(--paper); }
+::selection { background: rgba(194, 70, 42, 0.18); }
+:where(h1, h2, h3) { font-family: var(--serif); letter-spacing: -0.02em; }
+:where(h1, h2, h3) em { font-style: normal; }
+:where(a):focus-visible { outline: 2px solid var(--rust); outline-offset: 3px; border-radius: 4px; }
+/* Shared components across hand-built pages */
+.btn { border-radius: 999px; font-family: var(--sans); text-transform: none; letter-spacing: 0; font-weight: 600; }
+.btn-primary, .btn.btn-primary { background: var(--ink); border-color: var(--ink); color: var(--paper) !important; }
+.btn-primary:hover { background: var(--accent-deep); border-color: var(--accent-deep); }
+.btn-ghost { border-color: var(--ink); }
+.eyebrow::before { background: var(--rust); }
+.ticker { background: var(--ink); border-color: var(--ink); }
+.ticker-track { color: var(--paper); }
+.ticker-track span::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #F08A6B; }
+/* Navigation */
+.shared-navigation .brand { font-family: var(--serif); font-size: 1.3rem; font-weight: 500; letter-spacing: -0.01em; text-transform: none; color: var(--ink); }
+.shared-navigation .brand img { border-radius: 7px; border: 0; }
+.shared-navigation .brand-dot { display: none; }
+nav.top.shared-navigation { background: rgba(243, 239, 230, 0.9); border-bottom-color: var(--rule); }
+.shared-navigation .nav-links > .btn, .shared-navigation .nav-links > .button { border-radius: 999px; padding-inline: 18px; background: var(--ink); border-color: var(--ink); color: var(--paper) !important; font-family: var(--sans); text-transform: none; letter-spacing: 0; font-weight: 600; }
+.shared-navigation .nav-links > .btn:hover, .shared-navigation .nav-links > .button:hover { background: var(--accent-deep); border-color: var(--accent-deep); transform: none; }
+.shared-navigation .nav-links { display:flex; align-items:center; gap:16px; margin-left:auto; position:relative; }
+.shared-navigation .desktop-navigation { display:flex; align-items:center; gap:16px; }
+.shared-navigation .desktop-navigation a { display:inline-block; font:inherit; font-size:14px; line-height:20px; letter-spacing:normal; text-transform:none; color:var(--ink, #1E2B45); text-decoration:none; }
+.shared-navigation .desktop-navigation a:hover { text-decoration:underline; }
+.shared-navigation a[aria-current] { text-decoration:underline; text-underline-offset:4px; }
+.shared-navigation .mobile-navigation { display:none; }
+.shared-navigation summary { cursor:pointer; padding:8px 12px; min-height:44px; border:1px solid var(--rule, #D8D2C3); border-radius:999px; background:var(--paper, #F3EFE6); color:var(--ink, #1E2B45); font:inherit; font-size:14px; line-height:24px; font-weight:600; }
+.shared-navigation summary:active { transform:translateY(1px); }
+.shared-navigation summary:focus-visible, .shared-navigation a:focus-visible { outline:2px solid var(--rust, #C2462A); outline-offset:4px; }
+.shared-navigation .nav-links > .btn, .shared-navigation .nav-links > .button { min-height:44px; font-size:14px; line-height:20px; }
+.shared-navigation .mobile-navigation-links { position:absolute; right:0; top:calc(100% + 8px); width:min(320px, calc(100vw - 32px)); max-height:70vh; max-height:calc(100dvh - 160px); overflow-y:auto; background:var(--paper, #F3EFE6); border:1px solid var(--rule, #D8D2C3); border-radius:8px; padding:8px; z-index:100; }
+.shared-navigation .mobile-navigation-links a { display:block; font:inherit; font-size:16px; line-height:24px; letter-spacing:normal; text-transform:none; color:var(--ink, #1E2B45); padding:12px 16px; min-height:44px; text-decoration:none; border-radius:4px; }
+.shared-navigation .mobile-navigation-links a[aria-current] { text-decoration:underline; }
+.shared-navigation .mobile-navigation-links a:active { background:#ECE6D8; }
+@media (hover:hover) and (pointer:fine) { .shared-navigation summary:hover, .shared-navigation .mobile-navigation-links a:hover { background:#ECE6D8; } }
+@media (max-width:960px) {
+  .shared-navigation .desktop-navigation { display:none; }
+  .shared-navigation .mobile-navigation { display:block; }
+  .shared-navigation .nav-inner { flex-wrap:wrap; gap:12px; padding:16px; }
+  nav.site-nav.shared-navigation { padding:16px; gap:12px; }
+  .shared-navigation .nav-links { gap:8px; flex-wrap:nowrap; }
+}
+/* Night ink: dark appearance follows the system setting */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #0F1626; --paper-deep: #141C30; --paper-warm: #121A2C; --card: #18213A;
+    --ink: #ECE6D8; --ink-soft: #C9CEDA; --mute: #9AA3B8; --muted: #9AA3B8;
+    --rule: #2C3754; --rule-soft: #222C46;
+    --accent: #F0805F; --accent-deep: #F4A088; --accent-soft: rgba(240, 128, 95, 0.14); --rust: #F0805F;
+    --ochre: #E0B565; --sage: #9DC097; --slate: #8E9BC2;
+    --lcd: #9DC097; --lcd-bright: #9DC097; --lcd-bg: #1F2D24;
+    --danger: #F0805F; --warning: #E0B565; --warn-bg: #2A2416;
+    --shadow: 0 18px 50px -30px rgba(0, 0, 0, 0.8);
+  }
+  /* Panels that are ink-on-paper inverted in light mode stay dark here, one step above the page */
+  .privacy-strip, .trust-card, footer, .ticker, .closing, .cta-panel {
+    --paper: #ECE6D8; --ink: #1B2540; --card: #1B2540; --rule: #2C3754;
+    border: 1px solid #2C3754;
+  }
+  .privacy-readout { background: #141C30 !important; }
+  nav.top, nav.top.shared-navigation { background: rgba(15, 22, 38, 0.9); }
+  .hero-stats { background: var(--card); }
+  .phone { box-shadow: 0 40px 80px -36px rgba(0, 0, 0, 0.9); outline: 1px solid #2C3754; }
+  img[src*="app-store-qr"] { background: #FBF9F4; padding: 8px; border-radius: 10px; }
+  .shared-navigation .nav-links > .btn, .shared-navigation .nav-links > .button { color: #0F1626 !important; }
+  .btn-primary, .btn.btn-primary { color: #0F1626 !important; }
+  .pricing-side .anti-features li::before, .checklist li::before { background-color: #3F5C3C; }
+}
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="site-nav shared-navigation" aria-label="Primary navigation"><a class="brand" href="/"><img src="/app-icon-28.webp" srcset="/app-icon-28.webp 1x, /app-icon-84.webp 3x" width="28" height="28" alt="">Whereday</a><div class="nav-links"><div class="desktop-navigation"><a href="/blog/">Guides</a><a href="/tools/" aria-current="true">Tools</a><a href="/compare/">Compare</a><a href="/docs/">Docs</a><a href="/#pricing">Pricing</a></div><details class="mobile-navigation"><summary>Explore</summary><div class="mobile-navigation-links"><a href="/blog/">Guides</a><a href="/tools/" aria-current="true">Tools</a><a href="/compare/">Compare</a><a href="/docs/">Docs</a><a href="/#pricing">Pricing</a></div></details><a class="button" href="https://apps.apple.com/app/id6761960794">Download free</a></div></nav>
+  <main id="main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Whereday</a></li><li><a href="/tools/">Tools</a></li><li>UK statutory residence test</li></ol></nav>
+    
+    <header><p class="eyebrow">iPhone location journals</p><h1 id="article-title">UK statutory residence test day counter</h1><p class="lede">Turn a Country Days CSV or typed stays into UK days under the midnight rule and see every step, in your browser. A count, not tax advice.</p><p class="byline">By <a href="https://isolated.tech">Cody Bontecou</a>, Whereday’s developer · Reviewed <time datetime="2026-11-29">November 29, 2026</time></p></header>
+    <link rel="stylesheet" href="/assets/gpx-viewer.css">
+<link rel="stylesheet" href="/assets/country-days.css">
+<section class="gpx-tool cdc-tool" aria-labelledby="calculator">
+  <h2 id="calculator">Count your UK midnight days by tax year</h2>
+  <p class="cdc-limits" id="limits-summary"><strong>This is a count, not tax advice.</strong> It applies the day-based parts of the UK Statutory Residence Test (SRT) to the dates you give it and does not say whether you are UK tax resident. Missing dates make the count too low, and tests that depend on work and homes are not calculated. For the official check, use HMRC’s <a href="https://www.gov.uk/tax-foreign-income/residence">Tax Residence Indicator (the residence status checker)</a> and ask an adviser. <a href="#not-covered">Read what this tool does not do</a>.</p>
+  <p class="gpx-small"><strong>Counting for the US instead?</strong> Use the <a href="/tools/substantial-presence-test-calculator/">substantial presence test calculator</a> or the <a href="/tools/naturalization-physical-presence-calculator/">citizenship physical presence calculator</a>. For other countries and windows, use the <a href="/tools/country-days-calculator/">days-in-country calculator</a>.</p>
+  <p>Load a Whereday Country Days CSV, add stays by hand, or both. The page works out where you were at the end of each day, counts UK midnight days for the tax year you pick (6 April to 5 April), and shows each step. No account, upload or analytics.</p>
+  <noscript><p>JavaScript is needed to read files and count dates in your browser. The explanations and worked examples below work without it.</p></noscript>
+  <div id="srt-tool" hidden>
+    <fieldset>
+      <legend>Load a CSV</legend>
+      <label for="srt-file">Choose a Country Days CSV <span class="gpx-small">(columns <code>country_code</code> and <code>local_date</code>; up to 10 MiB)</span></label>
+      <input id="srt-file" type="file" accept=".csv,text/csv" aria-describedby="srt-status">
+    </fieldset>
+    <fieldset>
+      <legend>Add a stay by hand</legend>
+      <form id="srt-stay-form" novalidate>
+        <div class="cdc-row">
+          <div><label for="srt-country">Country</label><select id="srt-country" required></select></div>
+          <div><label for="srt-first">First date</label><input id="srt-first" type="date" min="1900-01-01" max="2100-12-31" required></div>
+          <div><label for="srt-last">Last date <span class="gpx-small">(inclusive)</span></label><input id="srt-last" type="date" min="1900-01-01" max="2100-12-31" required></div>
+        </div>
+        <div class="gpx-actions"><button type="submit">Add stay</button></div>
+        <p id="srt-stay-error" class="cdc-error" role="alert"></p>
+      </form>
+      <h3 id="srt-stays-title">Your manual stays</h3>
+      <p id="srt-stays-empty" class="gpx-small">None yet. A stay counts every date from its first to its last date. Use <code>GB</code> for the UK.</p>
+      <ul id="srt-stays" aria-labelledby="srt-stays-title"></ul>
+    </fieldset>
+    <div class="gpx-actions"><button id="srt-leaver" type="button">Load the synthetic leaver example</button><button id="srt-arriver" type="button">Load the synthetic arriver example</button><button id="srt-clear" type="button" disabled>Clear everything</button></div>
+    <p id="srt-status" role="status" aria-live="polite">Choose a file, add a stay or load an example. The examples are synthetic: invented dates, not real people. Download them: <a href="/samples/synthetic-srt-leaver.csv" download>leaver CSV</a>, <a href="/samples/synthetic-srt-arriver.csv" download>arriver CSV</a>.</p>
+    <div id="srt-rejected" hidden>
+      <h3 id="srt-rejected-title">Rows that were not counted</h3>
+      <p id="srt-rejected-note"></p>
+      <div class="table-scroll" role="region" aria-labelledby="srt-rejected-title" tabindex="0"><table><thead><tr><th scope="col">File line</th><th scope="col">Problem</th><th scope="col">Row text</th></tr></thead><tbody id="srt-rejected-rows"></tbody></table></div>
+    </div>
+
+    <h3>Your answers</h3>
+    <div class="cdc-row">
+      <div><label for="srt-year">Tax year</label><select id="srt-year"></select></div>
+      <div><label for="srt-resident">Were you UK resident in any of the previous 3 tax years?</label>
+        <select id="srt-resident"><option value="">Choose…</option><option value="yes">Yes</option><option value="no">No</option></select></div>
+    </div>
+    <fieldset>
+      <legend>Ties you tick yourself</legend>
+      <p class="gpx-small">HMRC defines each tie in detail in <a href="https://www.gov.uk/hmrc-internal-manuals/residence-and-fig-regime-manual/rfig20500">RFIG20500 onward</a>. Tick one only if you meet that definition.</p>
+      <p><label><input type="checkbox" id="srt-family"> <strong>Family tie:</strong> in short, a close family member, such as a partner or a child, is UK resident.</label></p>
+      <p><label><input type="checkbox" id="srt-accommodation"> <strong>Accommodation tie:</strong> in short, you have a place to live in the UK.</label></p>
+      <p><label><input type="checkbox" id="srt-work"> <strong>Work tie:</strong> in short, you do enough work in the UK in the tax year.</label></p>
+    </fieldset>
+    <fieldset>
+      <legend>UK midnight days in the two previous tax years <span class="gpx-small">(for the 90-day tie)</span></legend>
+      <p class="gpx-small">Counted from your dates where the file covers the whole tax year. If it does not, type your own number; a typed number replaces the counted one. Leave blank to use the counted one.</p>
+      <div class="cdc-row">
+        <div><label for="srt-typed-1">Typed days for <span id="srt-typed-label-1"></span></label><input id="srt-typed-1" type="text" inputmode="numeric" maxlength="3" size="4" aria-describedby="srt-typed-1-error"><span id="srt-typed-1-error" class="cdc-error" role="alert"></span></div>
+        <div><label for="srt-typed-2">Typed days for <span id="srt-typed-label-2"></span></label><input id="srt-typed-2" type="text" inputmode="numeric" maxlength="3" size="4" aria-describedby="srt-typed-2-error"><span id="srt-typed-2-error" class="cdc-error" role="alert"></span></div>
+      </div>
+      <div class="table-scroll" role="region" aria-label="Previous tax years" tabindex="0"><table><thead><tr><th scope="col">Tax year</th><th scope="col">Counted from dates</th><th scope="col">File covers the whole year</th><th scope="col">Used for the 90-day tie</th></tr></thead><tbody id="srt-prev-rows"></tbody></table></div>
+    </fieldset>
+    <fieldset>
+      <legend>Mark UK dates that are left out</legend>
+      <p class="gpx-small">Mark a date on which you were in the UK at midnight as <strong>transit</strong> or <strong>exceptional circumstances</strong> if the conditions in <a href="#midnight-rule">Sch. 45 para 22</a> are met. Marked dates are not counted. Exceptional days are capped at 60 a tax year, counting forward; later ones count again.</p>
+      <form id="srt-mark-form" novalidate>
+        <div class="cdc-row">
+          <div><label for="srt-mark-date">Date</label><input id="srt-mark-date" type="date" min="1900-01-01" max="2100-12-31" required></div>
+          <div><label for="srt-mark-kind">Reason</label><select id="srt-mark-kind"><option value="transit">Transit</option><option value="exceptional">Exceptional circumstances</option></select></div>
+        </div>
+        <div class="gpx-actions"><button type="submit">Mark date</button></div>
+        <p id="srt-mark-error" class="cdc-error" role="alert"></p>
+      </form>
+      <p id="srt-marks-empty" class="gpx-small">No dates marked.</p>
+      <ul id="srt-marks"></ul>
+    </fieldset>
+    <div id="srt-unresolved-section" hidden>
+      <h3 id="srt-unresolved-title">Dates where the end-of-day country is not clear</h3>
+      <p>These dates have two or more countries and the next date does not settle which one you were in at midnight. Pick one, or “In transit / none”. Until you do, they are not counted. Dates for this tax year and the two before it are listed.</p>
+      <p id="srt-unresolved-note" class="gpx-small"></p>
+      <div id="srt-unresolved"></div>
+    </div>
+
+    <h3>Result</h3>
+    <div id="srt-result" aria-live="polite"><p>Load a file or add a stay to see the count.</p></div>
+    <div id="srt-detail" hidden>
+      <h3>Copy the summary</h3>
+      <label for="srt-summary">Plain-text summary</label>
+      <textarea id="srt-summary" rows="10" readonly></textarea>
+      <div class="gpx-actions"><button id="srt-copy" type="button">Copy summary</button></div>
+      <details>
+        <summary>Show every date in this tax year</summary>
+        <p id="srt-date-count" class="gpx-small"></p>
+        <div class="table-scroll" role="region" aria-label="Dates in the tax year" tabindex="0"><table><thead><tr><th scope="col">Date</th><th scope="col">Countries present</th><th scope="col">End-of-day country</th><th scope="col">How it was decided</th></tr></thead><tbody id="srt-date-rows"></tbody></table></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="midnight-rule">
+  <h2 id="midnight-rule">What counts as a UK day: the midnight rule</h2>
+  <p>For the SRT, a day counts as a day spent in the UK if you are present in the UK at the end of that day, which is midnight (<a href="https://www.legislation.gov.uk/ukpga/2013/29/schedule/45/paragraph/22">Finance Act 2013, Sch. 45 para 22</a>). Two things are left out even if you are in the UK at midnight, and both are marked by you in the tool:</p>
+  <ul>
+    <li><strong>Transit.</strong> You arrive in the UK as a passenger that day, leave the next day and do nothing substantially unrelated to passing through.</li>
+    <li><strong>Exceptional circumstances.</strong> You would not otherwise be in the UK at the end of the day, because circumstances beyond your control prevent you leaving, and you intend to leave as soon as they allow. Para 22 gives national or local emergencies and sudden or life-threatening illness or injury as examples. No more than 60 days in a tax year can be left out this way; later days count as UK days.</li>
+  </ul>
+  <p>Read the paragraph for the exact conditions before you mark a date. The tool cannot tell whether yours are met.</p>
+  <h3>Two invented examples</h3>
+  <ul>
+    <li><strong>Arrival day.</strong> On 14 September 2025 a traveller lands in London at 20:00 and is still there at midnight. That date is a UK day. If they had only passed through and flown on the next day, it could be the transit case above.</li>
+    <li><strong>Departure day.</strong> On 20 June 2025 the same traveller is in the UK until 18:00, then flies to Spain and is there at midnight. A “days present” count counts 20 June as a UK day. The midnight rule does not. The tool calls it a <strong>qualifying day</strong>, which matters for the <a href="#deeming-rule">deeming rule</a>.</li>
+  </ul>
+  <p>That is why this result can differ from a “days present” count such as the one Whereday’s Country Days and the US test use. <a href="/blog/183-day-rule/">The 183-day rule explained</a> compares them.</p>
+</section>
+
+<section aria-labelledby="travel-days">
+  <h2 id="travel-days">Travel days: how the end-of-day country is inferred</h2>
+  <p>A Country Days CSV records which countries you were in on a date. It does not record where you were at midnight, so the tool applies a stated rule to each date:</p>
+  <ol>
+    <li><strong>One country on the date:</strong> that country is the end-of-day country.</li>
+    <li><strong>Two or more countries:</strong> the end-of-day country is the one that also appears on the next date, if exactly one does. This is marked <em>inferred</em>.</li>
+    <li><strong>Anything else</strong> (no country on the next date matches, several match, or there is no next date): the date is <em>unresolved</em>. It is listed and you pick the end-of-day country, or “In transit / none”. A date you pick is marked <em>picked by hand</em>.</li>
+  </ol>
+  <p>Every result shows how many dates were taken as one country, how many were inferred and how many you picked. Unresolved dates are not counted anywhere until you pick, and the page says so. The tool never assumes where you were at midnight. Note that a date with only one country is taken at face value even if you travelled that day, because the file holds nothing else.</p>
+</section>
+
+<section aria-labelledby="how-the-srt-works">
+  <h2 id="how-the-srt-works">How the SRT works, in order</h2>
+  <p>HMRC’s guidance, <a href="https://www.gov.uk/government/publications/rdr3-statutory-residence-test-srt/guidance-note-for-statutory-residence-test-srt-rdr3">RDR3</a>, applies the tests in this order. The tool covers only the day-based parts.</p>
+  <h3>1. Automatic overseas tests (<a href="https://www.gov.uk/government/publications/rdr3-statutory-residence-test-srt/guidance-note-for-statutory-residence-test-srt-rdr3#automatic-overseas-tests">RDR3 section 2</a>)</h3>
+  <ul>
+    <li><strong>Test 1:</strong> UK resident in one or more of the 3 previous tax years and fewer than 16 days in the UK in the tax year.</li>
+    <li><strong>Test 2:</strong> UK resident in none of the previous 3 tax years and fewer than 46 days in the UK.</li>
+    <li><strong>Test 3</strong> (full-time work overseas): <strong>not calculated</strong>. It depends on work, not days. See <a href="https://www.gov.uk/hmrc-internal-manuals/residence-and-fig-regime-manual/rfig20100">RFIG20100</a>.</li>
+  </ul>
+  <h3>2. Automatic UK tests (<a href="https://www.gov.uk/government/publications/rdr3-statutory-residence-test-srt/guidance-note-for-statutory-residence-test-srt-rdr3#automatic-uk-tests">RDR3 section 3</a>)</h3>
+  <ul>
+    <li><strong>Test 1:</strong> 183 days or more in the UK in the tax year.</li>
+    <li><strong>Test 2</strong> (only home) and <strong>test 3</strong> (full-time work in the UK): <strong>not calculated</strong>. They depend on homes and work. See <a href="https://www.gov.uk/hmrc-internal-manuals/residence-and-fig-regime-manual/rfig20300">RFIG20300</a>.</li>
+  </ul>
+  <h3>3. Sufficient ties (<a href="https://www.gov.uk/government/publications/rdr3-statutory-residence-test-srt/guidance-note-for-statutory-residence-test-srt-rdr3#sufficient-ties-test">RDR3 section 4</a>)</h3>
+  <p>If no automatic test settles it, the number of UK ties you need depends on your days in the UK and on whether you were UK resident in one or more of the previous 3 tax years.</p>
+  <div class="table-scroll" role="region" aria-labelledby="tables-caption" tabindex="0"><table id="srt-tables"><caption id="tables-caption">Ties needed (RDR3 section 4)</caption><thead><tr><th scope="col">Days in the UK in the tax year</th><th scope="col">Table A: resident in 1 or more of the previous 3 years</th><th scope="col">Table B: resident in none</th></tr></thead><tbody>
+    <tr><th scope="row">16 to 45</th><td>At least 4</td><td>Automatic overseas test 2 (fewer than 46)</td></tr>
+    <tr><th scope="row">46 to 90</th><td>At least 3</td><td>All 4</td></tr>
+    <tr><th scope="row">91 to 120</th><td>At least 2</td><td>At least 3</td></tr>
+    <tr><th scope="row">121 to 182</th><td>At least 1</td><td>At least 2</td></tr>
+    <tr><th scope="row">183 or more</th><td colspan="2">Automatic UK test 1</td></tr>
+  </tbody></table></div>
+  <p>Under 16 days in Table A is automatic overseas test 1. The tool shows “days left before the next band” for the tax year: the days you can add before the count reaches the next row.</p>
+</section>
+
+<section aria-labelledby="ties">
+  <h2 id="ties">The five ties</h2>
+  <ul>
+    <li><strong>90-day tie</strong> (<a href="https://www.legislation.gov.uk/ukpga/2013/29/schedule/45/paragraph/37">Sch. 45 para 37</a>): more than 90 UK midnight days in either of the two previous tax years. The tool counts each year from your dates and shows both numbers. If the file does not cover a whole year, it says so and lets you type a number. Deemed days never count towards this tie.</li>
+    <li><strong>Country tie</strong> (<a href="https://www.legislation.gov.uk/ukpga/2013/29/schedule/45/paragraph/38">Sch. 45 para 38</a>): the UK is the country where you have the most end-of-day dates in the tax year, and a tie for the most counts too. It applies only if you were UK resident in one or more of the previous 3 tax years. The tool counts UK midnight days (after your marks) against the end-of-day dates in every other country. Unresolved dates are not counted, which can change the answer.</li>
+    <li><strong>Family, accommodation and work ties:</strong> you tick these, because dates cannot show them. HMRC defines them in <a href="https://www.gov.uk/hmrc-internal-manuals/residence-and-fig-regime-manual/rfig20500">RFIG20500 onward</a>.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="deeming-rule">
+  <h2 id="deeming-rule">The deeming rule: qualifying days after the 30th</h2>
+  <p>A <strong>qualifying day</strong> is a day on which you were in the UK at some point but not at the end of it. Under <a href="https://www.legislation.gov.uk/ukpga/2013/29/schedule/45/paragraph/23">Sch. 45 para 23</a> the deeming rule applies only if you have at least 3 UK ties for the tax year, more than 30 qualifying days and were UK resident in at least one of the 3 previous tax years. When it applies, each qualifying day after the 30th, counting from 6 April, is treated as a day spent in the UK. Deemed days do not count towards the 90-day tie. HMRC explains it at <a href="https://www.gov.uk/hmrc-internal-manuals/residence-and-fig-regime-manual/rfig20720">RFIG20720</a>.</p>
+  <p>The tool shows the midnight total and the total with deeming. It uses the second for the day tests only when the rule applies, and it uses the ties you have ticked and the ties it computed to decide that.</p>
+  <table id="srt-deeming-example"><caption>Synthetic example: resident last year, 3 ties</caption><tbody>
+    <tr data-key="midnight" data-value="100"><th scope="row">UK midnight days</th><td>100</td></tr>
+    <tr data-key="qualifying" data-value="40"><th scope="row">Qualifying days</th><td>40</td></tr>
+    <tr data-key="added" data-value="10"><th scope="row">Deemed days (40 − 30)</th><td>10</td></tr>
+    <tr data-key="total" data-value="110"><th scope="row">Days used for the tests</th><td>110</td></tr>
+  </tbody></table>
+  <p>With fewer than 3 ties, or if you were not resident in any of the 3 previous years, the same dates give 100 days.</p>
+</section>
+
+<section aria-labelledby="worked-examples">
+  <h2 id="worked-examples">Worked examples</h2>
+  <p>Two invented people, both for the 2025–26 tax year (6 April 2025 to 5 April 2026). The tables are the calculator’s output; load the examples above to see the same figures, and a test checks every number.</p>
+  <h3>A leaver (synthetic)</h3>
+  <p>Resident in the UK in the previous years, moves to Spain in July 2025 and returns for two short visits. The file starts on 6 April 2024, so 2023–24 is not covered. They tick the accommodation tie only. <a href="/samples/synthetic-srt-leaver.csv" download>Download the synthetic CSV</a>.</p>
+  <div class="table-scroll" role="region" aria-labelledby="leaver-caption" tabindex="0"><table data-example="leaver"><caption id="leaver-caption">Leaver, 2025–26</caption><thead><tr><th scope="col">Step</th><th scope="col">Result</th></tr></thead><tbody>
+    <tr data-key="midnight" data-value="118"><th scope="row">UK midnight days</th><td>118</td></tr>
+    <tr data-key="inferred" data-value="2"><th scope="row">Of those, inferred from the next date</th><td>2</td></tr>
+    <tr data-key="manual" data-value="0"><th scope="row">Of those, picked by hand</th><td>0</td></tr>
+    <tr data-key="qualifying" data-value="3"><th scope="row">Qualifying days</th><td>3</td></tr>
+    <tr data-key="added" data-value="0"><th scope="row">Deemed days added</th><td>0 (3 is not more than 30)</td></tr>
+    <tr data-key="total" data-value="118"><th scope="row">Days used for the tests</th><td>118</td></tr>
+    <tr data-key="prev1" data-value="365"><th scope="row">UK midnight days 2024–25</th><td>365</td></tr>
+    <tr data-key="prev2" data-value="0"><th scope="row">UK midnight days 2023–24</th><td>0 (not covered by the file)</td></tr>
+    <tr data-key="ties" data-value="2"><th scope="row">Ties you have</th><td>2: 90-day tie and accommodation tie</td></tr>
+    <tr data-key="needed" data-value="2"><th scope="row">Ties needed (Table A, 91 to 120 days)</th><td>2</td></tr>
+    <tr data-key="left" data-value="2"><th scope="row">Days left before the next band</th><td>2 (the next band starts at 121)</td></tr>
+    <tr data-key="outcome" data-value="ties-met"><th scope="row">Day tests point to</th><td>Sufficient ties test met</td></tr>
+  </tbody></table></div>
+  <p>The country tie is not met: the UK has 118 end-of-day dates and Spain has 247.</p>
+  <h3>An arriver (synthetic)</h3>
+  <p>Not resident in any of the previous 3 years, lives in France, then spends the winter in the UK. The file starts on 6 April 2025, so the two previous years are not covered and nothing is typed. One date, 14 February 2026, has two countries and no record on the next date, so it is unresolved; the example picks the UK for it. They tick the family and accommodation ties. <a href="/samples/synthetic-srt-arriver.csv" download>Download the synthetic CSV</a>.</p>
+  <div class="table-scroll" role="region" aria-labelledby="arriver-caption" tabindex="0"><table data-example="arriver"><caption id="arriver-caption">Arriver, 2025–26</caption><thead><tr><th scope="col">Step</th><th scope="col">Result</th></tr></thead><tbody>
+    <tr data-key="midnight" data-value="102"><th scope="row">UK midnight days</th><td>102</td></tr>
+    <tr data-key="inferred" data-value="1"><th scope="row">Of those, inferred from the next date</th><td>1</td></tr>
+    <tr data-key="manual" data-value="1"><th scope="row">Of those, picked by hand</th><td>1</td></tr>
+    <tr data-key="qualifying" data-value="1"><th scope="row">Qualifying days</th><td>1</td></tr>
+    <tr data-key="added" data-value="0"><th scope="row">Deemed days added</th><td>0 (not resident in a previous year)</td></tr>
+    <tr data-key="total" data-value="102"><th scope="row">Days used for the tests</th><td>102</td></tr>
+    <tr data-key="prev1" data-value="0"><th scope="row">UK midnight days 2024–25</th><td>0 (not covered by the file)</td></tr>
+    <tr data-key="prev2" data-value="0"><th scope="row">UK midnight days 2023–24</th><td>0 (not covered by the file)</td></tr>
+    <tr data-key="ties" data-value="2"><th scope="row">Ties you have</th><td>2: family tie and accommodation tie</td></tr>
+    <tr data-key="needed" data-value="3"><th scope="row">Ties needed (Table B, 91 to 120 days)</th><td>3</td></tr>
+    <tr data-key="left" data-value="18"><th scope="row">Days left before the next band</th><td>18 (the next band starts at 121)</td></tr>
+    <tr data-key="outcome" data-value="ties-not-met"><th scope="row">Day tests point to</th><td>Sufficient ties test not met</td></tr>
+  </tbody></table></div>
+  <p>Leave 14 February unpicked and the count is 101, with one unresolved date shown. Neither example says anything about the tests that are not calculated, which could change the answer.</p>
+</section>
+
+<section aria-labelledby="not-covered">
+  <h2 id="not-covered">What this tool does not do</h2>
+  <ul>
+    <li><strong>Split-year treatment.</strong> See <a href="https://www.gov.uk/government/publications/rdr3-statutory-residence-test-srt/guidance-note-for-statutory-residence-test-srt-rdr3#split-years">RDR3, split years</a>.</li>
+    <li><strong>Temporary non-residence.</strong> See <a href="https://www.gov.uk/government/publications/rdr3-statutory-residence-test-srt/guidance-note-for-statutory-residence-test-srt-rdr3#temporary-non-residence">RDR3, temporary non-residence</a>.</li>
+    <li><strong>The work tests</strong>: automatic overseas test 3, automatic UK test 3 and the work tie’s day counts. It does not count work days. See <a href="https://www.gov.uk/hmrc-internal-manuals/residence-and-fig-regime-manual/rfig20100">RFIG20100</a> and <a href="https://www.gov.uk/hmrc-internal-manuals/residence-and-fig-regime-manual/rfig20300">RFIG20300</a>.</li>
+    <li><strong>The only-home test</strong> (automatic UK test 2), in <a href="https://www.gov.uk/hmrc-internal-manuals/residence-and-fig-regime-manual/rfig20300">RFIG20300</a>.</li>
+    <li><strong>Tax treaties</strong> and treaty tie-breakers. This tool does not look at them.</li>
+  </ul>
+  <p>For the official check, use HMRC’s <a href="https://www.gov.uk/tax-foreign-income/residence">Tax Residence Indicator, the residence status checker linked from GOV.UK</a>. It asks you to type in a day count, which this page can work out from your dates. Then ask a qualified adviser. This page makes no statement about any person’s tax residence.</p>
+</section>
+
+<section aria-labelledby="where-your-dates-come-from">
+  <h2 id="where-your-dates-come-from">Where your dates come from</h2>
+  <p>Export Country Days from Whereday: open <strong>Timeline</strong>, then <strong>Country Days</strong>, choose <strong>All time</strong> and tap <strong>Export</strong>. The CSV has the columns <code>country_code</code> and <code>local_date</code>, and this page reads it with the same rules and row checks as the <a href="/tools/country-days-calculator/#csv-format">days-in-country calculator</a>: bad rows are listed with their line numbers, and a repeated country and date counts once.</p>
+  <p>Viewing Country Days and adding manual stays are free. From version 1.8, new users keep exports after tracking access expires; existing free users keep their previous export-unlock requirement. <a href="/blog/track-days-in-country-iphone/">How Whereday records country days</a> covers travel days, time zones and adding a missing stay.</p>
+  <p>Recorded days only cover the time the app was recording, so gaps make the count too low; add missing stays by hand. A country-date CSV is a summary, not a backup of your visits and points, so <a href="/blog/back-up-iphone-location-history/">keep a restorable copy</a> too. Everything happens in your browser. This page blocks network connections and includes no analytics.</p>
+</section>
+
+<section aria-labelledby="faq">
+  <h2 id="faq">Questions</h2>
+  <h3>Does the day I arrive count?</h3>
+  <p>Yes, if you are in the UK at midnight at the end of it, unless the transit or exceptional-circumstances rule in <a href="https://www.legislation.gov.uk/ukpga/2013/29/schedule/45/paragraph/22">para 22</a> applies.</p>
+  <h3>Does a layover count?</h3>
+  <p>Only if you are in the UK at midnight. If you arrive as a passenger one day, leave the next and do nothing substantially unrelated to passing through, para 22 leaves the day out; mark it as transit.</p>
+  <h3>What if I was in the air at midnight?</h3>
+  <p>Then you were not present in the UK at the end of that day, so it is not a UK midnight day. In a Country Days CSV, such a date with two countries may be unresolved; pick “In transit / none” or the country you reached.</p>
+  <h3>Is this the same as the US 183-day test?</h3>
+  <p>No. The US substantial presence test counts any part of a day and weights three years; see the <a href="/tools/substantial-presence-test-calculator/">substantial presence test calculator</a>. The UK count here is midnight days in one tax year. <a href="/blog/183-day-rule/">The 183-day rule explained</a> compares them.</p>
+  <h3>Does this tell me my tax residence?</h3>
+  <p>No. It counts days and applies the day-based tests only. Work and home tests, split year, temporary non-residence and treaties can all change the answer. Use HMRC’s Tax Residence Indicator and an adviser.</p>
+</section>
+
+<section class="closing" aria-labelledby="record-next"><h2 id="record-next">Keep the dates behind your UK day count.</h2><p>Whereday records the countries you’re in and keeps the dates on your iPhone, and you can export Country Days as CSV whenever you need a count.</p><a class="button" href="https://apps.apple.com/app/id6761960794">Download free for iPhone</a></section>
+<script type="module" src="/assets/srt.mjs?v=20261129a"></script>
+
+    
+    <nav class="article-toc" aria-labelledby="read-next-title"><h2 id="read-next-title">Read next</h2><ul><li><a href="/tools/country-days-calculator/">Count days in other countries</a><p>Check Schengen 90/180, any rolling window and calendar-year totals.</p></li><li><a href="/blog/183-day-rule/">Which 183-day rule do you mean?</a><p>What counts as a day under the US, UK and treaty tests, with a worked count.</p></li><li><a href="/tools/substantial-presence-test-calculator/">Asking about US tax instead?</a><p>The IRS substantial presence test counts any part of a day and weights three years.</p></li></ul></nav>
+  </main>
+  <footer class="site-footer"><a class="brand" href="/">Whereday · isolated.tech</a><div class="footer-links"><a href="/blog/">Guides</a><a href="/compare/">Compare</a><a href="/docs/">Docs</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:cody.bontecou@gmail.com">Support</a></div></footer>
+  
+<script id="shared-navigation-script" type="module" src="/assets/navigation.mjs?v=20261030"></script>
+</body>
+</html>

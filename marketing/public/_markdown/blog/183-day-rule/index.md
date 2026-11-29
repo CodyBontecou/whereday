@@ -52,7 +52,7 @@ Excluding exempt-individual or medical-condition days involves filing Form 8843;
 
 ### United Kingdom: present at midnight
 
-For the UK Statutory Residence Test, a day counts if you are in the UK at the end of the day, which is midnight ([HMRC RDR3](https://www.gov.uk/government/publications/rdr3-statutory-residence-test-srt)). A day on which you are in the UK for part of the day but not at midnight does not count on this basis. HMRC’s guidance has its own rules for passing through the UK in transit and for days spent here because of exceptional circumstances beyond your control. Read RDR3 for the conditions before leaving any day out.
+For the UK Statutory Residence Test, a day counts if you are in the UK at the end of the day, which is midnight ([HMRC RDR3](https://www.gov.uk/government/publications/rdr3-statutory-residence-test-srt)). A day on which you are in the UK for part of the day but not at midnight does not count on this basis. HMRC’s guidance has its own rules for passing through the UK in transit and for days spent here because of exceptional circumstances beyond your control. Read RDR3 for the conditions before leaving any day out. To count UK midnight days by tax year from your own dates, use the [UK statutory residence test day counter](https://whereday.com/tools/statutory-residence-test-calculator/).
 
 ### Travel days can count in two countries
 
@@ -60,7 +60,7 @@ Under an “any part of a day” rule, a day you fly from one country to another
 
 ### What Whereday counts
 
-Whereday’s Country Days counts every local date with recorded presence in a country, at country level only. That is similar to an “any part of a day” count, and a travel day can count in both countries. It is not a midnight count, so a UK total from Country Days needs checking by hand against the midnight rule. It also does not know your visa, your exempt-individual status or any transit exception, and it counts countries, not US states. [How Whereday counts days](https://whereday.com/blog/track-days-in-country-iphone/) explains how dates, time zones and gaps are handled.
+Whereday’s Country Days counts every local date with recorded presence in a country, at country level only. That is similar to an “any part of a day” count, and a travel day can count in both countries. It is not a midnight count, so a UK total from Country Days needs recounting under the midnight rule; the [UK day counter](https://whereday.com/tools/statutory-residence-test-calculator/) infers the end-of-day country for each date and asks you to pick where it cannot. It also does not know your visa, your exempt-individual status or any transit exception, and it counts countries, not US states. [How Whereday counts days](https://whereday.com/blog/track-days-in-country-iphone/) explains how dates, time zones and gaps are handled.
 
 ## A worked example, counted three ways
 
@@ -106,7 +106,7 @@ US states set their own residency rules, and some of them use day counts that di
 - Export the CSV. The file has `country_code`, `local_date` and `source` columns. Viewing the counts and adding manual stays are free. From version 1.8, new users retain exports after tracking access expires; existing free users keep their previous export-unlock requirement.
 - Run it through the calculators. Load the CSV into the [substantial presence test calculator](https://whereday.com/tools/substantial-presence-test-calculator/) for the US weighted formula, or the [days-in-country calculator](https://whereday.com/tools/country-days-calculator/) for calendar-year totals and rolling windows. Both run in your browser.
 
-A country-date CSV is a summary, not a backup of every visit and point. Keep the underlying records with the [backup checklist](https://whereday.com/blog/back-up-iphone-location-history/). Check the result against your tickets and official travel records, and fix any date that looks wrong before you rely on a total. For the UK, recount the midnight days by hand.
+A country-date CSV is a summary, not a backup of every visit and point. Keep the underlying records with the [backup checklist](https://whereday.com/blog/back-up-iphone-location-history/). Check the result against your tickets and official travel records, and fix any date that looks wrong before you rely on a total. For the UK, recount the midnight days with the [UK statutory residence test day counter](https://whereday.com/tools/statutory-residence-test-calculator/).
 
 ## FAQ
 

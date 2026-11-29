@@ -141,6 +141,10 @@ Whereday records the countries you’re in and keeps the dates on your iPhone. E
 
 ## Read next
 
+- [Counting for UK tax instead?](https://whereday.com/tools/statutory-residence-test-calculator/)
+
+Count UK midnight days by tax year and check the automatic tests and ties.
+
 - [Count days in other countries](https://whereday.com/tools/country-days-calculator/)
 
 Check Schengen 90/180, any rolling window and calendar-year totals.

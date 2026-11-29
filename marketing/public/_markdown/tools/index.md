@@ -75,6 +75,12 @@ Apply the IRS weighted three-year formula (31 days this year, 183 weighted days)
 
 Then [count days in other countries](https://whereday.com/tools/country-days-calculator/).
 
+## [UK statutory residence test day counter](https://whereday.com/tools/statutory-residence-test-calculator/)
+
+Count UK midnight days by tax year (6 April to 5 April) from a Country Days CSV or stays you type in. Work out the end-of-day country for travel days, apply the automatic overseas and UK day tests, the 90-day and country ties, the deeming rule and the ties table, with every step shown. This is a count, not tax advice. Your file stays in your browser.
+
+Then [check the US test](https://whereday.com/tools/substantial-presence-test-calculator/).
+
 ## [US citizenship physical presence calculator](https://whereday.com/tools/naturalization-physical-presence-calculator/)
 
 List your trips abroad and check 913 days of physical presence on the 5-year path (or 18 months for spouses of US citizens), absences that risk continuous residence and the earliest N-400 filing date, with the working for each. This is a count, not legal advice. Your dates stay in your browser.
