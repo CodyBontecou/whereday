@@ -331,7 +331,11 @@ internal class OnboardingServices(
             val continueButton=@Composable {mod:Modifier->
                 if(selling) {
                     val checkout=offer?.checkout==true || offer?.state?.busy==true
-                    WdButton(primary.first,{if(!busy) primary.second()},mod.testTag("onboarding-start-trial"),emphasis=WdEmphasis.primary,
+                    // Play already holds a purchase the verifier hasn't confirmed: buying again would charge twice, so retry verification.
+                    // The checkout stays remembered, so a verified retry still ends on "You're in".
+                    if(offer?.state?.unverifiedPurchase==true) WdButton(stringResource(R.string.paywall_restore),{if(!busy) offer.restore()},
+                        mod.testTag("onboarding-restore"),emphasis=WdEmphasis.primary,busy=checkout,icon=Icons.Outlined.Restore)
+                    else WdButton(primary.first,{if(!busy) primary.second()},mod.testTag("onboarding-start-trial"),emphasis=WdEmphasis.primary,
                         enabled=chosenProduct!=null && offer?.state?.access!=com.bontecou.whereday.billing.AccessState.pending,busy=checkout)
                 } else WdButton(primary.first,{if(!busy) primary.second()},mod.testTag("onboarding-continue"),emphasis=WdEmphasis.primary,
                     busy=busy,trailingIcon=if(busy) null else if(step!=OnboardingStep.tonight) Icons.AutoMirrored.Filled.KeyboardArrowRight else Icons.Outlined.Check)

@@ -1,0 +1,48 @@
+# The Android paywall never sells a purchase Play already holds. When Play reports a completed purchase that the
+# verifier has not confirmed (BillingState.unverifiedPurchase), the paywall's primary button is Restore purchases,
+# which retries verification, instead of Subscribe/Buy: buying again would charge twice. Seen in live Play QA on
+# 2026-11-29, where a purchase refused by the verifier left the paywall offering Subscribe next to its notice.
+# Opens the export paywall from Archive with no purchase (lapsed fixture): the buy button and the Restore link show.
+# Switches billing to an unverified purchase while it is open: Restore purchases becomes the primary button, the buy
+# button and the duplicate Restore link are gone, and the verification notice shows. The fixture blocks store
+# actions, so Restore is checked for presence only, never tapped.
+# Prerequisites: the disposable QA package com.bontecou.whereday.mapqa (never the owner's com.bontecou.whereday),
+# built from a branch with BillingState.unverifiedPurchase, already onboarded (map home on launch), English locale;
+# an adb device reachable from this computer. The fixture script picks the one device with the QA package
+# (ANDROID_SERIAL overrides).
+# Fixture: scripts/qa-subscription-*.mjs call the mapQa shell-only provider (adb shell content call ...
+# com.bontecou.whereday.mapqa.subscriptionpreview). The fixture is synthetic and in memory; no real billing.
+# Side effects (QA package only): none persistent. The last step clears the fixture, and `launch:` restarts the
+# process, which also drops it.
+# Authoring notes: recorded 2026-11-29 on a Pixel 7 (API 37). The first live wait for paywall-restore-primary after
+# the fixture switch timed out although the screen showed it (the phone's stale live tree after Compose updates);
+# it was recorded again and held. No coordinate exceptions.
+version: 2
+requires:
+  platform: android
+steps:
+  - echo: Restart the onboarded mapQa app; expect the map home.
+  - launch: com.bontecou.whereday.mapqa
+  - await: { visible: { id: map-header-title }, timeout: 15000 }
+  - await: { idle: true }
+  - echo: No purchase in Play (lapsed fixture). Open Archive; expect the export card's See plans.
+  - script: { path: scripts/qa-subscription-lapsed.mjs }
+  - tap: { id: navigation-archive }
+  - await: { visible: { id: export-access-paywall }, timeout: 10000 }
+  - await: { idle: true }
+  - echo: Open the paywall; expect the buy button and the Restore purchases link.
+  - tap: { id: export-access-paywall }
+  - await: { visible: { id: paywall-buy }, timeout: 10000 }
+  - await: { idle: true }
+  - assert: { visible: { id: paywall-restore } }
+  - assert: { hidden: { id: paywall-restore-primary } }
+  - echo: Play now holds a purchase the verifier refused (unverified fixture); expect Restore purchases as the primary button and no buy button.
+  - script: { path: scripts/qa-subscription-unverified.mjs }
+  - await: { visible: { id: paywall-restore-primary }, timeout: 10000 }
+  - await: { idle: true }
+  - assert: { text: { in: { id: paywall-restore-primary }, contains: Restore purchases } }
+  - assert: { hidden: { id: paywall-buy } }
+  - assert: { hidden: { id: paywall-restore } }
+  - assert: { text: { in: { id: paywall-notice }, contains: could not be verified } }
+  - echo: Clear the fixture.
+  - script: { path: scripts/qa-subscription-clear.mjs }
