@@ -36,6 +36,10 @@ internal object SubscriptionPreview {
             "offline-lifetime"->Value(active("whereday_export_lifetime",known=false),bought)
             "lapsed"->Value(BillingState(AccessState.free),bought)
             "none"->Value(BillingState(AccessState.free),PlanHistory())
+            // Passing states a subscriber sees, e.g. while Android restores Settings › Subscription after killing the app.
+            "checking"->Value(BillingState(AccessState.checking),bought)
+            "pending"->Value(BillingState(AccessState.pending,notice=BillingNotice.pendingPayment),bought)
+            "unverified"->Value(BillingState(AccessState.verificationRequired,notice=BillingNotice.verificationFailed),bought)
             "clear"->null
             else->throw IllegalArgumentException("Unknown presentation state")
         }
