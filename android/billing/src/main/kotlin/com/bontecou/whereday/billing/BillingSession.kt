@@ -81,11 +81,12 @@ class BillingSession(private val productIds: List<String>,private val configured
             val purchased=owned.firstOrNull { it.state==StorePurchaseState.purchased }
             renewalKnown=true
             sawPurchase=purchased!=null
-            mutable.value=mutable.value.copy(products=snapshot.products,renewalKnown=true,unverifiedPurchase=false,autoRenewing=purchased?.autoRenewing ?: false,
+            // unverifiedPurchase keeps its value until the verifier answers, so a retry never shows a checkout in between.
+            mutable.value=mutable.value.copy(products=snapshot.products,renewalKnown=true,autoRenewing=purchased?.autoRenewing ?: false,
                 subscriptionRenewing=owned.any { it.state==StorePurchaseState.purchased && it.autoRenewing })
             if(purchased==null) {
                 clearGrant()
-                mutable.value=mutable.value.copy(access=if(owned.any { it.state==StorePurchaseState.pending }) AccessState.pending else AccessState.free,
+                mutable.value=mutable.value.copy(access=if(owned.any { it.state==StorePurchaseState.pending }) AccessState.pending else AccessState.free,unverifiedPurchase=false,
                     notice=if(owned.isNotEmpty()) BillingNotice.pendingPayment else if(userRestore) BillingNotice.notFound else null)
                 return@withLock if(owned.isNotEmpty()) BillingRefreshResult.pending else BillingRefreshResult.notFound
             }
@@ -99,11 +100,11 @@ class BillingSession(private val productIds: List<String>,private val configured
                     require(checked.allows(now,now))
                     cache.save(CachedGrant(result.signedLease,now))
                     grant=checked;signed=result.signedLease;lastSeen=now
-                    mutable.value=mutable.value.copy(access=AccessState.active,notice=BillingNotice.verified,activeProductId=checked.product,autoRenewing=purchased.autoRenewing,activePurchaseHash=checked.purchaseTokenHash)
+                    mutable.value=mutable.value.copy(access=AccessState.active,notice=BillingNotice.verified,unverifiedPurchase=false,activeProductId=checked.product,autoRenewing=purchased.autoRenewing,activePurchaseHash=checked.purchaseTokenHash)
                     BillingRefreshResult.verified
                 }
-                PurchaseVerification.Pending -> { clearGrant(); mutable.value=mutable.value.copy(access=AccessState.pending,notice=BillingNotice.pendingVerification);BillingRefreshResult.pending }
-                PurchaseVerification.Revoked -> { clearGrant(); mutable.value=mutable.value.copy(access=AccessState.free,notice=BillingNotice.notEligible);BillingRefreshResult.notFound }
+                PurchaseVerification.Pending -> { clearGrant(); mutable.value=mutable.value.copy(access=AccessState.pending,notice=BillingNotice.pendingVerification,unverifiedPurchase=false);BillingRefreshResult.pending }
+                PurchaseVerification.Revoked -> { clearGrant(); mutable.value=mutable.value.copy(access=AccessState.free,notice=BillingNotice.notEligible,unverifiedPurchase=false);BillingRefreshResult.notFound }
             }
         } catch(e:Exception) {
             if(e is CancellationException) throw e
