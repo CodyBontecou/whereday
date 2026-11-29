@@ -31,6 +31,8 @@ In this post
 
 ## How we compared
 
+Looking for a travel journal rather than a location log? Read [travel journal apps for iPhone compared](https://whereday.com/compare/travel-journal-apps-iphone/).
+
 This page answers “which app should record my history from now on?” To find where your existing history already is, read [how to see your location history on iPhone](https://whereday.com/blog/view-location-history-iphone/).
 
 Every app gets the same nine criteria: routes or stops only, where the data lives, whether you need an account, what you can see if you stop paying, export formats, Apple Watch recording, Google Timeline JSON import, and price model. Competitor cells come from the app’s own App Store listing, developer pages or documentation. Where we found no such statement, the cell says “Not documented”. We link App Store listings instead of copying prices, because prices change. Sources were checked on November 20, 2026.
@@ -87,7 +89,7 @@ The trade-off is effort: you run, secure and back up the server yourself. Whered
 
 ## Family sharing apps
 
-Life360 and Find My do a different job: they share live location with people you choose, and aren’t built as a personal journal. The [Life360 listing](https://apps.apple.com/us/app/life360-find-family-friends/id384830320) describes family safety and location sharing. If that is what you need, use them. Read [does Find My keep location history](https://whereday.com/blog/find-my-location-history/) for what Apple keeps.
+Life360 and Find My do a different job: they share live location with people you choose, and aren’t built as a personal journal. The [Life360 listing](https://apps.apple.com/us/app/life360-find-family-friends/id384830320) describes family safety and location sharing. See [what Life360 keeps](https://whereday.com/blog/life360-location-history/) for its history window by plan. If that is what you need, use them. Read [does Find My keep location history](https://whereday.com/blog/find-my-location-history/) for what Apple keeps.
 
 ## Questions to ask before you commit
 

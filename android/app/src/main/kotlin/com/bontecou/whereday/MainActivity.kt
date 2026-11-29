@@ -47,6 +47,7 @@ class MainActivity : ComponentActivity() {
     private var locationDeclined=false
     private var preciseDeclined=false
     private var notificationsDeclined=false
+    private val permissionLog by lazy {PermissionRequestLog(this)}
     private var accessFailure:PermissionAccessFailure?=null
     private var locationAttempt:UsageFunnel.PermissionAttempt?=null
     private var notificationAttempt:UsageFunnel.PermissionAttempt?=null
@@ -109,6 +110,9 @@ class MainActivity : ComponentActivity() {
                 // Unguarded, a failure here crashed every launch until storage (and the journal) was cleared.
                 if(!graph.reconcileLocationServicesSafely())
                     android.widget.Toast.makeText(this@MainActivity,getString(R.string.recording_reconciliation_failed),android.widget.Toast.LENGTH_LONG).show()
+                // Migrates #166's one-shot page and keeps the next evening recap queued for the current settings and time zone.
+                try {com.bontecou.whereday.platform.EveningRecap.reconcile(this@MainActivity,graph)}
+                catch(canceled:kotlinx.coroutines.CancellationException) {throw canceled} catch(_:Exception) {}
                 try { kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { graph.history.reconcileVisits() } }
                 catch(canceled:kotlinx.coroutines.CancellationException) {throw canceled}
                 catch(_:Exception) {
@@ -150,7 +154,7 @@ class MainActivity : ComponentActivity() {
         super.onSaveInstanceState(outState)
     }
     override fun onResume() {
-        super.onResume();refreshAccess();(roadSession ?: graph.roadDisplay.createSession().also {roadSession=it}).foreground()
+        super.onResume();refreshAccess();com.bontecou.whereday.platform.EveningRecap.markForeground(this);(roadSession ?: graph.roadDisplay.createSession().also {roadSession=it}).foreground()
         // A preserved window can already have focus without another focus-change callback.
         window.decorView.post {
             if(!isFinishing && !isDestroyed && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))
@@ -158,7 +162,7 @@ class MainActivity : ComponentActivity() {
         }
     }
     override fun onStop() {roadSession?.background();foregroundEpoch++;permissionReview=null;permissionHandoff?.cancel();WheredayWidgets.refresh(this);super.onStop()}
-    override fun onPause() {roadSession?.background();graph.automaticPhotos.background();super.onPause()}
+    override fun onPause() {com.bontecou.whereday.platform.EveningRecap.markForeground(this);roadSession?.background();graph.automaticPhotos.background();super.onPause()}
     override fun onDestroy() {roadSession?.close();roadSession=null;super.onDestroy()}
     override fun onNewIntent(intent: Intent) { super.onNewIntent(intent); setIntent(intent); handleIntent(intent) }
     private fun handleIntent(intent: Intent?) {
@@ -190,7 +194,13 @@ class MainActivity : ComponentActivity() {
         if(snapshot.location!=LocationPrecision.none) locationDeclined=false
         if(snapshot.location==LocationPrecision.precise) preciseDeclined=false
         if(snapshot.notifications) notificationsDeclined=false
-        access=snapshot.copy(locationDeclined=locationDeclined,failure=accessFailure)
+        // Refused means asked and still off: a system dialog that is still open is not an answer yet.
+        val locationRefused=snapshot.location==LocationPrecision.none && pendingLocation==null && (locationDeclined || permissionLog.asked(PermissionAccessKind.location) ||
+            shouldShowRequestPermissionRationale(Manifest.permission.ACCESS_COARSE_LOCATION))
+        // Before Android 13 notifications are on unless someone turned them off in Settings, which is itself the refusal.
+        val notificationsRefused=!snapshot.notifications && pendingNotifications==null && (notificationsDeclined || Build.VERSION.SDK_INT<33 ||
+            permissionLog.asked(PermissionAccessKind.notifications) || shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS))
+        access=snapshot.copy(locationDeclined=locationDeclined,failure=accessFailure,locationRefused=locationRefused,notificationsRefused=notificationsRefused)
     }
     private fun interactive()=!isFinishing && !isDestroyed && lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED) && !graph.journalClear.state.value.blocked
     private fun permissionResultCurrent(ticket:PendingPermission)=interactive() && ticket.current(graph.journalClear.state.value.generation,foregroundEpoch,graph.journalClear.state.value.blocked)
@@ -209,6 +219,7 @@ class MainActivity : ComponentActivity() {
         if(access?.location==LocationPrecision.precise || (!precise && access?.location!=LocationPrecision.none)) {if(start) beginRecording();return}
         pendingLocation=PendingPermission(graph.journalClear.state.value.generation,foregroundEpoch,start,precise)
         locationAttempt=if(onboarding) graph.usageFunnel.permission(UsageRequestKind.foreground,locationAuthorization()) else null
+        permissionLog.record(PermissionAccessKind.location)
         try {locationPermission.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION,Manifest.permission.ACCESS_COARSE_LOCATION))}
         catch(_:Exception) {pendingLocation=null;locationAttempt=null;accessFailure=PermissionAccessFailure.request;refreshAccess()}
     }
@@ -294,6 +305,7 @@ class MainActivity : ComponentActivity() {
         if(access?.notifications==true) return
         pendingNotifications=PendingPermission(graph.journalClear.state.value.generation,foregroundEpoch)
         notificationAttempt=if(onboarding) graph.usageFunnel.permission(UsageRequestKind.notifications,UsageAuthorization.unknown) else null
+        permissionLog.record(PermissionAccessKind.notifications)
         try {notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)}
         catch(_:Exception) {pendingNotifications=null;notificationAttempt=null;accessFailure=PermissionAccessFailure.request;refreshAccess()}
     }

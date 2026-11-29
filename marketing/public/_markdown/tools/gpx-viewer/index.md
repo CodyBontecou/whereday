@@ -22,6 +22,8 @@ Have a KML file? It must be converted first: [convert KML to GPX](https://whered
 
 Try a synthetic exampleClear fileDownload points as CSVDownload as GeoJSON
 
+Have a CSV and need GPX? [Convert CSV to GPX](https://whereday.com/tools/csv-to-gpx/).
+
 Choose a file, or try the example without sharing any personal history.
 
 JavaScript is needed to read and plot files locally. The guide and sample downloads below work without it.
@@ -66,6 +68,8 @@ Geometry is two-dimensional. The custom properties `point_numbers`, `times_utc`,
 
 These property arrays are this tool’s convention, not a standard GeoJSON time or elevation model. A receiving app can ignore them. Elevation stays in properties rather than becoming a third geometry coordinate with an assumed height reference. File metadata, track/route names, styling and extensions are omitted. This is not a lossless conversion, route repair or Whereday restore file. Keep your GPX and [follow the worked GeoJSON check](https://whereday.com/blog/check-gpx-file/#geojson) before using a personal archive.
 
+Have a GeoJSON file instead? [Open a GeoJSON file](https://whereday.com/tools/geojson-viewer/) in the local GeoJSON viewer.
+
 ## Your location file stays in this page
 
 File parsing, plotting, CSV and GeoJSON creation happen in your browser. This page blocks network connections and does not include the website’s analytics listener. There are no external map tiles: the plot shows coordinates and shape, not street names. Clear removes the result from the page; it never deletes your original file.
@@ -89,5 +93,17 @@ Combine daily or split GPX files into one, without uploading them.
 - [Follow the worked GPX check](https://whereday.com/blog/check-gpx-file/)
 
 Expected counts and warnings for an invented five-point file.
+
+- [Open a GeoJSON file](https://whereday.com/tools/geojson-viewer/)
+
+View a GeoJSON file locally and save points and lines as GPX or KML.
+
+- [Trim or split this file](https://whereday.com/tools/gpx-editor/)
+
+Cut the ends, split by day or hide your home, without uploading it.
+
+- [Have a CSV and need GPX?](https://whereday.com/tools/csv-to-gpx/)
+
+Convert a CSV of coordinates to GPX, or a GPX to CSV, locally.
 
 Source: https://whereday.com/tools/gpx-viewer/

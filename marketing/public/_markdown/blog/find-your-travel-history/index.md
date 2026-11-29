@@ -49,6 +49,8 @@ Read the CBP page for the current process before you start. This guide does not 
 
 ## 4. Records on your phone and Google account
 
+First [check your iPhone location history](https://whereday.com/blog/view-location-history-iphone/), then look at these sources.
+
 - Google Maps Timeline. If you used it, your history may be on your device or exportable. See [Google Maps Timeline on iPhone](https://whereday.com/blog/google-maps-timeline-iphone/), and check an export with the [Google Timeline inspector](https://whereday.com/tools/google-timeline-inspector/).
 - Photo locations. Photos carry a date and often a place. See [your photos on a map](https://whereday.com/blog/iphone-photos-map/).
 - Significant Locations. Apple’s feature has limits and does not export. See [what it keeps](https://whereday.com/blog/significant-locations-iphone/).
@@ -75,6 +77,8 @@ The France and Spain rows are one trip with a border crossing, so together the e
 
 Count each date carefully. A late flight can land on a different calendar day than it left, and time zones can move a date. Decide which local date you use and use it for every row. To count days from a CSV, use the [days-in-country calculator](https://whereday.com/tools/country-days-calculator/).
 
+Applying for citizenship? Form N-400 asks for trips outside the United States. Once your list is checked, the [citizenship physical presence calculator](https://whereday.com/tools/naturalization-physical-presence-calculator/) counts days present, flags long absences and finds the earliest filing date, in your browser.
+
 ## 6. Keep it automatically from now on
 
 In Whereday, open Timeline → Country Days. It counts the local dates covered by your recorded visits, route points and manual stays. If a past trip is missing, use Add stay to enter the country and dates. A manual stay records your account of a trip; it does not create a GPS path.
@@ -93,9 +97,15 @@ You can save a CSV with `country_code`, `local_date` and `source` columns. Viewi
 
 Record trips as you take them, so the next list is a review rather than a search.
 
+Want to keep a journal of future trips? See [travel journal apps for iPhone compared](https://whereday.com/compare/travel-journal-apps-iphone/).
+
 [Download free for iPhone](https://apps.apple.com/app/id6761960794)
 
 ## Read next
+
+- [Counting for US citizenship?](https://whereday.com/tools/naturalization-physical-presence-calculator/)
+
+Turn a checked trip list into physical presence and continuous residence counts.
 
 - [Record the dates automatically](https://whereday.com/blog/track-days-in-country-iphone/)
 

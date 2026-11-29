@@ -119,6 +119,14 @@ Find the Photos map, fix photos missing from it, and place photos that have no G
 
 [Read the photos map guide](https://whereday.com/blog/iphone-photos-map/)
 
+Apple Maps
+
+### [Apple Maps history: see and clear what Maps remembers](https://whereday.com/blog/apple-maps-history/)
+
+Recents, Visited Places and Significant Locations compared, with Apple’s steps to view and delete each.
+
+[Read the Apple Maps history guide](https://whereday.com/blog/apple-maps-history/)
+
 Apple location features
 
 ### [Significant Locations and Visited Places on iPhone](https://whereday.com/blog/significant-locations-iphone/)
@@ -126,6 +134,22 @@ Apple location features
 Find both Apple features, check why they show only a few places, and learn why neither can be exported.
 
 [Read the Apple location guide](https://whereday.com/blog/significant-locations-iphone/)
+
+Apple Watch
+
+### [Apple Watch Location History: What It Keeps and How to Log It](https://whereday.com/blog/apple-watch-location-history/)
+
+See where workout routes, Find My and your iPhone store Watch location data, and how to keep your own log.
+
+[Read the Apple Watch guide](https://whereday.com/blog/apple-watch-location-history/)
+
+Life360
+
+### [Life360 location history: how far back it goes](https://whereday.com/blog/life360-location-history/)
+
+2 days on Free, 7 on Silver, 30 on Gold and Platinum. Why history has gaps, and how to keep your own longer record.
+
+[Read what Life360 keeps](https://whereday.com/blog/life360-location-history/)
 
 Find My
 
@@ -194,6 +218,14 @@ Backup and restore guide
 Keep separate visit and point files. See the synthetic file-picker import, saved counts after restart, and remaining physical restore checks.
 
 [Follow the backup checklist](https://whereday.com/blog/back-up-iphone-location-history/)
+
+Tax residency guide
+
+### [The 183-day rule: what counts as a day](https://whereday.com/blog/183-day-rule/)
+
+“183 days” is several different tests. Compare the US, UK and treaty counts and see one invented trip counted three ways.
+
+[Count your days](https://whereday.com/blog/183-day-rule/)
 
 Travel journal guide
 

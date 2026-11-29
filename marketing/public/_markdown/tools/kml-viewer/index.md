@@ -42,7 +42,7 @@ Elements found in the file that this viewer does not draw.
 
 ### Next steps
 
-[Convert this to GPX](https://whereday.com/tools/kml-to-gpx/) · [Check a GPX file](https://whereday.com/tools/gpx-viewer/)
+[Convert this to GPX](https://whereday.com/tools/kml-to-gpx/) · [Convert this KMZ to GPX](https://whereday.com/tools/kmz-to-gpx/) · [Check a GPX file](https://whereday.com/tools/gpx-viewer/)
 
 On this page
 - [KML vs KMZ](https://whereday.com/tools/kml-viewer/#what-is-kml)
@@ -107,7 +107,7 @@ Unzipping, parsing and plotting all happen in this page. Its content security po
 
 ## Make your own KML of where you’ve been
 
-Whereday records your visits and routes on iPhone and exports KML, GPX, GeoJSON, CSV and more. Convert a file with the [KML ⇄ GPX converter](https://whereday.com/tools/kml-to-gpx/), check a GPX in the [GPX viewer](https://whereday.com/tools/gpx-viewer/), read [what a GPX file is](https://whereday.com/blog/what-is-a-gpx-file/), or browse all the [location file tools](https://whereday.com/tools/).
+Whereday records your visits and routes on iPhone and exports KML, GPX, GeoJSON, CSV and more. Convert a file with the [KML ⇄ GPX converter](https://whereday.com/tools/kml-to-gpx/) or the [KML to CSV converter](https://whereday.com/tools/kml-to-csv/), check a GPX in the [GPX viewer](https://whereday.com/tools/gpx-viewer/), read [what a GPX file is](https://whereday.com/blog/what-is-a-gpx-file/), or browse all the [location file tools](https://whereday.com/tools/).
 
 ## Make your own KML of where you’ve been.
 
@@ -130,6 +130,10 @@ Whereday keeps your location history on your iPhone and exports it in the format
 
 Turn KML into GPX locally, keeping gx:Track times.
 
+- [Convert this KMZ to GPX](https://whereday.com/tools/kmz-to-gpx/)
+
+Unzip a KMZ in your browser and convert it, or turn a GPX into a KMZ.
+
 - [Check a GPX file](https://whereday.com/tools/gpx-viewer/)
 
 View a GPX route, points and timestamps without uploading it.
@@ -137,5 +141,9 @@ View a GPX route, points and timestamps without uploading it.
 - [Choose between GPX, KML, GeoJSON and CSV](https://whereday.com/blog/gpx-kml-geojson-location-history/)
 
 See what each format keeps, with the same invented trip.
+
+- [Open a GeoJSON file](https://whereday.com/tools/geojson-viewer/)
+
+View a GeoJSON file locally and save points and lines as GPX or KML.
 
 Source: https://whereday.com/tools/kml-viewer/
