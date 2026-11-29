@@ -47,6 +47,15 @@ import kotlinx.coroutines.*
     var notice by remember {mutableStateOf<ExportDeliveryNotice?>(null)}
     var savedFiles by remember {mutableStateOf<Int?>(null)}
     var requestId by rememberSaveable {mutableStateOf<String?>(null)}
+    // The picker controller is app-wide. A canceled, saved or failed request's notice belongs to the card (keyed by its
+    // label) that opened the request or showed it as pending; a canceled request stays non-null, so the request alone
+    // can't tell. A request still waiting to be resumed, or one interrupted mid-write, stays visible on every export card.
+    val owners by pickerController.owners.collectAsStateWithLifecycle()
+    LaunchedEffect(pending?.id,label) {pending?.let {pickerController.claim(it.id,label)}}
+    val pickerNotice=picker.notice?.takeIf {notice ->
+        val request=picker.request
+        request==null || request.active || notice==ExportDeliveryNotice.interrupted || owners[request.id]==label
+    }
     var job by remember {mutableStateOf<Job?>(null)}
     val lifecycle=LocalLifecycleOwner.current.lifecycle
     DisposableEffect(lifecycle) {
@@ -74,7 +83,7 @@ import kotlinx.coroutines.*
                     }
                     else -> {
                         val request=files.beginPicker(prepared);retained=true;requestId=request.id
-                        pickerController.refresh();sheet=false;saver.launch(files.pickerIntent(request.id))
+                        pickerController.claim(request.id,label);pickerController.refresh();sheet=false;saver.launch(files.pickerIntent(request.id))
                     }
                 }
             } catch(e:Exception) {if(e is CancellationException) throw e;notice=exportDeliveryNotice(e)}
@@ -89,7 +98,7 @@ import kotlinx.coroutines.*
             enabled=enabled && picker.loaded && !picker.busy && !busy && pending==null,icon=Icons.Outlined.IosShare)
         if(busy) {ExportProgress();ExportBusyLine(stringResource(R.string.export_delivery_preparing));ExportLink(stringResource(R.string.export_delivery_cancel_preparation),{job?.cancel()},Modifier.testTag("history-export-cancel-preparation-inline"))}
         notice?.let {ExportCallout(exportDeliveryText(it,savedFiles),textModifier=Modifier.testTag("history-export-notice"),warning=it.isFailure)}
-        picker.notice?.let {value ->
+        pickerNotice?.let {value ->
             val text=exportDeliveryText(value)
             ExportCallout(picker.request?.displayName?.let {stringResource(R.string.export_delivery_name_status,it,text)} ?: text,textModifier=Modifier.testTag("history-export-picker-notice"),warning=value.isFailure)
         }
@@ -100,19 +109,20 @@ import kotlinx.coroutines.*
                 Text(stringResource(R.string.export_delivery_pending_help),style=MaterialTheme.typography.bodyMedium,color=wd.textMuted)
                 if(request.destination!=null) WdButton(stringResource(R.string.export_delivery_resume),{pickerController.resume(request.id)},Modifier.testTag("history-export-resume"),emphasis=WdEmphasis.primary,enabled=!picker.busy)
                 WdButton(stringResource(R.string.export_delivery_choose),{scope.launch {
-                    try {requestId=request.id;saver.launch(files.pickerIntent(request.id));pickerController.refresh()}
+                    try {requestId=request.id;pickerController.claim(request.id,label);saver.launch(files.pickerIntent(request.id));pickerController.refresh()}
                     catch(e:Exception) {if(e is CancellationException) throw e;notice=exportDeliveryNotice(e,ExportDeliveryNotice.unavailable)}
                 }},enabled=!picker.busy)
                 ExportLink(stringResource(R.string.export_delivery_cancel_pending),{pickerController.cancel(request.id)},Modifier.testTag("history-export-cancel-pending"),destructive=true)
             }
         }
-        if(picker.request==null && picker.notice!=null) ExportLink(stringResource(R.string.export_delivery_discard),pickerController::discardInterrupted,Modifier.testTag("history-export-discard"))
+        if(picker.request==null && pickerNotice!=null) ExportLink(stringResource(R.string.export_delivery_discard),pickerController::discardInterrupted,Modifier.testTag("history-export-discard"))
     }
     if(sheet) WorkspaceModalBottomSheet(onDismissRequest={job?.cancel();sheet=false}) {
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal=20.dp,vertical=16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)) {
             Text(stringResource(R.string.export_redesign_eyebrow).uppercase(),style=WdType.eyebrow,color=wd.textMuted)
             Text(label,style=WdType.title2,color=wd.textPrimary,modifier=Modifier.semantics {heading()})
-            ExportBody(stringResource(R.string.export_delivery_plan_help))
+            // A build without Play billing has no plans to mention.
+            ExportBody(stringResource(if(graph.purchases.enforced) R.string.export_delivery_plan_help else R.string.export_delivery_help_free))
             WdButton(stringResource(R.string.export_delivery_share),{deliver("share")},Modifier.testTag("history-export-share"),emphasis=WdEmphasis.primary,enabled=!busy,icon=Icons.Outlined.IosShare)
             WdButton(stringResource(R.string.export_delivery_save_as),{deliver("save")},Modifier.testTag("history-export-save"),enabled=!busy,icon=Icons.Outlined.SaveAlt)
             WdButton(stringResource(R.string.export_delivery_folder),{deliver("folder")},Modifier.testTag("history-export-folder"),enabled=!busy && settings?.exportFolder!=null,icon=Icons.Outlined.Folder)

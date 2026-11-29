@@ -275,7 +275,8 @@ nav.top.shared-navigation { background: rgba(243, 239, 230, 0.9); border-bottom-
     <tr><th scope="row">GeoJSON</th><td>Mapping applications and geographic information systems (GIS)</td><td>Geometry type, longitude-first coordinate order, and the meaning of custom properties</td></tr>
     <tr><th scope="row">CSV</th><td>Spreadsheets, filtering and row-based analysis</td><td>Column names, timezone, units and group identifiers; CSV does not define a universal route model</td></tr>
   </tbody></table></div>
-  <p>A planned route may have coordinates without recording times. A recorded track can contain several segments. Neither a valid file nor a continuous line proves that every part of a real journey was captured.</p>
+  <p>New to GPX? <a href="/blog/what-is-a-gpx-file/">What a GPX file is</a>, and how tracks, routes and waypoints differ.</p>
+  <p>A planned route may have coordinates without recording times. A recorded track can contain several segments. Have several GPX files, such as one per day? <a href="/tools/merge-gpx/">Merge them into one GPX</a> and keep their segments separate. Neither a valid file nor a continuous line proves that every part of a real journey was captured.</p>
 </section>
 <section aria-labelledby="example">
   <h2 id="example">One invented trip, four downloadable files</h2>
@@ -307,10 +308,11 @@ CSV:     latitude=0, longitude=10</code></pre>
   <h3>Keep the break instead of inventing a connection</h3>
   <p>The GPX uses two <code>trkseg</code> elements. The KML has two timed tracks and <code>gx:interpolate</code> set to 0. The GeoJSON has two separate LineString features. In CSV, <code>group</code> is 1 for the first three rows and 2 for the last two; point numbering restarts in each group.</p>
   <p>A consumer that ignores the group column or merges the lines could draw an extra connection. Preserve the grouping and check the rendered result. A CSV row sequence alone is not a guarantee that a map will understand the break.</p>
+  <p>Need to switch? <a href="/tools/kml-to-gpx/">Convert KML ⇄ GPX in your browser</a>, with a report of what was kept and dropped, including gx:Track times. Just want to look inside a KML or KMZ? <a href="/tools/kml-viewer/">Open it in the KML/KMZ viewer</a>.</p>
 </section>
 <section aria-labelledby="spreadsheet">
   <h2 id="spreadsheet">Open a GPX-derived CSV without losing its meaning</h2>
-  <p>Start with the <a href="/samples/synthetic-format-trip.csv" download>five-row synthetic CSV</a> above, or open its <a href="/samples/synthetic-format-trip.gpx" download>source GPX</a> in the <a href="/tools/gpx-viewer/">local viewer</a> and choose <strong>Download points as CSV</strong>. This is a point table for inspection, not a Whereday restore file.</p>
+  <p>Start with the <a href="/samples/synthetic-format-trip.csv" download>five-row synthetic CSV</a> above, or open its <a href="/samples/synthetic-format-trip.gpx" download>source GPX</a> in the <a href="/tools/gpx-viewer/">local viewer</a> and choose <strong>Download points as CSV</strong>. This is a point table for inspection, not a Whereday restore file. To turn a spreadsheet of coordinates into GPX, or this CSV back into GPX, use the <a href="/tools/csv-to-gpx/">local CSV to GPX converter</a>. For a KML or KMZ to or from CSV, use the <a href="/tools/kml-to-csv/">KML to CSV converter</a>.</p>
   <ol>
     <li><strong>Import a copy with a preview.</strong> Select a comma delimiter and check that the header becomes nine columns, from <code>kind</code> through <code>original_time</code>. If everything appears in one column, fix the delimiter before editing any values.</li>
     <li><strong>Keep timestamps as text initially.</strong> Preserve both <code>time_utc</code> and <code>original_time</code> exactly. Automatic date conversion can hide the offset or change the display; make a separate column if you need spreadsheet date calculations.</li>
@@ -349,6 +351,7 @@ CSV:     latitude=0, longitude=10</code></pre>
   <h2 id="sources">Specifications behind the examples</h2>
   <p>Use the <a href="https://www.topografix.com/GPX/1/1/">GPX 1.1 schema documentation</a> for point and segment structure, the <a href="https://developers.google.com/kml/documentation/kmlreference#gxtrack">KML track reference</a> for timed tracks and interpolation, and <a href="https://www.rfc-editor.org/rfc/rfc7946">GeoJSON RFC 7946</a> for positions, geometry and properties. App support must be checked separately from the format’s capabilities.</p>
 </section>
+<section><h2>Open a GeoJSON file locally</h2><p>To see what is inside a GeoJSON file, or save its points and lines as GPX or KML, use the <a href="/tools/geojson-viewer/">local GeoJSON viewer</a>. Nothing is uploaded.</p></section>
 <section><h2>Convert an existing GPX locally</h2><p>The <a href="/tools/gpx-viewer/#geojson-output">GPX viewer now offers GeoJSON download</a>. Its custom properties differ from this article’s controlled comparison file: use the <a href="/blog/check-gpx-file/#geojson">worked converter tutorial</a> and exact generated example to check its field mapping. The converter keeps parts disconnected at invalid coordinates and dateline jumps, and preserves elevation in a property array rather than assuming a height reference for geometry.</p></section>
 
     </article>

@@ -7,7 +7,79 @@ iPhone location journals
 
 Practical tools for checking your own files before importing or converting them.
 
-By [Cody Bontecou](https://isolated.tech), Whereday’s developer · Reviewed October 30, 2026
+By [Cody Bontecou](https://isolated.tech), Whereday’s developer · Reviewed November 25, 2026
+
+## [Visited countries map](https://whereday.com/tools/visited-countries-map/)
+
+Turn a GPX, KML, GeoJSON, Google Timeline JSON or Country Days CSV file into a shaded world map with a count and a per-country list of first and last dates. Add or remove countries by hand, then save the map as SVG or PNG and the table as CSV.
+
+Borders and coastlines are simplified, so points near them are listed rather than guessed. Your files stay in your browser.
+
+## [Merge GPX files](https://whereday.com/tools/merge-gpx/)
+
+Combine several GPX files into one, such as a week of daily exports. Keep tracks separate, join them as segments or make one continuous line, drop exact duplicate points, and check the summary and preview before you download.
+
+Then [open the result in the GPX viewer](https://whereday.com/tools/gpx-viewer/). Your files stay in your browser.
+
+## [GPX editor](https://whereday.com/tools/gpx-editor/)
+
+Trim a recorded track, split it into one file per day or at gaps, hide a home or work zone, remove GPS spikes and reverse it. See what changed before you download. Your file stays in your browser.
+
+Need to join files first? [Merge GPX files](https://whereday.com/tools/merge-gpx/).
+
+## [CSV to GPX converter](https://whereday.com/tools/csv-to-gpx/)
+
+Turn a CSV of latitude and longitude, from a spreadsheet or a GPS logger, into a GPX track or waypoints, or turn a GPX file into CSV. Columns are detected for you, and times, skipped rows and segments are shown before you download. Your file stays in your browser.
+
+Then [check the GPX in the viewer](https://whereday.com/tools/gpx-viewer/).
+
+## [KML to CSV converter](https://whereday.com/tools/kml-to-csv/)
+
+Turn a KML or KMZ file into a CSV for Excel or Google Sheets, with one row per placemark or per vertex, or turn a CSV of coordinates into a KML or KMZ. A report shows what was read, written and skipped before you download. Your file stays in your browser.
+
+Then [look inside a KML file](https://whereday.com/tools/kml-viewer/) or [convert it to GPX](https://whereday.com/tools/kml-to-gpx/).
+
+## [KMZ to GPX and GPX to KMZ converter](https://whereday.com/tools/kmz-to-gpx/)
+
+Drop a KMZ to get a GPX 1.1 file, or a GPX to get a KMZ or KML. A report lists the KML file read, the images and extra files ignored and what was converted or skipped. Your file stays in your browser.
+
+Then [look inside the KMZ](https://whereday.com/tools/kml-viewer/) or [check the GPX](https://whereday.com/tools/gpx-viewer/).
+
+## [KML and KMZ viewer](https://whereday.com/tools/kml-viewer/)
+
+Open a KML or KMZ file and see its placemarks, lines, polygons and timed gx:Track points, plus a list of what the viewer skips. Your file stays in your browser.
+
+Then [convert it to GPX](https://whereday.com/tools/kml-to-gpx/) or [check a GPX file](https://whereday.com/tools/gpx-viewer/).
+
+## [GeoJSON viewer](https://whereday.com/tools/geojson-viewer/)
+
+Open a GeoJSON file and see feature counts by geometry type, per-feature times and a list of what was skipped. Save points and lines as GPX or KML, with the dropped fields named. Your file stays in your browser.
+
+Then [check a GPX file](https://whereday.com/tools/gpx-viewer/) or [open a KML file](https://whereday.com/tools/kml-viewer/).
+
+## [KML ⇄ GPX converter](https://whereday.com/tools/kml-to-gpx/)
+
+Convert KML to GPX or GPX to KML, including Google Earth `gx:Track` timestamps, with a report of what was kept and skipped before you download. Your file stays in your browser.
+
+Then [check the result in the GPX viewer](https://whereday.com/tools/gpx-viewer/).
+
+## [Days-in-country calculator](https://whereday.com/tools/country-days-calculator/)
+
+Count the days you spent in each country from a Whereday Country Days CSV or stays you type in. Check the Schengen 90/180 rule, any rolling window and calendar-year 183-day totals.
+
+Expand each count to see its dates. [See how Whereday records country days](https://whereday.com/blog/track-days-in-country-iphone/).
+
+## [Substantial presence test calculator](https://whereday.com/tools/substantial-presence-test-calculator/)
+
+Apply the IRS weighted three-year formula (31 days this year, 183 weighted days) to a Country Days CSV, US stays you type in or yearly counts. See the weight for each year, the total and which dates were counted. This is a count, not tax advice. Your file stays in your browser.
+
+Then [count days in other countries](https://whereday.com/tools/country-days-calculator/).
+
+## [US citizenship physical presence calculator](https://whereday.com/tools/naturalization-physical-presence-calculator/)
+
+List your trips abroad and check 913 days of physical presence on the 5-year path (or 18 months for spouses of US citizens), absences that risk continuous residence and the earliest N-400 filing date, with the working for each. This is a count, not legal advice. Your dates stay in your browser.
+
+Not a citizenship question? [Check the IRS tax test](https://whereday.com/tools/substantial-presence-test-calculator/).
 
 ## [GPX viewer and file inspector](https://whereday.com/tools/gpx-viewer/)
 

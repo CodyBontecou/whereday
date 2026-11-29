@@ -77,7 +77,7 @@ final class LocationManager: NSObject, ObservableObject {
     private var lastGeocodedLocation: CLLocation?
     private var pendingManualLocationRequest = false
 
-    // Sliding window of recently saved points for outlier detection
+    // Sliding window of recently saved points for out-and-back spike detection
     private var pointBeforeLast: LocationPoint?
     private var lastSavedPoint: LocationPoint?
 
@@ -143,6 +143,8 @@ final class LocationManager: NSObject, ObservableObject {
         super.init()
         if registersAsShared {
             Self.shared = self
+            // A new process never inherits coverage: the phone may have been off.
+            RecordingHandoffStore.shared.closePhoneCoverage()
             SharedRecordingControl.shared.apply = { [weak self] intent in
                 self?.applySharedRecordingIntent(intent) ?? false
             }
@@ -212,6 +214,14 @@ final class LocationManager: NSObject, ObservableObject {
             startTracking(reason: .relaunch)
         }
     }
+
+    /// Whether a paired Apple Watch may stand by (#173): recording here with
+    /// permission and access, so this iPhone collects the fixes itself.
+    var isRecordingForHandoff: Bool {
+        isTrackingEnabled && hasLocationPermission && StoreManager.shared.canTrack
+    }
+
+    var handoffSessionID: UUID? { activeRecordingSessionID }
 
     func setModelContext(_ context: ModelContext) {
         self.modelContext = context
@@ -325,6 +335,12 @@ final class LocationManager: NSObject, ObservableObject {
         locationManager.requestLocation()
     }
 
+    /// One fix for onboarding's first stamp. Updates `currentLocation` and records nothing.
+    func requestCurrentLocationFix() {
+        guard hasLocationPermission else { return }
+        locationManager.requestLocation()
+    }
+
     // MARK: - Tracking Control
 
     /// Why tracking started or stopped, for Diagnostics.
@@ -406,6 +422,7 @@ final class LocationManager: NSObject, ObservableObject {
             }
         }
         endActiveRecordingSession(at: endedAt)
+        if Self.shared === self { RecordingHandoffStore.shared.closePhoneCoverage() }
 
         isTrackingEnabled = false
         defaults.set(false, forKey: "isTrackingEnabled")
@@ -470,7 +487,8 @@ final class LocationManager: NSObject, ObservableObject {
             liveActivityManager.updateActivity(
                 location: nil,
                 locationName: currentLocationName,
-                remainingSeconds: liveActivityRemainingSeconds
+                remainingSeconds: liveActivityRemainingSeconds,
+                storedTravelMode: activeRecordingTravelMode
             )
         }
     }
@@ -660,12 +678,14 @@ final class LocationManager: NSObject, ObservableObject {
     }
 
     private func makeRecordingSession(startedAt: Date) -> RecordingSession {
-        RecordingSession(
+        let session = RecordingSession(
             startedAt: startedAt,
             distanceFilterMeters: distanceFilter,
             routeSamplingModeRawValue: routeSamplingMode.rawValue,
             routeSampleIntervalSeconds: routeSamplingMode.usesTimeInterval ? routeSampleInterval : nil
         )
+        session.applyDefaultTravelMode(TravelModePreference.stored(in: defaults))
+        return session
     }
 
     private func endActiveRecordingSession(at endedAt: Date) {
@@ -705,6 +725,29 @@ final class LocationManager: NSObject, ObservableObject {
         )
         descriptor.sortBy = [SortDescriptor(\.startedAt, order: .forward)]
         return try context.fetch(descriptor)
+    }
+
+    /// The mode stored on the recording in progress (picked by hand, or the default it started with).
+    /// Read on every Live Activity update, so it is fetched once per recording and kept until an
+    /// outing's mode is edited (`invalidateActiveRecordingTravelMode()`) or another recording starts.
+    var activeRecordingTravelMode: TravelMode? {
+        guard let context = modelContext, let activeRecordingSessionID else { return nil }
+        if let cached = cachedActiveRecordingTravelMode, cached.sessionID == activeRecordingSessionID {
+            return cached.mode
+        }
+        let mode = (try? recordingSession(withID: activeRecordingSessionID, in: context))?.storedTravelMode
+        cachedActiveRecordingTravelMode = (activeRecordingSessionID, mode)
+        activeRecordingTravelModeFetchCount += 1
+        return mode
+    }
+
+    private var cachedActiveRecordingTravelMode: (sessionID: UUID, mode: TravelMode?)?
+    /// Fetches behind `activeRecordingTravelMode`; for tests.
+    private(set) var activeRecordingTravelModeFetchCount = 0
+
+    /// Call after an outing's stored mode changes so the Live Activity picks it up.
+    func invalidateActiveRecordingTravelMode() {
+        cachedActiveRecordingTravelMode = nil
     }
 
     private func recordingSession(withID id: UUID, in context: ModelContext) throws -> RecordingSession? {
@@ -838,12 +881,15 @@ final class LocationManager: NSObject, ObservableObject {
             try context.save()
             reconcileOpenVisits()
             syncDataToWatch()
+            if Self.shared === self { RecapReminderScheduler.shared.noteDataChanged(.visit) }
 
             if let visitToGeocodeID,
                let visitToGeocode = try visit(withID: visitToGeocodeID, in: context),
                !visitToGeocode.geocodingCompleted {
                 Task {
                     await geocodeVisit(visitToGeocode)
+                    // The recap's place names may have changed.
+                    if Self.shared === self { RecapReminderScheduler.shared.noteDataChanged(.visit) }
                     if newArrivalAwaitingName {
                         // Logged once the place has a name, when Apple Maps found one.
                         let name = visitToGeocode.isDeleted ? nil : (visitToGeocode.normalizedCustomName ?? visitToGeocode.locationName)
@@ -1101,20 +1147,9 @@ final class LocationManager: NSObject, ObservableObject {
         var nextLastSavedPoint = lastSavedPoint
 
         for location in validLocations {
+            // Speed alone never flags a fix: a plane or train is real movement and its distance counts.
+            // Only the out-and-back spike below marks a GPS glitch.
             let point = LocationPoint(from: location)
-
-            // Flag obvious teleports: implied speed from the last saved point exceeds
-            // what a human moves (~40 m/s / ~90 mph). Cheap check, catches end-of-trail spikes.
-            if let last = nextLastSavedPoint {
-                let dt = point.timestamp.timeIntervalSince(last.timestamp)
-                if dt > 0 {
-                    let impliedSpeed = last.distance(to: point) / dt
-                    if impliedSpeed > 40 {
-                        point.isOutlier = true
-                    }
-                }
-            }
-
             context.insert(point)
 
             // Re-evaluate the previously saved point now that we have a point after it.
@@ -1141,6 +1176,7 @@ final class LocationManager: NSObject, ObservableObject {
             lastSavedLocationPoint = savedPoints.last
             lastSavedLocationPoints = savedPoints
             locationPointsSavedCount += savedPoints.count
+            if Self.shared === self { RecapReminderScheduler.shared.noteDataChanged(.points) }
             // Sync to watch widget (throttled by WidgetKit)
             syncDataToWatch()
             return savedPoints
@@ -1393,6 +1429,12 @@ extension LocationManager: CLLocationManagerDelegate {
                 )
             }
 
+            // This iPhone recorded these moments, whether or not the sampler keeps every fix.
+            if Self.shared === self, !recordable.isEmpty {
+                let store = RecordingHandoffStore.shared
+                recordable.map(\.timestamp).sorted().forEach(store.recordPhoneCoverage(at:))
+            }
+
             // Distance mode passes every fix through; time modes keep one per interval.
             let samples = routeSampler.process(recordable)
             if preciseFixRequestedAt != nil,
@@ -1410,7 +1452,8 @@ extension LocationManager: CLLocationManagerDelegate {
                 liveActivityManager.updateActivity(
                     location: location,
                     locationName: currentLocationName,
-                    remainingSeconds: liveActivityRemainingSeconds
+                    remainingSeconds: liveActivityRemainingSeconds,
+                    storedTravelMode: activeRecordingTravelMode
                 )
             }
         }

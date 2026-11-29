@@ -14,7 +14,7 @@ By [Cody Bontecou](https://isolated.tech), Whereday’s developer · Reviewed Oc
 
 In Whereday, open Timeline → Country Days to count local dates represented by your recorded visits, route points, and manual stays. Choose this year, the last 365 days, or all time, then open a country to review its dates. Viewing the counts and adding manual stays are free. From version 1.8, new users retain exports after tracking access expires; existing free users keep their previous export-unlock requirement.
 
-This guide covers Country Days in Whereday 1.7.16. It is a personal travel journal: its rules do not determine tax residency, immigration status, or how a visa counts a day.
+This guide covers Country Days in Whereday 1.7.16. It is a personal travel journal: its rules do not determine tax residency, immigration status, or how a visa counts a day. To apply the IRS 183-day weighted formula to an exported Country Days CSV, use the [substantial presence test calculator](https://whereday.com/tools/substantial-presence-test-calculator/); [the 183-day rule explained](https://whereday.com/blog/183-day-rule/) covers what counts as a day under each test. For a US citizenship application, the [citizenship physical presence calculator](https://whereday.com/tools/naturalization-physical-presence-calculator/) counts days present and long absences from trip dates.
 
 Build your country record
 - [Open your country totals](https://whereday.com/blog/track-days-in-country-iphone/#start)
@@ -75,6 +75,8 @@ Checked October 26, 2026 in an isolated Debug simulator rebuild of release sourc
 
 Use Add stay in Country Days. Choose the country and first and last dates, add an optional note, and save. Review the affected country’s dates afterwards. You can edit or delete a manual stay when you find a mistake.
 
+To reconstruct past trips first, see how to [find your travel history](https://whereday.com/blog/find-your-travel-history/) from official and personal records.
+
 A manual stay records your account of a trip; it does not create a GPS path. Keep tickets or other original records separately if you need them. Overlapping manual stays do not multiply the same country/date.
 
 ## 4. Identify countries in older locations
@@ -89,18 +91,22 @@ Analysis can identify a country for an existing coordinate. It cannot recover lo
 
 Use the export control in Country Days and save the CSV to a destination you choose. The file includes country codes, local dates, and recorded/manual source information. Viewing and editing your counts are free; writing the CSV follows the export access rules above. See [current pricing](https://whereday.com/#pricing).
 
-The CSV uses `country_code`, `local_date`, and `source`. Source is `recorded`, `manual`, or `recorded+manual`; the last value still represents one country/date. Compare your file with the [checked four-row example](https://whereday.com/blog/track-days-in-country-iphone/#checked-example) and inspect a known date and a travel day. A country-date CSV is a summary, not a backup of every visit, route point, or manual stay. Keep your underlying records using the [backup checklist](https://whereday.com/blog/back-up-iphone-location-history/).
+The CSV uses `country_code`, `local_date`, and `source`. Source is `recorded`, `manual`, or `recorded+manual`; the last value still represents one country/date. Compare your file with the [checked four-row example](https://whereday.com/blog/track-days-in-country-iphone/#checked-example) and inspect a known date and a travel day. A country-date CSV is a summary, not a backup of every visit, route point, or manual stay. Keep your underlying records using the [backup checklist](https://whereday.com/blog/back-up-iphone-location-history/). [Check your exported CSV with the days-in-country calculator](https://whereday.com/tools/country-days-calculator/): it counts the same dates in your browser and adds Schengen 90/180, rolling-window and calendar-year views.
 
 ## Remember the country.
 Keep the dates behind the count.
 
-Check your tracking access and review Country Days on your iPhone.
+Check your tracking access and review Country Days on your iPhone. Then [check your exported CSV with the days-in-country calculator](https://whereday.com/tools/country-days-calculator/), or [see the countries on a map](https://whereday.com/tools/visited-countries-map/).
 
 [Download free for iPhone](https://apps.apple.com/app/id6761960794)
 
 Reviewed October 26, 2026 against the source used for App Store 1.7.16 build 46, including CountryDaysView, CountryDayCalculator, and CountryDayResolver. The checked CSV is generated from invented inputs using the released calculator. It does not represent a physical travel test or verification of the geocoding service.
 
 ## Read next
+
+- [Counting for US citizenship?](https://whereday.com/tools/naturalization-physical-presence-calculator/)
+
+Physical presence, continuous residence and the earliest N-400 filing date.
 
 - [Record your next trip](https://whereday.com/blog/private-location-journal-iphone/)
 

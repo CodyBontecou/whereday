@@ -32,7 +32,9 @@ Start with the task, then verify the receiving app
 | GeoJSON | Mapping applications and geographic information systems (GIS) | Geometry type, longitude-first coordinate order, and the meaning of custom properties
 | CSV | Spreadsheets, filtering and row-based analysis | Column names, timezone, units and group identifiers; CSV does not define a universal route model
 
-A planned route may have coordinates without recording times. A recorded track can contain several segments. Neither a valid file nor a continuous line proves that every part of a real journey was captured.
+New to GPX? [What a GPX file is](https://whereday.com/blog/what-is-a-gpx-file/), and how tracks, routes and waypoints differ.
+
+A planned route may have coordinates without recording times. A recorded track can contain several segments. Have several GPX files, such as one per day? [Merge them into one GPX](https://whereday.com/tools/merge-gpx/) and keep their segments separate. Neither a valid file nor a continuous line proves that every part of a real journey was captured.
 
 ## One invented trip, four downloadable files
 
@@ -80,9 +82,11 @@ The GPX uses two `trkseg` elements. The KML has two timed tracks and `gx:interpo
 
 A consumer that ignores the group column or merges the lines could draw an extra connection. Preserve the grouping and check the rendered result. A CSV row sequence alone is not a guarantee that a map will understand the break.
 
+Need to switch? [Convert KML ⇄ GPX in your browser](https://whereday.com/tools/kml-to-gpx/), with a report of what was kept and dropped, including gx:Track times. Just want to look inside a KML or KMZ? [Open it in the KML/KMZ viewer](https://whereday.com/tools/kml-viewer/).
+
 ## Open a GPX-derived CSV without losing its meaning
 
-Start with the [five-row synthetic CSV](https://whereday.com/samples/synthetic-format-trip.csv) above, or open its [source GPX](https://whereday.com/samples/synthetic-format-trip.gpx) in the [local viewer](https://whereday.com/tools/gpx-viewer/) and choose Download points as CSV. This is a point table for inspection, not a Whereday restore file.
+Start with the [five-row synthetic CSV](https://whereday.com/samples/synthetic-format-trip.csv) above, or open its [source GPX](https://whereday.com/samples/synthetic-format-trip.gpx) in the [local viewer](https://whereday.com/tools/gpx-viewer/) and choose Download points as CSV. This is a point table for inspection, not a Whereday restore file. To turn a spreadsheet of coordinates into GPX, or this CSV back into GPX, use the [local CSV to GPX converter](https://whereday.com/tools/csv-to-gpx/). For a KML or KMZ to or from CSV, use the [KML to CSV converter](https://whereday.com/tools/kml-to-csv/).
 
 - Import a copy with a preview. Select a comma delimiter and check that the header becomes nine columns, from `kind` through `original_time`. If everything appears in one column, fix the delimiter before editing any values.
 - Keep timestamps as text initially. Preserve both `time_utc` and `original_time` exactly. Automatic date conversion can hide the offset or change the display; make a separate column if you need spreadsheet date calculations.
@@ -125,6 +129,10 @@ New-user tracking access and native file-writing access depend on your plan and 
 ## Specifications behind the examples
 
 Use the [GPX 1.1 schema documentation](https://www.topografix.com/GPX/1/1/) for point and segment structure, the [KML track reference](https://developers.google.com/kml/documentation/kmlreference#gxtrack) for timed tracks and interpolation, and [GeoJSON RFC 7946](https://www.rfc-editor.org/rfc/rfc7946) for positions, geometry and properties. App support must be checked separately from the format’s capabilities.
+
+## Open a GeoJSON file locally
+
+To see what is inside a GeoJSON file, or save its points and lines as GPX or KML, use the [local GeoJSON viewer](https://whereday.com/tools/geojson-viewer/). Nothing is uploaded.
 
 ## Convert an existing GPX locally
 

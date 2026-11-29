@@ -45,7 +45,7 @@ If you recorded in the Whereday Watch app, transfer the route to its companion i
 - On the phone, choose Points and GPX in Export, then select the recording’s dates. Review filters and Preview before saving. Points can include other recordings in that period; use the specific outing’s Export action when you need that outing alone.
 - Open the saved file in the [local GPX viewer](https://whereday.com/tools/gpx-viewer/). Compare its first and last point times, count, and shape with the phone copy. Keep pending Watch data while investigating missing points.
 
-The [Watch sync reference](https://whereday.com/docs/apple-watch/#checked-transfer) explains pending points and acknowledgements. Sync retries with the same record IDs are separate from importing a GPX file. Whereday does not import GPX.
+The [Watch sync reference](https://whereday.com/docs/apple-watch/#checked-transfer) explains pending points and acknowledgements. Sync retries with the same record IDs are separate from importing a GPX file. Whereday does not import GPX. For what Apple itself keeps from a Watch, see [Apple Watch location history](https://whereday.com/blog/apple-watch-location-history/).
 
 ### A readable GPX can still be incomplete
 
@@ -62,6 +62,8 @@ Checked October 30, 2026 with the native queue, phone receiver, and export code 
 
 ## 2. Choose Points and GPX
 
+Not sure what a GPX file holds? [What is a GPX file?](https://whereday.com/blog/what-is-a-gpx-file/)
+
 - Open Export and choose Points as the data type. These are the recorded GPS locations that make up a path.
 - Select GPX. If other formats are also selected, the export can produce additional files.
 - Choose the date range for your recording. Review any time-of-day, accuracy, and GPS-glitch filters that could exclude points.
@@ -77,6 +79,12 @@ Choose the data you actually need
 | Outings | The selected outing’s route points | A particular recorded trip
 
 A GPX export with only visits can be valid but show pins instead of a line. Pick Points or an outing if the path is the part you want to keep.
+
+Want the file on Google Maps? Follow [how to open a GPX file in Google Maps via My Maps](https://whereday.com/blog/gpx-to-google-maps/).
+
+Exporting a trip with One file per day turned on under Output? [Combine the daily GPX files into one trip file](https://whereday.com/tools/merge-gpx/#daily-exports) in your browser.
+
+Sharing the file? Your route probably starts and ends at home. [Hide your home zone](https://whereday.com/tools/gpx-editor/#hide-home) in your browser first.
 
 ![Example Whereday export interface with data types and file format choices](https://whereday.com/screenshots/export-480.webp)
 

@@ -48,7 +48,7 @@ PAGES = [
         "headline": "Choose how you keep your location history.",
         "description": "Compare Whereday with Google Timeline on iPhone: accounts, recording, backups, exports, and the limits of moving an existing archive.",
         "lede": "Understand the account, recording, backup, and export choices before changing the way you keep your own visits and routes.",
-        "content": '<section class="card"><h2><a href="/compare/google-maps-timeline/">Whereday and Google Timeline</a></h2><p>A comparison of recording controls, device storage, backup, export formats, and payment. Learn where each fits and why your existing Google archive needs to be kept separately.</p><a href="/compare/google-maps-timeline/">Read the Google Timeline comparison</a></section><section><h2>Moving an existing Google archive?</h2><p>Choose the <a href="/blog/import-google-timeline-iphone/">Google Timeline import walkthrough</a> if you already have a supported JSON file and want its visits and timed points in Whereday. Version 1.8 previews new records, approximate duplicates, and skipped entries before saving. Keep your original archive: importing selected records does not reproduce every Google activity or replace Google’s device-transfer backup.</p><p>For records already in Whereday, use the <a href="/blog/back-up-iphone-location-history/">backup and restore guide</a>. A GPX route for a viewer and a restorable journal copy are different outputs.</p></section><section><h2>New to recording your own history?</h2><p>Start with <a href="/blog/private-location-journal-iphone/">the private location journal guide</a>, or check <a href="/docs/export-import/">which files Whereday can export and restore</a>.</p></section>',
+        "content": '<section class="card"><h2><a href="/compare/location-history-apps-iphone/">Location history apps for iPhone</a></h2><p>Apple’s built-in features, Whereday, Arc Timeline 4, Google Maps Timeline, self-hosted Dawarich and family sharing apps, compared on routes, storage, exports and what you can see if you stop paying.</p><a href="/compare/location-history-apps-iphone/">Compare location history apps</a></section><section class="card"><h2><a href="/compare/travel-journal-apps-iphone/">Travel journal apps for iPhone</a></h2><p>Polarsteps, FindPenguins, Journi, Day One, Apple Journal and Whereday, compared on automatic recording, where the journal lives, export formats and price.</p><a href="/compare/travel-journal-apps-iphone/">Compare travel journal apps</a></section><section class="card"><h2><a href="/compare/google-maps-timeline/">Whereday and Google Timeline</a></h2><p>A comparison of recording controls, device storage, backup, export formats, and payment. Learn where each fits and why your existing Google archive needs to be kept separately.</p><a href="/compare/google-maps-timeline/">Read the Google Timeline comparison</a></section><section><h2>Moving an existing Google archive?</h2><p>Choose the <a href="/blog/import-google-timeline-iphone/">Google Timeline import walkthrough</a> if you already have a supported JSON file and want its visits and timed points in Whereday. Version 1.8 previews new records, approximate duplicates, and skipped entries before saving. Keep your original archive: importing selected records does not reproduce every Google activity or replace Google’s device-transfer backup.</p><p>For records already in Whereday, use the <a href="/blog/back-up-iphone-location-history/">backup and restore guide</a>. A GPX route for a viewer and a restorable journal copy are different outputs.</p></section><section><h2>New to recording your own history?</h2><p>Start with <a href="/blog/private-location-journal-iphone/">the private location journal guide</a>, or check <a href="/docs/export-import/">which files Whereday can export and restore</a>.</p></section>',
     },
     {
         "path": "/compare/google-maps-timeline/",
@@ -58,16 +58,20 @@ PAGES = [
         "lede": "Choose a location journal by the way you record, review, and keep a copy of your own history.",
         "source": "google-maps-timeline.html",
     },
+    {"path": "/blog/find-your-travel-history/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Find your travel history", "type": "BlogPosting", "title": "Find Your Travel History: Every Past Trip and Date — Whereday", "headline": "How to find your travel history, every past trip and date", "description": "Where to find past trips and dates: U.S. CBP I-94 travel history, a CBP records request, passports, email bookings and phone records, then merge them into one checked list.", "lede": "Official records and personal records each miss something. Combine them, check the dates, and keep the list going.", "published": "2026-11-22", "modified": "2026-11-22", "source": "find-your-travel-history.html"},
+    {"path": "/blog/gpx-to-google-maps/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Open a GPX file in Google Maps", "type": "BlogPosting", "title": "Open a GPX file in Google Maps (via My Maps) — Whereday", "headline": "How to open a GPX file in Google Maps, via My Maps", "description": "Google Maps has no open-GPX button. Import the file into Google My Maps on a computer, then view it in the Google Maps app on iPhone. Limits and fixes included.", "lede": "The documented route, the import limits, what the iPhone app can and cannot do, and what to check when it fails.", "published": "2026-11-22", "modified": "2026-11-22", "source": "gpx-to-google-maps.html"},
+    {"path": "/blog/what-is-a-gpx-file/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "What is a GPX file", "type": "BlogPosting", "title": "What Is a GPX File? How to Open One on iPhone — Whereday", "headline": "What is a GPX file, and how do you open one on iPhone?", "description": "A GPX file is a text file of GPS points. See what is inside, how tracks, routes and waypoints differ, and how to open one on iPhone, Mac or Windows.", "lede": "What GPX is, what it holds, which kind you have, and how to open it without uploading it.", "published": "2026-11-22", "modified": "2026-11-22", "source": "what-is-a-gpx-file.html"},
     {
         "path": "/blog/view-location-history-iphone/",
         "section": "Guides",
         "section_path": "/blog/",
         "breadcrumb": "View location history",
         "type": "BlogPosting",
-        "title": "How to See Your Location History on iPhone — Whereday",
-        "headline": "How to see your location history on iPhone",
-        "description": "Find iPhone location history in Apple Maps, Google Timeline or Whereday. Choose a download, check its dates and records, and keep the original before moving.",
-        "modified": "2026-11-05",
+        "title": "iPhone Location History: See Where You’ve Been — Whereday",
+        "headline": "iPhone location history: how to see where you’ve been",
+        "description": "See iPhone location history: open Maps → Places → Visited Places on iOS 26, or Google Timeline. Learn what each source shows and how to download it.",
+        "published": "2026-10-26",
+        "modified": "2026-11-24",
         "lede": "Find the app and date that hold your saved visits, distinguish iPhone location settings from recorded history, and check existing copies before changing your setup.",
         "source": "view-location-history-iphone.html",
     },
@@ -165,13 +169,37 @@ PAGES.append({
     "image": "/screenshots/google-import-preview-1-8.png",
     "image_alt": "Whereday 1.8 preview of an invented Google Timeline file",
 })
+PAGES.append({
+    "path": "/compare/location-history-apps-iphone/", "section": "Compare", "section_path": "/compare/",
+    "breadcrumb": "Location history apps", "type": "BlogPosting",
+    "title": "Location History Apps for iPhone Compared — Whereday",
+    "headline": "Location history apps for iPhone, compared",
+    "description": "Compare iPhone location history apps on routes, export formats and what you can see if you stop paying: Whereday, Arc Timeline 4, Google, Dawarich.",
+    "lede": "Choose an app to record your own history from now on, judged on the same criteria. Whereday publishes this page and is one of the apps compared.",
+    "published": "2026-11-20", "modified": "2026-11-20",
+    "source": "location-history-apps-iphone.html",
+    "image": "/screenshots/map-home.png",
+    "image_alt": "Whereday’s map home with today’s route coloured by place, using an invented journal",
+})
+PAGES.append({
+    "path": "/compare/travel-journal-apps-iphone/", "section": "Compare", "section_path": "/compare/",
+    "breadcrumb": "Travel journal apps", "type": "BlogPosting",
+    "title": "Travel Journal Apps for iPhone Compared — Whereday",
+    "headline": "Travel journal apps for iPhone, compared",
+    "description": "Compare travel journal apps for iPhone on recording, storage, exports and price: Polarsteps, FindPenguins, Journi, Day One, Apple Journal and Whereday.",
+    "lede": "Choose a travel journal by the questions that matter: does it record for you, where does it live, can you export it, and what does it cost. Whereday publishes this page and is one of the apps compared.",
+    "published": "2026-11-24", "modified": "2026-11-24",
+    "source": "travel-journal-apps-iphone.html",
+    "image": "/screenshots/map-home.png",
+    "image_alt": "Whereday’s map home with today’s route coloured by place, using an invented journal",
+})
 DRAFTS = []
 
 
 
 # Keep next steps specific to the task on each page.
 PAGES.extend([
-    {"path": "/tools/", "section": "Tools", "section_path": "/tools/", "title": "Free Location File Tools — Whereday", "headline": "Make sense of your location files", "description": "Inspect GPX routes and Google Timeline JSON locally with free browser tools. Check coordinates, timestamps and known structures without uploading your files.", "lede": "Practical tools for checking your own files before importing or converting them.", "modified": "2026-10-30", "content": '<section class="card"><h2><a href="/tools/gpx-viewer/">GPX viewer and file inspector</a></h2><p>Plot tracks and routes, check timestamps and invalid coordinates, and save CSV or GeoJSON with documented field limits. Your chosen file stays in your browser.</p><p><a href="/blog/check-gpx-file/">Follow the worked inspection tutorial</a> with an invented five-point example.</p><p>Have a different file type? <a href="/blog/gpx-kml-geojson-location-history/">Compare GPX, KML, GeoJSON and CSV</a> before choosing a destination. The current viewer accepts GPX; renaming a file does not convert it.</p></section><section class="card"><h2><a href="/tools/google-timeline-inspector/">Google Timeline JSON inspector</a></h2><p>Identify supported raw, semantic and device Timeline structures. Check coordinates and times, inspect findings and try invented examples before opening your own archive.</p><p><a href="/blog/google-timeline-json-formats/">Learn which Timeline JSON file you have</a> and why browser counts can differ from a native import preview. Your selected file stays in the tool page.</p></section>'},
+    {"path": "/tools/", "section": "Tools", "section_path": "/tools/", "title": "Free Location File Tools — Whereday", "headline": "Make sense of your location files", "description": "Free browser tools for your location files: map visited countries, convert KML and GPX, view KML, KMZ and GeoJSON, merge, edit or inspect GPX, convert CSV to GPX and back, convert KML or KMZ to CSV and back, convert KMZ to GPX and back, check Google Timeline JSON, or count days in each country. Nothing is uploaded.", "lede": "Practical tools for checking your own files before importing or converting them.", "modified": "2026-11-25", "content": '<section class="card"><h2><a href="/tools/visited-countries-map/">Visited countries map</a></h2><p>Turn a GPX, KML, GeoJSON, Google Timeline JSON or Country Days CSV file into a shaded world map with a count and a per-country list of first and last dates. Add or remove countries by hand, then save the map as SVG or PNG and the table as CSV.</p><p>Borders and coastlines are simplified, so points near them are listed rather than guessed. Your files stay in your browser.</p></section><section class="card"><h2><a href="/tools/merge-gpx/">Merge GPX files</a></h2><p>Combine several GPX files into one, such as a week of daily exports. Keep tracks separate, join them as segments or make one continuous line, drop exact duplicate points, and check the summary and preview before you download.</p><p>Then <a href="/tools/gpx-viewer/">open the result in the GPX viewer</a>. Your files stay in your browser.</p></section><section class="card"><h2><a href="/tools/gpx-editor/">GPX editor</a></h2><p>Trim a recorded track, split it into one file per day or at gaps, hide a home or work zone, remove GPS spikes and reverse it. See what changed before you download. Your file stays in your browser.</p><p>Need to join files first? <a href="/tools/merge-gpx/">Merge GPX files</a>.</p></section><section class="card"><h2><a href="/tools/csv-to-gpx/">CSV to GPX converter</a></h2><p>Turn a CSV of latitude and longitude, from a spreadsheet or a GPS logger, into a GPX track or waypoints, or turn a GPX file into CSV. Columns are detected for you, and times, skipped rows and segments are shown before you download. Your file stays in your browser.</p><p>Then <a href="/tools/gpx-viewer/">check the GPX in the viewer</a>.</p></section><section class="card"><h2><a href="/tools/kml-to-csv/">KML to CSV converter</a></h2><p>Turn a KML or KMZ file into a CSV for Excel or Google Sheets, with one row per placemark or per vertex, or turn a CSV of coordinates into a KML or KMZ. A report shows what was read, written and skipped before you download. Your file stays in your browser.</p><p>Then <a href="/tools/kml-viewer/">look inside a KML file</a> or <a href="/tools/kml-to-gpx/">convert it to GPX</a>.</p></section><section class="card"><h2><a href="/tools/kmz-to-gpx/">KMZ to GPX and GPX to KMZ converter</a></h2><p>Drop a KMZ to get a GPX 1.1 file, or a GPX to get a KMZ or KML. A report lists the KML file read, the images and extra files ignored and what was converted or skipped. Your file stays in your browser.</p><p>Then <a href="/tools/kml-viewer/">look inside the KMZ</a> or <a href="/tools/gpx-viewer/">check the GPX</a>.</p></section><section class="card"><h2><a href="/tools/kml-viewer/">KML and KMZ viewer</a></h2><p>Open a KML or KMZ file and see its placemarks, lines, polygons and timed gx:Track points, plus a list of what the viewer skips. Your file stays in your browser.</p><p>Then <a href="/tools/kml-to-gpx/">convert it to GPX</a> or <a href="/tools/gpx-viewer/">check a GPX file</a>.</p></section><section class="card"><h2><a href="/tools/geojson-viewer/">GeoJSON viewer</a></h2><p>Open a GeoJSON file and see feature counts by geometry type, per-feature times and a list of what was skipped. Save points and lines as GPX or KML, with the dropped fields named. Your file stays in your browser.</p><p>Then <a href="/tools/gpx-viewer/">check a GPX file</a> or <a href="/tools/kml-viewer/">open a KML file</a>.</p></section><section class="card"><h2><a href="/tools/kml-to-gpx/">KML ⇄ GPX converter</a></h2><p>Convert KML to GPX or GPX to KML, including Google Earth <code>gx:Track</code> timestamps, with a report of what was kept and skipped before you download. Your file stays in your browser.</p><p>Then <a href="/tools/gpx-viewer/">check the result in the GPX viewer</a>.</p></section><section class="card"><h2><a href="/tools/country-days-calculator/">Days-in-country calculator</a></h2><p>Count the days you spent in each country from a Whereday Country Days CSV or stays you type in. Check the Schengen 90/180 rule, any rolling window and calendar-year 183-day totals.</p><p>Expand each count to see its dates. <a href="/blog/track-days-in-country-iphone/">See how Whereday records country days</a>.</p></section><section class="card"><h2><a href="/tools/substantial-presence-test-calculator/">Substantial presence test calculator</a></h2><p>Apply the IRS weighted three-year formula (31 days this year, 183 weighted days) to a Country Days CSV, US stays you type in or yearly counts. See the weight for each year, the total and which dates were counted. This is a count, not tax advice. Your file stays in your browser.</p><p>Then <a href="/tools/country-days-calculator/">count days in other countries</a>.</p></section><section class="card"><h2><a href="/tools/naturalization-physical-presence-calculator/">US citizenship physical presence calculator</a></h2><p>List your trips abroad and check 913 days of physical presence on the 5-year path (or 18 months for spouses of US citizens), absences that risk continuous residence and the earliest N-400 filing date, with the working for each. This is a count, not legal advice. Your dates stay in your browser.</p><p>Not a citizenship question? <a href="/tools/substantial-presence-test-calculator/">Check the IRS tax test</a>.</p></section><section class="card"><h2><a href="/tools/gpx-viewer/">GPX viewer and file inspector</a></h2><p>Plot tracks and routes, check timestamps and invalid coordinates, and save CSV or GeoJSON with documented field limits. Your chosen file stays in your browser.</p><p><a href="/blog/check-gpx-file/">Follow the worked inspection tutorial</a> with an invented five-point example.</p><p>Have a different file type? <a href="/blog/gpx-kml-geojson-location-history/">Compare GPX, KML, GeoJSON and CSV</a> before choosing a destination. The current viewer accepts GPX; renaming a file does not convert it.</p></section><section class="card"><h2><a href="/tools/google-timeline-inspector/">Google Timeline JSON inspector</a></h2><p>Identify supported raw, semantic and device Timeline structures. Check coordinates and times, inspect findings and try invented examples before opening your own archive.</p><p><a href="/blog/google-timeline-json-formats/">Learn which Timeline JSON file you have</a> and why browser counts can differ from a native import preview. Your selected file stays in the tool page.</p></section>'},
     {"path": "/tools/gpx-viewer/", "section": "Tools", "section_path": "/tools/", "breadcrumb": "GPX viewer", "title": "Free GPX Viewer and File Inspector — Whereday", "headline": "See your route. Understand your GPX.", "description": "View GPX files locally, check tracks and timestamps, and convert GPX to CSV or GeoJSON. Keep segments separate without uploading your location file.", "lede": "A free GPX viewer with clear file checks and a local route plot. Your file stays on your device.", "modified": "2026-10-30", "local_file_tool": True, "source": "gpx-viewer.html"},
     {"path": "/blog/check-gpx-file/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Check a GPX file", "type": "BlogPosting", "title": "Check a GPX File Before Importing It — Whereday", "headline": "Check your GPX before you import it", "description": "Inspect GPX points, segments and timestamps locally. Follow a five-point example, understand warnings, and check documented CSV and GeoJSON downloads.", "lede": "Start with a known example, check your file’s actual records, and keep the original before making changes.", "published": "2026-10-30", "modified": "2026-11-01", "source": "check-gpx-file.html"}
 ])
@@ -190,24 +218,470 @@ PAGES.extend([
     {"path": "/blog/google-timeline-json-formats/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Timeline JSON formats", "type": "BlogPosting", "title": "Which Google Timeline JSON File Do You Have? — Whereday", "headline": "Identify your Google Timeline JSON file", "description": "Identify raw, semantic and device Google Timeline JSON with worked examples. Check coordinates, times and unsupported records before importing.", "lede": "Look inside the export, compare a known example, and separate a format check from an app’s import preview.", "published": "2026-10-30", "modified": "2026-10-30", "source": "google-timeline-json-formats.html"}
 ])
 
+PAGES.append({
+    "path": "/tools/country-days-calculator/", "section": "Tools", "section_path": "/tools/", "breadcrumb": "Days in country",
+    "title": "Days in Country Calculator: Schengen 90/180 and 183 Days — Whereday",
+    "headline": "Count your days in each country",
+    "description": "Count days per country from a CSV or typed stays. Check the Schengen 90/180 rule and 183-day totals in your browser, with every date shown. Nothing is uploaded.",
+    "lede": "Count days per country, check Schengen 90/180, and see 183-day totals, all in your browser.",
+    "published": "2026-11-18", "modified": "2026-11-18", "local_file_tool": True, "source": "country-days-calculator.html",
+})
+
+PAGES.append({
+    "path": "/blog/apple-maps-history/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Apple Maps history",
+    "type": "BlogPosting",
+    "title": "Apple Maps history: see and clear what Maps remembers — Whereday",
+    "headline": "Apple Maps history: see and clear what Maps remembers",
+    "description": "Apple Maps keeps Recents and Visited Places, and Settings has Significant Locations. See where each lives, how to clear it, and why there is no timeline or export.",
+    "lede": "Recents, Visited Places and Significant Locations side by side, with Apple’s steps to view and delete each, and a way to keep a history you can export.",
+    "published": "2026-11-28", "modified": "2026-11-28",
+    "source": "apple-maps-history.html",
+    "image": "/screenshots/map-home.png",
+    "image_alt": "Whereday’s map home, with an invented day’s route coloured by place",
+})
+
+PAGES.append({
+    "path": "/blog/significant-locations-iphone/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Significant Locations",
+    "type": "BlogPosting",
+    "title": "Frequent Locations and Significant Locations on iPhone — Whereday",
+    "headline": "Frequent Locations, Significant Locations and Visited Places on iPhone",
+    "description": "Frequent Locations is the old name for Significant Locations. Find it in iOS 26, see why it shows little, and why neither it nor Visited Places exports.",
+    "lede": "Where each feature lives in iOS 26, why it often shows only a few places, how to clear or turn it off, and how to keep a history you can export from now on.",
+    "published": "2026-11-19", "modified": "2026-11-25",
+    "source": "significant-locations-iphone.html",
+    "image": "/screenshots/map-home.png",
+    "image_alt": "Whereday’s map home, with an invented day’s route coloured by place",
+})
+
+PAGES.append({
+    "path": "/blog/google-maps-timeline-iphone/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Google Maps Timeline",
+    "type": "BlogPosting",
+    "title": "Google Maps Timeline on iPhone: Find, Back Up, Export — Whereday",
+    "headline": "Google Maps Timeline on iPhone: where it is and how to keep it",
+    "description": "Find Google Maps Timeline on iPhone, see why it is empty, back it up, move it to a new phone and export a copy you control.",
+    "lede": "Where Timeline is on iPhone now, why it looks empty, and how to back it up, move it and export it.",
+    "published": "2026-11-22", "modified": "2026-11-22",
+    "source": "google-maps-timeline-iphone.html",
+    "image": "/screenshots/map-home.png",
+    "image_alt": "Whereday map of a day’s route",
+})
+
+PAGES.append({
+    "path": "/blog/iphone-photos-map/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Photos map on iPhone",
+    "type": "BlogPosting",
+    "title": "See Your Photos on a Map on iPhone — Whereday",
+    "headline": "See your photos on a map on iPhone",
+    "description": "See where a photo was taken, view all photos on a map, fix photos missing from it, and place photos with no GPS using Whereday.",
+    "lede": "How to see one photo’s location and all your photos on a map, why some are missing, and how to place photos that have no GPS.",
+    "published": "2026-11-22", "modified": "2026-11-22",
+    "source": "iphone-photos-map.html",
+    "image": "/screenshots/map-layers.png",
+    "image_alt": "Whereday’s Layers sheet showing the Photos row, off by default",
+})
+
+PAGES.append({
+    "path": "/blog/find-my-location-history/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Find My history",
+    "type": "BlogPosting",
+    "title": "Does Find My Show Location History on iPhone? — Whereday",
+    "headline": "Does Find My show location history?",
+    "description": "No. Find My shows only a current or last known location. See what Find My, iCloud.com and Send Last Location keep, and how to keep your own history.",
+    "lede": "What Find My, iCloud.com and Send Last Location actually keep, what you can see when a phone is lost, how consent works, and how to keep a history of your own from now on.",
+    "published": "2026-11-19", "modified": "2026-11-19",
+    "source": "find-my-location-history.html",
+    "image": "/screenshots/map-home.png",
+    "image_alt": "Whereday’s map home, with an invented day’s route coloured by place",
+})
+
+PAGES.append({
+    "path": "/blog/183-day-rule/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "183-day rule",
+    "type": "BlogPosting",
+    "title": "The 183-Day Rule: What Counts as a Day — Whereday",
+    "headline": "The 183-day rule: what counts as a day and how to count yours",
+    "description": "“183 days” is several different tests, not one rule. Compare the US, UK and treaty tests, see what counts as a day and count an invented trip three ways.",
+    "lede": "The calendar-year count, the US substantial presence test, the UK Statutory Residence Test and the treaty rule each count days differently. See what counts, then keep a dated record you can check.",
+    "published": "2026-11-28", "modified": "2026-11-28",
+    "image": "/screenshots/country-days.webp",
+    "image_alt": "Country Days on iPhone, with period filters, country analysis, and Add stay controls",
+    "source": "183-day-rule.html",
+})
+
+PAGES.append({
+    "path": "/blog/life360-location-history/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Life360 history",
+    "type": "BlogPosting",
+    "title": "Life360 Location History: How Far Back It Goes — Whereday",
+    "headline": "Life360 location history: how far back it goes",
+    "description": "Life360 shows 2 days on Free, 7 on Silver and 30 on Gold and Platinum. See why history has gaps and how to keep your own longer record.",
+    "lede": "How many days of history Life360 shows on each plan, why you may see gaps or only 2 days, what it documents about exports, and how to keep a longer record of your own days.",
+    "published": "2026-11-27", "modified": "2026-11-27",
+    "source": "life360-location-history.html",
+})
+
+PAGES.append({
+    "path": "/blog/apple-watch-location-history/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Apple Watch location history",
+    "type": "BlogPosting",
+    "title": "Apple Watch Location History: What It Keeps and How to Log It — Whereday",
+    "headline": "Apple Watch location history: what it keeps and how to log it",
+    "description": "Does Apple Watch keep a location history? See where workout routes, Find My and your iPhone store Watch location data, and how to keep your own log.",
+    "lede": "Where each kind of Apple Watch location data lives, how to see a workout route, and how to record, sync and export your own continuous log.",
+    "published": "2026-11-26", "modified": "2026-11-26",
+    "source": "apple-watch-location-history.html",
+})
+
+PAGES.append({
+    "path": "/blog/iphone-location-history-by-date/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Location history by date",
+    "type": "BlogPosting",
+    "title": "See where you were on a specific date on iPhone — Whereday",
+    "headline": "See where you were on a specific date on iPhone",
+    "description": "Find where you were on a given date: Apple Maps Visited Places, Google Timeline, photos, workouts and receipts, and why changing the Date & Time won’t work.",
+    "lede": "Which iPhone sources can jump to a date, how to rebuild a day when none were on, and how to make the next date answerable.",
+    "published": "2026-11-22", "modified": "2026-11-22",
+    "source": "iphone-location-history-by-date.html",
+    "image": "/screenshots/map-home.png",
+    "image_alt": "Whereday’s map home, with an invented day’s route coloured by place",
+})
+
+PAGES.append({
+    "path": "/tools/visited-countries-map/", "section": "Tools", "section_path": "/tools/", "breadcrumb": "Visited countries map",
+    "title": "Visited Countries Map From Your Location File — Whereday",
+    "headline": "Map the countries you’ve visited from your own location file",
+    "description": "Turn a GPX, KML, GeoJSON or Google Timeline file into a shaded map of visited countries, with dates for each. Nothing is uploaded; it runs in your browser.",
+    "lede": "Drop in a file you already have. The map fills itself in from your points, and every country shows the dates behind it, so you can check each one.",
+    "published": "2026-11-20", "modified": "2026-11-20", "local_file_tool": True, "source": "visited-countries-map.html",
+})
+
+PAGES.append({
+    "path": "/tools/merge-gpx/", "section": "Tools", "section_path": "/tools/", "breadcrumb": "Merge GPX",
+    "title": "Merge GPX Files: Combine or Join Tracks Free, No Upload — Whereday",
+    "headline": "Merge, combine or join GPX files in your browser. Nothing is uploaded.",
+    "description": "Combine or join GPX files in your browser. Three merge modes, duplicates dropped, gaps checked before you download. Nothing is uploaded.",
+    "lede": "Join a recording split across days, devices or app restarts, a ride Strava split in two, or turn daily exports into one trip file. Choose what the merge does and check the result first.",
+    "published": "2026-11-19", "modified": "2026-11-27", "local_file_tool": True, "source": "merge-gpx.html",
+})
+
+PAGES.append({
+    "path": "/tools/gpx-editor/", "section": "Tools", "section_path": "/tools/", "breadcrumb": "GPX editor",
+    "title": "GPX Editor Online, Free and Private (Nothing Uploaded) — Whereday",
+    "headline": "Edit a GPX file in your browser: trim, split by day, hide home, reverse",
+    "description": "Free GPX editor that runs in your browser. Trim, split by day or gap, hide your home, remove GPS spikes and reverse a track. Nothing is uploaded; no account.",
+    "lede": "Clean up a recorded track before you share or archive it. Hide a home zone, split a long file by day, cut the ends and remove GPS spikes, then check what changed.",
+    "published": "2026-11-25", "modified": "2026-11-25", "local_file_tool": True, "source": "gpx-editor.html",
+})
+
+PAGES.append({
+    "path": "/tools/csv-to-gpx/", "section": "Tools", "section_path": "/tools/", "breadcrumb": "CSV to GPX",
+    "title": "CSV to GPX Converter (and GPX to CSV), Free and Private — Whereday",
+    "headline": "Convert CSV to GPX, or GPX to CSV, in your browser",
+    "description": "Free CSV to GPX converter that runs in your browser. Detects latitude, longitude and time columns, writes a track or waypoints, and converts GPX back to CSV. Nothing is uploaded.",
+    "lede": "Convert a CSV of coordinates to a GPX file, or a GPX file to CSV, in your browser. Nothing is uploaded.",
+    "published": "2026-11-25", "modified": "2026-11-25", "local_file_tool": True, "source": "csv-to-gpx.html",
+})
+
+PAGES.append({
+    "path": "/tools/kml-to-csv/", "section": "Tools", "section_path": "/tools/", "breadcrumb": "KML to CSV",
+    "title": "KML to CSV Converter (KMZ too, no upload) — Whereday",
+    "headline": "Convert KML or KMZ to CSV, and CSV to KML, in your browser",
+    "description": "Convert KML or KMZ to CSV for Excel or Google Sheets, or CSV to KML, in your browser. One row per placemark or per vertex, a report of what was skipped, and nothing is uploaded.",
+    "lede": "Drop a KML or KMZ to get a CSV for Excel or Google Sheets, or drop a CSV to get a KML. The file stays in your browser.",
+    "published": "2026-11-26", "modified": "2026-11-26", "local_file_tool": True, "source": "kml-to-csv.html",
+})
+
+PAGES.append({
+    "path": "/tools/kmz-to-gpx/", "section": "Tools", "section_path": "/tools/", "breadcrumb": "KMZ to GPX",
+    "title": "KMZ to GPX Converter (and GPX to KMZ), No Upload — Whereday",
+    "headline": "Convert KMZ to GPX, or GPX to KMZ, in your browser",
+    "description": "Convert KMZ to GPX or GPX to KMZ in your browser. See which file inside the KMZ was read and what was kept or dropped before you download. Nothing is uploaded.",
+    "lede": "Drop a KMZ, KML or GPX file. A report shows what was converted and what was left out, and the file never leaves this device.",
+    "published": "2026-11-27", "modified": "2026-11-27", "local_file_tool": True, "source": "kmz-to-gpx.html",
+})
+
+PAGES.append({
+    "path": "/tools/kml-to-gpx/", "section": "Tools", "section_path": "/tools/", "breadcrumb": "KML ⇄ GPX",
+    "title": "KML to GPX Converter (and GPX to KML), Free and Private — Whereday",
+    "headline": "Convert KML to GPX, or GPX to KML, in your browser",
+    "description": "Convert KML to GPX or GPX to KML in your browser. Keeps gx:Track times and elevation, reports what was skipped, and nothing is uploaded. Free, no account.",
+    "lede": "See what was kept and what was dropped before you download. Google Earth gx:Track timestamps become GPX times, and GPX times come back out as gx:Track.",
+    "published": "2026-11-22", "modified": "2026-11-27", "local_file_tool": True, "source": "kml-to-gpx.html",
+})
+
+PAGES.append({
+    "path": "/tools/kml-viewer/", "section": "Tools", "section_path": "/tools/", "breadcrumb": "KML viewer",
+    "title": "KML & KMZ Viewer, Free and Private (Nothing Uploaded) — Whereday",
+    "headline": "Open a KML or KMZ file in your browser",
+    "description": "Open a KML or KMZ file in your browser: see placemarks, paths and gx:Track times, and what was skipped. Works with KMZ. Nothing is uploaded. Free, no account.",
+    "lede": "See what is inside a KML or KMZ file without installing Google Earth or uploading it, including a plain list of what the viewer does not draw.",
+    "published": "2026-11-23", "modified": "2026-11-23", "local_file_tool": True, "source": "kml-viewer.html",
+})
+
+PAGES.append({
+    "path": "/tools/geojson-viewer/", "section": "Tools", "section_path": "/tools/", "breadcrumb": "GeoJSON viewer",
+    "title": "GeoJSON Viewer, Free and Private (Nothing Uploaded) — Whereday",
+    "headline": "Open a GeoJSON file in your browser",
+    "description": "View and check a GeoJSON file in your browser: feature counts, times and what was skipped, then export points and lines to GPX or KML. Nothing is uploaded. Free, no account.",
+    "lede": "See what is inside a GeoJSON file without uploading it, with an honest list of anything skipped, then save GPX or KML and see exactly what each export drops.",
+    "published": "2026-11-24", "modified": "2026-11-24", "local_file_tool": True, "source": "geojson-viewer.html",
+})
+
+PAGES.append({
+    "path": "/tools/substantial-presence-test-calculator/", "section": "Tools", "section_path": "/tools/", "breadcrumb": "Substantial presence test",
+    "title": "Substantial Presence Test Calculator (IRS 183-Day Rule) — Whereday",
+    "headline": "Substantial presence test calculator",
+    "description": "Work out the IRS substantial presence test from your dates: weighted days for three years, the 31-day check and what is left this year. Nothing is uploaded.",
+    "lede": "Count your US days, apply the IRS weights and see every step, in your browser. A count, not tax advice.",
+    "published": "2026-11-23", "modified": "2026-11-23", "local_file_tool": True, "source": "substantial-presence-test-calculator.html",
+})
+
+PAGES.append({
+    "path": "/tools/naturalization-physical-presence-calculator/", "section": "Tools", "section_path": "/tools/", "breadcrumb": "Citizenship physical presence",
+    "title": "US Citizenship Physical Presence Calculator (N-400) — Whereday",
+    "headline": "US citizenship physical presence calculator (N-400)",
+    "description": "Check 913 days of physical presence, continuous residence breaks and your earliest N-400 filing date from your trips abroad. Local-only: nothing is uploaded.",
+    "lede": "List your trips and see days present, absences that risk continuous residence and the 90-day early filing date, with the working. A count, not legal advice.",
+    "published": "2026-11-28", "modified": "2026-11-28", "local_file_tool": True, "source": "naturalization-physical-presence-calculator.html",
+})
+
 RELATED = {
+ '/tools/geojson-viewer/': [
+     ('/tools/gpx-viewer/', 'Check the GPX you saved',
+      'Open the exported GPX and compare points, segments and times.'),
+     ('/tools/kml-viewer/', 'Check the KML you saved',
+      'Open the exported KML and see its placemarks and tracks.'),
+     ('/blog/gpx-kml-geojson-location-history/', 'Choose between GPX, KML, GeoJSON and CSV',
+      'See what each format keeps, with the same invented trip.')],
+ '/tools/kml-viewer/': [
+     ('/tools/kml-to-gpx/', 'Convert this to GPX',
+      'Turn KML into GPX locally, keeping gx:Track times.'),
+     ('/tools/kmz-to-gpx/', 'Convert this KMZ to GPX',
+      'Unzip a KMZ in your browser and convert it, or turn a GPX into a KMZ.'),
+     ('/tools/gpx-viewer/', 'Check a GPX file',
+      'View a GPX route, points and timestamps without uploading it.'),
+     ('/blog/gpx-kml-geojson-location-history/', 'Choose between GPX, KML, GeoJSON and CSV',
+      'See what each format keeps, with the same invented trip.'),
+     ('/tools/geojson-viewer/', 'Open a GeoJSON file',
+      'View a GeoJSON file locally and save points and lines as GPX or KML.')],
+ '/tools/kml-to-csv/': [
+     ('/tools/kml-viewer/', 'Look inside a KML or KMZ first',
+      'See placemarks, lines, polygons and what the viewer skips, without uploading the file.'),
+     ('/tools/kml-to-gpx/', 'Convert KML to GPX',
+      'Keep gx:Track times and see what was dropped.'),
+     ('/tools/csv-to-gpx/', 'Convert a CSV to GPX',
+      'Turn a spreadsheet of coordinates into a GPX track or waypoints.'),
+     ('/blog/gpx-to-google-maps/', 'Put it on Google Maps',
+      'Import a GPX into My Maps on a computer, then view it on iPhone.')],
+ '/tools/csv-to-gpx/': [
+     ('/tools/gpx-viewer/', 'Check the converted GPX',
+      'Open it in the GPX viewer and compare points, segments and times.'),
+     ('/tools/gpx-editor/', 'Trim or split the result',
+      'Cut the ends, split by day or hide your home, without uploading it.'),
+     ('/tools/merge-gpx/', 'Merge several GPX files',
+      'Join converted files into one, without uploading them.'),
+     ('/blog/record-iphone-route-gpx/', 'Record your next route',
+      'Record in Whereday and export points as GPX.')],
+ '/tools/gpx-editor/': [
+     ('/tools/merge-gpx/', 'Merge several GPX files',
+      'Join daily or split files into one, without uploading them.'),
+     ('/tools/gpx-viewer/', 'Check the edited file',
+      'Open it in the GPX viewer and compare points, segments and times.'),
+     ('/tools/kml-to-gpx/', 'Convert KML to GPX or back',
+      'Keep gx:Track times and see what was dropped.'),
+     ('/blog/record-iphone-route-gpx/', 'Record your next route',
+      'Record in Whereday and export points as GPX.')],
+ '/tools/kmz-to-gpx/': [
+     ('/tools/kml-viewer/', 'Look inside the KMZ first',
+      'See placemarks, lines, polygons and what the viewer skips, without uploading the file.'),
+     ('/tools/kml-to-csv/', 'Convert KML or KMZ to CSV',
+      'Get one row per placemark or per vertex for Excel or Google Sheets.'),
+     ('/tools/gpx-viewer/', 'Check the GPX you saved',
+      'Open it in the GPX viewer and compare points, segments and times.'),
+     ('/blog/record-iphone-route-gpx/', 'Record your next route',
+      'Record in Whereday and export points as GPX.')],
+ '/tools/kml-to-gpx/': [
+     ('/tools/kmz-to-gpx/', 'Have a KMZ? Convert it to GPX',
+      'Unzip the KMZ in your browser and see which files were ignored.'),
+     ('/tools/gpx-viewer/', 'Check the converted GPX',
+      'Open it in the GPX viewer and compare points, segments and times.'),
+     ('/tools/merge-gpx/', 'Merge several converted files',
+      'Combine GPX files into one, without uploading them.'),
+     ('/blog/gpx-kml-geojson-location-history/', 'Choose between GPX, KML, GeoJSON and CSV',
+      'See what each format keeps, with the same invented trip.'),
+     ('/blog/gpx-to-google-maps/', 'Put it on Google Maps', 'Import the GPX into My Maps on a computer, then view it on iPhone.')],
+ '/blog/google-maps-timeline-iphone/': [
+     ('/blog/import-google-timeline-iphone/', 'Import a saved Google JSON', 'Preview visits and points before saving anything.'),
+     ('/tools/google-timeline-inspector/', 'Check what is inside your export', 'Inspect a Timeline JSON locally in your browser.'),
+     ('/compare/google-maps-timeline/', 'Compare Whereday and Google Timeline', 'Recording, storage, backup and export side by side.')],
+ '/blog/iphone-photos-map/': [
+     ('/docs/photos/', 'Read the photo feature reference',
+      'Matching order, the 15-minute window, privacy and controls.'),
+     ('/blog/view-location-history-iphone/', 'Looking for where you were?',
+      'Check Apple Maps, Google Timeline and Whereday.'),
+     ('/blog/missing-location-history-iphone/', 'Gaps on a day?',
+      'Photos can only be matched on days with records; check why records are missing.')],
+ '/tools/visited-countries-map/': [
+     ('/tools/country-days-calculator/', 'Count days instead of countries',
+      'Check Schengen 90/180, rolling windows and 183-day totals from a Country Days CSV.'),
+     ('/blog/track-days-in-country-iphone/', 'Record the countries automatically',
+      'See how Whereday records country days on your iPhone.'),
+     ('/tools/merge-gpx/', 'Merge several files first',
+      'Combine daily GPX files into one before you map them.')],
+ '/tools/merge-gpx/': [
+     ('/tools/kmz-to-gpx/', 'Have KMZ? Convert it to GPX first',
+      'Convert KMZ to GPX in your browser and see what was kept.'),
+     ('/tools/kml-to-gpx/', 'Have KML? Convert it to GPX first',
+      'Convert KML to GPX in your browser and see what was kept.'),
+     ('/tools/gpx-viewer/', 'Check the merged file',
+      'Open it in the GPX viewer and compare points, segments and times.'),
+     ('/blog/check-gpx-file/', 'Understand GPX warnings',
+      'Follow a worked example of gaps, missing times and segments.'),
+     ('/blog/record-iphone-route-gpx/', 'Record your next route',
+      'Record in Whereday and export points as GPX.'),
+     ('/tools/gpx-editor/', 'Cut or split the result',
+      'Trim, split by day or hide your home in the GPX editor.'),
+     ('/tools/csv-to-gpx/', 'Have a CSV of coordinates?',
+      'Convert it to GPX first, then merge it with other files.')],
+ '/tools/gpx-viewer/': [
+     ('/tools/kml-to-gpx/', 'Have a KML file? Convert it first',
+      'Convert KML to GPX locally, with a report of what was kept.'),
+     ('/tools/merge-gpx/', 'Have several files? Merge them first',
+      'Combine daily or split GPX files into one, without uploading them.'),
+     ('/blog/check-gpx-file/', 'Follow the worked GPX check',
+      'Expected counts and warnings for an invented five-point file.'),
+     ('/tools/geojson-viewer/', 'Open a GeoJSON file',
+      'View a GeoJSON file locally and save points and lines as GPX or KML.'),
+     ('/tools/gpx-editor/', 'Trim or split this file',
+      'Cut the ends, split by day or hide your home, without uploading it.'),
+     ('/tools/csv-to-gpx/', 'Have a CSV and need GPX?',
+      'Convert a CSV of coordinates to GPX, or a GPX to CSV, locally.')],
+ '/blog/find-your-travel-history/': [
+     ('/tools/naturalization-physical-presence-calculator/', 'Counting for US citizenship?',
+      'Turn a checked trip list into physical presence and continuous residence counts.'),
+     ('/blog/track-days-in-country-iphone/', 'Record the dates automatically',
+      'See how Whereday records country days and adds a missing stay.'),
+     ('/tools/country-days-calculator/', 'Count the days',
+      'Count days per country from a Country Days CSV.'),
+     ('/tools/visited-countries-map/', 'Map the countries',
+      'Turn a location file into a list of countries visited.')],
+ '/blog/gpx-to-google-maps/': [
+     ('/tools/gpx-viewer/', 'View it without uploading',
+      'See the route, point counts and dates locally in your browser.'),
+     ('/tools/merge-gpx/', 'Combine several files first',
+      'Merge daily GPX files into one trip file.'),
+     ('/blog/record-iphone-route-gpx/', 'Record and export your own route',
+      'Record in Whereday and export Points as GPX.')],
+ '/blog/what-is-a-gpx-file/': [
+     ('/tools/gpx-viewer/', 'Open your GPX file',
+      'See the route, point counts and dates locally in your browser.'),
+     ('/blog/check-gpx-file/', 'Check it before importing',
+      'Follow a worked example of warnings, gaps and segments.'),
+     ('/blog/record-iphone-route-gpx/', 'Record your own route',
+      'Record in Whereday and export Points as GPX.'),
+     ('/blog/view-location-history-iphone/', 'Find your iPhone location history',
+      'See where Apple Maps, Google Timeline and Whereday keep your visits.'),
+     ('/blog/gpx-to-google-maps/', 'Put it on Google Maps', 'Import the GPX into My Maps on a computer, then view it on iPhone.'),
+     ('/tools/csv-to-gpx/', 'Convert a CSV to GPX',
+      'Turn a spreadsheet of coordinates into a GPX track or waypoints, locally.')],
+ '/blog/check-gpx-file/': [
+     ('/tools/kml-to-gpx/', 'Convert KML to GPX or back',
+      'Keep gx:Track times and see what was dropped.'),
+     ('/tools/merge-gpx/', 'Merge several GPX files into one',
+      'Keep segments separate so viewers don’t draw lines across gaps.'),
+     ('/blog/gpx-kml-geojson-location-history/', 'Choose another file format',
+      'Compare GPX, KML, GeoJSON and CSV with the same invented trip.')],
+ '/blog/iphone-location-history-by-date/': [
+     ('/blog/apple-maps-history/', 'See and clear Apple Maps history', 'Recents, Visited Places and Significant Locations compared.'),
+     ('/blog/view-location-history-iphone/', 'Check every kind of iPhone history', 'Apple Maps, Google Timeline and Whereday, by source.'),
+     ('/blog/iphone-photos-map/', 'See your photos on a map', 'Use photos as dated evidence of where you were.'),
+     ('/docs/timeline-outings/', 'Review a day in Whereday', 'Date chips, Pick a day and outings.')],
+ '/blog/find-my-location-history/': [
+     ('/blog/apple-watch-location-history/', 'Using an Apple Watch?', 'See where workout routes, Find My and the iPhone keep Watch location data.'),
+     ('/blog/iphone-location-history-by-date/', 'Looking for one specific day?', 'Which sources can jump to a date, and how to rebuild a day without them.'),
+     ('/blog/significant-locations-iphone/', 'Check Significant Locations and Visited Places',
+      'See the two Apple features that do remember places, and why neither exports.'),
+     ('/blog/view-location-history-iphone/', 'Find any iPhone location history',
+      'Check Apple Maps, Google Timeline and Whereday, and choose the right download.')],
+ '/blog/183-day-rule/': [
+     ('/tools/substantial-presence-test-calculator/', 'Apply the US weighted test', 'Use a Country Days CSV or US stays you type in.'),
+     ('/tools/country-days-calculator/', 'Count calendar years and rolling windows', 'Check 183-day totals, any window and Schengen 90/180.'),
+     ('/blog/track-days-in-country-iphone/', 'See how Whereday counts days', 'Travel days, time zones, manual stays and the CSV.'),
+     ('/blog/find-your-travel-history/', 'Rebuild past trips', 'Find dates from official and personal records.')],
+ '/blog/life360-location-history/': [
+     ('/blog/find-my-location-history/', 'Looking in Find My instead?', 'Find My keeps no history, only a current or last known location.'),
+     ('/compare/location-history-apps-iphone/', 'Compare location history apps', 'Family sharing apps and personal journals, side by side.'),
+     ('/blog/iphone-location-history-by-date/', 'Looking for one specific day?', 'Which sources can jump to a date, and how to rebuild a day without them.')],
+ '/blog/apple-watch-location-history/': [
+     ('/docs/apple-watch/', 'Record on the Watch', 'Start, sync and check a Watch recording.'),
+     ('/blog/record-iphone-route-gpx/', 'Export a route as GPX', 'Save and check a GPX file from the phone copy.'),
+     ('/blog/find-my-location-history/', 'Looking in Find My instead?', 'Find My keeps no history, only a current or last known location.')],
  '/blog/import-google-timeline-iphone/': [
      ('/blog/back-up-iphone-location-history/', 'Keep a restorable Whereday copy', 'Choose supported visit and point exports after checking the import.'),
      ('/compare/google-maps-timeline/', 'Compare recording workflows', 'Review access, backups, privacy, and portability before switching.')],
  '/integrations/dawarich/': [('/docs/webhooks/', 'Review send modes and queue limits', 'Check realtime, batching, retries, and manual-send behavior.'), ('/blog/back-up-iphone-location-history/', 'Keep a separate backup', 'A receiver copy is different from a restorable Whereday journal.')],
+ '/tools/naturalization-physical-presence-calculator/': [
+     ('/tools/substantial-presence-test-calculator/', 'Asking about US tax instead?',
+      'The IRS substantial presence test is a different 183-day weighted rule.'),
+     ('/tools/country-days-calculator/', 'Count days in other countries',
+      'Check Schengen 90/180, any rolling window and calendar-year totals.'),
+     ('/blog/find-your-travel-history/', 'Find the dates for your trips',
+      'Get your I-94 travel history and check it against other records.'),
+     ('/blog/track-days-in-country-iphone/', 'Record the dates automatically',
+      'See how Whereday records country days instead of rebuilding them later.')],
+ '/tools/substantial-presence-test-calculator/': [
+     ('/tools/country-days-calculator/', 'Count days in other countries',
+      'Check Schengen 90/180, any rolling window and calendar-year totals.'),
+     ('/blog/find-your-travel-history/', 'Check your dates against official records',
+      'Find past trips to fill gaps before you rely on a count.'),
+     ('/blog/track-days-in-country-iphone/', 'Record the dates automatically',
+      'See how Whereday records country days and exports the CSV.'),
+     ('/tools/naturalization-physical-presence-calculator/', 'Counting for US citizenship?',
+      'Physical presence, continuous residence and the earliest N-400 filing date.')],
+ '/tools/country-days-calculator/': [
+     ('/tools/substantial-presence-test-calculator/', 'Apply the US substantial presence test',
+      'Use the same CSV with the IRS weighted three-year formula.'),
+     ('/tools/visited-countries-map/', 'Map the countries instead of counting days',
+      'Shade the countries in a location file and see the dates behind each one.'),
+     ('/blog/track-days-in-country-iphone/', 'Record the dates automatically',
+      'See how Whereday records country days, adds a missing stay and analyses older records.'),
+     ('/blog/183-day-rule/', 'Which 183-day rule do you mean?', 'What counts as a day under the US, UK and treaty tests, with a worked count.'),
+     ('/blog/back-up-iphone-location-history/', 'Keep the records behind the count',
+      'A country-date CSV is a summary, not a backup of your visits and points.')],
  '/blog/track-days-in-country-iphone/': [
+     ('/tools/naturalization-physical-presence-calculator/', 'Counting for US citizenship?',
+      'Physical presence, continuous residence and the earliest N-400 filing date.'),
      ('/blog/private-location-journal-iphone/', 'Record your next trip',
       'Start a local journal before you leave.'),
      ('/blog/back-up-iphone-location-history/', 'Keep the underlying records',
       'A country-date summary is not a complete backup.')],
- '/blog/view-location-history-iphone/': [('/blog/missing-location-history-iphone/',
+ '/blog/significant-locations-iphone/': [
+     ('/blog/apple-maps-history/', 'See and clear Apple Maps history', 'Recents, Visited Places and Significant Locations compared.'),
+     ('/blog/find-my-location-history/', 'Looking in Find My instead?',
+      'Find My keeps no history, only a current or last known location.'),
+     ('/blog/view-location-history-iphone/', 'Find any iPhone location history',
+      'Check Apple Maps, Google Timeline and Whereday, and choose the right download.'),
+     ('/blog/back-up-iphone-location-history/', 'Keep a copy of the history you record',
+      'Export visits and points as Whereday JSON and check the files.'),
+     ('/blog/iphone-photos-map/', 'See your photos on a map',
+      'Use the Photos map and place photos that have no GPS.')],
+ '/blog/view-location-history-iphone/': [('/blog/apple-maps-history/',
+                                          'See and clear Apple Maps history',
+                                          'Recents, Visited Places and Significant Locations compared.'),
+                                         ('/blog/apple-watch-location-history/',
+                                          'Check what an Apple Watch keeps',
+                                          'See where workout routes, Find My and the iPhone store '
+                                          'Watch location data.'),
+                                         ('/blog/significant-locations-iphone/',
+                                          'Understand Significant Locations and Visited Places',
+                                          'See where each Apple feature lives, why it shows '
+                                          'little, and why neither exports.'),
+                                         ('/blog/missing-location-history-iphone/',
                                           'Check missing Whereday records',
                                           'Diagnose recording gaps, hidden points, Watch '
                                           'transfers, and export filters.'),
                                          ('/blog/private-location-journal-iphone/',
                                           'Start a journal for future trips',
                                           'Set up recording before the next trip you want to '
-                                          'remember.')],
+                                          'remember.'),
+                                         ('/blog/iphone-photos-map/',
+                                          'See your photos on a map',
+                                          'Use the Photos map and place photos that have no '
+                                          'GPS.')],
  '/blog/record-iphone-route-gpx/': [('/blog/back-up-iphone-location-history/',
                                      'Keep a restorable copy',
                                      'GPX is a map file; retain supported visits and points '
@@ -216,7 +690,11 @@ RELATED = {
                                      'Investigate an incomplete route',
                                      'Check recording state and filters before repeating the '
                                      'export.')],
- '/blog/back-up-iphone-location-history/': [('/blog/iphone-location-journal-obsidian/',
+ '/blog/back-up-iphone-location-history/': [('/blog/significant-locations-iphone/',
+                                             'Why Apple’s location history can’t be backed up',
+                                             'Significant Locations and Visited Places have no '
+                                             'export; record your own from now on.'),
+                                            ('/blog/iphone-location-journal-obsidian/',
                                              'Make a readable Markdown note',
                                              'Copy a visit table into a desktop Obsidian vault.'),
                                             ('/docs/automatic-exports/',
@@ -246,6 +724,12 @@ RELATED = {
                                               'Review automatic export behavior',
                                               'Check what a scheduled run writes and which files '
                                               'it can replace.')],
+ '/compare/travel-journal-apps-iphone/': [
+     ('/blog/iphone-location-journal-obsidian/', 'Turn your visits into journal notes', 'Export Markdown and copy it into a vault you control.'),
+     ('/blog/record-iphone-route-gpx/', 'Record a route as GPX', 'Check recording access and preview the route before you export.')],
+ '/compare/location-history-apps-iphone/': [
+     ('/blog/view-location-history-iphone/', 'Find your existing history', 'Check Apple Maps, Google Timeline and Whereday before choosing an app.'),
+     ('/docs/export-import/', 'Check the export formats', 'See the files Whereday writes and the files it can import.')],
  '/compare/google-maps-timeline/': [('/blog/view-location-history-iphone/',
                                      'Find your existing records',
                                      'Check the service that recorded them before changing apps.'),
@@ -292,12 +776,15 @@ def render(page):
     # Preserve the site's existing production-host and analytics-gate behavior.
     home = (PUBLIC / "index.html").read_text()
     analytics = home[home.index("<!-- Cloudflare Web Analytics -->"):home.index("<!-- End Cloudflare Web Analytics -->") + len("<!-- End Cloudflare Web Analytics -->")]
+    local_head = ""
     if page.get("local_file_tool"):
         analytics = ""
+        local_head = ("<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'\">\n"
+                      "  <meta name=\"referrer\" content=\"no-referrer\">\n  ")
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  {local_head}<meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{escape(page["title"])}</title>
   <meta name="description" content="{escape(page["description"], quote=True)}">

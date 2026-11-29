@@ -79,6 +79,86 @@ Find existing Apple or Google records, check why a day is empty, and understand 
 
 [Find your recorded history](https://whereday.com/blog/view-location-history-iphone/)
 
+Guide
+
+### [Google Maps Timeline on iPhone: where it is and how to keep it](https://whereday.com/blog/google-maps-timeline-iphone/)
+
+Find Timeline, see why it is empty, back it up, move it to a new iPhone and export a copy.
+
+[Read the Timeline guide](https://whereday.com/blog/google-maps-timeline-iphone/)
+
+Guide
+
+### [See where you were on a specific date on iPhone](https://whereday.com/blog/iphone-location-history-by-date/)
+
+Which iPhone sources can jump to a date, and how to rebuild a day from photos, workouts and receipts.
+
+[Read the by-date guide](https://whereday.com/blog/iphone-location-history-by-date/)
+
+Guide
+
+### [Open a GPX File in Google Maps (via My Maps)](https://whereday.com/blog/gpx-to-google-maps/)
+
+Google Maps has no open-GPX button. Import into My Maps on a computer, then view it on iPhone.
+
+[Read the Google Maps guide](https://whereday.com/blog/gpx-to-google-maps/)
+
+Guide
+
+### [Find Your Travel History: Every Past Trip and Date](https://whereday.com/blog/find-your-travel-history/)
+
+Combine CBP records, passports, email and phone history into one checked list of trips and dates.
+
+[Read the travel history guide](https://whereday.com/blog/find-your-travel-history/)
+
+Guide
+
+### [See Your Photos on a Map on iPhone](https://whereday.com/blog/iphone-photos-map/)
+
+Find the Photos map, fix photos missing from it, and place photos that have no GPS.
+
+[Read the photos map guide](https://whereday.com/blog/iphone-photos-map/)
+
+Apple Maps
+
+### [Apple Maps history: see and clear what Maps remembers](https://whereday.com/blog/apple-maps-history/)
+
+Recents, Visited Places and Significant Locations compared, with Apple’s steps to view and delete each.
+
+[Read the Apple Maps history guide](https://whereday.com/blog/apple-maps-history/)
+
+Apple location features
+
+### [Significant Locations and Visited Places on iPhone](https://whereday.com/blog/significant-locations-iphone/)
+
+Find both Apple features, check why they show only a few places, and learn why neither can be exported.
+
+[Read the Apple location guide](https://whereday.com/blog/significant-locations-iphone/)
+
+Apple Watch
+
+### [Apple Watch Location History: What It Keeps and How to Log It](https://whereday.com/blog/apple-watch-location-history/)
+
+See where workout routes, Find My and your iPhone store Watch location data, and how to keep your own log.
+
+[Read the Apple Watch guide](https://whereday.com/blog/apple-watch-location-history/)
+
+Life360
+
+### [Life360 location history: how far back it goes](https://whereday.com/blog/life360-location-history/)
+
+2 days on Free, 7 on Silver, 30 on Gold and Platinum. Why history has gaps, and how to keep your own longer record.
+
+[Read what Life360 keeps](https://whereday.com/blog/life360-location-history/)
+
+Find My
+
+### [Does Find My show location history?](https://whereday.com/blog/find-my-location-history/)
+
+No. See what Find My, iCloud.com and Send Last Location keep, how consent works, and how to keep your own history from now on.
+
+[Read what Find My keeps](https://whereday.com/blog/find-my-location-history/)
+
 Google Timeline migration
 
 ### [Import Google Timeline into Whereday](https://whereday.com/blog/import-google-timeline-iphone/)
@@ -139,6 +219,14 @@ Keep separate visit and point files. See the synthetic file-picker import, saved
 
 [Follow the backup checklist](https://whereday.com/blog/back-up-iphone-location-history/)
 
+Tax residency guide
+
+### [The 183-day rule: what counts as a day](https://whereday.com/blog/183-day-rule/)
+
+“183 days” is several different tests. Compare the US, UK and treaty counts and see one invented trip counted three ways.
+
+[Count your days](https://whereday.com/blog/183-day-rule/)
+
 Travel journal guide
 
 ### [Track days spent in each country](https://whereday.com/blog/track-days-in-country-iphone/)
@@ -165,7 +253,7 @@ Use a free travel journal template and a linked example vault, then inspect nati
 
 ## Check a location file before using it.
 
-[Open the free GPX viewer with CSV and GeoJSON downloads](https://whereday.com/tools/gpx-viewer/), or [follow the worked GPX inspection tutorial](https://whereday.com/blog/check-gpx-file/). Compare [GPX, KML, GeoJSON and CSV](https://whereday.com/blog/gpx-kml-geojson-location-history/) with downloadable versions of the same invented trip. Use an invented example before opening your own file. For Google exports, [identify your Timeline JSON structure](https://whereday.com/blog/google-timeline-json-formats/) with the [local JSON inspector](https://whereday.com/tools/google-timeline-inspector/).
+New to GPX? Read [what a GPX file is and how to open one on iPhone](https://whereday.com/blog/what-is-a-gpx-file/). [Open the free GPX viewer with CSV and GeoJSON downloads](https://whereday.com/tools/gpx-viewer/), or [follow the worked GPX inspection tutorial](https://whereday.com/blog/check-gpx-file/). Compare [GPX, KML, GeoJSON and CSV](https://whereday.com/blog/gpx-kml-geojson-location-history/) with downloadable versions of the same invented trip. Use an invented example before opening your own file. For Google exports, [identify your Timeline JSON structure](https://whereday.com/blog/google-timeline-json-formats/) with the [local JSON inspector](https://whereday.com/tools/google-timeline-inspector/). Count days per country from a Country Days CSV with the [days-in-country calculator](https://whereday.com/tools/country-days-calculator/), including the Schengen 90/180 check.
 
 § 02 Export and connect
 

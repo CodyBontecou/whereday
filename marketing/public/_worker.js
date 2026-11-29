@@ -1,21 +1,35 @@
 // The site builder replaces this token with the public-page Markdown manifest.
 const pages = {
   "/about": "/_markdown/about.md",
+  "/blog/183-day-rule/": "/_markdown/blog/183-day-rule/index.md",
+  "/blog/apple-maps-history/": "/_markdown/blog/apple-maps-history/index.md",
+  "/blog/apple-watch-location-history/": "/_markdown/blog/apple-watch-location-history/index.md",
   "/blog/back-up-iphone-location-history/": "/_markdown/blog/back-up-iphone-location-history/index.md",
   "/blog/check-gpx-file/": "/_markdown/blog/check-gpx-file/index.md",
+  "/blog/find-my-location-history/": "/_markdown/blog/find-my-location-history/index.md",
+  "/blog/find-your-travel-history/": "/_markdown/blog/find-your-travel-history/index.md",
+  "/blog/google-maps-timeline-iphone/": "/_markdown/blog/google-maps-timeline-iphone/index.md",
   "/blog/google-timeline-json-formats/": "/_markdown/blog/google-timeline-json-formats/index.md",
   "/blog/gpx-kml-geojson-location-history/": "/_markdown/blog/gpx-kml-geojson-location-history/index.md",
+  "/blog/gpx-to-google-maps/": "/_markdown/blog/gpx-to-google-maps/index.md",
   "/blog/import-google-timeline-iphone/": "/_markdown/blog/import-google-timeline-iphone/index.md",
   "/blog/": "/_markdown/blog/index.md",
+  "/blog/iphone-location-history-by-date/": "/_markdown/blog/iphone-location-history-by-date/index.md",
   "/blog/iphone-location-journal-obsidian/": "/_markdown/blog/iphone-location-journal-obsidian/index.md",
   "/blog/iphone-location-tracking-battery/": "/_markdown/blog/iphone-location-tracking-battery/index.md",
+  "/blog/iphone-photos-map/": "/_markdown/blog/iphone-photos-map/index.md",
+  "/blog/life360-location-history/": "/_markdown/blog/life360-location-history/index.md",
   "/blog/missing-location-history-iphone/": "/_markdown/blog/missing-location-history-iphone/index.md",
   "/blog/private-location-journal-iphone/": "/_markdown/blog/private-location-journal-iphone/index.md",
   "/blog/record-iphone-route-gpx/": "/_markdown/blog/record-iphone-route-gpx/index.md",
+  "/blog/significant-locations-iphone/": "/_markdown/blog/significant-locations-iphone/index.md",
   "/blog/track-days-in-country-iphone/": "/_markdown/blog/track-days-in-country-iphone/index.md",
   "/blog/view-location-history-iphone/": "/_markdown/blog/view-location-history-iphone/index.md",
+  "/blog/what-is-a-gpx-file/": "/_markdown/blog/what-is-a-gpx-file/index.md",
   "/compare/google-maps-timeline/": "/_markdown/compare/google-maps-timeline/index.md",
   "/compare/": "/_markdown/compare/index.md",
+  "/compare/location-history-apps-iphone/": "/_markdown/compare/location-history-apps-iphone/index.md",
+  "/compare/travel-journal-apps-iphone/": "/_markdown/compare/travel-journal-apps-iphone/index.md",
   "/contact": "/_markdown/contact.md",
   "/docs/apple-watch/": "/_markdown/docs/apple-watch/index.md",
   "/docs/automatic-exports/": "/_markdown/docs/automatic-exports/index.md",
@@ -34,9 +48,21 @@ const pages = {
   "/integrations/": "/_markdown/integrations/index.md",
   "/privacy": "/_markdown/privacy.md",
   "/terms": "/_markdown/terms.md",
+  "/tools/country-days-calculator/": "/_markdown/tools/country-days-calculator/index.md",
+  "/tools/csv-to-gpx/": "/_markdown/tools/csv-to-gpx/index.md",
+  "/tools/geojson-viewer/": "/_markdown/tools/geojson-viewer/index.md",
   "/tools/google-timeline-inspector/": "/_markdown/tools/google-timeline-inspector/index.md",
+  "/tools/gpx-editor/": "/_markdown/tools/gpx-editor/index.md",
   "/tools/gpx-viewer/": "/_markdown/tools/gpx-viewer/index.md",
   "/tools/": "/_markdown/tools/index.md",
+  "/tools/kml-to-csv/": "/_markdown/tools/kml-to-csv/index.md",
+  "/tools/kml-to-gpx/": "/_markdown/tools/kml-to-gpx/index.md",
+  "/tools/kml-viewer/": "/_markdown/tools/kml-viewer/index.md",
+  "/tools/kmz-to-gpx/": "/_markdown/tools/kmz-to-gpx/index.md",
+  "/tools/merge-gpx/": "/_markdown/tools/merge-gpx/index.md",
+  "/tools/naturalization-physical-presence-calculator/": "/_markdown/tools/naturalization-physical-presence-calculator/index.md",
+  "/tools/substantial-presence-test-calculator/": "/_markdown/tools/substantial-presence-test-calculator/index.md",
+  "/tools/visited-countries-map/": "/_markdown/tools/visited-countries-map/index.md",
   "/zh-hans/": "/_markdown/zh-hans/index.md"
 };
 
@@ -169,8 +195,8 @@ export default {
         response.headers.append('Link', `<${url.origin}${url.pathname}>; rel="alternate"; type="text/markdown"`);
       }
     }
-    if (['/tools/gpx-viewer', '/tools/gpx-viewer/', '/tools/gpx-viewer/index.html', '/tools/google-timeline-inspector', '/tools/google-timeline-inspector/', '/tools/google-timeline-inspector/index.html'].includes(url.pathname) && response.ok) {
-      response.headers.set('Content-Security-Policy', "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'; object-src 'none'");
+    if (['/tools/gpx-viewer', '/tools/gpx-viewer/', '/tools/gpx-viewer/index.html', '/tools/google-timeline-inspector', '/tools/google-timeline-inspector/', '/tools/google-timeline-inspector/index.html', '/tools/country-days-calculator', '/tools/country-days-calculator/', '/tools/country-days-calculator/index.html', '/tools/merge-gpx', '/tools/merge-gpx/', '/tools/merge-gpx/index.html'].includes(url.pathname) && response.ok) {
+      response.headers.set('Content-Security-Policy', "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'; object-src 'none'");
       response.headers.set('Referrer-Policy', 'no-referrer');
       response.headers.set('X-Content-Type-Options', 'nosniff');
       response.headers.set('Cache-Control', 'no-store, no-transform');

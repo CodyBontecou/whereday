@@ -247,6 +247,8 @@ BODIES["photos"] = """
 <li>Tap any marker for a quick view, or open it full-screen to swipe through the day's photos.</li>
 </ul>
 <p>If a photo disappears from your library (with full access), Whereday cleans up its record automatically.</p>
+
+<p>See also: <a href="/blog/iphone-photos-map/">See your photos on a map on iPhone</a>, including why photos go missing from Apple's Photos map.</p>
 """
 
 BODIES["export-import"] = """
@@ -287,7 +289,7 @@ BODIES["export-import"] = """
 
 <h2>Output layout</h2>
 <ul>
-<li><strong>Single file</strong> (default) or <strong>one file per day</strong> — handy for journals and incremental backups.</li>
+<li><strong>Single file</strong> (default) or <strong>one file per day</strong> — handy for journals and incremental backups. To combine daily GPX files into one trip file later, use the free <a href="/tools/merge-gpx/#daily-exports">GPX merge tool</a>.</li>
 <li>Exporting <em>outings</em> produces one file per outing automatically.</li>
 <li>Collisions are auto-suffixed so nothing overwrites.</li>
 </ul>
@@ -569,7 +571,7 @@ BODIES["apple-watch"] = """
 <p>No. It describes pending transfer data. It does not recreate unrecorded movement, establish the completeness of older phone history, or provide a separate archive. Verify the phone copy and retain supported exports for records you need to keep.</p>
 
 <h2>Keep a portable copy after syncing</h2>
-<p>Once the route is visible on the phone, follow <a href="/blog/record-iphone-route-gpx/">the GPX walkthrough</a> to open it in another route tool, or <a href="/blog/back-up-iphone-location-history/">back up supported visits and points</a> for later import. See <a href="/docs/timeline-outings/">Timeline and outings</a> for reviewing the transferred day.</p>
+<p>Once the route is visible on the phone, follow <a href="/blog/record-iphone-route-gpx/">the GPX walkthrough</a> to open it in another route tool, or <a href="/blog/back-up-iphone-location-history/">back up supported visits and points</a> for later import. See <a href="/docs/timeline-outings/">Timeline and outings</a> for reviewing the transferred day. To see what Apple itself keeps from a Watch, read <a href="/blog/apple-watch-location-history/">Apple Watch location history</a>.</p>
 <p>If a recorded day looks incomplete, follow the <a href="/blog/missing-location-history-iphone/">missing visits and route points checklist</a> before deleting records or retrying an import.</p>
 
 """

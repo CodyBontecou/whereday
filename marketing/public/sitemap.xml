@@ -13,12 +13,36 @@
     <lastmod>2026-10-30</lastmod>
   </url>
   <url>
+    <loc>https://whereday.com/blog/183-day-rule/</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://whereday.com/blog/apple-maps-history/</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://whereday.com/blog/apple-watch-location-history/</loc>
+    <lastmod>2026-11-26</lastmod>
+  </url>
+  <url>
     <loc>https://whereday.com/blog/back-up-iphone-location-history/</loc>
     <lastmod>2026-10-30</lastmod>
   </url>
   <url>
     <loc>https://whereday.com/blog/check-gpx-file/</loc>
     <lastmod>2026-11-01</lastmod>
+  </url>
+  <url>
+    <loc>https://whereday.com/blog/find-my-location-history/</loc>
+    <lastmod>2026-11-19</lastmod>
+  </url>
+  <url>
+    <loc>https://whereday.com/blog/find-your-travel-history/</loc>
+    <lastmod>2026-11-22</lastmod>
+  </url>
+  <url>
+    <loc>https://whereday.com/blog/google-maps-timeline-iphone/</loc>
+    <lastmod>2026-11-22</lastmod>
   </url>
   <url>
     <loc>https://whereday.com/blog/google-timeline-json-formats/</loc>
@@ -29,8 +53,16 @@
     <lastmod>2026-11-03</lastmod>
   </url>
   <url>
+    <loc>https://whereday.com/blog/gpx-to-google-maps/</loc>
+    <lastmod>2026-11-22</lastmod>
+  </url>
+  <url>
     <loc>https://whereday.com/blog/import-google-timeline-iphone/</loc>
     <lastmod>2026-10-30</lastmod>
+  </url>
+  <url>
+    <loc>https://whereday.com/blog/iphone-location-history-by-date/</loc>
+    <lastmod>2026-11-22</lastmod>
   </url>
   <url>
     <loc>https://whereday.com/blog/iphone-location-journal-obsidian/</loc>
@@ -39,6 +71,14 @@
   <url>
     <loc>https://whereday.com/blog/iphone-location-tracking-battery/</loc>
     <lastmod>2026-10-30</lastmod>
+  </url>
+  <url>
+    <loc>https://whereday.com/blog/iphone-photos-map/</loc>
+    <lastmod>2026-11-22</lastmod>
+  </url>
+  <url>
+    <loc>https://whereday.com/blog/life360-location-history/</loc>
+    <lastmod>2026-11-27</lastmod>
   </url>
   <url>
     <loc>https://whereday.com/blog/missing-location-history-iphone/</loc>
@@ -53,12 +93,20 @@
     <lastmod>2026-10-30</lastmod>
   </url>
   <url>
+    <loc>https://whereday.com/blog/significant-locations-iphone/</loc>
+    <lastmod>2026-11-25</lastmod>
+  </url>
+  <url>
     <loc>https://whereday.com/blog/track-days-in-country-iphone/</loc>
     <lastmod>2026-10-30</lastmod>
   </url>
   <url>
     <loc>https://whereday.com/blog/view-location-history-iphone/</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://whereday.com/blog/what-is-a-gpx-file/</loc>
+    <lastmod>2026-11-22</lastmod>
   </url>
   <url>
     <loc>https://whereday.com/compare/</loc>
@@ -67,6 +115,14 @@
   <url>
     <loc>https://whereday.com/compare/google-maps-timeline/</loc>
     <lastmod>2026-10-30</lastmod>
+  </url>
+  <url>
+    <loc>https://whereday.com/compare/location-history-apps-iphone/</loc>
+    <lastmod>2026-11-20</lastmod>
+  </url>
+  <url>
+    <loc>https://whereday.com/compare/travel-journal-apps-iphone/</loc>
+    <lastmod>2026-11-24</lastmod>
   </url>
   <url>
     <loc>https://whereday.com/contact</loc>
@@ -137,15 +193,63 @@
   </url>
   <url>
     <loc>https://whereday.com/tools/</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-25</lastmod>
+  </url>
+  <url>
+    <loc>https://whereday.com/tools/country-days-calculator/</loc>
+    <lastmod>2026-11-18</lastmod>
+  </url>
+  <url>
+    <loc>https://whereday.com/tools/csv-to-gpx/</loc>
+    <lastmod>2026-11-25</lastmod>
+  </url>
+  <url>
+    <loc>https://whereday.com/tools/geojson-viewer/</loc>
+    <lastmod>2026-11-24</lastmod>
   </url>
   <url>
     <loc>https://whereday.com/tools/google-timeline-inspector/</loc>
     <lastmod>2026-10-30</lastmod>
   </url>
   <url>
+    <loc>https://whereday.com/tools/gpx-editor/</loc>
+    <lastmod>2026-11-25</lastmod>
+  </url>
+  <url>
     <loc>https://whereday.com/tools/gpx-viewer/</loc>
     <lastmod>2026-10-30</lastmod>
+  </url>
+  <url>
+    <loc>https://whereday.com/tools/kml-to-csv/</loc>
+    <lastmod>2026-11-26</lastmod>
+  </url>
+  <url>
+    <loc>https://whereday.com/tools/kml-to-gpx/</loc>
+    <lastmod>2026-11-27</lastmod>
+  </url>
+  <url>
+    <loc>https://whereday.com/tools/kml-viewer/</loc>
+    <lastmod>2026-11-23</lastmod>
+  </url>
+  <url>
+    <loc>https://whereday.com/tools/kmz-to-gpx/</loc>
+    <lastmod>2026-11-27</lastmod>
+  </url>
+  <url>
+    <loc>https://whereday.com/tools/merge-gpx/</loc>
+    <lastmod>2026-11-27</lastmod>
+  </url>
+  <url>
+    <loc>https://whereday.com/tools/naturalization-physical-presence-calculator/</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://whereday.com/tools/substantial-presence-test-calculator/</loc>
+    <lastmod>2026-11-23</lastmod>
+  </url>
+  <url>
+    <loc>https://whereday.com/tools/visited-countries-map/</loc>
+    <lastmod>2026-11-20</lastmod>
   </url>
   <url>
     <loc>https://whereday.com/zh-hans/</loc>

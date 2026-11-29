@@ -56,6 +56,8 @@ If you want to try Whereday, record a short session and inspect it before relyin
 
 Google’s downloadable archive and its device-transfer backup serve different purposes. Keep the archive before changing your setup; check backup separately if you need history on another device.
 
+For where Timeline lives now and why it can look empty, see the [Google Maps Timeline on iPhone guide](https://whereday.com/blog/google-maps-timeline-iphone/).
+
 - In Google Maps on iPhone, open your profile picture or initial, then Settings → Location & Privacy → Export Timeline data.
 - Choose Save to Files, select a destination, and save `location-history.json`. Keep that original file separately.
 - For Google’s device-transfer backup, open Your Timeline → cloud icon and check Backup. Google says backup requires auto-delete to be off and changes can take a few days to appear.
@@ -85,6 +87,8 @@ Read the [privacy policy](https://whereday.com/privacy), [recording controls](ht
 ![Whereday’s map home: today’s route coloured by place, visit names, date range chips and the day card](https://whereday.com/screenshots/map-home-480.webp)
 
 Whereday opens on a map of the day. The screenshot is illustrative and uses an invented journal.
+
+Comparing more than two apps? See [location history apps for iPhone compared](https://whereday.com/compare/location-history-apps-iphone/).
 
 ## Record your next route.
 Keep a copy you can use.
