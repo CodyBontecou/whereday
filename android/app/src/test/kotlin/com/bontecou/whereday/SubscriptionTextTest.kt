@@ -78,4 +78,21 @@ class SubscriptionTextTest {
         assertFalse(eyebrowUsesCase("क्या रुकता है",rtl=false))
         assertFalse(eyebrowUsesCase("停止的功能",rtl=false))
     }
+
+    @Test fun theOpenPageClosesOnlyForASettledNoPlan() {
+        // Checking right after Android restores the page, pending payment and failed verification all pass, so the page stays.
+        for(status in listOf(SubscriptionStatus.unknown,SubscriptionStatus.pending,SubscriptionStatus.unverified,SubscriptionStatus.renewing,
+            SubscriptionStatus.ending,SubscriptionStatus.active,SubscriptionStatus.lifetime,SubscriptionStatus.lapsed))
+            assertFalse(status.name,SubscriptionText.pageCloses(summary(status),enforced=true))
+        assertTrue(SubscriptionText.pageCloses(summary(SubscriptionStatus.none),enforced=true))
+        assertTrue("a build without billing has no page",SubscriptionText.pageCloses(summary(SubscriptionStatus.unknown),enforced=false))
+    }
+
+    @Test fun passingStatesShowANoticeAndPlansShowThePage() {
+        assertEquals(R.string.export_access_checking,SubscriptionText.pageNotice(summary(SubscriptionStatus.unknown)))
+        assertEquals(R.string.billing_pending_payment,SubscriptionText.pageNotice(summary(SubscriptionStatus.pending)))
+        assertEquals(R.string.billing_verification_failed,SubscriptionText.pageNotice(summary(SubscriptionStatus.unverified)))
+        for(status in listOf(SubscriptionStatus.renewing,SubscriptionStatus.ending,SubscriptionStatus.active,SubscriptionStatus.lifetime,SubscriptionStatus.lapsed))
+            assertNull(status.name,SubscriptionText.pageNotice(summary(status)))
+    }
 }

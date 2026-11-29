@@ -26,7 +26,11 @@ class PurchaseController(private val context: Context,private val usage:()->Usag
     /** The plan whose Play sheet is open, so a completed free-week checkout can schedule its reminder. */
     private val checkoutPlan=java.util.concurrent.atomic.AtomicReference<StoreProduct?>()
     private val planMemory=PlanHistoryStore(context)
-    private val history=MutableStateFlow(planMemory.load())
+    // Loaded on IO at startup instead of during construction (which runs on the main thread). remember() loads it first
+    // under the same lock, so a write can never replace stored history with the empty default.
+    private val history=MutableStateFlow(PlanHistory())
+    private var historyLoaded=false
+    @Synchronized private fun loadHistory() {if(!historyLoaded) {history.value=planMemory.load();historyLoaded=true}}
     /** What this installation remembers about its plan: whether it ever had a subscription, and the base plan it bought. */
     val planHistory:StateFlow<PlanHistory> = history.asStateFlow()
     private val store=PlayPurchaseStore(context,configuration.productId,configuration.subscriptionId) { result ->
@@ -53,11 +57,13 @@ class PurchaseController(private val context: Context,private val usage:()->Usag
     val enforced:Boolean=state.value.enforced
 
     init {
+        scope.launch { loadHistory() }
         scope.launch { for(signal in refreshes) {session.refresh();reconcileReminder()} }
         // A lapse is only recognizable against a subscription this installation has verified before.
         scope.launch { session.state.collect { current -> remember {PlanRetention.observe(it,current,configuration.subscriptionId)} } }
     }
     @Synchronized private fun remember(change:(PlanHistory)->PlanHistory) {
+        loadHistory()
         val before=history.value
         val after=change(before)
         if(after!=before) {planMemory.save(after);history.value=after}

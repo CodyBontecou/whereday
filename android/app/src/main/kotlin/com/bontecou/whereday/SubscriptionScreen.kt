@@ -67,6 +67,10 @@ import com.bontecou.whereday.billing.SubscriptionSummary
             }}
             return@LazyColumn
         }
+        SubscriptionText.pageNotice(summary)?.let {notice->
+            item {SettingsNotice(card.padding(top=8.dp).testTag("subscription-notice"),warning=summary.status==SubscriptionStatus.unverified) {Text(stringResource(notice))}}
+            return@LazyColumn
+        }
         val text=SubscriptionText.page(summary) ?: return@LazyColumn
         item {Box(card.padding(top=8.dp)) {WdInkCard {Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(4.dp)) {
             Text(stringResource(text.kicker).uppercase(),style=WdType.caption2.copy(fontSize=10.sp,letterSpacing=0.12.em),color=wd.onInkCardMuted)

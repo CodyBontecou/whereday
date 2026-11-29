@@ -20,7 +20,8 @@ class SubscriptionPreviewActivity:ComponentActivity() {
         enableEdgeToEdge()
         val mode=intent.data?.getQueryParameter("state") ?: "offline-subscription"
         val state=when(mode) {"renewing"->"renewing-yearly";"ending"->"ending-yearly";else->mode}
-        val fixture=requireNotNull(SubscriptionPreview.fixture(state))
+        // "clear" has no fixture and an unknown name throws (the provider relies on that); the activity just closes.
+        val fixture=runCatching {SubscriptionPreview.fixture(state)}.getOrNull() ?: run {finish();return}
         val summary=PlanRetention.summary(fixture.billing,fixture.history,"whereday_individual")
         val dark=intent.data?.getQueryParameter("dark")=="true"
         setContent {

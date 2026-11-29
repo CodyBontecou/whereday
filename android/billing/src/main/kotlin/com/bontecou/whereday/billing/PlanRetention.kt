@@ -61,7 +61,9 @@ object PlanRetention {
             AccessState.checking,AccessState.unavailable -> SubscriptionSummary(SubscriptionStatus.unknown)
             AccessState.pending -> SubscriptionSummary(SubscriptionStatus.pending)
             AccessState.verificationRequired -> SubscriptionSummary(SubscriptionStatus.unverified)
-            AccessState.free -> SubscriptionSummary(if(history.hadSubscription) SubscriptionStatus.lapsed else SubscriptionStatus.none)
+            // The verifier rejecting a purchase Play still lists (refund, revocation) is not "Play now reports none".
+            AccessState.free -> SubscriptionSummary(if(history.hadSubscription && state.notice!=BillingNotice.notEligible) SubscriptionStatus.lapsed
+                else SubscriptionStatus.none)
         }
     }
 }

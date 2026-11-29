@@ -37,6 +37,17 @@ internal object SubscriptionText {
     fun cardOpensSubscription(summary:SubscriptionSummary)=summary.status in setOf(SubscriptionStatus.renewing,SubscriptionStatus.ending,
         SubscriptionStatus.lifetime,SubscriptionStatus.lapsed,SubscriptionStatus.active)
 
+    /** The open Subscription page closes only when there is definitely nothing to describe: no plan, or no Play billing. */
+    fun pageCloses(summary:SubscriptionSummary,enforced:Boolean)=!enforced || summary.status==SubscriptionStatus.none
+
+    /** A passing state shown on the open page instead of closing it. */
+    @StringRes fun pageNotice(summary:SubscriptionSummary):Int?=when(summary.status) {
+        SubscriptionStatus.unknown->R.string.export_access_checking
+        SubscriptionStatus.pending->R.string.billing_pending_payment
+        SubscriptionStatus.unverified->R.string.billing_verification_failed
+        else->null
+    }
+
     fun page(summary:SubscriptionSummary):SubscriptionPageText?=when(summary.status) {
         SubscriptionStatus.renewing->SubscriptionPageText(R.string.settings_plan_kicker,planTitle(summary.plan),R.string.subscription_body_renewing,
             planValue(summary.plan),R.string.subscription_status_renewing,true,R.string.subscription_footnote_renewing)

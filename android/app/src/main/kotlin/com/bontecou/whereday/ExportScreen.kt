@@ -220,7 +220,8 @@ private data class ExportPreviewResult(val request:ExportPreviewRequest,val text
                 val uriHandler=androidx.compose.ui.platform.LocalUriHandler.current
                 ExportAccessCard(presentation.billing,checkout,buy={plan->presentation.storeAction {buy(plan)}},restore={presentation.storeAction {restore()}},
                     manage=if(subscription.managesInPlay)
-                        {{presentation.storeAction {runCatching {uriHandler.openUri(graph.purchases.manageUri())}}}} else null)
+                        {{presentation.storeAction {runCatching {uriHandler.openUri(graph.purchases.manageUri())}}}} else null,
+                    offersCancel=subscription.offersCancel)
             }
             saved.failure?.let {ExportCallout(exportSettingsText(it),Modifier.exportInset().padding(top=12.dp),warning=true) {
                 WdButton(stringResource(if(saved.ready) R.string.export_settings_retry else R.string.export_settings_reset),{if(saved.ready) graph.exportSettings.retry() else graph.exportSettings.reset()})

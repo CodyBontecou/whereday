@@ -95,4 +95,11 @@ class PlanRetentionTest {
         assertEquals(SubscriptionStatus.lapsed,summary(BillingState(AccessState.free),history).status)
         assertEquals(SubscriptionStatus.renewing,summary(active(),PlanRetention.observe(history,active(),sub)).status)
     }
+
+    @Test fun aPurchaseTheVerifierRejectsIsNotReportedAsEnded() {
+        // Revoked or refunded: Play still lists the purchase, so "Your subscription ended" would be false.
+        val had=PlanHistory(hadSubscription=true)
+        assertEquals(SubscriptionStatus.none,summary(BillingState(AccessState.free,notice=BillingNotice.notEligible),had).status)
+        assertEquals(SubscriptionStatus.lapsed,summary(BillingState(AccessState.free,notice=BillingNotice.notFound),had).status)
+    }
 }

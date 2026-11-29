@@ -97,8 +97,9 @@ internal enum class SettingsDestination {listening,usage,support,countries,licen
         SettingsDestination.subscription->{
             val checkout by graph.purchases.checkoutInFlight.collectAsStateWithLifecycle()
             val activity=androidx.activity.compose.LocalActivity.current
-            // A plan that renews again, or a lapse that ends in a purchase, leaves nothing for this page to show.
-            if(!SubscriptionText.cardOpensSubscription(summary) && !plans) {LaunchedEffect(Unit) {destination=null};return}
+            // Only a settled "no plan" (or a build without billing) leaves the page. Checking, pending and unverified are
+            // passing states, for example right after Android restores this page, so the page shows them instead of closing.
+            if(SubscriptionText.pageCloses(summary,purchase.enforced) && !plans) {LaunchedEffect(Unit) {destination=null};return}
             SubscriptionScreen(summary,purchase.trialProduct!=null,graph.purchases.manageUri(),back,seePlans={plans=true},
                 openManagement={presentation.storeAction {runCatching {managementUriHandler.openUri(graph.purchases.manageUri())}}})
             if(plans) PaywallDialog(purchase,checkout,{plan->presentation.storeAction {if(activity!=null) graph.purchases.purchase(activity,plan,UsagePaywall.settings)}},
