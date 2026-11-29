@@ -15,6 +15,7 @@ import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.RemoveCircleOutline
+import androidx.compose.material.icons.outlined.Restore
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -46,13 +47,15 @@ import com.bontecou.whereday.billing.SubscriptionSummary
 /** Settings › Subscription: the plan, its status, and the only path to cancel, which goes through Before you go. */
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable internal fun SubscriptionScreen(summary:SubscriptionSummary,trialAvailable:Boolean,manageUri:String,back:()->Unit,seePlans:()->Unit,
-    openManagement:(()->Unit)?=null) {
+    openManagement:(()->Unit)?=null,restore:()->Unit={},restoreEnabled:Boolean=true) {
     val uriHandler=LocalUriHandler.current
     var leaving by rememberSaveable {mutableStateOf(false)}
     // Back on the page returns to Settings; the sheet handles its own dismissal first.
     BackHandler(enabled=!leaving,onBack=back)
     fun openPlay() {if(openManagement!=null) openManagement() else runCatching {uriHandler.openUri(manageUri)}}
     val card=Modifier.padding(horizontal=16.dp)
+    val restoreButton:@Composable ()->Unit={WdButton(stringResource(R.string.export_access_restore),restore,Modifier.testTag("subscription-restore"),
+        enabled=restoreEnabled,icon=Icons.Outlined.Restore)}
     LazyColumn(Modifier.fillMaxSize().background(wd.surface).semantics {testTagsAsResourceId=true}.testTag("subscription-screen"),contentPadding=PaddingValues(bottom=32.dp)) {
         item {SettingsBackHeader(stringResource(R.string.subscription_title),stringResource(R.string.subscription_back),back,backTag="subscription-back")}
         if(summary.status==SubscriptionStatus.lapsed) {
@@ -64,11 +67,14 @@ import com.bontecou.whereday.billing.SubscriptionSummary
             item {Column(card.padding(top=24.dp),verticalArrangement=Arrangement.spacedBy(10.dp)) {
                 WdButton(stringResource(R.string.subscription_ended_see_plans),seePlans,Modifier.testTag("subscription-see-plans"),emphasis=WdEmphasis.primary)
                 Text(stringResource(SubscriptionText.endedFootnote(trialAvailable)),Modifier.padding(horizontal=4.dp),style=MaterialTheme.typography.bodySmall,color=wd.textMuted)
+                // After the footnote, which describes See plans.
+                if(SubscriptionText.offersRestore(summary)) restoreButton()
             }}
             return@LazyColumn
         }
         SubscriptionText.pageNotice(summary)?.let {notice->
             item {SettingsNotice(card.padding(top=8.dp).testTag("subscription-notice"),warning=summary.status==SubscriptionStatus.unverified) {Text(stringResource(notice))}}
+            if(SubscriptionText.offersRestore(summary)) item {Column(card.padding(top=16.dp)) {restoreButton()}}
             return@LazyColumn
         }
         val text=SubscriptionText.page(summary) ?: return@LazyColumn

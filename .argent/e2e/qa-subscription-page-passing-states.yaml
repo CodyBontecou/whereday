@@ -1,8 +1,11 @@
-# Settings › Subscription on Android stays open through passing billing states (PR #113 review fix).
+# Settings › Subscription on Android stays open through passing billing states (PR #113 review fix), and offers
+# Restore purchases where asking Play again can help: unverified (its notice says to try it), pending, and a lapsed plan.
 # Before the fix the page closed itself whenever billing wasn't a known plan, so a subscriber whose app Android
 # killed while they were in Google Play (billing restarts as "checking") was dropped back on the Settings overview.
 # Opens the page on a renewing yearly plan, then switches billing to checking, unverified and pending: each keeps
-# the page open with its notice. Back to renewing restores the plan; a settled "no plan" closes the page.
+# the page open with its notice; unverified and pending also show Restore purchases, checking and renewing do not.
+# Back to renewing restores the plan; a lapsed plan shows the ended page with Restore purchases; a settled "no plan"
+# closes the page. The fixture blocks store actions, so Restore is checked for presence only, never tapped.
 # Prerequisites: the disposable QA package com.bontecou.whereday.mapqa (never the owner's com.bontecou.whereday),
 # built from a branch with the checking/pending/unverified fixture states, already onboarded (map home on launch),
 # English locale; an adb device reachable from this computer (ANDROID_SERIAL when several are attached).
@@ -44,19 +47,28 @@ steps:
   - await: { text: { in: { id: subscription-notice }, contains: Checking purchase status } }
   - assert: { visible: { id: subscription-screen } }
   - assert: { hidden: { id: subscription-manage-or-cancel } }
+  - assert: { hidden: { id: subscription-restore } }
   - echo: Switch billing to unverified (verification failed, no cached grant); expect the page to stay open with the
       could-not-be-verified notice.
   - script: { path: scripts/qa-subscription-unverified.mjs }
   - await: { text: { in: { id: subscription-notice }, contains: could not be verified } }
   - assert: { visible: { id: subscription-screen } }
+  - assert: { text: { in: { id: subscription-restore }, contains: Restore purchases } }
   - echo: Switch billing to pending payment; expect the page to stay open with the pending-in-Google-Play notice.
   - script: { path: scripts/qa-subscription-pending.mjs }
   - await: { text: { in: { id: subscription-notice }, contains: pending in Google Play } }
   - assert: { visible: { id: subscription-screen } }
+  - assert: { visible: { id: subscription-restore } }
   - echo: Switch billing back to renewing; expect the plan page again with Manage or cancel and no notice.
   - script: { path: scripts/qa-subscription-renewing-yearly.mjs }
   - await: { visible: { id: subscription-manage-or-cancel } }
   - assert: { hidden: { id: subscription-notice } }
+  - assert: { hidden: { id: subscription-restore } }
+  - echo: Switch billing to a lapsed plan; expect the ended page with See plans and Restore purchases.
+  - script: { path: scripts/qa-subscription-lapsed.mjs }
+  - await: { visible: { id: subscription-ended-title } }
+  - assert: { visible: { id: subscription-see-plans } }
+  - assert: { visible: { id: subscription-restore } }
   - echo: Switch billing to a settled no-plan state; expect the page to close itself and return to the Settings overview.
   - script: { path: scripts/qa-subscription-none.mjs }
   - await: { hidden: { id: subscription-screen } }
