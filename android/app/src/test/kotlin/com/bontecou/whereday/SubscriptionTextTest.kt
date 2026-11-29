@@ -95,4 +95,13 @@ class SubscriptionTextTest {
         for(status in listOf(SubscriptionStatus.renewing,SubscriptionStatus.ending,SubscriptionStatus.active,SubscriptionStatus.lifetime,SubscriptionStatus.lapsed))
             assertNull(status.name,SubscriptionText.pageNotice(summary(status)))
     }
+
+    @Test fun restoreIsOfferedWhereAskingPlayAgainCanChangeTheAnswer() {
+        // The unverified notice tells the user to try Restore purchases, so that page must offer it.
+        for(status in listOf(SubscriptionStatus.unverified,SubscriptionStatus.pending,SubscriptionStatus.lapsed))
+            assertTrue(status.name,SubscriptionText.offersRestore(summary(status)))
+        for(status in listOf(SubscriptionStatus.unknown,SubscriptionStatus.none,SubscriptionStatus.renewing,SubscriptionStatus.ending,
+            SubscriptionStatus.active,SubscriptionStatus.lifetime))
+            assertFalse(status.name,SubscriptionText.offersRestore(summary(status)))
+    }
 }

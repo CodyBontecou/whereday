@@ -6,7 +6,7 @@ import {existsSync} from "node:fs";
 import {homedir} from "node:os";
 import {join} from "node:path";
 
-const STATES = new Set(["renewing-yearly", "checking", "pending", "unverified", "none", "clear"]);
+const STATES = new Set(["renewing-yearly", "checking", "pending", "unverified", "lapsed", "none", "clear"]);
 const sdkAdb = join(process.env.ANDROID_HOME ?? join(homedir(), "Library/Android/sdk"), "platform-tools/adb");
 const adb = existsSync(sdkAdb) ? sdkAdb : "adb";
 

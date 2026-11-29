@@ -41,6 +41,13 @@ internal object SubscriptionText {
     fun pageCloses(summary:SubscriptionSummary,enforced:Boolean)=!enforced || summary.status==SubscriptionStatus.none
 
     /** A passing state shown on the open page instead of closing it. */
+    /**
+     * Restore purchases asks Play again for this account's purchases. The page offers it where that can change the answer:
+     * verification failed (its notice says to try it), a payment still pending, and a plan that ended (it may have been
+     * bought again on another device or account). Checking is already asking, and a known plan has nothing to restore.
+     */
+    fun offersRestore(summary:SubscriptionSummary)=summary.status in setOf(SubscriptionStatus.unverified,SubscriptionStatus.pending,SubscriptionStatus.lapsed)
+
     @StringRes fun pageNotice(summary:SubscriptionSummary):Int?=when(summary.status) {
         SubscriptionStatus.unknown->R.string.export_access_checking
         SubscriptionStatus.pending->R.string.billing_pending_payment

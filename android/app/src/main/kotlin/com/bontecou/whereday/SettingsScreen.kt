@@ -101,7 +101,8 @@ internal enum class SettingsDestination {listening,usage,support,countries,licen
             // passing states, for example right after Android restores this page, so the page shows them instead of closing.
             if(SubscriptionText.pageCloses(summary,purchase.enforced) && !plans) {LaunchedEffect(Unit) {destination=null};return}
             SubscriptionScreen(summary,purchase.trialProduct!=null,graph.purchases.manageUri(),back,seePlans={plans=true},
-                openManagement={presentation.storeAction {runCatching {managementUriHandler.openUri(graph.purchases.manageUri())}}})
+                openManagement={presentation.storeAction {runCatching {managementUriHandler.openUri(graph.purchases.manageUri())}}},
+                restore={presentation.storeAction {graph.purchases.restore(UsagePaywall.settings)}},restoreEnabled=!purchase.busy && !checkout)
             if(plans) PaywallDialog(purchase,checkout,{plan->presentation.storeAction {if(activity!=null) graph.purchases.purchase(activity,plan,UsagePaywall.settings)}},
                 {presentation.storeAction {graph.purchases.restore(UsagePaywall.settings)}},{plans=false})
             return
