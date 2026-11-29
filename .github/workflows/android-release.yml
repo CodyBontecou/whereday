@@ -85,7 +85,7 @@ jobs:
           "-Pwhereday.versionCode=$VERSION_CODE" "-Pwhereday.versionName=$VERSION_NAME"
           "-Pwhereday.purchaseVerifierUrl=$WHEREDAY_PURCHASE_VERIFIER_URL"
           "-Pwhereday.purchaseVerifierPublicKey=$WHEREDAY_PURCHASE_VERIFIER_PUBLIC_KEY"
-          "-Pwhereday.playCloudProjectNumber=$WHEREDAY_PLAY_CLOUD_PROJECT_NUMBER" --no-daemon
+          "-Pwhereday.playCloudProjectNumber=$WHEREDAY_PLAY_CLOUD_PROJECT_NUMBER" -Pwhereday.playReviewEnabled=true --no-daemon
       - name: Verify packaged release notices
         run: |
           python3 android/scripts/verify_runtime_notice_package.py android/app/build/outputs/bundle/release/app-release.aab android/app/build/generated/runtime-notices/release
