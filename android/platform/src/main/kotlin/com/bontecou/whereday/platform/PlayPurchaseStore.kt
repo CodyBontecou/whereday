@@ -2,6 +2,7 @@ package com.bontecou.whereday.platform
 
 import android.app.Activity
 import android.content.Context
+import android.util.Log
 import com.android.billingclient.api.*
 import com.bontecou.whereday.billing.*
 import kotlinx.coroutines.*
@@ -19,8 +20,12 @@ class PlayPurchaseStore(context:Context,private val lifetimeId:String,private va
     @Volatile private var connection:CompletableDeferred<Unit>?=null
     /** The offer token each plan launches with: a subscription base plan's eligible trial offer, or the Lifetime buy option. */
     @Volatile private var offers:Map<StorePlan,Pair<ProductDetails,String>> = emptyMap()
+    private val scope=CoroutineScope(SupervisorJob()+Dispatchers.IO)
+    private val acknowledger:PurchaseAcknowledger=PurchaseAcknowledger(setOf(lifetimeId,subscriptionId),::acknowledge) { Log.w(TAG,it) }
     private val client=BillingClient.newBuilder(context.applicationContext)
         .setListener { result,purchases ->
+            // Acknowledged here as soon as Play completes the checkout; snapshot() catches any this misses (a crash, a kill, a pending payment).
+            if(result.responseCode==BillingClient.BillingResponseCode.OK && !purchases.isNullOrEmpty()) scope.launch {acknowledger.acknowledge(purchases.map(::candidate))}
             val subscription=purchases?.firstOrNull { subscriptionId in it.products }
             events(CheckoutResult(result.responseCode,subscription?.let { Instant.ofEpochMilli(it.purchaseTime) },subscription?.let { sha256(it.purchaseToken.toByteArray()) }))
         }
@@ -50,6 +55,11 @@ class PlayPurchaseStore(context:Context,private val lifetimeId:String,private va
             }
         }
     } }
+    private suspend fun acknowledge(token:String):Boolean=withTimeoutOrNull(15_000) { suspendCancellableCoroutine<Boolean> { continuation ->
+        client.acknowledgePurchase(AcknowledgePurchaseParams.newBuilder().setPurchaseToken(token).build()) { result ->
+            if(continuation.isActive) continuation.resume(result.responseCode==BillingClient.BillingResponseCode.OK)
+        }
+    } } ?: false
     private suspend fun details(id:String,type:String)=withTimeoutOrNull(15_000) { suspendCancellableCoroutine<List<ProductDetails>> { continuation ->
         val params=QueryProductDetailsParams.newBuilder().setProductList(listOf(QueryProductDetailsParams.Product.newBuilder().setProductId(id).setProductType(type).build())).build()
         client.queryProductDetailsAsync(params) { result,details -> if(continuation.isActive) continuation.resume(if(result.responseCode==BillingClient.BillingResponseCode.OK) details.productDetailsList else emptyList()) }
@@ -58,6 +68,8 @@ class PlayPurchaseStore(context:Context,private val lifetimeId:String,private va
     override suspend fun snapshot():StoreSnapshot {
         connect()
         val purchases=owned(BillingClient.ProductType.INAPP)+owned(BillingClient.ProductType.SUBS)
+        // Before verification, so a purchase the verifier can't confirm yet is not refunded meanwhile.
+        acknowledger.acknowledge(purchases.map(::candidate))
         // Catalog failure must not prevent restoring an already-owned product.
         val found=mutableMapOf<StorePlan,Pair<ProductDetails,String>>()
         val products=mutableListOf<StoreProduct>()
@@ -82,17 +94,20 @@ class PlayPurchaseStore(context:Context,private val lifetimeId:String,private va
         }
         offers=found
         return StoreSnapshot(products.sortedBy { it.plan.ordinal },purchases.flatMap { purchase ->
-            val state=when(purchase.purchaseState) { Purchase.PurchaseState.PURCHASED -> StorePurchaseState.purchased; Purchase.PurchaseState.PENDING -> StorePurchaseState.pending; else -> null }
+            val state=state(purchase)
             if(state==null) emptyList() else purchase.products.filter { it==lifetimeId || it==subscriptionId }.map { StorePurchase(purchase.purchaseToken,it,state,purchase.isAutoRenewing) }
         })
     }
-    internal fun close() {client.endConnection()}
+    internal fun close() {scope.cancel();client.endConnection()}
     suspend fun launch(activity:Activity,plan:StorePlan):Int=withContext(Dispatchers.Main.immediate) {
         val (details,token)=offers[plan] ?: error("This plan is not available")
         val params=BillingFlowParams.ProductDetailsParams.newBuilder().setProductDetails(details).setOfferToken(token).build()
         client.launchBillingFlow(activity,BillingFlowParams.newBuilder().setProductDetailsParamsList(listOf(params)).build()).responseCode
     }
     companion object {
+        private const val TAG="WheredayBilling"
+        private fun state(purchase:Purchase)=when(purchase.purchaseState) { Purchase.PurchaseState.PURCHASED -> StorePurchaseState.purchased; Purchase.PurchaseState.PENDING -> StorePurchaseState.pending; else -> null }
+        private fun candidate(purchase:Purchase)=AcknowledgeCandidate(purchase.purchaseToken,purchase.products,state(purchase),purchase.isAcknowledged)
         /** ISO 8601 periods as Play reports them for trials, such as P3D, P1W or P1M. */
         internal fun trialDays(period:String):Int {
             val match=Regex("P(\\d+)([DWM])").matchEntire(period) ?: return 0
