@@ -107,7 +107,7 @@ Common situations
 
 Short stays in the Schengen area are limited to 90 days in any 180-day period ([Regulation (EU) 2016/399, Article 6](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0399)). The 180 days are not a fixed calendar half-year. On any day you check, look back over the 180 days ending on that day, including it. Every date you spent in any member state in that window counts once, and the total must not be more than 90.
 
-Days drop out of the window as time passes, so your allowance comes back gradually. To be sure of another full 90-day stay, you need 90 days in a row with no Schengen presence before it. The calculator shows that date as the earliest start for a full 90 days, assuming you spend no more Schengen days after the reference date. The European Commission’s [short-stay calculator](https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/short-stay-calculator_en) uses the same rolling count.
+Days drop out of the window as time passes, so your allowance comes back gradually. To be sure of another full 90-day stay, you need 90 days in a row with no Schengen presence before it. The calculator shows that date as the earliest start for a full 90 days, assuming you spend no more Schengen days after the reference date. The European Commission’s [short-stay calculator](https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/short-stay-calculator_en) uses the same rolling count. To compare your count with the official record, read [how to check your days against the official EES record](https://whereday.com/blog/check-schengen-days-left/).
 
 ### A worked example with invented dates
 

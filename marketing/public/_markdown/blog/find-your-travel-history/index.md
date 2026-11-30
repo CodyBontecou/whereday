@@ -75,7 +75,7 @@ Worked example. Synthetic data: three invented trips, not a real person.
 
 The France and Spain rows are one trip with a border crossing, so together the example holds three trips. On the crossing day, you were in both countries, so that date appears in both rows. Totals by country can therefore add up to more than the number of distinct dates.
 
-Count each date carefully. A late flight can land on a different calendar day than it left, and time zones can move a date. Decide which local date you use and use it for every row. To count days from a CSV, use the [days-in-country calculator](https://whereday.com/tools/country-days-calculator/).
+Count each date carefully. A late flight can land on a different calendar day than it left, and time zones can move a date. Decide which local date you use and use it for every row. To count days from a CSV, use the [days-in-country calculator](https://whereday.com/tools/country-days-calculator/). For Schengen stays, see [how to check your Schengen days left](https://whereday.com/blog/check-schengen-days-left/).
 
 Applying for citizenship? Form N-400 asks for trips outside the United States. Once your list is checked, the [citizenship physical presence calculator](https://whereday.com/tools/naturalization-physical-presence-calculator/) counts days present, flags long absences and finds the earliest filing date, in your browser.
 

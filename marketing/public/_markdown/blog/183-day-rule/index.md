@@ -102,7 +102,7 @@ US states set their own residency rules, and some of them use day counts that di
 
 - Record before you travel. Start recording before your trip. Whereday only has dates for the time it was recording. Read [the first-recording guide](https://whereday.com/blog/private-location-journal-iphone/) for permissions.
 - Review Country Days. Open Timeline → Country Days, pick this year, the last 365 days or all time, and open a country to see the dates behind its total.
-- Add what is missing. Use Add stay for a trip that was not recorded. For past trips, [find your travel history](https://whereday.com/blog/find-your-travel-history/) from official and personal records.
+- Add what is missing. Use Add stay for a trip that was not recorded. For past trips, [find your travel history](https://whereday.com/blog/find-your-travel-history/) from official and personal records. For the Schengen 90/180 rule, see [how to check your Schengen days left](https://whereday.com/blog/check-schengen-days-left/).
 - Export the CSV. The file has `country_code`, `local_date` and `source` columns. Viewing the counts and adding manual stays are free. From version 1.8, new users retain exports after tracking access expires; existing free users keep their previous export-unlock requirement.
 - Run it through the calculators. Load the CSV into the [substantial presence test calculator](https://whereday.com/tools/substantial-presence-test-calculator/) for the US weighted formula, or the [days-in-country calculator](https://whereday.com/tools/country-days-calculator/) for calendar-year totals and rolling windows. Both run in your browser.
 
@@ -151,5 +151,9 @@ Travel days, time zones, manual stays and the CSV.
 - [Rebuild past trips](https://whereday.com/blog/find-your-travel-history/)
 
 Find dates from official and personal records.
+
+- [Checking Schengen days?](https://whereday.com/blog/check-schengen-days-left/)
+
+Compare the EES check, the EU calculator and your own record.
 
 Source: https://whereday.com/blog/183-day-rule/

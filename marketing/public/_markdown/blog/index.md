@@ -113,6 +113,14 @@ Combine CBP records, passports, email and phone history into one checked list of
 
 Guide
 
+### [How to Check Your Schengen Days Left](https://whereday.com/blog/check-schengen-days-left/)
+
+Compare the EU EES check, the Commission calculator and your own record, and what to do if a count looks wrong.
+
+[Read the Schengen days guide](https://whereday.com/blog/check-schengen-days-left/)
+
+Guide
+
 ### [See Your Photos on a Map on iPhone](https://whereday.com/blog/iphone-photos-map/)
 
 Find the Photos map, fix photos missing from it, and place photos that have no GPS.

@@ -59,6 +59,7 @@ PAGES = [
         "source": "google-maps-timeline.html",
     },
     {"path": "/blog/find-your-travel-history/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Find your travel history", "type": "BlogPosting", "title": "Find Your Travel History: Every Past Trip and Date — Whereday", "headline": "How to find your travel history, every past trip and date", "description": "Where to find past trips and dates: U.S. CBP I-94 travel history, a CBP records request, passports, email bookings and phone records, then merge them into one checked list.", "lede": "Official records and personal records each miss something. Combine them, check the dates, and keep the list going.", "published": "2026-11-22", "modified": "2026-11-22", "source": "find-your-travel-history.html"},
+    {"path": "/blog/check-schengen-days-left/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Check your Schengen days left", "type": "BlogPosting", "title": "Check Your Schengen Days Left: EES, Calculator, Own Record — Whereday", "headline": "How to check your Schengen days left: the EES check, the EU calculator and your own record", "description": "Three ways to check your 90/180 Schengen days: the EU EES check, the Commission calculator and your own record. What each misses, and what to do if the EES count looks wrong.", "lede": "Compare the three sources, see why stays before 10 April 2026 are not in the EES check, and learn how to challenge a count that looks wrong.", "published": "2026-11-30", "modified": "2026-11-30", "source": "check-schengen-days-left.html"},
     {"path": "/blog/gpx-to-google-maps/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Open a GPX file in Google Maps", "type": "BlogPosting", "title": "Open a GPX file in Google Maps (via My Maps) — Whereday", "headline": "How to open a GPX file in Google Maps, via My Maps", "description": "Google Maps has no open-GPX button. Import the file into Google My Maps on a computer, then view it in the Google Maps app on iPhone. Limits and fixes included.", "lede": "The documented route, the import limits, what the iPhone app can and cannot do, and what to check when it fails.", "published": "2026-11-22", "modified": "2026-11-22", "source": "gpx-to-google-maps.html"},
     {"path": "/blog/what-is-a-gpx-file/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "What is a GPX file", "type": "BlogPosting", "title": "What Is a GPX File? How to Open One on iPhone — Whereday", "headline": "What is a GPX file, and how do you open one on iPhone?", "description": "A GPX file is a text file of GPS points. See what is inside, how tracks, routes and waypoints differ, and how to open one on iPhone, Mac or Windows.", "lede": "What GPX is, what it holds, which kind you have, and how to open it without uploading it.", "published": "2026-11-22", "modified": "2026-11-22", "source": "what-is-a-gpx-file.html"},
     {
@@ -568,6 +569,13 @@ RELATED = {
       'Cut the ends, split by day or hide your home, without uploading it.'),
      ('/tools/csv-to-gpx/', 'Have a CSV and need GPX?',
       'Convert a CSV of coordinates to GPX, or a GPX to CSV, locally.')],
+ '/blog/check-schengen-days-left/': [
+     ('/tools/country-days-calculator/', 'Run the Schengen check on your dates',
+      'Load a Country Days CSV or type stays, and see the 180-day window.'),
+     ('/blog/track-days-in-country-iphone/', 'Record the dates automatically',
+      'See how Whereday records country days and adds a missing stay.'),
+     ('/blog/find-your-travel-history/', 'Rebuild earlier trips',
+      'Find dates from official and personal records.')],
  '/blog/find-your-travel-history/': [
      ('/tools/naturalization-physical-presence-calculator/', 'Counting for US citizenship?',
       'Turn a checked trip list into physical presence and continuous residence counts.'),
@@ -619,7 +627,8 @@ RELATED = {
      ('/tools/substantial-presence-test-calculator/', 'Apply the US weighted test', 'Use a Country Days CSV or US stays you type in.'),
      ('/tools/country-days-calculator/', 'Count calendar years and rolling windows', 'Check 183-day totals, any window and Schengen 90/180.'),
      ('/blog/track-days-in-country-iphone/', 'See how Whereday counts days', 'Travel days, time zones, manual stays and the CSV.'),
-     ('/blog/find-your-travel-history/', 'Rebuild past trips', 'Find dates from official and personal records.')],
+     ('/blog/find-your-travel-history/', 'Rebuild past trips', 'Find dates from official and personal records.'),
+     ('/blog/check-schengen-days-left/', 'Checking Schengen days?', 'Compare the EES check, the EU calculator and your own record.')],
  '/blog/life360-location-history/': [
      ('/blog/find-my-location-history/', 'Looking in Find My instead?', 'Find My keeps no history, only a current or last known location.'),
      ('/compare/location-history-apps-iphone/', 'Compare location history apps', 'Family sharing apps and personal journals, side by side.'),
