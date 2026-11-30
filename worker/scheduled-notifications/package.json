@@ -10,9 +10,9 @@
     "test:watch": "vitest"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^4.20250224.0",
+    "@cloudflare/workers-types": "^5.0.0",
     "typescript": "^5.0.0",
     "vitest": "^4.1.2",
-    "wrangler": "^3.0.0"
+    "wrangler": "^4.60.0"
   }
 }
