@@ -130,6 +130,10 @@ Whereday records the countries you’re in on your iPhone and shows the dates be
 
 ## Read next
 
+- [Applying in the UK instead?](https://whereday.com/tools/uk-ilr-absence-calculator/)
+
+Check ILR absences and the British citizenship 450 and 90-day limits.
+
 - [Asking about US tax instead?](https://whereday.com/tools/substantial-presence-test-calculator/)
 
 The IRS substantial presence test is a different 183-day weighted rule.

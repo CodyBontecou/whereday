@@ -63,6 +63,7 @@ const pages = {
   "/tools/naturalization-physical-presence-calculator/": "/_markdown/tools/naturalization-physical-presence-calculator/index.md",
   "/tools/statutory-residence-test-calculator/": "/_markdown/tools/statutory-residence-test-calculator/index.md",
   "/tools/substantial-presence-test-calculator/": "/_markdown/tools/substantial-presence-test-calculator/index.md",
+  "/tools/uk-ilr-absence-calculator/": "/_markdown/tools/uk-ilr-absence-calculator/index.md",
   "/tools/visited-countries-map/": "/_markdown/tools/visited-countries-map/index.md",
   "/zh-hans/": "/_markdown/zh-hans/index.md"
 };
