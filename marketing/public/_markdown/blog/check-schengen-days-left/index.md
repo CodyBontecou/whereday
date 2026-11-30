@@ -6,7 +6,7 @@ Practical iPhone guides
 
 # How to check your Schengen days left: the EES check, the EU calculator and your own record
 
-Compare the three sources, see why stays before 10 April 2026 are not in the EES check, and learn how to challenge a count that looks wrong.
+Compare the three sources, see why travellers registered before 10 April 2026 cannot use the EES check, and learn how to challenge a count that looks wrong.
 
 By [Cody Bontecou](https://isolated.tech), Whereday’s developer · Reviewed November 30, 2026
 
@@ -14,7 +14,7 @@ By [Cody Bontecou](https://isolated.tech), Whereday’s developer · Reviewed No
 
 If you are a non-EU short-stay traveller, you can check how many of your 90 Schengen days are left in three ways: the EU’s [“Check how long you can stay” tool](https://travel-europe.europa.eu/ees/check-how-long-you-can-stay_en), the European Commission’s [short-stay calculator](https://home-affairs.ec.europa.eu/policies/schengen/border-crossing/short-stay-calculator_en), and your own day-by-day record. Where they differ, the official record held in the Entry/Exit System (EES) is the one border authorities use, so a difference is a reason to investigate, not to pick the number you prefer.
 
-Read this first: the EES replaced passport stamping on 10 April 2026 ([European Commission, EES](https://home-affairs.ec.europa.eu/policies/schengen/smart-borders/entry-exit-system_en)). Its online check works from EES records, so it does not include Schengen stays before that date. The Swedish Migration Agency says travellers who were registered before 10 April 2026 cannot use the tool and should check their passport stamps ([Migrationsverket notice](https://www.migrationsverket.se/en/newsarchive/checkyourallowedshorttermstay.5.4d7d222919d2a911cf7847.html)). Stays from late 2025 or early 2026 can still fall inside a 180-day window, so for those you need stamps or your own record. Read the tool’s own page for its current wording, because the rules for who can use it may change.
+Read this first: the EES replaced passport stamping on 10 April 2026 ([European Commission, EES](https://home-affairs.ec.europa.eu/policies/schengen/smart-borders/entry-exit-system_en)). The online check is built on EES records. The Swedish Migration Agency says travellers who were registered before 10 April 2026 cannot use the tool and should check their passport stamps ([Migrationsverket notice](https://www.migrationsverket.se/en/newsarchive/checkyourallowedshorttermstay.5.4d7d222919d2a911cf7847.html)). Stays from late 2025 or early 2026 can still fall inside a 180-day window, so for those, stamps or your own record are what you have. Read the tool’s own page for its current wording, because the rules for who can use it may change.
 
 This is a guide to checking, not legal or immigration advice. The rule itself is in [Regulation (EU) 2016/399 (Schengen Borders Code), Article 6](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0399): 90 days in any 180-day period.
 
@@ -34,7 +34,7 @@ The [EU tool](https://travel-europe.europa.eu/ees/check-how-long-you-can-stay_en
 
 What it can’t see:
 
-- Stays before 10 April 2026, as explained above ([Migrationsverket](https://www.migrationsverket.se/en/newsarchive/checkyourallowedshorttermstay.5.4d7d222919d2a911cf7847.html)).
+- Stays from before the EES began on 10 April 2026: Migrationsverket says travellers registered before that date cannot use the tool ([Migrationsverket](https://www.migrationsverket.se/en/newsarchive/checkyourallowedshorttermstay.5.4d7d222919d2a911cf7847.html)).
 - Anything that was not entered into the EES. Where the Commission describes the system, it says the EES replaces stamping as of 10 April 2026 ([Commission EES page](https://home-affairs.ec.europa.eu/policies/schengen/smart-borders/entry-exit-system_en)); if a crossing was not registered, or was stamped instead, check your passport.
 
 ## 2. The Commission’s short-stay calculator
@@ -66,7 +66,7 @@ What each method needs, returns and cannot see
 |  | EU “Check how long you can stay” | Commission short-stay calculator | Your own record
 | Input | Passport number and issuing country, a Schengen country, optional intended dates | Entry and exit dates you type | Dates you logged or added
 | Returns | OK or Not OK, and days remaining | Compliance on a date (check mode) or longest stay from an entry date (planning mode) | Whatever you compute from it, for example with the [days-in-country calculator](https://whereday.com/tools/country-days-calculator/)
-| Can’t see | Stays before 10 April 2026 | Anything you leave out; it checks no record | Anything you did not record; GPS shows the phone, not you
+| Can’t see | Pre-10 April 2026 registrations: Migrationsverket says those travellers cannot use it | Anything you leave out; it checks no record | Anything you did not record; GPS shows the phone, not you
 | Official record? | It reads the EES record | No, it is arithmetic on your dates | No
 
 ## 5. A worked example (synthetic)
@@ -80,16 +80,15 @@ Synthetic trip: days used and remaining
 
 By hand: 5 January to 5 March is 60 days and 15 April to 14 May is 30, so 90 days are used on 14 May. By 1 August the window starts on 3 February, so the 31 days from 5 January to 2 February have dropped out. The remaining 31 days in France and the 30 in Italy make 61 used and 29 left. These are the figures the calculator page shows. Enter the same four dates in the Commission’s calculator and compare, since it describes the same rolling count.
 
-The EES check is the odd one out for this trip. The France stay ended before 10 April 2026, so the online check has no record of those 60 days and cannot reproduce these numbers. Your own record or your passport stamps have to cover that part.
+The EES check is the odd one out for this trip. The France stay ended before 10 April 2026, so, going by Migrationsverket’s notice, a traveller registered at that point could not use the online check for it, and you should not expect it to reproduce these numbers. Your own record or your passport stamps have to cover that part.
 
 ## 6. If the EES count looks wrong
 
 - Compare against your own dates. Write down every entry and exit you believe you made, then check each against your record.
-- Gather evidence. Keep tickets, boarding passes, booking confirmations, receipts and passport stamps. A booking shows a plan, not that you travelled, so prefer documents that show you did.
-- Find the right contact. The EES Regulation contains the provisions on data rights ([Regulation (EU) 2017/2226](https://eur-lex.europa.eu/eli/reg/2017/2226/oj)). Use the EU’s [EES pages](https://travel-europe.europa.eu/ees/check-how-long-you-can-stay_en) to find the data protection contact for the Schengen country you last visited, and write to the data controller there with your evidence and the entry or exit you dispute.
-- Expect it to take time, and keep your evidence with you at the border in the meantime.
+- Gather evidence. Keep tickets, boarding passes, booking confirmations, receipts and passport stamps. Keep documents that show your dates of travel.
+- Find the right contact. Corrections go through the data controller of the Schengen country you last visited. The data-rights provisions are in the [EES Regulation (EU) 2017/2226](https://eur-lex.europa.eu/eli/reg/2017/2226/oj). This guide could not confirm a single official list of contacts, so look for that country’s data protection contact on its own authorities’ or the EU’s EES pages, and send your evidence with the entry or exit you dispute.
 
-The Swedish notice does not describe how to correct a record. Whichever authority you contact decides what it will change.
+The Swedish notice does not describe how to correct a record, and this guide gives no timescale. Whichever authority you contact decides what it will change.
 
 ## 7. Which countries count
 
@@ -103,7 +102,7 @@ No. The window rolls: days drop out as they pass 180 days ago ([Borders Code, Ar
 
 ### Does the EES see my trips before April 2026?
 
-Not for this check. See [Migrationsverket](https://www.migrationsverket.se/en/newsarchive/checkyourallowedshorttermstay.5.4d7d222919d2a911cf7847.html), and check the EU tool’s page for current wording.
+The Swedish Migration Agency says travellers registered before 10 April 2026 cannot use the tool and should check their passport stamps ([Migrationsverket](https://www.migrationsverket.se/en/newsarchive/checkyourallowedshorttermstay.5.4d7d222919d2a911cf7847.html)). Check the EU tool’s page for its current wording.
 
 ### Do stays on a residence permit count?
 
