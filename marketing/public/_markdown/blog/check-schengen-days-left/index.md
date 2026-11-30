@@ -78,7 +78,7 @@ Synthetic trip: days used and remaining
 | 14 May 2026 | 16 Nov 2025 to 14 May 2026 | 90 | 0
 | 1 August 2026 | 3 Feb 2026 to 1 Aug 2026 | 61 | 29
 
-By hand: 5 January to 5 March is 60 days and 15 April to 14 May is 30, so 90 days are used on 14 May. By 1 August the window starts on 3 February, so the 31 days from 5 January to 2 February have dropped out. The remaining 31 days in France and the 30 in Italy make 61 used and 29 left. These are the figures the calculator page shows. Enter the same four dates in the Commission’s calculator and compare, since it describes the same rolling count.
+By hand: 5 January to 5 March is 60 days and 15 April to 14 May is 30, so 90 days are used on 14 May. By 1 August the window starts on 3 February, so the 29 days from 5 January to 2 February have dropped out. The remaining 31 days in France and the 30 in Italy make 61 used and 29 left. These are the figures the calculator page shows. Enter the same four dates in the Commission’s calculator and compare, since it describes the same rolling count.
 
 The EES check is the odd one out for this trip. The France stay ended before 10 April 2026, so, going by Migrationsverket’s notice, a traveller registered at that point could not use the online check for it, and you should not expect it to reproduce these numbers. Your own record or your passport stamps have to cover that part.
 
