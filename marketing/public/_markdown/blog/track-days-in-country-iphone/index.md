@@ -104,6 +104,10 @@ Reviewed October 26, 2026 against the source used for App Store 1.7.16 build 46,
 
 ## Read next
 
+- [Counting UK absences for ILR?](https://whereday.com/tools/uk-ilr-absence-calculator/)
+
+Turn a Country Days CSV into trips and check 180 days in any 12 months.
+
 - [Counting for US citizenship?](https://whereday.com/tools/naturalization-physical-presence-calculator/)
 
 Physical presence, continuous residence and the earliest N-400 filing date.

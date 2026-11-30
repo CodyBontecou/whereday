@@ -180,6 +180,10 @@ Whereday records the countries you visit on your iPhone and exports this CSV. Vi
 
 ## Read next
 
+- [Counting UK absences for ILR?](https://whereday.com/tools/uk-ilr-absence-calculator/)
+
+Check 180 days in any rolling 12 months and the 450 and 90-day citizenship limits.
+
 - [Apply the US substantial presence test](https://whereday.com/tools/substantial-presence-test-calculator/)
 
 Use the same CSV with the IRS weighted three-year formula.

@@ -267,6 +267,10 @@ Whereday records the countries you’re in and keeps the dates on your iPhone, a
 
 ## Read next
 
+- [Counting for UK immigration instead?](https://whereday.com/tools/uk-ilr-absence-calculator/)
+
+Check 180 days in any 12 months for ILR and the 450 and 90-day citizenship limits.
+
 - [Count days in other countries](https://whereday.com/tools/country-days-calculator/)
 
 Check Schengen 90/180, any rolling window and calendar-year totals.

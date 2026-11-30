@@ -81,6 +81,12 @@ Count UK midnight days by tax year (6 April to 5 April) from a Country Days CSV 
 
 Then [check the US test](https://whereday.com/tools/substantial-presence-test-calculator/).
 
+## [UK ILR and citizenship absence calculator](https://whereday.com/tools/uk-ilr-absence-calculator/)
+
+List your trips outside the UK and check 180 days in any rolling 12-month window for indefinite leave to remain, with the worst window and its dates. Check the 450-day and 90-day British citizenship limits and the headroom, with every step shown. This is a count, not legal advice. Your dates stay in your browser.
+
+Counting UK tax days instead? [Use the residence test counter](https://whereday.com/tools/statutory-residence-test-calculator/).
+
 ## [US citizenship physical presence calculator](https://whereday.com/tools/naturalization-physical-presence-calculator/)
 
 List your trips abroad and check 913 days of physical presence on the 5-year path (or 18 months for spouses of US citizens), absences that risk continuous residence and the earliest N-400 filing date, with the working for each. This is a count, not legal advice. Your dates stay in your browser.
