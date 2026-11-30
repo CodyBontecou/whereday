@@ -14,6 +14,8 @@ By [Cody Bontecou](https://isolated.tech), Whereday’s developer · Reviewed No
 
 There is no one place that lists every trip you have taken. To list past trips and dates, combine official records (U.S. CBP travel history, passport stamps, a records request to CBP) with personal records (bookings in your email, a Google Timeline export, photo locations). Then check the dates against each other and keep one list.
 
+Applying for Canadian citizenship? See [counting 1,095 days and listing your absences](https://whereday.com/blog/canadian-citizenship-physical-presence/).
+
 This guide is not legal or immigration advice. Whoever asks for your travel history, such as a visa, residence, citizenship or tax authority, decides what it accepts.
 
 In this guide

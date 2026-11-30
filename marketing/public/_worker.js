@@ -5,6 +5,7 @@ const pages = {
   "/blog/apple-maps-history/": "/_markdown/blog/apple-maps-history/index.md",
   "/blog/apple-watch-location-history/": "/_markdown/blog/apple-watch-location-history/index.md",
   "/blog/back-up-iphone-location-history/": "/_markdown/blog/back-up-iphone-location-history/index.md",
+  "/blog/canadian-citizenship-physical-presence/": "/_markdown/blog/canadian-citizenship-physical-presence/index.md",
   "/blog/check-gpx-file/": "/_markdown/blog/check-gpx-file/index.md",
   "/blog/find-my-location-history/": "/_markdown/blog/find-my-location-history/index.md",
   "/blog/find-your-travel-history/": "/_markdown/blog/find-your-travel-history/index.md",

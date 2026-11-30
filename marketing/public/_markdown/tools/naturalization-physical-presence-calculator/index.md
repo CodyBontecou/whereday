@@ -111,6 +111,8 @@ Form N-400 asks about trips outside the United States (see the [Form N-400 page]
 
 The [substantial presence test calculator](https://whereday.com/tools/substantial-presence-test-calculator/) is for a different question: the IRS tax test has its own 183-day weighted formula and is unrelated to these immigration counts. To count days in each country, use the [days-in-country calculator](https://whereday.com/tools/country-days-calculator/), and see [how Whereday records country days](https://whereday.com/blog/track-days-in-country-iphone/).
 
+Applying for Canadian citizenship instead? See [counting 1,095 days and listing your absences](https://whereday.com/blog/canadian-citizenship-physical-presence/).
+
 Everything happens in your browser. This page blocks network connections and includes no analytics.
 
 ## What this does not cover
@@ -129,6 +131,10 @@ Whereday records the countries you’re in on your iPhone and shows the dates be
 [Download free for iPhone](https://apps.apple.com/app/id6761960794)
 
 ## Read next
+
+- [Applying in Canada instead?](https://whereday.com/blog/canadian-citizenship-physical-presence/)
+
+Count 1,095 days and list your absences.
 
 - [Applying in the UK instead?](https://whereday.com/tools/uk-ilr-absence-calculator/)
 

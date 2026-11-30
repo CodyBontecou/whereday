@@ -136,6 +136,10 @@ Written November 28, 2026 from the IRS, HMRC and OECD pages linked above, and fr
 
 ## Read next
 
+- [Applying for Canadian citizenship?](https://whereday.com/blog/canadian-citizenship-physical-presence/)
+
+Count 1,095 days and list your absences.
+
 - [Apply the US weighted test](https://whereday.com/tools/substantial-presence-test-calculator/)
 
 Use a Country Days CSV or US stays you type in.
