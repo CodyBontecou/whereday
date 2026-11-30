@@ -219,6 +219,14 @@ Keep separate visit and point files. See the synthetic file-picker import, saved
 
 [Follow the backup checklist](https://whereday.com/blog/back-up-iphone-location-history/)
 
+Citizenship guide
+
+### [Canadian citizenship: count 1,095 days and list your absences](https://whereday.com/blog/canadian-citizenship-physical-presence/)
+
+What counts toward physical presence, how travel days are treated, and how to rebuild five years of trips from CBSA records, emails and your phone.
+
+[Build your list](https://whereday.com/blog/canadian-citizenship-physical-presence/)
+
 Tax residency guide
 
 ### [The 183-day rule: what counts as a day](https://whereday.com/blog/183-day-rule/)

@@ -306,6 +306,17 @@ PAGES.append({
 })
 
 PAGES.append({
+    "path": "/blog/canadian-citizenship-physical-presence/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Canadian citizenship days",
+    "type": "BlogPosting",
+    "title": "Canadian Citizenship: Count 1,095 Days and List Absences — Whereday",
+    "headline": "Canadian citizenship physical presence: counting 1,095 days and listing your absences",
+    "description": "What counts toward the 1,095 days, how departure and return days are treated, and how to rebuild five years of trips from CBSA records, emails and your phone.",
+    "lede": "The rules on one page, each tied to its IRCC source, then a practical way to rebuild your absences list and an invented example worked through.",
+    "published": "2026-11-30", "modified": "2026-11-30",
+    "source": "canadian-citizenship-physical-presence.html",
+})
+
+PAGES.append({
     "path": "/blog/life360-location-history/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Life360 history",
     "type": "BlogPosting",
     "title": "Life360 Location History: How Far Back It Goes — Whereday",
@@ -616,6 +627,7 @@ RELATED = {
      ('/blog/view-location-history-iphone/', 'Find any iPhone location history',
       'Check Apple Maps, Google Timeline and Whereday, and choose the right download.')],
  '/blog/183-day-rule/': [
+     ('/blog/canadian-citizenship-physical-presence/', 'Applying for Canadian citizenship?', 'Count 1,095 days and list your absences.'),
      ('/tools/substantial-presence-test-calculator/', 'Apply the US weighted test', 'Use a Country Days CSV or US stays you type in.'),
      ('/tools/country-days-calculator/', 'Count calendar years and rolling windows', 'Check 183-day totals, any window and Schengen 90/180.'),
      ('/blog/track-days-in-country-iphone/', 'See how Whereday counts days', 'Travel days, time zones, manual stays and the CSV.'),
@@ -633,6 +645,7 @@ RELATED = {
      ('/compare/google-maps-timeline/', 'Compare recording workflows', 'Review access, backups, privacy, and portability before switching.')],
  '/integrations/dawarich/': [('/docs/webhooks/', 'Review send modes and queue limits', 'Check realtime, batching, retries, and manual-send behavior.'), ('/blog/back-up-iphone-location-history/', 'Keep a separate backup', 'A receiver copy is different from a restorable Whereday journal.')],
  '/tools/naturalization-physical-presence-calculator/': [
+     ('/blog/canadian-citizenship-physical-presence/', 'Applying in Canada instead?', 'Count 1,095 days and list your absences.'),
      ('/tools/uk-ilr-absence-calculator/', 'Applying in the UK instead?',
       'Check ILR absences and the British citizenship 450 and 90-day limits.'),
      ('/tools/substantial-presence-test-calculator/', 'Asking about US tax instead?',
@@ -681,6 +694,7 @@ RELATED = {
      ('/blog/back-up-iphone-location-history/', 'Keep the records behind the count',
       'A country-date CSV is a summary, not a backup of your visits and points.')],
  '/blog/track-days-in-country-iphone/': [
+     ('/blog/canadian-citizenship-physical-presence/', 'Applying for Canadian citizenship?', 'Count 1,095 days and list your absences.'),
      ('/tools/uk-ilr-absence-calculator/', 'Counting UK absences for ILR?',
       'Turn a Country Days CSV into trips and check 180 days in any 12 months.'),
      ('/tools/naturalization-physical-presence-calculator/', 'Counting for US citizenship?',
