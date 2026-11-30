@@ -102,13 +102,14 @@ class BillingSessionTest {
         // Play unreachable on a later refresh: what Play said last time still stands.
         playReachable=false
         assertEquals(BillingRefreshResult.failed,session.refresh());assertTrue(session.state.value.unverifiedPurchase)
-        // While Restore waits for the verifier the mark stays, so the paywall never flashes a checkout during the retry.
+        // While Restore waits for the verifier the mark and its warning stay, so the paywall never flashes a checkout or the price line during the retry.
         playReachable=true
         var duringRetry:Boolean?=null
-        val retrying=session(Cache(),{snapshot},{duringRetry=retrySession.state.value.unverifiedPurchase;throw IOException("fixture verifier refused")})
+        var noticeDuringRetry:BillingNotice?=null
+        val retrying=session(Cache(),{snapshot},{duringRetry=retrySession.state.value.unverifiedPurchase;noticeDuringRetry=retrySession.state.value.notice;throw IOException("fixture verifier refused")})
         retrySession=retrying
         retrying.refresh();assertTrue(retrying.state.value.unverifiedPurchase)
-        retrying.refresh(userRestore=true);assertEquals(true,duringRetry);assertTrue(retrying.state.value.unverifiedPurchase)
+        retrying.refresh(userRestore=true);assertEquals(true,duringRetry);assertEquals(BillingNotice.verificationFailed,noticeDuringRetry);assertTrue(retrying.state.value.unverifiedPurchase)
         // Restore once the verifier accepts it clears the mark.
         verifierUp=true
         assertEquals(BillingRefreshResult.verified,session.refresh())

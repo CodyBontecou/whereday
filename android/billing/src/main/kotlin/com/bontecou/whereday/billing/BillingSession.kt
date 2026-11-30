@@ -70,7 +70,8 @@ class BillingSession(private val productIds: List<String>,private val configured
     val state=mutable.asStateFlow()
 
     suspend fun refresh(userRestore:Boolean=false):BillingRefreshResult=mutex.withLock {
-        mutable.value=mutable.value.copy(busy=true,notice=null)
+        // A purchase the verifier refused keeps its warning while the retry runs; other notices describe the last refresh only.
+        mutable.value=mutable.value.copy(busy=true,notice=if(mutable.value.unverifiedPurchase) mutable.value.notice else null)
         var renewalKnown=false
         var sawPurchase=false
         try {
