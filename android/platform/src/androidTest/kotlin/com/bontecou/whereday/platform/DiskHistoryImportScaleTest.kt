@@ -29,6 +29,8 @@ class DiskHistoryImportScaleTest {
     @Test fun millionCsvPointsReviewCommitDeduplicateAndClear()=runBlocking {exercise(ExportFormat.csv)}
     @Test fun millionMarkdownPointsReviewCommitDeduplicateAndClear()=runBlocking {exercise(ExportFormat.markdown)}
     @Test fun tenThousandJsonPointsReviewCommitDeduplicateAndClear()=runBlocking {exercise(ExportFormat.json,10_000)}
+    // The workspace deletes its files asynchronously; walkTopDown asserts if a directory vanishes mid-walk.
+    private fun containsSource(dir:File):Boolean=dir.listFiles()?.any {it.name=="source" || (it.isDirectory && containsSource(it))} ?: false
     private suspend fun exercise(format:ExportFormat,count:Int=1_000_000)=coroutineScope {
         val context=InstrumentationRegistry.getInstrumentation().targetContext;check(context.packageName=="com.bontecou.whereday.platform.test")
         val name="import-scale-${UUID.randomUUID()}.db";val directory=File(context.cacheDir,"import-scale-${UUID.randomUUID()}")
@@ -85,7 +87,7 @@ class DiskHistoryImportScaleTest {
                 assertEquals(HistoryImportCounts(points=count),controller.state.value.counts)
                 assertEquals(count.toLong(),db.history().totalPointCount())
                 println("$format commit: $count points, ${(System.nanoTime()-reviewAt)/1_000_000} ms")
-                assertFalse(directory.walkTopDown().any {it.name=="source"})
+                assertFalse(containsSource(directory))
                 val local=db.history().exportFirstPoints(Instant.EPOCH,Instant.ofEpochMilli(Long.MAX_VALUE),null).first()
                 db.history().put(PointRow(local.value.copy(accuracy=9.0),"local-session"))
                 controller.discard()
