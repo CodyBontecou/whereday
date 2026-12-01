@@ -13,7 +13,7 @@ Cloudflare Worker that checks Android purchases with Google and returns a short 
 1. The challenge exists, is unexpired and belongs to this device key. It is deleted either way.
 2. The device signed `whereday-purchase-v1\nchallenge\nnonce\npackage\nproduct\nsha256(token)\nsha256(key)` with its Android Keystore key.
 3. Play Integrity attests that exact message: `PLAY_RECOGNIZED` app, `MEETS_DEVICE_INTEGRITY` device, within five minutes.
-4. The Android Publisher API reports the purchase. Lifetime (`whereday_export_lifetime`) must be purchased. The subscription (`whereday_individual`, weekly and yearly base plans) must be active, in grace, or canceled but still paid through. The Worker acknowledges unacknowledged purchases, since Play refunds those after three days.
+4. The Android Publisher API reports the purchase. Lifetime (`whereday_export_lifetime`) must be purchased. The subscription (`whereday_individual`, weekly and yearly base plans) must be active, in grace, or canceled but still paid through. The Worker acknowledges unacknowledged purchases, since Play refunds those after three days. The app acknowledges them as well, on the purchase callback and on every purchase query, so a purchase this Worker can't verify yet (failed integrity, no network) is not refunded while the app offers Restore purchases for it.
 5. At most five device keys per purchase.
 
 The RS256 lease carries `aud` (package), `sub` (device key hash), `product_id`, `purchase_token_hash`, `iat`, `refresh_after` (one day) and `exp`: seven days, or the subscription's paid-through time if sooner. D1 stores only challenges and hashed token/device pairs: no tokens, accounts or locations.
