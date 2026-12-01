@@ -99,45 +99,14 @@ jobs:
           profile: pixel_6
           disable-animations: true
           working-directory: android
-          script: |
-            ./gradlew :automation-client:assembleDebug
-            adb install -r automation-client/build/outputs/apk/debug/automation-client-debug.apk
-            bash scripts/test_expanded_workspace_ci.sh
-            # Location fixtures grant OS permissions. Keep them outside the denied-permission suite;
-            # revoking permissions inside instrumentation would kill its target process.
-            ./gradlew :app:connectedMapQaAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.bontecou.whereday.VisitLinkActivityTest
-            ./gradlew :app:connectedMapQaAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.bontecou.whereday.CurrentLocationFlowTest
-            mkdir -p build/reports/app-qa-snapshots
-            cp -R app/build/outputs/androidTest-results/connected/mapQa build/reports/app-qa-snapshots/current-location
-            adb uninstall com.bontecou.whereday.automationclient
-            ./gradlew :data:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.notClass=com.bontecou.whereday.data.HistoryScalingTest,com.bontecou.whereday.data.PointMarkerScalingTest,com.bontecou.whereday.data.AppPreferencesUpgradeTest
-            ./gradlew :data:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.bontecou.whereday.data.AppPreferencesUpgradeTest
-            # Run each system-permission class on its own fresh mapQa installation.
-            ./gradlew :app:connectedMapQaAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.bontecou.whereday.RoadActivityLifecycleTest
-            mkdir -p build/reports/app-qa-snapshots
-            cp -R app/build/outputs/androidTest-results/connected/mapQa build/reports/app-qa-snapshots/road-lifecycle
-            ./gradlew :app:connectedMapQaAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.bontecou.whereday.RecordingPermissionDenialSystemTest
-            mkdir -p build/reports/app-qa-snapshots
-            cp -R app/build/outputs/androidTest-results/connected/mapQa build/reports/app-qa-snapshots/recording-denied
-            ./gradlew :app:connectedMapQaAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.bontecou.whereday.RecordingApproximateSystemTest
-            mkdir -p build/reports/app-qa-snapshots
-            cp -R app/build/outputs/androidTest-results/connected/mapQa build/reports/app-qa-snapshots/recording-approximate
-            ./gradlew :app:connectedMapQaAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.bontecou.whereday.VisitMonitoringServiceTest,com.bontecou.whereday.VisitMonitoringScreenTest
-            cp -R app/build/outputs/androidTest-results/connected/mapQa build/reports/app-qa-snapshots/visits-only
-            ./gradlew :platform:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.bontecou.whereday.platform.RecordingGenerationStartTest
-            ./gradlew :platform:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.bontecou.whereday.platform.RoadConsentGraphTest
-            ./gradlew :platform:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.bontecou.whereday.platform.RoadDisplayGraphTest
-            ./gradlew :platform:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.bontecou.whereday.platform.JournalClearGraphRecoveryTest
-            ci_clear_serial=$(adb get-serialno); ci_clear_avd=$(adb -s "$ci_clear_serial" emu avd name | sed -n '1p' | tr -d '\r'); python3 scripts/verify_clear_recovery.py --adb "$(command -v adb)" --serial "$ci_clear_serial" --avd "$ci_clear_avd" --apk platform/build/outputs/apk/androidTest/debug/platform-debug-androidTest.apk --output build/reports/clear-recovery
-            ./gradlew :platform:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.bontecou.whereday.platform.PhotoLibraryControllerTest,com.bontecou.whereday.platform.PhotoSyncSpoolTest,com.bontecou.whereday.platform.PhotoLibraryAccessTest,com.bontecou.whereday.platform.AutomaticPhotoSyncTest,com.bontecou.whereday.platform.PhotoSourceTest,com.bontecou.whereday.platform.PhotoIdentityTest,com.bontecou.whereday.platform.RecordingNotificationTest,com.bontecou.whereday.platform.JournalClearReceiptTest,com.bontecou.whereday.platform.JournalClearAdmissionTest,com.bontecou.whereday.platform.RecordingCommandsTest,com.bontecou.whereday.platform.VisitMonitoringCommandsTest,com.bontecou.whereday.platform.FusedLocationSourceTest,com.bontecou.whereday.platform.MapLocationSourceTest,com.bontecou.whereday.platform.CurrentVisitLocationSourceTest,com.bontecou.whereday.platform.SystemPlaceLookupTest,com.bontecou.whereday.platform.GeocoderRequestsTest,com.bontecou.whereday.platform.PurchaseIdentityTest,com.bontecou.whereday.platform.PurchaseUsageIntegrationTest,com.bontecou.whereday.platform.AutomationControllerTest,com.bontecou.whereday.platform.AutomationExecutorTest,com.bontecou.whereday.platform.AutomationVisitLocationTest,com.bontecou.whereday.platform.AutomationAccessTest,com.bontecou.whereday.platform.AutomationProtocolTest,com.bontecou.whereday.platform.UsageAnalyticsStoreTest,com.bontecou.whereday.platform.UsageAnalyticsWorkTest,com.bontecou.whereday.platform.AutomationResultsTest,com.bontecou.whereday.platform.AutomationResultProviderTest,com.bontecou.whereday.platform.WebhookSettingsStoreTest,com.bontecou.whereday.platform.WebhookDeliveryTest,com.bontecou.whereday.platform.WebhookCoordinatorTest,com.bontecou.whereday.platform.WebhookWorkTest,com.bontecou.whereday.platform.WebhookControllerTest,com.bontecou.whereday.platform.ReviewMilestoneStoreTest,com.bontecou.whereday.platform.PlayReviewHostTest,com.bontecou.whereday.platform.ExportFilesTest,com.bontecou.whereday.platform.LegacyMarkdownPersistenceTest,com.bontecou.whereday.platform.LocalizedMarkdownFilesTest,com.bontecou.whereday.platform.HistoryImportTargetTest,com.bontecou.whereday.platform.DiskHistoryImportTest,com.bontecou.whereday.platform.GoogleHistoryImportTest,com.bontecou.whereday.platform.WheredayHistoryImportTest,com.bontecou.whereday.platform.ImportResourceBoundsTest,com.bontecou.whereday.platform.CountryFileExportTest,com.bontecou.whereday.platform.OutingFileExportTest,com.bontecou.whereday.platform.OutingMarkdownFilesTest,com.bontecou.whereday.platform.BulkOutingFileExportTest,com.bontecou.whereday.platform.ExportRecoveryTest,com.bontecou.whereday.platform.ExportSettingsTest,com.bontecou.whereday.platform.ScheduledMergeTest,com.bontecou.whereday.platform.ScheduledDocumentWriterTest,com.bontecou.whereday.platform.ScheduledExportCoordinatorTest,com.bontecou.whereday.platform.ScheduledExportWorkTest
-            # Only the settings/graph fixture runs with the synthetic routing build enabled.
-            # It creates no map session and sends no request to Geoapify.
-            ./gradlew :app:connectedMapQaAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.bontecou.whereday.GeoapifyRoutingConfigurationTest -Pwhereday.geoapifyNearbyEnabled=false -Pwhereday.geoapifyRoutingEnabled=true -Pwhereday.geoapifyApiKey=whereday-routing-qa-synthetic-not-production
+          # Runs every suite even when an earlier one fails, then fails naming each failed suite.
+          script: bash scripts/run_heavy_system_suites.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: android-system-reports
           path: |
+            android/build/reports/system-suites/
             android/app/build/reports/androidTests/
             android/app/build/outputs/androidTest-results/
             android/data/build/reports/androidTests/
