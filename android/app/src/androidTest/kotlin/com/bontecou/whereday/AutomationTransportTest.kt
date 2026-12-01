@@ -116,7 +116,10 @@ class AutomationTransportTest {
         approve(AutomationScope.exports)
         val selection=com.bontecou.whereday.export.ExportSelection(options=com.bontecou.whereday.export.ExportOptions(from=Instant.now().minusSeconds(120),until=Instant.now()))
         val reply=call("{\"version\":1,\"command\":\"export\",\"selection\":${com.bontecou.whereday.export.ExportSelectionCodec.encode(selection)}}")
-        assertEquals(0,reply.getInt("code"));assertEquals("purchase_required",reply.getString("error"));assertFalse(reply.has("uri"))
+        // Builds without Play billing (mapQa included) unlock every capability, so the scope alone is enough there.
+        // With billing configured, the export scope must never stand in for verified access.
+        if(graph.purchases.state.value.unlocked) {assertEquals(-1,reply.getInt("code"));assertFalse(reply.has("error"))}
+        else {assertEquals(0,reply.getInt("code"));assertEquals("purchase_required",reply.getString("error"));assertFalse(reply.has("uri"))}
     }
     @Test fun recordingPermissionIsNeverPromptedImplicitlyAndAnIdleStopIsAcknowledged():Unit=runBlocking {
         assertEquals(android.content.pm.PackageManager.PERMISSION_DENIED,androidx.core.content.ContextCompat.checkSelfPermission(context,android.Manifest.permission.ACCESS_FINE_LOCATION))

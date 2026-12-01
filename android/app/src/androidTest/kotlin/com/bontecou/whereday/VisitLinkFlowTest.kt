@@ -81,13 +81,27 @@ class VisitLinkFlowTest {
     }
     @Test fun linkedIntervalsStillRequireExplicitOverlapAdmission()=runBlocking {
         graph.history.dao.put(VisitRow(original))
-        show("isome://check-in?name=Overlap%20link&latitude=18&longitude=-66&arrival=2026-10-31T12:31:00Z");awaitName("Overlap link")
+        // An open check-in from 12:29 would swallow the stored 12:30-12:32 stay, which no trim can make room for
+        // (VisitOverlaps.Conflict), so saving still asks first. A trimmable overlap is covered below.
+        show("isome://check-in?name=Overlap%20link&latitude=18&longitude=-66&arrival=2026-10-31T12:29:00Z");awaitName("Overlap link")
         keyboard();compose.onNodeWithTag("visit-save").performClick()
+        compose.waitUntil(5000) {compose.onAllNodesWithTag("visit-overlap-dialog").fetchSemanticsNodes(atLeastOneRootRequired=false).isNotEmpty()}
         compose.onNodeWithTag("visit-overlap-dialog").assertIsDisplayed();assertEquals(1L,graph.history.dao.totalVisitCount())
         compose.onNodeWithTag("visit-overlap-cancel").performClick();assertEquals(1L,graph.history.dao.totalVisitCount())
-        compose.onNodeWithTag("visit-save").performClick();compose.onNodeWithTag("visit-overlap-save").performClick()
+        compose.onNodeWithTag("visit-save").performClick()
+        compose.waitUntil(5000) {compose.onAllNodesWithTag("visit-overlap-save").fetchSemanticsNodes(atLeastOneRootRequired=false).isNotEmpty()}
+        compose.onNodeWithTag("visit-overlap-save").performClick()
         compose.waitUntil(5000) {compose.onAllNodesWithTag("visit-save").fetchSemanticsNodes(atLeastOneRootRequired=false).isEmpty()}
         assertEquals(2L,graph.history.dao.totalVisitCount());assertEquals(original,graph.history.dao.visit(id)!!.value)
+    }
+    @Test fun linkedCheckInTrimsAnEarlierStayItOverlaps()=runBlocking {
+        graph.history.dao.put(VisitRow(original))
+        // A check-in at 12:31 lands inside the stored 12:30-12:32 stay: it ends that stay at 12:31, as iOS does (0a3cc343).
+        show("isome://check-in?name=Trim%20link&latitude=18&longitude=-66&arrival=2026-10-31T12:31:00Z");awaitName("Trim link")
+        compose.waitUntil(5000) {compose.onAllNodesWithTag("visit-overlap-notice").fetchSemanticsNodes().isNotEmpty()}
+        save()
+        assertEquals(2L,graph.history.dao.totalVisitCount())
+        assertEquals(at.plusSeconds(60),graph.history.dao.visit(id)!!.value.departedAt)
     }
     @Test fun missingCoordinatesNeverTriggerGpsOrAnAutomaticSave()=runBlocking {
         show("isome://check-in?name=Choose%20a%20place");awaitName("Choose a place")
