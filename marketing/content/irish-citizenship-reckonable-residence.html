@@ -51,7 +51,7 @@
   <h2 id="example">Worked example (synthetic data)</h2>
   <p><strong>All data below is invented for illustration. It is not a real person’s history.</strong></p>
   <p>Setup: the application date is 1 June 2026, so the continuous year is 1 June 2025 to 31 May 2026, which is 365 days. This example follows the reading above: a trip’s absence days are the full days between the departure date and the return date.</p>
-  <table>
+  <div class="table-scroll" role="region" aria-label="The invented trips and their full days abroad" tabindex="0"><table>
     <thead><tr><th>Trip</th><th>Left</th><th>Returned</th><th>Full days abroad</th></tr></thead>
     <tbody>
       <tr><td>A</td><td>12 Jul 2025</td><td>26 Jul 2025</td><td>13</td></tr>
@@ -59,7 +59,7 @@
       <tr><td>C</td><td>9 Mar 2026</td><td>22 Mar 2026</td><td>12</td></tr>
       <tr><td>D</td><td>2 May 2026</td><td>5 May 2026</td><td>2</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <ol>
     <li>Trip A: 13 to 25 July = 13 days. Trip B: 21 to 31 December = 11, plus 1 to 5 January = 5, so 16. Trip C: 10 to 21 March = 12. Trip D: 3 and 4 May = 2.</li>
     <li>Total: 13 + 16 + 12 + 2 = <strong>43 days</strong>, under the 70-day limit, with 27 days of margin. If you counted both the departure and return dates as absences, the trips would total 15 + 18 + 14 + 4 = 51 days, still under 70.</li>
