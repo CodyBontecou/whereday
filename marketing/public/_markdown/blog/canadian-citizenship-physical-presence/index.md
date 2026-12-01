@@ -111,4 +111,10 @@ Whereday records the countries you’re in on your iPhone, so your next list of 
 
 [Download free for iPhone](https://apps.apple.com/app/id6761960794)
 
+## Read next
+
+- [Applying for Irish citizenship?](https://whereday.com/blog/irish-citizenship-reckonable-residence/)
+
+Count 1,826 days and the 70-day limit.
+
 Source: https://whereday.com/blog/canadian-citizenship-physical-presence/
