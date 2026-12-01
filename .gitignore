@@ -54,3 +54,9 @@ docs/android-native-roadmap.md
 
 # Python bytecode from running scripts/ tests.
 __pycache__/
+
+# Xcode build output and build-system databases, wherever they land. Build
+# settings and environment values can end up inside these files.
+DerivedData/
+*.xcbuilddata/
+*.xcresult/
