@@ -1,5 +1,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application>
+        <!-- What's new QA (debug only): whereday://debug-whats-new?lastSeen=1.6.2&version=2.0.3&appearance=dark; see WhatsNewDebug. -->
+        <activity android:name="com.bontecou.whereday.MainActivity" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.VIEW" /><category android:name="android.intent.category.DEFAULT" /><category android:name="android.intent.category.BROWSABLE" /><data android:scheme="whereday" /><data android:host="debug-whats-new" /></intent-filter>
+        </activity>
         <provider android:name="com.bontecou.whereday.DebugDiagnosticsProvider" android:authorities="com.bontecou.whereday.diagnostics" android:exported="true" android:readPermission="android.permission.DUMP" />
         <!-- ADB-shell-only billing stand-in for Settings › Subscription UI checks; see DebugSubscriptionPreviewProvider. -->
         <provider android:name="com.bontecou.whereday.DebugSubscriptionPreviewProvider" android:authorities="com.bontecou.whereday.subscriptionpreview" android:exported="true" android:writePermission="android.permission.DUMP" android:readPermission="android.permission.DUMP" />

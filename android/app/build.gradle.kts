@@ -106,6 +106,51 @@ val checkReleasePurchaseVerifier = tasks.register("checkReleasePurchaseVerifier"
 }
 tasks.matching { it.name == "preReleaseBuild" || it.name.matches(Regex("publish\\w*Release\\w*")) }.configureEach { dependsOn(checkReleasePurchaseVerifier) }
 kotlin { jvmToolchain(17) }
+
+// What's new reads the Android changelog (android/CHANGELOG.android.md, plus CHANGELOG.android.<lang>.md translations)
+// and packages it as the assets CHANGELOG.md / CHANGELOG.<lang>.md. Only media the changelog references is copied
+// (paths such as ReleaseNoteVideos/route-replay.mp4, resolved against the iOS app's IsoMe/ folder), so the release
+// assets hold nothing the Android changelog doesn't show. mp4 is stored uncompressed, so AssetFileDescriptor works.
+abstract class GenerateChangelogAssets : DefaultTask() {
+    @get:InputFiles @get:PathSensitive(PathSensitivity.RELATIVE) abstract val changelogs: ConfigurableFileCollection
+    @get:Internal abstract val mediaRoot: DirectoryProperty
+    @get:InputFiles @get:PathSensitive(PathSensitivity.RELATIVE) abstract val media: ConfigurableFileCollection
+    @get:OutputDirectory abstract val outputDir: DirectoryProperty
+    @TaskAction fun generate() {
+        val out = outputDir.get().asFile
+        out.deleteRecursively()
+        out.mkdirs()
+        val files = changelogs.files.filter { it.isFile }
+        require(files.any { it.name == "CHANGELOG.android.md" }) { "android/CHANGELOG.android.md is missing" }
+        files.forEach { it.copyTo(File(out, it.name.replace("CHANGELOG.android", "CHANGELOG"))) }
+        val root = mediaRoot.get().asFile
+        referencedMedia(files).forEach { path ->
+            val source = File(root, path)
+            require(source.isFile && source.canonicalPath.startsWith(root.canonicalPath + File.separator)) { "Changelog media not found under IsoMe/: $path" }
+            source.copyTo(File(out, path))
+        }
+    }
+    companion object {
+        private val mediaLine = Regex("""^\s+!\[[^\]]*\]\(\s*([^)\s"]+)""", RegexOption.MULTILINE)
+        /** Media paths under release headings; the preamble before the first `## ` holds only format examples. */
+        fun referencedMedia(files: Collection<File>) = files.flatMap { file ->
+            val text = file.readText().replace("\r\n", "\n")
+            val releases = if (text.startsWith("## ")) text else text.substringAfter("\n## ", "")
+            mediaLine.findAll(releases).map { it.groupValues[1] }.toList()
+        }.toSortedSet()
+    }
+}
+val androidChangelogs = provider { rootProject.layout.projectDirectory.asFile.listFiles { file -> file.name.matches(Regex("CHANGELOG\\.android(\\.[A-Za-z0-9-]+)?\\.md")) }.orEmpty().toList() }
+val changelogMediaRoot = rootProject.layout.projectDirectory.dir("../IsoMe")
+val generateChangelogAssets = tasks.register<GenerateChangelogAssets>("generateChangelogAssets") {
+    changelogs.from(androidChangelogs)
+    mediaRoot.set(changelogMediaRoot)
+    media.from(androidChangelogs.map { files -> GenerateChangelogAssets.referencedMedia(files.filter { it.isFile }).map { changelogMediaRoot.file(it) } })
+    outputDir.set(layout.buildDirectory.dir("generated/changelog-assets"))
+}
+androidComponents.onVariants { variant ->
+    variant.sources.assets?.addGeneratedSourceDirectory(generateChangelogAssets, GenerateChangelogAssets::outputDir)
+}
 // ScrawlKit in the scrawl build type: hold three fingers to record the screen, your voice and touches and
 // send them to your coding agent through Scrawl on the Mac. It comes from ~/.m2
 // (`./gradlew publishToMavenLocal` in ~/dev/scrawl/android) and is left out where that isn't

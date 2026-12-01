@@ -17,6 +17,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.draw.clip
 import androidx.activity.compose.BackHandler
@@ -44,7 +45,7 @@ internal fun WheredayApp(graph: AppGraph, journal: JournalViewModel, onRecord: (
     val returnToSettings=clear.phase==JournalClearPhase.complete && ((clear.generation ?: "")!=entryGeneration || clearingAtEntry)
     LaunchedEffect(clear.generation) {journal.journalCleared(clear.generation)}
     val current = settings
-    val dark = when (current?.appearance) { "dark" -> true; "light" -> false; else -> isSystemInDarkTheme() }
+    val dark = when (WhatsNewDebug.appearance.value ?: current?.appearance) { "dark" -> true; "light" -> false; else -> isSystemInDarkTheme() }
     val view=LocalView.current
     val activity=LocalActivity.current
     SideEffect {activity?.window?.let {window ->
@@ -54,7 +55,10 @@ internal fun WheredayApp(graph: AppGraph, journal: JournalViewModel, onRecord: (
         }
     }}
     val presentations=remember {VisitLinkPresentations()}
-    CompositionLocalProvider(LocalVisitLinkPresentations provides presentations) { WheredayTheme(dark) {
+    // While What's new is up, the app behind it is hidden from TalkBack and UI automation, as behind a dialog.
+    val sheetShown=WhatsNewPresenter.current.value!=null && !clear.blocked
+    CompositionLocalProvider(LocalVisitLinkPresentations provides presentations) { WheredayTheme(dark) { Box(Modifier.fillMaxSize()) {
+      Box(Modifier.fillMaxSize().then(if(sheetShown) Modifier.clearAndSetSemantics {} else Modifier)) {
         if(clear.blocked) JournalWorkspaceFrame(false,primary={JournalClearBarrier(clear,graph.journalClear::clear)},companion={})
         JournalReadyState(clear) {
             if(current==null) JournalWorkspaceFrame(false,primary={Box(Modifier.fillMaxSize().background(wd.surface),contentAlignment=androidx.compose.ui.Alignment.Center) {WdLoading()}},companion={})
@@ -62,7 +66,10 @@ internal fun WheredayApp(graph: AppGraph, journal: JournalViewModel, onRecord: (
                 trackingPaywall,onTrackingPaywallDismiss)
         }
         if(!clear.blocked) WorkspaceRootDialogScope {PermissionAccessReview(accessReview?.takeIf {it.generation==clear.generation},onAccessDismiss,onAccessRequest,onAccessSettings)}
-    } }
+      }
+        // What's new draws over the whole app (after an update, or from Settings).
+        if(!clear.blocked) WhatsNewHost()
+    } } }
 }
 
 
@@ -116,6 +123,8 @@ internal fun WheredayApp(graph: AppGraph, journal: JournalViewModel, onRecord: (
                 entry=PaywallEntry.gate)},companion={})
             return
         }
+        // What's new after an update, once onboarding and the first plan choice are behind.
+        WhatsNewLauncher()
         if(trackingPaywall) PaywallDialog(purchase,checkout,{buy(it,UsagePaywall.settings)},{graph.purchases.restore(UsagePaywall.settings)},onTrackingPaywallDismiss)
         val places by graph.history.dao.observePlaces().collectAsStateWithLifecycle(emptyList())
         val count by graph.history.dao.pointCount().collectAsStateWithLifecycle(0L)

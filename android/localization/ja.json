@@ -1,6 +1,6 @@
 {
   "locale": "ja",
-  "defaultSourceSha256": "b2678e5682a9cf484ea8327744b900c0303332e3d50adcffe4110f54b0a08770",
+  "defaultSourceSha256": "8d1487e4c0a44e313cf8f9c647c5c39fa1cd8fd96efad15693d6e469e20ea129",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -14,7 +14,8 @@
     "recording_preset_places_summary": "Stops and route points about every 100 m.",
     "recording_preset_routes": "Places + routes",
     "recording_preset_routes_body": "Notes stops and records route points about every 25 m. Continues until you pause.",
-    "recording_preset_routes_summary": "Stops and route points about every 25 m."
+    "recording_preset_routes_summary": "Stops and route points about every 25 m.",
+    "whats_new_pause": "Pause"
   },
   "translations": {
     "active_recording_map_description": "赤茶色の経路は、選択した日付に関係なく現在の記録だけを表示します。開始フラグと現在地マーカーは、期間のマーカーとは別に表示されます。",
@@ -1743,11 +1744,6 @@
     "support_logs_title": "アクティビティログ",
     "support_no_handler": "このリンクを開けるアプリがありません。フィードバックは、サポートのメールアドレスをコピーしてお好みのメールアプリからお送りください。",
     "support_platform": "Android API %1$d",
-    "support_preview_automation": "ランチャーのショートカットで、記録の操作、タイムライン、エクスポートを使えます。設定には Automate 向けの操作ごとの自動化アクセスがあります。Automate への対応は試験的なものです。",
-    "support_preview_journal": "外出を記録し、地図とタイムラインを確認し、訪問と保存した場所を編集し、国別の滞在日数や写真の思い出を見てみましょう。",
-    "support_preview_notice": "このビルドは Android でのリリースに向けて検証中です。",
-    "support_preview_plan_portability": "8種類のエクスポート形式をプレビューし、対応する履歴ファイルをインポートできます。ファイルのエクスポート、自動エクスポート、Webhookは、週間・年間・買い切りのすべてのWheredayプランに含まれます。",
-    "support_preview_title": "Android 開発プレビュー",
     "support_privacy": "プライバシーポリシー",
     "support_rate_app": "Google Play で Whereday を評価",
     "support_release_notes": "リリースノート",
@@ -2171,9 +2167,31 @@
     "export_delivery_folder_policy_free": "フォルダへのエクスポートでは、同じ名前がある場合も両方のファイルを残します。フォルダは設定で選べます。",
     "export_delivery_help_free": "このファイルの共有先または保存先を選んでください。",
     "onboarding_export_note_free": "毎日フォルダに自動で書き出すことも、一度だけエクスポートすることもできます。",
-    "support_preview_portability_free": "8種類のエクスポート形式をプレビューし、対応する履歴ファイルをインポートできます。",
     "automation_detail_exports": "指定したフィルタで完全なファイルを作成します。",
     "country_preview_help": "プレビューには最初の100件のローカル日付が表示されます。国別CSVのエクスポートには選択した期間のすべての日付が含まれます。",
-    "archive_recipe_split_outing": "1外出1ファイル"
+    "archive_recipe_split_outing": "1外出1ファイル",
+    "whats_new_updated": "Whereday がアップデートされました",
+    "whats_new_changelog": "変更履歴",
+    "whats_new_app_version": "Whereday %1$s",
+    "whats_new_media": "メディア",
+    "whats_new_show_media": "メディアを表示",
+    "whats_new_full_changelog": "すべての変更履歴",
+    "whats_new_version": "バージョン %1$s",
+    "whats_new_version_dated": "バージョン %1$s、%2$s",
+    "whats_new_expand_version": "このバージョンを展開",
+    "whats_new_collapse_version": "このバージョンを折りたたむ",
+    "whats_new_expanded": "展開",
+    "whats_new_collapsed": "折りたたみ",
+    "whats_new_show_video": "ビデオを表示",
+    "whats_new_hide_video": "ビデオを隠す",
+    "whats_new_show_gif": "GIF を表示",
+    "whats_new_hide_gif": "GIF を隠す",
+    "whats_new_show_image": "画像を表示",
+    "whats_new_hide_image": "画像を隠す",
+    "whats_new_media_described": "%1$s：%2$s",
+    "whats_new_badge_video": "ビデオ",
+    "whats_new_badge_image": "画像",
+    "whats_new_play": "再生",
+    "whats_new_title": "新機能"
   }
 }

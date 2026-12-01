@@ -1,6 +1,6 @@
 {
   "locale": "pl",
-  "defaultSourceSha256": "b2678e5682a9cf484ea8327744b900c0303332e3d50adcffe4110f54b0a08770",
+  "defaultSourceSha256": "8d1487e4c0a44e313cf8f9c647c5c39fa1cd8fd96efad15693d6e469e20ea129",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -14,7 +14,8 @@
     "recording_preset_places_summary": "Stops and route points about every 100 m.",
     "recording_preset_routes": "Places + routes",
     "recording_preset_routes_body": "Notes stops and records route points about every 25 m. Continues until you pause.",
-    "recording_preset_routes_summary": "Stops and route points about every 25 m."
+    "recording_preset_routes_summary": "Stops and route points about every 25 m.",
+    "whats_new_pause": "Pause"
   },
   "translations": {
     "active_recording_map_description": "Rdzawa ścieżka pokazuje tylko bieżące rejestrowanie, niezależnie od wybranych dat. Jej flaga startowa i znacznik bieżącej pozycji są niezależne od znaczników zakresu dat.",
@@ -1896,11 +1897,6 @@
     "support_logs_title": "Logi aktywności",
     "support_no_handler": "Żadna aplikacja nie może otworzyć tego linku. Aby wysłać opinię, skopiuj adres e-mail pomocy i użyj preferowanej aplikacji pocztowej.",
     "support_platform": "Android API %1$d",
-    "support_preview_automation": "Używaj skrótów programu uruchamiającego do sterowania rejestrowaniem, Osi czasu i Eksportu. Ustawienia zawierają dostęp automatyzacji dla Automate z podziałem na akcje; obsługa Automate jest eksperymentalna.",
-    "support_preview_journal": "Rejestruj podróże, przeglądaj mapę i oś czasu, edytuj wizyty i zapisane miejsca oraz odkrywaj Dni w krajach i chwile ze zdjęć.",
-    "support_preview_notice": "Ta wersja jest wciąż weryfikowana pod kątem wydania na Androida.",
-    "support_preview_plan_portability": "Przeglądaj osiem formatów eksportu i importuj obsługiwane pliki historii. Eksport plików, zaplanowany eksport i webhooki są dostępne w każdym planie Whereday: tygodniowym, rocznym i dożywotnim.",
-    "support_preview_title": "Wersja deweloperska na Androida",
     "support_privacy": "Polityka prywatności",
     "support_rate_app": "Oceń Whereday w Google Play",
     "support_release_notes": "Informacje o wersji",
@@ -2351,9 +2347,31 @@
     "export_delivery_folder_policy_free": "Eksport do folderu zachowuje oba pliki, gdy nazwa już istnieje. Wybierz folder w Ustawieniach.",
     "export_delivery_help_free": "Wybierz, gdzie udostępnić lub zapisać ten plik.",
     "onboarding_export_note_free": "Zaplanuj codzienny eksport do folderu lub wyeksportuj jednorazowo.",
-    "support_preview_portability_free": "Przeglądaj osiem formatów eksportu i importuj obsługiwane pliki historii.",
     "automation_detail_exports": "Pełne pliki z wybranymi filtrami.",
     "country_preview_help": "Podgląd pokazuje pierwsze 100 dat lokalnych. Eksport CSV krajów obejmuje wszystkie daty z wybranego okresu.",
-    "archive_recipe_split_outing": "jeden plik na wyjście"
+    "archive_recipe_split_outing": "jeden plik na wyjście",
+    "whats_new_updated": "Whereday został zaktualizowany",
+    "whats_new_changelog": "Historia zmian",
+    "whats_new_app_version": "Whereday %1$s",
+    "whats_new_media": "Multimedia",
+    "whats_new_show_media": "Pokazuj multimedia",
+    "whats_new_full_changelog": "Pełna historia zmian",
+    "whats_new_version": "Wersja %1$s",
+    "whats_new_version_dated": "Wersja %1$s, %2$s",
+    "whats_new_expand_version": "Rozwiń tę wersję",
+    "whats_new_collapse_version": "Zwiń tę wersję",
+    "whats_new_expanded": "Rozwinięta",
+    "whats_new_collapsed": "Zwinięta",
+    "whats_new_show_video": "Pokaż wideo",
+    "whats_new_hide_video": "Ukryj wideo",
+    "whats_new_show_gif": "Pokaż GIF",
+    "whats_new_hide_gif": "Ukryj GIF",
+    "whats_new_show_image": "Pokaż obraz",
+    "whats_new_hide_image": "Ukryj obraz",
+    "whats_new_media_described": "%1$s: %2$s",
+    "whats_new_badge_video": "WIDEO",
+    "whats_new_badge_image": "OBRAZ",
+    "whats_new_play": "Odtwórz",
+    "whats_new_title": "Co nowego"
   }
 }

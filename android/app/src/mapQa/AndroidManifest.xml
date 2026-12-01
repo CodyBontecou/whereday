@@ -1,6 +1,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <queries><package android:name="com.bontecou.whereday.automationclient" /></queries>
     <application>
+        <!-- What's new QA, as in the debug manifest: whereday://debug-whats-new?lastSeen=1.6.2&version=2.0.3&appearance=dark; see WhatsNewDebug. -->
+        <activity android:name="com.bontecou.whereday.MainActivity" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.VIEW" /><category android:name="android.intent.category.DEFAULT" /><category android:name="android.intent.category.BROWSABLE" /><data android:scheme="whereday" /><data android:host="debug-whats-new" /></intent-filter>
+        </activity>
         <!-- Dedicated-package shell-only presentation fixture; no purchase or entitlement writes. -->
         <provider android:name=".QaSubscriptionPreviewProvider" android:authorities="${applicationId}.subscriptionpreview"
             android:exported="true" android:readPermission="android.permission.DUMP" android:writePermission="android.permission.DUMP" />

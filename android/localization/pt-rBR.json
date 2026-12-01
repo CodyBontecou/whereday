@@ -1,7 +1,7 @@
 {
   "locale": "pt-rBR",
   "catalogLocale": "pt-BR",
-  "defaultSourceSha256": "b2678e5682a9cf484ea8327744b900c0303332e3d50adcffe4110f54b0a08770",
+  "defaultSourceSha256": "8d1487e4c0a44e313cf8f9c647c5c39fa1cd8fd96efad15693d6e469e20ea129",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -15,7 +15,8 @@
     "recording_preset_places_summary": "Stops and route points about every 100 m.",
     "recording_preset_routes": "Places + routes",
     "recording_preset_routes_body": "Notes stops and records route points about every 25 m. Continues until you pause.",
-    "recording_preset_routes_summary": "Stops and route points about every 25 m."
+    "recording_preset_routes_summary": "Stops and route points about every 25 m.",
+    "whats_new_pause": "Pause"
   },
   "translations": {
     "active_recording_map_description": "O trajeto cor de ferrugem mostra apenas a gravação atual, independentemente das datas selecionadas. A bandeira de início e o marcador atual são separados dos marcadores do período.",
@@ -1846,11 +1847,6 @@
     "support_logs_title": "Registros de atividade",
     "support_no_handler": "Nenhum app conseguiu abrir este link. Para enviar feedback, copie o e-mail de suporte e use seu app de e-mail preferido.",
     "support_platform": "Android API %1$d",
-    "support_preview_automation": "Use atalhos do launcher para controlar a gravação, a Linha do tempo e Exportar. As Configurações incluem acesso de automação por ação para o Automate; o suporte ao Automate é experimental.",
-    "support_preview_journal": "Grave passeios, revise seu mapa e sua linha do tempo, edite visitas e lugares salvos e explore Dias por país e momentos em fotos.",
-    "support_preview_notice": "Esta versão ainda está sendo validada para um lançamento no Android.",
-    "support_preview_plan_portability": "Veja prévias de oito formatos de exportação e importe arquivos de histórico compatíveis. Exportações de arquivos, exportações agendadas e webhooks estão incluídos em todos os planos Whereday: semanal, anual ou vitalício.",
-    "support_preview_title": "Prévia de desenvolvimento para Android",
     "support_privacy": "Política de privacidade",
     "support_rate_app": "Avaliar o Whereday no Google Play",
     "support_release_notes": "Notas da versão",
@@ -2292,9 +2288,31 @@
     "export_delivery_folder_policy_free": "Exportações para pastas mantêm os dois arquivos quando o nome já existe. Escolha uma pasta em Configurações.",
     "export_delivery_help_free": "Escolha onde compartilhar ou salvar este arquivo.",
     "onboarding_export_note_free": "Agende uma exportação diária para uma pasta ou exporte uma vez.",
-    "support_preview_portability_free": "Veja prévias de oito formatos de exportação e importe arquivos de histórico compatíveis.",
     "automation_detail_exports": "Arquivos completos com os filtros solicitados.",
     "country_preview_help": "A prévia mostra as primeiras 100 datas locais. Exportar o CSV de países inclui todas as datas do período selecionado.",
-    "archive_recipe_split_outing": "um arquivo por saída"
+    "archive_recipe_split_outing": "um arquivo por saída",
+    "whats_new_updated": "O Whereday foi atualizado",
+    "whats_new_changelog": "Histórico de mudanças",
+    "whats_new_app_version": "Whereday %1$s",
+    "whats_new_media": "Mídia",
+    "whats_new_show_media": "Mostrar mídia",
+    "whats_new_full_changelog": "Histórico completo",
+    "whats_new_version": "Versão %1$s",
+    "whats_new_version_dated": "Versão %1$s, %2$s",
+    "whats_new_expand_version": "Expandir esta versão",
+    "whats_new_collapse_version": "Recolher esta versão",
+    "whats_new_expanded": "Expandida",
+    "whats_new_collapsed": "Recolhida",
+    "whats_new_show_video": "Mostrar vídeo",
+    "whats_new_hide_video": "Ocultar vídeo",
+    "whats_new_show_gif": "Mostrar GIF",
+    "whats_new_hide_gif": "Ocultar GIF",
+    "whats_new_show_image": "Mostrar imagem",
+    "whats_new_hide_image": "Ocultar imagem",
+    "whats_new_media_described": "%1$s: %2$s",
+    "whats_new_badge_video": "VÍDEO",
+    "whats_new_badge_image": "IMAGEM",
+    "whats_new_play": "Reproduzir",
+    "whats_new_title": "Novidades"
   }
 }

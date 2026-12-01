@@ -1,807 +1,471 @@
 import SwiftUI
 import AVKit
-import Notelet
 
-// MARK: - In-app release notes
+// MARK: - In-app changelog (What's new)
 
+/// What's new, driven by the bundled CHANGELOG.md (see `Changelog`).
 enum IsoMeReleaseNotes {
-    private static func releaseNoteVideoURL(_ resourceName: String) -> URL {
-        if let url = Bundle.main.url(
-            forResource: resourceName,
-            withExtension: "mp4",
-            subdirectory: "ReleaseNoteVideos"
-        ) {
-            return url
-        }
+    /// Kept from the Notelet package this sheet replaced, so a version seen before stays seen.
+    static let lastSeenVersionKey = "Notelet.LatestSeenAppVersion"
+    /// The viewer's Media switch: unset follows each entry's author default; on/off overrides all.
+    static let mediaPreferenceKey = "changelog.mediaPreference"
 
-        if let url = Bundle.main.url(forResource: resourceName, withExtension: "mp4") {
-            return url
-        }
-
-        assertionFailure("Missing release note video resource: \(resourceName).mp4")
-        return URL(fileURLWithPath: "/dev/null")
-    }
-
-    /// Newest first; the first entry is what Settings opens as "What's new".
-    static let notes: [ReleaseNotesVersion] = [
-        .init(
-            version: "2.0",
-            items: [
-                .list(
-                    title: "The map is now home",
-                    rows: [
-                        .init(symbolSystemName: "map", title: "Your day, on the map",
-                              description: "Open straight onto your day. Pull up the day sheet for your stops and moves, or replay a day on the map."),
-                        .init(symbolSystemName: "square.grid.2x2", title: "A year in days",
-                              description: "Explore your year in Atlas, colored by country. In Places, see how often you return to the places you've named."),
-                        .init(symbolSystemName: "archivebox", title: "Exports, in your words",
-                              description: "Build an export as a sentence, choose its format and destination, and save it as a recipe."),
-                        .init(symbolSystemName: "applewatch", title: "Your day at a glance",
-                              description: "New widgets, a Live Activity for the Lock Screen and Dynamic Island, and a refreshed Apple Watch app.")
-                    ]
-                )
-            ]
-        ),
-        .init(
-            version: "1.7.17",
-            items: [
-                .media(
-                    kind: .video,
-                    url: releaseNoteVideoURL("manual-visit-shortcuts"),
-                    title: "Check in and out with Shortcuts",
-                    description: "Start a manual visit at a saved place or coordinates, then finish it with Check Out. Choose the visit when more than one is open."
-                ),
-                .list(
-                    title: "More ways to log your visits",
-                    rows: [
-                        .init(
-                            symbolSystemName: "mappin.and.ellipse",
-                            title: "Log a visit from Shortcuts",
-                            description: "Use a saved place, enter coordinates, or your current location when permission allows."
-                        ),
-                        .init(
-                            symbolSystemName: "checkmark.circle",
-                            title: "Keep overlapping visits intentional",
-                            description: "Shortcuts warns about overlaps. Turn on Allow Overlap only when you want both records."
-                        ),
-                        .init(
-                            symbolSystemName: "link",
-                            title: "Open visit forms with a link",
-                            description: "Links can open Check In, Add Past Visit, or a visit's details."
-                        )
-                    ]
-                )
-            ]
-        ),
-        .init(
-            version: "1.7.16",
-            items: [
-                .list(
-                    title: "Watch sync and smoother maps",
-                    rows: [
-                        .init(
-                            symbolSystemName: "applewatch",
-                            title: "Sync your Watch visits",
-                            description: "Watch recordings now include visited places. Open Whereday on your iPhone and tap Sync Now in the Watch app to retry a transfer."
-                        ),
-                        .init(
-                            symbolSystemName: "arrow.triangle.2.circlepath",
-                            title: "Keep completed outings up to date",
-                            description: "The iPhone app refreshes when your Watch sends an outing's completion update."
-                        ),
-                        .init(
-                            symbolSystemName: "map",
-                            title: "Smoother GPS maps",
-                            description: "GPS dots adjust to the visible map area and zoom level to keep large location histories responsive."
-                        )
-                    ]
-                )
-            ]
-        ),
-        .init(
-            version: "1.7.15",
-            items: [
-                .list(
-                    title: "Explore your photo map",
-                    rows: [
-                        .init(
-                            symbolSystemName: "circle.grid.3x3.fill",
-                            title: "Photos as dots",
-                            description: "Turn on Photo dots in the map filters for a clearer view of where you took your photos. Your choice is saved."
-                        ),
-                        .init(
-                            symbolSystemName: "photo.on.rectangle",
-                            title: "Browse every photo",
-                            description: "Explore all matching photos in each group, or use Browse Photo Places to find locations beyond the markers currently shown on the map."
-                        ),
-                        .init(
-                            symbolSystemName: "hand.tap",
-                            title: "Easier photo selection",
-                            description: "Open the photo you intended, even when nearby dots or route markers overlap."
-                        )
-                    ] + (MyselfClaimFeature.isEnabled ? [
-                        .init(
-                            symbolSystemName: "gift",
-                            title: "Claim your myself.md access",
-                            description: "Existing purchasers can verify their purchase in Settings and sign in to myself.md to claim complimentary lifetime access."
-                        )
-                    ] : [])
-                )
-            ]
-        ),
-        .init(
-            version: "1.7.14",
-            items: [
-                .list(
-                    title: "Dark mode and country days",
-                    rows: [
-                        .init(
-                            symbolSystemName: "moon",
-                            title: "Choose your appearance",
-                            description: "Use System, Light, or Dark in Settings."
-                        ),
-                        .init(
-                            symbolSystemName: "globe.europe.africa",
-                            title: "Days in each country",
-                            description: "Open Country Days from Timeline. Review recorded local dates and add or edit manual stays without counting overlapping days twice."
-                        ),
-                        .init(
-                            symbolSystemName: "square.and.arrow.up",
-                            title: "Export your country days",
-                            description: "The tracker is free. Export CSV with your existing lifetime export purchase."
-                        ),
-                        .init(
-                            symbolSystemName: "clock.arrow.circlepath",
-                            title: "Include earlier history",
-                            description: "Analyze saved locations with saved progress, stopping and resuming, and clearer messages when country lookup is unavailable."
-                        )
-                    ]
-                )
-            ]
-        ),
-        .init(
-            version: "1.7.13",
-            items: [
-                .list(
-                    title: "Manage your saved places",
-                    rows: [
-                        .init(
-                            symbolSystemName: "bookmark",
-                            title: "Saved Locations in Settings",
-                            description: "Add, edit, search, and delete reusable locations. Your past visits stay unchanged."
-                        ),
-                        .init(
-                            symbolSystemName: "square.and.arrow.down",
-                            title: "Review CSV imports",
-                            description: "Review locations, invalid rows, and duplicates before importing. Keep existing locations or update matches."
-                        ),
-                        .init(
-                            symbolSystemName: "mappin.and.ellipse",
-                            title: "Save places missing from Maps",
-                            description: "Drop a precise map pin or enter exact coordinates to save any location."
-                        )
-                    ]
-                ),
-                .list(
-                    title: "Maps and visit fixes",
-                    rows: [
-                        .init(
-                            symbolSystemName: "map",
-                            title: "Use your default navigation app",
-                            description: "Open in Maps uses your default navigation app where supported, with Apple Maps as a fallback."
-                        ),
-                        .init(
-                            symbolSystemName: "trash",
-                            title: "Smoother visit deletion",
-                            description: "Deleting a visit now closes its details screen correctly."
-                        )
-                    ]
-                )
-            ]
-        ),
-        .init(
-            version: "1.7.4",
-            items: [
-                .media(
-                    kind: .video,
-                    url: releaseNoteVideoURL("remote-past-visits"),
-                    title: "Add past visits from anywhere",
-                    description: "Search Apple Maps for a place or address, confirm it on the map, and save the visit without using your current GPS location."
-                ),
-                .list(
-                    title: "Pick the right place",
-                    rows: [
-                        .init(
-                            symbolSystemName: "map",
-                            title: "Search or drop a pin",
-                            description: "Find a business, landmark, or street address, or place a pin at the exact coordinate."
-                        ),
-                        .init(
-                            symbolSystemName: "bookmark",
-                            title: "Reuse saved locations",
-                            description: "Choose a saved location for a past visit, or save a newly selected place so it is ready next time."
-                        ),
-                        .init(
-                            symbolSystemName: "location.slash",
-                            title: "No current location required",
-                            description: "Past visits work without Location permission and never fall back to your current GPS position."
-                        ),
-                        .init(
-                            symbolSystemName: "clock.badge.checkmark",
-                            title: "Keep the visit in context",
-                            description: "Set arrival and departure times. After you save, the map jumps to the visit and its date range."
-                        )
-                    ]
-                )
-            ]
-        ),
-        .init(
-            version: "1.7.3",
-            items: [
-                .list(
-                    title: "More control over movement history",
-                    rows: [
-                        .init(
-                            symbolSystemName: "trash",
-                            title: "Delete outings",
-                            description: "Open any recorded or inferred outing and delete it from the details screen. Its GPS route points are removed, visits from the same time stay in your history, and deleting a live outing stops tracking first."
-                        )
-                    ]
-                )
-            ]
-        ),
-        .init(
-            version: "1.7.2",
-            items: [
-                .list(
-                    title: "More control over familiar places",
-                    rows: [
-                        .init(
-                            symbolSystemName: "house",
-                            title: "Save reusable locations",
-                            description: "Save places like Home, Work, or a favorite café once, then reuse them when adding visits on future days. Nearby automatic visits can use the saved name before network geocoding."
-                        ),
-                        .init(
-                            symbolSystemName: "square.and.arrow.up",
-                            title: "Export settings stick",
-                            description: "The Export tab now remembers your selected formats, data type, filters, dates, and one-file-per-day choice the next time you return."
-                        ),
-                        .init(
-                            symbolSystemName: "pencil",
-                            title: "Rename outings from Shortcuts",
-                            description: "While a route is recording, use the new Rename Current Outing action in Shortcuts or Siri to name the trip without opening Whereday."
-                        ),
-                        .init(
-                            symbolSystemName: "doc.text.magnifyingglass",
-                            title: "Clearer export path previews",
-                            description: "File paths using {title} or {name} now show a sensible data-type fallback for Visits, Points, and All exports when no outing title exists."
-                        )
-                    ]
-                )
-            ]
-        ),
-        .init(
-            version: "1.7.1",
-            items: [
-                .list(
-                    title: "Timeline fixes",
-                    rows: [
-                        .init(
-                            symbolSystemName: "calendar.badge.clock",
-                            title: "Find past days faster",
-                            description: "When today has no timeline events, Whereday now opens the most recent day with saved visits or movement so your history is easier to review."
-                        ),
-                        .init(
-                            symbolSystemName: "calendar",
-                            title: "Date controls stay visible",
-                            description: "Empty days now keep the overview and date picker on screen, with a quick jump back to your latest data."
-                        )
-                    ]
-                )
-            ]
-        ),
-        .init(
-            version: "1.7",
-            items: [
-                .list(
-                    title: "A clearer view of your days",
-                    rows: [
-                        .init(
-                            symbolSystemName: "calendar",
-                            title: "Daily timeline",
-                            description: "Review visits and movement sessions together by day, with quick controls for today, yesterday, and any date you choose."
-                        ),
-                        .init(
-                            symbolSystemName: "mappin.and.ellipse",
-                            title: "Save and confirm places",
-                            description: "Add current or past visits from the map, confirm detected places, or correct them with nearby place suggestions."
-                        ),
-                        .init(
-                            symbolSystemName: "clock.badge.checkmark",
-                            title: "Edit visit times",
-                            description: "Adjust arrival and departure times, mark a visit as still in progress, and keep the visit history accurate."
-                        ),
-                        .init(
-                            symbolSystemName: "square.and.arrow.up",
-                            title: "Smoother exports",
-                            description: "Outing exports now plan filenames more accurately, preserve visit correction details, and present sharing more reliably."
-                        ),
-                        .init(
-                            symbolSystemName: "slider.horizontal.3",
-                            title: "Map polish",
-                            description: "Place prompts stay dismissed around the same area, and add-place controls step out of the way while filters are open."
-                        )
-                    ]
-                )
-            ]
-        ),
-        .init(
-            version: "1.6.2",
-            items: [
-                .media(
-                    kind: .video,
-                    url: releaseNoteVideoURL("apple-watch-tracking"),
-                    title: "Track from Apple Watch",
-                    description: "Start location tracking from your wrist, watch the live timer, and review today’s visits, distance, points, and current location."
-                ),
-                .list(
-                    title: "New Apple Watch app",
-                    rows: [
-                        .init(
-                            symbolSystemName: "applewatch",
-                            title: "Track from your wrist",
-                            description: "Start or stop Whereday tracking directly on Apple Watch without opening your iPhone."
-                        ),
-                        .init(
-                            symbolSystemName: "figure.walk",
-                            title: "Today’s stats at a glance",
-                            description: "See visits, distance, location points, current location, and remaining session time right on the watch."
-                        ),
-                        .init(
-                            symbolSystemName: "rectangle.on.rectangle",
-                            title: "Watch face complications",
-                            description: "Add Whereday to supported watch faces for quick tracking status and today’s totals."
-                        )
-                    ]
-                ),
-                .media(
-                    kind: .video,
-                    url: releaseNoteVideoURL("multi-format-export"),
-                    title: "Export multiple formats",
-                    description: "Tap several export formats at once — JSON, CSV, Markdown, GPX, KML, GeoJSON, OwnTracks, and Overland — and Whereday prepares a separate file for each."
-                ),
-                .media(
-                    kind: .video,
-                    url: releaseNoteVideoURL("outings-export"),
-                    title: "Export every outing",
-                    description: "The Export tab can now write one file per outing, with previews that show the exact format, count, and filenames before you share or save."
-                ),
-                .media(
-                    kind: .video,
-                    url: releaseNoteVideoURL("outing-detail-export"),
-                    title: "Share a single outing",
-                    description: "Open any outing and export it directly in JSON, CSV, Markdown, OwnTracks, Overland, GPX, KML, or GeoJSON."
-                ),
-                .list(
-                    title: "More control over outing exports",
-                    rows: [
-                        .init(
-                            symbolSystemName: "doc.text.magnifyingglass",
-                            title: "Markdown pages for your log",
-                            description: "Markdown outing exports include YAML front matter, notes, visits, and route points so they drop cleanly into a journal or PKM system."
-                        ),
-                        .init(
-                            symbolSystemName: "tag",
-                            title: "Filenames can use outing names",
-                            description: "Use {title} or {name} in export paths, and Whereday keeps one-file-per-outing exports distinct automatically."
-                        ),
-                        .init(
-                            symbolSystemName: "point.topleft.down.curvedto.point.bottomright.up",
-                            title: "Routes work in every format",
-                            description: "JSON and CSV summarize each outing, while GPX, KML, GeoJSON, OwnTracks, and Overland export the route fixes."
-                        )
-                    ]
-                )
-            ]
-        ),
-        .init(
-            version: "1.6.1",
-            items: [
-                .media(
-                    kind: .video,
-                    url: releaseNoteVideoURL("outings-dashboard"),
-                    title: "Outings for every trip",
-                    description: "Recorded sessions now live in a dedicated Outings tab, with totals, live/current status, inferred badges, and quick access to every route."
-                ),
-                .media(
-                    kind: .video,
-                    url: releaseNoteVideoURL("route-replay"),
-                    title: "Replay your route",
-                    description: "Open an outing to watch the path play back with a moving marker, scrubber, elapsed time, duration, and distance stats."
-                ),
-                .media(
-                    kind: .video,
-                    url: releaseNoteVideoURL("map-focus"),
-                    title: "Jump from outing to map",
-                    description: "Show an outing on the main map to focus the exact route, start and finish markers, and cleaned-up current visit state."
-                ),
-                .media(
-                    kind: .video,
-                    url: releaseNoteVideoURL("visit-renaming"),
-                    title: "Name visits faster",
-                    description: "Rename stops from nearby business suggestions, filter the list, and reset back to the detected location whenever you need."
-                ),
-                .media(
-                    kind: .video,
-                    url: releaseNoteVideoURL("inferred-rules"),
-                    title: "Sort and filter outings",
-                    description: "Sort your outing history and show or hide inferred historical outings so the timeline matches how you want to review trips."
-                )
-            ]
-        ),
-        .init(
-            version: "1.5.0",
-            items: [
-                .list(
-                    title: "What’s new in Whereday",
-                    rows: [
-                        .init(
-                            symbolSystemName: "eye",
-                            title: "Preview before exporting",
-                            description: "Check the destination, file names, counts, warnings, and contents before writing or sharing your location history."
-                        ),
-                        .init(
-                            symbolSystemName: "bell.badge",
-                            title: "More dependable daily exports",
-                            description: "Scheduled exports now use iOS background wakes, server nudges, and a tap-to-retry fallback notification to run closer to your chosen time."
-                        ),
-                        .init(
-                            symbolSystemName: "folder",
-                            title: "Cleaner export organization",
-                            description: "File path templates now support folders, more date tokens, and a dated-folder preset for tidy daily archives."
-                        ),
-                        .init(
-                            symbolSystemName: "calendar",
-                            title: "Quickly focus on yesterday",
-                            description: "New Yesterday filters make it easier to review or export the previous day’s visits and tracks."
-                        ),
-                        .init(
-                            symbolSystemName: "sparkles",
-                            title: "A fresh coat of polish",
-                            description: "Whereday has a refreshed app icon and updated release polish across the app experience."
-                        )
-                    ]
-                )
-            ]
-        )
-    ]
-
-    /// The version whose notes open automatically once, or nil when automatic presentation is off.
+    /// The version whose notes open automatically, or nil when automatic presentation is off.
     static var presentedVersion: String? {
         #if DEBUG
-        if ProcessInfo.processInfo.arguments.contains("--seed-screenshot-data") { return nil }
+        if ProcessInfo.processInfo.arguments.contains("--seed-screenshot-data")
+            && !ProcessInfo.processInfo.arguments.contains("--show-whats-new") { return nil }
         #endif
         if RecordingHandoffStore.isReplay { return nil }
 
         return AppInfo.version
     }
-}
 
-// MARK: - Model
-
-/// The same shape the Notelet package used, so the notes above read unchanged.
-struct ReleaseNotesVersion: Identifiable {
-    let version: String
-    let items: [ReleaseNoteItem]
-    var id: String { version }
-
-    init(version: String, items: [ReleaseNoteItem]) {
-        self.version = version
-        self.items = items
+    /// Every release up to the installed version, for Settings › What's new and Full changelog.
+    static var history: [ChangelogRelease] {
+        ChangelogVersion.history(Changelog.releases, current: AppInfo.version)
     }
 
-    var hasMedia: Bool {
-        items.contains { if case .media = $0 { return true } else { return false } }
+    /// Releases to show once after an update: everything newer than the last seen version.
+    static func releasesToPresent(defaults: UserDefaults = .standard) -> [ChangelogRelease] {
+        guard let version = presentedVersion else { return [] }
+        return ChangelogVersion.releasesToPresent(
+            Changelog.releases,
+            current: version,
+            lastSeen: defaults.string(forKey: lastSeenVersionKey)
+        )
     }
-
-    /// The first media title, or the first list title, leads the page.
-    var headline: LocalizedStringResource? {
-        for item in items {
-            if case .media(_, _, let title, _) = item { return title }
-        }
-        for item in items {
-            if case .list(let title, _) = item { return title }
-        }
-        return nil
-    }
-}
-
-enum ReleaseNoteItem {
-    enum MediaKind {
-        case video
-    }
-
-    var isMedia: Bool {
-        if case .media = self { return true }
-        return false
-    }
-
-    struct Row {
-        let symbolSystemName: String
-        let title: LocalizedStringResource
-        let description: LocalizedStringResource
-
-        init(symbolSystemName: String, title: LocalizedStringResource, description: LocalizedStringResource) {
-            self.symbolSystemName = symbolSystemName
-            self.title = title
-            self.description = description
-        }
-    }
-
-    case media(kind: MediaKind, url: URL, title: LocalizedStringResource, description: LocalizedStringResource)
-    case list(title: LocalizedStringResource, rows: [Row])
 }
 
 // MARK: - Presentation
 
 extension View {
-    /// Shows the current version's notes once, then remembers it was seen.
+    /// Shows the changelog for versions newer than the last seen one, then remembers it was seen.
     func isoMeReleaseNotesSheet() -> some View {
         modifier(ReleaseNotesPresenter())
     }
 }
 
 private struct ReleaseNotesPresenter: ViewModifier {
-    @State private var presented: ReleaseNotesVersion?
+    private struct Presentation: Identifiable {
+        let releases: [ChangelogRelease]
+        var id: String { releases.map(\.version).joined(separator: ",") }
+    }
+
+    @State private var presented: Presentation?
 
     func body(content: Content) -> some View {
         content
             .onAppear {
-                guard presented == nil,
-                      let version = IsoMeReleaseNotes.presentedVersion,
-                      // Keep Notelet's key so versions seen before this sheet existed stay seen.
-                      UserDefaults.standard.string(forKey: NoteletStorageKey.latestSeenAppVersion) != version,
-                      let release = IsoMeReleaseNotes.notes.first(where: { $0.version == version }),
-                      !release.items.isEmpty else { return }
-                presented = release
+                guard presented == nil else { return }
+                #if DEBUG
+                // e2e: --show-whats-new starts from the author's media defaults (Media switch unset).
+                if ProcessInfo.processInfo.arguments.contains("--show-whats-new") {
+                    UserDefaults.standard.removeObject(forKey: IsoMeReleaseNotes.mediaPreferenceKey)
+                }
+                #endif
+                let releases = IsoMeReleaseNotes.releasesToPresent()
+                guard !releases.isEmpty else { return }
+                presented = Presentation(releases: releases)
             }
             .sheet(item: $presented, onDismiss: {
                 if let version = IsoMeReleaseNotes.presentedVersion {
-                    UserDefaults.standard.set(version, forKey: NoteletStorageKey.latestSeenAppVersion)
+                    UserDefaults.standard.set(version, forKey: IsoMeReleaseNotes.lastSeenVersionKey)
                 }
-            }) { release in
-                WhatsNewSheet(release: release)
+            }) { presentation in
+                WhatsNewSheet(releases: presentation.releases, mode: .update)
             }
     }
 }
 
-/// One release: headline, looping clip, highlights, and a way back to earlier releases.
+/// The plain-text changelog sheet: after an update (new versions) or from Settings (all versions).
 struct WhatsNewSheet: View {
-    let release: ReleaseNotesVersion
+    enum Mode {
+        /// Opened after an update: "Whereday updated / What's new", with Continue and Full changelog.
+        case update
+        /// Opened from Settings: every version.
+        case history
+    }
+
+    let releases: [ChangelogRelease]
+    var mode: Mode = .update
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         NavigationStack {
-            ReleaseNotesPage(release: release, onClose: { dismiss() })
-                .toolbar(.hidden, for: .navigationBar)
-                .navigationTitle("What's new")
+            ChangelogPage(
+                releases: releases,
+                caption: mode == .update
+                    ? String(localized: "Whereday updated")
+                    : String(localized: "Whereday \(AppInfo.version)"),
+                title: mode == .update ? String(localized: "What's new") : String(localized: "Changelog"),
+                showsFullChangelogLink: mode == .update && IsoMeReleaseNotes.history.count > releases.count,
+                onContinue: { dismiss() }
+            )
+            .toolbar(.hidden, for: .navigationBar)
         }
         .presentationDragIndicator(.visible)
-        .presentationBackground(TE.surface)
+        .accessibilityIdentifier("whats-new-sheet")
     }
 }
 
-private struct ReleaseNotesPage: View {
-    let release: ReleaseNotesVersion
-    var onClose: (() -> Void)?
-    @Environment(\.dismiss) private var dismiss
+/// Header, versions and footer. Also the "Full changelog" destination (without a footer).
+private struct ChangelogPage: View {
+    let releases: [ChangelogRelease]
+    let caption: String
+    let title: String
+    var showsFullChangelogLink = false
+    var onContinue: (() -> Void)?
+
+    @AppStorage(IsoMeReleaseNotes.mediaPreferenceKey) private var mediaPreference = ""
+    @State private var collapsedVersions: Set<String> = []
+    /// Per-item choices; cleared whenever the Media switch is flipped.
+    @State private var mediaOverrides: [String: Bool] = [:]
+
+    private var hasMedia: Bool { releases.contains(where: \.hasMedia) }
+
+    /// The viewer's choice, or nil to follow each entry's `collapsed` flag.
+    private var mediaChoice: Bool? {
+        switch mediaPreference {
+        case "on": true
+        case "off": false
+        default: nil
+        }
+    }
+
+    private var mediaSwitch: Binding<Bool> {
+        Binding(
+            get: {
+                mediaChoice ?? releases.contains { release in
+                    release.sections.contains { $0.entries.contains { $0.media.map { !$0.collapsed } ?? false } }
+                }
+            },
+            set: { isOn in
+                mediaPreference = isOn ? "on" : "off"
+                mediaOverrides = [:]
+            }
+        )
+    }
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 0) {
-                HStack(alignment: .top, spacing: 12) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("WHAT'S NEW · \(release.version)")
-                            .font(TE.mono(.caption2))
-                            .tracking(1.5)
-                            .foregroundStyle(TE.textMuted)
-                        if let headline = release.headline {
-                            Text(headline)
-                                .font(TE.editorial(.largeTitle))
-                                .fixedSize(horizontal: false, vertical: true)
-                                .accessibilityAddTraits(.isHeader)
-                        }
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    if let onClose {
-                        BackPageCircleButton(systemImage: "xmark", label: "Close", action: onClose)
+        VStack(spacing: 0) {
+            header
+            Divider().overlay(ChangelogColors.rule)
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: 4) {
+                    ForEach(releases) { release in
+                        versionView(release)
                     }
                 }
-                .padding(.leading, 24)
-                .padding(.trailing, 20)
-                .padding(.top, 24)
+                .padding(.horizontal, 24)
+                .padding(.top, 8)
+                .padding(.bottom, 24)
+            }
+            .accessibilityIdentifier("whats-new-list")
+            if let onContinue {
+                Divider().overlay(ChangelogColors.rule)
+                footer(onContinue)
+            }
+        }
+        .background(Color(.systemBackground).ignoresSafeArea())
+    }
 
-                ForEach(Array(release.items.enumerated()), id: \.offset) { index, item in
-                    itemView(item, isFirst: index == 0, followsMedia: index > 0 && release.items[index - 1].isMedia)
-                }
+    // MARK: Header
+
+    private var header: some View {
+        HStack(alignment: .bottom, spacing: 12) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(verbatim: caption)
+                    .font(.system(.footnote, design: .monospaced))
+                    .foregroundStyle(.secondary)
+                Text(verbatim: title)
+                    .font(.system(.title, design: .monospaced).bold())
+                    .foregroundStyle(.primary)
+                    .accessibilityAddTraits(.isHeader)
+                    .accessibilityIdentifier("whats-new-title")
             }
-            .padding(.bottom, 24)
+            .frame(maxWidth: .infinity, alignment: .leading)
+
+            if hasMedia {
+                Toggle(isOn: mediaSwitch) {
+                    Text("Media")
+                        .font(.system(.footnote, design: .monospaced))
+                        .foregroundStyle(.secondary)
+                }
+                .fixedSize()
+                .tint(ChangelogColors.accentFill)
+                .frame(minHeight: 44)
+                .accessibilityLabel("Show media")
+                .accessibilityIdentifier("whats-new-media-switch")
+            }
         }
-        .scrollIndicators(.hidden)
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            if onClose != nil {
-                VStack(spacing: 4) {
-                    Button("Continue") { onClose?() }
-                        .buttonStyle(BackPagePillButtonStyle(kind: .filled))
-                    if IsoMeReleaseNotes.notes.count > 1 {
-                        NavigationLink("Earlier releases") {
-                            EarlierReleasesView(current: release.version)
-                        }
-                        .font(.footnote)
-                        .frame(maxWidth: .infinity, minHeight: 44)
+        .padding(.horizontal, 24)
+        .padding(.top, 20)
+        .padding(.bottom, 16)
+    }
+
+    // MARK: Versions
+
+    @ViewBuilder
+    private func versionView(_ release: ChangelogRelease) -> some View {
+        let isOpen = !collapsedVersions.contains(release.version)
+        VStack(alignment: .leading, spacing: 14) {
+            Button {
+                if isOpen {
+                    collapsedVersions.insert(release.version)
+                } else {
+                    collapsedVersions.remove(release.version)
+                }
+            } label: {
+                HStack(alignment: .firstTextBaseline, spacing: 10) {
+                    Text(verbatim: release.version)
+                        .font(.system(.headline, design: .monospaced).bold())
+                        .foregroundStyle(.primary)
+                    if let date = release.date {
+                        Text(verbatim: ChangelogDate.format(date))
+                            .font(.system(.footnote, design: .monospaced))
+                            .foregroundStyle(.secondary)
                     }
+                    Spacer(minLength: 0)
+                    Text(verbatim: isOpen ? "[-]" : "[+]")
+                        .font(.system(.footnote, design: .monospaced))
+                        .foregroundStyle(.secondary)
                 }
-                .padding(.horizontal, 20)
-                .padding(.top, 10)
-                .padding(.bottom, 8)
-                .background(TE.surface.ignoresSafeArea(edges: .bottom))
+                .frame(minHeight: 32)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(versionAccessibilityLabel(release))
+            .accessibilityValue(isOpen ? Text("Expanded") : Text("Collapsed"))
+            .accessibilityHint(isOpen ? Text("Collapses this version") : Text("Expands this version"))
+            .accessibilityAddTraits([.isButton, .isHeader])
+            .accessibilityIdentifier("whats-new-version-\(release.version)")
+
+            if isOpen {
+                ForEach(release.sections) { section in
+                    sectionView(section)
+                }
             }
         }
-        .background(TE.surface.ignoresSafeArea())
-        .foregroundStyle(TE.textPrimary)
-        .tint(TE.textPrimary)
+        .padding(.top, 16)
+        .padding(.bottom, 12)
+    }
+
+    private func versionAccessibilityLabel(_ release: ChangelogRelease) -> Text {
+        if let date = release.date {
+            return Text("Version \(release.version), \(ChangelogDate.format(date))")
+        }
+        return Text("Version \(release.version)")
+    }
+
+    private func sectionView(_ section: ChangelogSection) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(verbatim: section.label.uppercased())
+                .font(.system(.caption, design: .monospaced).bold())
+                .tracking(1)
+                .foregroundStyle(ChangelogColors.sectionColor(section.kind))
+                .accessibilityLabel(Text(verbatim: section.label))
+                .accessibilityAddTraits(.isHeader)
+            VStack(alignment: .leading, spacing: 10) {
+                ForEach(section.entries) { entry in
+                    entryView(entry)
+                }
+            }
+        }
+    }
+
+    private func entryView(_ entry: ChangelogEntry) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 10) {
+            Text(verbatim: "-")
+                .font(.system(.subheadline, design: .monospaced))
+                .foregroundStyle(.secondary)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 6) {
+                Text(verbatim: entry.text)
+                    .font(.subheadline)
+                    .foregroundStyle(.primary)
+                    .lineSpacing(3)
+                    .fixedSize(horizontal: false, vertical: true)
+                if let media = entry.media {
+                    mediaView(media, entryID: entry.id)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
+    // MARK: Media
+
+    @ViewBuilder
+    private func mediaView(_ media: ChangelogMedia, entryID: String) -> some View {
+        let isOpen = mediaOverrides[entryID] ?? mediaChoice ?? !media.collapsed
+        let action = switch (media.kind, isOpen) {
+        case (.video, true): String(localized: "Hide video")
+        case (.video, false): String(localized: "Show video")
+        case (.gif, true): String(localized: "Hide GIF")
+        case (.gif, false): String(localized: "Show GIF")
+        case (.image, true): String(localized: "Hide image")
+        case (.image, false): String(localized: "Show image")
+        }
+        let label = isOpen ? action : action + (media.duration.map { " · \($0)" } ?? "")
+
+        Button {
+            mediaOverrides[entryID] = !isOpen
+        } label: {
+            HStack(spacing: 6) {
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 10, weight: .semibold))
+                    .rotationEffect(.degrees(isOpen ? 90 : 0))
+                    .accessibilityHidden(true)
+                Text(verbatim: label)
+                    .font(.system(.footnote, design: .monospaced).weight(.medium))
+            }
+            .foregroundStyle(ChangelogColors.accentText)
+            .frame(minHeight: 32)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text(verbatim: String(localized: "\(action): \(media.alt)")))
+        .accessibilityValue(isOpen ? Text("Expanded") : Text("Collapsed"))
+        .accessibilityIdentifier("whats-new-media-toggle-\(entryID)")
+
+        if isOpen {
+            ChangelogMediaBox(media: media)
+                .padding(.top, 4)
+                .padding(.bottom, 2)
+                .accessibilityIdentifier("whats-new-media-\(entryID)")
+        }
+    }
+
+    // MARK: Footer
+
+    private func footer(_ onContinue: @escaping () -> Void) -> some View {
+        VStack(spacing: 6) {
+            Button(action: onContinue) {
+                Text("Continue")
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(.white)
+                    .frame(maxWidth: .infinity, minHeight: 50)
+                    .background(RoundedRectangle(cornerRadius: 12).fill(ChangelogColors.accentFill))
+                    .contentShape(RoundedRectangle(cornerRadius: 12))
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("whats-new-continue")
+
+            if showsFullChangelogLink {
+                NavigationLink {
+                    ChangelogPage(
+                        releases: IsoMeReleaseNotes.history,
+                        caption: String(localized: "Whereday \(AppInfo.version)"),
+                        title: String(localized: "Changelog")
+                    )
+                        .navigationBarTitleDisplayMode(.inline)
+                } label: {
+                    Text("Full changelog")
+                        .font(.subheadline)
+                        .foregroundStyle(ChangelogColors.accentText)
+                        .frame(minHeight: 44)
+                }
+                .accessibilityIdentifier("whats-new-full-changelog")
+            }
+        }
+        .padding(.horizontal, 24)
+        .padding(.top, 12)
+        .padding(.bottom, 8)
+    }
+}
+
+// MARK: - Media box
+
+/// Keeps the media's aspect ratio, at most ~300 pt tall, with a type badge.
+private struct ChangelogMediaBox: View {
+    let media: ChangelogMedia
+
+    private var aspect: Double { media.aspectRatio ?? 16.0 / 9.0 }
+
+    private var badge: String {
+        switch media.kind {
+        case .video: media.duration.map { String(localized: "VIDEO") + " \($0)" } ?? String(localized: "VIDEO")
+        case .gif: "GIF"
+        case .image: String(localized: "IMAGE")
+        }
+    }
+
+    var body: some View {
+        ZStack(alignment: .topLeading) {
+            RoundedRectangle(cornerRadius: 10).fill(Color(.secondarySystemBackground))
+            content
+            Text(verbatim: badge)
+                .font(.system(size: 11, weight: .bold, design: .monospaced))
+                .tracking(0.4)
+                .foregroundStyle(Color(.systemBackground))
+                .padding(.horizontal, 6)
+                .padding(.vertical, 2)
+                .background(RoundedRectangle(cornerRadius: 4).fill(Color.primary))
+                .padding(8)
+                .accessibilityHidden(true)
+        }
+        .aspectRatio(aspect, contentMode: .fit)
+        .frame(maxWidth: 300 * aspect, maxHeight: 300, alignment: .leading)
+        .clipShape(RoundedRectangle(cornerRadius: 10))
+        .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(ChangelogColors.rule, lineWidth: 1))
     }
 
     @ViewBuilder
-    private func itemView(_ item: ReleaseNoteItem, isFirst: Bool, followsMedia: Bool = false) -> some View {
-        switch item {
-        case .media(_, let url, let title, let description):
-            VStack(alignment: .leading, spacing: 0) {
-                if !isFirst {
-                    Text(title)
-                        .font(TE.editorial(.title2))
-                        .padding(.horizontal, 24)
-                        .padding(.top, 26)
-                }
-                ReleaseNoteVideo(url: url, title: title)
-                    .padding(.horizontal, 16)
-                    .padding(.top, isFirst ? 18 : 12)
-                Text(description)
-                    .font(.subheadline)
-                    .foregroundStyle(TE.textMuted)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .padding(.horizontal, 24)
-                    .padding(.top, 14)
+    private var content: some View {
+        switch media.kind {
+        case .video, .gif:
+            if let url = Changelog.mediaURL(media.path) {
+                ChangelogVideo(url: url, alt: media.alt, loopsSilently: media.kind == .gif)
             }
-        case .list(let title, let rows):
-            VStack(alignment: .leading, spacing: 0) {
-                // A list right after the video continues its headline, so it carries no label of its own.
-                if !(isFirst && !release.hasMedia) && !followsMedia {
-                    Text(title)
-                        .font(TE.mono(.caption2))
-                        .tracking(1.5)
-                        .textCase(.uppercase)
-                        .foregroundStyle(TE.textMuted)
-                        .padding(.horizontal, 24)
-                        .padding(.top, 22)
-                        .padding(.bottom, 8)
-                        .accessibilityAddTraits(.isHeader)
-                }
-                BackPageCard {
-                    ForEach(Array(rows.enumerated()), id: \.offset) { index, row in
-                        if index > 0 { BackPageDivider() }
-                        HStack(alignment: .top, spacing: 10) {
-                            Image(systemName: row.symbolSystemName)
-                                .font(.body)
-                                .foregroundStyle(TE.inkRust)
-                                .frame(width: 28)
-                                .accessibilityHidden(true)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(row.title)
-                                    .font(.subheadline.weight(.semibold))
-                                Text(row.description)
-                                    .font(.footnote)
-                                    .foregroundStyle(TE.textMuted)
-                            }
-                            .fixedSize(horizontal: false, vertical: true)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                        }
-                        .padding(.horizontal, 16)
-                        .padding(.vertical, 12)
-                        .accessibilityElement(children: .combine)
-                    }
-                }
-                .padding(.horizontal, 16)
-                .padding(.top, (isFirst && !release.hasMedia) || followsMedia ? 18 : 0)
+        case .image:
+            if let image = Changelog.mediaURL(media.path).flatMap({ UIImage(contentsOfFile: $0.path) })
+                ?? UIImage(named: (media.path as NSString).lastPathComponent) {
+                Image(uiImage: image)
+                    .resizable()
+                    .scaledToFit()
+                    .accessibilityLabel(Text(verbatim: media.alt))
             }
         }
     }
 }
 
-private struct EarlierReleasesView: View {
-    let current: String
-
-    var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 0) {
-                BackPageHeader(caption: "RELEASE NOTES", title: "Earlier releases")
-                    .padding(.horizontal, 24)
-                    .padding(.top, 8)
-                BackPageCard {
-                    let releases = IsoMeReleaseNotes.notes.filter { $0.version != current }
-                    ForEach(Array(releases.enumerated()), id: \.element.id) { index, release in
-                        if index > 0 { BackPageDivider() }
-                        NavigationLink {
-                            ReleaseNotesPage(release: release)
-                        } label: {
-                            BackPageRowLabel(
-                                title: release.headline.map { Text($0) } ?? Text(verbatim: release.version),
-                                value: Text(verbatim: release.version).font(TE.mono(.caption))
-                            )
-                        }
-                        .buttonStyle(.plain)
-                    }
-                }
-                .padding(.horizontal, 16)
-                .padding(.top, 18)
-            }
-            .padding(.bottom, 32)
-        }
-        .background(TE.surface.ignoresSafeArea())
-        .foregroundStyle(TE.textPrimary)
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(.hidden, for: .navigationBar)
-    }
-}
-
-/// A muted, looping clip on the ink card. Paused under Reduce Motion; tap to play or pause.
-private struct ReleaseNoteVideo: View {
+/// Inline player: muted autoplay loop (unless Reduce Motion is on); a tap plays or pauses,
+/// and a video's first tap turns the sound on. GIF-tagged clips stay muted.
+private struct ChangelogVideo: View {
     let url: URL
-    let title: LocalizedStringResource
+    let alt: String
+    let loopsSilently: Bool
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var player: AVQueuePlayer?
     @State private var looper: AVPlayerLooper?
     @State private var isPlaying = false
-    /// The clip's real running time, read from the bundled asset (e.g. "0:18").
-    @State private var durationText: String?
 
     var body: some View {
-        ZStack(alignment: .bottomLeading) {
-            RoundedRectangle(cornerRadius: 20).fill(TE.inkCard)
-            ReleaseNotePlayerLayer(player: player)
-            HStack(spacing: 6) {
-                Image(systemName: isPlaying ? "pause.fill" : "play.fill")
-                    .font(.caption2.weight(.semibold))
-                Group {
-                    if let durationText {
-                        Text("VIDEO · \(durationText)")
-                    } else {
-                        Text("VIDEO")
-                    }
-                }
-                .font(TE.mono(.caption2, weight: .medium))
-                .tracking(1)
+        ZStack {
+            ChangelogPlayerLayer(player: player)
+            if !isPlaying {
+                Circle()
+                    .fill(Color.primary)
+                    .frame(width: 52, height: 52)
+                    .overlay(
+                        Image(systemName: "play.fill")
+                            .font(.system(size: 20))
+                            .foregroundStyle(Color(.systemBackground))
+                            .offset(x: 2)
+                    )
+                    .accessibilityHidden(true)
             }
-            .foregroundStyle(TE.onInkCard)
-            .padding(.horizontal, 10)
-            .frame(minHeight: 28)
-            .background(Capsule().fill(TE.inkCard.opacity(0.7)))
-            .padding(12)
-            .accessibilityHidden(true)
         }
-        .frame(height: 236)
-        .clipShape(RoundedRectangle(cornerRadius: 20))
-        .contentShape(RoundedRectangle(cornerRadius: 20))
+        .contentShape(Rectangle())
         .onTapGesture { togglePlayback() }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text("Video: \(Text(title))"))
-        .accessibilityValue(durationText.map { Text(verbatim: $0) } ?? Text(verbatim: ""))
+        .accessibilityLabel(Text(verbatim: alt))
         .accessibilityAddTraits(.isButton)
-        .accessibilityHint(isPlaying ? "Pauses the video" : "Plays the video")
+        .accessibilityHint(isPlaying ? Text("Pauses the video") : Text("Plays the video"))
+        .accessibilityAction { togglePlayback() }
         .task(id: url) {
-            if let duration = try? await AVURLAsset(url: url).load(.duration) {
-                durationText = Self.formatDuration(duration)
-            }
             let item = AVPlayerItem(url: url)
             let queue = AVQueuePlayer(playerItem: item)
             queue.isMuted = true
@@ -818,21 +482,19 @@ private struct ReleaseNoteVideo: View {
         }
     }
 
-    static func formatDuration(_ time: CMTime) -> String? {
-        let seconds = time.seconds
-        guard seconds.isFinite, seconds > 0 else { return nil }
-        let total = Int(seconds.rounded())
-        return String(format: "%d:%02d", total / 60, total % 60)
-    }
-
     private func togglePlayback() {
         guard let player else { return }
-        if isPlaying { player.pause() } else { player.play() }
+        if isPlaying {
+            player.pause()
+        } else {
+            if !loopsSilently { player.isMuted = false }
+            player.play()
+        }
         isPlaying.toggle()
     }
 }
 
-private struct ReleaseNotePlayerLayer: UIViewRepresentable {
+private struct ChangelogPlayerLayer: UIViewRepresentable {
     final class PlayerView: UIView {
         override static var layerClass: AnyClass { AVPlayerLayer.self }
         var playerLayer: AVPlayerLayer { layer as! AVPlayerLayer }
@@ -842,7 +504,7 @@ private struct ReleaseNotePlayerLayer: UIViewRepresentable {
 
     func makeUIView(context: Context) -> PlayerView {
         let view = PlayerView()
-        view.playerLayer.videoGravity = .resizeAspectFill
+        view.playerLayer.videoGravity = .resizeAspect
         view.clipsToBounds = true
         view.isUserInteractionEnabled = false
         return view
@@ -850,5 +512,46 @@ private struct ReleaseNotePlayerLayer: UIViewRepresentable {
 
     func updateUIView(_ uiView: PlayerView, context: Context) {
         uiView.playerLayer.player = player
+    }
+}
+
+// MARK: - Style
+
+enum ChangelogColors {
+    /// Whereday blue (#4170FB) darkened so white Continue text passes 4.5:1.
+    static let accentFill = Color(red: 0x35 / 255, green: 0x63 / 255, blue: 0xE9 / 255)
+    /// Accent text: the fill in light mode; mixed 45% toward white in dark mode to keep 4.5:1.
+    static let accentText = dynamic(light: 0x3563E9, dark: 0x90A9F3)
+    static let fixed = dynamic(light: 0xB4500A, dark: 0xF0A35E)
+    static let rule = Color(.separator)
+
+    static func sectionColor(_ kind: ChangelogSection.Kind) -> Color {
+        switch kind {
+        case .added: accentText
+        case .fixed: fixed
+        default: .secondary
+        }
+    }
+
+    static func uiColor(_ hex: Int) -> UIColor {
+        UIColor(
+            red: CGFloat((hex >> 16) & 0xFF) / 255,
+            green: CGFloat((hex >> 8) & 0xFF) / 255,
+            blue: CGFloat(hex & 0xFF) / 255,
+            alpha: 1
+        )
+    }
+
+    private static func dynamic(light: Int, dark: Int) -> Color {
+        Color(UIColor { $0.userInterfaceStyle == .dark ? uiColor(dark) : uiColor(light) })
+    }
+}
+
+enum ChangelogDate {
+    /// "Nov 21, 2026". Dates are calendar days in the file, so format in UTC.
+    static func format(_ date: Date) -> String {
+        var style = Date.FormatStyle.dateTime.month(.abbreviated).day().year()
+        style.timeZone = TimeZone(identifier: "UTC")!
+        return date.formatted(style)
     }
 }

@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		C4A9E1000000000000000002 /* Changelog.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4A9E1000000000000000001 /* Changelog.swift */; };
+		C4A9E1000000000000000004 /* CHANGELOG.md in Resources */ = {isa = PBXBuildFile; fileRef = C4A9E1000000000000000003 /* CHANGELOG.md */; };
+		C4A9E1000000000000000006 /* ChangelogParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4A9E1000000000000000005 /* ChangelogParserTests.swift */; };
 		0B0A00000000000000000101 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B0A00000000000000000001 /* OnboardingView.swift */; };
 		0B0A00000000000000000102 /* OnboardingIllustrations.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B0A00000000000000000002 /* OnboardingIllustrations.swift */; };
 		0B0A00000000000000000103 /* OnboardingLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B0A00000000000000000003 /* OnboardingLogic.swift */; };
@@ -45,7 +48,6 @@
 		E9A100000000000000000009 /* ExportAutomationKit in Frameworks */ = {isa = PBXBuildFile; productRef = E9A100000000000000000007 /* ExportAutomationKit */; };
 		E9A10000000000000000000A /* ExportKit in Frameworks */ = {isa = PBXBuildFile; productRef = E9A100000000000000000006 /* ExportKit */; };
 		E9A10000000000000000000B /* ExportAutomationKit in Frameworks */ = {isa = PBXBuildFile; productRef = E9A100000000000000000007 /* ExportAutomationKit */; };
-		BEE50012212F000100000012 /* Notelet in Frameworks */ = {isa = PBXBuildFile; productRef = BEE50011212F000000000011 /* Notelet */; };
 		BEE50001212F000100000001 /* ReleaseNotes.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEE50001212F000000000001 /* ReleaseNotes.swift */; };
 		4362F7285B97503148012780 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 32DB4D5F4E2D01FCD4E9169E /* Foundation.framework */; };
 		5F000001212F000100000001 /* ExportFolderManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F000001212F000000000001 /* ExportFolderManager.swift */; };
@@ -310,6 +312,9 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		C4A9E1000000000000000001 /* Changelog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Changelog.swift; sourceTree = "<group>"; };
+		C4A9E1000000000000000003 /* CHANGELOG.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = CHANGELOG.md; sourceTree = "<group>"; };
+		C4A9E1000000000000000005 /* ChangelogParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChangelogParserTests.swift; sourceTree = "<group>"; };
 		0B0A00000000000000000001 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Onboarding/OnboardingView.swift; sourceTree = "<group>"; };
 		0B0A00000000000000000002 /* OnboardingIllustrations.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Onboarding/OnboardingIllustrations.swift; sourceTree = "<group>"; };
 		0B0A00000000000000000003 /* OnboardingLogic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Onboarding/OnboardingLogic.swift; sourceTree = "<group>"; };
@@ -528,7 +533,6 @@
 				E5A546658B9E479D8364CF00 /* ScrawlKit in Frameworks */,
 				E9A100000000000000000008 /* ExportKit in Frameworks */,
 				E9A100000000000000000009 /* ExportAutomationKit in Frameworks */,
-				BEE50012212F000100000012 /* Notelet in Frameworks */,
 				47B033577E4B1712A002C33E /* SelfieOverlayKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -594,6 +598,7 @@
 		A1FFFFF8212EFFFFFFFF0000 = {
 			isa = PBXGroup;
 			children = (
+				C4A9E1000000000000000003 /* CHANGELOG.md */,
 				FA110003212F000000000003 /* IsoMe.storekit */,
 				A1FFFFFA212EFFFFFFFF0001 /* IsoMe */,
 				A2FFFFFA212EFFFFFFFF0001 /* IsoMeWidget */,
@@ -776,6 +781,7 @@
 		A1FFFFFF212EFFFFFFFF0007 /* Utilities */ = {
 			isa = PBXGroup;
 			children = (
+				C4A9E1000000000000000001 /* Changelog.swift */,
 				0ECB4302689C4EB1831CBE59 /* VisitMapOpener.swift */,
 				85C2471135BE43B5B4736D41 /* SavedPlaceImportService.swift */,
 				1C057B2D2A02472C821730A8 /* SavedPlaceManagement.swift */,
@@ -855,6 +861,7 @@
 		AD8A47404A1FA6D94EF61780 /* IsoMeTests */ = {
 			isa = PBXGroup;
 			children = (
+				C4A9E1000000000000000005 /* ChangelogParserTests.swift */,
 				C0DE05010000000000000001 /* Fixtures */,
 				A06500000000000000000001 /* PhotoMapMarkerTests.swift */,
 				C0DE0304212F000000000304 /* CountryDayTests.swift */,
@@ -951,7 +958,6 @@
 				11AB94AF57A54AF190F5E84D /* ScrawlKit */,
 				E9A100000000000000000006 /* ExportKit */,
 				E9A100000000000000000007 /* ExportAutomationKit */,
-				BEE50011212F000000000011 /* Notelet */,
 				C5C74EDCA9166F6ABF3D1B9D /* SelfieOverlayKit */,
 			);
 			productName = IsoMe;
@@ -1079,7 +1085,6 @@
 			packageReferences = (
 				4DF553D1EF1C48318F884DAB /* XCRemoteSwiftPackageReference "scrawl" */,
 				E9A100000000000000000005 /* XCRemoteSwiftPackageReference "ExportKit" */,
-				BEE50010212F000000000010 /* XCRemoteSwiftPackageReference "notelet" */,
 				1E96CF14AA94224BABF0E1D4 /* XCRemoteSwiftPackageReference "SelfieOverlayKit" */,
 			);
 			productRefGroup = A1FFFFF9212EFFFFFFFF0002 /* Products */;
@@ -1100,6 +1105,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C4A9E1000000000000000004 /* CHANGELOG.md in Resources */,
 				F0A71100212F00010000F0A7 /* Newsreader.ttf in Resources */,
 				F0A71200212F00010000F0A7 /* Newsreader-Italic.ttf in Resources */,
 				F0A71300212F00010000F0A7 /* IBMPlexMono-Regular.ttf in Resources */,
@@ -1184,6 +1190,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C4A9E1000000000000000002 /* Changelog.swift in Sources */,
 				C0DE0303212F000100000303 /* CountryDaysView.swift in Sources */,
 				C0DE0302212F000100000302 /* CountryDayResolver.swift in Sources */,
 				C0DE0301212F000100000301 /* CountryStay.swift in Sources */,
@@ -1342,6 +1349,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C4A9E1000000000000000006 /* ChangelogParserTests.swift in Sources */,
 				A06500000000000000000002 /* PhotoMapMarkerTests.swift in Sources */,
 				C0DE0304212F000100000304 /* CountryDayTests.swift in Sources */,
 				C0DE04020000000000000002 /* WatchLocationSyncTests.swift in Sources */,
@@ -1886,14 +1894,6 @@
 				kind = branch;
 			};
 		};
-		BEE50010212F000000000010 /* XCRemoteSwiftPackageReference "notelet" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/mykolaharmash/notelet";
-			requirement = {
-				branch = main;
-				kind = branch;
-			};
-		};
 		1E96CF14AA94224BABF0E1D4 /* XCRemoteSwiftPackageReference "SelfieOverlayKit" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/CodyBontecou/SelfieOverlayKit.git";
@@ -1922,11 +1922,6 @@
 			isa = XCSwiftPackageProductDependency;
 			package = E9A100000000000000000005 /* XCRemoteSwiftPackageReference "ExportKit" */;
 			productName = ExportAutomationKit;
-		};
-		BEE50011212F000000000011 /* Notelet */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = BEE50010212F000000000010 /* XCRemoteSwiftPackageReference "notelet" */;
-			productName = Notelet;
 		};
 		11AB94AF57A54AF190F5E84D /* ScrawlKit */ = {
 			isa = XCSwiftPackageProductDependency;

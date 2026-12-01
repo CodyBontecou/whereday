@@ -49,7 +49,7 @@ import com.bontecou.whereday.data.*
 import com.bontecou.whereday.domain.*
 import com.bontecou.whereday.platform.*
 
-internal enum class SettingsDestination {listening,usage,support,countries,licenses,software,exports,automation,webhooks,photos,places,addPlace,roads,visitsOnly,subscription,backup,reminders}
+internal enum class SettingsDestination {whatsNew,listening,usage,support,countries,licenses,software,exports,automation,webhooks,photos,places,addPlace,roads,visitsOnly,subscription,backup,reminders}
 
 @Composable fun SettingsScreen(graph:AppGraph,settings:AppSettings,places:List<SavedPlace>,count:Long,onClose:(()->Unit)?=null) {
     val context=LocalContext.current
@@ -114,7 +114,7 @@ internal enum class SettingsDestination {listening,usage,support,countries,licen
         {graph.settingsActions.update(it)},
         {try {folder.launch(null)} catch(_:Exception) {graph.settingsActions.reportFailure(SettingsFailure.folderPicker)}},
         {try {context.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,Uri.parse("package:${context.packageName}")))} catch(_:Exception) {graph.settingsActions.reportFailure(SettingsFailure.permissions)}},
-        {if(it==SettingsDestination.addPlace) addingPlace=true else destination=it},
+        {when(it) {SettingsDestination.addPlace->addingPlace=true;SettingsDestination.whatsNew->showChangelogHistory(context);else->destination=it}},
         {graph.journalClear.clear()},graph.journalClear::dismiss,graph.settingsActions::dismiss,
         {beforeClear->backupBeforeClear=beforeClear;destination=SettingsDestination.backup},
     )
