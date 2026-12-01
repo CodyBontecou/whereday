@@ -52,8 +52,11 @@ class JournalWorkspaceShellTest {
     @Test fun showOnMapUpdatesTheCompanionAndRetainsTimelineOutingNavigation() {
         show();compose.openTimeline()
         compose.onNodeWithText(session.name!!).performScrollTo().performClick()
+        // The outing detail loads asynchronously; slow CI emulators need more than one idle pass.
+        compose.waitUntil(10000) {compose.onAllNodesWithTag("outing-title").fetchSemanticsNodes().size==1}
         compose.onNodeWithTag("outing-title").assertTextEquals(session.name!!)
         compose.onNodeWithText(compose.activity.getString(R.string.outing_show_map)).performScrollTo().performClick()
+        compose.waitUntil(10000) {compose.onAllNodesWithTag("outing-title").fetchSemanticsNodes().size==1}
         compose.onNodeWithTag("outing-title").assertExists()
         compose.runOnIdle {assertNotNull(model.mapSelection.value.outingRange)}
     }
