@@ -52,8 +52,6 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_6
-          # Hosted runners for public repositories have 4 vCPUs; the action's default gives the emulator only 2.
-          cores: 4
           disable-animations: true
           working-directory: android
           script: |
@@ -103,8 +101,6 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_6
-          # Hosted runners for public repositories have 4 vCPUs; the action's default gives the emulator only 2.
-          cores: 4
           disable-animations: true
           working-directory: android
           # Runs every suite even when an earlier one fails, then fails naming each failed suite.
@@ -152,8 +148,6 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_6
-          # Hosted runners for public repositories have 4 vCPUs; the action's default gives the emulator only 2.
-          cores: 4
           disable-animations: true
           working-directory: android
           script: ./gradlew :platform:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.bontecou.whereday.platform.DiskHistoryImportScaleTest --no-daemon
