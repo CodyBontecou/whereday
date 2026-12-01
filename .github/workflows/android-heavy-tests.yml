@@ -43,6 +43,8 @@ jobs:
         run: echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
       - name: Install compile SDK
         run: sdkmanager 'platforms;android-36' 'build-tools;35.0.0'
+      - name: Record the runner's CPU
+        run: lscpu | grep -E 'Model name|^CPU\(s\)'
       - name: Run the instrumented UI selection (one shard)
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -50,6 +52,8 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_6
+          # Hosted runners for public repositories have 4 vCPUs; the action's default gives the emulator only 2.
+          cores: 4
           disable-animations: true
           working-directory: android
           script: |
@@ -90,6 +94,8 @@ jobs:
         run: echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
       - name: Install compile SDK
         run: sdkmanager 'platforms;android-36' 'build-tools;35.0.0'
+      - name: Record the runner's CPU
+        run: lscpu | grep -E 'Model name|^CPU\(s\)'
       - name: Run synthetic persistence, migration and country-analysis regressions
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -97,6 +103,8 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_6
+          # Hosted runners for public repositories have 4 vCPUs; the action's default gives the emulator only 2.
+          cores: 4
           disable-animations: true
           working-directory: android
           # Runs every suite even when an earlier one fails, then fails naming each failed suite.
@@ -135,6 +143,8 @@ jobs:
         run: echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
       - name: Install compile SDK
         run: sdkmanager 'platforms;android-36' 'build-tools;35.0.0'
+      - name: Record the runner's CPU
+        run: lscpu | grep -E 'Model name|^CPU\(s\)'
       - name: Review, import, deduplicate and clear one million records per format
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -142,6 +152,8 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_6
+          # Hosted runners for public repositories have 4 vCPUs; the action's default gives the emulator only 2.
+          cores: 4
           disable-animations: true
           working-directory: android
           script: ./gradlew :platform:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.bontecou.whereday.platform.DiskHistoryImportScaleTest --no-daemon
