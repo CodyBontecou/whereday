@@ -10,7 +10,9 @@ bad change here leaks where someone was, loses their history or miscounts days t
   configures (exports, `WebhookManager.swift`). The workers under `worker/` store routing, schedule timing or hashed
   purchase data only, never locations, files, folder paths or filename templates (their READMEs). Android activity
   logs, diagnostics and feedback drafts carry no coordinates, place names or credentials (`android/README.md`
-  "Support and diagnostics"). Webhook secrets stay in the Keychain (`WebhookManager.swift`).
+  "Support and diagnostics"). The iOS in-app log may name places: it stays in a protected file on the device
+  (`LogManager.swift`) and leaves only when the user copies or shares it from the log viewer, so no automatic
+  upload of it. Webhook secrets stay in the Keychain (`WebhookManager.swift`).
 - **Miscounts Country Days.** Days are Gregorian civil dates in the resolved location's time zone; intervals are
   half-open (leaving at midnight is not a day there); an open or unverified visit counts only its arrival day;
   unknown locations, outliers and gaps never get invented days; manual stays are civil dates that a phone time-zone
