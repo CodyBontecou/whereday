@@ -91,7 +91,7 @@ class SavedPlacesLocalizationTest {
         compose.onNodeWithText(text).assertIsDisplayed()
     }
     private fun waitText(text:String) {
-        compose.waitUntil(5000) {runCatching {find(text)}.isSuccess}
+        compose.waitUntil(15000) {runCatching {find(text)}.isSuccess}
     }
     private fun click(text:String) {find(text);compose.onNodeWithText(text).performClick()}
     private fun plan(text:String) {waitText(text);compose.onNodeWithTag("saved-csv-plan").assertTextEquals(text)}

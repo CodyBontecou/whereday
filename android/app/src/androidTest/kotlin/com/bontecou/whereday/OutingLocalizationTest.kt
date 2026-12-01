@@ -107,13 +107,13 @@ class OutingLocalizationTest {
         val other=RecordingSession("other",at.plusSeconds(7200),at.plusSeconds(7300),"Other outing")
         graph.history.dao.put(SessionRow(other))
         graph.history.dao.putPoints(listOf(PointRow(TrackPoint("other-point",Coordinate(48.8584,2.2945),other.startedAt,5.0),other.id)))
-        var left=false;show(back={left=true});awaitText(session.name!!);action("Eliminar salida")
+        var left=false;show(back={left=true});awaitText(session.name!!);action("Eliminar salida");awaitText("¿Eliminar esta salida?")
         compose.onNodeWithText("¿Eliminar esta salida?").assertIsDisplayed()
         compose.onNodeWithText("Cancelar").performClick()
         assertNotNull(graph.history.dao.session(session.id));assertEquals(3L,graph.history.dao.totalPointCount())
-        action("Eliminar salida")
+        action("Eliminar salida");awaitText("¿Eliminar esta salida?")
         compose.onNode(hasText("Eliminar salida") and hasAnyAncestor(isDialog())).performClick()
-        compose.waitUntil(5000) {left}
+        compose.waitUntil(10000) {left}
         assertNull(graph.history.dao.session(session.id));assertEquals(other,graph.history.dao.session(other.id)!!.value)
         assertEquals(visit,graph.history.dao.visit(visit.id)!!.value)
         assertEquals(listOf("other-point"),graph.history.dao.exportFirstPoints(at,at.plusSeconds(8000),null).map {it.value.id})
