@@ -179,6 +179,10 @@ Whereday records the countries you’re in on your iPhone and exports Country Da
 
 ## Read next
 
+- [Applying in Ireland instead?](https://whereday.com/blog/irish-citizenship-reckonable-residence/)
+
+Count 1,826 days and the 70-day limit.
+
 - [Counting for UK tax instead?](https://whereday.com/tools/statutory-residence-test-calculator/)
 
 Count UK midnight days by tax year: a different rule from absences.

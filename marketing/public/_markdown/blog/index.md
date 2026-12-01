@@ -227,6 +227,14 @@ What counts toward physical presence, how travel days are treated, and how to re
 
 [Build your list](https://whereday.com/blog/canadian-citizenship-physical-presence/)
 
+Citizenship guide
+
+### [Irish citizenship: count 1,826 days and the 70-day limit](https://whereday.com/blog/irish-citizenship-reckonable-residence/)
+
+What is reckonable residence, how the final-year absence limit works, and how to rebuild your list of trips.
+
+[Count your days](https://whereday.com/blog/irish-citizenship-reckonable-residence/)
+
 Tax residency guide
 
 ### [The 183-day rule: what counts as a day](https://whereday.com/blog/183-day-rule/)

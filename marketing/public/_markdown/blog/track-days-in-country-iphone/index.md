@@ -104,6 +104,10 @@ Reviewed October 26, 2026 against the source used for App Store 1.7.16 build 46,
 
 ## Read next
 
+- [Applying for Irish citizenship?](https://whereday.com/blog/irish-citizenship-reckonable-residence/)
+
+Count 1,826 days and the 70-day limit.
+
 - [Applying for Canadian citizenship?](https://whereday.com/blog/canadian-citizenship-physical-presence/)
 
 Count 1,095 days and list your absences.
