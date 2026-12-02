@@ -30,7 +30,7 @@ requires:
 steps:
   - echo: Launch in light mode as an upgrade from 1.6.2 (seeded data;
       --show-whats-new allows the sheet and clears the Media switch); expect
-      What's new listing 2.0 down to 1.7 (1.8.4-1.8 included).
+      What's new listing 2.0 down to 1.7 (1.8.4-1.7.18 included).
   - launch:
       native: com.bontecou.isome
       ios:
@@ -72,9 +72,10 @@ steps:
       condition: hidden
       selector:
         text: "Atlas: a whole year in days"
-  - echo: "1.8.4, 1.8.3, 1.8.1 and 1.8 sit between 2.0 and 1.7.17. Collapse each
-      header in turn (whats-new-version-<v>; each collapsed header moves the next
-      one up to a fixed row: (0.5, 0.292), (0.5, 0.365), (0.5, 0.438), (0.5, 0.511)),
+  - echo: "1.8.4, 1.8.3, 1.8.1, 1.8 and 1.7.18 sit between 2.0 and 1.7.17. Collapse
+      each header in turn (whats-new-version-<v>; each collapsed header moves the next
+      one up to a fixed row: (0.5, 0.292), (0.5, 0.365), (0.5, 0.438), (0.5, 0.511),
+      (0.5, 0.584)),
       expecting its entries hidden, so 1.7.17's video toggle is on screen without
       scrolling (scroll-to cannot see inside the sheet on the simulator)."
   - tap: { x: 0.5, y: 0.292 }
@@ -101,21 +102,40 @@ steps:
       condition: hidden
       selector:
         text: "Family plans support Apple Family Sharing."
+  - tap: { x: 0.5, y: 0.584 }
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        text: "Notes are copied once when you create an event."
+  # Even with every newer version collapsed, 1.7.17's video toggle sits under the sheet's
+  # footer, so drag the list up by a fixed distance (no momentum; it moves ~0.227 of the
+  # screen) to bring it to (0.295, 0.61). Raw for the same reason as the taps above:
+  # scroll-to cannot see inside the sheet on the simulator.
+  - tool: gesture-swipe
+    args:
+      fromX: 0.5
+      fromY: 0.6
+      toX: 0.5
+      toY: 0.35
+      momentum: false
+      durationMs: 500
+  - await: { idle: true }
   - echo: 1.7.17's video is collapsed by its author flag. Tap "Show video · 0:35"
-      (whats-new-media-toggle-1.7.17/Added/0) at (0.295, 0.7625); expect the
-      inline video box, then tap "Hide video" at (0.22, 0.7625) to close it.
+      (whats-new-media-toggle-1.7.17/Added/0) at (0.295, 0.61); expect the
+      inline video box, then tap "Hide video" at (0.22, 0.61) to close it.
   - tool: await-ui-element
     args:
       condition: visible
       selector:
         text: Show video · 0:35
-  - tap: { x: 0.295, y: 0.7625 }
+  - tap: { x: 0.295, y: 0.61 }
   - tool: await-ui-element
     args:
       condition: visible
       selector:
         identifier: whats-new-media-1.7.17/Added/0
-  - tap: { x: 0.22, y: 0.7625 }
+  - tap: { x: 0.22, y: 0.61 }
   - tool: await-ui-element
     args:
       condition: hidden
