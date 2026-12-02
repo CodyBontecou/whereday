@@ -73,7 +73,7 @@ What matters for most of the rules above is your longest continuous absence: the
 Worked example. The dates are invented, not a real person. You left the US on 3 March 2026 and returned on 2 October 2026.
 
 - Counting convention used here: the return date minus the departure date. 3 March to 3 September is 6 months (184 days), and 3 September to 2 October is 29 more days, so the absence is 213 days.
-- Counting both the departure and return days would give 215, and counting neither would give 211. Every version is well over 180 and over 6 months.
+- Counting both the departure and return days would give 214, and counting neither would give 212. Every version is well over 180 and over 6 months.
 - Thresholds crossed: more than 180 days (you may be treated as seeking admission on return) and more than 6 months (the naturalization presumption applies). It is under 1 year, so the 1-year rows do not apply.
 
 USCIS and CBP rely on their own records, such as your I-94 travel history, and they may count days differently from the convention above. See [how to find your travel history](https://whereday.com/blog/find-your-travel-history/) to get your records, and the CBP site at [i94.cbp.dhs.gov](https://i94.cbp.dhs.gov/). Compare them against your own list before you rely on a count.
