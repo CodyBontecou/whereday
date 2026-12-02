@@ -186,9 +186,10 @@ class VisitMonitoringTest {
         assertEquals(DwellState(),repo.dao.dwell()!!.state)
     }
 
+    // Speed alone no longer flags a fix (a flight is real travel), so these late fixes are explicit outliers.
     @Test fun stopClosesAtLastSupportedDwellSampleRatherThanLaterOutlierOrWallClock()=runBlocking {
         val lease=lease();val visit=open(lease)
-        advance(1000);repo.ingestVisits(lease,listOf(point(400,Coordinate(40.0,-66.0))))
+        advance(1000);repo.ingestVisits(lease,listOf(point(400,Coordinate(40.0,-66.0)).copy(outlier=true)))
         repo.stopVisitMonitoring(lease)
         assertEquals(origin.plusSeconds(300),repo.dao.visit(visit.id)!!.value.departedAt)
         assertEquals(VisitObservation(),repo.dao.visitMonitoring()!!.recent)
@@ -223,22 +224,23 @@ class VisitMonitoringTest {
         assertEquals(before,repo.dao.visitMonitoring());assertNull(repo.dao.dwell())
     }
 
-    @Test fun serviceFailureEndsRouteAtDurableFixAndVisitAtLastSupportingFix()=runBlocking {
+    // A single far fix is real travel since speed stopped flagging fixes, so the visit ends at the first fix
+    // away from the place, as the detector's own confirmed departure does; never at the later wall clock.
+    @Test fun serviceFailureEndsRouteAtDurableFixAndVisitAtTheFirstFixAway()=runBlocking {
         val route=repo.start(0);advance(600)
         repo.ingest(listOf(point(0),point(300),point(400,Coordinate(40.0,-66.0))))
         val visit=repo.dao.openVisits().single().value
-        assertEquals(origin.plusSeconds(300),repo.dao.dwell()!!.state.lastTime)
         advance(5000);repo.stop(RecordingInterruption.permissionRemoved.code)
         assertEquals(origin.plusSeconds(400),repo.dao.session(route.sessionId!!)!!.value.endedAt)
-        assertEquals(origin.plusSeconds(300),repo.dao.visit(visit.id)!!.value.departedAt)
+        assertEquals(origin.plusSeconds(400),repo.dao.visit(visit.id)!!.value.departedAt)
     }
 
-    @Test fun relaunchRecoveryDoesNotTreatAnOutlierAsEvidenceOfContinuedPresence()=runBlocking {
+    @Test fun relaunchRecoveryEndsTheVisitAtTheFirstFixAwayRatherThanTheRelaunch()=runBlocking {
         repo.start(0);advance(600)
         repo.ingest(listOf(point(0),point(300),point(400,Coordinate(40.0,-66.0))))
         val visit=repo.dao.openVisits().single().value
         advance(5000);repo.markInterrupted(RecordingInterruption.processInterrupted.code)
-        assertEquals(origin.plusSeconds(300),repo.dao.visit(visit.id)!!.value.departedAt)
+        assertEquals(origin.plusSeconds(400),repo.dao.visit(visit.id)!!.value.departedAt)
     }
 
     @Test fun interruptionOrderCannotExtendAVisitWhenNewRouteHasNoFixes()=runBlocking {

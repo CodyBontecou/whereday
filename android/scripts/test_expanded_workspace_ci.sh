@@ -23,20 +23,25 @@ workspace_ci_restore() {
   return "$workspace_ci_result"
 }
 trap workspace_ci_restore EXIT
+# Each run's results are kept even when it fails, so a failure arrives with its full trace and logcat.
+workspace_ci_failed=0
+workspace_ci_keep() {
+  mkdir -p build/reports/app-qa-snapshots
+  cp -R app/build/outputs/androidTest-results/connected/mapQa "build/reports/app-qa-snapshots/$1" || true
+}
 adb -s "$workspace_ci_serial" shell wm size 2200x1600
 adb -s "$workspace_ci_serial" shell wm density 200
 ANDROID_SERIAL="$workspace_ci_serial" ./gradlew :app:connectedMapQaAndroidTest \
   -Pandroid.testInstrumentationRunnerArguments.class=com.bontecou.whereday.WorkspaceAnchorClockTest,com.bontecou.whereday.WorkspaceCallerDialogTest,com.bontecou.whereday.WorkspaceDialogTest,com.bontecou.whereday.InlineVisitInspectorTest \
-  -Pandroid.testInstrumentationRunnerArguments.useSystemDensity=true --no-daemon
-mkdir -p build/reports/app-qa-snapshots
-cp -R app/build/outputs/androidTest-results/connected/mapQa build/reports/app-qa-snapshots/expanded-workspace
+  -Pandroid.testInstrumentationRunnerArguments.useSystemDensity=true --no-daemon || workspace_ci_failed=1
+workspace_ci_keep expanded-workspace
 
 # A real software keyboard must leave the short tabletop date input/actions reachable.
 adb -s "$workspace_ci_serial" shell wm size 2200x1000
 adb -s "$workspace_ci_serial" shell settings put secure show_ime_with_hard_keyboard 1
 ANDROID_SERIAL="$workspace_ci_serial" ./gradlew :app:connectedMapQaAndroidTest \
-  -Pandroid.testInstrumentationRunnerArguments.class=com.bontecou.whereday.WorkspaceKeyboardTest --no-daemon
-cp -R app/build/outputs/androidTest-results/connected/mapQa build/reports/app-qa-snapshots/short-workspace-keyboard
+  -Pandroid.testInstrumentationRunnerArguments.class=com.bontecou.whereday.WorkspaceKeyboardTest --no-daemon || workspace_ci_failed=1
+workspace_ci_keep short-workspace-keyboard
 
 # MainActivity uses Android's default configuration recreation. Exercise actual
 # compact/expanded display changes, independent of Compose density overrides.
@@ -46,5 +51,6 @@ adb -s "$workspace_ci_serial" shell wm size 800x1600
 ANDROID_SERIAL="$workspace_ci_serial" ./gradlew :app:connectedMapQaAndroidTest \
   -Pandroid.testInstrumentationRunnerArguments.class=com.bontecou.whereday.WorkspaceActivityResizeTest \
   -Pandroid.testInstrumentationRunnerArguments.allowWorkspaceResize=true \
-  "-Pandroid.testInstrumentationRunnerArguments.expectedResizeAvd=$workspace_ci_avd" --no-daemon
-cp -R app/build/outputs/androidTest-results/connected/mapQa build/reports/app-qa-snapshots/actual-workspace-resize
+  "-Pandroid.testInstrumentationRunnerArguments.expectedResizeAvd=$workspace_ci_avd" --no-daemon || workspace_ci_failed=1
+workspace_ci_keep actual-workspace-resize
+exit "$workspace_ci_failed"

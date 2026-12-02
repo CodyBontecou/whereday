@@ -72,6 +72,18 @@ class CalendarEventFlowTest {
         }.also(instrumentation::addMonitor)
     }
     private fun click(scroll:Boolean=false) {val node=compose.onNodeWithTag("calendar-add");if(scroll) node.performScrollTo();node.performClick()}
+    // The outing detail loads its first point after the button appears; that changes the button's source key and
+    // drops a click made before it, so click again (only while no handoff is in flight) until the intent arrives.
+    private fun retryClickUntilIntent() {
+        var last=0L
+        compose.waitUntil(30000) {
+            if(intents.isEmpty() && System.currentTimeMillis()-last>1000) runCatching {
+                compose.onNodeWithTag("calendar-add").performScrollTo().assertIsEnabled().performClick();last=System.currentTimeMillis()
+            }
+            intents.isNotEmpty()
+        }
+        compose.waitForIdle();assertEquals(1,intents.size)
+    }
     private fun awaitIntent() {compose.waitUntil(10000) {intents.size==1}}
     private fun draft()=CalendarEventDraft.visit(visit,"Unknown",now)
     private fun heldClick()=compose.onNodeWithTag("calendar-add").fetchSemanticsNode().config[SemanticsActions.OnClick].action!!
@@ -164,7 +176,7 @@ class CalendarEventFlowTest {
         val first=TrackPoint("first",coordinate,now,5.0,outlier=true)
         graph.history.dao.put(SessionRow(session));graph.history.dao.putPoints(listOf(PointRow(first,session.id),PointRow(TrackPoint("good",Coordinate(19.0,-65.0),now.plusSeconds(60),5.0),session.id)))
         intercept();content {OutingDetailScreen(graph,session.id,true,{},{},sequence=4)}
-        compose.waitUntil(10000) {runCatching {compose.onNodeWithTag("calendar-add").assertExists()}.isSuccess};click(true);awaitIntent()
+        retryClickUntilIntent()
         val intent=intents.single();assertEquals("Salida 4",intent.getStringExtra(CalendarContract.Events.TITLE))
         assertEquals("18.123457, -66.987654",intent.getStringExtra(CalendarContract.Events.EVENT_LOCATION))
         assertEquals(session.endedAt!!.toEpochMilli(),intent.getLongExtra(CalendarContract.EXTRA_EVENT_END_TIME,-1))
@@ -175,7 +187,7 @@ class CalendarEventFlowTest {
         graph.history.dao.putPoints(listOf(PointRow(point,null)))
         val header=InferredOutingHeader("inferred:inferred-calendar",now,now,PointSummary(count=1,firstTime=now,lastTime=now))
         intercept();content {OutingDetailScreen(graph,header.id,true,{},{},header,2)}
-        compose.waitUntil(10000) {runCatching {compose.onNodeWithTag("calendar-add").assertExists()}.isSuccess};click(true);awaitIntent()
+        retryClickUntilIntent()
         assertEquals("Salida 2",intents.single().getStringExtra(CalendarContract.Events.TITLE))
         assertEquals(now.toEpochMilli(),intents.single().getLongExtra(CalendarContract.EXTRA_EVENT_END_TIME,-1))
         assertTrue(graph.history.dao.rangeSessions(now.minusSeconds(1),now.plusSeconds(1)).isEmpty())

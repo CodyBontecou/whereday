@@ -62,6 +62,8 @@ class OutingLocalizationTest {
     }
     private fun awaitText(text:String) {compose.waitUntil(10000) {runCatching {compose.onNodeWithText(text).assertExists()}.isSuccess}}
     private fun action(text:String)=compose.onNodeWithText(text).performScrollTo().performClick()
+    // The editor replaces the detail asynchronously; slow CI emulators need more than one idle pass.
+    private fun editOuting() {action("Editar salida");compose.waitUntil(10000) {compose.onAllNodesWithTag("outing-name").fetchSemanticsNodes().size==1}}
     @Test fun detailsLocalizeCountsDurationAndDistanceWithoutChangingHistory()=runBlocking {
         seed();show();awaitText(session.name!!)
         compose.onNodeWithTag("outing-point-summary").assertTextEquals("2 puntos · 1 anomalía del GPS")
@@ -72,7 +74,7 @@ class OutingLocalizationTest {
         capture("overview")
     }
     @Test fun spanishRenameAndFormatSelectionKeepRecordIdentity()=runBlocking {
-        seed();show();awaitText(session.name!!);action("Editar salida")
+        seed();show();awaitText(session.name!!);editOuting()
         compose.onNodeWithTag("outing-name").performTextReplacement("  Paseo QA 日本語  ")
         compose.onNodeWithTag("outing-notes").performScrollTo().performTextReplacement("Nota QA\nSegunda línea")
         compose.onNodeWithText("Guardar salida").performClick();awaitText("Paseo QA 日本語")
@@ -80,13 +82,13 @@ class OutingLocalizationTest {
         assertEquals(visit,graph.history.dao.visit(visit.id)!!.value)
         compose.onNodeWithText("Formato del archivo de la salida").performScrollTo()
         val targetFormat=if(originalExport.format==ExportFormat.csv) ExportFormat.json else ExportFormat.csv
-        compose.onNodeWithText(originalExport.format.name.replaceFirstChar {it.uppercase()}).performScrollTo().performClick()
-        compose.onNode(hasText(targetFormat.name.replaceFirstChar {it.uppercase()}) and hasAnyAncestor(isPopup())).performScrollTo().performClick()
+        compose.onNodeWithText(recipeFormatName(originalExport.format)).performScrollTo().performClick()
+        compose.onNode(hasText(recipeFormatName(targetFormat)) and hasAnyAncestor(isPopup())).performScrollTo().performClick()
         withTimeout(5000) {graph.exportSettings.state.first {!it.saving && it.selection.format==targetFormat}}
         assertEquals(targetFormat,ExportSelectionCodec.decode(graph.preferences.settings.first().exportConfiguration).format)
     }
     @Test fun defaultNameRemainsNullAndLinkedVisitNavigationPreservesVisit()=runBlocking {
-        seed();show();awaitText(session.name!!);action("Editar salida")
+        seed();show();awaitText(session.name!!);editOuting()
         compose.onNodeWithText("Usar nombre predeterminado").performClick()
         compose.onNodeWithText("Guardar salida").performClick();awaitText("Detalles de la salida")
         assertEquals(session.copy(name=null),graph.history.dao.session(session.id)!!.value)
@@ -105,13 +107,13 @@ class OutingLocalizationTest {
         val other=RecordingSession("other",at.plusSeconds(7200),at.plusSeconds(7300),"Other outing")
         graph.history.dao.put(SessionRow(other))
         graph.history.dao.putPoints(listOf(PointRow(TrackPoint("other-point",Coordinate(48.8584,2.2945),other.startedAt,5.0),other.id)))
-        var left=false;show(back={left=true});awaitText(session.name!!);action("Eliminar salida")
+        var left=false;show(back={left=true});awaitText(session.name!!);action("Eliminar salida");awaitText("¿Eliminar esta salida?")
         compose.onNodeWithText("¿Eliminar esta salida?").assertIsDisplayed()
         compose.onNodeWithText("Cancelar").performClick()
         assertNotNull(graph.history.dao.session(session.id));assertEquals(3L,graph.history.dao.totalPointCount())
-        action("Eliminar salida")
+        action("Eliminar salida");awaitText("¿Eliminar esta salida?")
         compose.onNode(hasText("Eliminar salida") and hasAnyAncestor(isDialog())).performClick()
-        compose.waitUntil(5000) {left}
+        compose.waitUntil(10000) {left}
         assertNull(graph.history.dao.session(session.id));assertEquals(other,graph.history.dao.session(other.id)!!.value)
         assertEquals(visit,graph.history.dao.visit(visit.id)!!.value)
         assertEquals(listOf("other-point"),graph.history.dao.exportFirstPoints(at,at.plusSeconds(8000),null).map {it.value.id})
@@ -135,7 +137,7 @@ class OutingLocalizationTest {
     }
     @Test fun editorActionsStayReachableWithLongSpanishText()=runBlocking {
         if(InstrumentationRegistry.getArguments().getString("requireLargeFont")=="true") assertTrue(compose.activity.resources.configuration.fontScale>=1.8f)
-        seed();show();awaitText(session.name!!);action("Editar salida")
+        seed();show();awaitText(session.name!!);editOuting()
         compose.onNodeWithTag("outing-name").performTextReplacement("Salida QA con un nombre largo para comprobar el texto grande")
         compose.onNodeWithTag("outing-notes").performScrollTo().performTextReplacement("Nota QA larga que debe poder leerse sin perder los botones del diálogo.")
         compose.onNodeWithText("Guardar salida").assertIsDisplayed().assertIsEnabled()

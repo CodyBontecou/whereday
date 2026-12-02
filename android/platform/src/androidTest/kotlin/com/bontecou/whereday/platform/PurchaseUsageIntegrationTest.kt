@@ -12,10 +12,13 @@ class PurchaseUsageIntegrationTest {
         check(context.packageName=="com.bontecou.whereday.platform.test")
         check(!PurchaseConfiguration().configured) // Never query a real store or verifier in this fixture.
     }
+    /** Each wait names what it waited for, so a timeout says which step stalled. */
+    private suspend fun <T> within(what:String,block:suspend kotlinx.coroutines.CoroutineScope.()->T):T=
+        try {withTimeout(5_000,block)} catch(e:kotlinx.coroutines.TimeoutCancellationException) {throw AssertionError("Timed out waiting for $what",e)}
     @Test fun restoreStillRefreshesWithoutAnyAnalyticsObserver():Unit=runBlocking {
         guard();val purchases=PurchaseController(context)
         try {
-            withTimeout(5_000) {requireNotNull(purchases.restore(UsagePaywall.export)).join()}
+            within("restore without observer") {requireNotNull(purchases.restore(UsagePaywall.export)).join()}
             assertEquals(AccessState.unavailable,purchases.state.value.access)
             assertNull(purchases.state.value.notice);assertTrue(purchases.state.value.unlocked) // Unconfigured: everything open, no notice.
         } finally {purchases.close();PurchaseGrantCache(context).clear()}
@@ -32,21 +35,22 @@ class PurchaseUsageIntegrationTest {
             override suspend fun cancelAll() {}
         })
         val funnel=UsageFunnel(analytics)
-        val purchases=PurchaseController(context) {funnel}
+        // Named: a trailing lambda would bind to onPurchased, the last parameter, and leave usage unset.
+        val purchases=PurchaseController(context,usage={funnel})
         try {
-            withTimeout(5_000) {while(!analytics.state.value.loaded) delay(1)}
+            within("analytics loaded") {while(!analytics.state.value.loaded) delay(1)}
             analytics.setEnabled(true)!!.join()
             purchases.refresh()
-            withTimeout(5_000) {while(purchases.state.value.access!=AccessState.unavailable) delay(1)}
+            within("purchase access unavailable") {while(purchases.state.value.access!=AccessState.unavailable) delay(1)}
             assertTrue(backing.value.pending.isEmpty())
-            withTimeout(5_000) {requireNotNull(purchases.restore(UsagePaywall.webhook)).join()}
-            withTimeout(5_000) {while(backing.value.pending.size!=2) delay(1)}
+            within("webhook restore finished") {requireNotNull(purchases.restore(UsagePaywall.webhook)).join()}
+            within("two restore events recorded") {while(backing.value.pending.size!=2) delay(1)}
             val events=backing.value.pending.map {it.event}
             assertEquals(listOf(UsageEventName.restoreStarted,UsageEventName.restoreFinished),events.map {it.name})
             assertEquals(UsagePaywall.webhook,events.last().paywall)
             assertEquals(UsageOutcome.failed,events.last().outcome);assertEquals(UsageError.storeUnavailable,events.last().error)
             analytics.setEnabled(false)!!.join()
-            withTimeout(5_000) {requireNotNull(purchases.restore(UsagePaywall.export)).join()}
+            within("export restore finished") {requireNotNull(purchases.restore(UsagePaywall.export)).join()}
             assertTrue(backing.value.pending.isEmpty());assertNull(backing.value.consentId)
             assertEquals(AccessState.unavailable,purchases.state.value.access)
             assertNull(purchases.state.value.notice);assertTrue(purchases.state.value.unlocked) // Unconfigured: everything open, no notice.

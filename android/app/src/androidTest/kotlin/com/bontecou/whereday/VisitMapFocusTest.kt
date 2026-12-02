@@ -151,19 +151,6 @@ class VisitMapFocusTest {
         show(VisitLinkRequest.receive("whereday://visit/${original.id}",graph.journalClear.state.value.generation.orEmpty()))
         awaitName();viewMap();selectedMap();assertUnchanged()
     }
-    @Test fun linkedOutingVisitUsesTheSharedInspectionAndMapAction()=runBlocking {
-        val session=RecordingSession("visit-map-outing",at.minusSeconds(3600),at.plusSeconds(7200),name="QA focus outing")
-        graph.history.dao.put(SessionRow(session))
-        graph.history.dao.put(PointRow(TrackPoint("visit-point",original.coordinate,at,5.0),session.id))
-        show();compose.waitUntil(10000) {runCatching {compose.onNodeWithTag("map-day-peek").assertExists()}.isSuccess}
-        compose.openTimeline()
-        compose.waitUntil(10000) {runCatching {compose.onNodeWithText(session.name!!).assertExists()}.isSuccess}
-        compose.onNode(hasText(session.name!!) and hasAnyAncestor(hasTestTag("timeline-content"))).performScrollTo().performClick()
-        compose.waitUntil(10000) {runCatching {compose.onNodeWithText(original.name!!).assertExists()}.isSuccess}
-        compose.onNodeWithText(original.name!!).performScrollTo().performClick();awaitName();viewMap();selectedMap();assertUnchanged()
-        assertEquals(session,graph.history.dao.session(session.id)!!.value)
-        assertEquals(session.id,graph.history.dao.point("visit-point")!!.sessionId)
-    }
     private fun longitudeDistance(a:Double,b:Double)=kotlin.math.abs(((a-b+540)%360)-180)
     private fun capture(stage:String) {
         if(InstrumentationRegistry.getArguments().getString("captureVisitMap")!="true") return

@@ -54,6 +54,8 @@ private data class MapPointSelectionHint(val id:String,val outlier:Boolean)
 
 /** Map renderer owns only presentation. The underlying GPS history stays unchanged. */
 private class JournalMapRenderer {
+    /** Counts map view updates so one moved to the main thread is skipped when a newer one already applied. */
+    @Volatile var updateGeneration=0
     var map: MapLibreMap? = null
     var disposed=false
     // Map/style readiness can precede native renderer initialization in MapLibre 13.4.1.
@@ -136,8 +138,10 @@ private class JournalMapRenderer {
     var error by mutableStateOf(false)
     fun render(points: List<TrackPoint>, visits: List<Visit>, online: Boolean, dark: Boolean, layers:MapLayers,replay:ReplayFrame?,ends:RouteEndpoints,fallback:Boolean,photos:List<PhotoMapMarker>,photoIcons:Map<String,android.graphics.Bitmap>,activeRecording:ActiveRecordingMap?=null,roadGeometry:RoadMapGeometry,photoDots:Boolean=false,visitFocus:VisitMapFocus?=null) {
         this.points=points; this.visits=visits;this.replay=replay;this.ends=ends;this.layers=layers;this.fallback=fallback;this.photos=photos;this.photoDots=photoDots;this.photoIcons=if(photoDots) emptyMap() else photoIcons
+        // Forget the applied focus only when a focus this map had is cleared. A recreated screen renders once
+        // before its focus is wired in; clearing then would replay the restored camera's already applied focus.
+        if(visitFocus==null && this.visitFocus!=null) appliedVisitFocus=null
         this.activeRecording=activeRecording;this.roadGeometry=roadGeometry;this.visitFocus=visitFocus
-        if(visitFocus==null) appliedVisitFocus=null
         val target=map ?: return
         val styleKey="paper:online=$online:dark=$dark"
         if(requestedStyle != styleKey) {
@@ -611,12 +615,19 @@ private class JournalMapRenderer {
             }
             renderer.render(latestPoints,latestVisits,latestOnline,latestDark,latestLayers,latestReplay,latestEnds,latestFallback,latestPhotoLayer?.visibleClusters.orEmpty(),latestPhotoLayer?.icons.orEmpty(),latestActiveRecording,latestRoadGeometry,latestPhotoLayer?.dots==true,latestVisitFocus)
         }
-    } },update={ view->view.contentDescription=mapDescription;renderer.follow(follow?.fix,follow?.enabled==true && visitFocus==null);renderer.viewWidthPx=view.width;renderer.viewHeightPx=view.height;renderer.densityScale=context.resources.displayMetrics.density
+    } },update={ view->
+        // MapLibre sources and settings belong to the main thread. Compose UI tests run recomposition on an
+        // unconfined dispatcher, so an effect that resumes from a worker thread can apply this block there.
+        // Such an update is moved to the main thread, and only the latest one runs.
+        val generation=++renderer.updateGeneration
+        val apply={ if(generation==renderer.updateGeneration) {
+        view.contentDescription=mapDescription;renderer.follow(follow?.fix,follow?.enabled==true && visitFocus==null);renderer.viewWidthPx=view.width;renderer.viewHeightPx=view.height;renderer.densityScale=context.resources.displayMetrics.density
         // The home map credits tiles itself; MapLibre's own logo would sit under the tab bar.
         renderer.map?.uiSettings?.let {ui->val homeMap=home!=null;if(ui.isLogoEnabled==homeMap) ui.isLogoEnabled=!homeMap;if(ui.isAttributionEnabled==homeMap) ui.isAttributionEnabled=!homeMap
             // The compass appears when the map is rotated; on the home map it sits below the header, left of the rail.
             renderer.chromePadding?.let {inset->ui.setCompassMargins(0,inset[1],inset[2],0)}}
-        renderer.render(points,visits,online,dark,layers,replay,endpoints,allOutlierFallback,photoClusters,photoLayer?.icons.orEmpty(),activeSnapshot,roadGeometry,photoLayer?.dots==true,visitFocus) },modifier=mapModifier.testTag("journal-native-map"))}
+        renderer.render(points,visits,online,dark,layers,replay,endpoints,allOutlierFallback,photoClusters,photoLayer?.icons.orEmpty(),activeSnapshot,roadGeometry,photoLayer?.dots==true,visitFocus) } }
+        if(android.os.Looper.myLooper()===android.os.Looper.getMainLooper()) apply() else view.post {apply()} },modifier=mapModifier.testTag("journal-native-map"))}
     if(home!=null) {
         JournalMapHomeFrame(modifier,home,nativeMap,markerLoad,selectedPoint,followMetric,metersPerDp,
             focusedVisit=visitFocus?.let {focus->visits.find {it.id==focus.id}}.takeIf {home.showsFocusLabel},{selectPoint(null)},renderer.error,roadGeometry.roads.isNotEmpty(),displayedRoad?.attributions.orEmpty(),photoLayer,online,

@@ -140,14 +140,15 @@ class WebhookQueueTest {
         val attempt=queue.beginAttempt(next,batch.id)!!;assertEquals(2,attempt.batch.attempts)
         assertTrue(queue.finishAttempt(next,batch.id,attempt.token,200));assertEquals(0L,queue.snapshot().queuedPoints)
     }
-    @Test fun excludedOutliersAreRemovedBeforeClaimAndImmediateBadFixesNeverQueue():Unit=runBlocking {
+    @Test fun excludedOutliersAreRemovedBeforeClaimAndFastTravelStillQueues():Unit=runBlocking {
         enabled(false)
         val first=point(1);val spike=point(100).copy(coordinate=Coordinate(0.0,0.002));val returned=point(200)
         history.ingest(listOf(first,spike,returned))
         assertTrue(db.history().point(spike.id)!!.value.outlier)
         val batch=queue.claim(revision)!!;assertEquals(listOf(first,returned),values(batch))
-        val immediate=point(201).copy(coordinate=Coordinate(1.0,1.0));history.ingest(listOf(immediate))
-        assertTrue(db.history().point(immediate.id)!!.value.outlier);assertEquals(2L,queue.snapshot().queuedPoints);assertEquals(4L,db.history().totalPointCount())
+        // Speed alone never flags a fix (a flight is real travel), so a fast fix is delivered like any other.
+        val fast=point(201).copy(coordinate=Coordinate(1.0,1.0));history.ingest(listOf(fast))
+        assertFalse(db.history().point(fast.id)!!.value.outlier);assertEquals(3L,queue.snapshot().queuedPoints);assertEquals(4L,db.history().totalPointCount())
     }
     @Test fun repeatedInterruptedLeasesStopAtThreeWithoutLosingTheFrozenPayload():Unit=runBlocking {
         val batch=frozen(captured(1));var lastToken=""

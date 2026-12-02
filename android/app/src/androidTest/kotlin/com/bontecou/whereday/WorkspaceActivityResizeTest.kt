@@ -176,12 +176,13 @@ class WorkspaceActivityResizeTest {
             awaitTag("map-day-peek");compose.openTimeline()
             compose.waitUntil(15000) {compose.onAllNodesWithText(outing.name!!).fetchSemanticsNodes(atLeastOneRootRequired=false).isNotEmpty()}
             compose.onNodeWithText(outing.name!!).performScrollTo().performClick();awaitTag("outing-title")
+            // The outing stays open over the timeline it came from (its Back returns there); wide windows add the home map beside it.
             resize(true);awaitTag("outing-title");awaitTag("workspace-companion")
-            compose.onNodeWithTag("timeline-content").assertExists()
+            compose.onNodeWithText(target.getString(R.string.timeline_back)).assertExists()
             compose.onNodeWithTag("outing-title").assertTextEquals(outing.name!!)
             awaitNativeMaps()
             resize(false);awaitTag("outing-title")
-            compose.onNodeWithTag("timeline-content").assertExists()
+            compose.onNodeWithText(target.getString(R.string.timeline_back)).assertExists()
             compose.onNodeWithTag("workspace-companion").assertDoesNotExist()
             assertEquals(original,graph.history.dao.visit(original.id)!!.value)
             assertEquals(2L,graph.history.dao.totalPointCount())
@@ -198,20 +199,30 @@ class WorkspaceActivityResizeTest {
     }
     @Test fun manuallyPositionedCameraSurvivesBothActualWindowRecreationDirections():Unit=runBlocking {
         launch().use {
-            val (_,map)=nativeMap()
+            val (view,map)=nativeMap()
             val requested=org.maplibre.android.camera.CameraPosition.Builder().target(org.maplibre.android.geometry.LatLng(18.2,-66.2)).zoom(11.0).bearing(25.0).tilt(30.0).build()
             instrumentation.runOnMainSync {map.moveCamera(org.maplibre.android.camera.CameraUpdateFactory.newCameraPosition(requested))}
-            fun assertCamera(actual:org.maplibre.android.camera.CameraPosition) {
-                assertEquals(requested.target!!.latitude,actual.target!!.latitude,0.000001)
-                assertEquals(requested.target!!.longitude,actual.target!!.longitude,0.000001)
-                assertEquals(requested.zoom,actual.zoom,0.000001)
-                assertEquals(requested.bearing,actual.bearing,0.000001)
-                assertEquals(requested.tilt,actual.tilt,0.000001)
+            // The home map's floating chrome pads its camera, so the camera target is the padded centre. What must
+            // survive recreation is the place in the middle of the screen, with the same zoom, bearing and tilt.
+            fun visibleCentre(view:org.maplibre.android.maps.MapView,target:org.maplibre.android.maps.MapLibreMap)=
+                target.projection.fromScreenLocation(android.graphics.PointF(view.width/2f,view.height/2f))
+            fun assertCamera(view:org.maplibre.android.maps.MapView,actual:org.maplibre.android.maps.MapLibreMap,centre:org.maplibre.android.geometry.LatLng) {
+                val seen=visibleCentre(view,actual)
+                assertEquals(centre.latitude,seen.latitude,0.0001)
+                assertEquals(centre.longitude,seen.longitude,0.0001)
+                assertEquals(requested.zoom,actual.cameraPosition.zoom,0.000001)
+                assertEquals(requested.bearing,actual.cameraPosition.bearing,0.000001)
+                assertEquals(requested.tilt,actual.cameraPosition.tilt,0.000001)
             }
-            compose.waitForIdle();compose.runOnIdle {assertCamera(map.cameraPosition)}
-            resize(true);val (_,wide)=nativeMap();compose.runOnIdle {assertCamera(wide.cameraPosition)}
+            compose.waitForIdle()
+            val centre=compose.runOnIdle {
+                assertEquals(requested.target!!.latitude,map.cameraPosition.target!!.latitude,0.000001)
+                assertEquals(requested.target!!.longitude,map.cameraPosition.target!!.longitude,0.000001)
+                visibleCentre(view,map)
+            }
+            resize(true);val (wideView,wide)=nativeMap();compose.runOnIdle {assertCamera(wideView,wide,centre)}
             capture("wide-camera")
-            resize(false);val (_,compact)=nativeMap();compose.runOnIdle {assertCamera(compact.cameraPosition)}
+            resize(false);val (compactView,compact)=nativeMap();compose.runOnIdle {assertCamera(compactView,compact,centre)}
             assertEquals(original,graph.history.dao.visit(original.id)!!.value)
         }
     }
@@ -460,6 +471,8 @@ class WorkspaceActivityResizeTest {
         awaitTag("place-detail-edit");compose.onNodeWithTag("place-detail-edit").performClick();awaitTag("saved-name")
     }
     private fun openStoredOuting() {
+        // Outings open from the map's day timeline, so leave whichever destination (e.g. Places) is showing.
+        awaitTag("navigation-map");compose.onNodeWithTag("navigation-map").performClick()
         awaitTag("map-day-peek");compose.openTimeline()
         compose.waitUntil(10000) {compose.onAllNodesWithText(outing.name!!).fetchSemanticsNodes(atLeastOneRootRequired=false).isNotEmpty()}
         compose.onNodeWithText(outing.name!!).performScrollTo().performClick();awaitTag("outing-title")
@@ -533,7 +546,7 @@ class WorkspaceActivityResizeTest {
     private fun openMapPhotoPlaces() {
         awaitTag("navigation-map")
         compose.waitUntil(15000) {nodes("browse-photo-places").size==1}
-        compose.onNodeWithTag("browse-photo-places").performScrollTo().performClick();awaitDirectoryPage(1)
+        compose.onNodeWithTag("browse-photo-places").performClick();awaitDirectoryPage(1)
     }
     @Test fun mapPhotoDirectoryPageAndPlaceReturnSurviveBothActualRecreations():Unit=runBlocking {
         seedPhotoFixture(52,true);graph.preferences.update {it.copy(showPhotoMarkers=true,showPhotoImages=false)}
@@ -593,7 +606,7 @@ class WorkspaceActivityResizeTest {
     @Test fun mapReplayRetainsOpeningRangeWhileTheLiveWindowRefreshes():Unit=runBlocking {
         launch().use {
             awaitTag("navigation-map")
-            compose.onNodeWithText("Replay route").performScrollTo().performClick();awaitTag("replay-progress")
+            awaitTag("map-replay-dial");compose.onNodeWithTag("map-replay-dial").performClick();awaitTag("replay-progress")
             compose.onNodeWithTag("replay-end").performScrollTo().performClick();awaitReplayPoint(2,2)
             // Observe the real 30-second live-window cadence, without changing its selection.
             val journal=model();val openingUntil=(journal.mapWindow.value as WindowState.Ready).window.range.until

@@ -10,7 +10,11 @@ import java.util.Locale
  * context (device defaults in the import UI), never silently substitute UTC.
  */
 internal class MarkdownHistoryReader(private val locale:Locale,private val zone:ZoneId) {
-    private fun spaces(value:String)=value.replace('\u00a0',' ').replace('\u202f',' ').map {c->Character.digit(c,10).takeIf {it>=0}?.let {('0'.code+it).toChar()} ?: c}.joinToString("").trim()
+    private fun spaces(value:String):String {
+        // Hot path for a million-row table: plain ASCII cells need no normalization.
+        if(value.all {it<'\u0080'}) return value.trim()
+        return value.replace('\u00a0',' ').replace('\u202f',' ').map {c->Character.digit(c,10).takeIf {it>=0}?.let {('0'.code+it).toChar()} ?: c}.joinToString("").trim()
+    }
     private val calendar=HistoryCalendarFormats(locale,zone)
     // Accept checked Foundation punctuation and older Android/JDK punctuation.
     private val dateFormats=listOf(true,false).map {calendar.parser(FormatStyle.FULL,null,it).withDecimalStyle(DecimalStyle.STANDARD)}+
@@ -38,7 +42,7 @@ internal class MarkdownHistoryReader(private val locale:Locale,private val zone:
             if(hasFields && !invalidSection) onVisit(requireNotNull(fields),sectionLine)
             fields=null;hasFields=false;invalidSection=false;sectionCharacters=0;notes.setLength(0)
         }
-        fun optional(value:String)=value.trim().takeUnless {it in setOf("-","—","Still here","Ongoing")}.orEmpty()
+        fun optional(value:String)=value.trim().takeUnless {it in OPEN_ENDED}.orEmpty()
         ImportLineReader(reader).buffered().lineSequence().forEachIndexed {index,line->
             checkpoint();val value=line.trim().removePrefix("\uFEFF").trimStart();val lineNumber=index+1
             if(value.startsWith("## ")) {
@@ -71,25 +75,22 @@ internal class MarkdownHistoryReader(private val locale:Locale,private val zone:
                 val note=value.drop(2);retain(note.length+1);if(notes.isNotEmpty()) notes.append('\n');notes.append(note)
             } else if(value.startsWith('|')) {
                 val row=cells(value,checkpoint)
-                if(row.firstOrNull() in setOf("Arrived","Time")) {flush();headers=row;return@forEachIndexed}
-                if(row.all {it.isNotEmpty() && it.matches(Regex("[: -]+"))}) return@forEachIndexed
+                if(row.firstOrNull() in HEADER_STARTS) {flush();headers=row;return@forEachIndexed}
+                if(row.all {it.isNotEmpty() && it.matches(SEPARATOR)}) return@forEachIndexed
                 val columns=headers ?: if(date!=null && row.size in 3..7) listOf("Time","Lat","Lon","Speed","Altitude","Accuracy","Outlier").take(row.size) else return@forEachIndexed
                 val prepared=try {
                     if(columns.distinct().size!=columns.size) throw InvalidHistoryRecord(HistoryImportProblem.duplicateColumns,"Duplicate Markdown columns")
                     if(row.size!=columns.size) throw InvalidHistoryRecord(HistoryImportProblem.columnCount,"Column count does not match Markdown header")
-                    val names=mapOf("Arrived" to "arrivedAt","Departed" to "departedAt","Lat" to "latitude","Lon" to "longitude",
-                        "Latitude" to "latitude","Longitude" to "longitude","Location" to "locationName","Address" to "address","Notes" to "notes",
-                        "Source" to "source","Status" to "confirmationStatus","Visit Metadata" to "visit_metadata","Time" to "timestamp","Speed" to "speed","Altitude" to "altitude","Accuracy" to "horizontalAccuracy","Outlier" to "isOutlier")
-                    val keys=columns.map {names[it] ?: it}
+                    val keys=columns.map {COLUMN_KEYS[it] ?: it}
                     if(keys.distinct().size!=keys.size) throw InvalidHistoryRecord(HistoryImportProblem.duplicateColumns,"Duplicate Markdown column aliases")
                     val data=keys.zip(row).associate {(key,cell)->key to
-                        if(key in setOf("arrivedAt","departedAt","timestamp")) optional(cell)
-                        else cell.trim().takeUnless {it in setOf("-","—")}.orEmpty()
+                        if(key in TIME_KEYS) optional(cell)
+                        else cell.trim().takeUnless {it in EMPTY_CELLS}.orEmpty()
                     }.toMutableMap()
                     // iOS tables render display names (Automatic / Corrected), while JSON/CSV
                     // carry raw enum values. Normalize only the Markdown enum columns.
                     for(key in listOf("source","confirmationStatus")) data[key]?.let {data[key]=it.lowercase(Locale.ROOT)}
-                    for(key in listOf("arrivedAt","departedAt","timestamp")) data[key]?.takeIf {it.isNotEmpty()}?.let {
+                    for(key in TIME_KEYS) data[key]?.takeIf {it.isNotEmpty()}?.let {
                         data[key]=try {timestamp(it,date)} catch(e:Exception) {if(e is InvalidHistoryRecord) throw e;throw InvalidHistoryRecord(HistoryImportProblem.invalidTime,e.message ?: "Invalid time")}
                     }
                     if("arrivedAt" !in data) {
@@ -106,6 +107,15 @@ internal class MarkdownHistoryReader(private val locale:Locale,private val zone:
         flush()
     }
     companion object {
+        // Per-row constants, hoisted so a million-row table doesn't rebuild them on every line.
+        private val SEPARATOR=Regex("[: -]+")
+        private val HEADER_STARTS=setOf("Arrived","Time")
+        private val OPEN_ENDED=setOf("-","—","Still here","Ongoing")
+        private val EMPTY_CELLS=setOf("-","—")
+        private val TIME_KEYS=listOf("arrivedAt","departedAt","timestamp")
+        private val COLUMN_KEYS=mapOf("Arrived" to "arrivedAt","Departed" to "departedAt","Lat" to "latitude","Lon" to "longitude",
+            "Latitude" to "latitude","Longitude" to "longitude","Location" to "locationName","Address" to "address","Notes" to "notes",
+            "Source" to "source","Status" to "confirmationStatus","Visit Metadata" to "visit_metadata","Time" to "timestamp","Speed" to "speed","Altitude" to "altitude","Accuracy" to "horizontalAccuracy","Outlier" to "isOutlier")
         /** Backslash pairs are consumed together, so an escaped backslash before a delimiter
          * cannot incorrectly hide that delimiter. Preserve leading/trailing empty cells. */
         fun cells(line:String,checkpoint:()->Unit={}):List<String> {
@@ -115,7 +125,7 @@ internal class MarkdownHistoryReader(private val locale:Locale,private val zone:
             while(i<line.length) {
                 if(i%1024==0) checkpoint()
                 val c=line[i]
-                if(c=='\\' && i+1<line.length && line[i+1] in setOf('\\','|')) {append(line[i+1]);i+=2;continue}
+                if(c=='\\' && i+1<line.length && (line[i+1]=='\\' || line[i+1]=='|')) {append(line[i+1]);i+=2;continue}
                 if(c=='|') endCell() else append(c)
                 i++
             }

@@ -40,19 +40,19 @@ abstract class RecordingPermissionSystemScenario {
         compose.walkOnboarding()
         compose.onNodeWithTag("onboarding-start-now").assertDoesNotExist()
         compose.onNodeWithText("Open Whereday").performScrollTo().performClick()
-        appFocused();compose.onNodeWithText("Start recording").assertExists()
+        appFocused();compose.onNodeWithContentDescription("Start recording").assertExists()
         assertFalse(RecordingRuntime.active.value)
     }
     protected fun appFocused() {
         await("QA activity window focus") {compose.activity.hasWindowFocus()}
         compose.waitForIdle()
     }
-    protected fun start() {compose.onNodeWithText("Start recording").performScrollTo().performClick()}
+    protected fun start() {compose.onNodeWithContentDescription("Start recording").performClick()}
     protected fun stop() {
-        compose.onNodeWithText("Stop recording").performScrollTo().performClick()
+        compose.onNodeWithContentDescription("Stop recording").performClick()
         await("recording stopped") {!RecordingRuntime.active.value}
         runBlocking {withTimeout(15000) {while(graph.history.dao.recording()?.requested==true) delay(25)}}
-        compose.onNodeWithText("Start recording").assertExists()
+        compose.onNodeWithContentDescription("Start recording").assertExists()
     }
     protected fun nativeNode(id:String?=null,text:String?=null,contains:Boolean=false):AccessibilityNodeInfo? {
         val root=instrumentation.uiAutomation.rootInActiveWindow ?: return null
@@ -87,18 +87,32 @@ abstract class RecordingPermissionSystemScenario {
     protected fun denyLocation() {
         await("Android location prompt") {nativeNode(id="permission_location_accuracy_radio_coarse")!=null}
         nativeDeny();appFocused()
-        compose.onNodeWithText(target.getString(R.string.permission_location_denied)).assertExists()
+        accessNoticeShows(target.getString(R.string.permission_location_denied))
         assertFalse(RecordingRuntime.active.value)
         assertEquals(LocationPrecision.none,recordingAccess(target).location)
     }
-    protected fun openLocationOptions() {compose.onNodeWithTag("location-access-options").performScrollTo().performClick();compose.onNodeWithTag("permission-access-review").assertExists()}
+    /** The home map shows a compact access pill; the full notice is in the day sheet, which Back closes again. */
+    protected fun accessNoticeShows(vararg texts:String) {
+        compose.waitUntil(10000) {compose.onAllNodesWithTag("map-day-peek").fetchSemanticsNodes().isNotEmpty()}
+        compose.onNodeWithTag("map-day-peek").performClick()
+        compose.waitUntil(10000) {compose.onAllNodesWithTag("recording-access-notice").fetchSemanticsNodes().isNotEmpty()}
+        for(text in texts) compose.onNodeWithText(text).assertExists()
+        androidx.test.espresso.Espresso.pressBack()
+        compose.waitUntil(10000) {compose.onAllNodesWithTag("recording-access-notice").fetchSemanticsNodes().isEmpty()}
+    }
+    /** The home map's access pill opens the same review as the notice's options action. */
+    protected fun openLocationOptions() {
+        compose.waitUntil(10000) {compose.onAllNodesWithTag("recording-access-pill").fetchSemanticsNodes().isNotEmpty()}
+        compose.onNodeWithTag("recording-access-pill").performClick()
+        compose.waitUntil(10000) {compose.onAllNodesWithTag("permission-access-review").fetchSemanticsNodes().isNotEmpty()}
+    }
     protected fun visitSettingsAndReturnIdle() {
         if(compose.onAllNodesWithTag("permission-review-settings").fetchSemanticsNodes().isNotEmpty()) compose.onNodeWithTag("permission-review-settings").performScrollTo().performClick()
         else compose.onNodeWithTag("permission-review-confirm").assertTextEquals("Open app settings").performClick()
         await("own app details in Android Settings") {nativeNode(text=target.getString(R.string.app_name))!=null}
         assertFalse(RecordingRuntime.active.value)
         assertTrue(instrumentation.uiAutomation.performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK))
-        appFocused();compose.onNodeWithText("Start recording").assertExists()
+        appFocused();compose.onNodeWithContentDescription("Start recording").assertExists()
         assertFalse(RecordingRuntime.active.value)
         runBlocking {assertTrue(graph.history.dao.recording()?.requested!=true)}
     }
@@ -147,8 +161,7 @@ class RecordingApproximateSystemTest:RecordingPermissionSystemScenario() {
         assertEquals(PackageManager.PERMISSION_GRANTED,target.checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION))
         assertEquals(PackageManager.PERMISSION_DENIED,target.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION))
         assertEquals(PackageManager.PERMISSION_DENIED,target.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS))
-        compose.onNodeWithText(target.getString(R.string.permission_approximate_body)).assertExists()
-        compose.onNodeWithText(target.getString(R.string.permission_notifications_body)).assertExists()
+        accessNoticeShows(target.getString(R.string.permission_approximate_body),target.getString(R.string.permission_notifications_body))
         stop()
         openLocationOptions();compose.onNodeWithTag("permission-review-confirm").assertTextEquals("Request precise location").performClick()
         nativeTextContains("precise");nativeDeny();appFocused()

@@ -54,6 +54,8 @@ class SavedPlacesLocalizationTest {
         oldLocales=target.getSystemService(LocaleManager::class.java).applicationLocales
         applyQaAppLocales(compose,LocaleList.forLanguageTags("es"))
         graph=AppGraph.from(target)
+        // The CSV review lives on the process-wide graph; a review left by another test would replace the library.
+        graph.savedPlaceImportReview.discard()
         graph.photoPlaces.clearCache {withContext(Dispatchers.IO) {graph.database.clearAllTables()}}
         graph.history.dao.put(VisitRow(visit));graph.history.dao.put(PointRow(point,null))
         Unit
@@ -62,6 +64,7 @@ class SavedPlacesLocalizationTest {
         oldLocales?.let {applyQaAppLocales(compose,it)}
         val target=InstrumentationRegistry.getInstrumentation().targetContext
         for(uri in documents) target.contentResolver.delete(uri,null,null)
+        if(::graph.isInitialized) graph.savedPlaceImportReview.discard()
         if(::graph.isInitialized) graph.photoPlaces.clearCache {withContext(Dispatchers.IO) {graph.database.clearAllTables()}}
         Unit
     }
@@ -88,7 +91,7 @@ class SavedPlacesLocalizationTest {
         compose.onNodeWithText(text).assertIsDisplayed()
     }
     private fun waitText(text:String) {
-        compose.waitUntil(5000) {runCatching {find(text)}.isSuccess}
+        compose.waitUntil(15000) {runCatching {find(text)}.isSuccess}
     }
     private fun click(text:String) {find(text);compose.onNodeWithText(text).performClick()}
     private fun plan(text:String) {waitText(text);compose.onNodeWithTag("saved-csv-plan").assertTextEquals(text)}
@@ -164,11 +167,13 @@ class SavedPlacesLocalizationTest {
         assertTrue(graph.history.dao.places().isEmpty());unchangedJournal()
     }
     @Test fun turkishChooserCaseHandlingPreservesTheOriginalName()=runBlocking {
-        applyQaAppLocales(compose,LocaleList.forLanguageTags("tr"))
+        // Whereday ships no Turkish resources, so Android rejects "tr" as an app locale (generated locale config).
+        // The chooser folds case with LocalConfiguration's locale, so give it a Turkish configuration directly.
+        val turkish=android.content.res.Configuration(InstrumentationRegistry.getInstrumentation().targetContext.resources.configuration).apply {setLocales(LocaleList.forLanguageTags("tr"))}
         val place=SavedPlace("turkish","İSTANBUL QA",Coordinate(18.0,-66.0),"Original address")
         graph.history.dao.put(PlaceRow(place));graph.history.dao.put(PlaceRow(place.copy(id="other",name="Other QA")))
         var selected:SavedPlace?=null
-        compose.setContent {MaterialTheme {SavedPlaceChooser(graph,{}, {selected=it})}}
+        compose.setContent {CompositionLocalProvider(androidx.compose.ui.platform.LocalConfiguration provides turkish) {MaterialTheme {SavedPlaceChooser(graph,{}, {selected=it})}}}
         compose.onNodeWithTag("saved-chooser-search").performTextInput("istanbul")
         compose.waitUntil(5000) {compose.onAllNodesWithText(place.name).fetchSemanticsNodes().isNotEmpty()}
         compose.onNodeWithText("Other QA").assertDoesNotExist()
