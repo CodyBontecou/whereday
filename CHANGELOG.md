@@ -98,15 +98,25 @@ to the IsoMe target's resources; English is the fallback.
 - Already using Whereday? Your free tracking access is preserved. Existing free users keep the previous export purchase requirement, and all prior lifetime purchases remain valid.
 - If you joined under the subscription model, you can still view and export existing records after your trial or subscription expires. New tracking and manual visits require active access.
 
+## [1.7.18]
+
+### Added
+- Your visit and outing notes come along when you add a timeline event to Calendar. Review, edit, or remove them in the calendar editor before saving.
+
+### Changed
+- Notes are copied once when you create an event. Later edits in Whereday don't change events already in your calendar.
+
 ## [1.7.17]
 
 ### Added
+- Add individual visits and outings to your calendar. Review the name, times, and location before saving, and choose from the calendars connected to your iPhone.
 - Check in and out with Shortcuts: start a manual visit at a saved place or coordinates, then finish it with Check Out. Choose the visit when more than one is open.
   ![Starting and finishing a manual visit with Shortcuts](ReleaseNoteVideos/manual-visit-shortcuts.mp4 "video collapsed aspect=1:1 duration=0:35")
 - Log a visit from Shortcuts with a saved place, coordinates, or your current location when permission allows.
 - Links can open Check In, Add Past Visit, or a visit's details.
 
 ### Changed
+- iso.me is now Whereday: a new name for the same private location journal. Your saved history, settings, and purchases stay with you.
 - Shortcuts warns about overlapping visits. Turn on Allow Overlap only when you want both records.
 
 ## [1.7.16] - 2026-10-26
