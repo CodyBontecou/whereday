@@ -55,6 +55,8 @@ jobs:
           disable-animations: true
           working-directory: android
           script: |
+            # A system app's 'isn't responding' dialog on the fresh hosted emulator takes window focus from every test.
+            adb shell settings put global hide_error_dialogs 1
             ./gradlew :automation-client:assembleDebug
             adb install -r automation-client/build/outputs/apk/debug/automation-client-debug.apk
             # A per-test limit: one hung test fails with a stack trace instead of stalling the job until its timeout.
@@ -104,7 +106,10 @@ jobs:
           disable-animations: true
           working-directory: android
           # Runs every suite even when an earlier one fails, then fails naming each failed suite.
-          script: bash scripts/run_heavy_system_suites.sh
+          script: |
+            # A system app's 'isn't responding' dialog on the fresh hosted emulator takes window focus from every test.
+            adb shell settings put global hide_error_dialogs 1
+            bash scripts/run_heavy_system_suites.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -150,7 +155,10 @@ jobs:
           profile: pixel_6
           disable-animations: true
           working-directory: android
-          script: ./gradlew :platform:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.bontecou.whereday.platform.DiskHistoryImportScaleTest --no-daemon
+          script: |
+            # A system app's 'isn't responding' dialog on the fresh hosted emulator takes window focus from every test.
+            adb shell settings put global hide_error_dialogs 1
+            ./gradlew :platform:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.bontecou.whereday.platform.DiskHistoryImportScaleTest --no-daemon
       - uses: actions/upload-artifact@v4
         if: always()
         with:
