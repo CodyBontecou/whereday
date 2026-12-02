@@ -113,6 +113,14 @@ Combine CBP records, passports, email and phone history into one checked list of
 
 Guide
 
+### [How Long Can a Green Card Holder Stay Outside the US?](https://whereday.com/blog/green-card-time-outside-us/)
+
+The 180-day, 6-month, 1-year and 2-year points, each with its primary source, and how to count your own absences.
+
+[Read the green card absence guide](https://whereday.com/blog/green-card-time-outside-us/)
+
+Guide
+
 ### [See Your Photos on a Map on iPhone](https://whereday.com/blog/iphone-photos-map/)
 
 Find the Photos map, fix photos missing from it, and place photos that have no GPS.

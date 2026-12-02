@@ -97,7 +97,7 @@ More than 6 months and less than 1 year: an absence is presumed to break the con
 
 1 year or more: the absence breaks continuous residence automatically, unless you have an approved Form N-470 (Application to Preserve Residence for Naturalization Purposes). On the 5-year path, Ch. 3 says you must then wait at least 4 years and 1 day after returning, and still rebut the presumption, because the absence is within the past 5 years. If you apply at least 4 years and 6 months after re-establishing residence, the 6-month presumption no longer applies. The tool shows both dates from your return date for the general path.
 
-Two caveats: the tool does not model N-470, and a break found in one absence does not tell you what other rules, such as abandonment of residence, would decide.
+Two caveats: the tool does not model N-470, and a break found in one absence does not tell you what other rules, such as [abandonment of residence](https://whereday.com/blog/green-card-time-outside-us/), would decide.
 
 ## The 90-day early filing rule
 
