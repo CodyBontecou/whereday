@@ -69,7 +69,9 @@ struct ChangelogMedia: Equatable {
 // MARK: - Parser
 
 /// Parses a Keep a Changelog file into releases, newest first as written. Pure and lenient:
-/// malformed input yields fewer entries, never a crash. `## [Unreleased]` is skipped.
+/// malformed input yields fewer entries, never a crash. `## [Unreleased]` is skipped defensively; the bundled
+/// changelogs don't use it (the next release's notes go under its own undated version heading, which
+/// `ChangelogVersion` hides until that version runs; `scripts/check_changelog.py` enforces this in CI).
 enum ChangelogParser {
     static func parse(_ markdown: String) -> [ChangelogRelease] {
         var releases: [ChangelogRelease] = []

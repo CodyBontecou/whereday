@@ -104,6 +104,8 @@ Required repository secrets:
 
 Use a release tag like `v1.4.4`. The workflow strips the leading `v`, sets `MARKETING_VERSION` from the tag, asks ASC for the next safe iOS build number, archives `IsoMe`, and uploads the archive with `.asc/ExportOptions.plist`.
 
+Before tagging, `CHANGELOG.md` (shown in the app's What's new) needs a `## [1.4.4]` entry with at least one change line. There is no `## [Unreleased]` section: write a release's notes under its version as soon as you know it, without a date (the app hides an entry until a build of that version runs); the App Store date is optional and can be added any time. The workflow stops before archiving if the entry is missing. Check locally with `python3 scripts/check_changelog.py CHANGELOG.md --version 1.4.4`.
+
 ## Code style
 
 - **SwiftUI-first** — prefer SwiftUI over UIKit unless a feature genuinely requires it.

@@ -27,6 +27,15 @@ jobs:
       - name: Test iOS runner guardrails
         run: python3 -m unittest discover -s scripts -p test_test_ios.py
 
+      # Fast, before the simulator: no `[Unreleased]` heading in either app's changelog, and CHANGELOG.md has
+      # an entry for the project's MARKETING_VERSION. Releases check their own version in deploy-asc.yml and
+      # android-release.yml.
+      - name: Check bundled changelogs
+        run: |
+          python3 -m unittest discover -s scripts -p test_check_changelog.py
+          python3 scripts/check_changelog.py CHANGELOG.md --ios-project IsoMe.xcodeproj/project.pbxproj
+          python3 scripts/check_changelog.py android/CHANGELOG.android.md
+
       - name: Run IsoMe tests
         run: scripts/test-ios.sh --result-bundle-path artifacts/test-results/IsoMe.xcresult
 

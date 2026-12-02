@@ -3,8 +3,13 @@
 What changed in Whereday for Android (the Google Play versions; their versionName). The app bundles this
 file and shows it in What's new: after an update it lists every version newer than the one the person last
 saw, up to the installed version, and Settings › What's new shows every version up to the installed one.
-`## [Unreleased]` is never shown. The iPhone and Apple Watch app has its own `CHANGELOG.md` at the
-repository root.
+The iPhone and Apple Watch app has its own `CHANGELOG.md` at the repository root.
+
+There is no `## [Unreleased]` section. Write the next release's notes straight under its versionName,
+`## [X.Y.Z]`, with no date: the app hides an entry until a build reporting that version runs, so nothing needs
+renaming at release. Adding the Play release date (`## [X.Y.Z] - YYYY-MM-DD`) is optional. The signed-bundle
+workflow requires an entry for its `version_name`, and CI rejects an `[Unreleased]` heading
+(`scripts/check_changelog.py`).
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), parsed by `Changelog.kt`. One line of
 plain text per change, under `### Added`, `### Changed` or `### Fixed`. Write only what shipped on Android
@@ -18,8 +23,6 @@ Media paths are resolved against `IsoMe/` (the iOS app's `ReleaseNoteVideos`), a
 changelog references are packaged. Translations go in `CHANGELOG.android.<language>.md` (for example
 `CHANGELOG.android.de.md`) next to this file; English is the fallback. The build copies them into the app's
 assets as `CHANGELOG.md` and `CHANGELOG.<language>.md` (`generateChangelogAssets` in `app/build.gradle.kts`).
-
-## [Unreleased]
 
 ## [2.0.6] - 2026-11-30
 
