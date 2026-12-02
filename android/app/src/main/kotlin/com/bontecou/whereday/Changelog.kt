@@ -43,7 +43,9 @@ internal data class ChangelogMedia(
 
 /**
  * Parses a Keep a Changelog file into releases, newest first as written. Pure and lenient: malformed input yields
- * fewer entries, never a crash. `## [Unreleased]` is skipped.
+ * fewer entries, never a crash. `## [Unreleased]` is skipped defensively; the bundled changelogs don't use it (the
+ * next release's notes go under its own undated version heading, hidden until that versionName runs;
+ * `scripts/check_changelog.py` enforces this in CI).
  */
 internal object ChangelogParser {
     private class SectionDraft(val kind:ChangelogSection.Kind,val label:String,val entries:MutableList<ChangelogEntry> = mutableListOf())

@@ -2,9 +2,14 @@
 
 What changed in Whereday for iPhone and Apple Watch (the iOS App Store versions). The app
 bundles this file and shows it in What's new: after an update it lists every version newer than
-the one the person last saw, and Settings › What's new shows them all. `## [Unreleased]` is
-never shown. Android has its own changelog,
-`android/CHANGELOG.android.md`.
+the one the person last saw, up to the installed version, and Settings › What's new shows every
+version up to the installed one. Android has its own changelog, `android/CHANGELOG.android.md`.
+
+There is no `## [Unreleased]` section. Write the next release's notes straight under its version,
+`## [X.Y.Z]`, with no date: the app hides an entry until a build reporting that version runs, so
+nothing needs renaming at release. Adding the App Store release date (`## [X.Y.Z] - YYYY-MM-DD`)
+is optional. CI requires an entry for the version being built and rejects an `[Unreleased]`
+heading (`scripts/check_changelog.py`).
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). One line of plain text per
 change, under `### Added`, `### Changed` or `### Fixed`. An entry can carry one media item on
@@ -17,8 +22,6 @@ Flags: `image`, `gif` or `video` (otherwise taken from the extension), `collapse
 default), `aspect=W:H`, `duration=M:SS`. Media paths are app bundle resources. Translations go
 in `CHANGELOG.<language>.md` (for example `CHANGELOG.de.md`) next to this file and must be added
 to the IsoMe target's resources; English is the fallback.
-
-## [Unreleased]
 
 ## [2.0.3] - 2026-11-21
 
