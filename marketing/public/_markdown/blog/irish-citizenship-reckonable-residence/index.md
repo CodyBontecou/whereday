@@ -90,7 +90,7 @@ This uses one convention for travel days and ignores special cases. The official
 
 Whereday records which countries you are in on your iPhone and shows the dates behind each total. Its Country Days export is a CSV of country codes and local dates, not departure and return pairs, so you still read your trips from those dates. Whereday’s record starts when you install it and knows nothing about earlier years.
 
-The [days-in-country calculator](https://whereday.com/tools/country-days-calculator/) can check rolling windows. Its 365-day window shows your days in other countries, which helps you build the list. Counting for another country? See the [Canadian citizenship guide](https://whereday.com/blog/canadian-citizenship-physical-presence/) or the [UK absence calculator](https://whereday.com/tools/uk-ilr-absence-calculator/).
+The [days-in-country calculator](https://whereday.com/tools/country-days-calculator/) can check rolling windows. Its 365-day window shows your days in other countries, which helps you build the list. Counting for another country? See the [Canadian citizenship guide](https://whereday.com/blog/canadian-citizenship-physical-presence/) or the [UK absence calculator](https://whereday.com/tools/uk-ilr-absence-calculator/). See also the [Australian citizenship residence guide](https://whereday.com/blog/australian-citizenship-residence-requirement/).
 
 ## FAQ
 
