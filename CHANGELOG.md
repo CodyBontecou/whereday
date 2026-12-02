@@ -32,7 +32,7 @@ to the IsoMe target's resources; English is the fallback.
 ### Fixed
 - Timeline updates as soon as you edit a visit, and a recording that runs past midnight now stays within each day's route and totals.
 
-## [2.0.2] - 2026-11-14
+## [2.0.2] - 2026-11-15
 
 ### Fixed
 - A new recording no longer starts from an old location your iPhone had saved, so your route, day list and day count begin when you actually start recording.
@@ -48,7 +48,7 @@ to the IsoMe target's resources; English is the fallback.
 - After you search or drop a pin, Use appears again so you can confirm the place.
 - The lock-screen recording card is easier to read in dark mode.
 
-## [2.0] - 2026-11-05
+## [2.0] - 2026-11-13
 
 ### Added
 - Map: open straight onto your day on a full-screen map. Switch between today, yesterday, the last 7 or 30 days, everything, or any range from the calendar.
@@ -65,13 +65,13 @@ to the IsoMe target's resources; English is the fallback.
 - A clearer plans screen, with an optional reminder two days before a free trial ends.
 - Times now follow your 24-hour clock setting.
 
-## [1.8.4] - 2026-11-08
+## [1.8.4] - 2026-11-09
 
 ### Fixed
 - If Whereday doesn't open properly a few times in a row, it stops recording to get you back in. Your history is safe; start recording again whenever you're ready.
 - If your saved history can't be opened, Whereday shows a recovery screen instead of failing, and your history isn't deleted.
 
-## [1.8.3]
+## [1.8.3] - 2026-11-02
 
 ### Fixed
 - Whereday no longer hangs at launch while it checks your purchases.
@@ -98,7 +98,7 @@ to the IsoMe target's resources; English is the fallback.
 - Already using Whereday? Your free tracking access is preserved. Existing free users keep the previous export purchase requirement, and all prior lifetime purchases remain valid.
 - If you joined under the subscription model, you can still view and export existing records after your trial or subscription expires. New tracking and manual visits require active access.
 
-## [1.7.18]
+## [1.7.18] - 2026-10-29
 
 ### Added
 - Your visit and outing notes come along when you add a timeline event to Calendar. Review, edit, or remove them in the calendar editor before saving.
@@ -106,14 +106,14 @@ to the IsoMe target's resources; English is the fallback.
 ### Changed
 - Notes are copied once when you create an event. Later edits in Whereday don't change events already in your calendar.
 
-## [1.7.17]
+## [1.7.17] - 2026-10-28
 
 ### Added
-- Add individual visits and outings to your calendar. Review the name, times, and location before saving, and choose from the calendars connected to your iPhone.
 - Check in and out with Shortcuts: start a manual visit at a saved place or coordinates, then finish it with Check Out. Choose the visit when more than one is open.
   ![Starting and finishing a manual visit with Shortcuts](ReleaseNoteVideos/manual-visit-shortcuts.mp4 "video collapsed aspect=1:1 duration=0:35")
 - Log a visit from Shortcuts with a saved place, coordinates, or your current location when permission allows.
 - Links can open Check In, Add Past Visit, or a visit's details.
+- Add individual visits and outings to your calendar. Review the name, times, and location before saving, and choose from the calendars connected to your iPhone.
 
 ### Changed
 - iso.me is now Whereday: a new name for the same private location journal. Your saved history, settings, and purchases stay with you.
@@ -128,7 +128,7 @@ to the IsoMe target's resources; English is the fallback.
 - The iPhone app refreshes when your Watch sends an outing's completion update.
 - GPS dots adjust to the visible map area and zoom level to keep large location histories responsive.
 
-## [1.7.15]
+## [1.7.15] - 2026-10-18
 
 ### Added
 - Photo dots: turn them on in the map filters for a clearer view of where you took your photos. Your choice is saved.
@@ -137,7 +137,7 @@ to the IsoMe target's resources; English is the fallback.
 ### Fixed
 - Open the photo you intended, even when nearby dots or route markers overlap.
 
-## [1.7.14]
+## [1.7.14] - 2026-10-14
 
 ### Added
 - Choose your appearance: System, Light, or Dark in Settings.
@@ -147,7 +147,7 @@ to the IsoMe target's resources; English is the fallback.
 ### Changed
 - Include earlier history: analyze saved locations with saved progress, stopping and resuming, and clearer messages when country lookup is unavailable.
 
-## [1.7.13]
+## [1.7.13] - 2026-10-07
 
 ### Added
 - Saved Locations in Settings: add, edit, search, and delete reusable locations. Your past visits stay unchanged.
@@ -160,7 +160,57 @@ to the IsoMe target's resources; English is the fallback.
 ### Fixed
 - Deleting a visit now closes its details screen correctly.
 
-## [1.7.4]
+## [1.7.12] - 2026-09-06
+
+### Added
+- Shortcuts: rename visits and movements, ask for their names or lists over any date range, and export exactly the days and data you choose.
+
+### Changed
+- Shortcuts phrases are localized in every app language, with clearer movement wording in several translations.
+
+## [1.7.11] - 2026-09-02
+
+### Added
+- Individual and Family Lifetime plans for data export. Family Lifetime shares export access with up to five family members through Family Sharing.
+- See your plan, upgrade, and restore purchases from Settings.
+
+### Changed
+- If you'd already unlocked export, you've been upgraded to Family Lifetime at no extra cost.
+
+## [1.7.10] - 2026-08-21
+
+### Changed
+- Automatic exports keep one dated file per local calendar day, including once-daily schedules.
+
+### Fixed
+- Export validation and stability fixes.
+
+## [1.7.9] - 2026-08-20
+
+### Added
+- Confirmed places are remembered for future visit suggestions, and correcting a visit updates what the app knows about that place.
+
+### Changed
+- Date navigation makes it clearer when you've moved away from today.
+
+### Fixed
+- Stability and validation fixes.
+
+## [1.7.8] - 2026-08-20
+
+### Added
+- Auto Export can repeat every 1 to 23 hours from a start time you choose.
+- Rewrite mode keeps one file per day with everything recorded so far; Append mode adds only new records, without duplicates.
+
+### Changed
+- GPX and KML exports always rewrite the full day so the file stays valid.
+
+## [1.7.5] - 2026-08-02
+
+### Added
+- Show Location Indicator in Settings › Location Tracking: choose whether the blue location indicator appears while your history records in the background. Hiding it requires Always location permission.
+
+## [1.7.4] - 2026-07-18
 
 ### Added
 - Add past visits from anywhere: search Apple Maps for a place or address, confirm it on the map, and save the visit without using your current GPS location.
@@ -172,12 +222,12 @@ to the IsoMe target's resources; English is the fallback.
 - Past visits work without Location permission and never fall back to your current GPS position.
 - Set arrival and departure times. After you save, the map jumps to the visit and its date range.
 
-## [1.7.3]
+## [1.7.3] - 2026-07-16
 
 ### Added
 - Delete outings: open any recorded or inferred outing and delete it from the details screen. Its GPS route points are removed, visits from the same time stay in your history, and deleting a live outing stops tracking first.
 
-## [1.7.2]
+## [1.7.2] - 2026-07-09
 
 ### Added
 - Save places like Home, Work, or a favorite café once, then reuse them when adding visits on future days. Nearby automatic visits can use the saved name before network geocoding.
@@ -187,13 +237,13 @@ to the IsoMe target's resources; English is the fallback.
 - The Export tab now remembers your selected formats, data type, filters, dates, and one-file-per-day choice the next time you return.
 - File paths using {title} or {name} now show a sensible data-type fallback for Visits, Points, and All exports when no outing title exists.
 
-## [1.7.1]
+## [1.7.1] - 2026-06-30
 
 ### Fixed
 - When today has no timeline events, Whereday now opens the most recent day with saved visits or movement so your history is easier to review.
 - Empty days now keep the overview and date picker on screen, with a quick jump back to your latest data.
 
-## [1.7]
+## [1.7] - 2026-06-29
 
 ### Added
 - Daily timeline: review visits and movement sessions together by day, with quick controls for today, yesterday, and any date you choose.
@@ -204,7 +254,15 @@ to the IsoMe target's resources; English is the fallback.
 - Outing exports now plan filenames more accurately, preserve visit correction details, and present sharing more reliably.
 - Place prompts stay dismissed around the same area, and add-place controls step out of the way while filters are open.
 
-## [1.6.2]
+## [1.6.3] - 2026-06-21
+
+### Added
+- Apple Watch recordings sync back to your iPhone. Record from the Watch while your phone is away; the route and outing import when the devices reconnect.
+
+### Fixed
+- More reliable Watch tracking state and offline delivery.
+
+## [1.6.2] - 2026-06-17
 
 ### Added
 - Track from Apple Watch: start or stop tracking from your wrist and see today's visits, distance, location points, current location, and remaining session time.
@@ -222,7 +280,7 @@ to the IsoMe target's resources; English is the fallback.
 ### Changed
 - JSON and CSV summarize each outing, while GPX, KML, GeoJSON, OwnTracks, and Overland export the route fixes.
 
-## [1.6.1]
+## [1.6.1] - 2026-06-12
 
 ### Added
 - Outings: recorded sessions live in a dedicated Outings tab, with totals, live status, inferred badges, and quick access to every route.
@@ -236,7 +294,22 @@ to the IsoMe target's resources; English is the fallback.
 - Sort your outing history and show or hide inferred historical outings.
   ![Sorting and filtering outings](ReleaseNoteVideos/inferred-rules.mp4 "video collapsed aspect=16:9 duration=0:06")
 
-## [1.5.0]
+## [1.6.0] - 2026-06-12
+
+### Added
+- Outings: recorded sessions live in their own tab with totals, sorting and live status, plus optional outings inferred from older GPS points.
+- Replay an outing's route with a moving playhead and scrubber, or show it on the map with start and finish markers.
+- Name visits faster by picking from nearby business suggestions.
+
+### Changed
+- Cleaner current-visit markers and help for the map layer controls.
+
+## [1.5.1] - 2026-06-08
+
+### Changed
+- Review prompts appear after you've used the app on separate days and completed an export, rather than after a fixed amount of time.
+
+## [1.5.0] - 2026-06-05
 
 ### Added
 - Preview before exporting: check the destination, file names, counts, warnings, and contents before writing or sharing your location history.
