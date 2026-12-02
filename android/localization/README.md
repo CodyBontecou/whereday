@@ -74,3 +74,5 @@ Photo-dot layer controls and their explanation use English/Spanish resources. Th
 October 31 routing adds three explicitly reviewed English/Spanish attribution and link-error resources; the generated resource check now covers 1,160 resources.
 
 November 14 adds 46 backup and restore resources: Settings › Back up journal, the clear confirmation's Export everything first, the backup review/restore states and its typed format rejections. Strings that match iOS (Export everything first and the set-selection errors) reuse the iOS catalog translations; the rest are new drafts pending native-language review.
+
+December 1 adds the What's new sheet's 25 resources (`whats_new.xml`: title, captions, Media switch, version and media-toggle accessibility text, badges, Play/Pause; Continue reuses `common_continue` and Pause aliases the iOS catalog) and removes the six unused "Android development preview" release-note resources (`support_preview_*`), which the changelog sheet replaced. The new translations are Claude drafts pending native-language review. The changelog text itself (`android/CHANGELOG.android.md`) stays English.

@@ -98,6 +98,13 @@ jobs:
 
           echo "Deploying tag $TAG as App Store version $VERSION"
 
+      # What's new shows CHANGELOG.md up to the running version, so a release without its own entry would show
+      # nothing new. Fails before archiving with the heading to add.
+      - name: Require a changelog entry for this version
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: python3 scripts/check_changelog.py CHANGELOG.md --version "$VERSION"
+
       - name: Resolve safe App Store build number
         id: build
         env:

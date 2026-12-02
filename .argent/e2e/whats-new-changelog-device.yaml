@@ -1,0 +1,200 @@
+# PHONE-SAFE COPY of whats-new-changelog.yaml for the owner's physical iPhone (real Whereday
+# location history). Differences from the simulator test, and why:
+#   - no --seed-screenshot-data: ScreenshotFeatureDemoSeeder replaces all data with a synthetic
+#     day and rewrites tracking/webhook/onboarding defaults; never on a real install;
+#   - every tap and the Settings scroll use ids: on a physical iPhone the runner tree is the
+#     accessibility (describe) tree, so the SwiftUI ids are reachable (the Archive gear by its
+#     SF Symbol id `gearshape`); no coordinate steps.
+# Kept: --show-whats-new (DEBUG; clears changelog.mediaPreference at launch),
+# -Notelet.LatestSeenAppVersion 1.6.2 and -appAppearance light|dark as argument-domain
+# defaults (process-local; not written by the launch).
+# Prerequisites: Debug build of this branch (MARKETING_VERSION 2.0) installed over Whereday on
+# the owner's iPhone, onboarding finished, phone unlocked, English UI.
+# Side effects: Notelet.LatestSeenAppVersion ends as 2.0 (the real version, as before);
+# changelog.mediaPreference ends off. No location data, tracking or export settings change.
+version: 2
+requires:
+  platform: ios
+steps:
+  - echo: Launch in light mode as an upgrade from 1.6.2 (owner's real data, no seed;
+      --show-whats-new allows the sheet and clears the Media switch); expect
+      What's new listing 2.0 down to 1.7 (1.8.4-1.8 included).
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --show-whats-new
+          - -Notelet.LatestSeenAppVersion
+          - 1.6.2
+          - -appAppearance
+          - light
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: whats-new-version-2.0
+      timeoutMs: 20000
+  - await: { idle: true }
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: whats-new-title
+      expectedText: What's new
+  - echo: 2.0 is expanded. Tap its header (whats-new-version-2.0);
+      expect its entries hidden while 1.7.17 stays listed.
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: "Atlas: a whole year in days"
+  - tap: { id: whats-new-version-2.0 }
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        text: "Atlas: a whole year in days"
+  - echo: 1.7.17's video is collapsed by its author flag. Tap "Show video · 0:35"
+      (whats-new-media-toggle-1.7.17/Added/0); expect the
+      inline video box, then tap "Hide video" to close it. 1.8.4-1.8 sit between
+      2.0 and 1.7.17, so scroll to the toggle first.
+  - scroll-to: { target: { id: whats-new-media-toggle-1.7.17/Added/0 } }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Show video · 0:35
+  - tap: { id: whats-new-media-toggle-1.7.17/Added/0 }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: whats-new-media-1.7.17/Added/0
+  - tap: { id: whats-new-media-toggle-1.7.17/Added/0 }
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: whats-new-media-1.7.17/Added/0
+  - echo: Turn the Media switch (whats-new-media-switch) on; expect
+      1.7.17's video open despite its collapsed flag. Then turn it off; expect it
+      closed.
+  - tap: { id: whats-new-media-switch }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: whats-new-media-1.7.17/Added/0
+  - tap: { id: whats-new-media-switch }
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: whats-new-media-1.7.17/Added/0
+  - echo: Tap Continue (whats-new-continue); expect the sheet gone
+      and the map with its Archive tab.
+  - tap: { id: whats-new-continue }
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: whats-new-title
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: main-tab-archive
+      timeoutMs: 10000
+  - await: { idle: true }
+  - echo: Relaunch in dark mode without overriding the last-seen version; Continue
+      saved 2.0, so expect the map and no What's new sheet.
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --show-whats-new
+          - -appAppearance
+          - dark
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: main-tab-archive
+      timeoutMs: 20000
+  - echo: Give a sheet time to appear (it would present on the map's first
+      appearance), then check there is none.
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: whats-new-title
+    delayMs: 2000
+  - echo: "Map: tap the Archive tab (main-tab-archive); expect
+      Archive with its Settings gear."
+  - tap: { id: main-tab-archive }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: archive-listening-link
+  - await: { idle: true }
+  - echo: "Archive: tap the Settings gear; expect Settings, then
+      scroll down to its What's new row (settings-whats-new)."
+  # The gear has no app id; `gearshape` is the SF Symbol id the accessibility tree exposes.
+  - tap: { id: gearshape }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: settings-reminders
+  - await: { idle: true }
+  - scroll-to: { target: { id: settings-whats-new } }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: settings-whats-new
+  - echo: "Settings: tap What's new (settings-whats-new); expect the
+      full changelog in dark mode, titled Changelog, starting at the installed
+      2.0 (2.0.1-2.0.3 are newer than this build, so they are hidden)."
+  - tap: { id: settings-whats-new }
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: whats-new-title
+      expectedText: Changelog
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: whats-new-version-2.0
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: whats-new-version-2.0.3
+  - await: { idle: true }
+  - echo: Tap Continue (whats-new-continue); expect the changelog
+      closed and Settings' What's new row back.
+  - tap: { id: whats-new-continue }
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: whats-new-title
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: settings-whats-new

@@ -166,6 +166,8 @@ class MainActivity : ComponentActivity() {
     override fun onDestroy() {roadSession?.close();roadSession=null;super.onDestroy()}
     override fun onNewIntent(intent: Intent) { super.onNewIntent(intent); setIntent(intent); handleIntent(intent) }
     private fun handleIntent(intent: Intent?) {
+        // Debug builds only: What's new QA overrides (see WhatsNewDebug).
+        if(WhatsNewDebug.handle(this,intent)) return
         LauncherAction.fromAction(intent?.action)?.let {
             launcherAction=it
             // Recreation restores only pending UI; keep the original Intent identity.

@@ -1,6 +1,6 @@
 {
   "locale": "es",
-  "defaultSourceSha256": "b2678e5682a9cf484ea8327744b900c0303332e3d50adcffe4110f54b0a08770",
+  "defaultSourceSha256": "8d1487e4c0a44e313cf8f9c647c5c39fa1cd8fd96efad15693d6e469e20ea129",
   "catalog": {
     "common_continue": "Continue",
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
@@ -19,7 +19,8 @@
     "shell_export": "Export",
     "shell_map": "Map",
     "shell_settings": "Settings",
-    "shell_timeline": "Timeline"
+    "shell_timeline": "Timeline",
+    "whats_new_pause": "Pause"
   },
   "translations": {
     "active_recording_map_description": "La ruta rojiza muestra solo la grabación actual, independientemente de las fechas seleccionadas. Su bandera de inicio y su marcador actual son independientes de los marcadores del intervalo de fechas.",
@@ -1794,11 +1795,6 @@
     "support_logs_title": "Registros de actividad",
     "support_no_handler": "Ninguna app pudo abrir este enlace. Para enviar comentarios, copia el correo de soporte y usa tu app de correo preferida.",
     "support_platform": "API de Android %1$d",
-    "support_preview_automation": "Usa los accesos directos para controlar la grabación, abrir la línea de tiempo y exportar. En Ajustes puedes autorizar acciones de automatización para Automate; la compatibilidad con Automate es experimental.",
-    "support_preview_journal": "Graba salidas, consulta el mapa y la línea de tiempo, edita visitas y lugares guardados y explora los días por país y los momentos fotográficos.",
-    "support_preview_notice": "Esta versión aún se está validando para su lanzamiento en Android.",
-    "support_preview_plan_portability": "Previsualiza ocho formatos de exportación e importa archivos de historial compatibles. La exportación a archivos, las exportaciones programadas y los webhooks están incluidos en todos los planes de Whereday: Semanal, Anual o De por vida.",
-    "support_preview_title": "Versión de desarrollo para Android",
     "support_privacy": "Política de privacidad",
     "support_rate_app": "Valorar Whereday en Google Play",
     "support_release_notes": "Notas de la versión",
@@ -2231,9 +2227,31 @@
     "export_delivery_folder_policy_free": "Si un nombre ya existe, las exportaciones a una carpeta conservan ambos archivos. Elige una carpeta en Ajustes.",
     "export_delivery_help_free": "Elige dónde compartir o guardar este archivo.",
     "onboarding_export_note_free": "Prográmala a diario en una carpeta o exporta una sola vez.",
-    "support_preview_portability_free": "Previsualiza ocho formatos de exportación e importa archivos de historial compatibles.",
     "automation_detail_exports": "Archivos completos con los filtros solicitados.",
     "country_preview_help": "La vista previa muestra las primeras 100 fechas locales. La exportación del CSV de países incluye todas las fechas del periodo seleccionado.",
-    "archive_recipe_split_outing": "un archivo por salida"
+    "archive_recipe_split_outing": "un archivo por salida",
+    "whats_new_updated": "Whereday se actualizó",
+    "whats_new_changelog": "Historial de cambios",
+    "whats_new_app_version": "Whereday %1$s",
+    "whats_new_media": "Multimedia",
+    "whats_new_show_media": "Mostrar multimedia",
+    "whats_new_full_changelog": "Historial completo",
+    "whats_new_version": "Versión %1$s",
+    "whats_new_version_dated": "Versión %1$s, %2$s",
+    "whats_new_expand_version": "Expandir esta versión",
+    "whats_new_collapse_version": "Contraer esta versión",
+    "whats_new_expanded": "Expandida",
+    "whats_new_collapsed": "Contraída",
+    "whats_new_show_video": "Mostrar video",
+    "whats_new_hide_video": "Ocultar video",
+    "whats_new_show_gif": "Mostrar GIF",
+    "whats_new_hide_gif": "Ocultar GIF",
+    "whats_new_show_image": "Mostrar imagen",
+    "whats_new_hide_image": "Ocultar imagen",
+    "whats_new_media_described": "%1$s: %2$s",
+    "whats_new_badge_video": "VIDEO",
+    "whats_new_badge_image": "IMAGEN",
+    "whats_new_play": "Reproducir",
+    "whats_new_title": "Novedades"
   }
 }

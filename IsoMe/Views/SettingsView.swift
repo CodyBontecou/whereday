@@ -102,9 +102,7 @@ struct SettingsView: View {
             PaywallView(storeManager: storeManager, context: .settings)
         }
         .sheet(isPresented: $showingReleaseNotes) {
-            if let latest = IsoMeReleaseNotes.notes.first {
-                WhatsNewSheet(release: latest)
-            }
+            WhatsNewSheet(releases: IsoMeReleaseNotes.history, mode: .history)
         }
         .sheet(isPresented: $showingClearConfirmation, onDismiss: {
             if exportAfterClearSheet {
@@ -611,7 +609,7 @@ struct SettingsView: View {
 
     private var helpCard: some View {
         BackPageCard {
-            if let latest = IsoMeReleaseNotes.notes.first {
+            if let latest = IsoMeReleaseNotes.history.first {
                 Button { showingReleaseNotes = true } label: {
                     BackPageRowLabel(
                         title: Text("What's new"),
@@ -620,6 +618,7 @@ struct SettingsView: View {
                     )
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier("settings-whats-new")
                 BackPageDivider()
             }
 

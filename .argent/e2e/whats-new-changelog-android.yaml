@@ -1,0 +1,107 @@
+# What's new on Android (the text changelog from android/CHANGELOG.android.md, the Android app's own versions):
+# the sheet appears after an "update" from 2.0.1 to 2.0.5 listing 2.0.5 and 2.0.4 only (2.0.6 is newer than the
+# running version, so it is hidden), a version header collapses and expands its entries, Full changelog lists every
+# version up to 2.0.5 (down to 2.0.0, still without 2.0.6) and comes back, Continue dismisses the sheet and records
+# 2.0.5 as seen (asking again shows nothing), and Settings > What's new opens the same history (titled Changelog,
+# newest 2.0.5 first) in dark mode. The Android changelog has no media, so the Media switch is absent.
+#
+# Prerequisites: the disposable QA package com.bontecou.whereday.mapqa (never the owner's com.bontecou.whereday),
+# built from this branch (`./gradlew :app:assembleMapQa`, `adb install -r`), onboarded, English, portrait, on an
+# Android phone or emulator. The debug-only deep link whereday://debug-whats-new (debug and mapQa manifests; see
+# WhatsNewDebug) sets the stored last-seen version (lastSeen, `none` clears), stands in for the installed versionName
+# (version, `none` clears) and forces light or dark (appearance, `system` clears) without touching the saved
+# Appearance setting. Release builds ignore it.
+# Side effects (QA package only): What's new's SharedPreferences (whats_new.xml) end with no last-seen version and no
+# Media switch choice; the in-memory overrides are cleared by the last step. No journal data, permissions or settings
+# change.
+#
+# Authoring note: first recorded live on a Pixel 7, then edited by hand for the Android changelog and version gating;
+# every step below was replayed end to end with `argent e2e run`.
+# Coordinate exceptions: none. Every step uses a testTag exposed as a resource-id (whats-new-*, settings-whats-new)
+# or fixed changelog text.
+version: 2
+requires:
+  platform: android
+steps:
+  - echo: "Restart the onboarded mapQa app; expect the map home (no What's new: the
+      build's versionName has no changelog entry)."
+  - launch: com.bontecou.whereday.mapqa
+  - await: { visible: { id: map-header-title }, timeout: 15000 }
+  - await: { idle: true }
+  - echo: "Setup through the debug hook (not navigation): whereday://debug-whats-new
+      pretends an update from 2.0.1 to 2.0.5 in light mode. Expect What's new
+      listing 2.0.5 and 2.0.4, without the newer 2.0.6 or the seen 2.0.1."
+  - tool: open-url
+    args:
+      url: whereday://debug-whats-new?lastSeen=2.0.1&version=2.0.5&appearance=light
+  - await: { text: { in: { id: whats-new-title }, equals: What's new }, timeout: 10000 }
+  - await: { visible: { id: whats-new-version-2.0.5 } }
+  - await: { idle: true }
+  - assert: { visible: { id: whats-new-version-2.0.4 } }
+  - assert: { hidden: { id: whats-new-version-2.0.6 } }
+  - assert: { hidden: { id: whats-new-version-2.0.1 } }
+  - assert: { hidden: { id: whats-new-media-switch } }
+  - assert: { visible: { id: whats-new-full-changelog } }
+  - echo: 2.0.4 is expanded. Tap its header; expect its backup entry hidden while
+      2.0.4 stays listed. Tap again; expect it back.
+  - await: { visible: { text: Back up your whole journal to a file } }
+  - tap: { id: whats-new-version-2.0.4 }
+  - await: { hidden: { text: Back up your whole journal to a file } }
+  - assert: { visible: { id: whats-new-version-2.0.4 } }
+  - tap: { id: whats-new-version-2.0.4 }
+  - await: { visible: { text: Back up your whole journal to a file } }
+  - echo: Open Full changelog; expect the Changelog page from 2.0.5 down to 2.0.0
+      (2.0.6 still hidden), then go back to What's new.
+  - tap: { id: whats-new-full-changelog }
+  - await: { text: { in: { id: whats-new-title }, equals: Changelog } }
+  - await: { visible: { id: whats-new-back } }
+  - await: { visible: { id: whats-new-version-2.0.5 } }
+  - await: { idle: true }
+  - assert: { hidden: { id: whats-new-version-2.0.6 } }
+  - scroll-to: { target: { id: whats-new-version-2.0.0 } }
+  - tap: { id: whats-new-back }
+  - await: { text: { in: { id: whats-new-title }, equals: What's new } }
+  - await: { idle: true }
+  - echo: Continue; expect the sheet gone and the map home back.
+  - tap: { id: whats-new-continue }
+  - await: { hidden: { id: whats-new-title } }
+  - await: { visible: { id: map-header-title } }
+  - await: { idle: true }
+  - echo: "Ask again as 2.0.5 (the debug hook re-checks without changing last-seen);
+      expect no sheet, because Continue recorded 2.0.5 as seen."
+  - tool: open-url
+    args:
+      url: whereday://debug-whats-new?version=2.0.5
+  - wait: 2000
+  - assert: { hidden: { id: whats-new-title } }
+  - assert: { visible: { id: map-header-title } }
+  - echo: Switch to dark (debug hook, appearance only) and open Archive > Settings >
+      What's new; expect the full Changelog, newest 2.0.5 first, without 2.0.6.
+  - tool: open-url
+    args:
+      url: whereday://debug-whats-new?appearance=dark
+  - await: { visible: { id: map-header-title } }
+  - tap: { id: navigation-archive }
+  - await: { visible: { id: archive-settings } }
+  - await: { idle: true }
+  - tap: { id: archive-settings }
+  - await: { visible: { id: settings-screen } }
+  - await: { idle: true }
+  - scroll-to: { target: { id: settings-whats-new } }
+  - tap: { id: settings-whats-new }
+  - await: { text: { in: { id: whats-new-title }, equals: Changelog } }
+  - await: { visible: { id: whats-new-version-2.0.5 } }
+  - await: { idle: true }
+  - assert: { hidden: { id: whats-new-version-2.0.6 } }
+  - assert: { hidden: { id: whats-new-full-changelog } }
+  - echo: Continue closes it; expect Settings again.
+  - tap: { id: whats-new-continue }
+  - await: { hidden: { id: whats-new-title } }
+  - await: { visible: { id: settings-whats-new } }
+  - echo: "Clean up the debug overrides: no last-seen version, the real versionName,
+      the saved appearance. Expect no sheet."
+  - tool: open-url
+    args:
+      url: whereday://debug-whats-new?lastSeen=none&version=none&appearance=system
+  - wait: 2000
+  - assert: { hidden: { id: whats-new-title } }

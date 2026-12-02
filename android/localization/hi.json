@@ -1,6 +1,6 @@
 {
   "locale": "hi",
-  "defaultSourceSha256": "b2678e5682a9cf484ea8327744b900c0303332e3d50adcffe4110f54b0a08770",
+  "defaultSourceSha256": "8d1487e4c0a44e313cf8f9c647c5c39fa1cd8fd96efad15693d6e469e20ea129",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -14,7 +14,8 @@
     "recording_preset_places_summary": "Stops and route points about every 100 m.",
     "recording_preset_routes": "Places + routes",
     "recording_preset_routes_body": "Notes stops and records route points about every 25 m. Continues until you pause.",
-    "recording_preset_routes_summary": "Stops and route points about every 25 m."
+    "recording_preset_routes_summary": "Stops and route points about every 25 m.",
+    "whats_new_pause": "Pause"
   },
   "translations": {
     "active_recording_map_description": "जंग-रंग का पथ केवल वर्तमान रिकॉर्डिंग दिखाता है, चुनी गई तारीख़ों से अलग। इसका शुरुआती झंडा और वर्तमान मार्कर तारीख़-अवधि के मार्करों से अलग हैं।",
@@ -1794,11 +1795,6 @@
     "support_logs_title": "गतिविधि लॉग",
     "support_no_handler": "कोई ऐप यह लिंक नहीं खोल सका। फ़ीडबैक के लिए सहायता ईमेल पता कॉपी करें और अपना पसंदीदा मेल ऐप उपयोग करें।",
     "support_platform": "Android API %1$d",
-    "support_preview_automation": "रिकॉर्डिंग नियंत्रण, टाइमलाइन और निर्यात के लिए लॉन्चर शॉर्टकट उपयोग करें। सेटिंग्स में Automate के लिए हर क्रिया का ऑटोमेशन एक्सेस है; Automate समर्थन प्रायोगिक है।",
-    "support_preview_journal": "आउटिंग रिकॉर्ड करें, अपना मानचित्र और टाइमलाइन देखें, विज़िट और सहेजी गई जगहें बदलें, और देशों में दिन व फ़ोटो पल देखें।",
-    "support_preview_notice": "यह बिल्ड अभी Android रिलीज़ के लिए जाँचा जा रहा है।",
-    "support_preview_plan_portability": "आठ एक्सपोर्ट फ़ॉर्मैट का प्रीव्यू देखें और समर्थित इतिहास फ़ाइलें इम्पोर्ट करें। फ़ाइल एक्सपोर्ट, निर्धारित एक्सपोर्ट और वेबहुक सभी Whereday प्लान में शामिल हैं: साप्ताहिक, वार्षिक या आजीवन।",
-    "support_preview_title": "Android डेवलपमेंट प्रीव्यू",
     "support_privacy": "गोपनीयता नीति",
     "support_rate_app": "Google Play पर Whereday को रेट करें",
     "support_release_notes": "रिलीज़ नोट्स",
@@ -2231,9 +2227,31 @@
     "export_delivery_folder_policy_free": "नाम पहले से मौजूद होने पर फ़ोल्डर निर्यात दोनों फ़ाइलें रखता है। सेटिंग्स में फ़ोल्डर चुनें।",
     "export_delivery_help_free": "चुनें कि यह फ़ाइल कहाँ साझा या सहेजनी है।",
     "onboarding_export_note_free": "इसे रोज़ किसी फ़ोल्डर में शेड्यूल करें, या एक बार निर्यात करें।",
-    "support_preview_portability_free": "आठ एक्सपोर्ट फ़ॉर्मैट का प्रीव्यू देखें और समर्थित इतिहास फ़ाइलें इम्पोर्ट करें।",
     "automation_detail_exports": "अनुरोधित फ़िल्टर के साथ पूरी फ़ाइलें।",
     "country_preview_help": "प्रीव्यू पहली 100 स्थानीय तारीखें दिखाता है। देशों का CSV निर्यात चुनी गई अवधि की सभी तारीखें शामिल करता है।",
-    "archive_recipe_split_outing": "हर आउटिंग की एक फ़ाइल"
+    "archive_recipe_split_outing": "हर आउटिंग की एक फ़ाइल",
+    "whats_new_updated": "Whereday अपडेट हो गया",
+    "whats_new_changelog": "बदलावों का इतिहास",
+    "whats_new_app_version": "Whereday %1$s",
+    "whats_new_media": "मीडिया",
+    "whats_new_show_media": "मीडिया दिखाएँ",
+    "whats_new_full_changelog": "बदलावों का पूरा इतिहास",
+    "whats_new_version": "संस्करण %1$s",
+    "whats_new_version_dated": "संस्करण %1$s, %2$s",
+    "whats_new_expand_version": "यह संस्करण खोलें",
+    "whats_new_collapse_version": "यह संस्करण समेटें",
+    "whats_new_expanded": "खुला है",
+    "whats_new_collapsed": "समेटा हुआ है",
+    "whats_new_show_video": "वीडियो दिखाएँ",
+    "whats_new_hide_video": "वीडियो छिपाएँ",
+    "whats_new_show_gif": "GIF दिखाएँ",
+    "whats_new_hide_gif": "GIF छिपाएँ",
+    "whats_new_show_image": "इमेज दिखाएँ",
+    "whats_new_hide_image": "इमेज छिपाएँ",
+    "whats_new_media_described": "%1$s: %2$s",
+    "whats_new_badge_video": "वीडियो",
+    "whats_new_badge_image": "इमेज",
+    "whats_new_play": "चलाएँ",
+    "whats_new_title": "नया क्या है"
   }
 }

@@ -1,0 +1,287 @@
+# What's new (text changelog from CHANGELOG.md) on a seeded Debug install: the sheet appears
+# after an "update" from 1.6.2 listing 2.0 down to 1.7, a version header collapses its entries,
+# 1.7.17's per-item "Show video" toggle opens and closes the inline video, the Media switch
+# overrides the author's collapsed flag (on, then off), Continue dismisses it and records the
+# version as seen (a relaunch shows no sheet), and Settings > What's new opens the full
+# changelog (titled Changelog, newest the installed 2.0 first; 2.0.1-2.0.3 hidden) in dark mode.
+#
+# Prerequisites: an iOS pool simulator (iPhone 18 Pro, portrait, default text size, English)
+# with a Debug IsoMe build of this branch installed. Debug only: --show-whats-new lets the sheet
+# appear despite --seed-screenshot-data and clears the Media switch preference
+# (changelog.mediaPreference) at launch. The app's MARKETING_VERSION must be 2.0 (as on main),
+# so the update range is 1.6.2 < v <= 2.0.
+# Side effects (synthetic data only): --seed-screenshot-data replaces all data with the
+# synthetic San Francisco screenshot day and sets hasCompletedOnboarding; Notelet.LatestSeenAppVersion
+# ends as the build's version (2.0); appAppearance ends as dark; the Media switch ends Off.
+#
+# Coordinate exceptions: every changelog control carries an id (whats-new-version-<v>,
+# whats-new-media-toggle-<v>/<section>/<n>, whats-new-media-switch, whats-new-continue,
+# settings-whats-new), and the checks use them, but Argent's iOS runner tree resolves taps
+# inside the sheet only to the scroll view (whats-new-list) or to anonymous AXAdjustable /
+# AXScrollArea nodes, so each tap keeps its recorded point (frame centres on a 402x874 pt
+# iPhone 18 Pro) and is followed by an accessibility-tree check. The Archive tab and Settings
+# gear taps are points for the same reason as in settings-reminders.yaml. The three Settings
+# swipes (enough to reach the end of Settings, whose height varies with the seeded data and
+# launch-guard state) are raw because the runner tree does not expose settings-whats-new for scroll-to;
+# the row is then checked by id.
+version: 2
+requires:
+  platform: ios
+steps:
+  - echo: Launch in light mode as an upgrade from 1.6.2 (seeded data;
+      --show-whats-new allows the sheet and clears the Media switch); expect
+      What's new listing 2.0 down to 1.7 (1.8.4-1.7.18 included).
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --seed-screenshot-data
+          - --show-whats-new
+          - -Notelet.LatestSeenAppVersion
+          - 1.6.2
+          - -appAppearance
+          - light
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: whats-new-version-2.0
+      timeoutMs: 20000
+  - await: { idle: true }
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: whats-new-title
+      expectedText: What's new
+  - echo: 2.0 is expanded. Tap its header (whats-new-version-2.0) at (0.5, 0.219);
+      expect its entries hidden while 1.7.17 stays listed.
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: "Atlas: a whole year in days"
+  - tap: { x: 0.5, y: 0.219 }
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        text: "Atlas: a whole year in days"
+  - echo: "1.8.4, 1.8.3, 1.8.1, 1.8 and 1.7.18 sit between 2.0 and 1.7.17. Collapse
+      each header in turn (whats-new-version-<v>; each collapsed header moves the next
+      one up to a fixed row: (0.5, 0.292), (0.5, 0.365), (0.5, 0.438), (0.5, 0.511),
+      (0.5, 0.584)),
+      expecting its entries hidden, so 1.7.17's video toggle is on screen without
+      scrolling (scroll-to cannot see inside the sheet on the simulator)."
+  - tap: { x: 0.5, y: 0.292 }
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        text: "If your saved history can't be opened"
+  - tap: { x: 0.5, y: 0.365 }
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        text: "Whereday no longer hangs at launch"
+  - tap: { x: 0.5, y: 0.438 }
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        text: "Interactive JSON, CSV, and Markdown previews."
+  - tap: { x: 0.5, y: 0.511 }
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        text: "Family plans support Apple Family Sharing."
+  - tap: { x: 0.5, y: 0.584 }
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        text: "Notes are copied once when you create an event."
+  # Even with every newer version collapsed, 1.7.17's video toggle sits under the sheet's
+  # footer, so drag the list up by a fixed distance (no momentum; it moves ~0.227 of the
+  # screen) to bring it to (0.295, 0.61). Raw for the same reason as the taps above:
+  # scroll-to cannot see inside the sheet on the simulator.
+  - tool: gesture-swipe
+    args:
+      fromX: 0.5
+      fromY: 0.6
+      toX: 0.5
+      toY: 0.35
+      momentum: false
+      durationMs: 500
+  - await: { idle: true }
+  - echo: 1.7.17's video is collapsed by its author flag. Tap "Show video · 0:35"
+      (whats-new-media-toggle-1.7.17/Added/0) at (0.295, 0.61); expect the
+      inline video box, then tap "Hide video" at (0.22, 0.61) to close it.
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Show video · 0:35
+  - tap: { x: 0.295, y: 0.61 }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: whats-new-media-1.7.17/Added/0
+  - tap: { x: 0.22, y: 0.61 }
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: whats-new-media-1.7.17/Added/0
+  - echo: Turn the Media switch (whats-new-media-switch) on at (0.87, 0.13); expect
+      1.7.17's video open despite its collapsed flag. Then turn it off; expect it
+      closed.
+  - tap: { x: 0.87, y: 0.13 }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: whats-new-media-1.7.17/Added/0
+  - tap: { x: 0.87, y: 0.13 }
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: whats-new-media-1.7.17/Added/0
+  - echo: Tap Continue (whats-new-continue) at (0.5, 0.866); expect the sheet gone
+      and the map with its Archive tab.
+  - tap: { x: 0.5, y: 0.866 }
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: whats-new-title
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: main-tab-archive
+      timeoutMs: 10000
+  - await: { idle: true }
+  - echo: Relaunch in dark mode without overriding the last-seen version; Continue
+      saved 2.0, so expect the map and no What's new sheet.
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --seed-screenshot-data
+          - --show-whats-new
+          - -appAppearance
+          - dark
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: main-tab-archive
+      timeoutMs: 20000
+  - echo: Give a sheet time to appear (it would present on the map's first
+      appearance), then check there is none.
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: whats-new-title
+    delayMs: 2000
+  - echo: "Map: tap the Archive tab (main-tab-archive) at (0.838, 0.922); expect
+      Archive with its Settings gear."
+  - tap: { x: 0.838, y: 0.922 }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: archive-listening-link
+  - await: { idle: true }
+  - echo: "Archive: tap the Settings gear at (0.885, 0.117); expect Settings, then
+      scroll down to its What's new row (settings-whats-new)."
+  - tap: { x: 0.885, y: 0.117 }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: settings-reminders
+  - await: { idle: true }
+  - tool: gesture-swipe
+    args:
+      fromX: 0.5
+      fromY: 0.8
+      toX: 0.5
+      toY: 0.2
+      momentum: false
+      durationMs: 400
+  - tool: gesture-swipe
+    args:
+      fromX: 0.5
+      fromY: 0.8
+      toX: 0.5
+      toY: 0.2
+      momentum: false
+      durationMs: 400
+  - tool: gesture-swipe
+    args:
+      fromX: 0.5
+      fromY: 0.8
+      toX: 0.5
+      toY: 0.2
+      momentum: false
+      durationMs: 400
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: settings-whats-new
+  - await: { idle: true }
+  - echo: "Settings: tap What's new (settings-whats-new) at (0.5, 0.579) once Settings has settled at the end of its
+      scroll; expect the
+      full changelog in dark mode, titled Changelog, starting at the installed
+      2.0 (2.0.1-2.0.3 are newer than this build, so they are hidden)."
+  # The row's end-of-scroll frame varies by ~0.033 between runs (observed y 0.533-0.592 and
+  # 0.566-0.625: the space below the footer changes); 0.579 lies inside both.
+  - tap: { x: 0.5, y: 0.579 }
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: whats-new-title
+      expectedText: Changelog
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: whats-new-version-2.0
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: whats-new-version-2.0.3
+  - await: { idle: true }
+  - echo: Tap Continue (whats-new-continue) at (0.5, 0.923); expect the changelog
+      closed and Settings' What's new row back.
+  - tap: { x: 0.5, y: 0.923 }
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: whats-new-title
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: settings-whats-new

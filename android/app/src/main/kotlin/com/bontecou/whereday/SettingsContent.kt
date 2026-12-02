@@ -138,6 +138,7 @@ private data class ClearConfirmation(val id:Long,val attempt:Long)
         }}
         item("about") {WdSectionHeader(stringResource(R.string.redesign_settings_about))}
         item("about-card") {WdCard(card) {
+            WdNavRow(stringResource(R.string.whats_new_title),Modifier.testTag("settings-whats-new"),icon=Icons.Outlined.NewReleases,enabled=!busy,onClick={navigate(SettingsDestination.whatsNew)})
             WdNavRow(stringResource(R.string.support_title),icon=Icons.AutoMirrored.Outlined.HelpOutline,enabled=!busy,onClick={navigate(SettingsDestination.support)})
             WdNavRow(stringResource(R.string.settings_licenses),icon=Icons.Outlined.Map,enabled=!busy,onClick={navigate(SettingsDestination.licenses)})
             WdNavRow(stringResource(R.string.software_notices_title),Modifier.testTag("settings-software-notices"),icon=Icons.Outlined.Description,enabled=!busy,onClick={navigate(SettingsDestination.software)})

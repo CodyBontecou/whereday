@@ -1,6 +1,6 @@
 {
   "locale": "ar",
-  "defaultSourceSha256": "b2678e5682a9cf484ea8327744b900c0303332e3d50adcffe4110f54b0a08770",
+  "defaultSourceSha256": "8d1487e4c0a44e313cf8f9c647c5c39fa1cd8fd96efad15693d6e469e20ea129",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -14,7 +14,8 @@
     "recording_preset_places_summary": "Stops and route points about every 100 m.",
     "recording_preset_routes": "Places + routes",
     "recording_preset_routes_body": "Notes stops and records route points about every 25 m. Continues until you pause.",
-    "recording_preset_routes_summary": "Stops and route points about every 25 m."
+    "recording_preset_routes_summary": "Stops and route points about every 25 m.",
+    "whats_new_pause": "Pause"
   },
   "translations": {
     "active_recording_map_description": "يعرض المسار الصدئ التسجيل الحالي فقط، بصرف النظر عن التواريخ المحددة. علامة البداية والعلامة الحالية الخاصتان به منفصلتان عن علامات النطاق الزمني.",
@@ -1998,11 +1999,6 @@
     "support_logs_title": "سجلات النشاط",
     "support_no_handler": "لم يتمكن أي تطبيق من فتح هذا الرابط. لإرسال الملاحظات، انسخ عنوان بريد الدعم واستخدم تطبيق البريد المفضل لديك.",
     "support_platform": "Android API %1$d",
-    "support_preview_automation": "استخدم اختصارات المشغّل لعناصر التحكم في التسجيل والجدول الزمني والتصدير. تتضمن الإعدادات وصول أتمتة لكل إجراء على حدة لـ Automate؛ ودعم Automate تجريبي.",
-    "support_preview_journal": "سجّل النزهات، وراجع خريطتك وجدولك الزمني، وعدّل الزيارات والأماكن المحفوظة، واستكشف أيام الدول ولحظات الصور.",
-    "support_preview_notice": "لا يزال هذا الإصدار قيد التحقق لإصداره على Android.",
-    "support_preview_plan_portability": "عاين ثمانية تنسيقات للتصدير واستورد ملفات السجل المدعومة. تصدير الملفات والتصدير المجدول وwebhooks مشمولة في كل خطط Whereday: الأسبوعية أو السنوية أو مدى الحياة.",
-    "support_preview_title": "معاينة تطوير Android",
     "support_privacy": "سياسة الخصوصية",
     "support_rate_app": "قيّم Whereday على Google Play",
     "support_release_notes": "ملاحظات الإصدار",
@@ -2471,9 +2467,31 @@
     "export_delivery_folder_policy_free": "يحتفظ التصدير إلى مجلد بالملفين عند وجود الاسم مسبقًا. اختر مجلدًا من الإعدادات.",
     "export_delivery_help_free": "اختر مكان مشاركة هذا الملف أو حفظه.",
     "onboarding_export_note_free": "جدوِل التصدير يوميًا إلى مجلد، أو صدّر مرة واحدة.",
-    "support_preview_portability_free": "عاين ثمانية تنسيقات للتصدير واستورد ملفات السجل المدعومة.",
     "automation_detail_exports": "ملفات كاملة بالمرشحات المطلوبة.",
     "country_preview_help": "تعرض المعاينة أول 100 تاريخ محلي. يشمل تصدير CSV للدول كل التواريخ في الفترة المحددة.",
-    "archive_recipe_split_outing": "ملف لكل نزهة"
+    "archive_recipe_split_outing": "ملف لكل نزهة",
+    "whats_new_updated": "تم تحديث Whereday",
+    "whats_new_changelog": "سجل التغييرات",
+    "whats_new_app_version": "Whereday %1$s",
+    "whats_new_media": "الوسائط",
+    "whats_new_show_media": "إظهار الوسائط",
+    "whats_new_full_changelog": "سجل التغييرات الكامل",
+    "whats_new_version": "الإصدار %1$s",
+    "whats_new_version_dated": "الإصدار %1$s، %2$s",
+    "whats_new_expand_version": "توسيع هذا الإصدار",
+    "whats_new_collapse_version": "طي هذا الإصدار",
+    "whats_new_expanded": "موسّع",
+    "whats_new_collapsed": "مطوي",
+    "whats_new_show_video": "إظهار الفيديو",
+    "whats_new_hide_video": "إخفاء الفيديو",
+    "whats_new_show_gif": "إظهار GIF",
+    "whats_new_hide_gif": "إخفاء GIF",
+    "whats_new_show_image": "إظهار الصورة",
+    "whats_new_hide_image": "إخفاء الصورة",
+    "whats_new_media_described": "%1$s: %2$s",
+    "whats_new_badge_video": "فيديو",
+    "whats_new_badge_image": "صورة",
+    "whats_new_play": "تشغيل",
+    "whats_new_title": "ما الجديد"
   }
 }

@@ -1,6 +1,6 @@
 {
   "locale": "fr",
-  "defaultSourceSha256": "b2678e5682a9cf484ea8327744b900c0303332e3d50adcffe4110f54b0a08770",
+  "defaultSourceSha256": "8d1487e4c0a44e313cf8f9c647c5c39fa1cd8fd96efad15693d6e469e20ea129",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -14,7 +14,8 @@
     "recording_preset_places_summary": "Stops and route points about every 100 m.",
     "recording_preset_routes": "Places + routes",
     "recording_preset_routes_body": "Notes stops and records route points about every 25 m. Continues until you pause.",
-    "recording_preset_routes_summary": "Stops and route points about every 25 m."
+    "recording_preset_routes_summary": "Stops and route points about every 25 m.",
+    "whats_new_pause": "Pause"
   },
   "translations": {
     "active_recording_map_description": "Le tracé rouille montre uniquement l’enregistrement en cours, indépendamment des dates sélectionnées. Son drapeau de départ et son marqueur actuel sont distincts des marqueurs de la période.",
@@ -1845,11 +1846,6 @@
     "support_logs_title": "Journaux d’activité",
     "support_no_handler": "Aucune application n’a pu ouvrir ce lien. Pour envoyer un commentaire, copiez l’adresse e-mail d’assistance et utilisez votre application de messagerie préférée.",
     "support_platform": "Android API %1$d",
-    "support_preview_automation": "Utilisez les raccourcis du lanceur pour les commandes d’enregistrement, la Chronologie et Exporter. Les Paramètres incluent un accès d’automatisation par action pour Automate ; la prise en charge d’Automate est expérimentale.",
-    "support_preview_journal": "Enregistrez vos sorties, consultez votre carte et votre chronologie, modifiez les visites et les lieux enregistrés, et explorez les Jours par pays et les moments photo.",
-    "support_preview_notice": "Cette version est encore en cours de validation pour une publication Android.",
-    "support_preview_plan_portability": "Prévisualisez huit formats d’export et importez les fichiers d’historique pris en charge. Les exports de fichiers, les exports programmés et les webhooks sont inclus dans chaque formule Whereday : hebdomadaire, annuelle ou à vie.",
-    "support_preview_title": "Préversion de développement Android",
     "support_privacy": "Politique de confidentialité",
     "support_rate_app": "Noter Whereday sur Google Play",
     "support_release_notes": "Notes de version",
@@ -2291,9 +2287,31 @@
     "export_delivery_folder_policy_free": "Les exports vers un dossier conservent les deux fichiers si le nom existe déjà. Choisissez un dossier dans Paramètres.",
     "export_delivery_help_free": "Choisissez où partager ou enregistrer ce fichier.",
     "onboarding_export_note_free": "Programmez-le chaque jour vers un dossier, ou exportez une seule fois.",
-    "support_preview_portability_free": "Prévisualisez huit formats d’export et importez les fichiers d’historique pris en charge.",
     "automation_detail_exports": "Fichiers complets avec les filtres demandés.",
     "country_preview_help": "L’aperçu affiche les 100 premières dates locales. L’export CSV des pays inclut toutes les dates de la période choisie.",
-    "archive_recipe_split_outing": "un fichier par sortie"
+    "archive_recipe_split_outing": "un fichier par sortie",
+    "whats_new_updated": "Whereday a été mis à jour",
+    "whats_new_changelog": "Historique des versions",
+    "whats_new_app_version": "Whereday %1$s",
+    "whats_new_media": "Médias",
+    "whats_new_show_media": "Afficher les médias",
+    "whats_new_full_changelog": "Historique complet",
+    "whats_new_version": "Version %1$s",
+    "whats_new_version_dated": "Version %1$s, %2$s",
+    "whats_new_expand_version": "Développer cette version",
+    "whats_new_collapse_version": "Réduire cette version",
+    "whats_new_expanded": "Développée",
+    "whats_new_collapsed": "Réduite",
+    "whats_new_show_video": "Afficher la vidéo",
+    "whats_new_hide_video": "Masquer la vidéo",
+    "whats_new_show_gif": "Afficher le GIF",
+    "whats_new_hide_gif": "Masquer le GIF",
+    "whats_new_show_image": "Afficher l’image",
+    "whats_new_hide_image": "Masquer l’image",
+    "whats_new_media_described": "%1$s : %2$s",
+    "whats_new_badge_video": "VIDÉO",
+    "whats_new_badge_image": "IMAGE",
+    "whats_new_play": "Lire",
+    "whats_new_title": "Nouveautés"
   }
 }

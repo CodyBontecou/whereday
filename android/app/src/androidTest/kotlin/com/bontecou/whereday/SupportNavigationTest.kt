@@ -30,7 +30,7 @@ class SupportNavigationTest {
         androidx.test.espresso.Espresso.pressBack()
         compose.onNodeWithTag("support-screen").assertExists()
         compose.onNodeWithText("Release notes").performClick()
-        compose.onNodeWithTag("android-release-notes").assertExists()
+        compose.onNodeWithTag("whats-new-sheet").assertExists() // the changelog, as Settings › What's new
         androidx.test.espresso.Espresso.pressBack()
         compose.onNodeWithTag("support-screen").assertExists()
         androidx.test.espresso.Espresso.pressBack()
