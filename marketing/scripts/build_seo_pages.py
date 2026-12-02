@@ -317,6 +317,17 @@ PAGES.append({
 })
 
 PAGES.append({
+    "path": "/blog/irish-citizenship-reckonable-residence/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Irish citizenship days",
+    "type": "BlogPosting",
+    "title": "Irish Citizenship: Count 1,826 Days and the 70-Day Rule — Whereday",
+    "headline": "Irish citizenship: counting 1,826 days and the 70-day absence limit",
+    "description": "What counts as reckonable residence, how the 70-day limit works in your final year, and how to rebuild the absences list, with an invented example worked through.",
+    "lede": "The 1 + 4-in-8 structure, the 70 + 30-day limit and what is not reckonable, each tied to its statutory section, then a practical way to rebuild your absences.",
+    "published": "2026-12-01", "modified": "2026-12-01",
+    "source": "irish-citizenship-reckonable-residence.html",
+})
+
+PAGES.append({
     "path": "/blog/life360-location-history/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Life360 history",
     "type": "BlogPosting",
     "title": "Life360 Location History: How Far Back It Goes — Whereday",
@@ -626,7 +637,16 @@ RELATED = {
       'See the two Apple features that do remember places, and why neither exports.'),
      ('/blog/view-location-history-iphone/', 'Find any iPhone location history',
       'Check Apple Maps, Google Timeline and Whereday, and choose the right download.')],
+ '/blog/canadian-citizenship-physical-presence/': [
+     ('/blog/irish-citizenship-reckonable-residence/', 'Applying for Irish citizenship?', 'Count 1,826 days and the 70-day limit.')],
+ '/blog/irish-citizenship-reckonable-residence/': [
+     ('/tools/country-days-calculator/', 'Count days in other countries', 'Check rolling windows and calendar-year totals.'),
+     ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.'),
+     ('/blog/find-your-travel-history/', 'Find the dates for your trips', 'Check past trips against official and personal records.'),
+     ('/blog/canadian-citizenship-physical-presence/', 'Applying in Canada instead?', 'Count 1,095 days and list your absences.'),
+     ('/tools/uk-ilr-absence-calculator/', 'Applying in the UK instead?', 'Check ILR absences and the British citizenship limits.')],
  '/blog/183-day-rule/': [
+     ('/blog/irish-citizenship-reckonable-residence/', 'Applying for Irish citizenship?', 'Count 1,826 days and the 70-day limit.'),
      ('/blog/canadian-citizenship-physical-presence/', 'Applying for Canadian citizenship?', 'Count 1,095 days and list your absences.'),
      ('/tools/substantial-presence-test-calculator/', 'Apply the US weighted test', 'Use a Country Days CSV or US stays you type in.'),
      ('/tools/country-days-calculator/', 'Count calendar years and rolling windows', 'Check 183-day totals, any window and Schengen 90/180.'),
@@ -645,6 +665,7 @@ RELATED = {
      ('/compare/google-maps-timeline/', 'Compare recording workflows', 'Review access, backups, privacy, and portability before switching.')],
  '/integrations/dawarich/': [('/docs/webhooks/', 'Review send modes and queue limits', 'Check realtime, batching, retries, and manual-send behavior.'), ('/blog/back-up-iphone-location-history/', 'Keep a separate backup', 'A receiver copy is different from a restorable Whereday journal.')],
  '/tools/naturalization-physical-presence-calculator/': [
+     ('/blog/irish-citizenship-reckonable-residence/', 'Applying in Ireland instead?', 'Count 1,826 days and the 70-day limit.'),
      ('/blog/canadian-citizenship-physical-presence/', 'Applying in Canada instead?', 'Count 1,095 days and list your absences.'),
      ('/tools/uk-ilr-absence-calculator/', 'Applying in the UK instead?',
       'Check ILR absences and the British citizenship 450 and 90-day limits.'),
@@ -657,6 +678,7 @@ RELATED = {
      ('/blog/track-days-in-country-iphone/', 'Record the dates automatically',
       'See how Whereday records country days instead of rebuilding them later.')],
  '/tools/uk-ilr-absence-calculator/': [
+     ('/blog/irish-citizenship-reckonable-residence/', 'Applying in Ireland instead?', 'Count 1,826 days and the 70-day limit.'),
      ('/tools/statutory-residence-test-calculator/', 'Counting for UK tax instead?', 'Count UK midnight days by tax year: a different rule from absences.'),
      ('/tools/country-days-calculator/', 'Count days in other countries', 'Check Schengen 90/180, any rolling window and calendar-year totals.'),
      ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.'),
@@ -694,6 +716,7 @@ RELATED = {
      ('/blog/back-up-iphone-location-history/', 'Keep the records behind the count',
       'A country-date CSV is a summary, not a backup of your visits and points.')],
  '/blog/track-days-in-country-iphone/': [
+     ('/blog/irish-citizenship-reckonable-residence/', 'Applying for Irish citizenship?', 'Count 1,826 days and the 70-day limit.'),
      ('/blog/canadian-citizenship-physical-presence/', 'Applying for Canadian citizenship?', 'Count 1,095 days and list your absences.'),
      ('/tools/uk-ilr-absence-calculator/', 'Counting UK absences for ILR?',
       'Turn a Country Days CSV into trips and check 180 days in any 12 months.'),
