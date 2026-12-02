@@ -27,6 +27,7 @@ if [ "$count" -gt 5 ]; then
   exit 1
 fi
 echo "::warning::Retrying failed UI classes once: $classes"
+bash scripts/quiet_test_emulator.sh
 ./gradlew :app:connectedMapQaAndroidTest -Pandroid.testInstrumentationRunnerArguments.class="$classes" \
   -Pandroid.testInstrumentationRunnerArguments.timeout_msec=600000 --no-daemon
 echo "::warning::Flaky on the first attempt, passed on retry: $classes"

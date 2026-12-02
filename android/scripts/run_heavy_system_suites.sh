@@ -8,6 +8,7 @@ failed=()
 suite() {
   local name=$1 results=$2;shift 2
   echo "::group::$name"
+  bash scripts/quiet_test_emulator.sh
   local started=$SECONDS
   if bash -c "$1";then echo "$name passed in $((SECONDS-started)) s";else echo "::error::$name failed after $((SECONDS-started)) s";failed+=("$name");fi
   if [ -n "$results" ] && [ -d "$results" ];then mkdir -p "build/reports/system-suites/$name";cp -R "$results/." "build/reports/system-suites/$name/";fi
