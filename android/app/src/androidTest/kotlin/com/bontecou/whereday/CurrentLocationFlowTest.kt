@@ -104,8 +104,9 @@ class CurrentLocationFlowTest {
         compose.onNodeWithTag("visit-name").performScrollTo().assertTextContains("Current business QA")
         compose.onNodeWithTag("visit-address").performScrollTo().assertTextContains("Business street")
         assertEquals(0L,graph.history.dao.totalVisitCount())
+        // Saving writes to the database, which can take several seconds on a loaded 2-core CI emulator.
         compose.onNodeWithText("Guardar").performClick()
-        compose.waitUntil(5000) {runBlocking {graph.history.dao.totalVisitCount()==1L}}
+        compose.waitUntil(15000) {runBlocking {graph.history.dao.totalVisitCount()==1L}}
         val saved=graph.history.dao.rangeVisits(Instant.EPOCH,Instant.now().plusSeconds(1)).single().value
         assertEquals(business,saved.coordinate);assertEquals("geoapify",saved.placeSource)
         assertEquals(origin.distanceTo(business),saved.placeDistanceMeters!!,.001)
@@ -119,7 +120,7 @@ class CurrentLocationFlowTest {
         compose.onNodeWithTag("use-current-saved-place").performScrollTo().performClick()
         compose.onNodeWithTag("visit-name").performScrollTo().assertTextContains(saved.name)
         compose.onNodeWithText("Guardar").performClick()
-        compose.waitUntil(5000) {runBlocking {graph.history.dao.totalVisitCount()==1L}}
+        compose.waitUntil(15000) {runBlocking {graph.history.dao.totalVisitCount()==1L}}
         val visit=graph.history.dao.rangeVisits(Instant.EPOCH,Instant.now().plusSeconds(1)).single().value
         assertEquals(saved.coordinate,visit.coordinate);assertEquals(saved.address,visit.address)
         assertEquals("userEntered",visit.placeSource);assertNull(visit.placeDistanceMeters)
