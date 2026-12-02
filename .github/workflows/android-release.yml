@@ -11,6 +11,20 @@ on:
         description: 'Version name, for example 0.1.0 or 0.1.0-beta.1'
         required: true
         type: string
+  # Android Play release (android-play-release.yml) calls this same job, so a Play upload is qualified, built and
+  # signed exactly like a manually dispatched bundle.
+  workflow_call:
+    inputs:
+      version_code:
+        required: true
+        type: string
+      version_name:
+        required: true
+        type: string
+    outputs:
+      bundle_artifact:
+        description: Name of the artifact holding the verified signed bundle, SHA256SUMS and release.json
+        value: ${{ jobs.signed-bundle.outputs.bundle_artifact }}
 
 permissions:
   contents: read
@@ -26,12 +40,15 @@ jobs:
     environment: android-release
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    outputs:
+      bundle_artifact: whereday-android-${{ inputs.version_code }}-${{ github.sha }}
     env:
       VERSION_CODE: ${{ inputs.version_code }}
       VERSION_NAME: ${{ inputs.version_name }}
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.sha }}
           persist-credentials: false
       - uses: actions/setup-java@v4
         with:

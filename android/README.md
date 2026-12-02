@@ -579,6 +579,45 @@ For local verification with an explicitly selected disposable key, build `:app:b
 
 This is a signed-build pipeline, not release approval. Production provider/billing/analytics configuration, reviewed privacy/store declarations, account-specific Play testing, field/OEM/battery/performance/accessibility acceptance and actual Play-installed QA remain required. The workflow currently uses the source's default integration configuration; it does not silently enable unavailable providers, telemetry or purchase services. No workflow has been dispatched or production signing environment provisioned by this work.
 
+## Google Play release workflow
+
+The manually triggered [Android Play release workflow](../.github/workflows/android-play-release.yml) ships a phone build to the Google Play **internal** track as a `completed` release. It implements the isobot Play release contract (v1): isobot, the owner's release bot, dispatches it and finds its run by name, and promotion past internal happens outside this workflow through the Play API. It runs only from the default branch; a dispatch from any other ref fails in its first job.
+
+| Input | Required | Meaning |
+| --- | --- | --- |
+| `version_code` | yes | Play versionCode, positive integer up to 2100000000, higher than any code already on Play |
+| `version_name` | yes | `MAJOR.MINOR.PATCH` (no suffix); `android/CHANGELOG.android.md` must have a `## [MAJOR.MINOR.PATCH]` entry |
+| `release_notes` | no | en-US "What's new" text, at most 500 characters; empty sends no release notes |
+| `isobot_id` | no | Opaque id, only shown in the run name |
+
+The run is named `Android Play release <version_name> (<version_code>) <isobot_id>`. Jobs, in order:
+
+1. `validate` refuses other refs, runs `test_play_upload.py` and checks the inputs.
+2. `bundle` calls the [Android signed bundle workflow](../.github/workflows/android-release.yml) unchanged (it is also a reusable workflow), at the dispatched commit: changelog check, release guards, unit tests, release lint, `bundleRelease` with `-Pwhereday.versionCode/-Pwhereday.versionName`, signing and verification in the `android-release` environment. No version-bump commit is needed.
+3. `upload` (environment `android-release`, `id-token: write`) downloads that verified artifact, re-checks `SHA256SUMS` and that `release.json` names this package, version and commit, gets a short-lived Play token through GitHub OIDC Workload Identity, and runs `android/scripts/play_upload.py`: `edits.insert`, `edits.bundles.upload`, `edits.tracks.update` (internal, `completed`, release notes), `edits.commit`. Any failure after the edit is created deletes the edit. Play's reported versionCode and SHA-256 must match the local bundle.
+4. `record` (`contents: write`) pushes the annotated tag `android/v<version_name>` at the released commit unless it already exists (an existing tag at another commit is left alone and noted in the summary), then uploads the `play-release` artifact with `play-release.json` (`{"packageName":"com.bontecou.whereday","versionCode":N,"versionName":"…","track":"internal","sha":"<commit>"}`) and writes the job summary.
+
+A successful run means the build is on the internal track. Only the phone app is uploaded. Play Managed publishing is off for Whereday, so the commit takes effect without a separate publish step.
+
+### One-time setup
+
+Everything below goes on the GitHub environment `android-release`, the same one the signed bundle workflow uses. Restrict its deployment branches to `main`. Required reviewers would pause every isobot release twice (the `bundle` and `upload` jobs both use the environment), so leave them off if isobot should ship unattended.
+
+1. Signing and build inputs, as listed in [Signed release build artifacts](#signed-release-build-artifacts): the `ANDROID_UPLOAD_KEYSTORE_BASE64`, `ANDROID_UPLOAD_STORE_PASSWORD`, `ANDROID_UPLOAD_KEY_PASSWORD` and `ANDROID_UPLOAD_KEY_ALIAS` secrets, and the `ANDROID_UPLOAD_CERT_SHA256`, `WHEREDAY_PURCHASE_VERIFIER_URL`, `WHEREDAY_PURCHASE_VERIFIER_PUBLIC_KEY` and `WHEREDAY_PLAY_CLOUD_PROJECT_NUMBER` variables. The keystore must be the upload key Play has registered for Whereday.
+2. In a Google Cloud project you control (the one linked to the Play Console works), enable the **Google Play Android Developer API** (`androidpublisher.googleapis.com`) and the **IAM Service Account Credentials API** (`iamcredentials.googleapis.com`).
+3. Create a service account, for example `whereday-play-release@<project-id>.iam.gserviceaccount.com`. It needs no Google Cloud roles and no key.
+4. Create a Workload Identity pool (for example `github`) and an OIDC provider in it (for example `github`) with issuer `https://token.actions.githubusercontent.com`, attribute mapping `google.subject=assertion.sub,attribute.repository=assertion.repository,attribute.environment=assertion.environment`, and attribute condition `assertion.repository == 'codybontecou/whereday' && assertion.environment == 'android-release'`.
+5. On the service account, grant `roles/iam.workloadIdentityUser` to `principalSet://iam.googleapis.com/projects/<project-number>/locations/global/workloadIdentityPools/github/attribute.repository/codybontecou/whereday`.
+6. In Play Console, **Users and permissions**, invite the service account's email with access to Whereday only and the app permissions **Release apps to testing tracks** and **View app information (read-only)**.
+7. Add two variables to the `android-release` environment:
+
+| Variable | Value |
+| --- | --- |
+| `GOOGLE_PLAY_WORKLOAD_IDENTITY_PROVIDER` | `projects/<project-number>/locations/global/workloadIdentityPools/github/providers/github` |
+| `GOOGLE_PLAY_SERVICE_ACCOUNT` | The service account email from step 3 |
+
+The `upload` job stops before authenticating, naming the missing variables, when either is unset. No JSON service-account key is stored anywhere. `python3 android/scripts/play_upload.py --help` documents the script; `python3 android/scripts/test_play_upload.py` tests it offline with a fake Play API.
+
 ## Road display rules
 
 The domain now includes the iOS road-gap selection, transport fallback, plausibility, endpoint stitching, raw-segment coalescing and replay-clipping rules behind a suspendable `RoadDirections` interface. The builder accepts at most the existing 2,500-point map input. It selects the 40 longest eligible gaps, then processes them in source order, trying walking/driving in speed-dependent order. That limit permits up to 80 provider attempts when every first mode fails. Distances must be 120–25,000 m, elapsed time positive and at most two hours, implied speed at most 55 m/s and accuracy within the iOS distance-scaled rule. Routes with implausible reported distance fall back to recorded endpoints. Snapped segments appear only after replay reaches their end; raw coalesced segments clip to current source progress.
