@@ -136,8 +136,10 @@ private class JournalMapRenderer {
     var error by mutableStateOf(false)
     fun render(points: List<TrackPoint>, visits: List<Visit>, online: Boolean, dark: Boolean, layers:MapLayers,replay:ReplayFrame?,ends:RouteEndpoints,fallback:Boolean,photos:List<PhotoMapMarker>,photoIcons:Map<String,android.graphics.Bitmap>,activeRecording:ActiveRecordingMap?=null,roadGeometry:RoadMapGeometry,photoDots:Boolean=false,visitFocus:VisitMapFocus?=null) {
         this.points=points; this.visits=visits;this.replay=replay;this.ends=ends;this.layers=layers;this.fallback=fallback;this.photos=photos;this.photoDots=photoDots;this.photoIcons=if(photoDots) emptyMap() else photoIcons
+        // Forget the applied focus only when a focus this map had is cleared. A recreated screen renders once
+        // before its focus is wired in; clearing then would replay the restored camera's already applied focus.
+        if(visitFocus==null && this.visitFocus!=null) appliedVisitFocus=null
         this.activeRecording=activeRecording;this.roadGeometry=roadGeometry;this.visitFocus=visitFocus
-        if(visitFocus==null) appliedVisitFocus=null
         val target=map ?: return
         val styleKey="paper:online=$online:dark=$dark"
         if(requestedStyle != styleKey) {

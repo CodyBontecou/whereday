@@ -35,7 +35,8 @@ class PurchaseUsageIntegrationTest {
             override suspend fun cancelAll() {}
         })
         val funnel=UsageFunnel(analytics)
-        val purchases=PurchaseController(context) {funnel}
+        // Named: a trailing lambda would bind to onPurchased, the last parameter, and leave usage unset.
+        val purchases=PurchaseController(context,usage={funnel})
         try {
             within("analytics loaded") {while(!analytics.state.value.loaded) delay(1)}
             analytics.setEnabled(true)!!.join()
@@ -43,7 +44,7 @@ class PurchaseUsageIntegrationTest {
             within("purchase access unavailable") {while(purchases.state.value.access!=AccessState.unavailable) delay(1)}
             assertTrue(backing.value.pending.isEmpty())
             within("webhook restore finished") {requireNotNull(purchases.restore(UsagePaywall.webhook)).join()}
-            try {within("two restore events recorded") {while(backing.value.pending.size!=2) delay(1)}} catch(e:AssertionError) {throw AssertionError("${e.message}; recorded ${backing.value.pending.map {it.event.name to it.event.outcome}}; analytics ${analytics.state.value}; control ${analytics.control.value}; consent ${backing.value.consentId}",e)}
+            within("two restore events recorded") {while(backing.value.pending.size!=2) delay(1)}
             val events=backing.value.pending.map {it.event}
             assertEquals(listOf(UsageEventName.restoreStarted,UsageEventName.restoreFinished),events.map {it.name})
             assertEquals(UsagePaywall.webhook,events.last().paywall)
