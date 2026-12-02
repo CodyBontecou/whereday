@@ -13,7 +13,7 @@ on:
         required: true
         type: string
       version_name:
-        description: 'Version name, MAJOR.MINOR.PATCH (android/CHANGELOG.android.md needs a matching entry)'
+        description: 'Version name, MAJOR.MINOR.PATCH (a missing CHANGELOG.android.md entry is written from release_notes)'
         required: true
         type: string
       release_notes:
@@ -77,6 +77,9 @@ jobs:
     with:
       version_code: ${{ inputs.version_code }}
       version_name: ${{ inputs.version_name }}
+      # isobot picks version_name at release time, so the changelog entry What's new needs is written from the
+      # release notes into the build's checkout when it is missing (never committed).
+      changelog_entry: ${{ inputs.release_notes != '' && inputs.release_notes || 'Bug fixes and improvements.' }}
 
   upload:
     needs: bundle

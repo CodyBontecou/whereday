@@ -586,14 +586,14 @@ The manually triggered [Android Play release workflow](../.github/workflows/andr
 | Input | Required | Meaning |
 | --- | --- | --- |
 | `version_code` | yes | Play versionCode, positive integer up to 2100000000, higher than any code already on Play |
-| `version_name` | yes | `MAJOR.MINOR.PATCH` (no suffix); `android/CHANGELOG.android.md` must have a `## [MAJOR.MINOR.PATCH]` entry |
+| `version_name` | yes | `MAJOR.MINOR.PATCH` (no suffix) |
 | `release_notes` | no | en-US "What's new" text, at most 500 characters; empty sends no release notes |
 | `isobot_id` | no | Opaque id, only shown in the run name |
 
 The run is named `Android Play release <version_name> (<version_code>) <isobot_id>`. Jobs, in order:
 
 1. `validate` refuses other refs, runs `test_play_upload.py` and checks the inputs.
-2. `bundle` calls the [Android signed bundle workflow](../.github/workflows/android-release.yml) unchanged (it is also a reusable workflow), at the dispatched commit: changelog check, release guards, unit tests, release lint, `bundleRelease` with `-Pwhereday.versionCode/-Pwhereday.versionName`, signing and verification in the `android-release` environment. No version-bump commit is needed.
+2. `bundle` calls the [Android signed bundle workflow](../.github/workflows/android-release.yml) (it is also a reusable workflow) at the dispatched commit. Because isobot picks `version_name` at release time, it passes `changelog_entry` (the release notes, or `Bug fixes and improvements.` when empty): if `android/CHANGELOG.android.md` has no entry for that version, one is written under `### Changed` into the runner's checkout only (never committed or pushed), so the bundle's What's new shows it. Signing then allows exactly that modified file and records its SHA-256 in `release.json` as `sourceOverlay`. A committed entry always wins and is never rewritten. Then the usual changelog check, release guards, unit tests, release lint, `bundleRelease` with `-Pwhereday.versionCode/-Pwhereday.versionName`, signing and verification in the `android-release` environment. No version-bump or changelog commit is needed; manual dispatches of the signed bundle workflow still require a committed entry.
 3. `upload` (environment `android-release`, `id-token: write`) downloads that verified artifact, re-checks `SHA256SUMS` and that `release.json` names this package, version and commit, gets a short-lived Play token through GitHub OIDC Workload Identity, and runs `android/scripts/play_upload.py`: `edits.insert`, `edits.bundles.upload`, `edits.tracks.update` (internal, `completed`, release notes), `edits.commit`. Any failure after the edit is created deletes the edit. Play's reported versionCode and SHA-256 must match the local bundle.
 4. `record` (`contents: write`) pushes the annotated tag `android/v<version_name>` at the released commit unless it already exists (an existing tag at another commit is left alone and noted in the summary), then uploads the `play-release` artifact with `play-release.json` (`{"packageName":"com.bontecou.whereday","versionCode":N,"versionName":"…","track":"internal","sha":"<commit>"}`) and writes the job summary.
 

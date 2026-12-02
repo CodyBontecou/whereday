@@ -8,7 +8,7 @@ import unittest
 import warnings
 import zipfile
 
-from release_bundle import fingerprint, fetch_bundletool, password_file, validate_manifest
+from release_bundle import fingerprint, fetch_bundletool, password_file, unexpected_changes, validate_manifest
 
 MANIFEST = '''<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.bontecou.whereday" android:versionCode="7" android:versionName="0.1.0-qa">
 <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="36"/>
@@ -54,6 +54,17 @@ class ReleaseManifestTest(unittest.TestCase):
                      '<activity android:name=".TestActivity"/>']:
             with self.subTest(node=node), self.assertRaises(ValueError):
                 validate_manifest(MANIFEST.replace('</application>', node + '</application>'), 7, "0.1.0-qa")
+
+    def test_only_allowed_tracked_modifications_are_clean(self):
+        allowed = ["android/CHANGELOG.android.md"]
+        self.assertEqual(unexpected_changes("", allowed), [])
+        self.assertEqual(unexpected_changes(" M android/CHANGELOG.android.md\n", allowed), [])
+        self.assertEqual(unexpected_changes(" M android/CHANGELOG.android.md\n", None),
+                         [" M android/CHANGELOG.android.md"])
+        for line in ("?? android/CHANGELOG.android.md", "M  android/CHANGELOG.android.md", " M android/app/build.gradle.kts",
+                     " D android/CHANGELOG.android.md"):
+            with self.subTest(line=line):
+                self.assertEqual(unexpected_changes(line + "\n", allowed), [line])
 
     def test_fingerprint_format(self):
         self.assertEqual(fingerprint(':'.join(['AB'] * 32)), 'ab' * 32)

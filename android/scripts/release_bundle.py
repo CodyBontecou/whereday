@@ -118,6 +118,12 @@ def validate_manifest(text, version_code, version_name):
             "minSdk": 29, "targetSdk": int(sdk.get(ANDROID + "targetSdkVersion")), "permissions": sorted(permissions)}
 
 
+def unexpected_changes(porcelain, allowed):
+    """`git status --porcelain` lines other than tracked modifications of explicitly allowed paths."""
+    allowed = set(allowed or ())
+    return [line for line in porcelain.splitlines() if line.strip() and not (line[:2] == " M" and line[3:] in allowed)]
+
+
 def sign_and_verify(args):
     bundletool = fetch_bundletool(args.bundletool)
     certificate = fingerprint(args.certificate_sha256)
@@ -126,7 +132,9 @@ def sign_and_verify(args):
     if not re.fullmatch(r"[a-f0-9]{40}", args.source_revision):
         raise ValueError("Expected full source commit SHA")
     revision = checked(["git", "rev-parse", "HEAD"]).strip()
-    dirty = bool(checked(["git", "status", "--porcelain"]).strip())
+    porcelain = checked(["git", "status", "--porcelain"])
+    dirty = bool(unexpected_changes(porcelain, args.allow_modified))
+    overlay = {path: sha256(path) for path in sorted(set(args.allow_modified or ())) if f" M {path}" in porcelain.splitlines()}
     if revision != args.source_revision or (args.require_clean_tree and dirty):
         raise ValueError("Source revision differs or release checkout is dirty")
     for key in ("WHEREDAY_STORE_PASSWORD", "WHEREDAY_KEY_PASSWORD", "WHEREDAY_KEY_ALIAS"):
@@ -166,6 +174,7 @@ def sign_and_verify(args):
         native_report = checked(["python3", str(SCRIPTS / "verify_native_page_sizes.py"), str(apk)])
         report = {"artifact": signed.name, "sha256": sha256(signed), "uploadCertificateSha256": certificate,
                   "signedPayloadEntries": covered, "sourceRevision": revision, "sourceDirty": dirty,
+                  "sourceOverlay": overlay,
                   "bundletool": {"version": BUNDLETOOL_VERSION, "sha256": BUNDLETOOL_SHA256}, "manifest": identity,
                   "nativeAlignment": "passed for generated universal APK", "mappingMetadataPresent": False,
                   "mapping": "not present in this signed bundle",
@@ -201,6 +210,9 @@ def main():
     parser.add_argument("--version-name")
     parser.add_argument("--source-revision")
     parser.add_argument("--require-clean-tree", action="store_true")
+    # The Play release workflow writes a missing CHANGELOG.android.md entry into its checkout (never committed);
+    # that one tracked modification is recorded in release.json as sourceOverlay instead of counting as dirty.
+    parser.add_argument("--allow-modified", action="append", metavar="PATH")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     if args.fetch_tool_only:

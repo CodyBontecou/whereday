@@ -21,6 +21,13 @@ on:
       version_name:
         required: true
         type: string
+      changelog_entry:
+        description: >-
+          Notes for a CHANGELOG.android.md entry for version_name, written into this run's checkout only (never
+          committed) when the file has none. Empty (and always on manual dispatch) = the entry must be committed.
+        required: false
+        type: string
+        default: ''
     outputs:
       bundle_artifact:
         description: Name of the artifact holding the verified signed bundle, SHA256SUMS and release.json
@@ -66,6 +73,24 @@ jobs:
           PY
       # What's new shows CHANGELOG.android.md up to the installed versionName, so a bundle without its own entry
       # would show nothing new. Fails before building with the heading to add.
+      # Only the Android Play release workflow passes changelog_entry: isobot picks version_name at release time, so
+      # no entry can be committed in advance. The entry is written into this checkout only and ships in the bundle's
+      # What's new; signing allows exactly that one modification and records it in release.json (sourceOverlay).
+      - name: Write the release changelog entry if missing
+        id: changelog
+        if: inputs.changelog_entry != ''
+        env:
+          CHANGELOG_ENTRY: ${{ inputs.changelog_entry }}
+        run: |
+          printf '%s' "$CHANGELOG_ENTRY" > "$RUNNER_TEMP/changelog-entry.txt"
+          python3 scripts/check_changelog.py android/CHANGELOG.android.md --version "$VERSION_NAME" \
+            --write-missing-entry "$RUNNER_TEMP/changelog-entry.txt"
+          if git diff --quiet -- android/CHANGELOG.android.md; then
+            echo "written=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "written=true" >> "$GITHUB_OUTPUT"
+            git diff -- android/CHANGELOG.android.md
+          fi
       - name: Require a changelog entry for this version
         run: python3 scripts/check_changelog.py android/CHANGELOG.android.md --version "$VERSION_NAME"
       - name: Put the runner's Android command-line tools on PATH
@@ -125,6 +150,7 @@ jobs:
           WHEREDAY_KEY_PASSWORD: ${{ secrets.ANDROID_UPLOAD_KEY_PASSWORD }}
           WHEREDAY_KEY_ALIAS: ${{ secrets.ANDROID_UPLOAD_KEY_ALIAS }}
           WHEREDAY_UPLOAD_CERT_SHA256: ${{ vars.ANDROID_UPLOAD_CERT_SHA256 }}
+          CHANGELOG_WRITTEN: ${{ steps.changelog.outputs.written }}
         run: |
           umask 077
           python3 - <<'PY'
@@ -140,7 +166,9 @@ jobs:
           with (Path(os.environ['RUNNER_TEMP']) / 'whereday-upload.jks').open('xb') as stream:
               stream.write(data)
           PY
-          python3 android/scripts/release_bundle.py \
+          overlay=()
+          if [ "$CHANGELOG_WRITTEN" = true ]; then overlay=(--allow-modified android/CHANGELOG.android.md); fi
+          python3 android/scripts/release_bundle.py "${overlay[@]}" \
             --bundletool "$RUNNER_TEMP/whereday-bundletool.jar" \
             --bundle android/app/build/outputs/bundle/release/app-release.aab \
             --keystore "$RUNNER_TEMP/whereday-upload.jks" \
