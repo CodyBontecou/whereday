@@ -13,6 +13,11 @@ With `--version` (or `--ios-project`, which reads MARKETING_VERSION), the first 
 entry for that version with at least one change line. Versions compare the way the apps compare them
 (`Changelog.swift`, `Changelog.kt`): numeric per component, so 2.0 == 2.0.0. A pre-release suffix
 such as `-beta.1` is dropped first, so 2.0.4-beta.1 needs a `## [2.0.4]` entry. Pure python3, no dependencies; exits 1 with a message saying what to add.
+
+With `--write-missing-entry NOTES_FILE` (needs `--version`), a missing entry is first written into the first file
+from the notes (one change per line under `### Changed`; empty notes = `DEFAULT_NOTE`). The Android Play release
+workflow uses this in the runner's checkout only, because isobot picks the version at release time; nothing is
+committed. An existing entry is never changed.
 """
 
 import argparse
@@ -22,6 +27,7 @@ import sys
 from pathlib import Path
 
 HEADING = re.compile(r'^## +(.*)$')
+DEFAULT_NOTE = 'Bug fixes and improvements.'
 
 
 def heading_version(text):
@@ -99,19 +105,49 @@ def check(paths, version=None):
     return problems
 
 
+def write_missing_entry(path, version, notes):
+    """Adds `## [version]` above the newest release when the file has none for it. Returns True if it wrote."""
+    markdown = path.read_text(encoding='utf-8')
+    if any(same_version(name, version) for name, _, _ in releases(markdown)):
+        return False
+    changes = []
+    for line in notes.replace('\r\n', '\n').split('\n'):
+        line = re.sub(r'^\s*(?:[-*\u2022]\s+)?', '', line).strip()
+        if line:
+            changes.append(f'- {line}')
+    entry = f'## [{version}]\n\n### Changed\n' + '\n'.join(changes or [f'- {DEFAULT_NOTE}']) + '\n\n'
+    lines = markdown.splitlines(keepends=True)
+    at = next((index for index, line in enumerate(lines) if HEADING.match(line)), None)
+    if at is None:
+        markdown = markdown.rstrip('\n') + '\n\n' + entry
+    else:
+        markdown = ''.join(lines[:at]) + entry + ''.join(lines[at:])
+    path.write_text(markdown, encoding='utf-8')
+    return True
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     parser.add_argument('changelogs', nargs='+', type=Path, help='changelog files; --version applies to the first')
     group = parser.add_mutually_exclusive_group()
     group.add_argument('--version', help='the version being built (CFBundleShortVersionString or versionName)')
     group.add_argument('--ios-project', type=Path, help='read the version from this project.pbxproj MARKETING_VERSION')
+    parser.add_argument('--write-missing-entry', type=Path, metavar='NOTES_FILE',
+                        help='with --version: first write a missing entry into the first file from these notes')
     args = parser.parse_args(argv)
+    if args.write_missing_entry and not args.version:
+        parser.error('--write-missing-entry needs --version')
 
     version = args.version.strip() if args.version else None
     if args.ios_project:
         version = ios_marketing_version(args.ios_project)
     if version is not None and not re.fullmatch(r'\d+(\.\d+)*(-[A-Za-z0-9.]+)?', version):
         raise SystemExit(f'Version {version!r} is not like 2.0.4 or 2.0.4-beta.1')
+
+    if args.write_missing_entry and version is not None:
+        notes = args.write_missing_entry.read_text(encoding='utf-8')
+        if write_missing_entry(args.changelogs[0], version, notes):
+            print(f'Wrote a `## [{version}]` entry into {args.changelogs[0]} (not committed)')
 
     problems = check(args.changelogs, version)
     for problem in problems:

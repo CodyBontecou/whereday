@@ -1,0 +1,214 @@
+name: Android Play release
+# isobot Play release contract v1. isobot (the owner's release bot) dispatches this workflow to ship a phone build to
+# the Google Play internal track; it finds its run by isobot_id in the run name and reads the play-release artifact.
+# Qualification, build and signing are the Android signed bundle workflow (android-release.yml), called as-is.
+# Promotion past internal is not done here. Setup: android/README.md, "Google Play release workflow".
+run-name: "Android Play release ${{ inputs.version_name }} (${{ inputs.version_code }}) ${{ inputs.isobot_id }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_code:
+        description: 'Play versionCode: positive integer <= 2100000000, higher than any code on Play'
+        required: true
+        type: string
+      version_name:
+        description: 'Version name, MAJOR.MINOR.PATCH (a missing CHANGELOG.android.md entry is written from release_notes)'
+        required: true
+        type: string
+      release_notes:
+        description: "en-US What's new text for Play, at most 500 characters (empty = none)"
+        required: false
+        type: string
+        default: ''
+      isobot_id:
+        description: 'Opaque id, only used in the run name'
+        required: false
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-play-release
+  cancel-in-progress: false
+
+env:
+  PACKAGE_NAME: com.bontecou.whereday
+  TRACK: internal
+
+jobs:
+  validate:
+    # Runs (and fails) on every ref, so a refused dispatch ends as a failure, never as a skipped "success".
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Refuse anything but the default branch
+        env:
+          DEFAULT_REF: refs/heads/${{ github.event.repository.default_branch }}
+        run: |
+          if [ "$GITHUB_REF" != "$DEFAULT_REF" ]; then
+            echo "::error::Android Play release runs only from $DEFAULT_REF (got $GITHUB_REF)."
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Test the Play upload script
+        run: python3 android/scripts/test_play_upload.py
+      - name: Validate inputs
+        env:
+          VERSION_CODE: ${{ inputs.version_code }}
+          VERSION_NAME: ${{ inputs.version_name }}
+          RELEASE_NOTES: ${{ inputs.release_notes }}
+        run: |
+          printf '%s' "$RELEASE_NOTES" > "$RUNNER_TEMP/release-notes.txt"
+          python3 android/scripts/play_upload.py --validate-only --bundle unused.aab \
+            --version-code "$VERSION_CODE" --version-name "$VERSION_NAME" \
+            --release-notes-file "$RUNNER_TEMP/release-notes.txt"
+
+  bundle:
+    needs: validate
+    permissions:
+      contents: read
+    uses: ./.github/workflows/android-release.yml
+    with:
+      version_code: ${{ inputs.version_code }}
+      version_name: ${{ inputs.version_name }}
+      # isobot picks version_name at release time, so the changelog entry What's new needs is written from the
+      # release notes into the build's checkout when it is missing (never committed).
+      changelog_entry: ${{ inputs.release_notes != '' && inputs.release_notes || 'Bug fixes and improvements.' }}
+
+  upload:
+    needs: bundle
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: android-release
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      VERSION_CODE: ${{ inputs.version_code }}
+      VERSION_NAME: ${{ inputs.version_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Download verified signed bundle
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.bundle.outputs.bundle_artifact }}
+          path: ${{ runner.temp }}/signed-release
+      - name: Check the bundle against its checksums and release report
+        working-directory: ${{ runner.temp }}/signed-release
+        run: |
+          sha256sum --check --strict SHA256SUMS
+          python3 - <<'PY'
+          import json, os
+          report = json.load(open('release.json'))
+          manifest = report['manifest']
+          expected = (os.environ['PACKAGE_NAME'], os.environ['VERSION_CODE'], os.environ['VERSION_NAME'], os.environ['GITHUB_SHA'])
+          actual = (manifest.get('package'), str(manifest.get('versionCode')), manifest.get('versionName'), report.get('sourceRevision'))
+          if actual != expected or report.get('sourceDirty'):
+              raise SystemExit(f'Signed bundle report {actual} does not match this release {expected}')
+          PY
+          test -f "whereday-$VERSION_NAME-$VERSION_CODE.aab"
+      - name: Check Play upload configuration
+        env:
+          GOOGLE_PLAY_WORKLOAD_IDENTITY_PROVIDER: ${{ vars.GOOGLE_PLAY_WORKLOAD_IDENTITY_PROVIDER }}
+          GOOGLE_PLAY_SERVICE_ACCOUNT: ${{ vars.GOOGLE_PLAY_SERVICE_ACCOUNT }}
+        run: |
+          missing=""
+          for name in GOOGLE_PLAY_WORKLOAD_IDENTITY_PROVIDER GOOGLE_PLAY_SERVICE_ACCOUNT; do
+            if [ -z "${!name}" ]; then missing="$missing $name"; fi
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::Set these variables on the android-release environment before uploading to Play:$missing (see android/README.md)."
+            exit 1
+          fi
+      - name: Authenticate to Google Play with Workload Identity
+        id: play-auth
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.GOOGLE_PLAY_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GOOGLE_PLAY_SERVICE_ACCOUNT }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/androidpublisher
+          create_credentials_file: false
+      - name: Upload to the internal track as a completed release
+        env:
+          PLAY_ACCESS_TOKEN: ${{ steps.play-auth.outputs.access_token }}
+          RELEASE_NOTES: ${{ inputs.release_notes }}
+        run: |
+          printf '%s' "$RELEASE_NOTES" > "$RUNNER_TEMP/release-notes.txt"
+          python3 android/scripts/play_upload.py \
+            --bundle "$RUNNER_TEMP/signed-release/whereday-$VERSION_NAME-$VERSION_CODE.aab" \
+            --version-code "$VERSION_CODE" --version-name "$VERSION_NAME" \
+            --release-notes-file "$RUNNER_TEMP/release-notes.txt" \
+            --package "$PACKAGE_NAME" --track "$TRACK"
+
+  record:
+    # Only after Play accepted the release: tag the source and leave the machine-readable result for isobot.
+    needs: upload
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      VERSION_CODE: ${{ inputs.version_code }}
+      VERSION_NAME: ${{ inputs.version_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+      - name: Tag the released source
+        id: tag
+        run: |
+          tag="android/v$VERSION_NAME"
+          existing="$(git ls-remote origin "refs/tags/$tag^{}" | cut -f1)"
+          [ -n "$existing" ] || existing="$(git ls-remote origin "refs/tags/$tag" | cut -f1)"
+          if [ -z "$existing" ]; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git tag -a "$tag" -m "Whereday Android $VERSION_NAME ($VERSION_CODE) on Google Play $TRACK" "$GITHUB_SHA"
+            git push origin "refs/tags/$tag"
+            echo "note=Pushed annotated tag \`$tag\` at \`$GITHUB_SHA\`." >> "$GITHUB_OUTPUT"
+          elif [ "$existing" = "$GITHUB_SHA" ]; then
+            echo "note=Tag \`$tag\` already points at \`$GITHUB_SHA\`." >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Tag $tag already exists at $existing, not $GITHUB_SHA; left unchanged."
+            echo "note=Tag \`$tag\` already exists at \`$existing\` (not this release's \`$GITHUB_SHA\`); left unchanged." >> "$GITHUB_OUTPUT"
+          fi
+      - name: Write play-release.json
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          result = {'packageName': os.environ['PACKAGE_NAME'], 'versionCode': int(os.environ['VERSION_CODE']),
+                    'versionName': os.environ['VERSION_NAME'], 'track': os.environ['TRACK'], 'sha': os.environ['GITHUB_SHA']}
+          Path(os.environ['RUNNER_TEMP'], 'play-release.json').write_text(json.dumps(result) + '\n')
+          PY
+      - name: Preserve play-release.json
+        uses: actions/upload-artifact@v4
+        with:
+          name: play-release
+          path: ${{ runner.temp }}/play-release.json
+          if-no-files-found: error
+          retention-days: 90
+      - name: Summary
+        env:
+          TAG_NOTE: ${{ steps.tag.outputs.note }}
+        run: |
+          {
+            echo '## Android Play release'
+            echo
+            echo "- Package: \`$PACKAGE_NAME\`"
+            echo "- Version: $VERSION_NAME ($VERSION_CODE)"
+            echo "- Track: $TRACK, status completed"
+            echo "- Source: \`$GITHUB_SHA\`"
+            echo "- $TAG_NOTE"
+          } >> "$GITHUB_STEP_SUMMARY"

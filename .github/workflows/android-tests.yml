@@ -2,7 +2,7 @@ name: Android tests
 
 on:
   pull_request:
-    paths: ['android/**', 'worker/play-purchase-verifier/**', 'worker/onboarding-analytics/**', 'IsoMe/**', 'Shared/**', 'IsoMe.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved', '.github/workflows/android-tests.yml', '.github/workflows/android-release.yml']
+    paths: ['android/**', 'worker/play-purchase-verifier/**', 'worker/onboarding-analytics/**', 'IsoMe/**', 'Shared/**', 'IsoMe.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved', '.github/workflows/android-tests.yml', '.github/workflows/android-release.yml', '.github/workflows/android-play-release.yml']
   workflow_dispatch:
 
 permissions:
@@ -38,6 +38,7 @@ jobs:
           python3 scripts/test_qa_instrumentation.py
           python3 scripts/test_workspace_process_runner.py
           python3 scripts/test_release_bundle.py
+          python3 scripts/test_play_upload.py
           python3 -m unittest discover -s scripts -p 'test_*runtime_notice*.py'
           python3 -m unittest discover -s scripts -p test_native_provenance.py
           python3 scripts/generate_legacy_preferences_fixture.py --check
