@@ -12,7 +12,7 @@ By [Cody Bontecou](https://isolated.tech), Whereday’s developer · Reviewed No
 
 ## The rule in one paragraph
 
-To apply for Canadian citizenship as an adult you need at least 1,095 days (3 years) of physical presence in Canada during the 5 years before the date you sign your application, and at least 730 of those days must be as a permanent resident. IRCC suggests applying with more than 1,095 days in case of calculation problems ([IRCC eligibility](https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-citizenship/become-canadian-citizen/eligibility.html)).
+To apply for Canadian citizenship as an adult you need at least 1,095 days (3 years) of physical presence in Canada during the 5 years before the date you sign your application, and at least 730 of those days must be as a permanent resident. (Keeping PR status is a different test: see [the 730-day residency obligation](https://whereday.com/blog/canada-pr-residency-obligation/).) IRCC suggests applying with more than 1,095 days in case of calculation problems ([IRCC eligibility](https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-citizenship/become-canadian-citizen/eligibility.html)).
 
 The hard part is not the rule. It is listing every day you were outside Canada. This guide puts the rules on one page, shows how to rebuild your absences from the records you have, and works one invented example.
 
@@ -120,5 +120,9 @@ Count 1,826 days and the 70-day limit.
 - [Applying in New Zealand instead?](https://whereday.com/blog/new-zealand-citizenship-presence-requirement/)
 
 Count 1,350 days and 240 a year.
+
+- [Keeping PR status?](https://whereday.com/blog/canada-pr-residency-obligation/)
+
+The 730-day residency obligation.
 
 Source: https://whereday.com/blog/canadian-citizenship-physical-presence/

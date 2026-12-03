@@ -115,4 +115,8 @@ Count days per country from a Country Days CSV.
 
 See how Whereday records country days and adds a missing stay.
 
+- [The Canadian equivalent](https://whereday.com/blog/canada-pr-residency-obligation/)
+
+Count 730 days in 5 years to keep Canadian PR status.
+
 Source: https://whereday.com/blog/green-card-time-outside-us/
