@@ -50,7 +50,9 @@ class Page(HTMLParser):
         if tag == "script" and attrs.get("type") == "application/ld+json":
             self.in_schema = True
             self.schema = ""
-        if tag == "link" and attrs.get("rel") == "canonical":
+        # Count every canonical declaration, however its rel is spelled, so a
+        # second or differently cased tag can't slip past the one-canonical rule.
+        if tag == "link" and "canonical" in (attrs.get("rel") or "").lower().split():
             self.canonicals.append(attrs.get("href"))
         if tag == "meta" and attrs.get("name") == "description":
             self.descriptions.append(attrs.get("content", ""))
@@ -89,6 +91,18 @@ def page_url(path):
     if relative.endswith("/index.html"):
         return BASE + "/" + relative.removesuffix("index.html")
     return BASE + "/" + relative.removesuffix(".html")
+
+
+def canonical_errors(path, page):
+    """Each page needs exactly one absolute, https, self-referencing canonical."""
+    expected = page_url(path)
+    if not page.canonicals:
+        return ["missing canonical link"]
+    if len(page.canonicals) > 1:
+        return [f"expected one canonical link, found {len(page.canonicals)}: {page.canonicals}"]
+    if page.canonicals[0] != expected:
+        return [f"canonical mismatch: {page.canonicals[0]!r}, expected {expected!r}"]
+    return []
 
 
 def resolve_local(path):
@@ -159,8 +173,7 @@ def check():
             page.errors.append("missing title")
         if len(page.descriptions) != 1 or not page.descriptions[0].strip():
             page.errors.append("expected one nonempty meta description")
-        if page.canonicals != [page_url(path)]:
-            page.errors.append(f"canonical mismatch: {page.canonicals}")
+        page.errors.extend(canonical_errors(path, page))
         duplicates = [id_ for id_, count in Counter(page.ids).items() if count > 1]
         if duplicates:
             page.errors.append(f"duplicate IDs: {duplicates}")
@@ -222,6 +235,11 @@ def check():
     expected = {page_url(path) for path in pages if path.name != "404.html"}
     if len(listed) != len(set(listed)):
         errors.append("sitemap: duplicate URLs")
+    canonicals = {page.canonicals[0] for path, page in pages.items()
+                  if path.name != "404.html" and len(page.canonicals) == 1}
+    non_canonical = sorted(url for url in listed if url not in canonicals)
+    if non_canonical:
+        errors.append(f"sitemap lists URLs that are not a page's canonical: {non_canonical}")
     if set(listed) != expected:
         errors.append(f"sitemap mismatch; missing: {expected - set(listed)}, extra: {set(listed) - expected}")
     depths = {}

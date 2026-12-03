@@ -72,6 +72,11 @@ const pages = {
   "/tools/visited-countries-map/": "/_markdown/tools/visited-countries-map/index.md",
   "/zh-hans/": "/_markdown/zh-hans/index.md"
 };
+// Every page declares this one host as canonical; HTTP Link headers must match.
+const CANONICAL_ORIGIN = 'https://whereday.com';
+// Raw Markdown copies are public files too. Point each back to its HTML page so
+// search engines don't treat it as an uncanonicalized duplicate.
+const markdownPages = Object.fromEntries(Object.entries(pages).map(([page, file]) => [file, page]));
 
 async function acquisition(request, env) {
   const headers = { 'Cache-Control': 'no-store' };
@@ -165,10 +170,13 @@ export default {
       response = await env.ASSETS.fetch(new Request(assetURL, { method: request.method }));
       response = new Response(response.body, response);
       response.headers.set('Content-Type', 'text/markdown; charset=utf-8');
-      response.headers.set('Link', `<${url.origin}${url.pathname}>; rel="canonical"`);
+      response.headers.set('Link', `<${CANONICAL_ORIGIN}${url.pathname}>; rel="canonical"`);
     } else {
       response = await env.ASSETS.fetch(request);
       response = new Response(response.body, response);
+    }
+    if (Object.hasOwn(markdownPages, url.pathname) && response.ok) {
+      response.headers.set('Link', `<${CANONICAL_ORIGIN}${markdownPages[url.pathname]}>; rel="canonical"`);
     }
     if (url.pathname === '/.well-known/api-catalog' && response.ok) {
       response.headers.set('Content-Type', 'application/linkset+json');
@@ -199,7 +207,7 @@ export default {
       // Pages caches don't use arbitrary Vary values as cache keys.
       response.headers.set('Cache-Control', 'no-store');
       if (markdown) {
-        response.headers.append('Link', `<${url.origin}${url.pathname}>; rel="alternate"; type="text/markdown"`);
+        response.headers.append('Link', `<${CANONICAL_ORIGIN}${url.pathname}>; rel="alternate"; type="text/markdown"`);
       }
     }
     if (['/tools/gpx-viewer', '/tools/gpx-viewer/', '/tools/gpx-viewer/index.html', '/tools/google-timeline-inspector', '/tools/google-timeline-inspector/', '/tools/google-timeline-inspector/index.html', '/tools/country-days-calculator', '/tools/country-days-calculator/', '/tools/country-days-calculator/index.html', '/tools/merge-gpx', '/tools/merge-gpx/', '/tools/merge-gpx/index.html'].includes(url.pathname) && response.ok) {
