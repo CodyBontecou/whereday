@@ -105,6 +105,25 @@ def canonical_errors(path, page):
     return []
 
 
+EMAIL_OFF = re.compile(r"<!--email_off-->.*?<!--/email_off-->", re.S)
+SCRIPT = re.compile(r"<script\b.*?</script>", re.S | re.I)
+EMAIL = re.compile(r"mailto:|[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
+
+
+def email_protection_errors(source):
+    """Cloudflare's Email Address Obfuscation rewrites mailto links and addresses
+    into /cdn-cgi/l/email-protection links, which 404 for crawlers. Keep every
+    address inside <!--email_off--> ... <!--/email_off--> so Cloudflare skips it.
+    Script contents (JSON-LD) are not rewritten."""
+    errors = []
+    if "cdn-cgi/l/email-protection" in source or "__cf_email__" in source:
+        errors.append("contains a Cloudflare cdn-cgi/l/email-protection link")
+    exposed = sorted(set(EMAIL.findall(SCRIPT.sub("", EMAIL_OFF.sub("", source)))))
+    if exposed:
+        errors.append(f"email address outside <!--email_off-->: {exposed}")
+    return errors
+
+
 def resolve_local(path):
     if path == "/api/v1/product":
         return PUBLIC / "api/v1/product.json"
@@ -165,6 +184,7 @@ def check():
         pages[path] = page
         if re.search(r"__[A-Z][A-Z_]+__", source):
             page.errors.append("unresolved template placeholder")
+        page.errors.extend(email_protection_errors(source))
         if len(page.languages) != 1 or not re.fullmatch(r"[A-Za-z]{2,8}(?:-[A-Za-z0-9]{1,8})*", page.languages[0]):
             page.errors.append(f"expected one valid HTML language, found {page.languages}")
         if page.h1s != 1:
