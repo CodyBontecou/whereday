@@ -79,7 +79,7 @@ The France and Spain rows are one trip with a border crossing, so together the e
 
 Count each date carefully. A late flight can land on a different calendar day than it left, and time zones can move a date. Decide which local date you use and use it for every row. To count days from a CSV, use the [days-in-country calculator](https://whereday.com/tools/country-days-calculator/).
 
-Applying for citizenship? Form N-400 asks for trips outside the United States. Once your list is checked, the [citizenship physical presence calculator](https://whereday.com/tools/naturalization-physical-presence-calculator/) counts days present, flags long absences and finds the earliest filing date, in your browser.
+Applying for citizenship? Form N-400 asks for trips outside the United States. Once your list is checked, the [citizenship physical presence calculator](https://whereday.com/tools/naturalization-physical-presence-calculator/) counts days present, flags long absences and finds the earliest filing date, in your browser. Green card holder planning a long trip? See [how long a green card holder can stay outside the US](https://whereday.com/blog/green-card-time-outside-us/).
 
 ## 6. Keep it automatically from now on
 

@@ -59,6 +59,7 @@ PAGES = [
         "source": "google-maps-timeline.html",
     },
     {"path": "/blog/find-your-travel-history/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Find your travel history", "type": "BlogPosting", "title": "Find Your Travel History: Every Past Trip and Date — Whereday", "headline": "How to find your travel history, every past trip and date", "description": "Where to find past trips and dates: U.S. CBP I-94 travel history, a CBP records request, passports, email bookings and phone records, then merge them into one checked list.", "lede": "Official records and personal records each miss something. Combine them, check the dates, and keep the list going.", "published": "2026-11-22", "modified": "2026-11-22", "source": "find-your-travel-history.html"},
+    {"path": "/blog/green-card-time-outside-us/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Green card time outside the US", "type": "BlogPosting", "title": "How long can a green card holder stay outside the US? — Whereday", "headline": "How long can a green card holder stay outside the US?", "description": "The 180-day, 6-month, 1-year and 2-year points for green card holders, each tied to its primary source, and how to count your own longest absence.", "lede": "There is no safe day count: abandonment depends on intent. Here is what changes at each limit, and how to count your trips.", "published": "2026-12-02", "modified": "2026-12-02", "source": "green-card-time-outside-us.html"},
     {"path": "/blog/gpx-to-google-maps/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Open a GPX file in Google Maps", "type": "BlogPosting", "title": "Open a GPX file in Google Maps (via My Maps) — Whereday", "headline": "How to open a GPX file in Google Maps, via My Maps", "description": "Google Maps has no open-GPX button. Import the file into Google My Maps on a computer, then view it in the Google Maps app on iPhone. Limits and fixes included.", "lede": "The documented route, the import limits, what the iPhone app can and cannot do, and what to check when it fails.", "published": "2026-11-22", "modified": "2026-11-22", "source": "gpx-to-google-maps.html"},
     {"path": "/blog/what-is-a-gpx-file/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "What is a GPX file", "type": "BlogPosting", "title": "What Is a GPX File? How to Open One on iPhone — Whereday", "headline": "What is a GPX file, and how do you open one on iPhone?", "description": "A GPX file is a text file of GPS points. See what is inside, how tracks, routes and waypoints differ, and how to open one on iPhone, Mac or Windows.", "lede": "What GPX is, what it holds, which kind you have, and how to open it without uploading it.", "published": "2026-11-22", "modified": "2026-11-22", "source": "what-is-a-gpx-file.html"},
     {
@@ -590,6 +591,15 @@ RELATED = {
       'Cut the ends, split by day or hide your home, without uploading it.'),
      ('/tools/csv-to-gpx/', 'Have a CSV and need GPX?',
       'Convert a CSV of coordinates to GPX, or a GPX to CSV, locally.')],
+ '/blog/green-card-time-outside-us/': [
+     ('/tools/naturalization-physical-presence-calculator/', 'Counting for US citizenship?',
+      'Check physical presence and continuous residence from your trip list.'),
+     ('/blog/find-your-travel-history/', 'Find the dates for your trips',
+      'Check past trips against official and personal records.'),
+     ('/tools/country-days-calculator/', 'Count the days',
+      'Count days per country from a Country Days CSV.'),
+     ('/blog/track-days-in-country-iphone/', 'Record the dates automatically',
+      'See how Whereday records country days and adds a missing stay.')],
  '/blog/find-your-travel-history/': [
      ('/tools/naturalization-physical-presence-calculator/', 'Counting for US citizenship?',
       'Turn a checked trip list into physical presence and continuous residence counts.'),
