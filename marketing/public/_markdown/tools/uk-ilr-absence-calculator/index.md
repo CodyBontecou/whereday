@@ -203,4 +203,8 @@ Check past trips against official and personal records.
 
 What counts as a day under the US, UK and treaty tests.
 
+- [Applying in New Zealand instead?](https://whereday.com/blog/new-zealand-citizenship-presence-requirement/)
+
+Count 1,350 days and 240 a year.
+
 Source: https://whereday.com/tools/uk-ilr-absence-calculator/

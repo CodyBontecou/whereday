@@ -142,4 +142,8 @@ Count 1,095 days and list your absences.
 
 Check ILR absences and the British citizenship limits.
 
+- [Applying in New Zealand instead?](https://whereday.com/blog/new-zealand-citizenship-presence-requirement/)
+
+Count 1,350 days and 240 a year.
+
 Source: https://whereday.com/blog/irish-citizenship-reckonable-residence/

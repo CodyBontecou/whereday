@@ -160,4 +160,8 @@ Get your I-94 travel history and check it against other records.
 
 See how Whereday records country days instead of rebuilding them later.
 
+- [Applying in New Zealand instead?](https://whereday.com/blog/new-zealand-citizenship-presence-requirement/)
+
+Count 1,350 days and 240 a year.
+
 Source: https://whereday.com/tools/naturalization-physical-presence-calculator/

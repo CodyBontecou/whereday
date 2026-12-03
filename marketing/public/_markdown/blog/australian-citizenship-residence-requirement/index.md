@@ -145,4 +145,8 @@ Check 365-day and 1,461-day rolling windows.
 
 See how Whereday records country days and exports the CSV.
 
+- [Applying in New Zealand instead?](https://whereday.com/blog/new-zealand-citizenship-presence-requirement/)
+
+Count 1,350 days and 240 a year.
+
 Source: https://whereday.com/blog/australian-citizenship-residence-requirement/

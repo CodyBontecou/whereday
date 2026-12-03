@@ -117,4 +117,8 @@ Whereday records the countries you’re in on your iPhone, so your next list of 
 
 Count 1,826 days and the 70-day limit.
 
+- [Applying in New Zealand instead?](https://whereday.com/blog/new-zealand-citizenship-presence-requirement/)
+
+Count 1,350 days and 240 a year.
+
 Source: https://whereday.com/blog/canadian-citizenship-physical-presence/
