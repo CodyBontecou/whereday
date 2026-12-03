@@ -195,7 +195,7 @@ Convert it to CSV here, then open the CSV in Excel or any spreadsheet program. U
 
 Whereday records your visits and routes on your iPhone and exports GPX, CSV and GeoJSON.
 
-[Download free for iPhone](https://apps.apple.com/app/id6761960794)
+[Download free for iPhone](https://apps.apple.com/app/id6761960794) [Get it on Google Play](https://play.google.com/store/apps/details?id=com.bontecou.whereday)
 
 ## Read next
 

@@ -103,7 +103,7 @@ Reading, matching, drawing the map and making the downloads all happen in your b
 
 Whereday records the countries you visit on your iPhone and keeps every day on the map. Timeline → Country Days lists the countries with their dates, and the map’s All range shows your places with day counts. It does not draw a shaded country map like this page. Viewing Country Days and adding manual stays are free. From version 1.8, new users keep their exports after tracking access expires; existing free users keep their previous export-unlock requirement. See [pricing](https://whereday.com/#pricing) and [how Country Days works](https://whereday.com/docs/timeline-outings/).
 
-[Download free for iPhone](https://apps.apple.com/app/id6761960794)
+[Download free for iPhone](https://apps.apple.com/app/id6761960794) [Get it on Google Play](https://play.google.com/store/apps/details?id=com.bontecou.whereday)
 
 ## Read next
 

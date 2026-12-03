@@ -128,7 +128,7 @@ Sources for the counting rules: [Ch. 3](https://www.uscis.gov/policy-manual/volu
 
 Whereday records the countries you’re in on your iPhone and shows the dates behind each country total. Its Country Days export lists country codes and local dates, not departure and return pairs, so you still read your trips from those dates.
 
-[Download free for iPhone](https://apps.apple.com/app/id6761960794)
+[Download free for iPhone](https://apps.apple.com/app/id6761960794) [Get it on Google Play](https://play.google.com/store/apps/details?id=com.bontecou.whereday)
 
 ## Read next
 

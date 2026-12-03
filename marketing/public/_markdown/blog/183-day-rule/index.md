@@ -130,7 +130,7 @@ It depends on the test. The US formula uses calendar years, weighted over three 
 
 Record your days as you travel, then check an exported CSV with the [substantial presence test calculator](https://whereday.com/tools/substantial-presence-test-calculator/) or the [days-in-country calculator](https://whereday.com/tools/country-days-calculator/).
 
-[Download free for iPhone](https://apps.apple.com/app/id6761960794)
+[Download free for iPhone](https://apps.apple.com/app/id6761960794) [Get it on Google Play](https://play.google.com/store/apps/details?id=com.bontecou.whereday)
 
 Written November 28, 2026 from the IRS, HMRC and OECD pages linked above, and from Whereday’s published [Country Days guide](https://whereday.com/blog/track-days-in-country-iphone/). The worked example is invented. Its US figure and the rolling-window figure were checked against the calculators on this site. This is a count, not tax or legal advice; rules change, so check the linked sources for your tax year.
 

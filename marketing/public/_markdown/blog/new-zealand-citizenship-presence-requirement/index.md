@@ -117,6 +117,6 @@ Counting for another country? See the [Australian](https://whereday.com/blog/aus
 
 Whereday records the countries you’re in on your iPhone from today on, so your next count is a CSV export instead of guesswork.
 
-[Download free for iPhone](https://apps.apple.com/app/id6761960794)
+[Download free for iPhone](https://apps.apple.com/app/id6761960794) [Get it on Google Play](https://play.google.com/store/apps/details?id=com.bontecou.whereday)
 
 Source: https://whereday.com/blog/new-zealand-citizenship-presence-requirement/

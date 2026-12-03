@@ -88,6 +88,9 @@ figcaption { max-width: 320px; color: var(--muted); font-size: 14px; line-height
 .closing a:not(.button) { color: #F08A6B; }
 .closing .button { background: var(--paper); border-color: var(--paper); color: var(--ink); }
 .closing .button:hover { background: #ECE6D8; border-color: #ECE6D8; }
+.closing .button + .button { margin: 8px 0 0 8px; }
+.closing .button-outline { background: transparent; color: var(--paper); }
+.closing .button-outline:hover { background: transparent; border-color: #ECE6D8; color: #ECE6D8; }
 .card { padding: 24px; border: 1px solid var(--rule); border-radius: 18px; background: var(--card); }
 .site-footer { border-top: 1px solid var(--rule); }
 .article-toc { padding: 24px; border: 1px solid var(--rule); border-radius: 18px; background: var(--card); margin-top: 24px; }
@@ -315,7 +318,7 @@ nav.top.shared-navigation { background: rgba(243, 239, 230, 0.9); border-bottom-
     </article>
     <nav class="article-toc" aria-labelledby="read-next-title"><h2 id="read-next-title">Read next</h2><ul><li><a href="/blog/back-up-iphone-location-history/">Keep a restorable Whereday copy</a><p>Choose supported visit and point exports after checking the import.</p></li><li><a href="/compare/google-maps-timeline/">Compare recording workflows</a><p>Review access, backups, privacy, and portability before switching.</p></li></ul></nav>
   </main>
-  <footer class="site-footer"><a class="brand" href="/">Whereday · isolated.tech</a><div class="footer-links"><a href="/blog/">Guides</a><a href="/compare/">Compare</a><a href="/docs/">Docs</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:cody.bontecou@gmail.com">Support</a></div></footer>
+  <footer class="site-footer"><a class="brand" href="/">Whereday · isolated.tech</a><div class="footer-links"><a href="/blog/">Guides</a><a href="/compare/">Compare</a><a href="/docs/">Docs</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:cody.bontecou@gmail.com">Support</a><a href="https://apps.apple.com/app/id6761960794">App Store</a><a href="https://play.google.com/store/apps/details?id=com.bontecou.whereday">Google Play</a></div></footer>
   <!-- Cloudflare Web Analytics -->
 <script>
 (function () {

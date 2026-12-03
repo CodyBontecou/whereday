@@ -90,6 +90,9 @@ figcaption { max-width: 320px; color: var(--muted); font-size: 14px; line-height
 .closing a:not(.button) { color: #F08A6B; }
 .closing .button { background: var(--paper); border-color: var(--paper); color: var(--ink); }
 .closing .button:hover { background: #ECE6D8; border-color: #ECE6D8; }
+.closing .button + .button { margin: 8px 0 0 8px; }
+.closing .button-outline { background: transparent; color: var(--paper); }
+.closing .button-outline:hover { background: transparent; border-color: #ECE6D8; color: #ECE6D8; }
 .card { padding: 24px; border: 1px solid var(--rule); border-radius: 18px; background: var(--card); }
 .site-footer { border-top: 1px solid var(--rule); }
 .article-toc { padding: 24px; border: 1px solid var(--rule); border-radius: 18px; background: var(--card); margin-top: 24px; }
@@ -372,13 +375,13 @@ nav.top.shared-navigation { background: rgba(243, 239, 230, 0.9); border-bottom-
   <p>Students on F, J, M or Q visas who substantially comply with their visa requirements are exempt individuals, and their days are not counted, but you claim this with Form 8843. Enter those days as excluded days. Whether you qualify is for you and your adviser to decide.</p>
 </section>
 
-<section class="closing" aria-labelledby="record-next"><h2 id="record-next">Keep the dates behind your count.</h2><p>Whereday records the countries you’re in and keeps the dates on your iPhone. Export Country Days as CSV whenever you need a count.</p><a class="button" href="https://apps.apple.com/app/id6761960794">Download free for iPhone</a></section>
+<section class="closing" aria-labelledby="record-next"><h2 id="record-next">Keep the dates behind your count.</h2><p>Whereday records the countries you’re in and keeps the dates on your iPhone. Export Country Days as CSV whenever you need a count.</p><a class="button" href="https://apps.apple.com/app/id6761960794">Download free for iPhone</a> <a class="button button-outline" href="https://play.google.com/store/apps/details?id=com.bontecou.whereday">Get it on Google Play</a></section>
 <script type="module" src="/assets/spt.mjs?v=20261123a"></script>
 
     
     <nav class="article-toc" aria-labelledby="read-next-title"><h2 id="read-next-title">Read next</h2><ul><li><a href="/tools/statutory-residence-test-calculator/">Counting for UK tax instead?</a><p>Count UK midnight days by tax year and check the automatic tests and ties.</p></li><li><a href="/tools/country-days-calculator/">Count days in other countries</a><p>Check Schengen 90/180, any rolling window and calendar-year totals.</p></li><li><a href="/blog/find-your-travel-history/">Check your dates against official records</a><p>Find past trips to fill gaps before you rely on a count.</p></li><li><a href="/blog/track-days-in-country-iphone/">Record the dates automatically</a><p>See how Whereday records country days and exports the CSV.</p></li><li><a href="/tools/naturalization-physical-presence-calculator/">Counting for US citizenship?</a><p>Physical presence, continuous residence and the earliest N-400 filing date.</p></li></ul></nav>
   </main>
-  <footer class="site-footer"><a class="brand" href="/">Whereday · isolated.tech</a><div class="footer-links"><a href="/blog/">Guides</a><a href="/compare/">Compare</a><a href="/docs/">Docs</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:cody.bontecou@gmail.com">Support</a></div></footer>
+  <footer class="site-footer"><a class="brand" href="/">Whereday · isolated.tech</a><div class="footer-links"><a href="/blog/">Guides</a><a href="/compare/">Compare</a><a href="/docs/">Docs</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:cody.bontecou@gmail.com">Support</a><a href="https://apps.apple.com/app/id6761960794">App Store</a><a href="https://play.google.com/store/apps/details?id=com.bontecou.whereday">Google Play</a></div></footer>
   
 <script id="shared-navigation-script" type="module" src="/assets/navigation.mjs?v=20261030"></script>
 </body>

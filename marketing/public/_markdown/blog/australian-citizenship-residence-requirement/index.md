@@ -125,7 +125,7 @@ Special residence requirements exist in [ss.22A–22C](https://www.legislation.g
 
 Whereday records the countries you’re in on your iPhone, so your next count starts from dated records instead of a reconstruction.
 
-[Download free for iPhone](https://apps.apple.com/app/id6761960794)
+[Download free for iPhone](https://apps.apple.com/app/id6761960794) [Get it on Google Play](https://play.google.com/store/apps/details?id=com.bontecou.whereday)
 
 ## Read next
 

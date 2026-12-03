@@ -90,6 +90,9 @@ figcaption { max-width: 320px; color: var(--muted); font-size: 14px; line-height
 .closing a:not(.button) { color: #F08A6B; }
 .closing .button { background: var(--paper); border-color: var(--paper); color: var(--ink); }
 .closing .button:hover { background: #ECE6D8; border-color: #ECE6D8; }
+.closing .button + .button { margin: 8px 0 0 8px; }
+.closing .button-outline { background: transparent; color: var(--paper); }
+.closing .button-outline:hover { background: transparent; border-color: #ECE6D8; color: #ECE6D8; }
 .card { padding: 24px; border: 1px solid var(--rule); border-radius: 18px; background: var(--card); }
 .site-footer { border-top: 1px solid var(--rule); }
 .article-toc { padding: 24px; border: 1px solid var(--rule); border-radius: 18px; background: var(--card); margin-top: 24px; }
@@ -360,13 +363,13 @@ nav.top.shared-navigation { background: rgba(243, 239, 230, 0.9); border-bottom-
   <p>Reading, matching, drawing the map and making the downloads all happen in your browser. This page blocks network connections and does not include the website’s analytics. The web server receives an ordinary request when you open the page and its scripts, but not your files, their names or the result. Clearing the page or closing the tab removes them; your original files are never changed.</p>
 </section>
 
-<section class="closing" aria-labelledby="record-next"><h2 id="record-next">Stop rebuilding the map.</h2><p>Whereday records the countries you visit on your iPhone and keeps every day on the map. <strong>Timeline → Country Days</strong> lists the countries with their dates, and the map’s <strong>All</strong> range shows your places with day counts. It does not draw a shaded country map like this page. Viewing Country Days and adding manual stays are free. From version 1.8, new users keep their exports after tracking access expires; existing free users keep their previous export-unlock requirement. See <a href="/#pricing">pricing</a> and <a href="/docs/timeline-outings/">how Country Days works</a>.</p><a class="button" href="https://apps.apple.com/app/id6761960794">Download free for iPhone</a></section>
+<section class="closing" aria-labelledby="record-next"><h2 id="record-next">Stop rebuilding the map.</h2><p>Whereday records the countries you visit on your iPhone and keeps every day on the map. <strong>Timeline → Country Days</strong> lists the countries with their dates, and the map’s <strong>All</strong> range shows your places with day counts. It does not draw a shaded country map like this page. Viewing Country Days and adding manual stays are free. From version 1.8, new users keep their exports after tracking access expires; existing free users keep their previous export-unlock requirement. See <a href="/#pricing">pricing</a> and <a href="/docs/timeline-outings/">how Country Days works</a>.</p><a class="button" href="https://apps.apple.com/app/id6761960794">Download free for iPhone</a> <a class="button button-outline" href="https://play.google.com/store/apps/details?id=com.bontecou.whereday">Get it on Google Play</a></section>
 <script type="module" src="/assets/visited-countries.mjs?v=20261120"></script>
 
     
     <nav class="article-toc" aria-labelledby="read-next-title"><h2 id="read-next-title">Read next</h2><ul><li><a href="/tools/country-days-calculator/">Count days instead of countries</a><p>Check Schengen 90/180, rolling windows and 183-day totals from a Country Days CSV.</p></li><li><a href="/blog/track-days-in-country-iphone/">Record the countries automatically</a><p>See how Whereday records country days on your iPhone.</p></li><li><a href="/tools/merge-gpx/">Merge several files first</a><p>Combine daily GPX files into one before you map them.</p></li></ul></nav>
   </main>
-  <footer class="site-footer"><a class="brand" href="/">Whereday · isolated.tech</a><div class="footer-links"><a href="/blog/">Guides</a><a href="/compare/">Compare</a><a href="/docs/">Docs</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:cody.bontecou@gmail.com">Support</a></div></footer>
+  <footer class="site-footer"><a class="brand" href="/">Whereday · isolated.tech</a><div class="footer-links"><a href="/blog/">Guides</a><a href="/compare/">Compare</a><a href="/docs/">Docs</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:cody.bontecou@gmail.com">Support</a><a href="https://apps.apple.com/app/id6761960794">App Store</a><a href="https://play.google.com/store/apps/details?id=com.bontecou.whereday">Google Play</a></div></footer>
   
 <script id="shared-navigation-script" type="module" src="/assets/navigation.mjs?v=20261030"></script>
 </body>

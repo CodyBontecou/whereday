@@ -176,7 +176,7 @@ Reading the file, counting and making the downloads all happen in your browser. 
 
 Whereday records the countries you visit on your iPhone and exports this CSV. Viewing Country Days and adding manual stays are free.
 
-[Download free for iPhone](https://apps.apple.com/app/id6761960794)
+[Download free for iPhone](https://apps.apple.com/app/id6761960794) [Get it on Google Play](https://play.google.com/store/apps/details?id=com.bontecou.whereday)
 
 ## Read next
 
