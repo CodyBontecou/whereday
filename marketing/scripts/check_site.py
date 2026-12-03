@@ -213,6 +213,10 @@ def check():
             destination = resolve_local(url.path)
             if not destination:
                 page.errors.append(f"missing {kind} target: {target}")
+            elif destination in pages and destination.name != "404.html" and \
+                    BASE + url.path != page_url(destination):
+                # Pages answers /x.html, /dir and /page/ with a redirect; link the final URL.
+                page.errors.append(f"{kind} target redirects: {target} (use {page_url(destination).removeprefix(BASE)})")
             elif url.fragment and destination in pages and unquote(url.fragment) not in pages[destination].ids:
                 page.errors.append(f"missing fragment or ARIA target: {target}")
         errors.extend(f"{path.relative_to(PUBLIC)}: {error}" for error in page.errors)

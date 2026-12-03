@@ -82,7 +82,7 @@ BODIES["getting-started"] = """
 <li>Swipe up the day card to review where you went, how long you stayed, and how far you moved. Tap the small dial at the top right of the map to replay the day.</li>
 </ul>
 
-<div class="callout"><p><strong>Where is my data?</strong> On your iPhone only. See the <a href="/docs/privacy-data">Privacy &amp; your data</a> guide for the complete picture of storage, network requests, and deletion.</p></div>
+<div class="callout"><p><strong>Where is my data?</strong> On your iPhone only. See the <a href="/docs/privacy-data/">Privacy &amp; your data</a> guide for the complete picture of storage, network requests, and deletion.</p></div>
 
 <h2>Replay the intro</h2>
 <p>Settings → <em>Replay onboarding</em> shows the introduction again at any time.</p>
@@ -612,7 +612,7 @@ BODIES["privacy-data"] = """
 </ul>
 
 <h2>Backups are your job (by design)</h2>
-<p>Because nothing is synced to a cloud, there is no server copy to fall back on. Export regularly — supported Whereday JSON files can restore visit and point records, and Auto Export can do it for you every day. See <a href="/docs/export-import">Export &amp; import</a>.</p>
+<p>Because nothing is synced to a cloud, there is no server copy to fall back on. Export regularly — supported Whereday JSON files can restore visit and point records, and Auto Export can do it for you every day. See <a href="/docs/export-import/">Export &amp; import</a>.</p>
 
 <h2>Permissions Whereday requests</h2>
 <table>

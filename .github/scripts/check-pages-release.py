@@ -9,7 +9,7 @@ import time
 from http.client import HTTPException
 from urllib.error import HTTPError, URLError
 from urllib.parse import unquote, urlsplit
-from urllib.request import Request, urlopen
+from urllib.request import HTTPRedirectHandler, Request, build_opener, urlopen
 import xml.etree.ElementTree as ET
 
 
@@ -42,14 +42,49 @@ def local_page(root, url, origin):
     return target
 
 
-def fetch(url, accept='text/html'):
+# Never-published URLs that crawlers fetched (XML namespace URIs in GPX files).
+# marketing/worker.js redirects each to its closest page; keep the two in step.
+LEGACY_PATHS = ('/gpx/1.0', '/samples/synthetic-extension')
+
+
+def fetch(url, accept='text/html', final=False):
+    """GET url; with final=True a redirect of any kind fails, as for a sitemap URL."""
     request = Request(url, headers={'Accept': accept, 'User-Agent': 'Pages-release-verification/1.0'})
     with urlopen(request, timeout=30) as response:
         if response.status != 200:
             raise ValueError('Unexpected HTTP status: ' + url)
         if urlsplit(response.geturl()).netloc != urlsplit(url).netloc:
             raise ValueError('Unexpected cross-origin redirect: ' + url)
+        if final and response.geturl() != url:
+            raise ValueError(f'Sitemap URL redirects: {url} -> {response.geturl()}')
         return response.headers, response.read()
+
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+
+def redirect(url):
+    """Return the status and Location of url's own response, without following it."""
+    request = Request(url, method='HEAD', headers={'User-Agent': 'Pages-release-verification/1.0'})
+    try:
+        with build_opener(NoRedirect).open(request, timeout=30) as response:
+            return response.status, response.headers.get('Location')
+    except HTTPError as error:
+        return error.code, error.headers.get('Location')
+
+
+def old_urls(url, old_origins):
+    """Old-host and .html, index.html or slash forms of a final sitemap URL."""
+    path = urlsplit(url).path
+    if path == '/':
+        paths = ['/', '/index.html']
+    elif path.endswith('/'):
+        paths = [path, path.rstrip('/'), path + 'index.html']
+    else:
+        paths = [path, path + '.html', path + '/']
+    return [origin + alias for origin in old_origins for alias in paths]
 
 
 def main():
@@ -59,6 +94,8 @@ def main():
     parser.add_argument('--private-tools', action='store_true')
     parser.add_argument('--canonical-origin', help='Production origin when checking a preview')
     parser.add_argument('--preview', action='store_true')
+    parser.add_argument('--old-origin', action='append', default=[],
+                        help='Retired host whose URLs must answer one 301 to the sitemap URL (repeatable)')
     parser.add_argument('--retry-seconds', type=float, default=0,
                         help='Keep re-running the whole check for up to this long while the live site '
                              'still differs (production aliases update a few seconds after a deploy)')
@@ -99,7 +136,7 @@ def verify(args):
 
     def check(url):
         page = local_page(args.site, url, canonical_origin)
-        headers, body = fetch(origin + url.removeprefix(canonical_origin))
+        headers, body = fetch(origin + url.removeprefix(canonical_origin), final=True)
         if headers.get_content_type() != 'text/html':
             raise ValueError('Expected HTML: ' + url)
         if not args.preview and re.search(r'\bnoindex\b', headers.get('X-Robots-Tag', ''), flags=re.I):
@@ -128,7 +165,19 @@ def verify(args):
                     raise ValueError('Missing private-file network boundary: ' + url)
                 if headers.get('Referrer-Policy') != 'no-referrer' or b'/assets/acquisition.js' in body:
                     raise ValueError('Private-file tool privacy drift: ' + url)
-    return f'Verified {len(urls)} canonical HTML pages, matching sitemap and {len(assets)} exact public assets over HTTPS.'
+    old_origins = [old.rstrip('/') for old in args.old_origin]
+    def moved(pair):
+        old, expected = pair
+        status, location = redirect(old)
+        if status != 301 or location not in expected:
+            raise ValueError(f'Old URL {old} answered {status} {location or ""}, expected one 301 to a sitemap URL')
+    pairs = [(old, {url}) for url in urls for old in old_urls(url, old_origins)]
+    if old_origins:
+        pairs += [(base + path, set(urls)) for base in [origin, *old_origins] for path in LEGACY_PATHS]
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        list(pool.map(moved, pairs))
+    summary = f'Verified {len(urls)} canonical HTML pages, matching sitemap and {len(assets)} exact public assets over HTTPS.'
+    return summary + (f' {len(pairs)} old URLs answer one 301 to a sitemap URL.' if pairs else '')
 
 
 if __name__ == '__main__':
