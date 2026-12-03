@@ -1,6 +1,37 @@
 // The site builder replaces this token with the public-page Markdown manifest.
 const pages = __PAGE_MARKDOWN__;
 
+// URLs crawlers found that never were pages, mapped to the closest current page.
+// Both are XML namespace URIs, so they stay in exported and sample files.
+const legacyRedirects = {
+  // The app's GPX extension namespace, https://isome.isolated.tech/gpx/1.0.
+  '/gpx': '/blog/record-iphone-route-gpx/',
+  '/gpx/1.0': '/blog/record-iphone-route-gpx/',
+  // The invented extension namespace in the synthetic GPX samples and tool demos.
+  '/samples/synthetic-extension': '/blog/what-is-a-gpx-file/',
+};
+
+function withoutSuffix(pathname) {
+  return pathname.replace(/(?:\/index)?\.html$/, '').replace(/\/+$/, '');
+}
+
+function legacyTarget(pathname) {
+  const base = withoutSuffix(pathname);
+  return Object.hasOwn(legacyRedirects, base) ? legacyRedirects[base] : null;
+}
+
+// The final URL for a path, so old-host redirects need only one hop: a legacy
+// target, or the published page that a .html, index.html or slash variant names.
+function finalPath(pathname) {
+  const legacy = legacyTarget(pathname);
+  if (legacy) return legacy;
+  const base = withoutSuffix(pathname);
+  for (const candidate of [pathname, base, `${base}/`]) {
+    if (Object.hasOwn(pages, candidate)) return candidate;
+  }
+  return pathname;
+}
+
 async function acquisition(request, env) {
   const headers = { 'Cache-Control': 'no-store' };
   const reply = (message, status) => new Response(message, { status, headers });
@@ -64,6 +95,12 @@ export default {
       url.protocol = 'https:';
       url.hostname = 'whereday.com';
       url.port = '';
+      url.pathname = finalPath(url.pathname);
+      return Response.redirect(url.toString(), 301);
+    }
+    const legacy = legacyTarget(url.pathname);
+    if (legacy) {
+      url.pathname = legacy;
       return Response.redirect(url.toString(), 301);
     }
     if (url.pathname === '/api/v1/acquisition') return acquisition(request, env);

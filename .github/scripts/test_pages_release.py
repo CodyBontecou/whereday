@@ -44,6 +44,34 @@ class ReleaseBoundaryTests(unittest.TestCase):
 
                 response.read.assert_not_called()
 
+    def test_sitemap_url_fails_on_a_same_origin_redirect(self):
+        url = 'https://site.test/about/'
+        with patch.object(release, 'urlopen') as open_url:
+            response = MagicMock()
+            response.status = 200
+            response.geturl.return_value = 'https://site.test/about'
+            open_url.return_value.__enter__.return_value = response
+            release.fetch(url)
+            with self.assertRaisesRegex(ValueError, 'Sitemap URL redirects'):
+                release.fetch(url, final=True)
+
+    def test_old_urls_cover_hosts_and_pages_aliases(self):
+        old = ['https://old.test']
+        self.assertEqual(release.old_urls('https://site.test/', old),
+                         ['https://old.test/', 'https://old.test/index.html'])
+        self.assertEqual(release.old_urls('https://site.test/blog/', old),
+                         ['https://old.test/blog/', 'https://old.test/blog', 'https://old.test/blog/index.html'])
+        self.assertEqual(release.old_urls('https://site.test/about', old),
+                         ['https://old.test/about', 'https://old.test/about.html', 'https://old.test/about/'])
+
+    def test_redirect_reports_the_first_hop_only(self):
+        error = release.HTTPError('https://old.test/a', 301, 'Moved', {'Location': 'https://site.test/a'}, None)
+        with patch.object(release, 'build_opener') as opener:
+            opener.return_value.open.side_effect = error
+            self.assertEqual(release.redirect('https://old.test/a'), (301, 'https://site.test/a'))
+            request = opener.return_value.open.call_args.args[0]
+            self.assertEqual(request.get_method(), 'HEAD')
+
     def test_only_managed_beacon_is_ignored(self):
         beacon = '<script defer src="https://static.cloudflareinsights.com/beacon.min.js/test"></script>'
         self.assertEqual(release.normalize_html('<main>Body</main>' + beacon), '<main>Body</main>')

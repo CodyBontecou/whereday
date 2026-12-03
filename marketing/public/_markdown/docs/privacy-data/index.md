@@ -47,7 +47,7 @@ The photo feature reads your library on-device to match pictures to places. Phot
 
 ## Backups are your job (by design)
 
-Because nothing is synced to a cloud, there is no server copy to fall back on. Export regularly — supported Whereday JSON files can restore visit and point records, and Auto Export can do it for you every day. See [Export & import](https://whereday.com/docs/export-import).
+Because nothing is synced to a cloud, there is no server copy to fall back on. Export regularly — supported Whereday JSON files can restore visit and point records, and Auto Export can do it for you every day. See [Export & import](https://whereday.com/docs/export-import/).
 
 ## Permissions Whereday requests
 

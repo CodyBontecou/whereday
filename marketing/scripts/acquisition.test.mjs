@@ -4,7 +4,12 @@ import { test } from 'node:test';
 import vm from 'node:vm';
 
 const source = (await readFile(new URL('../worker.js', import.meta.url), 'utf8'))
-  .replace('__PAGE_MARKDOWN__', JSON.stringify({ '/': '/_markdown/index.md', '/blog/': '/_markdown/blog/index.md' }));
+  .replace('__PAGE_MARKDOWN__', JSON.stringify({
+    '/': '/_markdown/index.md', '/blog/': '/_markdown/blog/index.md', '/about': '/_markdown/about.md',
+    '/docs/export-import/': '/_markdown/docs/export-import/index.md',
+    '/blog/record-iphone-route-gpx/': '/_markdown/blog/record-iphone-route-gpx/index.md',
+    '/blog/what-is-a-gpx-file/': '/_markdown/blog/what-is-a-gpx-file/index.md',
+  }));
 const worker = (await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`)).default;
 const client = await readFile(new URL('../public/assets/acquisition.js', import.meta.url), 'utf8');
 const valid = { event: 'app_store_clicked', page: '/', placement: 'inline', source: 'search' };
@@ -95,6 +100,27 @@ test('legacy and www links redirect to Whereday without losing paths or queries'
     const response = await worker.fetch(new Request(`https://${host}/docs/export-import/?format=gpx&x=%2F`), {});
     assert.equal(response.status, 301);
     assert.equal(response.headers.get('Location'), 'https://whereday.com/docs/export-import/?format=gpx&x=%2F');
+  }
+});
+
+test('legacy hosts redirect in one hop to the final page URL, not a Pages redirect', async () => {
+  for (const [path, final] of [['/about.html', '/about'], ['/about/', '/about'], ['/index.html', '/'],
+    ['/blog', '/blog/'], ['/blog/index.html', '/blog/'], ['/docs/export-import', '/docs/export-import/'],
+    ['/docs/export-import/index.html', '/docs/export-import/'], ['/unknown/', '/unknown/']]) {
+    const response = await worker.fetch(new Request(`https://isome.isolated.tech${path}?q=1`), {});
+    assert.equal(response.status, 301, path);
+    assert.equal(response.headers.get('Location'), `https://whereday.com${final}?q=1`, path);
+  }
+});
+
+test('XML namespace URLs crawled as pages redirect to their closest guide on every host', async () => {
+  for (const [path, final] of [['/gpx/1.0', '/blog/record-iphone-route-gpx/'], ['/gpx/1.0/', '/blog/record-iphone-route-gpx/'],
+    ['/gpx/', '/blog/record-iphone-route-gpx/'], ['/samples/synthetic-extension', '/blog/what-is-a-gpx-file/']]) {
+    for (const host of ['isome.isolated.tech', 'www.whereday.com', 'whereday.com']) {
+      const response = await worker.fetch(new Request(`https://${host}${path}`), {});
+      assert.equal(response.status, 301, host + path);
+      assert.equal(response.headers.get('Location'), `https://whereday.com${final}`, host + path);
+    }
   }
 });
 

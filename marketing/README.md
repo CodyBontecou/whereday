@@ -206,6 +206,30 @@ deployment. If the optional IndexNow CLI is installed, the script then submits
 recent sitemap entries. IndexNow does not replace Google Search Console or
 guarantee indexing.
 
+## Old URLs and redirects
+
+`worker.js` answers `isome.isolated.tech` and `www.whereday.com` with one 301 to
+the same path on `https://whereday.com`, already in its final form: `.html`,
+`index.html` and slash variants of a published page go straight to the sitemap
+URL instead of through a second Pages redirect. Its `legacyRedirects` map sends
+URLs that crawlers fetched but that never were pages (the `/gpx/1.0` GPX
+extension namespace in app exports and `/samples/synthetic-extension`) to the
+closest guide; keep it in step with `LEGACY_PATHS` in
+`.github/scripts/check-pages-release.py`. Internal links must use the final
+URL: the site checker rejects a link that Pages would redirect.
+
+`scripts/redirects.test.mjs` checks the built handler against the built sitemap.
+After a deploy, the website workflow checks the live site; to run it by hand:
+
+```sh
+python3 .github/scripts/check-pages-release.py --site marketing/public \
+  --base-url https://whereday.com --private-tools \
+  --old-origin https://isome.isolated.tech --old-origin https://www.whereday.com
+```
+
+It fails if a sitemap URL redirects, returns non-200 or is not self-canonical,
+or if an old URL needs more than one 301 to reach its sitemap URL.
+
 ## Acquisition measurement
 
 Search Console ownership is verified. On October 30, the existing Google account's

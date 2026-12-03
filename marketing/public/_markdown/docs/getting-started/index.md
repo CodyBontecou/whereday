@@ -42,7 +42,7 @@ You land on the Map: a map of today with your route, your visits, and a day card
 - Stop tracking from the recording bar, the Live Activity's Stop button, Siri, or automatically with the auto-stop timer.
 - Swipe up the day card to review where you went, how long you stayed, and how far you moved. Tap the small dial at the top right of the map to replay the day.
 
-Where is my data? On your iPhone only. See the [Privacy & your data](https://whereday.com/docs/privacy-data) guide for the complete picture of storage, network requests, and deletion.
+Where is my data? On your iPhone only. See the [Privacy & your data](https://whereday.com/docs/privacy-data/) guide for the complete picture of storage, network requests, and deletion.
 
 ## Replay the intro
 
