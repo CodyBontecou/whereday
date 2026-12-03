@@ -251,6 +251,14 @@ What s.22 of the Act says, how to check the official calculator, and how to rebu
 
 [Check your counts](https://whereday.com/blog/australian-citizenship-residence-requirement/)
 
+Citizenship guide
+
+### [NZ citizenship: count 1,350 days and 240 a year](https://whereday.com/blog/new-zealand-citizenship-presence-requirement/)
+
+The two presence tests, what govt.nz leaves undefined, and how to rebuild your dates.
+
+[Count your days](https://whereday.com/blog/new-zealand-citizenship-presence-requirement/)
+
 Tax residency guide
 
 ### [The 183-day rule: what counts as a day](https://whereday.com/blog/183-day-rule/)

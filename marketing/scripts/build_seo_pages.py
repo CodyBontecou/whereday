@@ -340,6 +340,17 @@ PAGES.append({
 })
 
 PAGES.append({
+    "path": "/blog/new-zealand-citizenship-presence-requirement/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "NZ citizenship days",
+    "type": "BlogPosting",
+    "title": "NZ Citizenship Presence: Count 1,350 Days and 240 a Year — Whereday",
+    "headline": "NZ citizenship presence requirement: count 1,350 days and 240 a year",
+    "description": "The 1,350-day and 240-days-a-year presence tests for NZ citizenship, what govt.nz leaves undefined, how to rebuild your dates, and an invented example worked two ways.",
+    "lede": "The two day counts and their plain-English equivalents from govt.nz, the travel-day and 12-month questions the official pages do not answer, and a practical way to rebuild your dates.",
+    "published": "2026-12-03", "modified": "2026-12-03",
+    "source": "new-zealand-citizenship-presence-requirement.html",
+})
+
+PAGES.append({
     "path": "/blog/life360-location-history/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Life360 history",
     "type": "BlogPosting",
     "title": "Life360 Location History: How Far Back It Goes — Whereday",
@@ -659,18 +670,21 @@ RELATED = {
      ('/blog/view-location-history-iphone/', 'Find any iPhone location history',
       'Check Apple Maps, Google Timeline and Whereday, and choose the right download.')],
  '/blog/canadian-citizenship-physical-presence/': [
-     ('/blog/irish-citizenship-reckonable-residence/', 'Applying for Irish citizenship?', 'Count 1,826 days and the 70-day limit.')],
+     ('/blog/irish-citizenship-reckonable-residence/', 'Applying for Irish citizenship?', 'Count 1,826 days and the 70-day limit.'),
+     ('/blog/new-zealand-citizenship-presence-requirement/', 'Applying in New Zealand instead?', 'Count 1,350 days and 240 a year.')],
  '/blog/australian-citizenship-residence-requirement/': [
      ('/blog/canadian-citizenship-physical-presence/', 'Applying in Canada instead?', 'Count 1,095 days and list your absences.'),
      ('/blog/irish-citizenship-reckonable-residence/', 'Applying in Ireland instead?', 'Count 1,826 days and the 70-day limit.'),
      ('/tools/country-days-calculator/', 'Count days outside Australia', 'Check 365-day and 1,461-day rolling windows.'),
-     ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.')],
+     ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.'),
+     ('/blog/new-zealand-citizenship-presence-requirement/', 'Applying in New Zealand instead?', 'Count 1,350 days and 240 a year.')],
  '/blog/irish-citizenship-reckonable-residence/': [
      ('/tools/country-days-calculator/', 'Count days in other countries', 'Check rolling windows and calendar-year totals.'),
      ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.'),
      ('/blog/find-your-travel-history/', 'Find the dates for your trips', 'Check past trips against official and personal records.'),
      ('/blog/canadian-citizenship-physical-presence/', 'Applying in Canada instead?', 'Count 1,095 days and list your absences.'),
-     ('/tools/uk-ilr-absence-calculator/', 'Applying in the UK instead?', 'Check ILR absences and the British citizenship limits.')],
+     ('/tools/uk-ilr-absence-calculator/', 'Applying in the UK instead?', 'Check ILR absences and the British citizenship limits.'),
+     ('/blog/new-zealand-citizenship-presence-requirement/', 'Applying in New Zealand instead?', 'Count 1,350 days and 240 a year.')],
  '/blog/183-day-rule/': [
      ('/blog/irish-citizenship-reckonable-residence/', 'Applying for Irish citizenship?', 'Count 1,826 days and the 70-day limit.'),
      ('/blog/canadian-citizenship-physical-presence/', 'Applying for Canadian citizenship?', 'Count 1,095 days and list your absences.'),
@@ -702,14 +716,16 @@ RELATED = {
      ('/blog/find-your-travel-history/', 'Find the dates for your trips',
       'Get your I-94 travel history and check it against other records.'),
      ('/blog/track-days-in-country-iphone/', 'Record the dates automatically',
-      'See how Whereday records country days instead of rebuilding them later.')],
+      'See how Whereday records country days instead of rebuilding them later.'),
+     ('/blog/new-zealand-citizenship-presence-requirement/', 'Applying in New Zealand instead?', 'Count 1,350 days and 240 a year.')],
  '/tools/uk-ilr-absence-calculator/': [
      ('/blog/irish-citizenship-reckonable-residence/', 'Applying in Ireland instead?', 'Count 1,826 days and the 70-day limit.'),
      ('/tools/statutory-residence-test-calculator/', 'Counting for UK tax instead?', 'Count UK midnight days by tax year: a different rule from absences.'),
      ('/tools/country-days-calculator/', 'Count days in other countries', 'Check Schengen 90/180, any rolling window and calendar-year totals.'),
      ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.'),
      ('/blog/find-your-travel-history/', 'Find the dates for your trips', 'Check past trips against official and personal records.'),
-     ('/blog/183-day-rule/', 'Which 183-day rule do you mean?', 'What counts as a day under the US, UK and treaty tests.')],
+     ('/blog/183-day-rule/', 'Which 183-day rule do you mean?', 'What counts as a day under the US, UK and treaty tests.'),
+     ('/blog/new-zealand-citizenship-presence-requirement/', 'Applying in New Zealand instead?', 'Count 1,350 days and 240 a year.')],
  '/tools/statutory-residence-test-calculator/': [
      ('/tools/uk-ilr-absence-calculator/', 'Counting for UK immigration instead?',
       'Check 180 days in any 12 months for ILR and the 450 and 90-day citizenship limits.'),

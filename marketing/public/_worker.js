@@ -24,6 +24,7 @@ const pages = {
   "/blog/irish-citizenship-reckonable-residence/": "/_markdown/blog/irish-citizenship-reckonable-residence/index.md",
   "/blog/life360-location-history/": "/_markdown/blog/life360-location-history/index.md",
   "/blog/missing-location-history-iphone/": "/_markdown/blog/missing-location-history-iphone/index.md",
+  "/blog/new-zealand-citizenship-presence-requirement/": "/_markdown/blog/new-zealand-citizenship-presence-requirement/index.md",
   "/blog/private-location-journal-iphone/": "/_markdown/blog/private-location-journal-iphone/index.md",
   "/blog/record-iphone-route-gpx/": "/_markdown/blog/record-iphone-route-gpx/index.md",
   "/blog/significant-locations-iphone/": "/_markdown/blog/significant-locations-iphone/index.md",
