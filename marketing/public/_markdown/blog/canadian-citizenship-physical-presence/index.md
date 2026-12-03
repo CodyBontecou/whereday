@@ -125,4 +125,8 @@ Count 1,350 days and 240 a year.
 
 The 730-day residency obligation.
 
+- [Keeping PR status? Count your 730 days](https://whereday.com/tools/pr-residency-obligation-calculator/)
+
+Check days in Canada and how long you can still be away.
+
 Source: https://whereday.com/blog/canadian-citizenship-physical-presence/
