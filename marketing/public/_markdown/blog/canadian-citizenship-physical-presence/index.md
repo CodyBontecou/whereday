@@ -85,7 +85,7 @@ This uses one convention for travel days and ignores special cases. The official
 
 Whereday records which countries you are in on your iPhone and shows the dates behind each total. Its Country Days export lists country codes and local dates, not departure and return pairs, so you still read your trips from those dates. Whereday’s record starts when you install it and knows nothing about earlier years. For those, use the CBSA report or an imported Google Timeline, if you have one. IRCC has its own rules about what to submit; Whereday’s record is for your own checking.
 
-Counting for another country? See the [US physical presence calculator](https://whereday.com/tools/naturalization-physical-presence-calculator/) or the [UK absence calculator](https://whereday.com/tools/uk-ilr-absence-calculator/).
+Counting for another country? See the [US physical presence calculator](https://whereday.com/tools/naturalization-physical-presence-calculator/) or the [UK absence calculator](https://whereday.com/tools/uk-ilr-absence-calculator/). See also the [Australian citizenship residence guide](https://whereday.com/blog/australian-citizenship-residence-requirement/).
 
 ## FAQ
 

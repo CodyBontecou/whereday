@@ -243,6 +243,14 @@ What is reckonable residence, how the final-year absence limit works, and how to
 
 [Count your days](https://whereday.com/blog/irish-citizenship-reckonable-residence/)
 
+Citizenship guide
+
+### [Australian citizenship: the 4-year, 12-month and 90-day counts](https://whereday.com/blog/australian-citizenship-residence-requirement/)
+
+What s.22 of the Act says, how to check the official calculator, and how to rebuild your list of trips.
+
+[Check your counts](https://whereday.com/blog/australian-citizenship-residence-requirement/)
+
 Tax residency guide
 
 ### [The 183-day rule: what counts as a day](https://whereday.com/blog/183-day-rule/)

@@ -329,6 +329,17 @@ PAGES.append({
 })
 
 PAGES.append({
+    "path": "/blog/australian-citizenship-residence-requirement/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Australian citizenship days",
+    "type": "BlogPosting",
+    "title": "Australian citizenship residence requirement: counting the 4 years and 90 days — Whereday",
+    "headline": "Australian citizenship residence requirement: counting the 4 years, 12 months and 90 days",
+    "description": "The three counts in s.22 of the Citizenship Act, how to check them against the official Residence Calculator, and how to rebuild your trip list, with an invented example.",
+    "lede": "The 4-year, 12-month and 90-day counts tied to s.22 of the Act, then a practical way to rebuild your trips and an invented example worked through under two day conventions.",
+    "published": "2026-12-02", "modified": "2026-12-02",
+    "source": "australian-citizenship-residence-requirement.html",
+})
+
+PAGES.append({
     "path": "/blog/life360-location-history/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Life360 history",
     "type": "BlogPosting",
     "title": "Life360 Location History: How Far Back It Goes — Whereday",
@@ -649,6 +660,11 @@ RELATED = {
       'Check Apple Maps, Google Timeline and Whereday, and choose the right download.')],
  '/blog/canadian-citizenship-physical-presence/': [
      ('/blog/irish-citizenship-reckonable-residence/', 'Applying for Irish citizenship?', 'Count 1,826 days and the 70-day limit.')],
+ '/blog/australian-citizenship-residence-requirement/': [
+     ('/blog/canadian-citizenship-physical-presence/', 'Applying in Canada instead?', 'Count 1,095 days and list your absences.'),
+     ('/blog/irish-citizenship-reckonable-residence/', 'Applying in Ireland instead?', 'Count 1,826 days and the 70-day limit.'),
+     ('/tools/country-days-calculator/', 'Count days outside Australia', 'Check 365-day and 1,461-day rolling windows.'),
+     ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.')],
  '/blog/irish-citizenship-reckonable-residence/': [
      ('/tools/country-days-calculator/', 'Count days in other countries', 'Check rolling windows and calendar-year totals.'),
      ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.'),
