@@ -235,6 +235,14 @@ What counts toward physical presence, how travel days are treated, and how to re
 
 [Build your list](https://whereday.com/blog/canadian-citizenship-physical-presence/)
 
+Permanent residence guide
+
+### [Canada PR residency obligation: count 730 days in 5 years](https://whereday.com/blog/canada-pr-residency-obligation/)
+
+Which 5-year window applies, what counts as a day, and how many days you can still spend abroad, with an invented example.
+
+[Count your days](https://whereday.com/blog/canada-pr-residency-obligation/)
+
 Citizenship guide
 
 ### [Irish citizenship: count 1,826 days and the 70-day limit](https://whereday.com/blog/irish-citizenship-reckonable-residence/)

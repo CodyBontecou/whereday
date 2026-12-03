@@ -318,6 +318,17 @@ PAGES.append({
 })
 
 PAGES.append({
+    "path": "/blog/canada-pr-residency-obligation/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Canada PR residency days",
+    "type": "BlogPosting",
+    "title": "Canada PR Residency Obligation: Count 730 Days in 5 Years — Whereday",
+    "headline": "Canada PR residency obligation: counting 730 days in 5 years",
+    "description": "How the 730-day PR residency obligation works, which 5-year window applies, what counts as a day, and how to see how many days you can still spend abroad.",
+    "lede": "The rule tied to IRPA s.28 and the IRCC manual, the two different 5-year windows, and an invented example worked through. This is about keeping PR status, not citizenship.",
+    "published": "2026-12-03", "modified": "2026-12-03",
+    "source": "canada-pr-residency-obligation.html",
+})
+
+PAGES.append({
     "path": "/blog/irish-citizenship-reckonable-residence/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Irish citizenship days",
     "type": "BlogPosting",
     "title": "Irish Citizenship: Count 1,826 Days and the 70-Day Rule — Whereday",
@@ -621,7 +632,8 @@ RELATED = {
      ('/tools/country-days-calculator/', 'Count the days',
       'Count days per country from a Country Days CSV.'),
      ('/blog/track-days-in-country-iphone/', 'Record the dates automatically',
-      'See how Whereday records country days and adds a missing stay.')],
+      'See how Whereday records country days and adds a missing stay.'),
+     ('/blog/canada-pr-residency-obligation/', 'The Canadian equivalent', 'Count 730 days in 5 years to keep Canadian PR status.')],
  '/blog/find-your-travel-history/': [
      ('/tools/naturalization-physical-presence-calculator/', 'Counting for US citizenship?',
       'Turn a checked trip list into physical presence and continuous residence counts.'),
@@ -669,9 +681,16 @@ RELATED = {
       'See the two Apple features that do remember places, and why neither exports.'),
      ('/blog/view-location-history-iphone/', 'Find any iPhone location history',
       'Check Apple Maps, Google Timeline and Whereday, and choose the right download.')],
+ '/blog/canada-pr-residency-obligation/': [
+     ('/blog/canadian-citizenship-physical-presence/', 'Applying for citizenship?', 'Count 1,095 days and list your absences.'),
+     ('/tools/country-days-calculator/', 'Count days from a CSV', 'Check rolling windows and calendar-year totals.'),
+     ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.'),
+     ('/blog/find-your-travel-history/', 'Find the dates for your trips', 'Check past trips against official and personal records.'),
+     ('/blog/183-day-rule/', 'Which 183-day rule do you mean?', 'Tax residence is a separate test.')],
  '/blog/canadian-citizenship-physical-presence/': [
      ('/blog/irish-citizenship-reckonable-residence/', 'Applying for Irish citizenship?', 'Count 1,826 days and the 70-day limit.'),
-     ('/blog/new-zealand-citizenship-presence-requirement/', 'Applying in New Zealand instead?', 'Count 1,350 days and 240 a year.')],
+     ('/blog/new-zealand-citizenship-presence-requirement/', 'Applying in New Zealand instead?', 'Count 1,350 days and 240 a year.'),
+     ('/blog/canada-pr-residency-obligation/', 'Keeping PR status?', 'The 730-day residency obligation.')],
  '/blog/australian-citizenship-residence-requirement/': [
      ('/blog/canadian-citizenship-physical-presence/', 'Applying in Canada instead?', 'Count 1,095 days and list your absences.'),
      ('/blog/irish-citizenship-reckonable-residence/', 'Applying in Ireland instead?', 'Count 1,826 days and the 70-day limit.'),

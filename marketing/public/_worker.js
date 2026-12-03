@@ -6,6 +6,7 @@ const pages = {
   "/blog/apple-watch-location-history/": "/_markdown/blog/apple-watch-location-history/index.md",
   "/blog/australian-citizenship-residence-requirement/": "/_markdown/blog/australian-citizenship-residence-requirement/index.md",
   "/blog/back-up-iphone-location-history/": "/_markdown/blog/back-up-iphone-location-history/index.md",
+  "/blog/canada-pr-residency-obligation/": "/_markdown/blog/canada-pr-residency-obligation/index.md",
   "/blog/canadian-citizenship-physical-presence/": "/_markdown/blog/canadian-citizenship-physical-presence/index.md",
   "/blog/check-gpx-file/": "/_markdown/blog/check-gpx-file/index.md",
   "/blog/find-my-location-history/": "/_markdown/blog/find-my-location-history/index.md",
