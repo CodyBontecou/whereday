@@ -93,6 +93,12 @@ List your trips abroad and check 913 days of physical presence on the 5-year pat
 
 Not a citizenship question? [Check the IRS tax test](https://whereday.com/tools/substantial-presence-test-calculator/).
 
+## [Canada PR residency obligation calculator](https://whereday.com/tools/pr-residency-obligation-calculator/)
+
+Check the 730 days in 5 years for Canadian permanent residents from trips you type or a Country Days CSV. See your days in Canada, whether you meet it, the latest date to be back if you are under 5 years, and how long you can still be away if you are over. This is a count, not legal advice. Your dates stay in your browser.
+
+Counting for citizenship instead? [Read the 1,095-day guide](https://whereday.com/blog/canadian-citizenship-physical-presence/).
+
 ## [GPX viewer and file inspector](https://whereday.com/tools/gpx-viewer/)
 
 Plot tracks and routes, check timestamps and invalid coordinates, and save CSV or GeoJSON with documented field limits. Your chosen file stays in your browser.

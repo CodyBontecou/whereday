@@ -207,4 +207,8 @@ What counts as a day under the US, UK and treaty tests.
 
 Count 1,350 days and 240 a year.
 
+- [Keeping Canadian PR status?](https://whereday.com/tools/pr-residency-obligation-calculator/)
+
+Count 730 days in 5 years.
+
 Source: https://whereday.com/tools/uk-ilr-absence-calculator/

@@ -67,6 +67,7 @@ const pages = {
   "/tools/kmz-to-gpx/": "/_markdown/tools/kmz-to-gpx/index.md",
   "/tools/merge-gpx/": "/_markdown/tools/merge-gpx/index.md",
   "/tools/naturalization-physical-presence-calculator/": "/_markdown/tools/naturalization-physical-presence-calculator/index.md",
+  "/tools/pr-residency-obligation-calculator/": "/_markdown/tools/pr-residency-obligation-calculator/index.md",
   "/tools/statutory-residence-test-calculator/": "/_markdown/tools/statutory-residence-test-calculator/index.md",
   "/tools/substantial-presence-test-calculator/": "/_markdown/tools/substantial-presence-test-calculator/index.md",
   "/tools/uk-ilr-absence-calculator/": "/_markdown/tools/uk-ilr-absence-calculator/index.md",

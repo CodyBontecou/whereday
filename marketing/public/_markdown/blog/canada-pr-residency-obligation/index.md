@@ -92,7 +92,7 @@ This is a summary, not legal advice. If you may be short, talk to a licensed imm
 - Airline emails and booking confirmations. Search for “boarding pass”, “e-ticket” and “itinerary”. A booking shows a plan, not that you travelled, so confirm it against another source.
 - A day-by-day location record on your phone. Whereday records which country you were in each day on your iPhone; see [how it counts days](https://whereday.com/blog/track-days-in-country-iphone/).
 
-Put the trips in one table and check that every departure has a return. See [how to find your travel history](https://whereday.com/blog/find-your-travel-history/) for more sources. To total days from a CSV, use the [country days calculator](https://whereday.com/tools/country-days-calculator/).
+Put the trips in one table and check that every departure has a return. See [how to find your travel history](https://whereday.com/blog/find-your-travel-history/) for more sources. Then enter them, or a Whereday Country Days CSV, in the [Canada PR residency obligation calculator](https://whereday.com/tools/pr-residency-obligation-calculator/). It works out your days in Canada for the right window, the shortfall or margin, and how long you can still be away.
 
 ## Worked example (invented data)
 
@@ -115,7 +115,7 @@ This assumes none of the days abroad fall under the exceptions above and ignores
 
 ## Keep a running count with Whereday
 
-Whereday logs which country you’re in each day on your iPhone, so your 730-day count is ready when you renew your PR card. The official record is the CBSA’s and IRCC’s. Whereday does not submit anything to IRCC and does not replace the official record. It is your own day-by-day log to check against. Its record starts when you install it, so earlier years still need the sources above.
+Whereday logs which country you’re in each day on your iPhone, so your 730-day count is ready when you renew your PR card. The official record is the CBSA’s and IRCC’s. Whereday does not submit anything to IRCC and does not replace the official record. It is your own day-by-day log to check against. Export Country Days as CSV and load it into the [PR residency obligation calculator](https://whereday.com/tools/pr-residency-obligation-calculator/). Its record starts when you install it, so earlier years still need the sources above.
 
 ## FAQ
 
@@ -146,6 +146,10 @@ Whereday logs which country you’re in each day on your iPhone, so your 730-day
 [Download free for iPhone](https://apps.apple.com/app/id6761960794)
 
 ## Read next
+
+- [Count your 730 days](https://whereday.com/tools/pr-residency-obligation-calculator/)
+
+Enter your trips or a Country Days CSV and see how long you can still be away.
 
 - [Applying for citizenship?](https://whereday.com/blog/canadian-citizenship-physical-presence/)
 
