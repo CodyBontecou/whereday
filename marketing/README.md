@@ -17,6 +17,13 @@ pages from the homepage through reader links. Canonical, schema, alternate,
 404-only and nofollow links do not satisfy that navigation check. Python 3.9+ is sufficient;
 no package installation is needed. A repeated build produces the same output.
 
+Canonical URLs: every HTML page declares exactly one self-referencing canonical on
+`https://whereday.com` (`/` and `/section/` for directory pages, `/about` for flat
+pages), and the sitemap lists only those URLs; `check_site.py` fails the build otherwise.
+Cloudflare redirects `http`, `www`, `isome.isolated.tech`, `.html`, `index.html` and the
+other trailing-slash form to that URL. `worker.js` sends a canonical `Link` header for
+Markdown copies (`/_markdown/*.md` and `Accept: text/markdown`) pointing at the HTML page.
+
 The homepage, blog hub, and original private-journal article remain directly
 editable HTML. The hub's `Blog.blogPost` list is synchronized from published
 blog pages by `scripts/blog_inventory.py`; keep its visible guide links current.
