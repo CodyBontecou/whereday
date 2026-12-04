@@ -131,6 +131,9 @@ struct RouteMovement: Equatable, Identifiable {
     let arrival: Date
     /// The path points recorded during the trip; nil when none were.
     let pointRange: ClosedRange<Int>?
+    /// The points its full route is drawn through: those recorded during the trip, widened to reach its stops
+    /// (see `MovementArcPlanner.routeRange`), so the route runs into and out of them. Nil with fewer than two points.
+    let routeRange: ClosedRange<Int>?
     /// The recorded distance, or the straight line when too few points were recorded.
     let distanceMeters: Double
 
@@ -159,7 +162,8 @@ enum MovementArcPlanner {
         var movements: [RouteMovement] = []
 
         func append(originKey: String?, from origin: CLLocationCoordinate2D, destinationKey: String?,
-                    to destination: CLLocationCoordinate2D, departure: Date, arrival: Date) {
+                    to destination: CLLocationCoordinate2D, departure: Date, arrival: Date,
+                    originStop: MovementStop? = nil, destinationStop: MovementStop? = nil) {
             guard arrival >= departure else { return }
             let range = pointRange(in: points, from: departure, to: arrival)
             let straight = distance(origin, destination)
@@ -170,6 +174,9 @@ enum MovementArcPlanner {
                 originLatitude: origin.latitude, originLongitude: origin.longitude,
                 destinationLatitude: destination.latitude, destinationLongitude: destination.longitude,
                 departure: departure, arrival: arrival, pointRange: range,
+                routeRange: routeRange(in: points, from: departure, to: arrival,
+                                       origin: originStop.map { ($0.coordinate, $0.arrival) },
+                                       destination: destinationStop.map { ($0.coordinate, $0.departure ?? now) }),
                 distanceMeters: max(recorded, straight)
             ))
         }
@@ -185,20 +192,21 @@ enum MovementArcPlanner {
 
         if let first = points.first, first.timestamp < firstStop.arrival {
             append(originKey: nil, from: first.coordinate, destinationKey: firstStop.key, to: firstStop.coordinate,
-                   departure: first.timestamp, arrival: firstStop.arrival)
+                   departure: first.timestamp, arrival: firstStop.arrival, destinationStop: firstStop)
         }
 
         for (origin, destination) in zip(stops, stops.dropFirst()) {
             // A stay without a departure that another follows ended when the next began.
             let departure = min(origin.departure ?? destination.arrival, destination.arrival)
             append(originKey: origin.key, from: origin.coordinate, destinationKey: destination.key,
-                   to: destination.coordinate, departure: departure, arrival: destination.arrival)
+                   to: destination.coordinate, departure: departure, arrival: destination.arrival,
+                   originStop: origin, destinationStop: destination)
         }
 
         if let lastStop = stops.last, let departure = lastStop.departure, departure <= now,
            let last = points.last, last.timestamp > departure {
             append(originKey: lastStop.key, from: lastStop.coordinate, destinationKey: nil, to: last.coordinate,
-                   departure: departure, arrival: last.timestamp)
+                   departure: departure, arrival: last.timestamp, originStop: lastStop)
         }
         return movements
     }
@@ -209,6 +217,41 @@ enum MovementArcPlanner {
         let upper = firstIndex(in: points) { $0.timestamp > end } - 1
         guard lower <= upper, lower < points.count, upper >= 0 else { return nil }
         return lower...upper
+    }
+
+    /// A route counts as having reached a stop within this distance of it.
+    static let stopReachMeters: Double = 150
+
+    /// `pointRange` widened by one point on each side (clamped), which also spans a trip with no points of its own
+    /// when there are points before and after it. A stop's recorded arrival or departure can be off from the GPS,
+    /// so with a stop given the range keeps going back (to `origin`) or on (to `destination`) until it reaches
+    /// within `stopReachMeters` of it, but never into the time before that stop began or after it ended.
+    static func routeRange(in points: [DayPathSample], from start: Date, to end: Date,
+                           origin: (coordinate: CLLocationCoordinate2D, since: Date)? = nil,
+                           destination: (coordinate: CLLocationCoordinate2D, until: Date)? = nil) -> ClosedRange<Int>? {
+        guard !points.isEmpty else { return nil }
+        var lower = max(firstIndex(in: points) { $0.timestamp >= start } - 1, 0)
+        var upper = min(firstIndex(in: points) { $0.timestamp > end }, points.count - 1)
+        if let origin {
+            while lower > 0, points[lower - 1].timestamp >= origin.since,
+                  distance(points[lower].coordinate, origin.coordinate) > stopReachMeters {
+                lower -= 1
+            }
+        }
+        if let destination {
+            while upper < points.count - 1, points[upper + 1].timestamp <= destination.until,
+                  distance(points[upper].coordinate, destination.coordinate) > stopReachMeters {
+                upper += 1
+            }
+        }
+        guard lower < upper else { return nil }
+        return lower...upper
+    }
+
+    /// Whether a drawn route piece covering points `startIndex...endIndex` runs along any of `ranges`.
+    /// A piece that only touches a range at one end point (the stay on the far side of a stop) does not.
+    static func pieceOverlaps(startIndex: Int, endIndex: Int, ranges: [ClosedRange<Int>]) -> Bool {
+        ranges.contains { startIndex < $0.upperBound && endIndex > $0.lowerBound }
     }
 
     /// The first index where `isAfter` turns true in a list ordered so that it does once and stays true.

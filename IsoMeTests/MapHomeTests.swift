@@ -705,6 +705,8 @@ final class MovementArcPlannerTests: XCTestCase {
         XCTAssertEqual(movement.arrival, time(90))
         XCTAssertEqual(movement.duration, 30 * 60)
         XCTAssertEqual(movement.pointRange, 1...3)
+        // The route runs from the last point at Home to the first one at Work.
+        XCTAssertEqual(movement.routeRange, 0...4)
         // Arcs end on the stops themselves, not on the first or last GPS fix.
         XCTAssertEqual(movement.origin.latitude, 52.0)
         XCTAssertEqual(movement.destination.longitude, 4.05)
@@ -750,6 +752,7 @@ final class MovementArcPlannerTests: XCTestCase {
         let movements = MovementArcPlanner.movements(stops: stops, points: [], now: time(200))
         XCTAssertEqual(movements.count, 1)
         XCTAssertNil(movements[0].pointRange)
+        XCTAssertNil(movements[0].routeRange)
         XCTAssertEqual(movements[0].distanceMeters, 2_224, accuracy: 20)
     }
 
@@ -759,6 +762,62 @@ final class MovementArcPlannerTests: XCTestCase {
         XCTAssertEqual(MovementArcPlanner.pointRange(in: points, from: time(10.5), to: time(20.5)), 11...20)
         XCTAssertNil(MovementArcPlanner.pointRange(in: points, from: time(2_000), to: time(3_000)))
         XCTAssertNil(MovementArcPlanner.pointRange(in: [], from: time(0), to: time(1)))
+    }
+
+    func testRouteRangeReachesThePointsEitherSideOfTheTrip() {
+        let points = (0..<10).map { point(Double($0 * 10), 52, 4) }
+        // Points 3...5 fall inside; 2 and 6 are the ones the route comes from and goes to.
+        XCTAssertEqual(MovementArcPlanner.routeRange(in: points, from: time(25), to: time(55)), 2...6)
+        // A single point inside still gets a route through its neighbours.
+        XCTAssertEqual(MovementArcPlanner.routeRange(in: points, from: time(38), to: time(42)), 3...5)
+        // No point inside: the step across the trip.
+        XCTAssertEqual(MovementArcPlanner.routeRange(in: points, from: time(41), to: time(49)), 4...5)
+        // Clamped at the ends of the day.
+        XCTAssertEqual(MovementArcPlanner.routeRange(in: points, from: time(-5), to: time(15)), 0...2)
+        XCTAssertEqual(MovementArcPlanner.routeRange(in: points, from: time(85), to: time(200)), 8...9)
+        // Nothing to draw before the first point or with no points.
+        XCTAssertNil(MovementArcPlanner.routeRange(in: points, from: time(-20), to: time(-10)))
+        XCTAssertNil(MovementArcPlanner.routeRange(in: [], from: time(0), to: time(10)))
+    }
+
+    func testRouteReachesStopsWhoseTimesAreOffFromTheGPS() throws {
+        // Work's arrival is recorded at 30 min, but the drive keeps going until 50; Home's departure is recorded
+        // at 20 though the drive starts at 0. The route runs from Home to Work all the same.
+        let stops = [
+            stop("Home", -60, 20, 52.0, 4.0),
+            stop("Work", 30, 120, 52.05, 4.0)
+        ]
+        let points = (0...12).map { index -> DayPathSample in
+            let minutes = Double(index * 5) - 5
+            let progress = min(max(minutes / 50, 0), 1)
+            return point(minutes, 52.0 + 0.05 * progress, 4.0)
+        }
+        let movement = MovementArcPlanner.movements(stops: stops, points: points, now: time(200))[0]
+        let route = try XCTUnwrap(movement.routeRange)
+        XCTAssertLessThanOrEqual(MovementArcPlanner.distance(points[route.lowerBound].coordinate, stops[0].coordinate), 150)
+        XCTAssertLessThanOrEqual(MovementArcPlanner.distance(points[route.upperBound].coordinate, stops[1].coordinate), 150)
+        // It stops at the first point at each stop rather than running on through the stays.
+        XCTAssertEqual(route, 1...11)
+    }
+
+    func testRouteDoesNotRunPastTheNextStopsStay() {
+        // The GPS never reaches Work, but the route stops where Work's stay ends.
+        let stops = [stop("Home", 0, 10, 52.0, 4.0), stop("Work", 20, 30, 52.05, 4.0)]
+        let points = (0...10).map { point(Double($0 * 5), 52.0 + Double($0) * 0.001, 4.0) }
+        let route = MovementArcPlanner.movements(stops: stops, points: points, now: time(60))[0].routeRange
+        XCTAssertEqual(route?.upperBound, 6)
+    }
+
+    func testRoutePiecesIntoAndOutOfTheStopsAreDrawn() {
+        let range = [2...6]
+        // Pieces along the trip, including the steps from the last point before it and to the first after it.
+        XCTAssertTrue(MovementArcPlanner.pieceOverlaps(startIndex: 2, endIndex: 3, ranges: range))
+        XCTAssertTrue(MovementArcPlanner.pieceOverlaps(startIndex: 5, endIndex: 6, ranges: range))
+        XCTAssertTrue(MovementArcPlanner.pieceOverlaps(startIndex: 0, endIndex: 9, ranges: range))
+        // Stays on the far side of a stop only touch the range and stay hidden.
+        XCTAssertFalse(MovementArcPlanner.pieceOverlaps(startIndex: 0, endIndex: 2, ranges: range))
+        XCTAssertFalse(MovementArcPlanner.pieceOverlaps(startIndex: 6, endIndex: 9, ranges: range))
+        XCTAssertFalse(MovementArcPlanner.pieceOverlaps(startIndex: 3, endIndex: 4, ranges: []))
     }
 
     func testArcRunsFromOriginToDestinationAndBowsToTheLeft() {

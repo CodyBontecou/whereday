@@ -1160,13 +1160,11 @@ struct LocationMapView: View {
                     } else if showTravelPath && showsFullRoutes && filteredPoints.count >= 2 {
                         coloredRoute(legs: legs, day: day, upTo: nil, opacity: 1)
                     } else if showTravelPath {
-                        // By default each movement is an arc from stop to stop; one tapped open shows its route.
-                        let expanded = movements.filter { expandedMovementIDs.contains($0.id) }
-                        movementArcs(movements.filter { !expandedMovementIDs.contains($0.id) }, day: day)
-                        if !expanded.isEmpty, filteredPoints.count >= 2 {
-                            coloredRoute(legs: legs, day: day, upTo: nil, opacity: 1,
-                                         within: expanded.compactMap(\.pointRange))
-                        }
+                        // By default each movement is an arc from stop to stop; one tapped open shows its route,
+                        // and keeps its arc when no route was recorded for it.
+                        let expanded = expandedRoutes(movements, legs: legs, day: day)
+                        movementArcs(movements.filter { !expandedMovementIDs.contains($0.id) } + expanded.withoutRoute, day: day)
+                        routeStrokes(expanded.pieces, opacity: 1)
                     }
                 } else if showTravelPath || isRouteReplayEnabled {
                     rangeRoute(day: day)
@@ -1493,9 +1491,8 @@ struct LocationMapView: View {
         let startIndex: Int
         let endIndex: Int
 
-        /// True when the piece runs along any of `ranges` (touching one at an end does not count).
         func overlaps(_ ranges: [ClosedRange<Int>]) -> Bool {
-            ranges.contains { startIndex < $0.upperBound && endIndex > $0.lowerBound }
+            MovementArcPlanner.pieceOverlaps(startIndex: startIndex, endIndex: endIndex, ranges: ranges)
         }
     }
 
@@ -1546,10 +1543,12 @@ struct LocationMapView: View {
     }
 
     @MapContentBuilder
-    private func coloredRoute(legs: [RouteLeg], day: TraceDay, upTo sourceIndex: Int?, opacity: Double,
-                              within ranges: [ClosedRange<Int>]? = nil) -> some MapContent {
-        let all = routePieces(legs: legs, day: day, upTo: sourceIndex)
-        let pieces = ranges.map { ranges in all.filter { $0.overlaps(ranges) } } ?? all
+    private func coloredRoute(legs: [RouteLeg], day: TraceDay, upTo sourceIndex: Int?, opacity: Double) -> some MapContent {
+        routeStrokes(routePieces(legs: legs, day: day, upTo: sourceIndex), opacity: opacity)
+    }
+
+    @MapContentBuilder
+    private func routeStrokes(_ pieces: [RoutePiece], opacity: Double) -> some MapContent {
         ForEach(pieces) { piece in
             MapPolyline(coordinates: piece.coordinates)
                 .stroke(TE.surface.opacity(opacity), style: Self.casingStroke)
@@ -1588,6 +1587,24 @@ struct LocationMapView: View {
     private func movementTitle(_ movement: RouteMovement) -> String {
         guard let destination = movement.destinationKey else { return String(localized: "Movement") }
         return String(localized: "Movement to \(destination)")
+    }
+
+    /// The route pieces of the movements tapped open, and those of them with nothing to draw (they keep their arc).
+    private func expandedRoutes(_ movements: [RouteMovement], legs: [RouteLeg], day: TraceDay)
+        -> (pieces: [RoutePiece], withoutRoute: [RouteMovement]) {
+        let expanded = movements.filter { expandedMovementIDs.contains($0.id) }
+        guard !expanded.isEmpty else { return ([], []) }
+        let all = filteredPoints.count >= 2 ? routePieces(legs: legs, day: day, upTo: nil) : []
+        var pieces: [RoutePiece] = []
+        var drawn: Set<String> = []
+        var withoutRoute: [RouteMovement] = []
+        for movement in expanded {
+            let own = movement.routeRange.map { range in all.filter { $0.overlaps([range]) } } ?? []
+            if own.isEmpty { withoutRoute.append(movement) }
+            // Neighbouring movements share the boundary pieces at the stop between them.
+            pieces += own.filter { drawn.insert($0.id).inserted }
+        }
+        return (pieces, withoutRoute)
     }
 
     /// The top of the arc, where its chip sits.
