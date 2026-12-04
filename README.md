@@ -43,6 +43,8 @@ Automatic background detection of places you arrive at and depart from, powered 
 ### Continuous Tracking
 High-accuracy GPS tracking that records your exact path. Configurable distance filter (5m-200m) and auto-off timer (30 min to never). Tracked points include altitude, speed, and accuracy metadata.
 
+Optional **Save battery when still**: after 5 minutes in one place the GPS rests (a geofence, visit and significant-change monitoring watch for movement) and high-accuracy tracking resumes when you leave. See [Battery and Save battery when still](docs/battery-and-adaptive-tracking.md) for the strategy, trade-offs and a support FAQ.
+
 ### Dark Mode
 Follow the device appearance or choose Light or Dark in **Settings → Appearance → Theme**. The shared palette adapts across the map, timeline, settings, export, and onboarding screens.
 

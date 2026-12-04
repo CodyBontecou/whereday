@@ -46,6 +46,18 @@ final class LocationManager: NSObject, ObservableObject {
     /// A one-off "where am I" request (manual visit) keeps the GPS up until it is answered.
     private var preciseFixRequestedAt: Date?
 
+    /// "Save battery when still" (#182): rest the GPS once the phone stays put, wake it on movement.
+    @Published private(set) var isAdaptiveTrackingEnabled: Bool = StationaryPolicy.defaultEnabled
+    /// True while recording with the GPS resting because the phone is still.
+    @Published private(set) var isResting: Bool = false
+    /// Where the phone has been still since, while resting.
+    var restingSince: Date? { isResting ? stationaryDetector.anchor?.timestamp : nil }
+    private var stationaryDetector = StationaryDetector()
+    private var restingStrategy: StationaryStrategy?
+    /// Fires when the current stay is long enough to rest the GPS. Runs in the background
+    /// because location updates keep the app running until then.
+    private var stationaryCheckTimer: Timer?
+
     var routeSamplingPolicy: RouteSamplingPolicy {
         RouteSamplingPolicy(mode: routeSamplingMode, distanceFilter: distanceFilter, interval: routeSampleInterval)
     }
@@ -191,6 +203,9 @@ final class LocationManager: NSObject, ObservableObject {
         }
         if defaults.object(forKey: liveActivityEnabledKey) != nil {
             isLiveActivityEnabled = defaults.bool(forKey: liveActivityEnabledKey)
+        }
+        if defaults.object(forKey: StationaryPolicy.enabledKey) != nil {
+            isAdaptiveTrackingEnabled = defaults.bool(forKey: StationaryPolicy.enabledKey)
         }
         routeSampler.policy = routeSamplingPolicy
         locationManager.distanceFilter = routeSamplingPolicy.coreLocationDistanceFilter
@@ -383,7 +398,7 @@ final class LocationManager: NSObject, ObservableObject {
         applyRoutePowerLevel()
         locationManager.startMonitoringVisits()
         locationManager.startMonitoringSignificantLocationChanges()
-        locationManager.startUpdatingLocation()
+        startContinuousUpdatesOrRest(reason: reason)
 
         if isLiveActivityEnabled {
             liveActivityManager.startActivity(autoStopSeconds: liveActivityRemainingSeconds)
@@ -434,6 +449,12 @@ final class LocationManager: NSObject, ObservableObject {
         routeSamplingWakeTimer = nil
         routeSampler.reset()
         preciseFixRequestedAt = nil
+        stationaryCheckTimer?.invalidate()
+        stationaryCheckTimer = nil
+        stationaryDetector.reset()
+        isResting = false
+        restingStrategy = nil
+        removeStationaryGeofence()
         locationManager.desiredAccuracy = kCLLocationAccuracyBest
 
         locationManager.stopMonitoringVisits()
@@ -529,7 +550,8 @@ final class LocationManager: NSObject, ObservableObject {
 
     private func routeSamplingSettingsChanged() {
         routeSampler.policy = routeSamplingPolicy
-        guard isTrackingEnabled else { return }
+        // While the GPS rests, the new settings apply once it wakes.
+        guard isTrackingEnabled, !isResting else { return }
         locationManager.distanceFilter = routeSamplingPolicy.coreLocationDistanceFilter
         routeSampler.refreshPowerLevel(at: Date())
         applyRoutePowerLevel()
@@ -543,6 +565,17 @@ final class LocationManager: NSObject, ObservableObject {
     private func applyRoutePowerLevel() {
         if let requestedAt = preciseFixRequestedAt, Date().timeIntervalSince(requestedAt) > 60 {
             preciseFixRequestedAt = nil
+        }
+        if isResting {
+            // Resting owns the accuracy. A manual visit's one-off request still gets a precise fix.
+            routeSamplingWakeTimer?.invalidate()
+            routeSamplingWakeTimer = nil
+            let accuracy = restingStrategy == .coarseUpdates && preciseFixRequestedAt == nil
+                ? StationaryPolicy.restingAccuracy : kCLLocationAccuracyBest
+            if locationManager.desiredAccuracy != accuracy {
+                locationManager.desiredAccuracy = accuracy
+            }
+            return
         }
         let level: RoutePowerLevel = preciseFixRequestedAt != nil ? .precise : routeSampler.powerLevel
         if locationManager.desiredAccuracy != level.desiredAccuracy {
@@ -560,6 +593,158 @@ final class LocationManager: NSObject, ObservableObject {
                 self.applyRoutePowerLevel()
             }
         }
+    }
+
+    // MARK: - Save battery when still
+
+    func setAdaptiveTrackingEnabled(_ enabled: Bool) {
+        guard enabled != isAdaptiveTrackingEnabled else { return }
+        isAdaptiveTrackingEnabled = enabled
+        defaults.set(enabled, forKey: StationaryPolicy.enabledKey)
+        LogManager.shared.info(enabled ? "Save battery when still · on" : "Save battery when still · off",
+                               category: .location)
+        guard isTrackingEnabled else { return }
+        if enabled {
+            stationaryDetector.reset()
+            // A still phone with a distance filter may not report again for a while: start the stay
+            // from the last fix if it's recent.
+            if let currentLocation, Date().timeIntervalSince(currentLocation.timestamp) < 60 {
+                _ = stationaryDetector.process([currentLocation])
+            }
+            scheduleStationaryCheck()
+        } else {
+            if isResting { wakeGPS(reason: "setting turned off") }
+            stationaryCheckTimer?.invalidate()
+            stationaryCheckTimer = nil
+            stationaryDetector.reset()
+        }
+    }
+
+    /// The tail of `startTracking`: continuous updates, or the resting strategy if the phone was
+    /// already resting (permission changed, or the app was relaunched while resting).
+    private func startContinuousUpdatesOrRest(reason: TrackingChangeReason) {
+        if !isAdaptiveTrackingEnabled {
+            stationaryDetector.reset()
+            isResting = false
+            restingStrategy = nil
+            removeStationaryGeofence()
+        } else if !stationaryDetector.isStationary, reason == .relaunch,
+                  let record = StationaryAnchorRecord.load(from: defaults), hasStationaryGeofence {
+            // Relaunched (often by a significant-change or visit event) while resting: keep resting.
+            // If the event was movement, its fix or the geofence exit wakes the GPS right after.
+            stationaryDetector.restore(anchor: record.location)
+            LogManager.shared.info("GPS still resting after relaunch · geofence kept", category: .location)
+        }
+
+        if isAdaptiveTrackingEnabled, stationaryDetector.isStationary {
+            restGPS()
+        } else {
+            if isResting || hasStationaryGeofence { clearResting() }
+            locationManager.startUpdatingLocation()
+            scheduleStationaryCheck()
+        }
+    }
+
+    private var hasStationaryGeofence: Bool {
+        locationManager.monitoredRegions.contains { $0.identifier == StationaryPolicy.regionIdentifier }
+    }
+
+    private func removeStationaryGeofence() {
+        for region in locationManager.monitoredRegions where region.identifier == StationaryPolicy.regionIdentifier {
+            locationManager.stopMonitoring(for: region)
+        }
+        StationaryAnchorRecord.clear(from: defaults)
+    }
+
+    private func scheduleStationaryCheck() {
+        stationaryCheckTimer?.invalidate()
+        stationaryCheckTimer = nil
+        guard isTrackingEnabled, isAdaptiveTrackingEnabled, !isResting,
+              let due = stationaryDetector.stationaryDueDate else { return }
+        let delay = max(1, due.timeIntervalSinceNow)
+        stationaryCheckTimer = Timer.scheduledTimer(withTimeInterval: delay, repeats: false) { [weak self] _ in
+            Task { @MainActor in
+                guard let self, self.isTrackingEnabled, self.isAdaptiveTrackingEnabled else { return }
+                if self.stationaryDetector.evaluate(at: Date()) {
+                    self.restGPS()
+                } else {
+                    self.scheduleStationaryCheck()
+                }
+            }
+        }
+    }
+
+    /// Rests the GPS around the stay's spot. Also re-applies the strategy when access changes.
+    private func restGPS() {
+        guard let anchor = stationaryDetector.anchor else {
+            stationaryDetector.reset()
+            locationManager.startUpdatingLocation()
+            return
+        }
+        let wasResting = isResting
+        let strategy = StationaryStrategy.preferred(
+            authorization: locationManager.authorizationStatus,
+            regionMonitoringAvailable: CLLocationManager.isMonitoringAvailable(for: CLCircularRegion.self)
+        )
+        stationaryCheckTimer?.invalidate()
+        stationaryCheckTimer = nil
+        isResting = true
+        restingStrategy = strategy
+
+        switch strategy {
+        case .geofence:
+            let radius = min(StationaryPolicy.geofenceRadius, locationManager.maximumRegionMonitoringDistance)
+            let region = CLCircularRegion(center: anchor.coordinate, radius: radius,
+                                          identifier: StationaryPolicy.regionIdentifier)
+            region.notifyOnEntry = false
+            region.notifyOnExit = true
+            // Replaces any region with the same identifier. Visits and significant changes keep running.
+            locationManager.startMonitoring(for: region)
+            StationaryAnchorRecord(anchor).save(to: defaults)
+            locationManager.stopUpdatingLocation()
+        case .coarseUpdates:
+            removeStationaryGeofence()
+            locationManager.distanceFilter = StationaryPolicy.movedDistance
+            locationManager.startUpdatingLocation()
+        }
+        applyRoutePowerLevel()
+
+        guard !wasResting else { return }
+        let still = Int(Date().timeIntervalSince(anchor.timestamp) / 60)
+        switch strategy {
+        case .geofence:
+            LogManager.shared.info("Still for \(still) min · GPS resting, geofence \(Int(StationaryPolicy.geofenceRadius)) m",
+                                   category: .location)
+        case .coarseUpdates:
+            LogManager.shared.info("Still for \(still) min · GPS resting, Wi-Fi/cell only (no Always access)",
+                                   category: .location)
+        }
+    }
+
+    /// Brings continuous high-accuracy updates back after a rest.
+    private func wakeGPS(reason: String, since restedSince: Date? = nil) {
+        guard isResting else { return }
+        let since = restedSince ?? restingSince
+        if stationaryDetector.isStationary { stationaryDetector.markMoving() }
+        clearResting()
+        locationManager.distanceFilter = routeSamplingPolicy.coreLocationDistanceFilter
+        routeSampler.refreshPowerLevel(at: Date())
+        applyRoutePowerLevel()
+        locationManager.startUpdatingLocation()
+
+        let rested = since.map { Int(Date().timeIntervalSince($0) / 60) }
+        let span = rested.map { " after \($0 / 60)h \(String(format: "%02d", $0 % 60))m still" } ?? ""
+        LogManager.shared.info("Moving again · GPS back on\(span) · \(reason)", category: .location)
+
+        scheduleStationaryCheck()
+        // A suspended app's auto-stop timer can't fire; catch up now.
+        scheduleStopTrackingTimer()
+    }
+
+    private func clearResting() {
+        isResting = false
+        restingStrategy = nil
+        removeStationaryGeofence()
     }
 
     private func scheduleStopTrackingTimer() {
@@ -1402,6 +1587,11 @@ extension LocationManager: CLLocationManagerDelegate {
         Task { @MainActor in
             guard StoreManager.shared.canTrack else { return }
             saveVisit(visit)
+            // iOS saw the phone leave a place after the GPS started resting.
+            if isResting, visit.departureDate != .distantFuture,
+               let since = stationaryDetector.anchor?.timestamp, visit.departureDate > since {
+                wakeGPS(reason: "visit ended")
+            }
         }
     }
 
@@ -1435,6 +1625,15 @@ extension LocationManager: CLLocationManagerDelegate {
                 recordable.map(\.timestamp).sorted().forEach(store.recordPhoneCoverage(at:))
             }
 
+            if isAdaptiveTrackingEnabled {
+                let restedSince = restingSince
+                if case .movedAway(let distance)? = stationaryDetector.process(recordable) {
+                    wakeGPS(reason: "\(Int(distance)) m from where it rested", since: restedSince)
+                } else if !isResting {
+                    scheduleStationaryCheck()
+                }
+            }
+
             // Distance mode passes every fix through; time modes keep one per interval.
             let samples = routeSampler.process(recordable)
             if preciseFixRequestedAt != nil,
@@ -1456,6 +1655,36 @@ extension LocationManager: CLLocationManagerDelegate {
                     storedTravelMode: activeRecordingTravelMode
                 )
             }
+        }
+    }
+
+    nonisolated func locationManager(_ manager: CLLocationManager, didExitRegion region: CLRegion) {
+        guard region.identifier == StationaryPolicy.regionIdentifier else { return }
+        Task { @MainActor in
+            wakeGPS(reason: "left the geofence")
+        }
+    }
+
+    nonisolated func locationManager(_ manager: CLLocationManager, didStartMonitoringFor region: CLRegion) {
+        guard region.identifier == StationaryPolicy.regionIdentifier else { return }
+        // Exits are only reported on crossing; if the phone is already outside, ask.
+        manager.requestState(for: region)
+    }
+
+    nonisolated func locationManager(_ manager: CLLocationManager, didDetermineState state: CLRegionState,
+                                     for region: CLRegion) {
+        guard region.identifier == StationaryPolicy.regionIdentifier, state == .outside else { return }
+        Task { @MainActor in
+            wakeGPS(reason: "outside the geofence")
+        }
+    }
+
+    nonisolated func locationManager(_ manager: CLLocationManager, monitoringDidFailFor region: CLRegion?,
+                                     withError error: Error) {
+        guard region?.identifier == StationaryPolicy.regionIdentifier else { return }
+        Task { @MainActor in
+            LogManager.shared.warning("Geofence unavailable · \(error.localizedDescription)", category: .location)
+            wakeGPS(reason: "geofence failed")
         }
     }
 
