@@ -56,12 +56,12 @@ struct ListeningView: View {
                 }
                 .padding(.horizontal, 16)
                 .padding(.top, 8)
-                BackPageFootnote("Leave Record my days on to keep a continuous journal. Timeline shows each day separately; the complete outing runs from Start to Stop. Every preset records route points as well as stops, and keeps high-accuracy location requested while recording.")
+                BackPageFootnote("Leave Record my days on to keep a continuous journal. Timeline shows each day separately; the complete outing runs from Start to Stop. Every preset records route points as well as stops, and keeps high-accuracy location requested while recording unless Save battery when still is on.")
 
                 BackPageLabel("FINE-TUNE")
                 fineTuneCard
                     .padding(.horizontal, 16)
-                BackPageFootnote("Record points sets how often your route gets a point. At 1 min or more, GPS rests between points. Stop After auto-stops as a safety net.")
+                BackPageFootnote("Record points sets how often your route gets a point. At 1 min or more, GPS rests between points. Save battery when still stops continuous GPS while you stay in one place; stays still appear as visits, and the first point after you leave can take a minute or two. Stop After auto-stops as a safety net.")
 
                 BackPageLabel("OUTINGS FROM SAVED POINTS")
                 inferredOutingsCard
@@ -240,6 +240,16 @@ struct ListeningView: View {
                 }
             }
             BackPageDivider()
+            BackPageToggleRow(
+                title: "Save battery when still",
+                subtitle: adaptiveTrackingSubtitle,
+                isOn: Binding(
+                    get: { locationManager.isAdaptiveTrackingEnabled },
+                    set: { locationManager.setAdaptiveTrackingEnabled($0) }
+                )
+            )
+            .accessibilityIdentifier("listening-adaptive-tracking")
+            BackPageDivider()
             BackPagePickerRow(title: "Stop after") {
                 Picker("Stop after", selection: Binding(
                     get: { locationManager.stopAfterHours },
@@ -264,6 +274,13 @@ struct ListeningView: View {
                 )
             )
         }
+    }
+
+    private var adaptiveTrackingSubtitle: LocalizedStringKey {
+        if let since = locationManager.restingSince {
+            return "GPS resting · still since \(since.formatted(date: .omitted, time: .shortened))"
+        }
+        return "GPS rests after 5 min in one place and wakes when you move"
     }
 
     /// The standard intervals, plus a stored one that isn't among them so the picker never goes blank.

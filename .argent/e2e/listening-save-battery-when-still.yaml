@@ -1,0 +1,103 @@
+# Settings › How Whereday listens › Fine-tune › "Save battery when still" (#182) on a seeded Debug
+# install: open How Whereday listens from Archive, check the toggle is off by default with its
+# explanatory subtitle, turn it on, and check that it reports on. Cleanup turns it off again.
+#
+# Prerequisites: an iOS simulator (recorded on an iPhone 17, portrait, default text size, English)
+# with a Debug install whose notification prompt has already been answered (a fresh install asks on
+# first launch and the alert covers the tab bar), and "Save battery when still" off.
+# Side effects (synthetic data only): --seed-screenshot-data replaces all data with the synthetic San
+# Francisco screenshot day and sets hasCompletedOnboarding. The adaptiveStationaryTracking preference
+# ends off again (shutdown). Recording is not started, so no location is used.
+#
+# Coordinate exceptions: Argent's iOS runner tree exposes these SwiftUI controls only as anonymous
+# AXScrollArea nodes (see settings-reminders.yaml), so each tap keeps its recorded point (accessibility
+# frame centres on a 402x874 pt iPhone 17) and is followed by an accessibility-tree check on the
+# control's id (raw await-ui-element). The Archive tab tap is a point too: the recorder derived
+# `text: Map` for it, which would tap the wrong tab. The scroll is a raw swipe that brings Fine-tune
+# into view; the next check proves the toggle is on screen.
+version: 2
+requires:
+  platform: ios
+steps:
+  - echo: Launch the Debug build with the synthetic screenshot day seeded; expect
+      the map.
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --seed-screenshot-data
+          - -Notelet.LatestSeenAppVersion
+          - "2.0"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+          - -usesMetricDistanceUnits
+          - YES
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: main-tab-archive
+      timeoutMs: 20000
+  - await: { idle: true }
+  - echo: "Map: tap the Archive tab (main-tab-archive) at (0.838, 0.922); expect
+      Archive with the How Whereday listens link (archive-listening-link)."
+  - tap: { x: 0.838, y: 0.922 }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: archive-listening-link
+  - await: { idle: true }
+  - echo: "Archive: open How Whereday listens (archive-listening-link) at (0.5,
+      0.63); expect its header."
+  - tap: { x: 0.5, y: 0.63 }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: RECORDING · WHAT STAYS ON THIS IPHONE
+  - await: { idle: true }
+  - echo: "How Whereday listens: scroll Fine-tune into view; expect Save battery
+      when still (listening-adaptive-tracking), off, with its subtitle."
+  - tool: gesture-swipe
+    args:
+      fromX: 0.95
+      fromY: 0.8
+      toX: 0.95
+      toY: 0.3
+      durationMs: 800
+      momentum: false
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: listening-adaptive-tracking
+      expectedText: GPS rests after 5 min in one place
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: listening-adaptive-tracking
+      expectedText: when you move 0
+  - echo: "Fine-tune: turn Save battery when still on (listening-adaptive-tracking)
+      at (0.5, 0.614); expect the toggle value 1."
+  - tap: { x: 0.5, y: 0.614 }
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: listening-adaptive-tracking
+      expectedText: when you move 1
+shutdown:
+  - echo: "Cleanup: turn Save battery when still off again at (0.5, 0.614); expect
+      the toggle value 0."
+  - tap: { x: 0.5, y: 0.614 }
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: listening-adaptive-tracking
+      expectedText: when you move 0

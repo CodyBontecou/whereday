@@ -71,7 +71,9 @@
 		0D1D00000000000000000101 /* DayDistance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D1D00000000000000000001 /* DayDistance.swift */; };
 		A1000005212F000100000005 /* LocationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000005212F000000000005 /* LocationManager.swift */; };
 		B7E10A0100000000000000A2 /* RouteSampling.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7E10A0100000000000000A1 /* RouteSampling.swift */; };
+		B7E10A0100000000000000B2 /* StationaryDetection.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7E10A0100000000000000B1 /* StationaryDetection.swift */; };
 		B7E10A0100000000000000A4 /* RouteSamplerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7E10A0100000000000000A3 /* RouteSamplerTests.swift */; };
+		B7E10A0100000000000000B4 /* StationaryDetectorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7E10A0100000000000000B3 /* StationaryDetectorTests.swift */; };
 		A1000006212F000100000006 /* GeocodingService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000006212F000000000006 /* GeocodingService.swift */; };
 		D2A10001212F000100000001 /* PlaceSearchService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2A10001212F000000000001 /* PlaceSearchService.swift */; };
 		D2A10002212F000100000002 /* PlaceSelectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2A10002212F000000000002 /* PlaceSelectionView.swift */; };
@@ -396,7 +398,9 @@
 		0D1D00000000000000000001 /* DayDistance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayDistance.swift; sourceTree = "<group>"; };
 		A1000005212F000000000005 /* LocationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationManager.swift; sourceTree = "<group>"; };
 		B7E10A0100000000000000A1 /* RouteSampling.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RouteSampling.swift; sourceTree = "<group>"; };
+		B7E10A0100000000000000B1 /* StationaryDetection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StationaryDetection.swift; sourceTree = "<group>"; };
 		B7E10A0100000000000000A3 /* RouteSamplerTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RouteSamplerTests.swift; sourceTree = "<group>"; };
+		B7E10A0100000000000000B3 /* StationaryDetectorTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StationaryDetectorTests.swift; sourceTree = "<group>"; };
 		A1000006212F000000000006 /* GeocodingService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeocodingService.swift; sourceTree = "<group>"; };
 		D2A10001212F000000000001 /* PlaceSearchService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaceSearchService.swift; sourceTree = "<group>"; };
 		D2A10002212F000000000002 /* PlaceSelectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaceSelectionView.swift; sourceTree = "<group>"; };
@@ -689,6 +693,7 @@
 				AF000001212F000000000001 /* DailyDistanceTracker.swift */,
 				A1000005212F000000000005 /* LocationManager.swift */,
 				B7E10A0100000000000000A1 /* RouteSampling.swift */,
+				B7E10A0100000000000000B1 /* StationaryDetection.swift */,
 				A1000006212F000000000006 /* GeocodingService.swift */,
 				D2A10001212F000000000001 /* PlaceSearchService.swift */,
 				C0DE0102212F000000000102 /* PhotoLibraryManager.swift */,
@@ -885,6 +890,7 @@
 				76A0A8C8D0C96D0243E02089 /* LocationManagerTrackingTests.swift */,
 				A7D1C0DE0000000000000005 /* LaunchRecoveryTests.swift */,
 				B7E10A0100000000000000A3 /* RouteSamplerTests.swift */,
+				B7E10A0100000000000000B3 /* StationaryDetectorTests.swift */,
 				E6120001212F000000000012 /* ExportServiceRoundTripTests.swift */,
 				F1FE2A7AF0F63FFD8AE276F3 /* SharedLocationDataTests.swift */,
 				8F7F078A773745EF8CE42F37 /* WebhookManagerTests.swift */,
@@ -1211,6 +1217,7 @@
 				C0DE0101212F000100000101 /* PhotoMoment.swift in Sources */,
 				A1000005212F000100000005 /* LocationManager.swift in Sources */,
 				B7E10A0100000000000000A2 /* RouteSampling.swift in Sources */,
+				B7E10A0100000000000000B2 /* StationaryDetection.swift in Sources */,
 				A1000006212F000100000006 /* GeocodingService.swift in Sources */,
 				D2A10001212F000100000001 /* PlaceSearchService.swift in Sources */,
 				C0DE0102212F000100000102 /* PhotoLibraryManager.swift in Sources */,
@@ -1374,6 +1381,7 @@
 				CB0AF0C284FF821E6D718E7E /* LocationManagerTrackingTests.swift in Sources */,
 				A7D1C0DE0000000000000006 /* LaunchRecoveryTests.swift in Sources */,
 				B7E10A0100000000000000A4 /* RouteSamplerTests.swift in Sources */,
+				B7E10A0100000000000000B4 /* StationaryDetectorTests.swift in Sources */,
 				E6120001212F000100000012 /* ExportServiceRoundTripTests.swift in Sources */,
 				F3601C83F23A13A26444AD47 /* SharedLocationDataTests.swift in Sources */,
 				A1178698C9FA49F18135BC6B /* WebhookManagerTests.swift in Sources */,
