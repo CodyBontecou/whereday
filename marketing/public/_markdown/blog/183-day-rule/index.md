@@ -136,6 +136,10 @@ Written November 28, 2026 from the IRS, HMRC and OECD pages linked above, and fr
 
 ## Read next
 
+- [Counting for NZ citizenship?](https://whereday.com/tools/nz-citizenship-presence-calculator/)
+
+Check 1,350 days and 240 a year.
+
 - [Applying for Irish citizenship?](https://whereday.com/blog/irish-citizenship-reckonable-residence/)
 
 Count 1,826 days and the 70-day limit.

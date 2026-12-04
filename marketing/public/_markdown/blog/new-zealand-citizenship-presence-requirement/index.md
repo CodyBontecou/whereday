@@ -8,7 +8,7 @@ Practical iPhone guides
 
 The two day counts and their plain-English equivalents from govt.nz, the travel-day and 12-month questions the official pages do not answer, and a practical way to rebuild your dates.
 
-By [Cody Bontecou](https://isolated.tech), Whereday’s developer · Reviewed December 3, 2026
+By [Cody Bontecou](https://isolated.tech), Whereday’s developer · Reviewed December 4, 2026
 
 ## The short answer
 
@@ -44,7 +44,9 @@ Two details that change your count are not defined on the govt.nz presence page:
 - Travel days. govt.nz does not say how the day you leave New Zealand and the day you arrive back count.
 - What “each 12-month period” means. It does not say whether this is 5 fixed blocks counted back from your application date, or any rolling 12 months inside the 5 years.
 
-This page does not pick an answer. The worked example below shows both readings of the 12-month periods, and shows how a day either side moves a total. Confirm with the official self-check tool or the Citizenship Office before you choose a date to apply ([links below](https://whereday.com/blog/new-zealand-citizenship-presence-requirement/#confirm)).
+The 12-month periods have a published answer, in part. A Department of Internal Affairs reply to an official information request, [published on FYI.org.nz on 18 March 2022](https://fyi.org.nz/request/18902-what-the-term-each-12-month-period-in-the-presence-requirement-having-been-in-new-zealand-for-at-least-240-days-in-each-12-month-period-in-the-last-5-years-means-exactly-for-citizenship-by-grant), says the period is the five years immediately before you apply, and that “the 12 month periods referred to are each of the years in that five years.” Its example for an application on 17 March 2022 gives blocks from 17 Mar 2017 – 16 Mar 2018 to 17 Mar 2021 – 16 Mar 2022. That is Reading A below. It is a reply to one person, not a published rule, so confirm with the Citizenship Office. The reply does not address departure or arrival days.
+
+The travel-day question stays open: this page does not pick an answer, and the worked example shows how a day either side moves a total. Confirm with the official self-check tool or the Citizenship Office before you choose a date to apply ([links below](https://whereday.com/blog/new-zealand-citizenship-presence-requirement/#confirm)).
 
 ## Why the 240-day test usually binds first
 
@@ -88,17 +90,15 @@ Reading B: any rolling 12 months. The 130-day trip lies inside the 5 years, so a
 
 So the long trip fails the 240-day test even though the 1,350-day total passes.
 
-Moving the application date. Under Reading A, the application date sets where the block boundaries fall. Applying on 1 October 2027 puts a boundary inside trip 3 (14 Aug to 30 Sep 2024 is 47 days away; 1 Oct to 22 Dec is 83 days away). The blocks then have 344, 365, 264, 300 and 365 days in New Zealand, and the 5-year total is 1,638, so every test passes. Under Reading B that does not help, because the whole trip is still inside the 5 years. It leaves them only when the 5-year window starts after 22 December 2024, so an application date around late December 2029. Moving the date changes every block, so recount them all. The example shows why you should ask which reading applies before you choose a date.
+Moving the application date. Under Reading A, the application date sets where the block boundaries fall. Applying on 1 October 2027 puts a boundary inside trip 3 (14 Aug to 30 Sep 2024 is 48 days away; 1 Oct to 21 Dec is 82 days away). The blocks then have 344, 365, 265, 299 and 365 days in New Zealand, and the 5-year total is 1,638, so every test passes. Under Reading B that does not help, because the whole trip is still inside the 5 years. It leaves them only when the 5-year window starts after 22 December 2024, so an application date around late December 2029. Moving the date changes every block, so recount them all. The example shows why you should ask which reading applies before you choose a date.
 
 ## Check it with a calculator
 
-The [country days calculator](https://whereday.com/tools/country-days-calculator/) runs in your browser. Load a Country Days CSV, or add stays by hand: choose New Zealand, a first date and a last date, and every date from first to last counts. Then:
+Use the [NZ citizenship presence calculator](https://whereday.com/tools/nz-citizenship-presence-calculator/). It runs in your browser: add your trips or load a Whereday Country Days CSV, enter your application date and resident visa start, and it shows the 5 fixed years against 240, the total against 1,350, the lowest rolling 365 days as a stricter check, the effect of each travel-day reading, and the earliest date you could apply. Its example buttons reproduce the invented example on this page: for an application on 1 March 2027, with departure days away and arrival days in New Zealand, the 5 years give 344, 347, 235, 347 and 341 days, 1,614 in total.
 
-- Set the period to a custom range, for example your 5 years (1,826 days in the invented example), to see your total days in New Zealand against 1,350.
-- Use the custom range again for each 12-month block to check the 240-day test under the fixed-block reading, or look at the calendar-year totals it shows.
-- The rolling-window check reports the most dates in any window of N days (up to 3,660) that ends inside the period. Use it to see the highest count, but it does not report your lowest 12-month total, so for Reading B step through the periods yourself.
+The [country days calculator](https://whereday.com/tools/country-days-calculator/) also works for a rough check. Load a Country Days CSV or add stays by hand, set the period to a custom range, and read your total days in New Zealand. It does not report your lowest 12-month total, and it cannot step through application dates, which is why the NZ calculator exists.
 
-The calculator counts dates you entered, and dates missing from your input are not filled in. It is a count, not a ruling.
+Both count dates you entered, and dates missing from your input are not filled in. It is a count, not a ruling.
 
 ## Record the days going forward
 
@@ -118,5 +118,27 @@ Counting for another country? See the [Australian](https://whereday.com/blog/aus
 Whereday records the countries you’re in on your iPhone from today on, so your next count is a CSV export instead of guesswork.
 
 [Download free for iPhone](https://apps.apple.com/app/id6761960794)
+
+## Read next
+
+- [Count your 1,350 days and 240 a year](https://whereday.com/tools/nz-citizenship-presence-calculator/)
+
+Enter your trips or a Country Days CSV and find the earliest date to apply.
+
+- [Count days from a CSV](https://whereday.com/tools/country-days-calculator/)
+
+Check rolling windows and calendar-year totals.
+
+- [Record the dates automatically](https://whereday.com/blog/track-days-in-country-iphone/)
+
+See how Whereday records country days and exports the CSV.
+
+- [Find the dates for your trips](https://whereday.com/blog/find-your-travel-history/)
+
+Check past trips against official and personal records.
+
+- [Applying in Australia instead?](https://whereday.com/blog/australian-citizenship-residence-requirement/)
+
+Count days in and outside Australia.
 
 Source: https://whereday.com/blog/new-zealand-citizenship-presence-requirement/
