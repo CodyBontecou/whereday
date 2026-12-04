@@ -17,6 +17,12 @@ pages from the homepage through reader links. Canonical, schema, alternate,
 404-only and nofollow links do not satisfy that navigation check. Python 3.9+ is sufficient;
 no package installation is needed. A repeated build produces the same output.
 
+Email addresses: Cloudflare's Email Address Obfuscation rewrites `mailto:` links and
+addresses in HTML into `/cdn-cgi/l/email-protection` links, which crawlers report as 404s.
+Wrap every address and `mailto:` link in `<!--email_off-->` … `<!--/email_off-->` so
+Cloudflare leaves it alone (JSON-LD in `<script>` is not rewritten). `check_site.py` fails
+the build on an unwrapped address or a `cdn-cgi/l/email-protection` link.
+
 Canonical URLs: every HTML page declares exactly one self-referencing canonical on
 `https://whereday.com` (`/` and `/section/` for directory pages, `/about` for flat
 pages), and the sitemap lists only those URLs; `check_site.py` fails the build otherwise.
