@@ -125,6 +125,10 @@ Days in the United States for less than 24 hours while in transit between two pl
 
 Yes. Any day you are physically in the United States counts, even briefly, unless one of the exclusions applies.
 
+### Canadian snowbird?
+
+The weighted test is one of four clocks that apply when you winter in the US. See [Canadian snowbirds: counting your US days](https://whereday.com/blog/canadian-snowbird-days-in-us/) for admission, registration, Form 8840 and provincial health coverage.
+
 ### Does Puerto Rico count?
 
 No. The IRS says the United States for this test does not include US territories, so this calculator ignores `PR` and the other territory codes.
@@ -160,5 +164,9 @@ See how Whereday records country days and exports the CSV.
 - [Counting for US citizenship?](https://whereday.com/tools/naturalization-physical-presence-calculator/)
 
 Physical presence, continuous residence and the earliest N-400 filing date.
+
+- [Canadian snowbird?](https://whereday.com/blog/canadian-snowbird-days-in-us/)
+
+Four clocks for US winters: admission, registration, tax and health coverage.
 
 Source: https://whereday.com/tools/substantial-presence-test-calculator/
