@@ -1,6 +1,12 @@
 import SwiftUI
 
 extension LayerToggleHelp {
+    static let fullRoutes = LayerToggleHelp(
+        id: "full-routes",
+        title: "Full routes",
+        message: "A day's movements are drawn as arcs from one stop to the next, since the GPS between stops can be patchy. Turn this on to draw every recorded route instead, or tap a movement's times on the map to see just that route."
+    )
+
     static let visitSuggestions = LayerToggleHelp(
         id: "visit-suggestions",
         title: "“Are you here?”",
@@ -23,6 +29,7 @@ struct MapLayersSheet: View {
     @AppStorage(MapLayerPreferences.travelPathKey) private var travelPath = true
     @AppStorage(MapLayerPreferences.snapToRoadsKey) private var snapToRoads = true
     @AppStorage(MapLayerPreferences.straightGapsKey) private var straightGaps = false
+    @AppStorage(MapLayerPreferences.fullRoutesKey) private var fullRoutes = false
     @AppStorage(MapLayerPreferences.pointMarkersKey) private var gpsPoints = false
     @AppStorage(MapLayerPreferences.startEndKey) private var startEnd = true
     @AppStorage(MapLayerPreferences.sessionPathKey) private var liveSession = false
@@ -57,8 +64,12 @@ struct MapLayersSheet: View {
                     divider
 
                     row("Travel path", subtitle: "Your trail for the chosen days", systemImage: "point.topleft.down.to.point.bottomright.curvepath",
-                        help: .travelPath, isOn: $travelPath, subHelps: [.roadMatchedPath, .straightLinePathGaps])
+                        help: .travelPath, isOn: $travelPath, subHelps: [.fullRoutes, .roadMatchedPath, .straightLinePathGaps])
                     if travelPath {
+                        subRow {
+                            subChip("Full routes", isOn: $fullRoutes, help: .fullRoutes)
+                            Spacer(minLength: 0)
+                        }
                         subRow {
                             subChip("Match roads", isOn: $snapToRoads, help: .roadMatchedPath)
                             subChip("Show straight gaps", isOn: $straightGaps, help: .straightLinePathGaps)

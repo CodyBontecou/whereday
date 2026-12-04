@@ -67,6 +67,10 @@ struct LocationMapView: View {
     @AppStorage(PhotoMapMarkerStyle.dotsKey) private var showPhotoMarkerDots = false
     @AppStorage("snapTravelPathToRoads") private var snapTravelPathToRoads = true
     @AppStorage("showStraightLinePathSegments") private var showStraightLinePathSegments = false
+    /// Off (the default): each movement is an arc from stop to stop, as the GPS between them can be patchy.
+    @AppStorage(MapLayerPreferences.fullRoutesKey) private var showsFullRoutes = false
+    /// Movements shown with their full route while the rest stay arcs (`RouteMovement.id`).
+    @State private var expandedMovementIDs: Set<String> = []
     @State private var roadSnappedRoute: RoadSnappedRoute?
     @State private var isRouteReplayEnabled = false
     @State private var isRouteReplayPlaying = false
@@ -539,7 +543,7 @@ struct LocationMapView: View {
     /// The companion pane beside the timeline keeps its own slim chrome and opens replay on request.
     private func companionChrome(day: TraceDay, container: GeometryProxy, photoDetails: PhotoMomentDetailSelection) -> some View {
         VStack(spacing: 8) {
-            topChrome
+            topChrome(day: day)
             Spacer(minLength: 0)
             floatingCards(photoDetails: photoDetails)
                 .padding(.horizontal, 12)
@@ -696,6 +700,10 @@ struct LocationMapView: View {
                 onFitSession: !activeSessionPoints.isEmpty ? { fitMapToSession() } : nil,
                 onMyLocation: showUserLocation
             )
+
+            if showsRouteDetailToggle(day: day) {
+                MapRouteDetailButton(showsFullRoutes: showsFullRoutes, action: toggleFullRoutes)
+            }
 
             MapCompass(scope: mapScope)
         }
@@ -1120,6 +1128,9 @@ struct LocationMapView: View {
 
     private func traceMap(day: TraceDay, photoDetails: PhotoMomentDetailSelection) -> some View {
         let legs = routeLegs(day: day)
+        // Arcs need only the stops, so they are worked out only when drawn.
+        let movements = day.isSingleDay && showTravelPath && !showsFullRoutes && !isRouteReplayEnabled
+            ? routeMovements(day: day) : []
         let replayIndex = isRouteReplayEnabled ? routeReplaySnapshot?.index : nil
         let focusedVisitID = presentation == .home && onSelectVisit == nil ? selectedVisit?.id : nil
         let replayFocus = isRouteReplayEnabled ? routeReplaySnapshot?.currentPoint.timestamp : nil
@@ -1146,8 +1157,14 @@ struct LocationMapView: View {
                     if isRouteReplayEnabled, let replayIndex {
                         coloredRoute(legs: legs, day: day, upTo: nil, opacity: 0.35)
                         coloredRoute(legs: legs, day: day, upTo: replayIndex, opacity: 1)
-                    } else if showTravelPath && filteredPoints.count >= 2 {
+                    } else if showTravelPath && showsFullRoutes && filteredPoints.count >= 2 {
                         coloredRoute(legs: legs, day: day, upTo: nil, opacity: 1)
+                    } else if showTravelPath {
+                        // By default each movement is an arc from stop to stop; one tapped open shows its route,
+                        // and keeps its arc when no route was recorded for it.
+                        let expanded = expandedRoutes(movements, legs: legs, day: day)
+                        movementArcs(movements.filter { !expandedMovementIDs.contains($0.id) } + expanded.withoutRoute, day: day)
+                        routeStrokes(expanded.pieces, opacity: 1)
                     }
                 } else if showTravelPath || isRouteReplayEnabled {
                     rangeRoute(day: day)
@@ -1156,8 +1173,27 @@ struct LocationMapView: View {
                     }
                 }
 
-                // Departure times at the start of the day's main legs.
-                if day.isSingleDay, showTravelPath, !isRouteReplayEnabled, presentation == .home {
+                // Stats for the main movements; a tap shows or hides that movement's full route.
+                if !movements.isEmpty {
+                    let labelled = Set(MovementArcPlanner.labelledMovementIDs(movements, expanded: expandedMovementIDs))
+                    ForEach(movements.filter { labelled.contains($0.id) }) { movement in
+                        Annotation(movementTitle(movement), coordinate: movementLabelCoordinate(movement), anchor: .center) {
+                            MapMovementChip(
+                                departure: Self.clockText(movement.departure),
+                                duration: Duration.seconds(movement.duration).formatted(.units(allowed: [.hours, .minutes], width: .narrow)),
+                                distance: DistanceFormatter.format(meters: movement.distanceMeters, usesMetric: usesMetricDistanceUnits),
+                                destination: movement.destinationKey,
+                                isExpanded: expandedMovementIDs.contains(movement.id)
+                            ) {
+                                toggleMovementRoute(movement)
+                            }
+                        }
+                        .annotationTitles(.hidden)
+                    }
+                }
+
+                // Departure times at the start of the day's main legs, when the full route is drawn.
+                if day.isSingleDay, showTravelPath, showsFullRoutes, !isRouteReplayEnabled, presentation == .home {
                     ForEach(timeChips(legs: legs)) { chip in
                         Annotation("", coordinate: chip.coordinate, anchor: .bottom) {
                             MapTimeChip(text: chip.text)
@@ -1438,6 +1474,8 @@ struct LocationMapView: View {
 
     private static let casingStroke = StrokeStyle(lineWidth: 10, lineCap: .round, lineJoin: .round)
     private static let pathStroke5 = StrokeStyle(lineWidth: 5, lineCap: .round, lineJoin: .round)
+    private static let arcStroke = StrokeStyle(lineWidth: 3.5, lineCap: .round, lineJoin: .round)
+    private static let arcCasingStroke = StrokeStyle(lineWidth: 6.5, lineCap: .round, lineJoin: .round)
 
     private func routeLegs(day: TraceDay) -> [RouteLeg] {
         guard day.isSingleDay else { return [] }
@@ -1449,6 +1487,13 @@ struct LocationMapView: View {
         let id: String
         let coordinates: [CLLocationCoordinate2D]
         let ink: Color
+        /// The source points the piece covers.
+        let startIndex: Int
+        let endIndex: Int
+
+        func overlaps(_ ranges: [ClosedRange<Int>]) -> Bool {
+            MovementArcPlanner.pieceOverlaps(startIndex: startIndex, endIndex: endIndex, ranges: ranges)
+        }
     }
 
     private func legInk(at sourceIndex: Int, legs: [RouteLeg], day: TraceDay) -> Color {
@@ -1473,7 +1518,9 @@ struct LocationMapView: View {
             return RoutePiece(
                 id: "\(leg.startIndex)-\(end)",
                 coordinates: points[leg.startIndex...end].map(\.coordinate),
-                ink: day.ink(forPlace: leg.destinationKey)
+                ink: day.ink(forPlace: leg.destinationKey),
+                startIndex: leg.startIndex,
+                endIndex: end
             )
         }
     }
@@ -1483,19 +1530,25 @@ struct LocationMapView: View {
     private func roadPieces(for segment: RoadSnappedRouteSegment, legs: [RouteLeg], day: TraceDay) -> [RoutePiece] {
         let isPerPoint = !segment.isSnapped && segment.coordinates.count == segment.endIndex - segment.startIndex + 1
         guard isPerPoint else {
-            return [RoutePiece(id: segment.id, coordinates: segment.coordinates, ink: legInk(at: segment.startIndex, legs: legs, day: day))]
+            return [RoutePiece(id: segment.id, coordinates: segment.coordinates, ink: legInk(at: segment.startIndex, legs: legs, day: day),
+                               startIndex: segment.startIndex, endIndex: segment.endIndex)]
         }
         return RouteLegPlanner.legRuns(from: segment.startIndex, to: segment.endIndex, in: legs).map { run in
             let lower = run.startIndex - segment.startIndex
             let upper = run.endIndex - segment.startIndex
             let ink = run.legIndex.map { day.ink(forPlace: legs[$0].destinationKey) } ?? TE.textPrimary
-            return RoutePiece(id: "\(segment.id)-\(run.startIndex)", coordinates: Array(segment.coordinates[lower...upper]), ink: ink)
+            return RoutePiece(id: "\(segment.id)-\(run.startIndex)", coordinates: Array(segment.coordinates[lower...upper]), ink: ink,
+                              startIndex: run.startIndex, endIndex: run.endIndex)
         }
     }
 
     @MapContentBuilder
     private func coloredRoute(legs: [RouteLeg], day: TraceDay, upTo sourceIndex: Int?, opacity: Double) -> some MapContent {
-        let pieces = routePieces(legs: legs, day: day, upTo: sourceIndex)
+        routeStrokes(routePieces(legs: legs, day: day, upTo: sourceIndex), opacity: opacity)
+    }
+
+    @MapContentBuilder
+    private func routeStrokes(_ pieces: [RoutePiece], opacity: Double) -> some MapContent {
         ForEach(pieces) { piece in
             MapPolyline(coordinates: piece.coordinates)
                 .stroke(TE.surface.opacity(opacity), style: Self.casingStroke)
@@ -1503,6 +1556,78 @@ struct LocationMapView: View {
         ForEach(pieces) { piece in
             MapPolyline(coordinates: piece.coordinates)
                 .stroke(piece.ink.opacity(opacity), style: Self.pathStroke5)
+        }
+    }
+
+    /// The day's movements between its stops, for the arcs.
+    private func routeMovements(day: TraceDay) -> [RouteMovement] {
+        let stops = day.visits.map { visit in
+            MovementStop(key: day.placeKey(for: visit), arrival: visit.arrivedAt, departure: visit.departedAt,
+                         latitude: visit.latitude, longitude: visit.longitude)
+        }
+        let points = filteredPoints.map {
+            DayPathSample(timestamp: $0.timestamp, latitude: $0.latitude, longitude: $0.longitude)
+        }
+        return MovementArcPlanner.movements(stops: stops, points: points, now: Date())
+    }
+
+    /// Each movement as an arc from stop to stop, inked like the place it leads to, over a paper casing.
+    @MapContentBuilder
+    private func movementArcs(_ movements: [RouteMovement], day: TraceDay) -> some MapContent {
+        ForEach(movements) { movement in
+            MapPolyline(coordinates: MovementArcPlanner.arc(from: movement.origin, to: movement.destination))
+                .stroke(TE.surface, style: Self.arcCasingStroke)
+        }
+        ForEach(movements) { movement in
+            MapPolyline(coordinates: MovementArcPlanner.arc(from: movement.origin, to: movement.destination))
+                .stroke(day.ink(forPlace: movement.destinationKey), style: Self.arcStroke)
+        }
+    }
+
+    private func movementTitle(_ movement: RouteMovement) -> String {
+        guard let destination = movement.destinationKey else { return String(localized: "Movement") }
+        return String(localized: "Movement to \(destination)")
+    }
+
+    /// The route pieces of the movements tapped open, and those of them with nothing to draw (they keep their arc).
+    private func expandedRoutes(_ movements: [RouteMovement], legs: [RouteLeg], day: TraceDay)
+        -> (pieces: [RoutePiece], withoutRoute: [RouteMovement]) {
+        let expanded = movements.filter { expandedMovementIDs.contains($0.id) }
+        guard !expanded.isEmpty else { return ([], []) }
+        let all = filteredPoints.count >= 2 ? routePieces(legs: legs, day: day, upTo: nil) : []
+        var pieces: [RoutePiece] = []
+        var drawn: Set<String> = []
+        var withoutRoute: [RouteMovement] = []
+        for movement in expanded {
+            let own = movement.routeRange.map { range in all.filter { $0.overlaps([range]) } } ?? []
+            if own.isEmpty { withoutRoute.append(movement) }
+            // Neighbouring movements share the boundary pieces at the stop between them.
+            pieces += own.filter { drawn.insert($0.id).inserted }
+        }
+        return (pieces, withoutRoute)
+    }
+
+    /// The top of the arc, where its chip sits.
+    private func movementLabelCoordinate(_ movement: RouteMovement) -> CLLocationCoordinate2D {
+        let arc = MovementArcPlanner.arc(from: movement.origin, to: movement.destination, segments: 2)
+        return arc[arc.count / 2]
+    }
+
+    /// The arcs-or-routes switch belongs to a single day's path; replay always draws the route.
+    private func showsRouteDetailToggle(day: TraceDay) -> Bool {
+        day.isSingleDay && showTravelPath && !isRouteReplayEnabled
+    }
+
+    private func toggleFullRoutes() {
+        showsFullRoutes.toggle()
+        expandedMovementIDs = []
+    }
+
+    private func toggleMovementRoute(_ movement: RouteMovement) {
+        if expandedMovementIDs.contains(movement.id) {
+            expandedMovementIDs.remove(movement.id)
+        } else {
+            expandedMovementIDs.insert(movement.id)
         }
     }
 
@@ -1590,7 +1715,7 @@ struct LocationMapView: View {
     // MARK: - Trace chrome
 
     /// The top-leading corner stays clear for the "Today" capsule drawn by the presenter.
-    private var topChrome: some View {
+    private func topChrome(day: TraceDay) -> some View {
         HStack(alignment: .top, spacing: 12) {
             if presentation == .companion {
                 companionReplayButton
@@ -1633,6 +1758,10 @@ struct LocationMapView: View {
                 MapUserLocationButton(scope: mapScope)
                     .buttonBorderShape(.circle)
                     .tint(TE.textPrimary)
+
+                if showsRouteDetailToggle(day: day) {
+                    MapRouteDetailButton(showsFullRoutes: showsFullRoutes, action: toggleFullRoutes)
+                }
 
                 MapCompass(scope: mapScope)
             }

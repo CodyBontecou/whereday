@@ -153,6 +153,80 @@ struct MapTimeChip: View {
     }
 }
 
+/// A movement's stats at the top of its arc: when it left, how long it took and how far it went.
+/// A tap shows the recorded route for that movement, and a second tap hides it again.
+struct MapMovementChip: View {
+    let departure: String
+    let duration: String
+    let distance: String
+    let destination: String?
+    let isExpanded: Bool
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 4) {
+                Image(systemName: isExpanded ? "point.topleft.down.to.point.bottomright.curvepath.fill"
+                                             : "point.topleft.down.to.point.bottomright.curvepath")
+                    .font(.system(size: 9, weight: .semibold))
+                    .accessibilityHidden(true)
+                Text("\(departure) · \(duration) · \(distance)")
+                    .font(WheredayFont.mono(size: 9.5, relativeTo: .caption2))
+                    .lineLimit(1)
+            }
+            .foregroundStyle(isExpanded ? MapHomeStyle.invertedText : MapHomeStyle.secondaryText)
+            .padding(.horizontal, 7)
+            .frame(minHeight: 20)
+            .background(Capsule().fill(isExpanded ? MapHomeStyle.invertedFill : TE.card.opacity(0.94)))
+            .overlay(Capsule().strokeBorder(isExpanded ? Color.clear : TE.border, lineWidth: 1))
+            .fixedSize()
+            .padding(10)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+        .accessibilityElement(children: .ignore)
+        .accessibilityAddTraits(.isButton)
+        .accessibilityLabel(accessibilityText)
+        .accessibilityHint(Text(isExpanded ? "Hides the recorded route." : "Shows the recorded route."))
+        .accessibilityAddTraits(isExpanded ? .isSelected : [])
+        .accessibilityIdentifier("map.movementChip")
+    }
+
+    private var accessibilityText: Text {
+        if let destination {
+            return Text("To \(destination), left at \(departure), \(duration), \(distance)")
+        }
+        return Text("Left at \(departure), \(duration), \(distance)")
+    }
+}
+
+/// Switches the day map between arcs from stop to stop and the full recorded route.
+struct MapRouteDetailButton: View {
+    let showsFullRoutes: Bool
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Image(systemName: showsFullRoutes ? "point.topleft.down.to.point.bottomright.curvepath.fill"
+                                              : "point.topleft.down.curvedto.point.bottomright.up")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundStyle(TE.textPrimary)
+                .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .padding(2)
+        .mapCard(cornerRadius: 16)
+        .accessibilityLabel(Text("Full routes"))
+        .accessibilityValue(Text(showsFullRoutes ? "On" : "Off"))
+        .accessibilityHint(Text(showsFullRoutes
+            ? "Draws each movement as an arc from stop to stop."
+            : "Draws the recorded route of every movement."))
+        .accessibilityIdentifier("map.fullRoutesToggle")
+    }
+}
+
 /// A place in a multi-day range: sized by, and numbered with, the days it was visited.
 struct MapCountBubble: View {
     let name: String

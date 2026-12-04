@@ -1,0 +1,65 @@
+# The day map draws each movement as an arc from stop to stop by default, with a stats chip
+# (map.movementChip: departure · duration · distance), and the Full routes switch in the map rail
+# (map.fullRoutesToggle) swaps the arcs for the recorded GPS route and back (#179).
+#
+# Prerequisites: an iOS simulator (iPhone 17 portrait, default text size, English) with a Debug
+# install; notification permission already answered (the first launch asks, and the prompt covers
+# the map); Full routes off, which is the default and what this test leaves behind. Don't pass
+# -mapLayer.fullRoutes as a launch argument: the argument domain pins the value and the switch
+# then has no effect.
+# Side effects (synthetic data only): --seed-screenshot-data replaces all data with the synthetic
+# screenshot days and sets hasCompletedOnboarding. Full routes is switched on and back off, so a
+# run that fails between those steps leaves it on; switch it off in the map rail before rerunning.
+#
+# Coordinate exceptions: the runner's tree does not carry the map rail's SwiftUI ids (the recorder
+# derived `text: Map` for the toggle, which matches the whole map), so the toggle taps keep the
+# recorded point: the centre of map.fullRoutesToggle at (0.9, 0.48) on a 402x874 pt iPhone 17, the
+# fourth control in the right rail, below the replay dial and the Layers/Fit/Location stack. The
+# checks stay raw `tool: await-ui-element` steps because they pass on the accessibility tree only.
+# The per-movement chip tap was exercised live but is left out: the chip sits where the seeded
+# day's arc peaks, which moves with the time of day the seed is run at.
+version: 2
+requires:
+  platform: ios
+steps:
+  - echo: Launch with the synthetic screenshot day (Full routes off, the default);
+      expect the movement drawn as an arc with its stats chip.
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --seed-screenshot-data
+          - -Notelet.LatestSeenAppVersion
+          - "2.0"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+          - -usesMetricDistanceUnits
+          - YES
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: map.movementChip
+      timeoutMs: 20000
+  - await: { idle: true }
+  - echo: Tap the Full routes switch (map.fullRoutesToggle) at (0.9, 0.48); expect the
+      stats chip to go away as the full recorded route is drawn.
+  - tap: { x: 0.9, y: 0.48 }
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: map.movementChip
+      timeoutMs: 5000
+  - echo: Tap the Full routes switch again; expect the arc and its stats chip back
+      (and the default restored for the next run).
+  - tap: { x: 0.9, y: 0.48 }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: map.movementChip
+      timeoutMs: 5000

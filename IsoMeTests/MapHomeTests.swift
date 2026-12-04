@@ -410,6 +410,13 @@ final class MapLayerPreferencesTests: XCTestCase {
         XCTAssertFalse(MapLayerPreferences.value(for: MapLayerPreferences.pointMarkersKey, in: defaults))
         XCTAssertTrue(MapLayerPreferences.value(for: MapLayerPreferences.snapToRoadsKey, in: defaults))
         XCTAssertFalse(MapLayerPreferences.value(for: MapLayerPreferences.showOutliersKey, in: defaults))
+        // Movements start as arcs from stop to stop, not the raw GPS route.
+        XCTAssertFalse(MapLayerPreferences.value(for: MapLayerPreferences.fullRoutesKey, in: defaults))
+    }
+
+    func testFullRoutesChoicePersists() {
+        defaults.set(true, forKey: MapLayerPreferences.fullRoutesKey)
+        XCTAssertTrue(MapLayerPreferences.value(for: MapLayerPreferences.fullRoutesKey, in: defaults))
     }
 
     func testStoredSwitchesPersist() {
@@ -427,7 +434,7 @@ final class MapLayerPreferencesTests: XCTestCase {
         XCTAssertEqual(MapLayerPreferences.photoImagesKey, PhotoMapMarkerStyle.imagesKey)
         XCTAssertEqual(MapLayerPreferences.photoDotsKey, PhotoMapMarkerStyle.dotsKey)
         XCTAssertEqual(MapLayerPreferences.showOutliersKey, "showOutliers")
-        XCTAssertEqual(Set(MapLayerPreferences.defaults.keys).count, 12)
+        XCTAssertEqual(Set(MapLayerPreferences.defaults.keys).count, 13)
     }
 
     func testPhotoDisplayRoundTripsThroughTheOlderSwitches() {
@@ -663,5 +670,190 @@ final class MapSheetDragTests: XCTestCase {
         let pulledUp = MapSheetDetent.sheetHeight(detent: .large, containerHeight: height, dragOffset: -400)
         XCTAssertGreaterThan(pulledUp, large)
         XCTAssertLessThan(pulledUp, large + 40)
+    }
+}
+
+final class MovementArcPlannerTests: XCTestCase {
+    private let start = Date(timeIntervalSinceReferenceDate: 800_000_000)
+
+    private func time(_ minutes: Double) -> Date { start.addingTimeInterval(minutes * 60) }
+
+    private func stop(_ key: String, _ arrival: Double, _ departure: Double?, _ latitude: Double, _ longitude: Double) -> MovementStop {
+        MovementStop(key: key, arrival: time(arrival), departure: departure.map(time), latitude: latitude, longitude: longitude)
+    }
+
+    private func point(_ minutes: Double, _ latitude: Double, _ longitude: Double) -> DayPathSample {
+        DayPathSample(timestamp: time(minutes), latitude: latitude, longitude: longitude)
+    }
+
+    func testConnectsConsecutiveStopsWithTheirTimesAndPoints() {
+        let stops = [
+            stop("Home", 0, 60, 52.0, 4.0),
+            stop("Work", 90, nil, 52.05, 4.05)
+        ]
+        let points = [
+            point(30, 52.0, 4.0), point(61, 52.01, 4.01), point(75, 52.03, 4.03),
+            point(89, 52.05, 4.05), point(100, 52.05, 4.05)
+        ]
+        let movements = MovementArcPlanner.movements(stops: stops, points: points, now: time(120))
+
+        XCTAssertEqual(movements.count, 1)
+        let movement = movements[0]
+        XCTAssertEqual(movement.originKey, "Home")
+        XCTAssertEqual(movement.destinationKey, "Work")
+        XCTAssertEqual(movement.departure, time(60))
+        XCTAssertEqual(movement.arrival, time(90))
+        XCTAssertEqual(movement.duration, 30 * 60)
+        XCTAssertEqual(movement.pointRange, 1...3)
+        // The route runs from the last point at Home to the first one at Work.
+        XCTAssertEqual(movement.routeRange, 0...4)
+        // Arcs end on the stops themselves, not on the first or last GPS fix.
+        XCTAssertEqual(movement.origin.latitude, 52.0)
+        XCTAssertEqual(movement.destination.longitude, 4.05)
+        XCTAssertGreaterThan(movement.distanceMeters, 6_000)
+    }
+
+    func testAddsTheTripBeforeTheFirstStopAndAfterTheLastOne() {
+        let stops = [stop("Cafe", 30, 60, 52.02, 4.02)]
+        let points = [
+            point(0, 52.0, 4.0), point(15, 52.01, 4.01), point(45, 52.02, 4.02),
+            point(75, 52.03, 4.03), point(90, 52.04, 4.04)
+        ]
+        let movements = MovementArcPlanner.movements(stops: stops, points: points, now: time(120))
+
+        XCTAssertEqual(movements.map(\.originKey), [nil, "Cafe"])
+        XCTAssertEqual(movements.map(\.destinationKey), ["Cafe", nil])
+        XCTAssertEqual(movements.last?.arrival, time(90))
+        XCTAssertEqual(movements.last?.destination.latitude, 52.04)
+    }
+
+    func testSkipsDriftBetweenStopsAtTheSamePlace() {
+        let stops = [
+            stop("Home", 0, 60, 52.0, 4.0),
+            stop("Home", 62, nil, 52.0002, 4.0002)
+        ]
+        let movements = MovementArcPlanner.movements(stops: stops, points: [point(61, 52.0001, 4.0001)], now: time(90))
+        XCTAssertTrue(movements.isEmpty)
+    }
+
+    func testKeepsARoundTripThatEndsWhereItStarted() {
+        let stops = [
+            stop("Home", 0, 60, 52.0, 4.0),
+            stop("Home", 120, nil, 52.0, 4.0)
+        ]
+        let points = [point(70, 52.0, 4.0), point(80, 52.01, 4.0), point(90, 52.01, 4.01), point(110, 52.0, 4.0)]
+        let movements = MovementArcPlanner.movements(stops: stops, points: points, now: time(130))
+        XCTAssertEqual(movements.count, 1)
+        XCTAssertGreaterThan(movements[0].distanceMeters, 2_000)
+    }
+
+    func testConnectsStopsWithoutAnyRecordedPoints() {
+        let stops = [stop("Home", 0, 60, 52.0, 4.0), stop("Gym", 80, 140, 52.02, 4.0)]
+        let movements = MovementArcPlanner.movements(stops: stops, points: [], now: time(200))
+        XCTAssertEqual(movements.count, 1)
+        XCTAssertNil(movements[0].pointRange)
+        XCTAssertNil(movements[0].routeRange)
+        XCTAssertEqual(movements[0].distanceMeters, 2_224, accuracy: 20)
+    }
+
+    func testPointRangeFindsTheRecordedStretch() {
+        let points = (0..<1_000).map { point(Double($0), 52, 4) }
+        XCTAssertEqual(MovementArcPlanner.pointRange(in: points, from: time(10), to: time(20)), 10...20)
+        XCTAssertEqual(MovementArcPlanner.pointRange(in: points, from: time(10.5), to: time(20.5)), 11...20)
+        XCTAssertNil(MovementArcPlanner.pointRange(in: points, from: time(2_000), to: time(3_000)))
+        XCTAssertNil(MovementArcPlanner.pointRange(in: [], from: time(0), to: time(1)))
+    }
+
+    func testRouteRangeReachesThePointsEitherSideOfTheTrip() {
+        let points = (0..<10).map { point(Double($0 * 10), 52, 4) }
+        // Points 3...5 fall inside; 2 and 6 are the ones the route comes from and goes to.
+        XCTAssertEqual(MovementArcPlanner.routeRange(in: points, from: time(25), to: time(55)), 2...6)
+        // A single point inside still gets a route through its neighbours.
+        XCTAssertEqual(MovementArcPlanner.routeRange(in: points, from: time(38), to: time(42)), 3...5)
+        // No point inside: the step across the trip.
+        XCTAssertEqual(MovementArcPlanner.routeRange(in: points, from: time(41), to: time(49)), 4...5)
+        // Clamped at the ends of the day.
+        XCTAssertEqual(MovementArcPlanner.routeRange(in: points, from: time(-5), to: time(15)), 0...2)
+        XCTAssertEqual(MovementArcPlanner.routeRange(in: points, from: time(85), to: time(200)), 8...9)
+        // Nothing to draw before the first point or with no points.
+        XCTAssertNil(MovementArcPlanner.routeRange(in: points, from: time(-20), to: time(-10)))
+        XCTAssertNil(MovementArcPlanner.routeRange(in: [], from: time(0), to: time(10)))
+    }
+
+    func testRouteReachesStopsWhoseTimesAreOffFromTheGPS() throws {
+        // Work's arrival is recorded at 30 min, but the drive keeps going until 50; Home's departure is recorded
+        // at 20 though the drive starts at 0. The route runs from Home to Work all the same.
+        let stops = [
+            stop("Home", -60, 20, 52.0, 4.0),
+            stop("Work", 30, 120, 52.05, 4.0)
+        ]
+        let points = (0...12).map { index -> DayPathSample in
+            let minutes = Double(index * 5) - 5
+            let progress = min(max(minutes / 50, 0), 1)
+            return point(minutes, 52.0 + 0.05 * progress, 4.0)
+        }
+        let movement = MovementArcPlanner.movements(stops: stops, points: points, now: time(200))[0]
+        let route = try XCTUnwrap(movement.routeRange)
+        XCTAssertLessThanOrEqual(MovementArcPlanner.distance(points[route.lowerBound].coordinate, stops[0].coordinate), 150)
+        XCTAssertLessThanOrEqual(MovementArcPlanner.distance(points[route.upperBound].coordinate, stops[1].coordinate), 150)
+        // It stops at the first point at each stop rather than running on through the stays.
+        XCTAssertEqual(route, 1...11)
+    }
+
+    func testRouteDoesNotRunPastTheNextStopsStay() {
+        // The GPS never reaches Work, but the route stops where Work's stay ends.
+        let stops = [stop("Home", 0, 10, 52.0, 4.0), stop("Work", 20, 30, 52.05, 4.0)]
+        let points = (0...10).map { point(Double($0 * 5), 52.0 + Double($0) * 0.001, 4.0) }
+        let route = MovementArcPlanner.movements(stops: stops, points: points, now: time(60))[0].routeRange
+        XCTAssertEqual(route?.upperBound, 6)
+    }
+
+    func testRoutePiecesIntoAndOutOfTheStopsAreDrawn() {
+        let range = [2...6]
+        // Pieces along the trip, including the steps from the last point before it and to the first after it.
+        XCTAssertTrue(MovementArcPlanner.pieceOverlaps(startIndex: 2, endIndex: 3, ranges: range))
+        XCTAssertTrue(MovementArcPlanner.pieceOverlaps(startIndex: 5, endIndex: 6, ranges: range))
+        XCTAssertTrue(MovementArcPlanner.pieceOverlaps(startIndex: 0, endIndex: 9, ranges: range))
+        // Stays on the far side of a stop only touch the range and stay hidden.
+        XCTAssertFalse(MovementArcPlanner.pieceOverlaps(startIndex: 0, endIndex: 2, ranges: range))
+        XCTAssertFalse(MovementArcPlanner.pieceOverlaps(startIndex: 6, endIndex: 9, ranges: range))
+        XCTAssertFalse(MovementArcPlanner.pieceOverlaps(startIndex: 3, endIndex: 4, ranges: []))
+    }
+
+    func testArcRunsFromOriginToDestinationAndBowsToTheLeft() {
+        let origin = CLLocationCoordinate2D(latitude: 0, longitude: 0)
+        let destination = CLLocationCoordinate2D(latitude: 0, longitude: 1)
+        let arc = MovementArcPlanner.arc(from: origin, to: destination, segments: 16)
+
+        XCTAssertEqual(arc.count, 17)
+        XCTAssertEqual(arc.first?.latitude ?? 1, 0, accuracy: 1e-9)
+        XCTAssertEqual(arc.last?.longitude ?? 0, 1, accuracy: 1e-9)
+        // Heading east, the bow rises to the north, peaking halfway at the bend's share of the length.
+        XCTAssertEqual(arc[8].latitude, 0.18, accuracy: 1e-6)
+        XCTAssertEqual(arc[8].longitude, 0.5, accuracy: 1e-6)
+
+        // The way back bows the other way, so a round trip draws two arcs.
+        let back = MovementArcPlanner.arc(from: destination, to: origin, segments: 16)
+        XCTAssertLessThan(back[8].latitude, 0)
+    }
+
+    func testArcCrossesTheAntimeridianTheShortWay() {
+        let arc = MovementArcPlanner.arc(from: CLLocationCoordinate2D(latitude: 0, longitude: 179.5),
+                                         to: CLLocationCoordinate2D(latitude: 0, longitude: -179.5), segments: 4)
+        XCTAssertTrue(arc.allSatisfy { abs($0.longitude) >= 179 })
+    }
+
+    func testLabelsTheLongestMovementsAndAnyShownInFull() {
+        let stops: [MovementStop] = (0..<10).map { (index: Int) -> MovementStop in
+            let minutes = Double(index * 60)
+            let latitude: Double = 52 + Double(index * index) * 0.001
+            return stop("P\(index)", minutes, minutes + 30, latitude, 4)
+        }
+        let movements = MovementArcPlanner.movements(stops: stops, points: [], now: time(1_000))
+        XCTAssertEqual(movements.count, 9)
+
+        let labelled = MovementArcPlanner.labelledMovementIDs(movements, expanded: [movements[0].id], limit: 3)
+        // The three longest are the last three; the first is labelled because it is shown in full.
+        XCTAssertEqual(labelled, [movements[0].id, movements[6].id, movements[7].id, movements[8].id])
     }
 }

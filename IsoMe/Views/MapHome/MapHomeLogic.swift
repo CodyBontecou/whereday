@@ -103,6 +103,225 @@ enum RouteLegPlanner {
     }
 }
 
+// MARK: - Movements as arcs
+
+/// A stop the day's movements run between, reduced to what the arcs need.
+struct MovementStop: Equatable {
+    let key: String
+    let arrival: Date
+    /// Nil while the stay is still going on.
+    let departure: Date?
+    let latitude: Double
+    let longitude: Double
+
+    var coordinate: CLLocationCoordinate2D { CLLocationCoordinate2D(latitude: latitude, longitude: longitude) }
+}
+
+/// One trip between two stops (or from or to a recorded end of the day), drawn by default as an arc.
+struct RouteMovement: Equatable, Identifiable {
+    /// The stop it leaves; nil when the day starts on the move.
+    let originKey: String?
+    /// The stop it reaches; nil while still on the way after the last stop.
+    let destinationKey: String?
+    let originLatitude: Double
+    let originLongitude: Double
+    let destinationLatitude: Double
+    let destinationLongitude: Double
+    let departure: Date
+    let arrival: Date
+    /// The path points recorded during the trip; nil when none were.
+    let pointRange: ClosedRange<Int>?
+    /// The points its full route is drawn through: those recorded during the trip, widened to reach its stops
+    /// (see `MovementArcPlanner.routeRange`), so the route runs into and out of them. Nil with fewer than two points.
+    let routeRange: ClosedRange<Int>?
+    /// The recorded distance, or the straight line when too few points were recorded.
+    let distanceMeters: Double
+
+    /// Stable within a day, so a movement shown in full stays shown while the route refreshes.
+    var id: String { "\(departure.timeIntervalSinceReferenceDate)-\(arrival.timeIntervalSinceReferenceDate)" }
+    var duration: TimeInterval { max(0, arrival.timeIntervalSince(departure)) }
+    var origin: CLLocationCoordinate2D { CLLocationCoordinate2D(latitude: originLatitude, longitude: originLongitude) }
+    var destination: CLLocationCoordinate2D {
+        CLLocationCoordinate2D(latitude: destinationLatitude, longitude: destinationLongitude)
+    }
+}
+
+/// Turns a day's stops and points into movements, and a movement into the arc the map draws.
+///
+/// Arcs only need the stops and one pass over the points, so the default map draws a handful of short
+/// lines however much GPS the day holds; the full route is built only when asked for.
+enum MovementArcPlanner {
+    /// Trips shorter than this, both as the crow flies and as recorded, are GPS drift around a stop.
+    static let minimumStraightMeters: Double = 100
+    static let minimumRecordedMeters: Double = 250
+
+    /// Movements in time order: between consecutive stops, before the first stop when the day starts on the
+    /// move, and after the last one when the latest point is away from it.
+    static func movements(stops: [MovementStop], points: [DayPathSample], now: Date) -> [RouteMovement] {
+        let stops = stops.sorted { $0.arrival < $1.arrival }
+        var movements: [RouteMovement] = []
+
+        func append(originKey: String?, from origin: CLLocationCoordinate2D, destinationKey: String?,
+                    to destination: CLLocationCoordinate2D, departure: Date, arrival: Date,
+                    originStop: MovementStop? = nil, destinationStop: MovementStop? = nil) {
+            guard arrival >= departure else { return }
+            let range = pointRange(in: points, from: departure, to: arrival)
+            let straight = distance(origin, destination)
+            let recorded = range.map { recordedDistance(points, in: $0) } ?? 0
+            guard straight >= minimumStraightMeters || recorded >= minimumRecordedMeters else { return }
+            movements.append(RouteMovement(
+                originKey: originKey, destinationKey: destinationKey,
+                originLatitude: origin.latitude, originLongitude: origin.longitude,
+                destinationLatitude: destination.latitude, destinationLongitude: destination.longitude,
+                departure: departure, arrival: arrival, pointRange: range,
+                routeRange: routeRange(in: points, from: departure, to: arrival,
+                                       origin: originStop.map { ($0.coordinate, $0.arrival) },
+                                       destination: destinationStop.map { ($0.coordinate, $0.departure ?? now) }),
+                distanceMeters: max(recorded, straight)
+            ))
+        }
+
+        guard let firstStop = stops.first else {
+            // No stops: the whole record is one trip from its first point to its latest.
+            if let first = points.first, let last = points.last, points.count >= 2 {
+                append(originKey: nil, from: first.coordinate, destinationKey: nil, to: last.coordinate,
+                       departure: first.timestamp, arrival: last.timestamp)
+            }
+            return movements
+        }
+
+        if let first = points.first, first.timestamp < firstStop.arrival {
+            append(originKey: nil, from: first.coordinate, destinationKey: firstStop.key, to: firstStop.coordinate,
+                   departure: first.timestamp, arrival: firstStop.arrival, destinationStop: firstStop)
+        }
+
+        for (origin, destination) in zip(stops, stops.dropFirst()) {
+            // A stay without a departure that another follows ended when the next began.
+            let departure = min(origin.departure ?? destination.arrival, destination.arrival)
+            append(originKey: origin.key, from: origin.coordinate, destinationKey: destination.key,
+                   to: destination.coordinate, departure: departure, arrival: destination.arrival,
+                   originStop: origin, destinationStop: destination)
+        }
+
+        if let lastStop = stops.last, let departure = lastStop.departure, departure <= now,
+           let last = points.last, last.timestamp > departure {
+            append(originKey: lastStop.key, from: lastStop.coordinate, destinationKey: nil, to: last.coordinate,
+                   departure: departure, arrival: last.timestamp, originStop: lastStop)
+        }
+        return movements
+    }
+
+    /// Indices of the time-ordered points recorded from `start` through `end`, found by binary search.
+    static func pointRange(in points: [DayPathSample], from start: Date, to end: Date) -> ClosedRange<Int>? {
+        let lower = firstIndex(in: points) { $0.timestamp >= start }
+        let upper = firstIndex(in: points) { $0.timestamp > end } - 1
+        guard lower <= upper, lower < points.count, upper >= 0 else { return nil }
+        return lower...upper
+    }
+
+    /// A route counts as having reached a stop within this distance of it.
+    static let stopReachMeters: Double = 150
+
+    /// `pointRange` widened by one point on each side (clamped), which also spans a trip with no points of its own
+    /// when there are points before and after it. A stop's recorded arrival or departure can be off from the GPS,
+    /// so with a stop given the range keeps going back (to `origin`) or on (to `destination`) until it reaches
+    /// within `stopReachMeters` of it, but never into the time before that stop began or after it ended.
+    static func routeRange(in points: [DayPathSample], from start: Date, to end: Date,
+                           origin: (coordinate: CLLocationCoordinate2D, since: Date)? = nil,
+                           destination: (coordinate: CLLocationCoordinate2D, until: Date)? = nil) -> ClosedRange<Int>? {
+        guard !points.isEmpty else { return nil }
+        var lower = max(firstIndex(in: points) { $0.timestamp >= start } - 1, 0)
+        var upper = min(firstIndex(in: points) { $0.timestamp > end }, points.count - 1)
+        if let origin {
+            while lower > 0, points[lower - 1].timestamp >= origin.since,
+                  distance(points[lower].coordinate, origin.coordinate) > stopReachMeters {
+                lower -= 1
+            }
+        }
+        if let destination {
+            while upper < points.count - 1, points[upper + 1].timestamp <= destination.until,
+                  distance(points[upper].coordinate, destination.coordinate) > stopReachMeters {
+                upper += 1
+            }
+        }
+        guard lower < upper else { return nil }
+        return lower...upper
+    }
+
+    /// Whether a drawn route piece covering points `startIndex...endIndex` runs along any of `ranges`.
+    /// A piece that only touches a range at one end point (the stay on the far side of a stop) does not.
+    static func pieceOverlaps(startIndex: Int, endIndex: Int, ranges: [ClosedRange<Int>]) -> Bool {
+        ranges.contains { startIndex < $0.upperBound && endIndex > $0.lowerBound }
+    }
+
+    /// The first index where `isAfter` turns true in a list ordered so that it does once and stays true.
+    private static func firstIndex(in points: [DayPathSample], where isAfter: (DayPathSample) -> Bool) -> Int {
+        var low = 0
+        var high = points.count
+        while low < high {
+            let mid = (low + high) / 2
+            if isAfter(points[mid]) { high = mid } else { low = mid + 1 }
+        }
+        return low
+    }
+
+    private static func recordedDistance(_ points: [DayPathSample], in range: ClosedRange<Int>) -> Double {
+        guard range.count >= 2 else { return 0 }
+        var total: Double = 0
+        for index in range.dropFirst() {
+            total += distance(points[index - 1].coordinate, points[index].coordinate)
+        }
+        return total
+    }
+
+    static func distance(_ a: CLLocationCoordinate2D, _ b: CLLocationCoordinate2D) -> Double {
+        CLLocation(latitude: a.latitude, longitude: a.longitude)
+            .distance(from: CLLocation(latitude: b.latitude, longitude: b.longitude))
+    }
+
+    /// A gentle curve from `origin` to `destination`, bowed to the left of the direction of travel so a trip
+    /// there and back draws two arcs instead of one line. `bend` is the bow's height as a share of the length.
+    static func arc(from origin: CLLocationCoordinate2D, to destination: CLLocationCoordinate2D,
+                    bend: Double = 0.18, segments: Int = 32) -> [CLLocationCoordinate2D] {
+        var toLongitude = destination.longitude
+        // Cross the antimeridian the short way.
+        if toLongitude - origin.longitude > 180 { toLongitude -= 360 }
+        if toLongitude - origin.longitude < -180 { toLongitude += 360 }
+
+        // A local flat projection: longitude shrinks by the cosine of the latitude.
+        let scale = max(cos((origin.latitude + destination.latitude) / 2 * .pi / 180), 0.01)
+        let x0 = origin.longitude * scale, y0 = origin.latitude
+        let x1 = toLongitude * scale, y1 = destination.latitude
+        let dx = x1 - x0, dy = y1 - y0
+        guard dx != 0 || dy != 0 else { return [origin, destination] }
+        // The control point sits beside the midpoint, at twice the bow's height (a quadratic peaks halfway).
+        let cx = (x0 + x1) / 2 - dy * bend * 2
+        let cy = (y0 + y1) / 2 + dx * bend * 2
+
+        let steps = max(segments, 2)
+        return (0...steps).map { step in
+            let t = Double(step) / Double(steps)
+            let u = 1 - t
+            let x = u * u * x0 + 2 * u * t * cx + t * t * x1
+            let y = u * u * y0 + 2 * u * t * cy + t * t * y1
+            var longitude = x / scale
+            if longitude > 180 { longitude -= 360 }
+            if longitude < -180 { longitude += 360 }
+            return CLLocationCoordinate2D(latitude: min(max(y, -90), 90), longitude: longitude)
+        }
+    }
+
+    /// Which movements get a stats chip: the longest `limit`, in time order, plus any shown in full.
+    static func labelledMovementIDs(_ movements: [RouteMovement], expanded: Set<String>, limit: Int = 6) -> [String] {
+        let longest = Set(movements.sorted { $0.distanceMeters > $1.distanceMeters }.prefix(limit).map(\.id))
+        return movements.map(\.id).filter { longest.contains($0) || expanded.contains($0) }
+    }
+}
+
+extension DayPathSample {
+    var coordinate: CLLocationCoordinate2D { CLLocationCoordinate2D(latitude: latitude, longitude: longitude) }
+}
+
 // MARK: - Several days at once
 
 struct DayVisitSample: Equatable {
@@ -359,6 +578,8 @@ enum MapLayerPreferences {
     static let photoDotsKey = PhotoMapMarkerStyle.dotsKey
     static let suggestionsKey = "showVisitSuggestions" // LocationViewModel.showVisitSuggestionsKey
     static let showOutliersKey = "showOutliers"
+    /// Off: each movement is an arc from stop to stop. On: the full recorded route.
+    static let fullRoutesKey = "mapLayer.fullRoutes"
 
     /// Defaults match the old map, except GPS points: the map home starts uncluttered and Replay shows them.
     static let defaults: [String: Bool] = [
@@ -373,7 +594,8 @@ enum MapLayerPreferences {
         photoImagesKey: true,
         photoDotsKey: false,
         suggestionsKey: false,
-        showOutliersKey: false
+        showOutliersKey: false,
+        fullRoutesKey: false
     ]
 
     static func value(for key: String, in defaults: UserDefaults = .standard) -> Bool {
