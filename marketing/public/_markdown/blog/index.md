@@ -243,6 +243,14 @@ Which 5-year window applies, what counts as a day, and how many days you can sti
 
 [Count your days](https://whereday.com/blog/canada-pr-residency-obligation/)
 
+Guide
+
+### [Canadian snowbirds: count your US days](https://whereday.com/blog/canadian-snowbird-days-in-us/)
+
+Admission, 30-day registration, the IRS 183-day test and provincial health coverage, each counted its own way.
+
+[Count your days](https://whereday.com/blog/canadian-snowbird-days-in-us/)
+
 Citizenship guide
 
 ### [Irish citizenship: count 1,826 days and the 70-day limit](https://whereday.com/blog/irish-citizenship-reckonable-residence/)

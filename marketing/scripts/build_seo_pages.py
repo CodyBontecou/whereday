@@ -329,6 +329,17 @@ PAGES.append({
 })
 
 PAGES.append({
+    "path": "/blog/canadian-snowbird-days-in-us/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Canadian snowbird US days",
+    "type": "BlogPosting",
+    "title": "Canadian Snowbirds: Counting Your US Days, Four Clocks — Whereday",
+    "headline": "Canadian snowbirds: counting your US days (6 months, 183-day test, 30-day registration, OHIP 153 days)",
+    "description": "Four clocks run when a Canadian winters in the US: admission, 30-day registration, the IRS 183-day test and provincial health coverage. See how each is counted.",
+    "lede": "How each count works, tied to its official source, what is still only a pending bill, and an invented example for the IRS weighted test.",
+    "published": "2026-12-04", "modified": "2026-12-04",
+    "source": "canadian-snowbird-days-in-us.html",
+})
+
+PAGES.append({
     "path": "/blog/irish-citizenship-reckonable-residence/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Irish citizenship days",
     "type": "BlogPosting",
     "title": "Irish Citizenship: Count 1,826 Days and the 70-Day Rule — Whereday",
@@ -715,13 +726,21 @@ RELATED = {
      ('/blog/canadian-citizenship-physical-presence/', 'Applying in Canada instead?', 'Count 1,095 days and list your absences.'),
      ('/tools/uk-ilr-absence-calculator/', 'Applying in the UK instead?', 'Check ILR absences and the British citizenship limits.'),
      ('/blog/new-zealand-citizenship-presence-requirement/', 'Applying in New Zealand instead?', 'Count 1,350 days and 240 a year.')],
+ '/blog/canadian-snowbird-days-in-us/': [
+     ('/tools/substantial-presence-test-calculator/', 'Check the IRS weighted test', 'Enter your US days or a Country Days CSV.'),
+     ('/blog/183-day-rule/', 'Which 183-day rule do you mean?', 'The US, UK and treaty tests compared.'),
+     ('/tools/country-days-calculator/', 'Count days from a CSV', 'Check rolling windows and calendar-year totals.'),
+     ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.'),
+     ('/blog/canada-pr-residency-obligation/', 'Canadian PR wintering abroad?', 'Count 730 days in 5 years.'),
+     ('/blog/green-card-time-outside-us/', 'Compare the US green card rule', 'Time outside the US for permanent residents.')],
  '/blog/183-day-rule/': [
      ('/blog/irish-citizenship-reckonable-residence/', 'Applying for Irish citizenship?', 'Count 1,826 days and the 70-day limit.'),
      ('/blog/canadian-citizenship-physical-presence/', 'Applying for Canadian citizenship?', 'Count 1,095 days and list your absences.'),
      ('/tools/substantial-presence-test-calculator/', 'Apply the US weighted test', 'Use a Country Days CSV or US stays you type in.'),
      ('/tools/country-days-calculator/', 'Count calendar years and rolling windows', 'Check 183-day totals, any window and Schengen 90/180.'),
      ('/blog/track-days-in-country-iphone/', 'See how Whereday counts days', 'Travel days, time zones, manual stays and the CSV.'),
-     ('/blog/find-your-travel-history/', 'Rebuild past trips', 'Find dates from official and personal records.')],
+     ('/blog/find-your-travel-history/', 'Rebuild past trips', 'Find dates from official and personal records.'),
+     ('/blog/canadian-snowbird-days-in-us/', 'Canadian snowbird?', 'Four clocks for US winters: admission, registration, tax and health coverage.')],
  '/blog/life360-location-history/': [
      ('/blog/find-my-location-history/', 'Looking in Find My instead?', 'Find My keeps no history, only a current or last known location.'),
      ('/compare/location-history-apps-iphone/', 'Compare location history apps', 'Family sharing apps and personal journals, side by side.'),
@@ -782,7 +801,8 @@ RELATED = {
      ('/blog/track-days-in-country-iphone/', 'Record the dates automatically',
       'See how Whereday records country days and exports the CSV.'),
      ('/tools/naturalization-physical-presence-calculator/', 'Counting for US citizenship?',
-      'Physical presence, continuous residence and the earliest N-400 filing date.')],
+      'Physical presence, continuous residence and the earliest N-400 filing date.'),
+     ('/blog/canadian-snowbird-days-in-us/', 'Canadian snowbird?', 'Four clocks for US winters: admission, registration, tax and health coverage.')],
  '/tools/country-days-calculator/': [
      ('/tools/uk-ilr-absence-calculator/', 'Counting UK absences for ILR?',
       'Check 180 days in any rolling 12 months and the 450 and 90-day citizenship limits.'),
@@ -805,7 +825,8 @@ RELATED = {
      ('/blog/private-location-journal-iphone/', 'Record your next trip',
       'Start a local journal before you leave.'),
      ('/blog/back-up-iphone-location-history/', 'Keep the underlying records',
-      'A country-date summary is not a complete backup.')],
+      'A country-date summary is not a complete backup.'),
+     ('/blog/canadian-snowbird-days-in-us/', 'Canadian snowbird?', 'Four clocks for US winters: admission, registration, tax and health coverage.')],
  '/blog/significant-locations-iphone/': [
      ('/blog/apple-maps-history/', 'See and clear Apple Maps history', 'Recents, Visited Places and Significant Locations compared.'),
      ('/blog/find-my-location-history/', 'Looking in Find My instead?',

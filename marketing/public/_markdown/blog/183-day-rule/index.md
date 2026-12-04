@@ -160,4 +160,8 @@ Travel days, time zones, manual stays and the CSV.
 
 Find dates from official and personal records.
 
+- [Canadian snowbird?](https://whereday.com/blog/canadian-snowbird-days-in-us/)
+
+Four clocks for US winters: admission, registration, tax and health coverage.
+
 Source: https://whereday.com/blog/183-day-rule/
