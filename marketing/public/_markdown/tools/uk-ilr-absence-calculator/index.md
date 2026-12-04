@@ -175,7 +175,7 @@ No. It is a count of the dates you give it. Check the current rules and take adv
 
 Whereday records the countries you’re in on your iPhone and exports Country Days as CSV, so you do not have to rebuild trips from memory.
 
-[Download free for iPhone](https://apps.apple.com/app/id6761960794)
+[Download free for iPhone](https://apps.apple.com/app/id6761960794) [Get it on Google Play](https://play.google.com/store/apps/details?id=com.bontecou.whereday)
 
 ## Read next
 

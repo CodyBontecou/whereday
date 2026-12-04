@@ -101,7 +101,7 @@ Record trips as you take them, so the next list is a review rather than a search
 
 Want to keep a journal of future trips? See [travel journal apps for iPhone compared](https://whereday.com/compare/travel-journal-apps-iphone/).
 
-[Download free for iPhone](https://apps.apple.com/app/id6761960794)
+[Download free for iPhone](https://apps.apple.com/app/id6761960794) [Get it on Google Play](https://play.google.com/store/apps/details?id=com.bontecou.whereday)
 
 ## Read next
 

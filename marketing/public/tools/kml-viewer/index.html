@@ -90,6 +90,9 @@ figcaption { max-width: 320px; color: var(--muted); font-size: 14px; line-height
 .closing a:not(.button) { color: #F08A6B; }
 .closing .button { background: var(--paper); border-color: var(--paper); color: var(--ink); }
 .closing .button:hover { background: #ECE6D8; border-color: #ECE6D8; }
+.closing .button + .button { margin: 8px 0 0 8px; }
+.closing .button-outline { background: transparent; color: var(--paper); }
+.closing .button-outline:hover { background: transparent; border-color: #ECE6D8; color: #ECE6D8; }
 .card { padding: 24px; border: 1px solid var(--rule); border-radius: 18px; background: var(--card); }
 .site-footer { border-top: 1px solid var(--rule); }
 .article-toc { padding: 24px; border: 1px solid var(--rule); border-radius: 18px; background: var(--card); margin-top: 24px; }
@@ -363,7 +366,7 @@ nav.top.shared-navigation { background: rgba(243, 239, 230, 0.9); border-bottom-
 <section aria-labelledby="make-your-own">
   <h2 id="make-your-own">Make your own KML of where you’ve been</h2>
   <p>Whereday records your visits and routes on iPhone and exports KML, GPX, GeoJSON, CSV and more. Convert a file with the <a href="/tools/kml-to-gpx/">KML ⇄ GPX converter</a> or the <a href="/tools/kml-to-csv/">KML to CSV converter</a>, check a GPX in the <a href="/tools/gpx-viewer/">GPX viewer</a>, read <a href="/blog/what-is-a-gpx-file/">what a GPX file is</a>, or browse all the <a href="/tools/">location file tools</a>.</p>
-  <section class="closing" aria-labelledby="record-next"><h2 id="record-next">Make your own KML of where you’ve been.</h2><p>Whereday keeps your location history on your iPhone and exports it in the format you need.</p><a class="button" href="https://apps.apple.com/app/id6761960794">Download free for iPhone</a></section>
+  <section class="closing" aria-labelledby="record-next"><h2 id="record-next">Make your own KML of where you’ve been.</h2><p>Whereday keeps your location history on your iPhone and exports it in the format you need.</p><a class="button" href="https://apps.apple.com/app/id6761960794">Download free for iPhone</a> <a class="button button-outline" href="https://play.google.com/store/apps/details?id=com.bontecou.whereday">Get it on Google Play</a></section>
 </section>
 
 <section aria-labelledby="sources">
@@ -382,7 +385,7 @@ nav.top.shared-navigation { background: rgba(243, 239, 230, 0.9); border-bottom-
     
     <nav class="article-toc" aria-labelledby="read-next-title"><h2 id="read-next-title">Read next</h2><ul><li><a href="/tools/kml-to-gpx/">Convert this to GPX</a><p>Turn KML into GPX locally, keeping gx:Track times.</p></li><li><a href="/tools/kmz-to-gpx/">Convert this KMZ to GPX</a><p>Unzip a KMZ in your browser and convert it, or turn a GPX into a KMZ.</p></li><li><a href="/tools/gpx-viewer/">Check a GPX file</a><p>View a GPX route, points and timestamps without uploading it.</p></li><li><a href="/blog/gpx-kml-geojson-location-history/">Choose between GPX, KML, GeoJSON and CSV</a><p>See what each format keeps, with the same invented trip.</p></li><li><a href="/tools/geojson-viewer/">Open a GeoJSON file</a><p>View a GeoJSON file locally and save points and lines as GPX or KML.</p></li></ul></nav>
   </main>
-  <footer class="site-footer"><a class="brand" href="/">Whereday · isolated.tech</a><div class="footer-links"><a href="/blog/">Guides</a><a href="/compare/">Compare</a><a href="/docs/">Docs</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:cody.bontecou@gmail.com">Support</a></div></footer>
+  <footer class="site-footer"><a class="brand" href="/">Whereday · isolated.tech</a><div class="footer-links"><a href="/blog/">Guides</a><a href="/compare/">Compare</a><a href="/docs/">Docs</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:cody.bontecou@gmail.com">Support</a><a href="https://apps.apple.com/app/id6761960794">App Store</a><a href="https://play.google.com/store/apps/details?id=com.bontecou.whereday">Google Play</a></div></footer>
   
 <script id="shared-navigation-script" type="module" src="/assets/navigation.mjs?v=20261030"></script>
 </body>

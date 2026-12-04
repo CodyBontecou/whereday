@@ -263,7 +263,7 @@ No. It counts days and applies the day-based tests only. Work and home tests, sp
 
 Whereday records the countries you’re in and keeps the dates on your iPhone, and you can export Country Days as CSV whenever you need a count.
 
-[Download free for iPhone](https://apps.apple.com/app/id6761960794)
+[Download free for iPhone](https://apps.apple.com/app/id6761960794) [Get it on Google Play](https://play.google.com/store/apps/details?id=com.bontecou.whereday)
 
 ## Read next
 

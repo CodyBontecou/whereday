@@ -88,6 +88,9 @@ figcaption { max-width: 320px; color: var(--muted); font-size: 14px; line-height
 .closing a:not(.button) { color: #F08A6B; }
 .closing .button { background: var(--paper); border-color: var(--paper); color: var(--ink); }
 .closing .button:hover { background: #ECE6D8; border-color: #ECE6D8; }
+.closing .button + .button { margin: 8px 0 0 8px; }
+.closing .button-outline { background: transparent; color: var(--paper); }
+.closing .button-outline:hover { background: transparent; border-color: #ECE6D8; color: #ECE6D8; }
 .card { padding: 24px; border: 1px solid var(--rule); border-radius: 18px; background: var(--card); }
 .site-footer { border-top: 1px solid var(--rule); }
 .article-toc { padding: 24px; border: 1px solid var(--rule); border-radius: 18px; background: var(--card); margin-top: 24px; }
@@ -381,7 +384,7 @@ nav.top.shared-navigation { background: rgba(243, 239, 230, 0.9); border-bottom-
     </article>
     <nav class="article-toc" aria-labelledby="read-next-title"><h2 id="read-next-title">Read next</h2><ul><li><a href="/blog/apple-watch-location-history/">Using an Apple Watch?</a><p>See where workout routes, Find My and the iPhone keep Watch location data.</p></li><li><a href="/blog/iphone-location-history-by-date/">Looking for one specific day?</a><p>Which sources can jump to a date, and how to rebuild a day without them.</p></li><li><a href="/blog/significant-locations-iphone/">Check Significant Locations and Visited Places</a><p>See the two Apple features that do remember places, and why neither exports.</p></li><li><a href="/blog/view-location-history-iphone/">Find any iPhone location history</a><p>Check Apple Maps, Google Timeline and Whereday, and choose the right download.</p></li></ul></nav>
   </main>
-  <footer class="site-footer"><a class="brand" href="/">Whereday · isolated.tech</a><div class="footer-links"><a href="/blog/">Guides</a><a href="/compare/">Compare</a><a href="/docs/">Docs</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:cody.bontecou@gmail.com">Support</a></div></footer>
+  <footer class="site-footer"><a class="brand" href="/">Whereday · isolated.tech</a><div class="footer-links"><a href="/blog/">Guides</a><a href="/compare/">Compare</a><a href="/docs/">Docs</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:cody.bontecou@gmail.com">Support</a><a href="https://apps.apple.com/app/id6761960794">App Store</a><a href="https://play.google.com/store/apps/details?id=com.bontecou.whereday">Google Play</a></div></footer>
   <!-- Cloudflare Web Analytics -->
 <script>
 (function () {

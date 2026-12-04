@@ -90,6 +90,9 @@ figcaption { max-width: 320px; color: var(--muted); font-size: 14px; line-height
 .closing a:not(.button) { color: #F08A6B; }
 .closing .button { background: var(--paper); border-color: var(--paper); color: var(--ink); }
 .closing .button:hover { background: #ECE6D8; border-color: #ECE6D8; }
+.closing .button + .button { margin: 8px 0 0 8px; }
+.closing .button-outline { background: transparent; color: var(--paper); }
+.closing .button-outline:hover { background: transparent; border-color: #ECE6D8; color: #ECE6D8; }
 .card { padding: 24px; border: 1px solid var(--rule); border-radius: 18px; background: var(--card); }
 .site-footer { border-top: 1px solid var(--rule); }
 .article-toc { padding: 24px; border: 1px solid var(--rule); border-radius: 18px; background: var(--card); margin-top: 24px; }
@@ -417,13 +420,13 @@ nav.top.shared-navigation { background: rgba(243, 239, 230, 0.9); border-bottom-
   <p>Reading the file, counting and making the downloads all happen in your browser. This page blocks network connections and does not include the website’s analytics. The web server receives an ordinary request when you open the page and its scripts, but not your file, your dates or your results. Clearing the page or closing the tab removes them; your original file is never changed. Try the <a href="/tools/gpx-viewer/">GPX viewer</a> for route files.</p>
 </section>
 
-<section class="closing" aria-labelledby="record-next"><h2 id="record-next">Stop typing trips into calculators.</h2><p>Whereday records the countries you visit on your iPhone and exports this CSV. Viewing Country Days and adding manual stays are free.</p><a class="button" href="https://apps.apple.com/app/id6761960794">Download free for iPhone</a></section>
+<section class="closing" aria-labelledby="record-next"><h2 id="record-next">Stop typing trips into calculators.</h2><p>Whereday records the countries you visit on your iPhone and exports this CSV. Viewing Country Days and adding manual stays are free.</p><a class="button" href="https://apps.apple.com/app/id6761960794">Download free for iPhone</a> <a class="button button-outline" href="https://play.google.com/store/apps/details?id=com.bontecou.whereday">Get it on Google Play</a></section>
 <script type="module" src="/assets/country-days.mjs?v=20261118c"></script>
 
     
     <nav class="article-toc" aria-labelledby="read-next-title"><h2 id="read-next-title">Read next</h2><ul><li><a href="/tools/uk-ilr-absence-calculator/">Counting UK absences for ILR?</a><p>Check 180 days in any rolling 12 months and the 450 and 90-day citizenship limits.</p></li><li><a href="/tools/substantial-presence-test-calculator/">Apply the US substantial presence test</a><p>Use the same CSV with the IRS weighted three-year formula.</p></li><li><a href="/tools/visited-countries-map/">Map the countries instead of counting days</a><p>Shade the countries in a location file and see the dates behind each one.</p></li><li><a href="/blog/track-days-in-country-iphone/">Record the dates automatically</a><p>See how Whereday records country days, adds a missing stay and analyses older records.</p></li><li><a href="/blog/183-day-rule/">Which 183-day rule do you mean?</a><p>What counts as a day under the US, UK and treaty tests, with a worked count.</p></li><li><a href="/blog/back-up-iphone-location-history/">Keep the records behind the count</a><p>A country-date CSV is a summary, not a backup of your visits and points.</p></li></ul></nav>
   </main>
-  <footer class="site-footer"><a class="brand" href="/">Whereday · isolated.tech</a><div class="footer-links"><a href="/blog/">Guides</a><a href="/compare/">Compare</a><a href="/docs/">Docs</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:cody.bontecou@gmail.com">Support</a></div></footer>
+  <footer class="site-footer"><a class="brand" href="/">Whereday · isolated.tech</a><div class="footer-links"><a href="/blog/">Guides</a><a href="/compare/">Compare</a><a href="/docs/">Docs</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:cody.bontecou@gmail.com">Support</a><a href="https://apps.apple.com/app/id6761960794">App Store</a><a href="https://play.google.com/store/apps/details?id=com.bontecou.whereday">Google Play</a></div></footer>
   
 <script id="shared-navigation-script" type="module" src="/assets/navigation.mjs?v=20261030"></script>
 </body>
