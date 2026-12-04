@@ -767,7 +767,7 @@ INDEX_PAGE = """
       <div><div class="k">Guides</div><div class="v">__TOTAL__</div></div>
       <div><div class="k">Updated</div><div class="v">__UPDATED__</div></div>
       <div><div class="k">Covers</div><div class="v">Whereday 1.7 · iOS 17+ · watchOS 10+</div></div>
-      <div><div class="k">Questions</div><div class="v"><a href="mailto:cody.bontecou@gmail.com">Email us</a></div></div>
+      <div><div class="k">Questions</div><div class="v"><!--email_off--><a href="mailto:cody.bontecou@gmail.com">Email us</a><!--/email_off--></div></div>
     </div>
   </header>
 

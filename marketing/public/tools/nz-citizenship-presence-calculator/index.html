@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NZ Citizenship Presence Calculator (1,350 &amp; 240 Days) — Whereday</title>
+  <meta name="description" content="Count the 1,350 days and 240 days a year for NZ citizenship from your trips or a Country Days CSV, and find the earliest date to apply. Nothing is uploaded.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://whereday.com/tools/nz-citizenship-presence-calculator/">
+  <meta name="theme-color" content="#F3EFE6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F1626" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="NZ Citizenship Presence Calculator (1,350 &amp; 240 Days) — Whereday">
+  <meta property="og:description" content="Count the 1,350 days and 240 days a year for NZ citizenship from your trips or a Country Days CSV, and find the earliest date to apply. Nothing is uploaded.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://whereday.com/tools/nz-citizenship-presence-calculator/">
+  <meta property="og:image" content="https://whereday.com/screenshots/map-home.png">
+  <meta property="og:image:alt" content="Whereday’s map home, with today’s route coloured by place">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NZ Citizenship Presence Calculator (1,350 &amp; 240 Days) — Whereday">
+  <meta name="twitter:description" content="Count the 1,350 days and 240 days a year for NZ citizenship from your trips or a Country Days CSV, and find the earliest date to apply. Nothing is uploaded.">
+  <meta name="twitter:image" content="https://whereday.com/screenshots/map-home.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <style>:root {
+  color-scheme: light dark;
+  --paper: #F3EFE6;
+  --card: #FBF9F4;
+  --ink: #1E2B45;
+  --muted: #66645D;
+  --rule: #D8D2C3;
+  --rule-soft: #E4DED0;
+  --accent: #A8381F;
+  --rust: #C2462A;
+  --serif: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); font-size: 17px; line-height: 1.6; }
+a { color: var(--accent); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--rust); outline-offset: 4px; }
+.skip-link { position: absolute; left: 16px; top: -80px; padding: 12px; background: var(--card); z-index: 10; }
+.skip-link:focus { top: 16px; }
+.site-nav, .site-footer { max-width: 1120px; margin: auto; padding: 24px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.brand { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); font-family: var(--serif); font-size: 1.3rem; font-weight: 500; text-decoration: none; }
+.brand img { border-radius: 7px; }
+.nav-links, .footer-links { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+.nav-links a, .footer-links a { font-size: 14px; line-height: 20px; }
+.footer-links a { color: var(--ink); }
+.button { display: inline-flex; justify-content: center; align-items: center; min-height: 44px; padding: 10px 20px; border: 1px solid var(--ink); border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 15px; line-height: 22px; font-weight: 600; text-decoration: none; }
+.button:hover { background: #8E2E19; border-color: #8E2E19; text-decoration: none; }
+.button:active { transform: translateY(1px); }
+main { max-width: 960px; margin: auto; padding: 32px 24px 72px; }
+.breadcrumbs { font-family: var(--mono); font-size: 12px; line-height: 20px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 32px; }
+.breadcrumbs a { color: var(--muted); }
+.breadcrumbs ol { padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.breadcrumbs li { margin: 0; }
+.breadcrumbs li + li::before { content: "·"; margin-right: 8px; }
+.eyebrow, .byline, .source-note { color: var(--muted); font-size: 14px; line-height: 20px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; }
+h1, h2, h3 { font-family: var(--serif); text-wrap: balance; letter-spacing: -0.01em; color: var(--ink); }
+h1 { max-width: 760px; font-size: 52px; line-height: 1.05; margin: 16px 0 24px; font-weight: 400; }
+h2 { font-size: 32px; line-height: 1.15; font-weight: 400; margin: 0 0 16px; }
+h3 { font-size: 22px; line-height: 1.25; font-weight: 500; margin: 0 0 12px; }
+p { text-wrap: pretty; margin: 0 0 16px; }
+.lede { max-width: 680px; font-size: 20px; line-height: 1.55; color: var(--ink-soft, #3A465F); }
+header { padding-bottom: 40px; border-bottom: 1px solid var(--rule); }
+section { margin-top: 56px; }
+li { margin-bottom: 12px; }
+ul, ol { padding-left: 24px; }
+li::marker { color: var(--rust); }
+.table-scroll { overflow-x: auto; border: 1px solid var(--rule); border-radius: 18px; margin-bottom: 16px; background: var(--card); }
+table { width: 100%; border-collapse: collapse; background: var(--card); }
+caption { text-align: left; font-family: var(--serif); font-size: 19px; font-weight: 500; padding: 16px; }
+th, td { text-align: left; vertical-align: top; padding: 16px; border-bottom: 1px solid var(--rule-soft); min-width: 160px; }
+th + th, td + td { border-left: 1px solid var(--rule-soft); }
+thead { background: var(--paper-deep, #ECE6D8); }
+thead th { font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.product-example { margin: 48px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
+.product-example img { width: 240px; max-width: 100%; height: auto; border-radius: 28px; border: 6px solid var(--ink); }
+.route-example { margin: 48px 0; }
+.route-example img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--rule); }
+.route-example figcaption { max-width: none; margin-top: 12px; }
+figcaption { max-width: 320px; color: var(--muted); font-size: 14px; line-height: 20px; }
+.closing { padding: 36px; border-radius: 22px; background: var(--ink); color: var(--paper); }
+.closing h2, .closing h3 { color: var(--paper); font-size: 36px; line-height: 1.1; }
+.closing a:not(.button) { color: #F08A6B; }
+.closing .button { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+.closing .button:hover { background: #ECE6D8; border-color: #ECE6D8; }
+.card { padding: 24px; border: 1px solid var(--rule); border-radius: 18px; background: var(--card); }
+.site-footer { border-top: 1px solid var(--rule); }
+.article-toc { padding: 24px; border: 1px solid var(--rule); border-radius: 18px; background: var(--card); margin-top: 24px; }
+.article-toc ol { margin-bottom: 0; }
+pre { padding: 16px; border: 1px solid var(--rule); border-radius: 14px; background: var(--card); overflow-x: auto; font-size: 14px; line-height: 20px; }
+code, pre { font-family: var(--mono); }
+code { overflow-wrap: anywhere; font-size: 0.92em; }
+pre code { overflow-wrap: normal; }
+@media (max-width: 640px) {
+  .site-nav, .site-footer { padding: 16px; gap: 16px; }
+  .nav-links { gap: 12px; }
+  .nav-links a:not(.button) { display: none; }
+  main { padding: 24px 16px 48px; }
+  h1 { font-size: 38px; line-height: 1.08; }
+  h2 { font-size: 26px; line-height: 1.2; }
+  .lede { font-size: 18px; line-height: 28px; }
+  .closing { padding: 24px; }
+  .closing h2 { font-size: 30px; line-height: 36px; }
+  .product-example { flex-direction: column; align-items: flex-start; }
+}
+</style>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://whereday.com/tools/nz-citizenship-presence-calculator/",
+      "url": "https://whereday.com/tools/nz-citizenship-presence-calculator/",
+      "name": "NZ Citizenship Presence Calculator (1,350 & 240 Days) — Whereday",
+      "description": "Count the 1,350 days and 240 days a year for NZ citizenship from your trips or a Country Days CSV, and find the earliest date to apply. Nothing is uploaded.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-04",
+      "author": {
+        "@type": "Person",
+        "name": "Cody Bontecou",
+        "url": "https://isolated.tech"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Whereday",
+          "item": "https://whereday.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tools",
+          "item": "https://whereday.com/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "NZ citizenship days",
+          "item": "https://whereday.com/tools/nz-citizenship-presence-calculator/"
+        }
+      ]
+    }
+  ]
+}</script>
+<style id="shared-navigation-styles">/* Whereday "Reimagined" theme — shared fonts, tokens and base type. Inlined on every page by build_navigation.py, after each page's own styles, so these tokens win. */
+@font-face { font-family: "Inter"; src: url("/assets/fonts/inter-latin-var.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Geist"; src: url("/assets/fonts/geist-var.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("/assets/fonts/ibm-plex-mono-latin-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "IBM Plex Mono"; src: url("/assets/fonts/ibm-plex-mono-latin-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+:root {
+  color-scheme: light dark;
+  --paper: #F3EFE6; --paper-deep: #ECE6D8; --paper-warm: #F7F4EC; --card: #FBF9F4;
+  --ink: #1E2B45; --ink-soft: #3A465F; --mute: #66645D; --muted: #66645D;
+  --rule: #D8D2C3; --rule-soft: #E4DED0;
+  --accent: #A8381F; --accent-deep: #8E2E19; --accent-soft: rgba(194, 70, 42, 0.10); --rust: #C2462A;
+  --ochre: #B7862B; --sage: #5E7F5A; --slate: #7A86A8;
+  --lcd: #3F5C3C; --lcd-bright: #5E7F5A; --lcd-bg: #DFE6D6;
+  --danger: #A8381F; --warning: #8A6420;
+  --serif: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --display: var(--serif);
+  --radius: 14px; --radius-lg: 22px;
+  --shadow: 0 18px 50px -30px rgba(30, 43, 69, 0.45);
+}
+html { background: var(--paper); }
+body { font-family: var(--sans); color: var(--ink); background: var(--paper); }
+::selection { background: rgba(194, 70, 42, 0.18); }
+:where(h1, h2, h3) { font-family: var(--serif); letter-spacing: -0.02em; }
+:where(h1, h2, h3) em { font-style: normal; }
+:where(a):focus-visible { outline: 2px solid var(--rust); outline-offset: 3px; border-radius: 4px; }
+/* Shared components across hand-built pages */
+.btn { border-radius: 999px; font-family: var(--sans); text-transform: none; letter-spacing: 0; font-weight: 600; }
+.btn-primary, .btn.btn-primary { background: var(--ink); border-color: var(--ink); color: var(--paper) !important; }
+.btn-primary:hover { background: var(--accent-deep); border-color: var(--accent-deep); }
+.btn-ghost { border-color: var(--ink); }
+.eyebrow::before { background: var(--rust); }
+.ticker { background: var(--ink); border-color: var(--ink); }
+.ticker-track { color: var(--paper); }
+.ticker-track span::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #F08A6B; }
+/* Navigation */
+.shared-navigation .brand { font-family: var(--serif); font-size: 1.3rem; font-weight: 500; letter-spacing: -0.01em; text-transform: none; color: var(--ink); }
+.shared-navigation .brand img { border-radius: 7px; border: 0; }
+.shared-navigation .brand-dot { display: none; }
+nav.top.shared-navigation { background: rgba(243, 239, 230, 0.9); border-bottom-color: var(--rule); }
+.shared-navigation .nav-links > .btn, .shared-navigation .nav-links > .button { border-radius: 999px; padding-inline: 18px; background: var(--ink); border-color: var(--ink); color: var(--paper) !important; font-family: var(--sans); text-transform: none; letter-spacing: 0; font-weight: 600; }
+.shared-navigation .nav-links > .btn:hover, .shared-navigation .nav-links > .button:hover { background: var(--accent-deep); border-color: var(--accent-deep); transform: none; }
+.shared-navigation .nav-links { display:flex; align-items:center; gap:16px; margin-left:auto; position:relative; }
+.shared-navigation .desktop-navigation { display:flex; align-items:center; gap:16px; }
+.shared-navigation .desktop-navigation a { display:inline-block; font:inherit; font-size:14px; line-height:20px; letter-spacing:normal; text-transform:none; color:var(--ink, #1E2B45); text-decoration:none; }
+.shared-navigation .desktop-navigation a:hover { text-decoration:underline; }
+.shared-navigation a[aria-current] { text-decoration:underline; text-underline-offset:4px; }
+.shared-navigation .mobile-navigation { display:none; }
+.shared-navigation summary { cursor:pointer; padding:8px 12px; min-height:44px; border:1px solid var(--rule, #D8D2C3); border-radius:999px; background:var(--paper, #F3EFE6); color:var(--ink, #1E2B45); font:inherit; font-size:14px; line-height:24px; font-weight:600; }
+.shared-navigation summary:active { transform:translateY(1px); }
+.shared-navigation summary:focus-visible, .shared-navigation a:focus-visible { outline:2px solid var(--rust, #C2462A); outline-offset:4px; }
+.shared-navigation .nav-links > .btn, .shared-navigation .nav-links > .button { min-height:44px; font-size:14px; line-height:20px; }
+.shared-navigation .mobile-navigation-links { position:absolute; right:0; top:calc(100% + 8px); width:min(320px, calc(100vw - 32px)); max-height:70vh; max-height:calc(100dvh - 160px); overflow-y:auto; background:var(--paper, #F3EFE6); border:1px solid var(--rule, #D8D2C3); border-radius:8px; padding:8px; z-index:100; }
+.shared-navigation .mobile-navigation-links a { display:block; font:inherit; font-size:16px; line-height:24px; letter-spacing:normal; text-transform:none; color:var(--ink, #1E2B45); padding:12px 16px; min-height:44px; text-decoration:none; border-radius:4px; }
+.shared-navigation .mobile-navigation-links a[aria-current] { text-decoration:underline; }
+.shared-navigation .mobile-navigation-links a:active { background:#ECE6D8; }
+@media (hover:hover) and (pointer:fine) { .shared-navigation summary:hover, .shared-navigation .mobile-navigation-links a:hover { background:#ECE6D8; } }
+@media (max-width:960px) {
+  .shared-navigation .desktop-navigation { display:none; }
+  .shared-navigation .mobile-navigation { display:block; }
+  .shared-navigation .nav-inner { flex-wrap:wrap; gap:12px; padding:16px; }
+  nav.site-nav.shared-navigation { padding:16px; gap:12px; }
+  .shared-navigation .nav-links { gap:8px; flex-wrap:nowrap; }
+}
+/* Night ink: dark appearance follows the system setting */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #0F1626; --paper-deep: #141C30; --paper-warm: #121A2C; --card: #18213A;
+    --ink: #ECE6D8; --ink-soft: #C9CEDA; --mute: #9AA3B8; --muted: #9AA3B8;
+    --rule: #2C3754; --rule-soft: #222C46;
+    --accent: #F0805F; --accent-deep: #F4A088; --accent-soft: rgba(240, 128, 95, 0.14); --rust: #F0805F;
+    --ochre: #E0B565; --sage: #9DC097; --slate: #8E9BC2;
+    --lcd: #9DC097; --lcd-bright: #9DC097; --lcd-bg: #1F2D24;
+    --danger: #F0805F; --warning: #E0B565; --warn-bg: #2A2416;
+    --shadow: 0 18px 50px -30px rgba(0, 0, 0, 0.8);
+  }
+  /* Panels that are ink-on-paper inverted in light mode stay dark here, one step above the page */
+  .privacy-strip, .trust-card, footer, .ticker, .closing, .cta-panel {
+    --paper: #ECE6D8; --ink: #1B2540; --card: #1B2540; --rule: #2C3754;
+    border: 1px solid #2C3754;
+  }
+  .privacy-readout { background: #141C30 !important; }
+  nav.top, nav.top.shared-navigation { background: rgba(15, 22, 38, 0.9); }
+  .hero-stats { background: var(--card); }
+  .phone { box-shadow: 0 40px 80px -36px rgba(0, 0, 0, 0.9); outline: 1px solid #2C3754; }
+  img[src*="app-store-qr"] { background: #FBF9F4; padding: 8px; border-radius: 10px; }
+  .shared-navigation .nav-links > .btn, .shared-navigation .nav-links > .button { color: #0F1626 !important; }
+  .btn-primary, .btn.btn-primary { color: #0F1626 !important; }
+  .pricing-side .anti-features li::before, .checklist li::before { background-color: #3F5C3C; }
+}
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="site-nav shared-navigation" aria-label="Primary navigation"><a class="brand" href="/"><img src="/app-icon-28.webp" srcset="/app-icon-28.webp 1x, /app-icon-84.webp 3x" width="28" height="28" alt="">Whereday</a><div class="nav-links"><div class="desktop-navigation"><a href="/blog/">Guides</a><a href="/tools/" aria-current="true">Tools</a><a href="/compare/">Compare</a><a href="/docs/">Docs</a><a href="/#pricing">Pricing</a></div><details class="mobile-navigation"><summary>Explore</summary><div class="mobile-navigation-links"><a href="/blog/">Guides</a><a href="/tools/" aria-current="true">Tools</a><a href="/compare/">Compare</a><a href="/docs/">Docs</a><a href="/#pricing">Pricing</a></div></details><a class="button" href="https://apps.apple.com/app/id6761960794">Download free</a></div></nav>
+  <main id="main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Whereday</a></li><li><a href="/tools/">Tools</a></li><li>NZ citizenship days</li></ol></nav>
+    
+    <header><p class="eyebrow">iPhone location journals</p><h1 id="article-title">NZ citizenship presence calculator</h1><p class="lede">List your trips outside New Zealand and see your days in each of the 5 years before you apply, the total against 1,350, and the earliest date you could apply, with every step. A count, not legal advice.</p><p class="byline">By <a href="https://isolated.tech">Cody Bontecou</a>, Whereday’s developer · Reviewed <time datetime="2026-12-04">December 4, 2026</time></p></header>
+    <link rel="stylesheet" href="/assets/gpx-viewer.css">
+<link rel="stylesheet" href="/assets/country-days.css">
+<nav class="article-toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#calculator">The calculator</a></li><li><a href="#the-rule">The rule in brief</a></li><li><a href="#which-years">Which 12-month periods</a></li><li><a href="#what-counts">What counts as a day</a></li><li><a href="#worked-examples">Worked examples</a></li><li><a href="#not-covered">What the tool does not do</a></li><li><a href="#where-your-dates-come-from">Where your dates come from</a></li><li><a href="#faq">Questions</a></li></ol></nav>
+
+<section class="gpx-tool cdc-tool" aria-labelledby="calculator">
+  <h2 id="calculator">Count your 1,350 days and 240 a year</h2>
+  <p class="cdc-limits"><strong>A count, not legal advice.</strong> Enter the date you will apply and the date your resident visa started, then list your trips outside New Zealand, load a Whereday Country Days CSV, or both. The page shows your days in New Zealand in each of the 5 years before the application date, the total against 1,350, the earliest date you could apply, and the working. Missing or wrong dates change every result, and the Department of Internal Affairs decides. <a href="#the-rule">Read the rule</a>. Described from the <a href="https://www.govt.nz/browse/passports-citizenship-and-identity/nz-citizenship/requirements-for-nz-citizenship/presence-requirements">govt.nz presence requirements</a> and a DIA reply, checked on 4 December 2026.</p>
+  <p>Nothing is uploaded or stored, there is no analytics and the page makes no network requests after it loads.</p>
+  <noscript><p>JavaScript is needed to count dates in your browser. The explanations and worked examples below work without it.</p></noscript>
+  <div id="nz-tool" hidden>
+    <fieldset>
+      <legend>Your dates</legend>
+      <div class="cdc-row">
+        <div><label for="nz-application">Application date <span class="gpx-small">(defaults to today)</span></label><input id="nz-application" type="date" min="1900-01-01" max="2100-12-31" required></div>
+        <div><label for="nz-residence">Resident visa start <span class="gpx-small">(optional)</span></label><input id="nz-residence" type="date" min="1900-01-01" max="2100-12-31"></div>
+      </div>
+      <p class="gpx-small">The residence start is the date you first became entitled to stay in New Zealand indefinitely. Days before it never count, and your 5 years must start on or after it. Leave it empty to count every day. <a href="#what-counts">Why it matters</a>.</p>
+      <label for="nz-mode">How the day you leave and the day you arrive back count</label>
+      <select id="nz-mode" aria-describedby="nz-mode-help"></select>
+      <p id="nz-mode-help" class="gpx-small">The official pages do not say how these two days count, so the tool lets you choose. The first option is the default because it gives the lowest count. The results show what each choice changes. <a href="#what-counts">More</a>.</p>
+    </fieldset>
+    <fieldset>
+      <legend>Add a trip outside New Zealand</legend>
+      <form id="nz-trip-form" novalidate>
+        <div class="cdc-row">
+          <div><label for="nz-dep">Departure date <span class="gpx-small">(leaving NZ)</span></label><input id="nz-dep" type="date" min="1900-01-01" max="2100-12-31" required></div>
+          <div><label for="nz-ret">Return date <span class="gpx-small">(empty: still away)</span></label><input id="nz-ret" type="date" min="1900-01-01" max="2100-12-31"></div>
+          <div><label for="nz-note">Note <span class="gpx-small">(optional)</span></label><input id="nz-note" type="text" maxlength="200"></div>
+        </div>
+        <p><label><input id="nz-crown" type="checkbox"> Crown service for the NZ Government (counts as in NZ)</label></p>
+        <div class="gpx-actions"><button type="submit">Add trip</button></div>
+        <p id="nz-trip-error" class="cdc-error" role="alert"></p>
+      </form>
+      <h3 id="nz-trips-title">Your trips</h3>
+      <p id="nz-trips-empty" class="gpx-small">None yet. Without any trips or CSV, every day since your residence start counts as a day in New Zealand. Days between the departure and return dates are away; the two travel days follow the choice above.</p>
+      <ul id="nz-trips" aria-labelledby="nz-trips-title"></ul>
+    </fieldset>
+    <fieldset>
+      <legend>Or load a Whereday Country Days CSV</legend>
+      <label for="nz-file">Choose a CSV <span class="gpx-small">(columns <code>country_code</code> and <code>local_date</code>; up to 10 MiB)</span></label>
+      <input id="nz-file" type="file" accept=".csv,text/csv" aria-describedby="nz-status">
+      <p class="gpx-small">The file is read with the <a href="/tools/country-days-calculator/#csv-format">same rules and row checks as the days-in-country calculator</a>. A date with an <code>NZ</code> row is a day in New Zealand. A date with only other countries is away. A date with both <code>NZ</code> and another country is a travel day and follows the choice above. A date with no row is a gap: it is listed and not counted, never filled in. From today on, a date with no row is assumed to be in New Zealand so the earliest-date search can look ahead. Typed trips take priority over the file where they overlap.</p>
+    </fieldset>
+    <div class="gpx-actions"><button id="nz-example-pass" type="button">Try the invented example: passes</button><button id="nz-example-fail" type="button">Try the invented example: one year short</button><button id="nz-clear" type="button" disabled>Clear everything</button></div>
+    <p>Invented sample CSVs: <a href="/samples/synthetic-nz-citizenship-pass.csv" download>synthetic-nz-citizenship-pass.csv</a> and <a href="/samples/synthetic-nz-citizenship-one-year-short.csv" download>synthetic-nz-citizenship-one-year-short.csv</a>. Load a CSV with the file box, and set the application date and residence start from <a href="#worked-examples">the worked examples</a>.</p>
+    <p id="nz-status" role="status" aria-live="polite">Enter your dates, add trips or load a CSV. The examples and sample files contain invented dates, not anyone’s real trips.</p>
+    <div id="nz-rejected" hidden>
+      <h3 id="nz-rejected-title">CSV rows that were not used</h3>
+      <div class="table-scroll" role="region" aria-labelledby="nz-rejected-title" tabindex="0"><table><thead><tr><th scope="col">File line</th><th scope="col">Problem</th><th scope="col">Row text</th></tr></thead><tbody id="nz-rejected-rows"></tbody></table></div>
+    </div>
+    <h3>Result</h3>
+    <div id="nz-result" aria-live="polite"></div>
+  </div>
+</section>
+
+<section aria-labelledby="the-rule">
+  <h2 id="the-rule">The rule in brief</h2>
+  <p>For citizenship by grant, <a href="https://www.govt.nz/browse/passports-citizenship-and-identity/nz-citizenship/requirements-for-nz-citizenship/presence-requirements">govt.nz</a> says you need at least <strong>1,350 days</strong> in New Zealand across the 5 years, and at least <strong>240 days in each 12-month period</strong>. In plain English, govt.nz says you might not meet it if you have been out of New Zealand for longer than 4 months in any 12-month period, or for more than 15 months in total in the 5 years before you apply. It also says time overseas on Crown service for the New Zealand Government counts as time in New Zealand. The 5 years are the 5 years before the application date.</p>
+  <p>The <a href="/blog/new-zealand-citizenship-presence-requirement/">NZ citizenship presence guide</a> explains the rule and why the 240-day test usually binds first. This tool does the arithmetic. govt.nz also has a <a href="https://www.govt.nz/browse/passports-citizenship-and-identity/nz-citizenship/requirements-for-nz-citizenship/check-you-meet-the-requirements-for-nz-citizenship/">self-check tool</a> for a yes or no answer.</p>
+</section>
+
+<section aria-labelledby="which-years">
+  <h2 id="which-years">Which 12-month periods</h2>
+  <p>The main result uses <strong>5 fixed years counted back from the application date</strong>. That reading comes from a Department of Internal Affairs reply to an official information request, <a href="https://fyi.org.nz/request/18902-what-the-term-each-12-month-period-in-the-presence-requirement-having-been-in-new-zealand-for-at-least-240-days-in-each-12-month-period-in-the-last-5-years-means-exactly-for-citizenship-by-grant">published on FYI.org.nz on 18 March 2022</a>. The reply says the period is the five years immediately before you apply, and that “the 12 month periods referred to are each of the years in that five years.” Its example for an application on 17 March 2022 gives blocks from 17 Mar 2017 – 16 Mar 2018 to 17 Mar 2021 – 16 Mar 2022. That is a reply to one person, not a published rule; the legal source is section 8 of the <a href="https://www.legislation.govt.nz/act/public/1977/61/en/latest/">Citizenship Act 1977</a>, so read its wording there.</p>
+  <p>The tool also shows <strong>the lowest number of days in New Zealand in any rolling 365-day window</strong> inside your 5 years. It is labelled “stricter check, not the DIA reading”. It is there so a person with a long trip can see their margin: a window that straddles two fixed years can be lower than either. The earliest-date search reports both: the first date that passes on the fixed years and the total, and the first date that also passes the rolling check.</p>
+  <p>If you are choosing a date to apply, ask the Citizenship Office which reading they use. See <a href="https://www.dia.govt.nz/Regulatory-Stewardship---Citizenship">DIA citizenship regulatory information</a>.</p>
+</section>
+
+<section aria-labelledby="what-counts">
+  <h2 id="what-counts">What counts as a day</h2>
+  <ul>
+    <li><strong>The day you leave and the day you arrive back.</strong> Neither govt.nz nor the DIA reply says how these count. The selector offers three readings: both away (the default, because it gives the lowest count), both in New Zealand, or departure day away and arrival day in New Zealand. The results show how many days each choice moves in each year. These are the tool’s options, not DIA positions. A same-day trip out and back is away only under the first reading.</li>
+    <li><strong>Crown service.</strong> govt.nz says time overseas on Crown service for the New Zealand Government counts as time in New Zealand. Tick the box on a trip and every day from departure to return, including the travel days, counts as in New Zealand. Only tick it if it applies.</li>
+    <li><strong>Days before residence.</strong> The DIA reply quotes the statutory wording about days on which you were entitled under the Immigration Act 2009 to be in New Zealand indefinitely. Enter the date you first became entitled (your resident visa start) and the tool counts nothing before it. If your 5 years start before that date, it shows “not yet 5 years as a resident” and the date they are complete.</li>
+    <li><strong>The Minister can reduce the requirement in some cases.</strong> The tool does not apply that. Ask the Citizenship Office, using the <a href="https://www.govt.nz/browse/passports-citizenship-and-identity/nz-citizenship/requirements-for-nz-citizenship/presence-requirements">govt.nz presence requirements</a> page as the starting point.</li>
+    <li><strong>Each date counts at most once.</strong> Overlapping trips cannot count a day twice.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="worked-examples">
+  <h2 id="worked-examples">Worked examples</h2>
+  <p><strong>Both examples are invented, not anyone’s real travel.</strong> Each has a sample CSV and an example button in the calculator that reproduce these numbers. In the CSVs, days away are recorded as <code>AU</code> and the departure and arrival days have a row for both countries. To use a CSV, load it and enter the application date and residence start shown below.</p>
+
+  <h3>Example 1: passes</h3>
+  <p>Resident visa start 10 March 2020, application date 1 December 2026, so the 5 years run from 1 December 2021 to 30 November 2026 (1,826 days). Download <a href="/samples/synthetic-nz-citizenship-pass.csv" download>synthetic-nz-citizenship-pass.csv</a>. Trips:</p>
+  <div class="table-scroll" role="region" aria-label="Invented trips, example 1" tabindex="0"><table><thead><tr><th scope="col">Left</th><th scope="col">Returned</th></tr></thead><tbody>
+    <tr><td>2022-01-10</td><td>2022-02-05</td></tr>
+    <tr><td>2023-06-01</td><td>2023-06-20</td></tr>
+    <tr><td>2024-04-02</td><td>2024-05-10</td></tr>
+    <tr><td>2025-08-15</td><td>2025-09-30</td></tr>
+    <tr><td>2026-03-01</td><td>2026-03-14</td></tr>
+  </tbody></table></div>
+  <p>With both travel days counted as away (the default), days in New Zealand in the 5 fixed years, newest first, are 351, 318, 327, 345 and 338: <strong>1,679 in total</strong>, 329 above 1,350, and every year is above 240. Days away total 147. The lowest rolling 365-day count is 304 (15 March 2025 to 14 March 2026). With both travel days in New Zealand the years are 353, 320, 329, 347 and 340 (1,689); with departure away and arrival in New Zealand they are 352, 319, 328, 346 and 339 (1,684). The year from 1 December 2023 has 366 days because it contains 29 February 2024. The earliest passing date is the date entered, 1 December 2026.</p>
+
+  <h3>Example 2: one year short</h3>
+  <p>Resident visa start 1 June 2020, application date 1 March 2027, so the 5 years run from 1 March 2022 to 28 February 2027 (1,826 days, including 29 February 2024). This uses the same invented trips as the <a href="/blog/new-zealand-citizenship-presence-requirement/#example">NZ guide’s worked example</a>. Download <a href="/samples/synthetic-nz-citizenship-one-year-short.csv" download>synthetic-nz-citizenship-one-year-short.csv</a>. Trips:</p>
+  <div class="table-scroll" role="region" aria-label="Invented trips, example 2" tabindex="0"><table><thead><tr><th scope="col">Left</th><th scope="col">Returned</th><th scope="col">Note</th></tr></thead><tbody>
+    <tr><td>2022-07-10</td><td>2022-08-03</td><td></td></tr>
+    <tr><td>2023-12-20</td><td>2024-01-08</td><td></td></tr>
+    <tr><td>2024-08-14</td><td>2024-12-22</td><td>130 days between the travel days</td></tr>
+    <tr><td>2025-06-02</td><td>2025-06-20</td><td></td></tr>
+    <tr><td>2026-11-04</td><td>2026-11-25</td><td></td></tr>
+  </tbody></table></div>
+  <div class="table-scroll" role="region" aria-label="Example 2, days in NZ by reading" tabindex="0"><table><thead><tr><th scope="col">Reading</th><th scope="col">Year 1</th><th scope="col">Year 2</th><th scope="col">Year 3</th><th scope="col">Year 4</th><th scope="col">Year 5</th><th scope="col">Total</th></tr></thead><tbody>
+    <tr><th scope="row">Both away (default)</th><td>343</td><td>346</td><td><strong>234</strong></td><td>346</td><td>340</td><td>1,609</td></tr>
+    <tr><th scope="row">Both in NZ</th><td>345</td><td>348</td><td><strong>236</strong></td><td>348</td><td>342</td><td>1,619</td></tr>
+    <tr><th scope="row">Leave away, arrive in NZ (the guide’s)</th><td>344</td><td>347</td><td><strong>235</strong></td><td>347</td><td>341</td><td>1,614</td></tr>
+  </tbody></table></div>
+  <p>Year 1 is 1 March 2026 to 28 February 2027, and year 3 is 1 March 2024 to 28 February 2025, which holds the 130-day trip. Under every reading year 3 is under 240 while the total is far above 1,350, so the 240-day test fails and the total does not matter. The lowest rolling 365-day count is 215 (21 June 2024 to 20 June 2025) under the default reading, and the worst 12 months have 150 days away, more than 4 months. The earliest passing application dates are 8 September 2027 (default), 5 September 2027 (both in NZ) and 6 September 2027 (the guide’s reading), assuming no further trips. Also passing the stricter check: 8 September 2029, 5 September 2029 and 6 September 2029. Entering the earliest date as the application date passes, and the day before fails.</p>
+</section>
+
+<section aria-labelledby="not-covered">
+  <h2 id="not-covered">What the tool does not do</h2>
+  <ul>
+    <li><strong>No legal advice, and no decision.</strong> It counts days. The Department of Internal Affairs decides.</li>
+    <li><strong>No other requirements.</strong> It does not check resident visa conditions, character, language or the intention to stay in New Zealand. See the <a href="https://www.govt.nz/browse/passports-citizenship-and-identity/nz-citizenship/requirements-for-nz-citizenship/check-you-meet-the-requirements-for-nz-citizenship/">govt.nz self-check</a>.</li>
+    <li><strong>No ministerial discretion.</strong> It never reduces the requirement.</li>
+    <li><strong>No guess for dates you did not give.</strong> A date with no record is left out and flagged, not assumed.</li>
+  </ul>
+  <p>Counting for another country? See the <a href="/blog/australian-citizenship-residence-requirement/">Australian</a> or <a href="/blog/canadian-citizenship-physical-presence/">Canadian</a> citizenship guides, or the <a href="/tools/pr-residency-obligation-calculator/">Canada PR residency calculator</a>.</p>
+</section>
+
+<section aria-labelledby="where-your-dates-come-from">
+  <h2 id="where-your-dates-come-from">Where your dates come from</h2>
+  <p>New Zealand Customs lets you request your own travel movements with form NZCS 150 (<a href="https://www.customs.govt.nz/about-us/travel-movements-request">travel movements request</a>). Check them against passport stamps and booking emails. <a href="/blog/find-your-travel-history/">Find your travel history</a> covers more sources.</p>
+  <p>With Whereday, open <strong>Timeline → Country Days</strong>, choose <strong>All time</strong> and tap <strong>Export</strong>. The CSV has <code>country_code</code> and <code>local_date</code> columns, which this tool reads. Recorded days only cover the time the app was recording, so earlier periods need another source. <a href="/blog/track-days-in-country-iphone/">How Whereday records country days</a> explains travel days and adding a missing stay. To count days in other countries or any rolling window, use the <a href="/tools/country-days-calculator/">days-in-country calculator</a>.</p>
+  <p><strong>Don’t have your dates?</strong> Whereday logs the country you’re in each day on your iPhone and exports Country Days as CSV.</p>
+  <p><a class="button" href="https://apps.apple.com/app/id6761960794">Download free for iPhone</a></p>
+</section>
+
+<section aria-labelledby="faq">
+  <h2 id="faq">Questions</h2>
+  <h3>Does the day I leave count?</h3>
+  <p>The official pages do not say. Neither <a href="https://www.govt.nz/browse/passports-citizenship-and-identity/nz-citizenship/requirements-for-nz-citizenship/presence-requirements">govt.nz</a> nor the <a href="https://fyi.org.nz/request/18902-what-the-term-each-12-month-period-in-the-presence-requirement-having-been-in-new-zealand-for-at-least-240-days-in-each-12-month-period-in-the-last-5-years-means-exactly-for-citizenship-by-grant">DIA reply</a> addresses departure or arrival days. The tool defaults to counting both as away because that gives the lowest count, and shows what the other readings change.</p>
+  <h3>Is it any 12 months or 5 fixed years?</h3>
+  <p>The DIA reply says the 12-month periods are each of the years in the five years before you apply, which is 5 fixed blocks counted back from the application date. The tool uses that, and shows the lowest rolling 365-day count separately as a stricter check. See <a href="#which-years">which 12-month periods</a>.</p>
+  <h3>Does time before my resident visa count?</h3>
+  <p>The tool does not count it. Enter the date you first became entitled to stay indefinitely. If your 5 years start before it, the tool says you are not yet 5 years as a resident.</p>
+  <h3>What if my CSV has gaps?</h3>
+  <p>Dates with no row are listed and not counted as days in New Zealand, and not counted as days away either. The result shows the range the total could fall in. Gaps make the count uncertain, not zero.</p>
+  <h3>When is the earliest I can apply?</h3>
+  <p>The tool steps the application date forward a day at a time, up to 6 years, and reports the first date where the total and every fixed year pass with your chosen reading. It assumes no future trips unless you enter them. Whether to apply that day is for you to confirm with the Citizenship Office.</p>
+  <p>Sources: <a href="https://www.govt.nz/browse/passports-citizenship-and-identity/nz-citizenship/requirements-for-nz-citizenship/presence-requirements">govt.nz presence requirements</a>; <a href="https://www.govt.nz/browse/passports-citizenship-and-identity/nz-citizenship/requirements-for-nz-citizenship/check-you-meet-the-requirements-for-nz-citizenship/">govt.nz self-check</a>; <a href="https://fyi.org.nz/request/18902-what-the-term-each-12-month-period-in-the-presence-requirement-having-been-in-new-zealand-for-at-least-240-days-in-each-12-month-period-in-the-last-5-years-means-exactly-for-citizenship-by-grant">DIA reply on FYI.org.nz, 18 March 2022</a>; <a href="https://www.legislation.govt.nz/act/public/1977/61/en/latest/">Citizenship Act 1977</a>; <a href="https://www.dia.govt.nz/Regulatory-Stewardship---Citizenship">DIA citizenship regulatory information</a>; <a href="https://www.customs.govt.nz/about-us/travel-movements-request">NZ Customs travel movements request</a>.</p>
+</section>
+
+<section class="closing" aria-labelledby="record-next"><h2 id="record-next">Keep the dates behind your 1,350-day count</h2><p>Whereday logs the country you’re in each day on your iPhone and exports Country Days as CSV, so you do not have to rebuild trips from memory.</p><a class="button" href="https://apps.apple.com/app/id6761960794">Download free for iPhone</a></section>
+<script type="module" src="/assets/nz.mjs?v=20261204"></script>
+
+    
+    <nav class="article-toc" aria-labelledby="read-next-title"><h2 id="read-next-title">Read next</h2><ul><li><a href="/blog/new-zealand-citizenship-presence-requirement/">Read the rule behind the count</a><p>What govt.nz leaves open, and an invented example worked two ways.</p></li><li><a href="/tools/country-days-calculator/">Count days in other countries</a><p>Check Schengen 90/180, any rolling window and calendar-year totals.</p></li><li><a href="/blog/track-days-in-country-iphone/">Record the dates automatically</a><p>See how Whereday records country days and exports the CSV.</p></li><li><a href="/blog/find-your-travel-history/">Find the dates for your trips</a><p>Check past trips against official and personal records.</p></li><li><a href="/blog/australian-citizenship-residence-requirement/">Applying in Australia instead?</a><p>Count days in and outside Australia.</p></li><li><a href="/tools/pr-residency-obligation-calculator/">Keeping Canadian PR status?</a><p>Count 730 days in 5 years.</p></li></ul></nav>
+  </main>
+  <footer class="site-footer"><a class="brand" href="/">Whereday · isolated.tech</a><div class="footer-links"><a href="/blog/">Guides</a><a href="/compare/">Compare</a><a href="/docs/">Docs</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><!--email_off--><a href="mailto:cody.bontecou@gmail.com">Support</a><!--/email_off--></div></footer>
+  
+<script id="shared-navigation-script" type="module" src="/assets/navigation.mjs?v=20261030"></script>
+</body>
+</html>
