@@ -68,8 +68,9 @@ Motion is deliberately not used, so Motion & Fitness is not needed.
   draws a straight line from the stay to the first new point, as it does across any gap.
 - GPS can't see underground. A phone in a subway with no fixes for 5 minutes counts as still; the
   geofence or a significant change wakes the GPS when it surfaces or changes cell.
-- While the app is suspended, the "Stop after" timer can't fire. The check runs when the GPS wakes or
-  the app next launches, and the recording stops at that point.
+- While the app is suspended, the "Stop after" timer can't fire. The check runs when the GPS wakes, a
+  fix arrives or the app next launches; the recording then ends at its deadline (start + Stop after),
+  and fixes arriving after the deadline are not saved.
 - The Live Activity doesn't update while the GPS rests.
 
 ## Measuring battery impact

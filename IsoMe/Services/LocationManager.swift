@@ -419,8 +419,13 @@ final class LocationManager: NSObject, ObservableObject {
     private func stopTracking(reason: TrackingChangeReason) {
         resumeAfterAccessResolution = false
         let control = SharedRecordingControl.shared
-        let endedAt = control.isApplying && control.intent?.isRecording == false
+        var endedAt = control.isApplying && control.intent?.isRecording == false
             ? (control.intent?.changedAt ?? Date()) : Date()
+        if reason == .autoStop, let deadline = autoStopDeadline {
+            // Caught up late (the app was suspended while the GPS rested, or relaunched):
+            // the recording ended at its deadline, not when the app next ran.
+            endedAt = min(endedAt, deadline)
+        }
         let sharedSessionID = activeRecordingSessionID ?? control.intent?.sessionID
         let sharedStartedAt = trackingStartTime ?? control.intent?.startedAt ?? endedAt
         let wasTracking = isTrackingEnabled
@@ -766,6 +771,16 @@ final class LocationManager: NSObject, ObservableObject {
                 self?.stopTracking(reason: .autoStop)
             }
         }
+    }
+
+    /// When "Stop after" ends this recording. nil when it runs until stopped.
+    var autoStopDeadline: Date? {
+        Self.autoStopDeadline(start: trackingStartTime, stopAfterHours: stopAfterHours)
+    }
+
+    static func autoStopDeadline(start: Date?, stopAfterHours: Double) -> Date? {
+        guard stopAfterHours > 0, let start else { return nil }
+        return start.addingTimeInterval(stopAfterHours * 3600)
     }
 
     var remainingTime: TimeInterval? {
@@ -1617,6 +1632,13 @@ extension LocationManager: CLLocationManagerDelegate {
                     "Skipped \(staleCount) cached fix\(staleCount == 1 ? "" : "es") from before recording started",
                     category: .location
                 )
+            }
+
+            // A suspended app (GPS resting) can't fire the auto-stop timer. A fix that arrives past
+            // the deadline stops the recording there instead of becoming part of it.
+            if let deadline = autoStopDeadline, Date() >= deadline {
+                stopTracking(reason: .autoStop)
+                return
             }
 
             // This iPhone recorded these moments, whether or not the sampler keeps every fix.
