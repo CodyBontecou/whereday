@@ -46,8 +46,8 @@ Pending bills. Proposals often called the “Canadian Snowbird Visa Act” or �
 
 USCIS says aliens aged 14 and over who were not registered and fingerprinted when they got a visa, and who stay in the US 30 days or longer, must register. It applies to each stay, so check it every time you enter ([USCIS](https://www.uscis.gov/alienregistration)).
 
-- Who is already registered: people issued an I-94 (even if it has expired) and those admitted on a visa. USCIS lists Canadian visitors who entered at a land port and were not issued an I-94 as not registered, so they must register if they stay 30 days or more.
-- How: Form G-325R is filed online through a USCIS online account. Only the account owner can submit it. USCIS says Canadian visitors generally do not need a biometric appointment and get their evidence of registration directly after submitting.
+- Who is already registered: people issued an I-94 (even if it has expired) and those admitted on a visa. USCIS lists Canadian visitors who entered at a land port and were not issued an I-94 as not registered, so they may need to register if they stay 30 days or more.
+- How: Form G-325R is filed online through a USCIS online account. Only the account owner can submit it. USCIS says some applicants, such as Canadian visitors, may not need a biometric appointment.
 - Carry proof: anyone 18 or older must carry evidence of registration, on a device or printed. USCIS says failing to do so is a misdemeanor.
 
 USCIS must be told of an address change within 10 days. Read the [USCIS page](https://www.uscis.gov/alienregistration) for the current details before you travel.
@@ -72,7 +72,7 @@ Person A has at least 31 days in 2026 and 226.7 weighted days, which is 183 or m
 
 ## Provincial health coverage
 
-Provinces set their own rules, and they differ. For Ontario, the province says you must be physically present in Ontario for 153 days in any 12-month period to be eligible for OHIP, and you may be away up to seven months in a 12-month period ([Ontario: OHIP coverage while outside Canada](https://www.ontario.ca/page/ohip-coverage-while-outside-canada); [Apply for OHIP](https://www.ontario.ca/page/apply-ohip-and-get-health-card)). A 365-day year minus 153 days leaves at most 212 days away. Ontario has separate rules for longer absences, so read its page. OHIP covers only limited emergency care outside Canada, so travel insurance is a separate question.
+Provinces set their own rules, and they differ. For Ontario, the province says you must be physically present in Ontario for 153 days in any 12-month period to be eligible for OHIP, and you may be away up to seven months in a 12-month period ([Ontario: OHIP coverage while outside Canada](https://www.ontario.ca/page/ohip-coverage-while-outside-canada); [Apply for OHIP](https://www.ontario.ca/page/apply-ohip-and-get-health-card)). A 365-day year minus 153 days leaves at most 212 days away. Ontario has separate rules for longer absences, so read its page.
 
 This guide does not give numbers for other provinces. Check your own province’s health ministry page.
 
