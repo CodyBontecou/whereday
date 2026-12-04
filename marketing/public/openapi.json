@@ -32,13 +32,15 @@
                 },
                 "example": {
                   "name": "Whereday",
-                  "summary": "An open source location journal for iPhone and Apple Watch, with on-device visits, GPS routes, and optional portable export.",
+                  "summary": "An open source location journal for iPhone, Apple Watch and Android, with on-device visits, GPS routes, and optional portable export.",
                   "homepage": "https://whereday.com/",
                   "appStore": "https://apps.apple.com/app/id6761960794",
+                  "googlePlay": "https://play.google.com/store/apps/details?id=com.bontecou.whereday",
                   "sourceRepository": "https://github.com/CodyBontecou/whereday",
                   "platforms": [
                     "iOS 17 or later",
-                    "watchOS 10 or later"
+                    "watchOS 10 or later",
+                    "Android 10 or later"
                   ],
                   "capabilities": [
                     "Visit detection during tracking",
@@ -206,6 +208,7 @@
           "summary",
           "homepage",
           "appStore",
+          "googlePlay",
           "sourceRepository",
           "platforms",
           "capabilities",
@@ -232,7 +235,12 @@
           "appStore": {
             "type": "string",
             "format": "uri",
-            "description": "Official download link."
+            "description": "Official App Store download link for iPhone and Apple Watch."
+          },
+          "googlePlay": {
+            "type": "string",
+            "format": "uri",
+            "description": "Official Google Play download link for Android."
           },
           "sourceRepository": {
             "type": "string",

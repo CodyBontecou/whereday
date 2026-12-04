@@ -1,12 +1,12 @@
-iPhone · Apple Watch · 位置日记
+iPhone · Apple Watch · Android · 位置日记
 
 # 记住去过的地方。
 把旅程留在
 自己的手机里。
 
-开始追踪后，记录路线并检测到访地点，在 iPhone 上回顾每天的行程。无需账户，Whereday 不运营存储你位置历史的服务器。
+开始追踪后，记录路线并检测到访地点，在手机上回顾每天的行程。无需账户，Whereday 不运营存储你位置历史的服务器。
 
-[在 App Store 查看](https://apps.apple.com/app/id6761960794)[阅读使用指南（英文）](https://whereday.com/docs/)
+[在 App Store 查看](https://apps.apple.com/app/id6761960794)[在 Google Play 查看](https://play.google.com/store/apps/details?id=com.bontecou.whereday)[阅读使用指南（英文）](https://whereday.com/docs/)
 
 下载免费。从 1.8 版本起，新用户需通过符合条件的试用、订阅或终身购买来开启追踪。现有用户保留免费追踪及原有购买权益。
 
@@ -62,11 +62,11 @@ iPhone · Apple Watch · 位置日记
 
 不需要。Whereday 记录你自行开启追踪后的地点和路线；1.8 版本可预览并导入受支持的 Google 时间线 JSON。请先保留原始文件，再查看[导入步骤与格式限制（英文）](https://whereday.com/blog/import-google-timeline-iphone/)。
 
-## 在 App Store 查看
+## 在 App Store 或 Google Play 查看
 
 下载免费。从 1.8 版本起，新用户需通过符合条件的试用、订阅或终身购买来开启追踪。现有用户保留免费追踪及原有购买权益。
 
-[在 App Store 查看](https://apps.apple.com/app/id6761960794)
+[在 App Store 查看](https://apps.apple.com/app/id6761960794)[在 Google Play 查看](https://play.google.com/store/apps/details?id=com.bontecou.whereday)
 
 本页为简体中文产品介绍。早期功能核对基于 1.7.16；追踪和导出权限、Google 时间线导入说明已按已核实的 1.8 版本更新。详细文档和隐私政策目前提供英文版本；应用语言与地区可用性请查看各产品的商店页面或发行说明。
 
