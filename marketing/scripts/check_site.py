@@ -105,6 +105,34 @@ def canonical_errors(path, page):
     return []
 
 
+def header_rules(text):
+    """Parse a Cloudflare Pages _headers file into (URL pattern, headers) pairs."""
+    rules = []
+    for line in text.splitlines():
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        if not line[0].isspace():
+            rules.append((line.strip(), []))
+        elif rules:
+            name, _, value = line.strip().partition(":")
+            rules[-1][1].append((name.strip().lower(), value.strip().lower()))
+    return rules
+
+
+def samples_noindex_errors(text):
+    """Every /samples/ file must be served with X-Robots-Tag: noindex."""
+    rules = header_rules(text)
+    covered = any(pattern == "/samples/*" and ("x-robots-tag", "noindex") in headers
+                  for pattern, headers in rules)
+    errors = [] if covered else ["_headers: missing '/samples/*' rule with 'X-Robots-Tag: noindex'"]
+    for pattern, headers in rules:
+        # A "! X-Robots-Tag" line detaches the header that the splat rule set.
+        if pattern.startswith("/samples/") and any(
+                name.startswith("!") and name[1:].strip() == "x-robots-tag" for name, _ in headers):
+            errors.append(f"_headers: {pattern} removes X-Robots-Tag")
+    return errors
+
+
 EMAIL_OFF = re.compile(r"<!--email_off-->.*?<!--/email_off-->", re.S)
 SCRIPT = re.compile(r"<script\b.*?</script>", re.S | re.I)
 EMAIL = re.compile(r"mailto:|[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
@@ -219,6 +247,8 @@ def check():
                 for tag, href in page.language_switches
             ):
                 page.errors.append(f"home languages: missing reader language link to {other_path}")
+
+    errors.extend(samples_noindex_errors((PUBLIC / "_headers").read_text(encoding="utf-8")))
 
     from blog_inventory import check as check_blog_inventory
     try:

@@ -29,6 +29,8 @@ pages), and the sitemap lists only those URLs; `check_site.py` fails the build o
 Cloudflare redirects `http`, `www`, `isome.isolated.tech`, `.html`, `index.html` and the
 other trailing-slash form to that URL. `worker.js` sends a canonical `Link` header for
 Markdown copies (`/_markdown/*.md` and `Accept: text/markdown`) pointing at the HTML page.
+Sample data files under `/samples/` are downloads, not pages: `public/_headers` serves them
+all with `X-Robots-Tag: noindex`, and `check_site.py` fails if that `/samples/*` rule is missing.
 
 The homepage, blog hub, and original private-journal article remain directly
 editable HTML. The hub's `Blog.blogPost` list is synchronized from published
