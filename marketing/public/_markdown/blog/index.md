@@ -81,6 +81,14 @@ Find existing Apple or Google records, check why a day is empty, and understand 
 
 Guide
 
+### [Android location history: where Google Timeline lives now](https://whereday.com/blog/android-location-history/)
+
+Open Timeline on Android, see why it is empty, export it and keep your own history.
+
+[Read the Android guide](https://whereday.com/blog/android-location-history/)
+
+Guide
+
 ### [Google Maps Timeline on iPhone: where it is and how to keep it](https://whereday.com/blog/google-maps-timeline-iphone/)
 
 Find Timeline, see why it is empty, back it up, move it to a new iPhone and export a copy.

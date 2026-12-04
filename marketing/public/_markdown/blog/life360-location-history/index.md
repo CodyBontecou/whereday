@@ -36,6 +36,8 @@ Location History shown, as listed on Life360’s plans page
 
 Life360’s own article [How to See Location History](https://www.life360.com/blog/how-to-track-location-history) also says the free plan shows up to 2 days and Gold and Platinum show up to 30 days. Plan names, prices and what’s included vary by country, so check [Life360’s plans page](https://www.life360.com/plans-pricing) for what applies to you. This post leaves prices out on purpose.
 
+Using Android? See [where Android keeps location history now](https://whereday.com/blog/android-location-history/).
+
 Checked November 27, 2026 against Life360’s plans page and its blog article above. Life360 can change plans at any time.
 
 ## How to see location history in Life360

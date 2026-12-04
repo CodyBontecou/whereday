@@ -268,6 +268,19 @@ PAGES.append({
 })
 
 PAGES.append({
+    "path": "/blog/android-location-history/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Android location history",
+    "type": "BlogPosting",
+    "title": "Android Location History: Find Google Timeline — Whereday",
+    "headline": "Android location history: where Google Timeline lives now",
+    "description": "Where Android keeps location history now, how to open Google Maps Timeline, why it is empty, how to export it and how to keep your own history.",
+    "lede": "Where Timeline lives on Android, why it looks empty or short, how to export it, and how to keep a history of your own.",
+    "published": "2026-12-04", "modified": "2026-12-04",
+    "source": "android-location-history.html",
+    "image": "/screenshots/android-map-home.webp",
+    "image_alt": "Whereday for Android’s map home with an invented day’s route; the data is invented",
+})
+
+PAGES.append({
     "path": "/blog/iphone-photos-map/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Photos map on iPhone",
     "type": "BlogPosting",
     "title": "See Your Photos on a Map on iPhone — Whereday",
@@ -607,6 +620,11 @@ RELATED = {
      ('/blog/gpx-kml-geojson-location-history/', 'Choose between GPX, KML, GeoJSON and CSV',
       'See what each format keeps, with the same invented trip.'),
      ('/blog/gpx-to-google-maps/', 'Put it on Google Maps', 'Import the GPX into My Maps on a computer, then view it on iPhone.')],
+ '/blog/android-location-history/': [
+     ('/blog/google-maps-timeline-iphone/', 'On iPhone instead?', 'Find Timeline, back it up and export it on iPhone.'),
+     ('/blog/import-google-timeline-iphone/', 'Import a Google Timeline export', 'Preview visits and points before saving anything.'),
+     ('/tools/google-timeline-inspector/', 'Check what is inside your export', 'Inspect a Timeline JSON locally in your browser.'),
+     ('/blog/google-timeline-json-formats/', 'Understand the JSON formats', 'See what each Google Timeline export contains.')],
  '/blog/google-maps-timeline-iphone/': [
      ('/blog/import-google-timeline-iphone/', 'Import a saved Google JSON', 'Preview visits and points before saving anything.'),
      ('/tools/google-timeline-inspector/', 'Check what is inside your export', 'Inspect a Timeline JSON locally in your browser.'),

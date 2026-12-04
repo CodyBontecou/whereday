@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Android Location History: Find Google Timeline — Whereday</title>
+  <meta name="description" content="Where Android keeps location history now, how to open Google Maps Timeline, why it is empty, how to export it and how to keep your own history.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://whereday.com/blog/android-location-history/">
+  <meta name="theme-color" content="#F3EFE6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F1626" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="Android Location History: Find Google Timeline — Whereday">
+  <meta property="og:description" content="Where Android keeps location history now, how to open Google Maps Timeline, why it is empty, how to export it and how to keep your own history.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://whereday.com/blog/android-location-history/">
+  <meta property="og:image" content="https://whereday.com/screenshots/android-map-home.webp">
+  <meta property="og:image:alt" content="Whereday for Android’s map home with an invented day’s route; the data is invented">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Android Location History: Find Google Timeline — Whereday">
+  <meta name="twitter:description" content="Where Android keeps location history now, how to open Google Maps Timeline, why it is empty, how to export it and how to keep your own history.">
+  <meta name="twitter:image" content="https://whereday.com/screenshots/android-map-home.webp">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <style>:root {
+  color-scheme: light dark;
+  --paper: #F3EFE6;
+  --card: #FBF9F4;
+  --ink: #1E2B45;
+  --muted: #66645D;
+  --rule: #D8D2C3;
+  --rule-soft: #E4DED0;
+  --accent: #A8381F;
+  --rust: #C2462A;
+  --serif: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); font-size: 17px; line-height: 1.6; }
+a { color: var(--accent); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--rust); outline-offset: 4px; }
+.skip-link { position: absolute; left: 16px; top: -80px; padding: 12px; background: var(--card); z-index: 10; }
+.skip-link:focus { top: 16px; }
+.site-nav, .site-footer { max-width: 1120px; margin: auto; padding: 24px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.brand { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); font-family: var(--serif); font-size: 1.3rem; font-weight: 500; text-decoration: none; }
+.brand img { border-radius: 7px; }
+.nav-links, .footer-links { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+.nav-links a, .footer-links a { font-size: 14px; line-height: 20px; }
+.footer-links a { color: var(--ink); }
+.button { display: inline-flex; justify-content: center; align-items: center; min-height: 44px; padding: 10px 20px; border: 1px solid var(--ink); border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 15px; line-height: 22px; font-weight: 600; text-decoration: none; }
+.button:hover { background: #8E2E19; border-color: #8E2E19; text-decoration: none; }
+.button:active { transform: translateY(1px); }
+main { max-width: 960px; margin: auto; padding: 32px 24px 72px; }
+.breadcrumbs { font-family: var(--mono); font-size: 12px; line-height: 20px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 32px; }
+.breadcrumbs a { color: var(--muted); }
+.breadcrumbs ol { padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.breadcrumbs li { margin: 0; }
+.breadcrumbs li + li::before { content: "·"; margin-right: 8px; }
+.eyebrow, .byline, .source-note { color: var(--muted); font-size: 14px; line-height: 20px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; }
+h1, h2, h3 { font-family: var(--serif); text-wrap: balance; letter-spacing: -0.01em; color: var(--ink); }
+h1 { max-width: 760px; font-size: 52px; line-height: 1.05; margin: 16px 0 24px; font-weight: 400; }
+h2 { font-size: 32px; line-height: 1.15; font-weight: 400; margin: 0 0 16px; }
+h3 { font-size: 22px; line-height: 1.25; font-weight: 500; margin: 0 0 12px; }
+p { text-wrap: pretty; margin: 0 0 16px; }
+.lede { max-width: 680px; font-size: 20px; line-height: 1.55; color: var(--ink-soft, #3A465F); }
+header { padding-bottom: 40px; border-bottom: 1px solid var(--rule); }
+section { margin-top: 56px; }
+li { margin-bottom: 12px; }
+ul, ol { padding-left: 24px; }
+li::marker { color: var(--rust); }
+.table-scroll { overflow-x: auto; border: 1px solid var(--rule); border-radius: 18px; margin-bottom: 16px; background: var(--card); }
+table { width: 100%; border-collapse: collapse; background: var(--card); }
+caption { text-align: left; font-family: var(--serif); font-size: 19px; font-weight: 500; padding: 16px; }
+th, td { text-align: left; vertical-align: top; padding: 16px; border-bottom: 1px solid var(--rule-soft); min-width: 160px; }
+th + th, td + td { border-left: 1px solid var(--rule-soft); }
+thead { background: var(--paper-deep, #ECE6D8); }
+thead th { font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.product-example { margin: 48px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
+.product-example img { width: 240px; max-width: 100%; height: auto; border-radius: 28px; border: 6px solid var(--ink); }
+.route-example { margin: 48px 0; }
+.route-example img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--rule); }
+.route-example figcaption { max-width: none; margin-top: 12px; }
+figcaption { max-width: 320px; color: var(--muted); font-size: 14px; line-height: 20px; }
+.closing { padding: 36px; border-radius: 22px; background: var(--ink); color: var(--paper); }
+.closing h2, .closing h3 { color: var(--paper); font-size: 36px; line-height: 1.1; }
+.closing a:not(.button) { color: #F08A6B; }
+.closing .button { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+.closing .button:hover { background: #ECE6D8; border-color: #ECE6D8; }
+.card { padding: 24px; border: 1px solid var(--rule); border-radius: 18px; background: var(--card); }
+.site-footer { border-top: 1px solid var(--rule); }
+.article-toc { padding: 24px; border: 1px solid var(--rule); border-radius: 18px; background: var(--card); margin-top: 24px; }
+.article-toc ol { margin-bottom: 0; }
+pre { padding: 16px; border: 1px solid var(--rule); border-radius: 14px; background: var(--card); overflow-x: auto; font-size: 14px; line-height: 20px; }
+code, pre { font-family: var(--mono); }
+code { overflow-wrap: anywhere; font-size: 0.92em; }
+pre code { overflow-wrap: normal; }
+@media (max-width: 640px) {
+  .site-nav, .site-footer { padding: 16px; gap: 16px; }
+  .nav-links { gap: 12px; }
+  .nav-links a:not(.button) { display: none; }
+  main { padding: 24px 16px 48px; }
+  h1 { font-size: 38px; line-height: 1.08; }
+  h2 { font-size: 26px; line-height: 1.2; }
+  .lede { font-size: 18px; line-height: 28px; }
+  .closing { padding: 24px; }
+  .closing h2 { font-size: 30px; line-height: 36px; }
+  .product-example { flex-direction: column; align-items: flex-start; }
+}
+</style>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://whereday.com/blog/android-location-history/",
+      "url": "https://whereday.com/blog/android-location-history/",
+      "name": "Android Location History: Find Google Timeline — Whereday",
+      "description": "Where Android keeps location history now, how to open Google Maps Timeline, why it is empty, how to export it and how to keep your own history.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-04",
+      "author": {
+        "@type": "Person",
+        "name": "Cody Bontecou",
+        "url": "https://isolated.tech"
+      },
+      "headline": "Android location history: where Google Timeline lives now",
+      "datePublished": "2026-12-04",
+      "mainEntityOfPage": "https://whereday.com/blog/android-location-history/",
+      "image": "https://whereday.com/screenshots/android-map-home.webp",
+      "publisher": {
+        "@type": "Organization",
+        "name": "isolated.tech",
+        "url": "https://isolated.tech"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Whereday",
+          "item": "https://whereday.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://whereday.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Android location history",
+          "item": "https://whereday.com/blog/android-location-history/"
+        }
+      ]
+    }
+  ]
+}</script>
+<style id="shared-navigation-styles">/* Whereday "Reimagined" theme — shared fonts, tokens and base type. Inlined on every page by build_navigation.py, after each page's own styles, so these tokens win. */
+@font-face { font-family: "Inter"; src: url("/assets/fonts/inter-latin-var.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Geist"; src: url("/assets/fonts/geist-var.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("/assets/fonts/ibm-plex-mono-latin-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "IBM Plex Mono"; src: url("/assets/fonts/ibm-plex-mono-latin-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+:root {
+  color-scheme: light dark;
+  --paper: #F3EFE6; --paper-deep: #ECE6D8; --paper-warm: #F7F4EC; --card: #FBF9F4;
+  --ink: #1E2B45; --ink-soft: #3A465F; --mute: #66645D; --muted: #66645D;
+  --rule: #D8D2C3; --rule-soft: #E4DED0;
+  --accent: #A8381F; --accent-deep: #8E2E19; --accent-soft: rgba(194, 70, 42, 0.10); --rust: #C2462A;
+  --ochre: #B7862B; --sage: #5E7F5A; --slate: #7A86A8;
+  --lcd: #3F5C3C; --lcd-bright: #5E7F5A; --lcd-bg: #DFE6D6;
+  --danger: #A8381F; --warning: #8A6420;
+  --serif: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --display: var(--serif);
+  --radius: 14px; --radius-lg: 22px;
+  --shadow: 0 18px 50px -30px rgba(30, 43, 69, 0.45);
+}
+html { background: var(--paper); }
+body { font-family: var(--sans); color: var(--ink); background: var(--paper); }
+::selection { background: rgba(194, 70, 42, 0.18); }
+:where(h1, h2, h3) { font-family: var(--serif); letter-spacing: -0.02em; }
+:where(h1, h2, h3) em { font-style: normal; }
+:where(a):focus-visible { outline: 2px solid var(--rust); outline-offset: 3px; border-radius: 4px; }
+/* Shared components across hand-built pages */
+.btn { border-radius: 999px; font-family: var(--sans); text-transform: none; letter-spacing: 0; font-weight: 600; }
+.btn-primary, .btn.btn-primary { background: var(--ink); border-color: var(--ink); color: var(--paper) !important; }
+.btn-primary:hover { background: var(--accent-deep); border-color: var(--accent-deep); }
+.btn-ghost { border-color: var(--ink); }
+.eyebrow::before { background: var(--rust); }
+.ticker { background: var(--ink); border-color: var(--ink); }
+.ticker-track { color: var(--paper); }
+.ticker-track span::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #F08A6B; }
+/* Navigation */
+.shared-navigation .brand { font-family: var(--serif); font-size: 1.3rem; font-weight: 500; letter-spacing: -0.01em; text-transform: none; color: var(--ink); }
+.shared-navigation .brand img { border-radius: 7px; border: 0; }
+.shared-navigation .brand-dot { display: none; }
+nav.top.shared-navigation { background: rgba(243, 239, 230, 0.9); border-bottom-color: var(--rule); }
+.shared-navigation .nav-links > .btn, .shared-navigation .nav-links > .button { border-radius: 999px; padding-inline: 18px; background: var(--ink); border-color: var(--ink); color: var(--paper) !important; font-family: var(--sans); text-transform: none; letter-spacing: 0; font-weight: 600; }
+.shared-navigation .nav-links > .btn:hover, .shared-navigation .nav-links > .button:hover { background: var(--accent-deep); border-color: var(--accent-deep); transform: none; }
+.shared-navigation .nav-links { display:flex; align-items:center; gap:16px; margin-left:auto; position:relative; }
+.shared-navigation .desktop-navigation { display:flex; align-items:center; gap:16px; }
+.shared-navigation .desktop-navigation a { display:inline-block; font:inherit; font-size:14px; line-height:20px; letter-spacing:normal; text-transform:none; color:var(--ink, #1E2B45); text-decoration:none; }
+.shared-navigation .desktop-navigation a:hover { text-decoration:underline; }
+.shared-navigation a[aria-current] { text-decoration:underline; text-underline-offset:4px; }
+.shared-navigation .mobile-navigation { display:none; }
+.shared-navigation summary { cursor:pointer; padding:8px 12px; min-height:44px; border:1px solid var(--rule, #D8D2C3); border-radius:999px; background:var(--paper, #F3EFE6); color:var(--ink, #1E2B45); font:inherit; font-size:14px; line-height:24px; font-weight:600; }
+.shared-navigation summary:active { transform:translateY(1px); }
+.shared-navigation summary:focus-visible, .shared-navigation a:focus-visible { outline:2px solid var(--rust, #C2462A); outline-offset:4px; }
+.shared-navigation .nav-links > .btn, .shared-navigation .nav-links > .button { min-height:44px; font-size:14px; line-height:20px; }
+.shared-navigation .mobile-navigation-links { position:absolute; right:0; top:calc(100% + 8px); width:min(320px, calc(100vw - 32px)); max-height:70vh; max-height:calc(100dvh - 160px); overflow-y:auto; background:var(--paper, #F3EFE6); border:1px solid var(--rule, #D8D2C3); border-radius:8px; padding:8px; z-index:100; }
+.shared-navigation .mobile-navigation-links a { display:block; font:inherit; font-size:16px; line-height:24px; letter-spacing:normal; text-transform:none; color:var(--ink, #1E2B45); padding:12px 16px; min-height:44px; text-decoration:none; border-radius:4px; }
+.shared-navigation .mobile-navigation-links a[aria-current] { text-decoration:underline; }
+.shared-navigation .mobile-navigation-links a:active { background:#ECE6D8; }
+@media (hover:hover) and (pointer:fine) { .shared-navigation summary:hover, .shared-navigation .mobile-navigation-links a:hover { background:#ECE6D8; } }
+@media (max-width:960px) {
+  .shared-navigation .desktop-navigation { display:none; }
+  .shared-navigation .mobile-navigation { display:block; }
+  .shared-navigation .nav-inner { flex-wrap:wrap; gap:12px; padding:16px; }
+  nav.site-nav.shared-navigation { padding:16px; gap:12px; }
+  .shared-navigation .nav-links { gap:8px; flex-wrap:nowrap; }
+}
+/* Night ink: dark appearance follows the system setting */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #0F1626; --paper-deep: #141C30; --paper-warm: #121A2C; --card: #18213A;
+    --ink: #ECE6D8; --ink-soft: #C9CEDA; --mute: #9AA3B8; --muted: #9AA3B8;
+    --rule: #2C3754; --rule-soft: #222C46;
+    --accent: #F0805F; --accent-deep: #F4A088; --accent-soft: rgba(240, 128, 95, 0.14); --rust: #F0805F;
+    --ochre: #E0B565; --sage: #9DC097; --slate: #8E9BC2;
+    --lcd: #9DC097; --lcd-bright: #9DC097; --lcd-bg: #1F2D24;
+    --danger: #F0805F; --warning: #E0B565; --warn-bg: #2A2416;
+    --shadow: 0 18px 50px -30px rgba(0, 0, 0, 0.8);
+  }
+  /* Panels that are ink-on-paper inverted in light mode stay dark here, one step above the page */
+  .privacy-strip, .trust-card, footer, .ticker, .closing, .cta-panel {
+    --paper: #ECE6D8; --ink: #1B2540; --card: #1B2540; --rule: #2C3754;
+    border: 1px solid #2C3754;
+  }
+  .privacy-readout { background: #141C30 !important; }
+  nav.top, nav.top.shared-navigation { background: rgba(15, 22, 38, 0.9); }
+  .hero-stats { background: var(--card); }
+  .phone { box-shadow: 0 40px 80px -36px rgba(0, 0, 0, 0.9); outline: 1px solid #2C3754; }
+  img[src*="app-store-qr"] { background: #FBF9F4; padding: 8px; border-radius: 10px; }
+  .shared-navigation .nav-links > .btn, .shared-navigation .nav-links > .button { color: #0F1626 !important; }
+  .btn-primary, .btn.btn-primary { color: #0F1626 !important; }
+  .pricing-side .anti-features li::before, .checklist li::before { background-color: #3F5C3C; }
+}
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="site-nav shared-navigation" aria-label="Primary navigation"><a class="brand" href="/"><img src="/app-icon-28.webp" srcset="/app-icon-28.webp 1x, /app-icon-84.webp 3x" width="28" height="28" alt="">Whereday</a><div class="nav-links"><div class="desktop-navigation"><a href="/blog/" aria-current="true">Guides</a><a href="/tools/">Tools</a><a href="/compare/">Compare</a><a href="/docs/">Docs</a><a href="/#pricing">Pricing</a></div><details class="mobile-navigation"><summary>Explore</summary><div class="mobile-navigation-links"><a href="/blog/" aria-current="true">Guides</a><a href="/tools/">Tools</a><a href="/compare/">Compare</a><a href="/docs/">Docs</a><a href="/#pricing">Pricing</a></div></details><a class="button" href="https://apps.apple.com/app/id6761960794">Download free</a></div></nav>
+  <main id="main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Whereday</a></li><li><a href="/blog/">Guides</a></li><li>Android location history</li></ol></nav>
+    <article aria-labelledby="article-title">
+    <header><p class="eyebrow">Practical iPhone guides</p><h1 id="article-title">Android location history: where Google Timeline lives now</h1><p class="lede">Where Timeline lives on Android, why it looks empty or short, how to export it, and how to keep a history of your own.</p><p class="byline">By <a href="https://isolated.tech">Cody Bontecou</a>, Whereday’s developer · Reviewed <time datetime="2026-12-04">December 4, 2026</time></p></header>
+    <section aria-labelledby="quick-answer">
+  <h2 id="quick-answer">Where Android keeps your location history now</h2>
+  <p><strong>On Android, your location history is Google Maps Timeline, and it’s saved on the phone itself.</strong> Open Google Maps, tap your profile picture or initial, then tap <strong>Your Timeline</strong>. Google’s <a href="https://support.google.com/accounts/answer/14200149">account help</a> says each eligible signed-in device keeps its own Timeline, and that Timeline is off by default.</p>
+  <p>That’s why it can look empty or shorter than you remember: it depends on this phone’s settings, an optional encrypted backup, and your auto-delete period. Nothing can bring back places from before Timeline, or another recorder, was turned on.</p>
+  <nav class="article-toc" aria-label="In this post"><strong>In this post</strong><ol><li><a href="#open-timeline">Open your Timeline</a></li><li><a href="#on-device-change">What changed: Timeline lives on your phone</a></li><li><a href="#where-history-lives">Where each kind of history lives</a></li><li><a href="#timeline-empty">Timeline empty or not working</a></li><li><a href="#export-timeline">Export your Timeline data</a></li><li><a href="#find-my-device">Does Find My Device show history?</a></li><li><a href="#keep-your-own">Keep your own history with Whereday</a></li><li><a href="#questions">Common questions</a></li></ol></nav>
+</section>
+
+<section aria-labelledby="open-timeline">
+  <h2 id="open-timeline">Open your Timeline in Google Maps on Android</h2>
+  <ol>
+    <li>Open the <strong>Google Maps</strong> app and make sure you’re signed in.</li>
+    <li>Tap your <strong>profile picture or initial</strong>, then tap <strong>Your Timeline</strong>.</li>
+    <li>To jump to a day, tap <strong>Today</strong> at the top, swipe left or right on the calendar and tap a day.</li>
+    <li>Use the tabs at the top, such as <strong>Places</strong>, <strong>Cities</strong> and <strong>World</strong>, to change the view.</li>
+  </ol>
+  <p>Google’s Android help says you need Google Maps version 11.106 or later, and that Timeline isn’t available on Android Go devices. Source: <a href="https://support.google.com/maps/answer/6258979?co=GENIE.Platform%3DAndroid&amp;hl=en">Google Maps Help: Manage your Google Maps Timeline (Android)</a>. Labels may vary by device.</p>
+  <p>On iPhone? See <a href="/blog/google-maps-timeline-iphone/">Google Maps Timeline on iPhone</a>.</p>
+</section>
+
+<section aria-labelledby="on-device-change">
+  <h2 id="on-device-change">What changed: Timeline is stored on your phone</h2>
+  <ul>
+    <li><strong>Saved on each device.</strong> Google says Timeline is a setting that saves your visits and routes on each signed-in device, and it’s off by default. When it’s on, the device’s precise location is saved regularly, even when Google apps aren’t in use. Source: <a href="https://support.google.com/accounts/answer/14200149">Manage your Timeline data</a>.</li>
+    <li><strong>Settings are per device.</strong> On this phone, go to <strong>More → Location &amp; privacy settings</strong> and check that “Location is on” and “Timeline is on”. Backups also need a separate opt-in on each device. Edits and deletions don’t carry over to other devices.</li>
+    <li><strong>Optional encrypted backup.</strong> A backup saves an encrypted copy on Google’s servers and is meant for changing devices. To turn it on, turn off auto-delete first, then tap the cloud icon at the top right of Timeline and turn on <strong>Backup</strong>.</li>
+    <li><strong>Auto-delete.</strong> Under <strong>More → Location &amp; privacy settings → Auto-delete Timeline</strong>, Google’s Android help lists 3, 18 or 36 months. In its <a href="https://blog.google/products/maps/updates-to-location-history-and-new-controls-coming-soon-to-maps/">December 12, 2023 announcement</a>, Google said auto-delete would default to three months when you first turn Timeline on. Google’s <a href="https://policies.google.com/technologies/location-data">location data page</a> also says turning Timeline off doesn’t erase past data; it’s kept until you delete it or your auto-delete period passes.</li>
+  </ul>
+  <p>Sources: <a href="https://support.google.com/maps/answer/6258979?co=GENIE.Platform%3DAndroid&amp;hl=en">Google Maps Help (Android)</a> and the pages linked above.</p>
+</section>
+
+<section aria-labelledby="where-history-lives">
+  <h2 id="where-history-lives">Where each kind of Android history lives</h2>
+  <p>“Location history” can mean several different things on Android. They’re kept in different places.</p>
+  <div class="table-scroll" role="region" aria-label="What each Android history source keeps" tabindex="0"><table>
+    <caption>What each Android history source keeps, as Google documents it</caption>
+    <thead><tr><th scope="col">Source</th><th scope="col">What it keeps</th><th scope="col">How far back</th><th scope="col">Export</th><th scope="col">Where it’s stored</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Google Maps Timeline</th><td>Visits and routes</td><td>From when you turned it on, until auto-delete (3, 18 or 36 months) or you delete it</td><td>Settings → Location → Location services → Timeline → Export Timeline data</td><td>On each signed-in device</td></tr>
+      <tr><th scope="row">Timeline encrypted backup</th><td>An encrypted copy of Timeline data for changing devices</td><td>Needs a separate opt-in on each device; auto-delete must be off to turn it on</td><td>No separate export; restore with Import in Timeline</td><td>Google’s servers, encrypted</td></tr>
+      <tr><th scope="row">Maps history (Search Services History)</th><td>Place searches, directions requests, place views and similar Maps activity, not a route</td><td>Until you delete it or an auto-delete setting removes it</td><td>None described on Google’s page</td><td>Your Google Account</td></tr>
+      <tr><th scope="row">Find My Device (Find Hub)</th><td>A current or last known location, no timeline</td><td>Recent location only</td><td>None</td><td>Encrypted recent locations stored with Google</td></tr>
+      <tr><th scope="row">Web &amp; App Activity</th><td>Activity across Google services plus the general area, not precise location</td><td>Saved location metadata is deleted after 30 days</td><td>None described on Google’s page</td><td>Your Google Account</td></tr>
+      <tr><th scope="row">A journal you record yourself (Whereday)</th><td>Visits and GPS route points</td><td>From the day you start recording</td><td>GPX, CSV, JSON, Markdown and KML</td><td>On your phone, no account</td></tr>
+    </tbody>
+  </table></div>
+  <p>Sources: Google’s <a href="https://support.google.com/maps/answer/6258979?co=GENIE.Platform%3DAndroid&amp;hl=en">Timeline</a>, <a href="https://support.google.com/maps/answer/3137804?co=GENIE.Platform%3DAndroid&amp;hl=en">Maps history</a> and <a href="https://policies.google.com/technologies/location-data">location data</a> pages, and <a href="https://support.google.com/android/answer/3265955?hl=en">Find Hub help</a>. Google’s Maps history page says deleting Maps history doesn’t remove Timeline visits. For Maps history on Android, tap your profile picture, then <strong>Your data in Maps</strong>, then <strong>Search Services History</strong>.</p>
+</section>
+
+<section aria-labelledby="timeline-empty">
+  <h2 id="timeline-empty">Timeline empty, missing days or not working</h2>
+  <p>Check these, all from Google’s <a href="https://support.google.com/maps/answer/6258979?co=GENIE.Platform%3DAndroid&amp;hl=en">Android Timeline help</a>:</p>
+  <ul>
+    <li><strong>Timeline is off for this device.</strong> Go to <strong>More → Location &amp; privacy settings</strong> and check both “Location is on” and “Timeline is on”. Google says Timeline is off by default.</li>
+    <li><strong>New phone, backup not restored.</strong> In Timeline, tap the cloud icon, choose your old device under “Your backups”, tap <strong>More → Import</strong>, then <strong>Import</strong>. If you see “your encrypted data is locked”, re-enter your password when prompted.</li>
+    <li><strong>Auto-delete period.</strong> Check <strong>Auto-delete Timeline</strong> under <strong>More → Location &amp; privacy settings</strong>. Data older than the period is removed.</li>
+    <li><strong>A different Google account.</strong> Timeline belongs to the account signed in on the device. Check which account Maps is using.</li>
+    <li><strong>Location permission or Location is off.</strong> Location and Timeline must both be on.</li>
+    <li><strong>The phone was reset.</strong> Google says a factory reset, or clearing Google Play services data, deletes Timeline data on that device.</li>
+    <li><strong>Edits on another device.</strong> Edits and deletions don’t carry over to other devices, and backup changes can take a few days to appear.</li>
+    <li><strong>Old Maps app or Android Go.</strong> You need Google Maps 11.106 or later, and Timeline isn’t available on Android Go devices.</li>
+  </ul>
+  <p>Google’s pages I checked don’t give a deadline date for moving Timeline data, so this guide doesn’t either. If you’re unsure, export what you have now (next section). Turning Timeline on now doesn’t fill in past days.</p>
+</section>
+
+<section aria-labelledby="export-timeline">
+  <h2 id="export-timeline">Export your Timeline data on Android</h2>
+  <ol>
+    <li>Open the system <strong>Settings</strong> app, then <strong>Location → Location services → Timeline → Export Timeline data</strong>.</li>
+    <li>Tap <strong>Continue</strong>, choose a storage location and tap <strong>Save</strong>.</li>
+    <li>Wait for the “Export complete” pop-up.</li>
+  </ol>
+  <p>This follows <a href="https://support.google.com/maps/answer/6258979?co=GENIE.Platform%3DAndroid&amp;hl=en">Google’s Android help</a>, checked December 4, 2026; labels may vary by device. Keep the original file.</p>
+  <p>What next:</p>
+  <ul>
+    <li>See what’s inside with the <a href="/tools/google-timeline-inspector/">Google Timeline inspector</a>. It runs in your browser, with no upload. The <a href="/blog/google-timeline-json-formats/">Google Timeline JSON formats guide</a> explains what’s in the file.</li>
+    <li>Convert to <a href="/blog/what-is-a-gpx-file/">GPX</a> for other map tools.</li>
+    <li>Import it into Whereday on Android or iPhone. For iPhone, see <a href="/blog/import-google-timeline-iphone/">import Google Timeline into Whereday on iPhone</a>.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="find-my-device">
+  <h2 id="find-my-device">Does Google Find My Device show location history?</h2>
+  <p><strong>No.</strong> Google’s <a href="https://support.google.com/android/answer/3265955?hl=en">help page</a> (the service is now called Find Hub) says that if a device is offline and “Find your offline devices” is on, it can show where the device was when it was last online. The page describes no timeline or history view. For the iPhone equivalent, see <a href="/blog/find-my-location-history/">does Find My show location history</a>.</p>
+  <p><strong>Consent and safety.</strong> Use location features only on your own devices, or with someone’s clear agreement. Google’s <a href="https://support.google.com/android/answer/3265955?hl=en">Find Hub help</a> covers lost devices; if you think a tracker is following you, see Google’s <a href="https://support.google.com/android/answer/13658562?hl=en">Find unknown trackers</a> help. Life360 works differently again: see <a href="/blog/life360-location-history/">how far back Life360 location history goes</a>.</p>
+</section>
+
+<section aria-labelledby="keep-your-own">
+  <h2 id="keep-your-own">Keep your own history on Android with Whereday</h2>
+  <p>Whereday for Android (Android 10 and later, on Google Play) is a location journal you keep yourself:</p>
+  <ul>
+    <li><strong>Recording:</strong> visit detection and GPS route recording.</li>
+    <li><strong>Looking back:</strong> a map home with range chips such as Today, Last 7 days, Last 30 days and All time, plus route replay.</li>
+    <li><strong>Import:</strong> a Google Timeline JSON export (“Import a Google Timeline or Whereday backup” in onboarding).</li>
+    <li><strong>Export:</strong> GPX, CSV, JSON, Markdown and KML. See <a href="/blog/what-is-a-gpx-file/">what a GPX file is</a>.</li>
+    <li><strong>Storage:</strong> your journal stays on the device, and Android cloud backup is turned off for its data. The <a href="/privacy#android">privacy page</a> lists the few network requests it makes.</li>
+    <li><strong>Price:</strong> on Android, Google Play offers Weekly $2.99 or Yearly $29.99 with a 7-day free trial, or Lifetime $49.99. Family plans are App Store only.</li>
+  </ul>
+  <p><strong>The honest limit:</strong> Whereday records from the day you start tracking. It can import a Google Timeline export, but it can’t read Google’s on-device Timeline directly, and it can’t recover earlier places. To look up a past day on iPhone, see <a href="/blog/iphone-location-history-by-date/">where you were on a specific date</a>.</p>
+  <p><a class="button" href="https://play.google.com/store/apps/details?id=com.bontecou.whereday">Get it on Google Play</a></p>
+  <figure class="product-example"><img src="/screenshots/android-map-home-480.webp" srcset="/screenshots/android-map-home-480.webp 480w, /screenshots/android-map-home-720.webp 720w, /screenshots/android-map-home.webp 900w" sizes="240px" width="1080" height="2400" alt="Whereday for Android’s map home, with an invented day’s route and range chips" loading="lazy" decoding="async"><figcaption>Whereday for Android’s map home. This illustrative screenshot uses an invented journal, not real location data.</figcaption></figure>
+</section>
+
+<section aria-labelledby="questions">
+  <h2 id="questions">Common questions</h2>
+  <h3>Can I see where I was on a specific date on Android?</h3>
+  <p>If Timeline was on then, yes. Open <strong>Your Timeline</strong>, tap <strong>Today</strong> and pick the day from the calendar. See <a href="https://support.google.com/maps/answer/6258979?co=GENIE.Platform%3DAndroid&amp;hl=en">Google’s help</a>.</p>
+  <h3>Can I see Timeline on a computer anymore?</h3>
+  <p>Google’s Android help describes opening Timeline in the Maps app, and says each device keeps its own. I can’t confirm a computer view from Google’s pages, so check <a href="https://support.google.com/maps/answer/6258979?co=GENIE.Platform%3DAndroid&amp;hl=en">Google’s page</a> for what’s offered now.</p>
+  <h3>Does Google Takeout still include Timeline?</h3>
+  <p>The Google pages cited here don’t mention Takeout. The export they document is the on-device one above: <strong>Settings → Location → Location services → Timeline → Export Timeline data</strong>.</p>
+  <h3>How far back does Android location history go?</h3>
+  <p>To when Timeline was turned on, limited by your auto-delete period (3, 18 or 36 months, or kept until you delete it). Per <a href="https://policies.google.com/technologies/location-data">Google</a>.</p>
+  <h3>Can I move my Timeline from Android to iPhone?</h3>
+  <p>Export it on Android, move the JSON to your iPhone and import it into Whereday. See <a href="/blog/import-google-timeline-iphone/">the import guide</a>.</p>
+  <h3>Can I see someone else’s location history?</h3>
+  <p>Not their Timeline. Google’s <a href="https://support.google.com/maps/answer/7326816?hl=en">location sharing help</a> says sharing gives you a person’s real-time location, and shared info may include where they’ve recently been, but only if they chose to share it. It isn’t a browsable history. Only use it with their clear agreement.</p>
+</section>
+
+<section class="closing" aria-labelledby="start-history">
+  <h2 id="start-history">Start a location history you keep yourself.</h2>
+  <p>Whereday records your own visits and routes on your phone from the day you install it, and exports them whenever you want. It won’t bring back earlier days.</p>
+  <a class="button" href="https://play.google.com/store/apps/details?id=com.bontecou.whereday">Get it on Google Play</a>
+  <p><a href="https://apps.apple.com/app/id6761960794">Download free for iPhone</a></p>
+</section>
+
+<p class="source-note">Google details checked December 4, 2026 against Google Maps Help (Manage your Google Maps Timeline, Android; Manage your Maps history, Android), Google Account Help (Manage your Timeline data), Google’s location data page, the Find Hub help page, and Google’s December 12, 2023 Timeline announcement. Menus can vary by device and Google can change them. Whereday features follow the Android app and the <a href="/privacy">privacy page</a>. The screenshot shows Whereday with invented data.</p>
+
+    </article>
+    <nav class="article-toc" aria-labelledby="read-next-title"><h2 id="read-next-title">Read next</h2><ul><li><a href="/blog/google-maps-timeline-iphone/">On iPhone instead?</a><p>Find Timeline, back it up and export it on iPhone.</p></li><li><a href="/blog/import-google-timeline-iphone/">Import a Google Timeline export</a><p>Preview visits and points before saving anything.</p></li><li><a href="/tools/google-timeline-inspector/">Check what is inside your export</a><p>Inspect a Timeline JSON locally in your browser.</p></li><li><a href="/blog/google-timeline-json-formats/">Understand the JSON formats</a><p>See what each Google Timeline export contains.</p></li></ul></nav>
+  </main>
+  <footer class="site-footer"><a class="brand" href="/">Whereday · isolated.tech</a><div class="footer-links"><a href="/blog/">Guides</a><a href="/compare/">Compare</a><a href="/docs/">Docs</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><!--email_off--><a href="mailto:cody.bontecou@gmail.com">Support</a><!--/email_off--></div></footer>
+  <!-- Cloudflare Web Analytics -->
+<script>
+(function () {
+  var productionHosts = {
+    'instareply.isolated.tech': true,
+    'voxboard.isolated.tech': true,
+    'healthmd.isolated.tech': true,
+    'whereday.com': true,
+    'gitsyncmd.isolated.tech': true,
+    'timemd.isolated.tech': true,
+    'imghost.isolated.tech': true
+  };
+
+  if (!productionHosts[window.location.hostname]) {
+    return;
+  }
+
+  function loadCloudflareBeacon() {
+    if (document.querySelector('script[src="https://static.cloudflareinsights.com/beacon.min.js"]')) {
+      return;
+    }
+
+    var script = document.createElement('script');
+    script.defer = true;
+    script.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    script.setAttribute('data-cf-beacon', '{"token":"090f363070334cddad5c5cc1509b8807"}');
+    document.head.appendChild(script);
+  }
+
+  fetch('https://img-host.costream.workers.dev/analytics-gate', {
+    cache: 'no-store',
+    mode: 'cors',
+    credentials: 'omit'
+  })
+    .then(function (response) {
+      return response.ok ? response.json() : { track: false };
+    })
+    .then(function (gate) {
+      if (gate && gate.track) {
+        loadCloudflareBeacon();
+      }
+    })
+    .catch(function () {
+      // Fail closed so excluded IPs are not accidentally tracked.
+    });
+})();
+</script>
+<!-- End Cloudflare Web Analytics -->
+<script id="shared-navigation-script" type="module" src="/assets/navigation.mjs?v=20261030"></script>
+<script defer src="/assets/acquisition.js"></script>
+</body>
+</html>

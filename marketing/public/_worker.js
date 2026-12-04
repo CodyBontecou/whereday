@@ -2,6 +2,7 @@
 const pages = {
   "/about": "/_markdown/about.md",
   "/blog/183-day-rule/": "/_markdown/blog/183-day-rule/index.md",
+  "/blog/android-location-history/": "/_markdown/blog/android-location-history/index.md",
   "/blog/apple-maps-history/": "/_markdown/blog/apple-maps-history/index.md",
   "/blog/apple-watch-location-history/": "/_markdown/blog/apple-watch-location-history/index.md",
   "/blog/australian-citizenship-residence-requirement/": "/_markdown/blog/australian-citizenship-residence-requirement/index.md",
