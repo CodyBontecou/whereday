@@ -1,0 +1,126 @@
+<section aria-labelledby="quick-answer">
+  <h2 id="quick-answer">Where Android keeps your location history now</h2>
+  <p><strong>On Android, your location history is Google Maps Timeline, and it’s saved on the phone itself.</strong> Open Google Maps, tap your profile picture or initial, then tap <strong>Your Timeline</strong>. Google’s <a href="https://support.google.com/accounts/answer/14200149">account help</a> says each eligible signed-in device keeps its own Timeline, and that Timeline is off by default.</p>
+  <p>That’s why it can look empty or shorter than you remember: it depends on this phone’s settings, an optional encrypted backup, and your auto-delete period. Nothing can bring back places from before Timeline, or another recorder, was turned on.</p>
+  <nav class="article-toc" aria-label="In this post"><strong>In this post</strong><ol><li><a href="#open-timeline">Open your Timeline</a></li><li><a href="#on-device-change">What changed: Timeline lives on your phone</a></li><li><a href="#where-history-lives">Where each kind of history lives</a></li><li><a href="#timeline-empty">Timeline empty or not working</a></li><li><a href="#export-timeline">Export your Timeline data</a></li><li><a href="#find-my-device">Does Find My Device show history?</a></li><li><a href="#keep-your-own">Keep your own history with Whereday</a></li><li><a href="#questions">Common questions</a></li></ol></nav>
+</section>
+
+<section aria-labelledby="open-timeline">
+  <h2 id="open-timeline">Open your Timeline in Google Maps on Android</h2>
+  <ol>
+    <li>Open the <strong>Google Maps</strong> app and make sure you’re signed in.</li>
+    <li>Tap your <strong>profile picture or initial</strong>, then tap <strong>Your Timeline</strong>.</li>
+    <li>To jump to a day, tap <strong>Today</strong> at the top, swipe left or right on the calendar and tap a day.</li>
+    <li>Use the tabs at the top, such as <strong>Places</strong>, <strong>Cities</strong> and <strong>World</strong>, to change the view.</li>
+  </ol>
+  <p>Google’s Android help says you need Google Maps version 11.106 or later, and that Timeline isn’t available on Android Go devices. Source: <a href="https://support.google.com/maps/answer/6258979?co=GENIE.Platform%3DAndroid&amp;hl=en">Google Maps Help: Manage your Google Maps Timeline (Android)</a>. Labels may vary by device.</p>
+  <p>On iPhone? See <a href="/blog/google-maps-timeline-iphone/">Google Maps Timeline on iPhone</a>.</p>
+</section>
+
+<section aria-labelledby="on-device-change">
+  <h2 id="on-device-change">What changed: Timeline is stored on your phone</h2>
+  <ul>
+    <li><strong>Saved on each device.</strong> Google says Timeline is a setting that saves your visits and routes on each signed-in device, and it’s off by default. When it’s on, the device’s precise location is saved regularly, even when Google apps aren’t in use. Source: <a href="https://support.google.com/accounts/answer/14200149">Manage your Timeline data</a>.</li>
+    <li><strong>Settings are per device.</strong> On this phone, go to <strong>More → Location &amp; privacy settings</strong> and check that “Location is on” and “Timeline is on”. Backups also need a separate opt-in on each device. Edits and deletions don’t carry over to other devices.</li>
+    <li><strong>Optional encrypted backup.</strong> A backup saves an encrypted copy on Google’s servers and is meant for changing devices. To turn it on, turn off auto-delete first, then tap the cloud icon at the top right of Timeline and turn on <strong>Backup</strong>.</li>
+    <li><strong>Auto-delete.</strong> Under <strong>More → Location &amp; privacy settings → Auto-delete Timeline</strong>, Google’s Android help lists 3, 18 or 36 months. In its <a href="https://blog.google/products/maps/updates-to-location-history-and-new-controls-coming-soon-to-maps/">December 12, 2023 announcement</a>, Google said auto-delete would default to three months when you first turn Timeline on. Google’s <a href="https://policies.google.com/technologies/location-data">location data page</a> also says turning Timeline off doesn’t erase past data; it’s kept until you delete it or your auto-delete period passes.</li>
+  </ul>
+  <p>Sources: <a href="https://support.google.com/maps/answer/6258979?co=GENIE.Platform%3DAndroid&amp;hl=en">Google Maps Help (Android)</a> and the pages linked above.</p>
+</section>
+
+<section aria-labelledby="where-history-lives">
+  <h2 id="where-history-lives">Where each kind of Android history lives</h2>
+  <p>“Location history” can mean several different things on Android. They’re kept in different places.</p>
+  <div class="table-scroll" role="region" aria-label="What each Android history source keeps" tabindex="0"><table>
+    <caption>What each Android history source keeps, as Google documents it</caption>
+    <thead><tr><th scope="col">Source</th><th scope="col">What it keeps</th><th scope="col">How far back</th><th scope="col">Export</th><th scope="col">Where it’s stored</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Google Maps Timeline</th><td>Visits and routes</td><td>From when you turned it on, until auto-delete (3, 18 or 36 months) or you delete it</td><td>Settings → Location → Location services → Timeline → Export Timeline data</td><td>On each signed-in device</td></tr>
+      <tr><th scope="row">Timeline encrypted backup</th><td>An encrypted copy of Timeline data for changing devices</td><td>Needs a separate opt-in on each device; auto-delete must be off to turn it on</td><td>No separate export; restore with Import in Timeline</td><td>Google’s servers, encrypted</td></tr>
+      <tr><th scope="row">Maps history (Search Services History)</th><td>Place searches, directions requests, place views and similar Maps activity, not a route</td><td>Until you delete it or an auto-delete setting removes it</td><td>None described on Google’s page</td><td>Your Google Account</td></tr>
+      <tr><th scope="row">Find My Device (Find Hub)</th><td>A current or last known location, no timeline</td><td>Recent location only</td><td>None</td><td>Encrypted recent locations stored with Google</td></tr>
+      <tr><th scope="row">Web &amp; App Activity</th><td>Activity across Google services plus the general area, not precise location</td><td>Saved location metadata is deleted after 30 days</td><td>None described on Google’s page</td><td>Your Google Account</td></tr>
+      <tr><th scope="row">A journal you record yourself (Whereday)</th><td>Visits and GPS route points</td><td>From the day you start recording</td><td>GPX, CSV, JSON, Markdown and KML</td><td>On your phone, no account</td></tr>
+    </tbody>
+  </table></div>
+  <p>Sources: Google’s <a href="https://support.google.com/maps/answer/6258979?co=GENIE.Platform%3DAndroid&amp;hl=en">Timeline</a>, <a href="https://support.google.com/maps/answer/3137804?co=GENIE.Platform%3DAndroid&amp;hl=en">Maps history</a> and <a href="https://policies.google.com/technologies/location-data">location data</a> pages, and <a href="https://support.google.com/android/answer/3265955?hl=en">Find Hub help</a>. Google’s Maps history page says deleting Maps history doesn’t remove Timeline visits. For Maps history on Android, tap your profile picture, then <strong>Your data in Maps</strong>, then <strong>Search Services History</strong>.</p>
+</section>
+
+<section aria-labelledby="timeline-empty">
+  <h2 id="timeline-empty">Timeline empty, missing days or not working</h2>
+  <p>Check these, all from Google’s <a href="https://support.google.com/maps/answer/6258979?co=GENIE.Platform%3DAndroid&amp;hl=en">Android Timeline help</a>:</p>
+  <ul>
+    <li><strong>Timeline is off for this device.</strong> Go to <strong>More → Location &amp; privacy settings</strong> and check both “Location is on” and “Timeline is on”. Google says Timeline is off by default.</li>
+    <li><strong>New phone, backup not restored.</strong> In Timeline, tap the cloud icon, choose your old device under “Your backups”, tap <strong>More → Import</strong>, then <strong>Import</strong>. If you see “your encrypted data is locked”, re-enter your password when prompted.</li>
+    <li><strong>Auto-delete period.</strong> Check <strong>Auto-delete Timeline</strong> under <strong>More → Location &amp; privacy settings</strong>. Data older than the period is removed.</li>
+    <li><strong>A different Google account.</strong> Timeline belongs to the account signed in on the device. Check which account Maps is using.</li>
+    <li><strong>Location permission or Location is off.</strong> Location and Timeline must both be on.</li>
+    <li><strong>The phone was reset.</strong> Google says a factory reset, or clearing Google Play services data, deletes Timeline data on that device.</li>
+    <li><strong>Edits on another device.</strong> Edits and deletions don’t carry over to other devices, and backup changes can take a few days to appear.</li>
+    <li><strong>Old Maps app or Android Go.</strong> You need Google Maps 11.106 or later, and Timeline isn’t available on Android Go devices.</li>
+  </ul>
+  <p>Google’s pages I checked don’t give a deadline date for moving Timeline data, so this guide doesn’t either. If you’re unsure, export what you have now (next section). Turning Timeline on now doesn’t fill in past days.</p>
+</section>
+
+<section aria-labelledby="export-timeline">
+  <h2 id="export-timeline">Export your Timeline data on Android</h2>
+  <ol>
+    <li>Open the system <strong>Settings</strong> app, then <strong>Location → Location services → Timeline → Export Timeline data</strong>.</li>
+    <li>Tap <strong>Continue</strong>, choose a storage location and tap <strong>Save</strong>.</li>
+    <li>Wait for the “Export complete” pop-up.</li>
+  </ol>
+  <p>This follows <a href="https://support.google.com/maps/answer/6258979?co=GENIE.Platform%3DAndroid&amp;hl=en">Google’s Android help</a>, checked December 4, 2026; labels may vary by device. Keep the original file.</p>
+  <p>What next:</p>
+  <ul>
+    <li>See what’s inside with the <a href="/tools/google-timeline-inspector/">Google Timeline inspector</a>. It runs in your browser, with no upload. The <a href="/blog/google-timeline-json-formats/">Google Timeline JSON formats guide</a> explains what’s in the file.</li>
+    <li>Convert to <a href="/blog/what-is-a-gpx-file/">GPX</a> for other map tools.</li>
+    <li>Import it into Whereday on Android or iPhone. For iPhone, see <a href="/blog/import-google-timeline-iphone/">import Google Timeline into Whereday on iPhone</a>.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="find-my-device">
+  <h2 id="find-my-device">Does Google Find My Device show location history?</h2>
+  <p><strong>No.</strong> Google’s <a href="https://support.google.com/android/answer/3265955?hl=en">help page</a> (the service is now called Find Hub) says that if a device is offline and “Find your offline devices” is on, it can show where the device was when it was last online. The page describes no timeline or history view. For the iPhone equivalent, see <a href="/blog/find-my-location-history/">does Find My show location history</a>.</p>
+  <p><strong>Consent and safety.</strong> Use location features only on your own devices, or with someone’s clear agreement. Google’s <a href="https://support.google.com/android/answer/3265955?hl=en">Find Hub help</a> covers lost devices; if you think a tracker is following you, see Google’s <a href="https://support.google.com/android/answer/13658562?hl=en">Find unknown trackers</a> help. Life360 works differently again: see <a href="/blog/life360-location-history/">how far back Life360 location history goes</a>.</p>
+</section>
+
+<section aria-labelledby="keep-your-own">
+  <h2 id="keep-your-own">Keep your own history on Android with Whereday</h2>
+  <p>Whereday for Android (Android 10 and later, on Google Play) is a location journal you keep yourself:</p>
+  <ul>
+    <li><strong>Recording:</strong> visit detection and GPS route recording.</li>
+    <li><strong>Looking back:</strong> a map home with range chips such as Today, Last 7 days, Last 30 days and All time, plus route replay.</li>
+    <li><strong>Import:</strong> a Google Timeline JSON export (“Import a Google Timeline or Whereday backup” in onboarding).</li>
+    <li><strong>Export:</strong> GPX, CSV, JSON, Markdown and KML. See <a href="/blog/what-is-a-gpx-file/">what a GPX file is</a>.</li>
+    <li><strong>Storage:</strong> your journal stays on the device, and Android cloud backup is turned off for its data. The <a href="/privacy#android">privacy page</a> lists the few network requests it makes.</li>
+    <li><strong>Price:</strong> on Android, Google Play offers Weekly $2.99 or Yearly $29.99 with a 7-day free trial, or Lifetime $49.99. Family plans are App Store only.</li>
+  </ul>
+  <p><strong>The honest limit:</strong> Whereday records from the day you start tracking. It can import a Google Timeline export, but it can’t read Google’s on-device Timeline directly, and it can’t recover earlier places. To look up a past day on iPhone, see <a href="/blog/iphone-location-history-by-date/">where you were on a specific date</a>.</p>
+  <p><a class="button" href="https://play.google.com/store/apps/details?id=com.bontecou.whereday">Get it on Google Play</a></p>
+  <figure class="product-example"><img src="/screenshots/android-map-home-480.webp" srcset="/screenshots/android-map-home-480.webp 480w, /screenshots/android-map-home-720.webp 720w, /screenshots/android-map-home.webp 900w" sizes="240px" width="1080" height="2400" alt="Whereday for Android’s map home, with an invented day’s route and range chips" loading="lazy" decoding="async"><figcaption>Whereday for Android’s map home. This illustrative screenshot uses an invented journal, not real location data.</figcaption></figure>
+</section>
+
+<section aria-labelledby="questions">
+  <h2 id="questions">Common questions</h2>
+  <h3>Can I see where I was on a specific date on Android?</h3>
+  <p>If Timeline was on then, yes. Open <strong>Your Timeline</strong>, tap <strong>Today</strong> and pick the day from the calendar. See <a href="https://support.google.com/maps/answer/6258979?co=GENIE.Platform%3DAndroid&amp;hl=en">Google’s help</a>.</p>
+  <h3>Can I see Timeline on a computer anymore?</h3>
+  <p>Google’s Android help describes opening Timeline in the Maps app, and says each device keeps its own. I can’t confirm a computer view from Google’s pages, so check <a href="https://support.google.com/maps/answer/6258979?co=GENIE.Platform%3DAndroid&amp;hl=en">Google’s page</a> for what’s offered now.</p>
+  <h3>Does Google Takeout still include Timeline?</h3>
+  <p>The Google pages cited here don’t mention Takeout. The export they document is the on-device one above: <strong>Settings → Location → Location services → Timeline → Export Timeline data</strong>.</p>
+  <h3>How far back does Android location history go?</h3>
+  <p>To when Timeline was turned on, limited by your auto-delete period (3, 18 or 36 months, or kept until you delete it). Per <a href="https://policies.google.com/technologies/location-data">Google</a>.</p>
+  <h3>Can I move my Timeline from Android to iPhone?</h3>
+  <p>Export it on Android, move the JSON to your iPhone and import it into Whereday. See <a href="/blog/import-google-timeline-iphone/">the import guide</a>.</p>
+  <h3>Can I see someone else’s location history?</h3>
+  <p>Not their Timeline. Google’s <a href="https://support.google.com/maps/answer/7326816?hl=en">location sharing help</a> says sharing gives you a person’s real-time location, and shared info may include where they’ve recently been, but only if they chose to share it. It isn’t a browsable history. Only use it with their clear agreement.</p>
+</section>
+
+<section class="closing" aria-labelledby="start-history">
+  <h2 id="start-history">Start a location history you keep yourself.</h2>
+  <p>Whereday records your own visits and routes on your phone from the day you install it, and exports them whenever you want. It won’t bring back earlier days.</p>
+  <a class="button" href="https://play.google.com/store/apps/details?id=com.bontecou.whereday">Get it on Google Play</a>
+  <p><a href="https://apps.apple.com/app/id6761960794">Download free for iPhone</a></p>
+</section>
+
+<p class="source-note">Google details checked December 4, 2026 against Google Maps Help (Manage your Google Maps Timeline, Android; Manage your Maps history, Android), Google Account Help (Manage your Timeline data), Google’s location data page, the Find Hub help page, and Google’s December 12, 2023 Timeline announcement. Menus can vary by device and Google can change them. Whereday features follow the Android app and the <a href="/privacy">privacy page</a>. The screenshot shows Whereday with invented data.</p>

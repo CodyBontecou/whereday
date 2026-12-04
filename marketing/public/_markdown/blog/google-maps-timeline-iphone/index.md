@@ -46,6 +46,8 @@ Google said the changes would roll out gradually on Android and iOS. So what you
 
 Turning Timeline on now does not fill in past days. It saves from this point forward.
 
+On Android instead? See [Android location history: where Google Timeline lives now](https://whereday.com/blog/android-location-history/).
+
 Steps follow [Google Maps Help: Manage your Timeline (iOS)](https://support.google.com/maps/answer/6258979?hl=en&co=GENIE.Platform%3DiOS), checked November 21, 2026. Google can change labels during rollouts; if yours differ, follow the current help page.
 
 ## Timeline is empty or missing days: checks
