@@ -4,6 +4,12 @@
     "CFBundleDisplayName" : {
       "comment" : "Bundle display name",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whereday"
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16,7 +22,13 @@
             "value" : "Whereday"
           }
         },
-        "en" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whereday"
+          }
+        },
+        "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Whereday"
@@ -28,13 +40,37 @@
             "value" : "Whereday"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whereday"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Whereday"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whereday"
+          }
+        },
         "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whereday"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whereday"
+          }
+        },
+        "id" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Whereday"
@@ -75,6 +111,12 @@
     "CFBundleName" : {
       "comment" : "Bundle name",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whereday"
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
@@ -87,7 +129,13 @@
             "value" : "Whereday"
           }
         },
-        "en" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whereday"
+          }
+        },
+        "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Whereday"
@@ -99,13 +147,37 @@
             "value" : "Whereday"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whereday"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Whereday"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whereday"
+          }
+        },
         "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whereday"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whereday"
+          }
+        },
+        "id" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Whereday"
@@ -152,12 +224,114 @@
             "state" : "new",
             "value" : "Send Scrawl development recordings to your paired Mac."
           }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إرسال تسجيلات تطوير Scrawl إلى جهاز Mac المقترن."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scrawl ডেভেলপমেন্ট রেকর্ডিং আপনার পেয়ার করা Mac-এ পাঠান।"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send Scrawl-udviklingsoptagelser til din parrede Mac."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sende Scrawl-Entwicklungsaufnahmen an deinen gekoppelten Mac."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envía las grabaciones de desarrollo de Scrawl a tu Mac vinculado."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lähetä Scrawl-kehitystallenteet pariliitetylle Macillesi."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envoyer les enregistrements de développement Scrawl à votre Mac associé."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שליחת הקלטות הפיתוח של Scrawl אל ה-Mac המותאם שלך."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scrawl डेवलपमेंट रिकॉर्डिंग को अपने पेयर किए गए Mac पर भेजें।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scrawl fejlesztői felvételek küldése a párosított Macedre."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirim rekaman pengembangan Scrawl ke Mac yang dipasangkan."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scrawlの開発用録画を、ペアリングしたMacに送信します。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wysyłaj nagrania deweloperskie Scrawl na sparowanego Maca."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envie gravações de desenvolvimento do Scrawl para o Mac pareado."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправка записей разработки Scrawl на связанный Mac."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将 Scrawl 开发录制内容发送到您配对的 Mac。"
+          }
         }
       }
     },
     "NSLocationAlwaysAndWhenInUseUsageDescription" : {
       "comment" : "Privacy - Location Always and When In Use Usage Description",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whereday needs always-on location access to automatically record the places you visit throughout the day, even when the app is in the background. This enables visit detection and travel tracking."
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
@@ -170,10 +344,16 @@
             "value" : "আপনি সারাদিন যেসব স্থানে যান, অ্যাপটি ব্যাকগ্রাউন্ডে থাকলেও সেগুলো স্বয়ংক্রিয়ভাবে রেকর্ড করতে Whereday-এর সর্বদা লোকেশন অ্যাক্সেস প্রয়োজন। এটি ভিজিট শনাক্তকরণ ও যাত্রাপথ ট্র্যাকিং সক্ষম করে।"
           }
         },
-        "en" : {
+        "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Whereday needs always-on location access to automatically record the places you visit throughout the day, even when the app is in the background. This enables visit detection and travel tracking."
+            "value" : "Whereday har brug for altid-aktiv adgang til din lokation for automatisk at registrere de steder, du besøger i løbet af dagen, også når appen kører i baggrunden. Det muliggør registrering af besøg og rejsesporing."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whereday benötigt dauerhaften Standortzugriff, um die Orte, die du im Laufe des Tages besuchst, automatisch aufzuzeichnen – auch wenn die App im Hintergrund läuft. Dies ermöglicht die Erkennung von Besuchen und die Aufzeichnung von Reisen."
           }
         },
         "es" : {
@@ -182,16 +362,40 @@
             "value" : "Whereday necesita acceso permanente a tu ubicación para registrar automáticamente los lugares que visitas durante el día, incluso cuando la app está en segundo plano. Esto permite detectar visitas y registrar tus desplazamientos."
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whereday tarvitsee jatkuvan sijaintioikeuden tallentaakseen automaattisesti päivän aikana käymäsi paikat, myös kun sovellus on taustalla. Tämä mahdollistaa vierailujen tunnistuksen ja matkojen seurannan."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Whereday a besoin d’un accès permanent à votre position pour enregistrer automatiquement les lieux que vous visitez au cours de la journée, même lorsque l’app est en arrière-plan. Cela permet de détecter les visites et de suivre vos déplacements."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whereday זקוקה לגישה מתמדת למיקום כדי לתעד אוטומטית את המקומות שבהם ביקרת במהלך היום, גם כשהאפליקציה פועלת ברקע. זה מאפשר זיהוי ביקורים ומעקב אחר נסיעות."
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "पूरे दिन आपके द्वारा देखी गई जगहों को अपने-आप रिकॉर्ड करने के लिए Whereday को हमेशा स्थान की अनुमति चाहिए, भले ही ऐप बैकग्राउंड में हो। इससे विज़िट का पता लगाने और यात्रा को ट्रैक करने की सुविधा मिलती है।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Whereday-nek folyamatos helyhozzáférésre van szüksége, hogy automatikusan rögzítse a napközben meglátogatott helyeket, akkor is, ha az app a háttérben fut. Ez teszi lehetővé a látogatások felismerését és az utazások követését."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whereday memerlukan akses lokasi selalu aktif untuk mencatat tempat yang Anda kunjungi sepanjang hari secara otomatis, bahkan saat app berada di latar belakang. Ini memungkinkan deteksi kunjungan dan pelacakan perjalanan."
           }
         },
         "ja" : {
@@ -229,6 +433,12 @@
     "NSLocationWhenInUseUsageDescription" : {
       "comment" : "Privacy - Location When In Use Usage Description",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whereday needs location access to show your current location and record visits when the app is open."
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
@@ -241,10 +451,16 @@
             "value" : "অ্যাপ খোলা থাকলে আপনার বর্তমান অবস্থান দেখাতে এবং ভিজিট রেকর্ড করতে Whereday-এর লোকেশন অ্যাক্সেস প্রয়োজন।"
           }
         },
-        "en" : {
+        "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Whereday needs location access to show your current location and record visits when the app is open."
+            "value" : "Whereday har brug for adgang til din lokation for at vise din aktuelle position og registrere besøg, når appen er åben."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whereday benötigt Standortzugriff, um deinen aktuellen Standort anzuzeigen und Besuche aufzuzeichnen, wenn die App geöffnet ist."
           }
         },
         "es" : {
@@ -253,16 +469,40 @@
             "value" : "Whereday necesita acceso a tu ubicación para mostrar tu posición actual y registrar visitas cuando la app está abierta."
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whereday tarvitsee sijaintioikeuden näyttääkseen nykyisen sijaintisi ja tallentaakseen vierailut, kun sovellus on auki."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Whereday a besoin d’accéder à votre position pour afficher votre emplacement actuel et enregistrer les visites lorsque l’app est ouverte."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whereday זקוקה לגישה למיקום כדי להציג את מיקומך הנוכחי ולתעד ביקורים כשהאפליקציה פתוחה."
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "ऐप खुला होने पर आपका वर्तमान स्थान दिखाने और विज़िट रिकॉर्ड करने के लिए Whereday को स्थान की अनुमति चाहिए।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Whereday-nek helyhozzáférésre van szüksége, hogy megjelenítse az aktuális tartózkodási helyedet, és rögzítse a látogatásokat, amikor az app meg van nyitva."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whereday memerlukan akses lokasi untuk menampilkan lokasi Anda saat ini dan mencatat kunjungan saat app dibuka."
           }
         },
         "ja" : {
@@ -306,12 +546,114 @@
             "state" : "new",
             "value" : "Record narration when you start a Scrawl development capture."
           }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تسجيل التعليق الصوتي عند بدء التقاط تطوير Scrawl."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scrawl ডেভেলপমেন্ট ক্যাপচার শুরু করলে narration রেকর্ড করুন।"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Optag fortælling, når du starter en Scrawl-udviklingsoptagelse."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nimm Kommentare auf, wenn du eine Scrawl-Entwicklungsaufnahme startest."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Graba la narración cuando inicias una captura de desarrollo de Scrawl."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tallenna selostus, kun aloitat Scrawl-kehitystallennuksen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistrer une narration lorsque vous démarrez une capture de développement Scrawl."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הקלטת קריינות כשמתחילים הקלטת פיתוח של Scrawl."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scrawl डेवलपमेंट कैप्चर शुरू करने पर नैरेशन रिकॉर्ड करें।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Narráció rögzítése, amikor Scrawl fejlesztői felvételt indítasz."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rekam narasi saat Anda memulai perekaman pengembangan Scrawl."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scrawlの開発用キャプチャを開始するときに、ナレーションを録音します。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nagrywaj narrację po rozpoczęciu przechwytywania deweloperskiego Scrawl."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grave narração ao iniciar uma captura de desenvolvimento do Scrawl."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запись голосового комментария при запуске записи разработки Scrawl."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在您开始 Scrawl 开发捕获时录制旁白。"
+          }
         }
       }
     },
     "NSPhotoLibraryUsageDescription" : {
       "comment" : "Privacy - Photo Library Usage Description",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whereday can connect geotagged photos to your private map and outings. Photo files stay in your Photos library; Whereday stores only local metadata on-device."
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
@@ -324,10 +666,16 @@
             "value" : "Whereday জিওট্যাগ করা ছবি আপনার ব্যক্তিগত মানচিত্র ও আউটিংয়ের সঙ্গে যুক্ত করতে পারে। ছবির ফাইল Photos লাইব্রেরিতেই থাকে; Whereday ডিভাইসে শুধু স্থানীয় মেটাডেটা সংরক্ষণ করে।"
           }
         },
-        "en" : {
+        "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Whereday can connect geotagged photos to your private map and outings. Photo files stay in your Photos library; Whereday stores only local metadata on-device."
+            "value" : "Whereday kan forbinde fotos med lokationsdata til dit private kort og dine ture. Fotofilerne bliver i dit fotobibliotek. Whereday gemmer kun lokale metadata på enheden."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whereday kann Fotos mit Geotags mit deiner privaten Karte und deinen Ausflügen verknüpfen. Die Fotodateien bleiben in deiner Fotomediathek; Whereday speichert nur lokale Metadaten auf dem Gerät."
           }
         },
         "es" : {
@@ -336,16 +684,40 @@
             "value" : "Whereday puede vincular las fotos con ubicación a tu mapa privado y a tus salidas. Los archivos permanecen en tu fototeca; Whereday solo guarda metadatos locales en el dispositivo."
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whereday voi yhdistää paikkatiedolliset kuvat yksityiseen karttaasi ja retkiisi. Kuvatiedostot pysyvät Kuvat-kirjastossasi, ja Whereday tallentaa laitteelle vain paikallisia metatietoja."
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Whereday peut associer les photos géolocalisées à votre carte privée et à vos sorties. Les fichiers restent dans votre photothèque ; Whereday ne stocke que des métadonnées locales sur l’appareil."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whereday יכולה לקשר תמונות עם תיוג מיקום למפה הפרטית ולטיולים שלך. קובצי התמונות נשארים בספריית התמונות שלך, ו-Whereday שומרת במכשיר רק מטא-נתונים מקומיים."
+          }
+        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Whereday जियोटैग की गई फ़ोटो को आपके निजी मानचित्र और आउटिंग से जोड़ सकता है। फ़ोटो फ़ाइलें आपकी Photos लाइब्रेरी में ही रहती हैं; Whereday डिवाइस पर केवल स्थानीय मेटाडेटा सहेजता है।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Whereday összekapcsolhatja a geocímkézett fotókat a privát térképeddel és a kirándulásaiddal. A fotófájlok a Fotók könyvtáradban maradnak; a Whereday csak helyi metaadatokat tárol az eszközön."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whereday dapat menghubungkan foto bertag geografis ke peta pribadi dan perjalanan Anda. File foto tetap berada di pustaka Foto Anda; Whereday hanya menyimpan metadata lokal di perangkat."
           }
         },
         "ja" : {
