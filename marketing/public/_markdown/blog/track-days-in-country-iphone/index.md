@@ -128,4 +128,8 @@ Start a local journal before you leave.
 
 A country-date summary is not a complete backup.
 
+- [Canadian snowbird?](https://whereday.com/blog/canadian-snowbird-days-in-us/)
+
+Four clocks for US winters: admission, registration, tax and health coverage.
+
 Source: https://whereday.com/blog/track-days-in-country-iphone/

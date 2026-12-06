@@ -4,6 +4,12 @@
     "CFBundleDisplayName": {
       "comment": "Bundle display name",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday"
+          }
+        },
         "ar": {
           "stringUnit": {
             "state": "translated",
@@ -16,7 +22,13 @@
             "value": "Whereday"
           }
         },
-        "en": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday"
+          }
+        },
+        "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Whereday"
@@ -28,7 +40,19 @@
             "value": "Whereday"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday"
+          }
+        },
         "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday"
+          }
+        },
+        "he": {
           "stringUnit": {
             "state": "translated",
             "value": "Whereday"
@@ -40,7 +64,49 @@
             "value": "Whereday"
           }
         },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday"
+          }
+        },
         "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday"
+          }
+        },
+        "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "Whereday"
@@ -58,13 +124,55 @@
             "value": "Whereday"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "Whereday"
           }
         },
-        "pl": {
+        "zh-Hant": {
           "stringUnit": {
             "state": "translated",
             "value": "Whereday"
@@ -75,6 +183,12 @@
     "CFBundleName": {
       "comment": "Bundle name",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IsoMeWatch"
+          }
+        },
         "ar": {
           "stringUnit": {
             "state": "translated",
@@ -87,7 +201,13 @@
             "value": "IsoMeWatch"
           }
         },
-        "en": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IsoMeWatch"
+          }
+        },
+        "de": {
           "stringUnit": {
             "state": "translated",
             "value": "IsoMeWatch"
@@ -99,7 +219,19 @@
             "value": "IsoMeWatch"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IsoMeWatch"
+          }
+        },
         "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IsoMeWatch"
+          }
+        },
+        "he": {
           "stringUnit": {
             "state": "translated",
             "value": "IsoMeWatch"
@@ -111,7 +243,49 @@
             "value": "IsoMeWatch"
           }
         },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IsoMeWatch"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IsoMeWatch"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IsoMeWatch"
+          }
+        },
         "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IsoMeWatch"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IsoMeWatch"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IsoMeWatch"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IsoMeWatch"
+          }
+        },
+        "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "IsoMeWatch"
@@ -129,13 +303,55 @@
             "value": "IsoMeWatch"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IsoMeWatch"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IsoMeWatch"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IsoMeWatch"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IsoMeWatch"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IsoMeWatch"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IsoMeWatch"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IsoMeWatch"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "IsoMeWatch"
           }
         },
-        "pl": {
+        "zh-Hant": {
           "stringUnit": {
             "state": "translated",
             "value": "IsoMeWatch"
@@ -146,6 +362,12 @@
     "NSLocationWhenInUseUsageDescription": {
       "comment": "Privacy - Location When In Use Usage Description",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday uses your Apple Watch location to track visits and distance directly on the watch."
+          }
+        },
         "ar": {
           "stringUnit": {
             "state": "translated",
@@ -158,10 +380,16 @@
             "value": "Whereday আপনার Apple Watch-এর লোকেশন ব্যবহার করে সরাসরি ঘড়িতে ভিজিট ও দূরত্ব ট্র্যাক করে।"
           }
         },
-        "en": {
+        "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Whereday uses your Apple Watch location to track visits and distance directly on the watch."
+            "value": "Whereday bruger din Apple Watch-lokation til at registrere besøg og distance direkte på uret."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday verwendet den Standort deiner Apple Watch, um Besuche und Strecken direkt auf der Uhr zu erfassen."
           }
         },
         "es": {
@@ -170,10 +398,22 @@
             "value": "Whereday usa la ubicación de tu Apple Watch para registrar visitas y distancia directamente en el reloj."
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday käyttää Apple Watchin sijaintia vierailujen ja matkojen seuraamiseen suoraan kellossa."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Whereday utilise la position de votre Apple Watch pour suivre les visites et la distance directement sur la montre."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday משתמשת במיקום של ה-Apple Watch שלך כדי לעקוב אחר ביקורים ומרחק ישירות בשעון."
           }
         },
         "hi": {
@@ -182,10 +422,52 @@
             "value": "Whereday आपकी Apple Watch की लोकेशन का उपयोग करके सीधे घड़ी पर विज़िट और दूरी ट्रैक करता है।"
           }
         },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Whereday az Apple Watch helyadatait használja a látogatások és a megtett távolság közvetlenül az órán történő követéséhez."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday menggunakan lokasi Apple Watch Anda untuk melacak kunjungan dan jarak langsung di jam."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday usa la posizione del tuo Apple Watch per tracciare visite e distanza direttamente sull'orologio."
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "WheredayはApple Watchの位置情報を使って、訪問と距離をWatch上で直接記録します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday는 Apple Watch의 위치 정보를 사용하여 워치에서 직접 방문 기록과 이동 거리를 추적합니다."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday bruker posisjonen fra Apple Watch til å registrere besøk og avstand direkte på klokken."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday gebruikt de locatie van je Apple Watch om bezoeken en afstand rechtstreeks op het horloge bij te houden."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday używa lokalizacji Apple Watch do rejestrowania wizyt i dystansu bezpośrednio na zegarku."
           }
         },
         "pt-BR": {
@@ -200,16 +482,58 @@
             "value": "Whereday использует геопозицию Apple Watch, чтобы записывать посещения и расстояние прямо на часах."
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday använder platsen från din Apple Watch för att spåra besök och distans direkt på klockan."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "வருகைகளையும் தூரத்தையும் வாட்ச்சிலேயே கண்காணிக்க, Whereday உங்கள் Apple Watch இருப்பிடத்தைப் பயன்படுத்துகிறது."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday ใช้ตำแหน่งที่ตั้งจาก Apple Watch ของคุณเพื่อติดตามสถานที่ที่เคยไปและระยะทางบนนาฬิกาโดยตรง"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday, ziyaretleri ve mesafeyi doğrudan saatte takip etmek için Apple Watch konumunuzu kullanır."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday використовує геопозицію вашого Apple Watch, щоб відстежувати відвідування та відстань безпосередньо на годиннику."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday آپ کی Apple Watch کی لوکیشن کو براہ راست گھڑی پر وزٹس اور فاصلے کو ٹریک کرنے کے لیے استعمال کرتا ہے۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday dùng vị trí Apple Watch của bạn để theo dõi các địa điểm đã ghé và quãng đường ngay trên đồng hồ."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "Whereday 使用 Apple Watch 的位置在手表上直接记录访问和距离。"
           }
         },
-        "pl": {
+        "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Whereday używa lokalizacji Apple Watch do rejestrowania wizyt i dystansu bezpośrednio na zegarku."
+            "value": "Whereday 會使用你 Apple Watch 的位置,直接在手錶上記錄到訪地點與距離。"
           }
         }
       }

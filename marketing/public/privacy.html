@@ -432,7 +432,7 @@ nav.top.shared-navigation { background: rgba(243, 239, 230, 0.9); border-bottom-
       <h3 id="delete-your-data">Delete your Whereday data</h3>
       <ol>
         <li><strong>Your journal (iPhone and Android):</strong> open Whereday, go to Settings, and use the option to delete or clear your journal data. On Android this is Settings &rarr; Clear all journal data, which also clears linked-photo references, the webhook queue, and app activity. Uninstalling the app also removes the journal from the device.</li>
-        <li><strong>Records on our servers:</strong> email <a href="mailto:cody.bontecou@gmail.com">cody.bontecou@gmail.com</a> with the subject "Whereday data deletion" to ask us to delete analytics, scheduling, or Android purchase-verification records. You can do this without the app installed. Say which platform you use. For Android purchase records, include your Google Play order number (it starts with GPA.) so we can find the matching hashes.</li>
+        <li><strong>Records on our servers:</strong> email <!--email_off--><a href="mailto:cody.bontecou@gmail.com">cody.bontecou@gmail.com</a><!--/email_off--> with the subject "Whereday data deletion" to ask us to delete analytics, scheduling, or Android purchase-verification records. You can do this without the app installed. Say which platform you use. For Android purchase records, include your Google Play order number (it starts with GPA.) so we can find the matching hashes.</li>
         <li><strong>Purchases:</strong> subscriptions are managed and canceled in the App Store or Google Play. Deleting data does not cancel a subscription.</li>
       </ol>
       <p>You can delete locally stored journal data in Settings. Deleting local records or uninstalling the app does not itself delete server records, initiate myself.md account deletion, or remove copies you exported/backed up. Keychain-backed scheduling identity may remain after uninstalling.</p>
@@ -441,7 +441,7 @@ nav.top.shared-navigation { background: rgba(243, 239, 230, 0.9); border-bottom-
       <p>After the scheduling service successfully receives a disable request, it deletes the active schedule. Device registrations have no age-based expiry; they are removed when Apple reports an invalid push token or a device-deletion request is processed. Turning scheduling off does not itself remove every device registration.</p>
       <p>Purchase-claim links are valid for 15 minutes. Expiry prevents use but does not immediately erase every stored claim row. A daily cleanup removes expired directory routing rows; expired purchase-object claim rows are removed when another claim is created for that purchase. An unused expired row has no guaranteed storage deadline. Redeemed grants have no automatic expiry. After myself.md account deletion completes successfully, the service removes the account link but retains purchase references without timed expiry to prevent duplicate claims. Use myself.md's account-deletion controls and check that cleanup completes.</p>
       <p>Cloudflare processes network requests to provide and secure these services. The myself.md service retains operational error logs; Cloudflare's Workers Logs store retains logs for up to seven days. This is not a maximum for every provider security record or backup. Database recovery history may retain earlier copies after live records change or are deleted. Live-record deletion does not immediately erase all recovery copies.</p>
-      <p>For privacy or deletion questions about retained analytics/scheduling records, contact <a href="mailto:cody.bontecou@gmail.com">cody.bontecou@gmail.com</a>. We may need information to identify the relevant installation records and verify a request. Nothing in this policy limits deletion or other rights provided by applicable law.</p>
+      <p>For privacy or deletion questions about retained analytics/scheduling records, contact <!--email_off--><a href="mailto:cody.bontecou@gmail.com">cody.bontecou@gmail.com</a><!--/email_off-->. We may need information to identify the relevant installation records and verify a request. Nothing in this policy limits deletion or other rights provided by applicable law.</p>
 
       <h2>Children's Privacy</h2>
       <p>Whereday does not knowingly collect information from children under 13. The version-dependent data flows described in this policy also apply to use of the App. Location records are not included in that telemetry.</p>
@@ -450,7 +450,7 @@ nav.top.shared-navigation { background: rgba(243, 239, 230, 0.9); border-bottom-
       <p>We may update this Privacy Policy from time to time. Changes will be posted on this page with an updated effective date.</p>
 
       <h2>Contact</h2>
-      <p>If you have questions about this Privacy Policy, please contact us at <a href="mailto:cody.bontecou@gmail.com">cody.bontecou@gmail.com</a>.</p>
+      <p>If you have questions about this Privacy Policy, please contact us at <!--email_off--><a href="mailto:cody.bontecou@gmail.com">cody.bontecou@gmail.com</a><!--/email_off-->.</p>
     </div>
   </div>
 

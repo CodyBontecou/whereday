@@ -133,6 +133,8 @@ No. Significant Locations & Routes is a Location Services setting that learns pl
 
 Life360 history works differently: it shows a rolling window of days that depends on the plan. See [how far back Life360 location history goes](https://whereday.com/blog/life360-location-history/).
 
+Using Android? Google’s Find My Device (now Find Hub) doesn’t keep a history either. See [Android location history](https://whereday.com/blog/android-location-history/).
+
 Choosing an app to keep your own history? [Compare location history apps for iPhone](https://whereday.com/compare/location-history-apps-iphone/).
 
 ## Start a location history you keep yourself.

@@ -81,6 +81,14 @@ Find existing Apple or Google records, check why a day is empty, and understand 
 
 Guide
 
+### [Android location history: where Google Timeline lives now](https://whereday.com/blog/android-location-history/)
+
+Open Timeline on Android, see why it is empty, export it and keep your own history.
+
+[Read the Android guide](https://whereday.com/blog/android-location-history/)
+
+Guide
+
 ### [Google Maps Timeline on iPhone: where it is and how to keep it](https://whereday.com/blog/google-maps-timeline-iphone/)
 
 Find Timeline, see why it is empty, back it up, move it to a new iPhone and export a copy.
@@ -242,6 +250,14 @@ Permanent residence guide
 Which 5-year window applies, what counts as a day, and how many days you can still spend abroad, with an invented example.
 
 [Count your days](https://whereday.com/blog/canada-pr-residency-obligation/)
+
+Guide
+
+### [Canadian snowbirds: count your US days](https://whereday.com/blog/canadian-snowbird-days-in-us/)
+
+Admission, 30-day registration, the IRS 183-day test and provincial health coverage, each counted its own way.
+
+[Count your days](https://whereday.com/blog/canadian-snowbird-days-in-us/)
 
 Citizenship guide
 

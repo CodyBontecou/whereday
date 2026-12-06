@@ -136,6 +136,10 @@ Written November 28, 2026 from the IRS, HMRC and OECD pages linked above, and fr
 
 ## Read next
 
+- [Counting for NZ citizenship?](https://whereday.com/tools/nz-citizenship-presence-calculator/)
+
+Check 1,350 days and 240 a year.
+
 - [Applying for Irish citizenship?](https://whereday.com/blog/irish-citizenship-reckonable-residence/)
 
 Count 1,826 days and the 70-day limit.
@@ -159,5 +163,9 @@ Travel days, time zones, manual stays and the CSV.
 - [Rebuild past trips](https://whereday.com/blog/find-your-travel-history/)
 
 Find dates from official and personal records.
+
+- [Canadian snowbird?](https://whereday.com/blog/canadian-snowbird-days-in-us/)
+
+Four clocks for US winters: admission, registration, tax and health coverage.
 
 Source: https://whereday.com/blog/183-day-rule/

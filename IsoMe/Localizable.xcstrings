@@ -11868,6 +11868,66 @@
             "state" : "new",
             "value" : "%1$@ country stays · %2$@ photo matches"
           }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ إقامات في بلدان · %2$@ تطابقات صور"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@টি দেশে থাকা · %2$@টি ফটো মিল"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ estancias en países · %2$@ coincidencias de fotos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ séjours dans des pays · %2$@ photos associées"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ देश में ठहराव · %2$@ फ़ोटो मिलान"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "国別滞在 %1$@件 · 写真の一致 %2$@件"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ pobytów w krajach · %2$@ dopasowań zdjęć"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ estadias em países · %2$@ correspondências de fotos"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ пребываний в странах · %2$@ совпадений по фото"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ 次国家/地区停留 · %2$@ 个照片匹配"
+          }
         }
       }
     },
@@ -12505,7 +12565,68 @@
       }
     },
     "%@ new records" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ سجلات جديدة"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@টি নতুন রেকর্ড"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ registros nuevos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ nouveaux enregistrements"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ नए रिकॉर्ड"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新しい記録 %@件"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ nowych rekordów"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ novos registros"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ новых записей"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 条新记录"
+          }
+        }
+      }
     },
     "%@ now shows in Atlas." : {
       "localizations" : {
@@ -12795,6 +12916,66 @@
             "state" : "new",
             "value" : "%1$@ OF %2$@ RECORDS"
           }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ من %2$@ سجل"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@টি রেকর্ডের %1$@টি"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ DE %2$@ REGISTROS"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ SUR %2$@ ENREGISTREMENTS"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ में से %1$@ रिकॉर्ड"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ / %2$@ 件の記録"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ Z %2$@ REKORDÓW"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ DE %2$@ REGISTROS"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ ИЗ %2$@ ЗАПИСЕЙ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第 %1$@ 条，共 %2$@ 条记录"
+          }
         }
       }
     },
@@ -12944,6 +13125,66 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@ outings · %2$@ saved places"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ رحلات · %2$@ أماكن محفوظة"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@টি ভ্রমণ · %2$@টি সংরক্ষিত স্থান"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ salidas · %2$@ lugares guardados"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ sorties · %2$@ lieux enregistrés"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ सैर · %2$@ सहेजे गए स्थान"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "お出かけ %1$@回 · 保存した場所 %2$@件"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ wyjść · %2$@ zapisanych miejsc"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ saídas · %2$@ lugares salvos"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ прогулок · %2$@ сохранённых мест"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ 次出行 · %2$@ 个已存地点"
           }
         }
       }
@@ -13442,7 +13683,68 @@
       }
     },
     "%@ records restored" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تمت استعادة %@ سجل"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@টি রেকর্ড পুনরুদ্ধার করা হয়েছে"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ registros restaurados"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ enregistrements restaurés"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ रिकॉर्ड रीस्टोर किए गए"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@件の記録を復元しました"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przywrócono rekordy: %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ registros restaurados"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Восстановлено записей: %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已恢复 %@ 条记录"
+          }
+        }
+      }
     },
     "%@ since midnight" : {
       "localizations" : {
@@ -13870,6 +14172,66 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@ visits · %2$@ points"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ زيارات · %2$@ نقاط"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@টি ভিজিট · %2$@টি পয়েন্ট"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ visitas · %2$@ puntos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ visites · %2$@ points"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ विज़िट · %2$@ पॉइंट"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "訪問 %1$@回 · ポイント %2$@件"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ wizyt · %2$@ punktów"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ visitas · %2$@ pontos"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ посещений · %2$@ точек"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ 次到访 · %2$@ 个点位"
           }
         }
       }
@@ -14445,6 +14807,66 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@: %2$@ must be a number"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: يجب أن يكون %2$@ رقمًا"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: %2$@ অবশ্যই একটি সংখ্যা হতে হবে"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: %2$@ debe ser un número"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ : %2$@ doit être un nombre"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: %2$@ एक संख्या होनी चाहिए"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@：%2$@は数値にしてください"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: %2$@ musi być liczbą"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: %2$@ deve ser um número"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: %2$@ должно быть числом"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@：%2$@ 必须是数字"
           }
         }
       }
@@ -25873,7 +26295,68 @@
       }
     },
     "A year in days" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عام في أيام"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "দিনে দিনে একটি বছর"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un año en días"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une année en jours"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "दिनों में एक साल"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "日々で見る一年"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rok w dniach"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um ano em dias"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Год в днях"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一年，逐日呈现"
+          }
+        }
+      }
     },
     "A–Z" : {
       "localizations" : {
@@ -38732,7 +39215,68 @@
       }
     },
     "Build an export as a sentence, choose its format and destination, and save it as a recipe." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أنشئ تصديرًا على شكل جملة، واختر صيغته ووجهته، واحفظه كوصفة."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "একটি বাক্যে এক্সপোর্ট তৈরি করুন, এর ফরম্যাট ও গন্তব্য বেছে নিন এবং রেসিপি হিসেবে সংরক্ষণ করুন।"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crea una exportación como una frase, elige su formato y destino, y guárdala como receta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Composez un export sous forme de phrase, choisissez son format et sa destination, puis enregistrez-le comme recette."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "एक वाक्य के रूप में एक्सपोर्ट बनाएं, उसका फ़ॉर्मैट और गंतव्य चुनें, और उसे रेसिपी के रूप में सहेजें।"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "書き出しを文章で組み立て、形式と保存先を選んで、レシピとして保存します。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zbuduj eksport jako zdanie, wybierz jego format i miejsce docelowe, a następnie zapisz go jako przepis."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monte uma exportação como uma frase, escolha o formato e o destino e salve como receita."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Составьте экспорт в виде предложения, выберите формат и место назначения и сохраните его как рецепт."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用一句话创建导出，选择格式和目的地，并存为配方。"
+          }
+        }
+      }
     },
     "Building preview…" : {
       "localizations" : {
@@ -63034,7 +63578,68 @@
       }
     },
     "Existing record IDs are skipped. Nothing on this device is replaced. Photo matches need the original Photos library; image files are not part of the backup." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يتم تخطي معرّفات السجلات الموجودة. لن يتم استبدال أي شيء على هذا الجهاز. تحتاج تطابقات الصور إلى مكتبة الصور الأصلية؛ ملفات الصور ليست جزءًا من النسخة الاحتياطية."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "বিদ্যমান রেকর্ড আইডি বাদ দেওয়া হয়। এই ডিভাইসের কিছুই প্রতিস্থাপিত হয় না। ফটো মিলের জন্য মূল ফটো লাইব্রেরি প্রয়োজন; ছবির ফাইল ব্যাকআপের অংশ নয়।"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los ID de registro existentes se omiten. No se reemplaza nada en este dispositivo. Las coincidencias de fotos requieren la biblioteca original de Fotos; los archivos de imagen no forman parte de la copia de seguridad."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les identifiants d’enregistrements existants sont ignorés. Rien n’est remplacé sur cet appareil. Les photos associées nécessitent la photothèque d’origine ; les fichiers image ne font pas partie de la sauvegarde."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मौजूदा रिकॉर्ड ID छोड़ दिए जाते हैं। इस डिवाइस पर कुछ भी नहीं बदला जाता। फ़ोटो मिलान के लिए मूल फ़ोटो लाइब्रेरी ज़रूरी है; इमेज फ़ाइलें बैकअप का हिस्सा नहीं हैं।"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "既存の記録IDはスキップされます。このデバイスのデータは置き換えられません。写真の一致には元の写真ライブラリが必要です。画像ファイルはバックアップに含まれません。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Istniejące identyfikatory rekordów są pomijane. Nic na tym urządzeniu nie zostanie zastąpione. Dopasowania zdjęć wymagają oryginalnej biblioteki Zdjęć; pliki obrazów nie wchodzą w skład kopii zapasowej."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IDs de registros já existentes são ignorados. Nada neste dispositivo é substituído. As correspondências de fotos exigem a biblioteca original do app Fotos; os arquivos de imagem não fazem parte do backup."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Существующие ID записей пропускаются. Ничего на этом устройстве не заменяется. Для совпадений по фото нужна исходная медиатека «Фото»; файлы изображений не входят в резервную копию."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已存在的记录 ID 将被跳过，此设备上的内容不会被替换。照片匹配需要原始照片图库；图像文件不包含在备份中。"
+          }
+        }
+      }
     },
     "Expand the day" : {
       "comment" : "Day sheet grabber.",
@@ -63458,7 +64063,68 @@
       }
     },
     "Explore your year in Atlas, colored by country. In Places, see how often you return to the places you've named." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استكشف عامك في Atlas ملوّنًا حسب البلد. وفي الأماكن، اعرف كم مرة تعود إلى الأماكن التي سمّيتها."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atlas-এ দেশ অনুযায়ী রঙিন আপনার বছর ঘুরে দেখুন। স্থানসমূহে দেখুন আপনি নাম দেওয়া স্থানগুলিতে কতবার ফিরে যান।"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Explora tu año en Atlas, coloreado por país. En Lugares, mira con qué frecuencia vuelves a los lugares que has nombrado."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Explorez votre année dans Atlas, colorée par pays. Dans Lieux, voyez à quelle fréquence vous retournez aux lieux que vous avez nommés."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atlas में अपना साल देश के अनुसार रंगों में देखें। स्थान में देखें कि आप अपने नाम दिए गए स्थानों पर कितनी बार लौटते हैं।"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atlasで一年を国ごとの色分けで見渡せます。「場所」では、名前を付けた場所にどれくらい通っているかが分かります。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przeglądaj swój rok w Atlasie, pokolorowany według krajów. W Miejscach zobaczysz, jak często wracasz do nazwanych miejsc."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Explore seu ano no Atlas, colorido por país. Em Lugares, veja com que frequência você volta aos lugares que nomeou."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Изучайте свой год в Атласе, раскрашенном по странам. В разделе «Места» смотрите, как часто вы возвращаетесь в места, которым дали названия."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在“地图集”中按国家/地区着色，探索您的一年。在“地点”中，查看您多常回到已命名的地点。"
+          }
+        }
+      }
     },
     "Export" : {
       "localizations" : {
@@ -67080,7 +67746,68 @@
       }
     },
     "Exports, in your words" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التصدير، بكلماتك"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "আপনার ভাষায় এক্সপোর্ট"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportaciones, con tus palabras"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Des exports, avec vos mots"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "एक्सपोर्ट, आपके शब्दों में"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "あなたの言葉で書き出し"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eksporty, Twoimi słowami"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportações, com suas palavras"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Экспорт вашими словами"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用您的话导出"
+          }
+        }
+      }
     },
     "Failed to end recording session: %@" : {
       "localizations" : {
@@ -97934,7 +98661,68 @@
       }
     },
     "New widgets, a Live Activity for the Lock Screen and Dynamic Island, and a refreshed Apple Watch app." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ودجات جديدة، ونشاط مباشر لشاشة القفل وDynamic Island، وتطبيق Apple Watch محدّث."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "নতুন উইজেট, লক স্ক্রিন ও Dynamic Island-এর জন্য একটি Live Activity এবং নতুন রূপে Apple Watch অ্যাপ।"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nuevos widgets, una Actividad en directo para la pantalla de bloqueo y la Dynamic Island, y una app de Apple Watch renovada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De nouveaux widgets, une Live Activity pour l’écran verrouillé et la Dynamic Island, et une app Apple Watch repensée."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नए विजेट, लॉक स्क्रीन और Dynamic Island के लिए Live Activity, और नया रूप पाया Apple Watch ऐप।"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新しいウィジェット、ロック画面とDynamic Island向けのライブアクティビティ、刷新されたApple Watchアプリ。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nowe widżety, Live Activity na ekran blokady i Dynamic Island oraz odświeżona aplikacja na Apple Watch."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Novos widgets, uma Live Activity para a Tela Bloqueada e a Dynamic Island e um app Apple Watch renovado."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Новые виджеты, Live Activity для экрана блокировки и Dynamic Island и обновлённое приложение для Apple Watch."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "全新小组件、适用于锁定屏幕和灵动岛的实时活动，以及焕然一新的 Apple Watch App。"
+          }
+        }
+      }
     },
     "New Yesterday filters make it easier to review or export the previous day’s visits and tracks." : {
       "localizations" : {
@@ -101934,7 +102722,68 @@
       }
     },
     "No shared recording yet" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يوجد تسجيل مشترك بعد"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "এখনও কোনো শেয়ার করা রেকর্ডিং নেই"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no hay grabación compartida"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun enregistrement partagé pour l’instant"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अभी तक कोई साझा रिकॉर्डिंग नहीं"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "共有された記録はまだありません"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brak wspólnego nagrania"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhuma gravação compartilhada ainda"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Общей записи пока нет"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暂无共享记录"
+          }
+        }
+      }
     },
     "No supported visits or points were found in this file." : {
       "localizations" : {
@@ -109310,7 +110159,68 @@
       }
     },
     "Open straight onto your day. Pull up the day sheet for your stops and moves, or replay a day on the map." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "افتح يومك مباشرة. اسحب ورقة اليوم لعرض محطاتك وتنقلاتك، أو أعد تشغيل يوم على الخريطة."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "সরাসরি আপনার দিনে খুলুন। আপনার বিরতি ও চলাচলের জন্য ডে শিট টেনে তুলুন, অথবা ম্যাপে একটি দিন আবার চালান।"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre directamente tu día. Despliega la hoja del día para ver tus paradas y trayectos, o repite un día en el mapa."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrez directement sur votre journée. Affichez la fiche du jour pour vos arrêts et déplacements, ou rejouez une journée sur la carte."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सीधे अपने दिन पर खोलें। अपने ठहराव और सफ़र के लिए डे शीट खोलें, या मानचित्र पर कोई दिन दोबारा चलाएं।"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開くとすぐに今日の様子が表示されます。デイシートで立ち寄りと移動を確認したり、地図上で一日を再生したりできます。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otwórz od razu swój dzień. Wysuń kartę dnia z przystankami i przejazdami albo odtwórz dzień na mapie."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abra direto no seu dia. Abra a folha do dia para ver suas paradas e deslocamentos, ou reveja um dia no mapa."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сразу открывайте свой день. Вызовите карточку дня с остановками и перемещениями или воспроизведите день на карте."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "直接打开即可查看您的一天。拉起当天面板查看停留和移动，或在地图上回放某一天。"
+          }
+        }
+      }
     },
     "Open the complete outing to rename it, edit notes or delete it." : {
       "extractionState" : "manual",
@@ -109595,7 +110505,68 @@
       }
     },
     "Open this app and check location permission and recording access" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "افتح هذا التطبيق وتحقق من إذن الموقع وصلاحية التسجيل"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "এই অ্যাপ খুলুন এবং লোকেশন অনুমতি ও রেকর্ডিং অ্যাক্সেস পরীক্ষা করুন"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre esta app y revisa el permiso de ubicación y el acceso de grabación"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrez cette app et vérifiez l’autorisation de localisation et l’accès à l’enregistrement"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यह ऐप खोलें और स्थान अनुमति व रिकॉर्डिंग एक्सेस जांचें"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このアプリを開き、位置情報の許可と記録のアクセスを確認してください"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otwórz aplikację i sprawdź uprawnienia lokalizacji oraz dostęp do nagrywania"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abra este app e verifique a permissão de localização e o acesso à gravação"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Откройте это приложение и проверьте разрешение на геолокацию и доступ к записи"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开此 App，检查定位权限和记录访问权限"
+          }
+        }
+      }
     },
     "Open visit forms with a link" : {
       "localizations" : {
@@ -125713,10 +126684,132 @@
       }
     },
     "Recording controls" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عناصر تحكم التسجيل"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "রেকর্ডিং নিয়ন্ত্রণ"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controles de grabación"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commandes d’enregistrement"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रिकॉर्डिंग नियंत्रण"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記録コントロール"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sterowanie nagrywaniem"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controles de gravação"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Управление записью"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "记录控制"
+          }
+        }
+      }
     },
     "Recording controls synced" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تمت مزامنة عناصر تحكم التسجيل"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "রেকর্ডিং নিয়ন্ত্রণ সিঙ্ক হয়েছে"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controles de grabación sincronizados"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commandes d’enregistrement synchronisées"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रिकॉर्डिंग नियंत्रण सिंक हो गए"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記録コントロールを同期しました"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sterowanie nagrywaniem zsynchronizowane"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controles de gravação sincronizados"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Управление записью синхронизировано"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "记录控制已同步"
+          }
+        }
+      }
     },
     "Recording now" : {
       "localizations" : {
@@ -128596,7 +129689,68 @@
       }
     },
     "Restore backup" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استعادة النسخة الاحتياطية"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ব্যাকআপ পুনরুদ্ধার করুন"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restaurar copia de seguridad"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restaurer la sauvegarde"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बैकअप रीस्टोर करें"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バックアップを復元"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przywróć kopię zapasową"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restaurar backup"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Восстановить из копии"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "恢复备份"
+          }
+        }
+      }
     },
     "Restore failed: %@" : {
       "localizations" : {
@@ -128950,10 +130104,132 @@
       }
     },
     "Restore your records" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استعد سجلاتك"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "আপনার রেকর্ড পুনরুদ্ধার করুন"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restaura tus registros"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restaurez vos enregistrements"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अपने रिकॉर्ड रीस्टोर करें"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記録を復元"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przywróć swoje rekordy"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restaure seus registros"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Восстановите свои записи"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "恢复您的记录"
+          }
+        }
+      }
     },
     "Restored %@ records from backup." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تمت استعادة %@ سجل من النسخة الاحتياطية."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ব্যাকআপ থেকে %@টি রেকর্ড পুনরুদ্ধার করা হয়েছে।"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se restauraron %@ registros de la copia de seguridad."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ enregistrements restaurés depuis la sauvegarde."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बैकअप से %@ रिकॉर्ड रीस्टोर किए गए।"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バックアップから%@件の記録を復元しました。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przywrócono rekordy z kopii zapasowej: %@."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ registros restaurados do backup."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Восстановлено записей из копии: %@."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已从备份中恢复 %@ 条记录。"
+          }
+        }
+      }
     },
     "Restores the automatically detected visit name." : {
       "localizations" : {
@@ -129797,7 +131073,68 @@
       }
     },
     "Review this visit as a calendar event." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "راجع هذه الزيارة كحدث في التقويم."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "এই ভিজিটটি ক্যালেন্ডার ইভেন্ট হিসেবে পর্যালোচনা করুন।"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisa esta visita como un evento de calendario."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Consultez cette visite comme un événement du calendrier."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस विज़िट को कैलेंडर इवेंट के रूप में देखें।"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この訪問をカレンダーのイベントとして確認します。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przejrzyj tę wizytę jako wydarzenie w kalendarzu."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revise esta visita como um evento do calendário."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Просмотрите это посещение как событие календаря."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将此次到访作为日历事件进行查看。"
+          }
+        }
+      }
     },
     "Review visits and movement sessions together by day, with quick controls for today, yesterday, and any date you choose." : {
       "localizations" : {
@@ -131275,7 +132612,68 @@
       }
     },
     "Row %lld: invalid departed_at date" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الصف %lld: تاريخ departed_at غير صالح"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "সারি %lld: departed_at তারিখ অবৈধ"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fila %lld: fecha departed_at no válida"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ligne %lld : date departed_at non valide"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पंक्ति %lld: departed_at तारीख़ अमान्य है"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld行目：departed_atの日付が無効です"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiersz %lld: nieprawidłowa data departed_at"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linha %lld: data departed_at inválida"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Строка %lld: недопустимая дата departed_at"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第 %lld 行：departed_at 日期无效"
+          }
+        }
+      }
     },
     "Row %lld: invalid latitude" : {
       "localizations" : {
@@ -147061,7 +148459,68 @@
       }
     },
     "Start or stop on either device to update both. Offline changes wait for a connection; location permission and recording access are required on each device. Both devices can collect points for the shared outing. GPS recording uses extra battery; battery duration has not been measured." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ابدأ أو أوقف من أي جهاز لتحديث الاثنين. تنتظر التغييرات دون اتصال توفر الاتصال؛ يلزم إذن الموقع وصلاحية التسجيل على كل جهاز. يمكن للجهازين جمع النقاط للرحلة المشتركة. يستهلك تسجيل GPS مزيدًا من البطارية؛ ولم يتم قياس مدة البطارية."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "যেকোনো ডিভাইসে শুরু বা বন্ধ করুন, দুটিই আপডেট হবে। অফলাইন পরিবর্তন সংযোগের অপেক্ষায় থাকে; প্রতিটি ডিভাইসে লোকেশন অনুমতি ও রেকর্ডিং অ্যাক্সেস প্রয়োজন। শেয়ার করা ভ্রমণের জন্য উভয় ডিভাইস পয়েন্ট সংগ্রহ করতে পারে। GPS রেকর্ডিং বাড়তি ব্যাটারি খরচ করে; ব্যাটারির স্থায়িত্ব পরিমাপ করা হয়নি।"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inicia o detén en cualquiera de los dispositivos para actualizar ambos. Los cambios sin conexión esperan a tener conexión; se requieren el permiso de ubicación y el acceso de grabación en cada dispositivo. Ambos dispositivos pueden recopilar puntos para la salida compartida. La grabación por GPS consume batería adicional; la duración de la batería no se ha medido."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Démarrez ou arrêtez depuis l’un des appareils pour mettre à jour les deux. Les modifications hors connexion attendent le retour du réseau ; l’autorisation de localisation et l’accès à l’enregistrement sont requis sur chaque appareil. Les deux appareils peuvent collecter des points pour la sortie partagée. L’enregistrement GPS consomme davantage de batterie ; l’autonomie n’a pas été mesurée."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "दोनों को अपडेट करने के लिए किसी भी डिवाइस पर शुरू या बंद करें। ऑफ़लाइन बदलाव कनेक्शन मिलने तक रुके रहते हैं; हर डिवाइस पर स्थान अनुमति और रिकॉर्डिंग एक्सेस ज़रूरी है। दोनों डिवाइस साझा सैर के लिए पॉइंट जुटा सकते हैं। GPS रिकॉर्डिंग में अतिरिक्त बैटरी लगती है; बैटरी अवधि मापी नहीं गई है।"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "どちらのデバイスで開始・停止しても、両方に反映されます。オフライン中の変更は接続後に反映されます。各デバイスで位置情報の許可と記録のアクセスが必要です。共有したお出かけでは、両方のデバイスでポイントを収集できます。GPS記録はバッテリーを多く消費します。バッテリーの持続時間は測定していません。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rozpocznij lub zatrzymaj na dowolnym urządzeniu, aby zaktualizować oba. Zmiany offline czekają na połączenie; na każdym urządzeniu wymagane są uprawnienia lokalizacji i dostęp do nagrywania. Oba urządzenia mogą zbierać punkty wspólnego wyjścia. Nagrywanie GPS zużywa więcej baterii; czas pracy baterii nie był mierzony."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inicie ou pare em qualquer dispositivo para atualizar os dois. Alterações offline aguardam uma conexão; a permissão de localização e o acesso à gravação são necessários em cada dispositivo. Os dois dispositivos podem coletar pontos da saída compartilhada. A gravação por GPS consome mais bateria; a duração da bateria não foi medida."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Начните или остановите запись на любом устройстве, и обновятся оба. Изменения офлайн ждут подключения; на каждом устройстве нужны разрешение на геолокацию и доступ к записи. Оба устройства могут собирать точки для общей прогулки. Запись GPS расходует больше заряда; время работы от батареи не измерялось."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在任一设备上开始或停止，即可同步更新两台设备。离线更改会等待联网后同步；每台设备都需要定位权限和记录访问权限。两台设备都可以为共享出行采集点位。GPS 记录会额外耗电；尚未测量电池续航时间。"
+          }
+        }
+      }
     },
     "Start or stop Whereday tracking directly on Apple Watch without opening your iPhone." : {
       "localizations" : {
@@ -152829,10 +154288,132 @@
       }
     },
     "The backup contains duplicate record identifiers." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تحتوي النسخة الاحتياطية على معرّفات سجلات مكررة."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ব্যাকআপে একই রেকর্ড আইডি একাধিকবার আছে।"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La copia de seguridad contiene identificadores de registro duplicados."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La sauvegarde contient des identifiants d’enregistrements en double."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बैकअप में डुप्लिकेट रिकॉर्ड पहचानकर्ता हैं।"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バックアップに重複した記録IDが含まれています。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopia zapasowa zawiera zduplikowane identyfikatory rekordów."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O backup contém identificadores de registro duplicados."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Резервная копия содержит повторяющиеся идентификаторы записей."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "备份中包含重复的记录标识符。"
+          }
+        }
+      }
     },
     "The backup contains invalid records. Nothing was restored." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تحتوي النسخة الاحتياطية على سجلات غير صالحة. لم تتم استعادة أي شيء."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ব্যাকআপে অবৈধ রেকর্ড আছে। কিছুই পুনরুদ্ধার করা হয়নি।"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La copia de seguridad contiene registros no válidos. No se restauró nada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La sauvegarde contient des enregistrements non valides. Rien n’a été restauré."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बैकअप में अमान्य रिकॉर्ड हैं। कुछ भी रीस्टोर नहीं किया गया।"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バックアップに無効な記録が含まれています。何も復元されませんでした。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopia zapasowa zawiera nieprawidłowe rekordy. Nic nie zostało przywrócone."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O backup contém registros inválidos. Nada foi restaurado."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Резервная копия содержит недопустимые записи. Ничего не восстановлено."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "备份中包含无效记录。未恢复任何内容。"
+          }
+        }
+      }
     },
     "The CSV file has no saved-place rows." : {
       "localizations" : {
@@ -154168,7 +155749,68 @@
       }
     },
     "The map is now home" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الخريطة هي الآن الرئيسية"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ম্যাপই এখন হোম"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El mapa es ahora tu inicio"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La carte devient l’accueil"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अब मानचित्र ही होम है"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "地図がホームになりました"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mapa jest teraz stroną główną"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O mapa agora é a página inicial"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Карта теперь на главной"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "地图现在是主页"
+          }
+        }
+      }
     },
     "The match radius grows to %@ to cover both." : {
       "localizations" : {
@@ -156137,7 +157779,68 @@
       }
     },
     "This backup version is not supported. Update Whereday before restoring it." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إصدار هذه النسخة الاحتياطية غير مدعوم. حدّث Whereday قبل استعادتها."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "এই ব্যাকআপ সংস্করণ সমর্থিত নয়। পুনরুদ্ধারের আগে Whereday আপডেট করুন।"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta versión de la copia de seguridad no es compatible. Actualiza Whereday antes de restaurarla."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette version de sauvegarde n’est pas prise en charge. Mettez à jour Whereday avant de la restaurer."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यह बैकअप संस्करण समर्थित नहीं है। इसे रीस्टोर करने से पहले Whereday अपडेट करें।"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このバージョンのバックアップには対応していません。復元する前にWheredayをアップデートしてください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ta wersja kopii zapasowej nie jest obsługiwana. Zaktualizuj Whereday przed jej przywróceniem."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta versão de backup não é compatível. Atualize o Whereday antes de restaurá-lo."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Эта версия резервной копии не поддерживается. Обновите Whereday перед восстановлением."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不支持此备份版本。请先更新 Whereday，然后再恢复。"
+          }
+        }
+      }
     },
     "This can't be undone." : {
       "localizations" : {
@@ -165200,7 +166903,68 @@
       }
     },
     "Use a shorter file or folder name." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استخدم اسم ملف أو مجلد أقصر."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ফাইল বা ফোল্ডারের ছোট নাম ব্যবহার করুন।"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa un nombre de archivo o carpeta más corto."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utilisez un nom de fichier ou de dossier plus court."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "छोटा फ़ाइल या फ़ोल्डर नाम इस्तेमाल करें।"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ファイル名またはフォルダ名を短くしてください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Użyj krótszej nazwy pliku lub folderu."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use um nome de arquivo ou pasta mais curto."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Используйте более короткое имя файла или папки."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请使用更短的文件或文件夹名称。"
+          }
+        }
+      }
     },
     "Use current location instead" : {
       "localizations" : {
@@ -167661,7 +169425,68 @@
       }
     },
     "Visit at index %lld: invalid departedAt date" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الزيارة عند الفهرس %lld: تاريخ departedAt غير صالح"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ইনডেক্স %lld-এর ভিজিট: departedAt তারিখ অবৈধ"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visita en el índice %lld: fecha departedAt no válida"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visite à l’index %lld : date departedAt non valide"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इंडेक्स %lld पर विज़िट: departedAt तारीख़ अमान्य है"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "インデックス%lldの訪問：departedAtの日付が無効です"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wizyta o indeksie %lld: nieprawidłowa data departedAt"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visita no índice %lld: data departedAt inválida"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Посещение с индексом %lld: недопустимая дата departedAt"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "索引 %lld 处的到访：departedAt 日期无效"
+          }
+        }
+      }
     },
     "Visit Details" : {
       "extractionState" : "stale",
@@ -169561,7 +171386,68 @@
       }
     },
     "Waiting for the other device" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "في انتظار الجهاز الآخر"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "অন্য ডিভাইসের অপেক্ষায়"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esperando al otro dispositivo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En attente de l’autre appareil"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "दूसरे डिवाइस की प्रतीक्षा है"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "もう一方のデバイスを待っています"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oczekiwanie na drugie urządzenie"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aguardando o outro dispositivo"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ожидание другого устройства"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在等待另一台设备"
+          }
+        }
+      }
     },
     "Waiting points won't be sent. Your saved location history stays on this iPhone." : {
       "localizations" : {
@@ -173361,7 +175247,68 @@
       }
     },
     "Whereday backup" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نسخة Whereday الاحتياطية"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whereday ব্যাকআপ"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copia de seguridad de Whereday"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sauvegarde Whereday"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whereday बैकअप"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wheredayバックアップ"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopia zapasowa Whereday"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Backup do Whereday"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Резервная копия Whereday"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whereday 备份"
+          }
+        }
+      }
     },
     "Whereday can’t record today." : {
       "localizations" : {
@@ -176171,7 +178118,68 @@
       }
     },
     "Your changes to this stay have not been saved." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يتم حفظ تغييراتك على هذه الإقامة."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "এই অবস্থানে আপনার পরিবর্তনগুলি সংরক্ষিত হয়নি।"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus cambios en esta estancia no se han guardado."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos modifications de ce séjour n’ont pas été enregistrées."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस ठहराव में आपके बदलाव सहेजे नहीं गए हैं।"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この滞在への変更は保存されていません。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twoje zmiany w tym pobycie nie zostały zapisane."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suas alterações nesta estadia não foram salvas."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваши изменения в этом пребывании не сохранены."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "您对此次停留的更改尚未保存。"
+          }
+        }
+      }
     },
     "Your data" : {
       "localizations" : {
@@ -176314,10 +178322,132 @@
       }
     },
     "Your day at a glance" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يومك في لمحة"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "এক নজরে আপনার দিন"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu día de un vistazo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre journée en un coup d’œil"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपका दिन एक नज़र में"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一日をひと目で"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twój dzień w skrócie"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seu dia num relance"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваш день с первого взгляда"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一览您的一天"
+          }
+        }
+      }
     },
     "Your day, on the map" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يومك على الخريطة"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "আপনার দিন, ম্যাপে"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu día, en el mapa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre journée, sur la carte"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपका दिन, मानचित्र पर"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "地図で見る一日"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twój dzień na mapie"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seu dia, no mapa"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваш день на карте"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "地图上的一天"
+          }
+        }
+      }
     },
     "Your existing free tracking access is preserved. Choose a plan to unlock data export." : {
       "localizations" : {
@@ -177450,7 +179580,68 @@
       }
     },
     "Your restored records are available in Whereday. Photo matches need access to the original Photos library." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سجلاتك المستعادة متاحة في Whereday. تحتاج تطابقات الصور إلى الوصول إلى مكتبة الصور الأصلية."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "আপনার পুনরুদ্ধার করা রেকর্ড Whereday-তে পাওয়া যাবে। ফটো মিলের জন্য মূল ফটো লাইব্রেরিতে অ্যাক্সেস প্রয়োজন।"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus registros restaurados están disponibles en Whereday. Las coincidencias de fotos requieren acceso a la biblioteca original de Fotos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos enregistrements restaurés sont disponibles dans Whereday. Les photos associées nécessitent l’accès à la photothèque d’origine."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपके रीस्टोर किए गए रिकॉर्ड Whereday में उपलब्ध हैं। फ़ोटो मिलान के लिए मूल फ़ोटो लाइब्रेरी का एक्सेस ज़रूरी है।"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "復元した記録はWheredayで利用できます。写真の一致には元の写真ライブラリへのアクセスが必要です。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przywrócone rekordy są dostępne w Whereday. Dopasowania zdjęć wymagają dostępu do oryginalnej biblioteki Zdjęć."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seus registros restaurados estão disponíveis no Whereday. As correspondências de fotos exigem acesso à biblioteca original do app Fotos."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Восстановленные записи доступны в Whereday. Для совпадений по фото нужен доступ к исходной медиатеке «Фото»."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "您恢复的记录已可在 Whereday 中查看。照片匹配需要访问原始照片图库。"
+          }
+        }
+      }
     },
     "your server" : {
       "localizations" : {

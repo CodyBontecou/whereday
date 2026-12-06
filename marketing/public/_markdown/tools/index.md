@@ -7,7 +7,7 @@ iPhone location journals
 
 Practical tools for checking your own files before importing or converting them.
 
-By [Cody Bontecou](https://isolated.tech), Whereday’s developer · Reviewed November 25, 2026
+By [Cody Bontecou](https://isolated.tech), Whereday’s developer · Reviewed December 4, 2026
 
 ## [Visited countries map](https://whereday.com/tools/visited-countries-map/)
 
@@ -98,6 +98,12 @@ Not a citizenship question? [Check the IRS tax test](https://whereday.com/tools/
 Check the 730 days in 5 years for Canadian permanent residents from trips you type or a Country Days CSV. See your days in Canada, whether you meet it, the latest date to be back if you are under 5 years, and how long you can still be away if you are over. This is a count, not legal advice. Your dates stay in your browser.
 
 Counting for citizenship instead? [Read the 1,095-day guide](https://whereday.com/blog/canadian-citizenship-physical-presence/).
+
+## [NZ citizenship presence calculator](https://whereday.com/tools/nz-citizenship-presence-calculator/)
+
+Check the 1,350 days and 240 days a year for New Zealand citizenship from trips you type or a Country Days CSV. See each of the 5 years before the application date, the total, the lowest rolling 365 days, and the earliest date you could apply, with a choice of how travel days count. This is a count, not legal advice. Your dates stay in your browser.
+
+Want the rule first? [Read the NZ guide](https://whereday.com/blog/new-zealand-citizenship-presence-requirement/).
 
 ## [GPX viewer and file inspector](https://whereday.com/tools/gpx-viewer/)
 
