@@ -1,0 +1,105 @@
+<link rel="stylesheet" href="/assets/gpx-viewer.css">
+<link rel="stylesheet" href="/assets/country-days.css">
+<nav class="article-toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#calculator">The calculator</a></li><li><a href="#how-it-counts">How it counts</a></li><li><a href="#not-covered">What the tool does not do</a></li><li><a href="#where-your-dates-come-from">Where to get your trip dates</a></li><li><a href="#faq">Questions</a></li></ol></nav>
+
+<section class="gpx-tool cdc-tool" aria-labelledby="calculator">
+  <h2 id="calculator">Count your 1,095 days</h2>
+  <p class="cdc-limits"><strong>Count your days for Canadian citizenship: 1,095 in the 5 years before you sign, at least 730 as a PR.</strong> This is a count, not legal advice, and <a href="https://eservices.cic.gc.ca/rescalc/">IRCC’s Physical Presence Calculator</a> is the authoritative one. Enter the date you plan to sign, the date you became a permanent resident (PR) and, if you lived in Canada as a temporary resident or protected person first, the date that started. Then add your trips out of Canada. The page shows the arithmetic and the earliest date you could sign. Rules are from <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-citizenship/become-canadian-citizen/eligibility.html">IRCC eligibility</a> and the <a href="https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/operational-bulletins-manuals/canadian-citizenship/grant/residence/calculate-physical-presence.html">IRCC operational manual</a>; details are in the <a href="/blog/canadian-citizenship-physical-presence/">guide</a>.</p>
+  <p>Nothing is uploaded or stored, there is no analytics and the page makes no network requests after it loads.</p>
+  <noscript><p>JavaScript is needed to count dates in your browser. The explanations below work without it.</p></noscript>
+  <div id="cc-tool" hidden>
+    <fieldset>
+      <legend>Your dates</legend>
+      <div class="cdc-row">
+        <div><label for="cc-sign">Date you plan to sign <span class="gpx-small">(defaults to today)</span></label><input id="cc-sign" type="date" min="1900-01-01" max="2100-12-31" required></div>
+        <div><label for="cc-pr">Date you became a PR</label><input id="cc-pr" type="date" min="1900-01-01" max="2100-12-31" required></div>
+        <div><label for="cc-tr">Temporary resident or protected person from <span class="gpx-small">(optional)</span></label><input id="cc-tr" type="date" min="1900-01-01" max="2100-12-31"></div>
+      </div>
+      <p class="gpx-small">Skip the last date if you arrived as a PR. Use one start date: the tool does not model gaps in status. <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-citizenship/become-canadian-citizen/eligibility.html">IRCC says</a> days without status, days in prison or on parole or probation, and days waiting for a refugee claim decision do not count. The tool does not subtract them, so enter those days as absences or use IRCC’s calculator.</p>
+    </fieldset>
+    <fieldset>
+      <legend>Add a trip out of Canada</legend>
+      <form id="cc-trip-form" novalidate>
+        <div class="cdc-row">
+          <div><label for="cc-dep">Departure date <span class="gpx-small">(left Canada)</span></label><input id="cc-dep" type="date" min="1900-01-01" max="2100-12-31" required></div>
+          <div><label for="cc-ret">Return date <span class="gpx-small">(back in Canada)</span></label><input id="cc-ret" type="date" min="1900-01-01" max="2100-12-31" required></div>
+        </div>
+        <div class="gpx-actions"><button type="submit">Add trip</button></div>
+        <p id="cc-trip-error" class="cdc-error" role="alert"></p>
+      </form>
+      <h3 id="cc-trips-title">Your trips</h3>
+      <p id="cc-trips-empty" class="gpx-small">None yet. Without trips, every day counts as a day in Canada. Absence days are the full days between the departure and return dates; those two dates count as days in Canada.</p>
+      <ul id="cc-trips" aria-labelledby="cc-trips-title"></ul>
+    </fieldset>
+    <fieldset>
+      <legend>Or paste or import a list of trips</legend>
+      <label for="cc-paste">Paste CSV text <span class="gpx-small">(two columns, <code>left,returned</code>, as YYYY-MM-DD, one trip per line; a header row is optional)</span></label>
+      <textarea id="cc-paste" rows="4" spellcheck="false" placeholder="left,returned&#10;2024-03-01,2024-03-15"></textarea>
+      <div class="gpx-actions"><button id="cc-paste-add" type="button">Add pasted trips</button></div>
+      <label for="cc-file">Or choose a CSV file <span class="gpx-small">(up to 10 MiB)</span></label>
+      <input id="cc-file" type="file" accept=".csv,text/csv,text/plain" aria-describedby="cc-status">
+      <p class="gpx-small">The file is read in your browser. Lines that are not two valid dates are listed below and not used.</p>
+    </fieldset>
+    <div class="gpx-actions"><button id="cc-example" type="button">Load example (invented data)</button><button id="cc-clear" type="button" disabled>Clear trips</button></div>
+    <p id="cc-status" role="status" aria-live="polite">Enter your dates and add trips. The example is synthetic: it contains invented dates, not anyone’s real trips.</p>
+    <div id="cc-rejected" hidden>
+      <h3 id="cc-rejected-title">Lines that were not used</h3>
+      <div class="table-scroll" role="region" aria-labelledby="cc-rejected-title" tabindex="0"><table><thead><tr><th scope="col">Line</th><th scope="col">Problem</th><th scope="col">Text</th></tr></thead><tbody id="cc-rejected-rows"></tbody></table></div>
+    </div>
+    <h3>Result</h3>
+    <div id="cc-result" aria-live="polite"></div>
+  </div>
+</section>
+
+<section aria-labelledby="how-it-counts">
+  <h2 id="how-it-counts">How it counts</h2>
+  <ul>
+    <li><strong>The rule.</strong> <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-citizenship/become-canadian-citizen/eligibility.html">IRCC eligibility</a> says an adult needs 1,095 days (3 years) of physical presence in Canada in the 5 years before the date you sign, with at least 730 days as a permanent resident. IRCC suggests applying with more than 1,095 days in case of calculation problems.</li>
+    <li><strong>Half-day credit.</strong> Days in Canada as a temporary resident or protected person before you became a PR count as 0.5 days each, with a maximum of 365 days of credit (<a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-citizenship/become-canadian-citizen/eligibility.html">IRCC eligibility</a>; <a href="https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/operational-bulletins-manuals/canadian-citizenship/grant/residence/calculate-physical-presence.html">operational manual</a>). PR days count as 1 each.</li>
+    <li><strong>Travel days.</strong> For applications received on or after 11 October 2017, the <a href="https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/operational-bulletins-manuals/canadian-citizenship/grant/residence/calculate-physical-presence.html">operational manual</a> counts as absences only days with no time at all in Canada. The departure and return dates are therefore days in Canada, a same-day trip is 0 absence days, and a trip’s absence days are the full days between its two dates.</li>
+    <li><strong>The 5-year window.</strong> The tool counts from the same calendar date 5 years before the signing date up to the day before it, which is 1,826 or 1,827 days depending on whether a 29 February falls inside. The <a href="/blog/canadian-citizenship-physical-presence/#example">guide’s worked example</a> describes its period as 1 July 2021 to 30 June 2026 for a signing date of 30 June 2026, which includes the signing day itself. That is the same window the tool uses for a signing date of 1 July 2026, so the example button enters 1 July 2026 and gets the guide’s numbers. IRCC’s own calculator is the authority on the exact window for your date. Check it there.</li>
+    <li><strong>Earliest date.</strong> The tool steps the signing date forward a day at a time, moves the window with it, assumes you are in Canada on every day with no trip, and reports the first date where both the 1,095 and the 730 tests are met. If you enter trips after your signing date, they are counted.</li>
+  </ul>
+  <p>For the rules in more detail, including how the manual’s wording changed over time, read the <a href="/blog/canadian-citizenship-physical-presence/">Canadian citizenship physical presence guide</a>. Keeping PR status is a different test: use the <a href="/tools/pr-residency-obligation-calculator/">PR residency obligation calculator</a> or read <a href="/blog/canada-pr-residency-obligation/">the 730-day residency obligation</a>.</p>
+  <p><strong>Checked against the guide’s example (invented data).</strong> Signing date 1 July 2026, PR on 1 March 2023, temporary resident from 1 July 2021, trips 10–20 Aug 2022, 15 Dec 2023–5 Jan 2024, 14 Mar–2 Apr 2025 and 6–9 Feb 2026 give 599 days before PR, 299.5 days of credit, 1,178 PR days and a total of 1,477.5.</p>
+</section>
+
+<section aria-labelledby="not-covered">
+  <h2 id="not-covered">What the tool does not do</h2>
+  <ul>
+    <li><strong>It is not IRCC’s calculator.</strong> <a href="https://eservices.cic.gc.ca/rescalc/">IRCC’s Physical Presence Calculator</a> is authoritative. If you apply online you must use it in your IRCC online account; paper applicants can include its printout or fill in form CIT 0407 (<a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-citizenship/adult-minor/how/physical-presence.html">IRCC physical presence page</a>).</li>
+    <li><strong>Not legal advice.</strong> It counts days. IRCC decides.</li>
+    <li><strong>No special cases.</strong> It does not count Crown servant days, subtract time in prison or on parole or probation, or time waiting for a refugee claim decision, and it does not cover applications received before 11 October 2017 (<a href="https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/operational-bulletins-manuals/canadian-citizenship/grant/residence/calculate-physical-presence.html">operational manual</a>).</li>
+    <li><strong>Adult rule only.</strong> It does not check the other requirements, such as the tax filing requirement (<a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-citizenship/become-canadian-citizen/eligibility.html">IRCC eligibility</a>).</li>
+  </ul>
+</section>
+
+<section aria-labelledby="where-your-dates-come-from">
+  <h2 id="where-your-dates-come-from">Where to get your trip dates</h2>
+  <ul>
+    <li>The CBSA <a href="https://www.cbsa-asfc.gc.ca/agency-agence/reports-rapports/pia-efvp/atip-aiprp/thr-rav-eng.html">Traveller History Report</a>. The CBSA says exit information is limited and included only when specifically requested.</li>
+    <li>The US CBP I-94 history, for entries to the US by land.</li>
+    <li>Airline and booking emails, and passport stamps.</li>
+    <li>Location history on your phone.</li>
+  </ul>
+  <p>The guide’s <a href="/blog/canadian-citizenship-physical-presence/#absences-list">absences list section</a> walks through them and how to cross-check, and <a href="/blog/find-your-travel-history/">find your travel history</a> covers more sources. Snowbird in the US? See <a href="/blog/canadian-snowbird-days-in-us/">Canadian snowbird days in the US</a>. To count days in several countries, use the <a href="/tools/country-days-calculator/">days-in-country calculator</a>.</p>
+  <p>Counting for another country? See the <a href="/tools/naturalization-physical-presence-calculator/">US physical presence calculator</a> or the <a href="/tools/nz-citizenship-presence-calculator/">NZ citizenship presence calculator</a>.</p>
+</section>
+
+<section aria-labelledby="faq">
+  <h2 id="faq">Questions</h2>
+  <h3>Do days before PR count?</h3>
+  <p>Some do. Days in Canada as a temporary resident or protected person in the 5 years count as half days, up to 365 days of credit, but at least 730 days must be as a PR (<a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-citizenship/become-canadian-citizen/eligibility.html">IRCC eligibility</a>).</p>
+  <h3>Does a day trip to the US count as an absence?</h3>
+  <p>Under the current <a href="https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/operational-bulletins-manuals/canadian-citizenship/grant/residence/calculate-physical-presence.html">operational manual</a> wording, an absence is a day with no time at all in Canada, so a day trip that starts and ends in Canada the same day is not one. Enter it as a same-day trip, or leave it out.</p>
+  <h3>What if I’m a few days short?</h3>
+  <p>The earliest-date result shows when you would pass with no more trips. <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-citizenship/become-canadian-citizen/eligibility.html">IRCC suggests</a> applying with more than 1,095 days, so aim a little later than that date.</p>
+  <h3>Is this the same as the PR residency obligation?</h3>
+  <p>No. Keeping PR status is a separate test of 730 days in 5 years. Use the <a href="/tools/pr-residency-obligation-calculator/">PR residency obligation calculator</a>.</p>
+  <h3>Do minors use this test?</h3>
+  <p>No. This tool covers the adult rule only. For applicants under 18, see <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-citizenship/adult-minor/how/physical-presence.html">IRCC’s physical presence page</a> and <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-citizenship/become-canadian-citizen/eligibility.html">IRCC eligibility</a>.</p>
+  <p>Sources: <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-citizenship/become-canadian-citizen/eligibility.html">IRCC eligibility</a>; <a href="https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/operational-bulletins-manuals/canadian-citizenship/grant/residence/calculate-physical-presence.html">IRCC operational manual: calculate physical presence</a>; <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-citizenship/adult-minor/how/physical-presence.html">IRCC physical presence</a>; <a href="https://eservices.cic.gc.ca/rescalc/">IRCC Physical Presence Calculator</a>; <a href="https://www.cbsa-asfc.gc.ca/agency-agence/reports-rapports/pia-efvp/atip-aiprp/thr-rav-eng.html">CBSA Traveller History Report</a>.</p>
+</section>
+
+<section class="closing" aria-labelledby="record-next"><h2 id="record-next">Keep a day-by-day record of where you were</h2><p>Whereday records the countries you’re in on your iPhone, so your next list of absences starts from dates instead of memory. Its record starts when you install it, and its Country Days export lists dates per country, not departure and return pairs, so you still read your trips from those dates. Whereday’s record is for your own checking; IRCC has its own rules about what to submit.</p><a class="button" href="https://apps.apple.com/app/id6761960794">Download free for iPhone</a></section>
+<script type="module" src="/assets/ca-citizen.mjs?v=20261206"></script>
