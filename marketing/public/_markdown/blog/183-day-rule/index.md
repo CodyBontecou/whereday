@@ -126,6 +126,8 @@ Under the US test, days in the US for less than 24 hours while in transit betwee
 
 It depends on the test. The US formula uses calendar years, weighted over three years. The UK uses a tax year. The OECD Model’s employment rule uses any 12-month period commencing or ending in the fiscal year concerned ([OECD Model Tax Convention](https://www.oecd-ilibrary.org/taxation/model-tax-convention-on-income-and-on-capital-2017-full-version_ee524f5e-en)). The [days-in-country calculator](https://whereday.com/tools/country-days-calculator/#183-days) shows both a calendar-year and a rolling-window count.
 
+Choosing an app to count days? See [apps that track days in each country, compared](https://whereday.com/compare/days-in-country-tracker-apps/).
+
 ## Keep a dated record of the countries you’re in.
 
 Record your days as you travel, then check an exported CSV with the [substantial presence test calculator](https://whereday.com/tools/substantial-presence-test-calculator/) or the [days-in-country calculator](https://whereday.com/tools/country-days-calculator/).

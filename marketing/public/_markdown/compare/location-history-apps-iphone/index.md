@@ -31,6 +31,8 @@ In this post
 
 ## How we compared
 
+Counting days per country? Read [apps that track days in each country, compared](https://whereday.com/compare/days-in-country-tracker-apps/).
+
 Looking for a travel journal rather than a location log? Read [travel journal apps for iPhone compared](https://whereday.com/compare/travel-journal-apps-iphone/).
 
 This page answers “which app should record my history from now on?” To find where your existing history already is, read [how to see your location history on iPhone](https://whereday.com/blog/view-location-history-iphone/).

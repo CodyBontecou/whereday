@@ -172,6 +172,8 @@ A country-date CSV is a summary. It is not a backup of your visits, route points
 
 Reading the file, counting and making the downloads all happen in your browser. This page blocks network connections and does not include the website’s analytics. The web server receives an ordinary request when you open the page and its scripts, but not your file, your dates or your results. Clearing the page or closing the tab removes them; your original file is never changed. Try the [GPX viewer](https://whereday.com/tools/gpx-viewer/) for route files.
 
+Not sure which app to use to record your dates? See [apps that track days in each country, compared](https://whereday.com/compare/days-in-country-tracker-apps/).
+
 ## Stop typing trips into calculators.
 
 Whereday records the countries you visit on your iPhone and exports this CSV. Viewing Country Days and adding manual stays are free.
