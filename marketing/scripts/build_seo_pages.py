@@ -296,11 +296,11 @@ PAGES.append({
 PAGES.append({
     "path": "/blog/find-my-location-history/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Find My history",
     "type": "BlogPosting",
-    "title": "Does Find My Show Location History on iPhone? — Whereday",
-    "headline": "Does Find My show location history?",
-    "description": "No. Find My shows only a current or last known location. See what Find My, iCloud.com and Send Last Location keep, and how to keep your own history.",
+    "title": "Can You See Past Locations on Find My? (Location History) — Whereday",
+    "headline": "Can you see past locations or history on Find My?",
+    "description": "No. Find My shows only a current or last known location. What to check for your own past places, and Check In, the one feature that shares a route.",
     "lede": "What Find My, iCloud.com and Send Last Location actually keep, what you can see when a phone is lost, how consent works, and how to keep a history of your own from now on.",
-    "published": "2026-11-19", "modified": "2026-11-19",
+    "published": "2026-11-19", "modified": "2026-12-06",
     "source": "find-my-location-history.html",
     "image": "/screenshots/map-home.png",
     "image_alt": "Whereday’s map home, with an invented day’s route coloured by place",
@@ -724,6 +724,7 @@ RELATED = {
  '/blog/find-my-location-history/': [
      ('/blog/apple-watch-location-history/', 'Using an Apple Watch?', 'See where workout routes, Find My and the iPhone keep Watch location data.'),
      ('/blog/iphone-location-history-by-date/', 'Looking for one specific day?', 'Which sources can jump to a date, and how to rebuild a day without them.'),
+     ('/blog/find-your-travel-history/', 'Rebuild past travel', 'Find where you were on past trips from the sources that kept it.'),
      ('/blog/significant-locations-iphone/', 'Check Significant Locations and Visited Places',
       'See the two Apple features that do remember places, and why neither exports.'),
      ('/blog/view-location-history-iphone/', 'Find any iPhone location history',
