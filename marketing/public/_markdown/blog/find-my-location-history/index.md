@@ -4,24 +4,29 @@
 
 Practical iPhone guides
 
-# Does Find My show location history?
+# Can you see past locations or history on Find My?
 
 What Find My, iCloud.com and Send Last Location actually keep, what you can see when a phone is lost, how consent works, and how to keep a history of your own from now on.
 
-By [Cody Bontecou](https://isolated.tech), Whereday’s developer · Reviewed November 19, 2026
+By [Cody Bontecou](https://isolated.tech), Whereday’s developer · Reviewed December 6, 2026
 
-## Does Find My keep location history?
+## Can you see past locations on Find My?
 
-No. Find My doesn’t keep a location history. It shows where a device is now or, if the device is offline, the last location it sent to Apple. It never shows a route or a list of places the device has been, and iCloud.com/find doesn’t either.
+No. Find My doesn’t keep past locations or a location history.
 
-If you want to see where your iPhone has been in the past, look in [Significant Locations and Apple Maps Visited Places](https://whereday.com/blog/significant-locations-iphone/) instead, or start recording your own history from today. Nothing can bring back places from before a feature was turned on.
+Quick answer
+| Your own iPhone | No history. Check [Visited Places or Significant Locations](https://whereday.com/blog/significant-locations-iphone/).
+| Someone sharing with you | Current location only; nothing once they stop sharing.
+| A lost phone | Last known location only.
 
 In this post
 - [What Find My does show](https://whereday.com/blog/find-my-location-history/#what-find-my-shows)
 - [Send Last Location](https://whereday.com/blog/find-my-location-history/#send-last-location)
 - [If your phone is lost](https://whereday.com/blog/find-my-location-history/#lost-phone)
 - [What each feature keeps](https://whereday.com/blog/find-my-location-history/#apple-features-compared)
-- [Other people’s locations and consent](https://whereday.com/blog/find-my-location-history/#other-people)
+- [Can you see where someone has been?](https://whereday.com/blog/find-my-location-history/#someone-else)
+- [The one feature that shares a route: Check In](https://whereday.com/blog/find-my-location-history/#check-in-route)
+- [Need to show where you were on a past date?](https://whereday.com/blog/find-my-location-history/#prove-where-you-were)
 - [Keep your own history from now on](https://whereday.com/blog/find-my-location-history/#keep-your-own-history)
 - [Common questions](https://whereday.com/blog/find-my-location-history/#questions)
 
@@ -65,13 +70,20 @@ What each feature keeps, as Apple documents it
 | Send Last Location | One location, sent when the battery is critically low | A single point; Apple doesn’t state a separate window | None | Sent to Apple
 | Significant Locations & Routes | Places and routes your iPhone learns to power features such as predictive routes | No retention setting documented | None documented | On your devices, synced with end-to-end encryption
 | Apple Maps Visited Places | A list of places you’ve been (iOS 26, where available) | Your Keep Visits choice | None documented | On your devices, synced with end-to-end encryption
+| Check In (Messages, iOS 17+) | With Full data, the route travelled since the Check In started, shared only if it isn’t completed | Since that Check In started | None | Sent to your chosen contact only when triggered
 | A journal you record yourself (Whereday) | Visits and GPS route points | From the day you start recording | GPX, CSV, JSON, Markdown, GeoJSON, KML and more | On your iPhone, no account
 
 The [Significant Locations and Visited Places guide](https://whereday.com/blog/significant-locations-iphone/) covers the two Maps features in detail, and [how to see your location history on iPhone](https://whereday.com/blog/view-location-history-iphone/) lists every other place a history can live, including Google Maps Timeline.
 
-## Other people’s locations and consent
+## Can you see where someone has been on Find My?
 
-Location sharing in Find My shows a person’s current location, and only after they chose to share it. It doesn’t show where they were earlier. When they stop sharing, Apple says their location disappears from your Find My, Maps, Contacts and Messages.
+No. Find My shows the current location of a person who chose to share with you, and no history of where they were earlier. When they stop sharing, Apple says their location disappears from your Find My, Maps, Contacts and Messages apps. Source: Apple’s [Find My and location sharing](https://support.apple.com/guide/personal-safety/find-my-and-location-sharing-ips05ede4573/web).
+
+### How long someone has been at a location
+
+Find My doesn’t document a dwell time or a “here since” time for people. Apple’s Personal Safety guide describes a current location, and says that if someone is on the move you can get a sense of their direction and speed. It doesn’t say how long they’ve been in one place.
+
+### Consent
 
 Only use location features on your own devices, or with someone’s clear agreement. This post doesn’t cover tracking another person’s phone without their knowledge, and you shouldn’t do it.
 
@@ -81,6 +93,23 @@ If you think someone is tracking you:
 - Read Apple’s [Personal Safety User Guide](https://support.apple.com/guide/personal-safety/welcome/web), including [Find My and location sharing](https://support.apple.com/guide/personal-safety/find-my-and-location-sharing-ips05ede4573/web) and [Detect unwanted trackers](https://support.apple.com/guide/personal-safety/detect-unwanted-trackers-ips139b15fd9/web).
 
 If you’re in immediate danger, contact local emergency services first.
+
+## The one Apple feature that shares a route: Check In
+
+Check In in Messages (iOS 17 or later) lets a contact know you’ve arrived safely. You choose how much data it can send under Settings → Apps → Messages → Check In Data:
+
+- Full: your current location, battery and network signal, plus the route you travelled, where your iPhone was last unlocked and where your Apple Watch was last removed.
+- Limited: your current location, plus battery and network signal details for iPhone and Apple Watch.
+
+Apple says your contact is sent a link to that data automatically if, for example, your phone doesn’t arrive at your destination, you’re significantly delayed and don’t respond to the prompt to add time, or you don’t respond to the prompt at the end of a timer-based Check In.
+
+It isn’t a history. It’s opt-in, you start it yourself and choose the contact, and the data is shared only when the Check In isn’t completed. Apple says information about the session is deleted when it ends. It’s a safety net, not a log you can browse afterwards.
+
+Sources: Apple’s [Personal Safety User Guide: Check In](https://support.apple.com/guide/personal-safety/ips56b5bc469/web) and [Check In & Privacy](https://www.apple.com/legal/privacy/data/en/check-in/).
+
+## Need to show where you were on a past date?
+
+Find My can’t do that. See [where you were on a specific date on iPhone](https://whereday.com/blog/iphone-location-history-by-date/) and [how to find your travel history](https://whereday.com/blog/find-your-travel-history/). [Visited Places or Significant Locations](https://whereday.com/blog/significant-locations-iphone/) only help if they were turned on at the time, and [Apple Maps history](https://whereday.com/blog/apple-maps-history/) explains what each keeps.
 
 ## How to keep a history of where you’ve been from now on
 
@@ -102,6 +131,18 @@ Access: from version 1.8, new users need an eligible trial, subscription or Life
 Whereday’s map of a day. This illustrative screenshot uses an invented journal, not real location data.
 
 ## Common questions
+
+### Can you see previous locations on Find My iPhone?
+
+No. Find My shows a current or last known location for a device, with no list of earlier places. See [what Find My does show](https://whereday.com/blog/find-my-location-history/#what-find-my-shows).
+
+### Does Find My show location history for people sharing with you?
+
+No. It shows their current location only, and it disappears from your apps when they stop sharing. See [where someone has been](https://whereday.com/blog/find-my-location-history/#someone-else).
+
+### Does Check In keep a history?
+
+No. Check In shares data with your chosen contact only if the Check In isn’t completed, and Apple says the session’s information is deleted when it ends. See [Check In](https://whereday.com/blog/find-my-location-history/#check-in-route).
 
 ### Can I see where my iPhone was yesterday in Find My?
 
@@ -145,7 +186,7 @@ Whereday records your own visits and routes on your iPhone from the day you inst
 
 [Read how tracking works](https://whereday.com/docs/tracking/)
 
-Apple details checked November 19, 2026 against Apple’s Find My support article (HT210515), the iOS 26 iPhone User Guide page “Add your iPhone to Find My”, “How to find your lost iPhone or iPad” and the Personal Safety User Guide. Menus can vary by iOS version and region. Whereday features follow the published tracking, export and privacy references. The screenshot shows Whereday with invented data.
+Apple details checked December 6, 2026 against Apple’s Find My support article (HT210515), the Personal Safety User Guide pages on Check In and Find My and location sharing, Apple’s Check In & Privacy page, the iOS 26 iPhone User Guide page “Add your iPhone to Find My”, “How to find your lost iPhone or iPad” and the Personal Safety User Guide. Menus can vary by iOS version and region. Whereday features follow the published tracking, export and privacy references. The screenshot shows Whereday with invented data.
 
 ## Read next
 
@@ -156,6 +197,10 @@ See where workout routes, Find My and the iPhone keep Watch location data.
 - [Looking for one specific day?](https://whereday.com/blog/iphone-location-history-by-date/)
 
 Which sources can jump to a date, and how to rebuild a day without them.
+
+- [Rebuild past travel](https://whereday.com/blog/find-your-travel-history/)
+
+Find where you were on past trips from the sources that kept it.
 
 - [Check Significant Locations and Visited Places](https://whereday.com/blog/significant-locations-iphone/)
 
