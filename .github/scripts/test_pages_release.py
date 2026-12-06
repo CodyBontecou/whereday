@@ -78,6 +78,12 @@ class ReleaseBoundaryTests(unittest.TestCase):
         other = '<script src="https://example.org/changed.js"></script>'
         self.assertIn(other, release.normalize_html(other))
 
+    def test_email_off_markers_cloudflare_strips_are_ignored(self):
+        built = '<p><!--email_off--><a href="mailto:a@b.test">a@b.test</a><!--/email_off--></p>'
+        served = '<p><a href="mailto:a@b.test">a@b.test</a></p>'
+        self.assertEqual(release.normalize_html(built), release.normalize_html(served))
+        self.assertNotEqual(release.normalize_html(built), release.normalize_html('<p>changed</p>'))
+
     def test_sitemap_cannot_escape_origin_or_artifact(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

@@ -20,6 +20,8 @@ def normalize_html(text):
     text = re.sub(r'href="/cdn-cgi/l/email-protection#([a-fA-F0-9]+)"', lambda m: 'href="mailto:' + decode(m) + '"', text)
     text = re.sub(r'<span class="__cf_email__" data-cfemail="([a-fA-F0-9]+)">.*?</span>', decode, text)
     text = re.sub(r'<script[^>]*src="/cdn-cgi/scripts/[^"]+/cloudflare-static/email-decode.min.js"[^>]*></script>', '', text)
+    # Cloudflare removes the <!--email_off--> markers (#271) that keep its email obfuscation off a link.
+    text = re.sub(r'<!--/?email_off-->', '', text)
     return re.sub(r'<script\b(?=[^>]*\bsrc=["\x27]https://static\.cloudflareinsights\.com/beacon\.min\.js(?:/[a-zA-Z0-9_-]+)?["\x27])[^>]*>\s*</script>\s*', '', text, flags=re.I)
 
 
