@@ -149,7 +149,7 @@ Invented trips, PR 5 years or more
 - No humanitarian and compassionate (H&C) assessment. IRPA s.28(2)(c) lets an officer consider H&C factors. The tool only counts days.
 - No legal advice, and no decision. An officer decides, on the evidence you give. A count here does not predict the outcome.
 - No judgement on the exceptions. Whether you were employed full-time by a Canadian business, or accompanying someone who was, is not something the tool can check. It adds the days you enter, as a separate line, when you confirm you have evidence.
-- No citizenship count. Citizenship uses a different rule and different dates. Read the [Canadian citizenship physical presence guide](https://whereday.com/blog/canadian-citizenship-physical-presence/); IRCC’s own citizenship calculator is the authority there.
+- No citizenship count. Citizenship uses a different rule and different dates. Applying for citizenship next? Use the [citizenship calculator](https://whereday.com/tools/canadian-citizenship-calculator/) or read the [Canadian citizenship physical presence guide](https://whereday.com/blog/canadian-citizenship-physical-presence/); IRCC’s own citizenship calculator is the authority there.
 - No guess for dates you did not give. A date with no record is left out and flagged, not assumed.
 
 US green card holder instead? [See time outside the US for green card holders](https://whereday.com/blog/green-card-time-outside-us/).
@@ -203,6 +203,10 @@ Whereday logs the country you’re in each day on your iPhone and exports Countr
 - [Read the rule behind the count](https://whereday.com/blog/canada-pr-residency-obligation/)
 
 Which window applies, what counts and what to do if you are short.
+
+- [Applying for citizenship next?](https://whereday.com/tools/canadian-citizenship-calculator/)
+
+Count 1,095 days and find the earliest date you could sign.
 
 - [Applying for citizenship instead?](https://whereday.com/blog/canadian-citizenship-physical-presence/)
 

@@ -37,7 +37,7 @@ Searchers often mix up two different tests. The 730-day residency obligation is 
 | Days required | 730 days in a 5-year period ([IRPA s.28](https://laws-lois.justice.gc.ca/eng/acts/I-2.5/section-28.html)) | 1,095 days in the 5 years before you sign the application, and at least 730 of them as a PR ([IRCC eligibility](https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-citizenship/become-canadian-citizen/eligibility.html))
 | Window | Depends on how long you have been a PR ([see below](https://whereday.com/blog/canada-pr-residency-obligation/#which-window)) | 5 years before you sign
 
-Meeting 730 days does not make you eligible for citizenship, and a citizenship count does not replace the residency obligation. For the citizenship test, see [Canadian citizenship physical presence: counting 1,095 days](https://whereday.com/blog/canadian-citizenship-physical-presence/). Tax residence is a third, separate test; see the [183-day rule guide](https://whereday.com/blog/183-day-rule/).
+Meeting 730 days does not make you eligible for citizenship, and a citizenship count does not replace the residency obligation. Applying for citizenship next? [Count your 1,095 days](https://whereday.com/tools/canadian-citizenship-calculator/). For the citizenship test, see [Canadian citizenship physical presence: counting 1,095 days](https://whereday.com/blog/canadian-citizenship-physical-presence/). Tax residence is a third, separate test; see the [183-day rule guide](https://whereday.com/blog/183-day-rule/).
 
 ## Which 5-year window applies to you
 

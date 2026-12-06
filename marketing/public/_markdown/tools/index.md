@@ -99,6 +99,12 @@ Check the 730 days in 5 years for Canadian permanent residents from trips you ty
 
 Counting for citizenship instead? [Read the 1,095-day guide](https://whereday.com/blog/canadian-citizenship-physical-presence/).
 
+## [Canadian citizenship calculator](https://whereday.com/tools/canadian-citizenship-calculator/)
+
+Count the 1,095 days in the 5 years before you sign, the 730 PR days and the half-day credit for time before PR, from trips you type or paste. See the working and the earliest date you could sign. This is a count, not legal advice: IRCC’s calculator is authoritative. Your dates stay in your browser.
+
+Want the rules first? [Read the 1,095-day guide](https://whereday.com/blog/canadian-citizenship-physical-presence/).
+
 ## [NZ citizenship presence calculator](https://whereday.com/tools/nz-citizenship-presence-calculator/)
 
 Check the 1,350 days and 240 days a year for New Zealand citizenship from trips you type or a Country Days CSV. See each of the 5 years before the application date, the total, the lowest rolling 365 days, and the earliest date you could apply, with a choice of how travel days count. This is a count, not legal advice. Your dates stay in your browser.
