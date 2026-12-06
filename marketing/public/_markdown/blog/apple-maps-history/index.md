@@ -113,6 +113,8 @@ Apple’s guides document no web view for any of these histories, so don’t exp
 
 Apple documents no way to restore it, and no export to restore from. If a Whereday day looks empty instead, see [missing location history on iPhone](https://whereday.com/blog/missing-location-history-iphone/).
 
+Looking for past locations in Find My? It doesn’t keep any; see [can you see past locations on Find My](https://whereday.com/blog/find-my-location-history/).
+
 ## Want a timeline Apple Maps doesn’t keep?
 Start recording before you go.
 
