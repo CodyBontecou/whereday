@@ -15,6 +15,12 @@ Apple’s built-in features, Whereday, Arc Timeline 4, Google Maps Timeline, sel
 
 [Compare location history apps](https://whereday.com/compare/location-history-apps-iphone/)
 
+## [Apps that track days in each country](https://whereday.com/compare/days-in-country-tracker-apps/)
+
+Whereday, Country Days Tracker apps, TaxBird, Domicile365, Monaeo, Flamingo and TrackingDays, compared by job: travel and visa counts, US state residency, team compliance, and exportable dates.
+
+[Compare day-counting apps](https://whereday.com/compare/days-in-country-tracker-apps/)
+
 ## [Travel journal apps for iPhone](https://whereday.com/compare/travel-journal-apps-iphone/)
 
 Polarsteps, FindPenguins, Journi, Day One, Apple Journal and Whereday, compared on automatic recording, where the journal lives, export formats and price.

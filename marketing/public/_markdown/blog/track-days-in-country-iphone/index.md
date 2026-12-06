@@ -16,6 +16,8 @@ In Whereday, open Timeline → Country Days to count local dates represented by 
 
 This guide covers Country Days in Whereday 1.7.16. It is a personal travel journal: its rules do not determine tax residency, immigration status, or how a visa counts a day. To apply the IRS 183-day weighted formula to an exported Country Days CSV, use the [substantial presence test calculator](https://whereday.com/tools/substantial-presence-test-calculator/); [the 183-day rule explained](https://whereday.com/blog/183-day-rule/) covers what counts as a day under each test. For a US citizenship application, the [citizenship physical presence calculator](https://whereday.com/tools/naturalization-physical-presence-calculator/) counts days present and long absences from trip dates.
 
+Comparing apps? See [apps that track days in each country, compared](https://whereday.com/compare/days-in-country-tracker-apps/).
+
 Build your country record
 - [Open your country totals](https://whereday.com/blog/track-days-in-country-iphone/#start)
 - [Understand travel days and timezones](https://whereday.com/blog/track-days-in-country-iphone/#rules)
