@@ -11,29 +11,179 @@
               "Check in with ${applicationName}"
             ]
           }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سجّل حضورك في ${applicationName}"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} দিয়ে চেক ইন করুন"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check ind med ${applicationName}"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit ${applicationName} einchecken"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registrar llegada con ${applicationName}"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirjaudu paikalle: ${applicationName}"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pointer avec ${applicationName}"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "צ׳ק-אין ב-${applicationName}"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} में चेक इन करें"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bejelentkezés a ${applicationName} alkalmazással"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check-in dengan ${applicationName}"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fai il check-in con ${applicationName}"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName}でチェックイン"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName}에서 체크인"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sjekk inn med ${applicationName}"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inchecken met ${applicationName}"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zamelduj się w ${applicationName}"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fazer check-in com ${applicationName}"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отметиться в ${applicationName}"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Checka in med ${applicationName}"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} மூலம் செக்-இன் செய்"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เช็กอินด้วย ${applicationName}"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} ile check-in yap"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відмітитися в ${applicationName}"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} کے ساتھ چیک اِن کریں"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check-in với ${applicationName}"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用 ${applicationName} 签到"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用 ${applicationName} 簽到"
+          }
         }
       }
     },
     "Export ${applicationName} data" : {
       "localizations" : {
-        "ar" : {
-          "stringSet" : {
-            "state" : "translated",
-            "values" : [
-              "تصدير بيانات ${applicationName}",
-              "تصدير البيانات من ${applicationName}"
-            ]
-          }
-        },
-        "bn" : {
-          "stringSet" : {
-            "state" : "translated",
-            "values" : [
-              "${applicationName} ডেটা রপ্তানি করুন",
-              "${applicationName} থেকে ডেটা রপ্তানি করুন"
-            ]
-          }
-        },
         "en" : {
           "stringSet" : {
             "state" : "translated",
@@ -43,100 +193,178 @@
             ]
           }
         },
-        "es" : {
-          "stringSet" : {
+        "ar" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "Exportar datos de ${applicationName}",
-              "Exportar datos desde ${applicationName}"
-            ]
+            "value" : "صدّر بيانات ${applicationName}"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} ডেটা এক্সপোর্ট করুন"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eksportér ${applicationName}-data"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName}-Daten exportieren"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportar datos de ${applicationName}"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vie ${applicationName}-data"
           }
         },
         "fr" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "Exporter les données ${applicationName}",
-              "Exporter les données depuis ${applicationName}"
-            ]
+            "value" : "Exporter les données de ${applicationName}"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ייצוא נתוני ${applicationName}"
           }
         },
         "hi" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "${applicationName} डेटा निर्यात करें",
-              "${applicationName} से डेटा निर्यात करें"
-            ]
+            "value" : "${applicationName} डेटा एक्सपोर्ट करें"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} adatainak exportálása"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ekspor data ${applicationName}"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esporta i dati di ${applicationName}"
           }
         },
         "ja" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "${applicationName}のデータをエクスポートします",
-              "${applicationName}からデータをエクスポートします"
-            ]
+            "value" : "${applicationName}のデータを書き出す"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} 데이터 내보내기"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eksporter ${applicationName}-data"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName}-data exporteren"
           }
         },
         "pl" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "Eksportuj dane z ${applicationName}",
-              "Wyeksportuj dane ${applicationName}"
-            ]
+            "value" : "Eksportuj dane ${applicationName}"
           }
         },
         "pt-BR" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "Exporte os dados do ${applicationName}",
-              "Exporte dados de ${applicationName}"
-            ]
+            "value" : "Exportar dados do ${applicationName}"
           }
         },
         "ru" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "Экспортируйте данные ${applicationName}",
-              "Экспортируйте данные из ${applicationName}"
-            ]
+            "value" : "Экспортировать данные ${applicationName}"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportera data från ${applicationName}"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} தரவை ஏற்றுமதி செய்"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ส่งออกข้อมูล ${applicationName}"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} verilerini dışa aktar"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Експортувати дані ${applicationName}"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} کا ڈیٹا برآمد کریں"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xuất dữ liệu ${applicationName}"
           }
         },
         "zh-Hans" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "导出${applicationName}数据",
-              "从${applicationName}导出数据"
-            ]
+            "value" : "导出 ${applicationName} 数据"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "匯出 ${applicationName} 資料"
           }
         }
       }
     },
     "How far have I gone with ${applicationName}" : {
       "localizations" : {
-        "ar" : {
-          "stringSet" : {
-            "state" : "translated",
-            "values" : [
-              "إلى أي مدى وصلت مع ${applicationName}",
-              "مسافة ${applicationName} اليوم"
-            ]
-          }
-        },
-        "bn" : {
-          "stringSet" : {
-            "state" : "translated",
-            "values" : [
-              "আমি ${applicationName} নিয়ে কতদূর গেছি",
-              "আজ ${applicationName} দূরত্ব"
-            ]
-          }
-        },
         "en" : {
           "stringSet" : {
             "state" : "translated",
@@ -146,100 +374,178 @@
             ]
           }
         },
-        "es" : {
-          "stringSet" : {
+        "ar" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "¿Hasta dónde he llegado con ${applicationName}",
-              "${applicationName} distancia hoy"
-            ]
+            "value" : "ما المسافة التي قطعتها مع ${applicationName}"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} দিয়ে আমি কত দূর গিয়েছি"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hvor langt er jeg kommet med ${applicationName}"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie weit bin ich mit ${applicationName} gekommen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuánto he avanzado con ${applicationName}"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kuinka pitkälle olen kulkenut: ${applicationName}"
           }
         },
         "fr" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "Jusqu'où suis-je allé avec ${applicationName}",
-              "Distance de ${applicationName} aujourd'hui"
-            ]
+            "value" : "Quelle distance ai-je parcourue avec ${applicationName}"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "כמה רחוק הגעתי עם ${applicationName}"
           }
         },
         "hi" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "मैं ${applicationName} के साथ कितनी दूर चला गया हूँ",
-              "${applicationName} दूरी आज"
-            ]
+            "value" : "${applicationName} के साथ मैं कितनी दूर गया हूँ"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mennyit jutottam el a ${applicationName} alkalmazással"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sejauh apa saya sudah pergi dengan ${applicationName}"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quanta strada ho fatto con ${applicationName}"
           }
         },
         "ja" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "${applicationName}でどれくらい移動しましたか",
-              "今日の${applicationName}移動距離"
-            ]
+            "value" : "${applicationName}で、どれくらい移動した?"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName}으로 얼마나 멀리 갔는지 알려줘"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hvor langt har jeg gått med ${applicationName}"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoe ver ben ik gegaan met ${applicationName}"
           }
         },
         "pl" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "Jaki dystans pokonano dzisiaj z ${applicationName}",
-              "Dzisiejszy dystans w ${applicationName}"
-            ]
+            "value" : "Jak daleko zaszedłem z ${applicationName}"
           }
         },
         "pt-BR" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "Até onde fui com ${applicationName}",
-              "Distância de ${applicationName} hoje"
-            ]
+            "value" : "Até onde fui com ${applicationName}"
           }
         },
         "ru" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "Как далеко я зашел с ${applicationName}",
-              "Расстояние ${applicationName} сегодня"
-            ]
+            "value" : "Как далеко я ушёл с ${applicationName}"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hur långt har jag gått med ${applicationName}"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} மூலம் நான் எவ்வளவு தூரம் சென்றுள்ளேன்"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ฉันไปได้ไกลแค่ไหนแล้วด้วย ${applicationName}"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} ile ne kadar yol gittim"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Як далеко я пройшов у ${applicationName}"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} کے ساتھ میں کتنی دور گیا ہوں"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tôi đã đi được bao xa với ${applicationName}"
           }
         },
         "zh-Hans" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "我在${applicationName}上已经走了多远",
-              "今天${applicationName}距离"
-            ]
+            "value" : "我用 ${applicationName} 走了多远"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我在 ${applicationName} 中走了多遠"
           }
         }
       }
     },
     "How long have I been tracking with ${applicationName}" : {
       "localizations" : {
-        "ar" : {
-          "stringSet" : {
-            "state" : "translated",
-            "values" : [
-              "منذ متى وأنا أتتبع باستخدام ${applicationName}",
-              "مدة تتبع ${applicationName}"
-            ]
-          }
-        },
-        "bn" : {
-          "stringSet" : {
-            "state" : "translated",
-            "values" : [
-              "আমি কতদিন ধরে ${applicationName} দিয়ে ট্র্যাক করছি",
-              "${applicationName} ট্র্যাকিং সময়কাল"
-            ]
-          }
-        },
         "en" : {
           "stringSet" : {
             "state" : "translated",
@@ -249,100 +555,178 @@
             ]
           }
         },
-        "es" : {
-          "stringSet" : {
+        "ar" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "¿Cuánto tiempo llevo rastreando con ${applicationName}",
-              "${applicationName} duración del seguimiento"
-            ]
+            "value" : "منذ متى أتتبع مع ${applicationName}"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} দিয়ে আমি কতক্ষণ ধরে ট্র্যাক করছি"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hvor længe har jeg sporet med ${applicationName}"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie lange tracke ich schon mit ${applicationName}"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuánto tiempo llevo registrando con ${applicationName}"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kuinka kauan olen seurannut: ${applicationName}"
           }
         },
         "fr" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "Depuis combien de temps ai-je suivi avec ${applicationName}",
-              "Durée de suivi ${applicationName}"
-            ]
+            "value" : "Depuis combien de temps suis-je suivi avec ${applicationName}"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "כמה זמן אני עוקב עם ${applicationName}"
           }
         },
         "hi" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "मैं ${applicationName} के साथ कितने समय से ट्रैकिंग कर रहा हूं",
-              "${applicationName} ट्रैकिंग अवधि"
-            ]
+            "value" : "${applicationName} के साथ मैं कितनी देर से ट्रैक कर रहा हूँ"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mióta követek a ${applicationName} alkalmazással"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sudah berapa lama saya melacak dengan ${applicationName}"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Da quanto tempo traccio con ${applicationName}"
           }
         },
         "ja" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "${applicationName}を使ってどれくらい追跡していますか",
-              "${applicationName}追跡期間"
-            ]
+            "value" : "${applicationName}で、どれくらい記録している?"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName}으로 얼마나 오래 기록했는지 알려줘"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hvor lenge har jeg sporet med ${applicationName}"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoe lang volg ik al met ${applicationName}"
           }
         },
         "pl" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "Jak długo trwa śledzenie w ${applicationName}",
-              "Czas śledzenia w ${applicationName}"
-            ]
+            "value" : "Jak długo śledzę z ${applicationName}"
           }
         },
         "pt-BR" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "Há quanto tempo estou rastreando com ${applicationName}",
-              "Duração do rastreamento de ${applicationName}"
-            ]
+            "value" : "Há quanto tempo estou registrando com ${applicationName}"
           }
         },
         "ru" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "Как долго я отслеживаю с помощью ${applicationName}",
-              "Продолжительность отслеживания ${applicationName}"
-            ]
+            "value" : "Как долго я веду отслеживание в ${applicationName}"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hur länge har jag spårat med ${applicationName}"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} மூலம் நான் எவ்வளவு நேரமாகக் கண்காணிக்கிறேன்"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ฉันติดตามด้วย ${applicationName} มานานเท่าไรแล้ว"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} ile ne zamandır takip ediyorum"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Як довго я відстежую в ${applicationName}"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} کے ساتھ مجھے ٹریک کرتے کتنا وقت ہو گیا"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tôi đã theo dõi bằng ${applicationName} được bao lâu"
           }
         },
         "zh-Hans" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "我使用${applicationName}进行跟踪有多久了",
-              "${applicationName}跟踪持续时间"
-            ]
+            "value" : "我用 ${applicationName} 追踪了多久"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我使用 ${applicationName} 追蹤多久了"
           }
         }
       }
     },
     "How many visits today in ${applicationName}" : {
       "localizations" : {
-        "ar" : {
-          "stringSet" : {
-            "state" : "translated",
-            "values" : [
-              "كم عدد الزيارات اليوم في ${applicationName}",
-              "عدد الزيارات ${applicationName}"
-            ]
-          }
-        },
-        "bn" : {
-          "stringSet" : {
-            "state" : "translated",
-            "values" : [
-              "${applicationName}-এ আজ কতটি ভিজিট আছে",
-              "${applicationName}-এর ভিজিট সংখ্যা"
-            ]
-          }
-        },
         "en" : {
           "stringSet" : {
             "state" : "translated",
@@ -352,100 +736,178 @@
             ]
           }
         },
-        "es" : {
-          "stringSet" : {
+        "ar" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "¿Cuántas visitas hoy en ${applicationName}",
-              "${applicationName} recuento de visitas"
-            ]
+            "value" : "كم زيارة اليوم في ${applicationName}"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName}-এ আজ কতবার ভিজিট হয়েছে"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hvor mange besøg i dag i ${applicationName}"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie viele Besuche heute in ${applicationName}"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuántas visitas hoy en ${applicationName}"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kuinka monta käyntiä tänään: ${applicationName}"
           }
         },
         "fr" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "Combien de visites aujourd'hui dans ${applicationName}",
-              "Nombre de visites ${applicationName}"
-            ]
+            "value" : "Combien de visites aujourd’hui dans ${applicationName}"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "כמה ביקורים היו היום ב-${applicationName}"
           }
         },
         "hi" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "${applicationName} में आज कितनी विज़िटें",
-              "${applicationName} विज़िट संख्या"
-            ]
+            "value" : "${applicationName} में आज कितनी विज़िट हुईं"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hány látogatás volt ma a ${applicationName} alkalmazásban"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berapa kunjungan hari ini di ${applicationName}"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quante visite oggi in ${applicationName}"
           }
         },
         "ja" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "${applicationName}での今日の訪問数",
-              "${applicationName}訪問数"
-            ]
+            "value" : "${applicationName}で、今日の訪問は何件?"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName}에서 오늘 방문 횟수 알려줘"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hvor mange besøk i dag i ${applicationName}"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoeveel bezoeken vandaag in ${applicationName}"
           }
         },
         "pl" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "Ile wizyt dzisiaj w ${applicationName}",
-              "Liczba wizyt w ${applicationName}"
-            ]
+            "value" : "Ile dziś wizyt w ${applicationName}"
           }
         },
         "pt-BR" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "Quantas visitas hoje em ${applicationName}",
-              "contagem de visitas ${applicationName}"
-            ]
+            "value" : "Quantas visitas hoje no ${applicationName}"
           }
         },
         "ru" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "Сколько посещений сегодня в ${applicationName}",
-              "Количество посещений ${applicationName}"
-            ]
+            "value" : "Сколько посещений сегодня в ${applicationName}"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hur många besök idag i ${applicationName}"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} இல் இன்று எத்தனை வருகைகள்"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "วันนี้มีกี่การเยือนใน ${applicationName}"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} uygulamasında bugün kaç ziyaret var"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скільки відвідувань сьогодні в ${applicationName}"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} میں آج کتنے وزٹ ہوئے"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hôm nay có bao nhiêu lượt ghé thăm trong ${applicationName}"
           }
         },
         "zh-Hans" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "${applicationName}今天有多少次访问",
-              "${applicationName}访问计数"
-            ]
+            "value" : "今天在 ${applicationName} 中有多少次到访"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今天在 ${applicationName} 中有多少次到訪"
           }
         }
       }
     },
     "Rename a movement in ${applicationName}" : {
       "localizations" : {
-        "ar" : {
-          "stringSet" : {
-            "state" : "translated",
-            "values" : [
-              "إعادة تسمية تنقل في ${applicationName}",
-              "قم بتسمية تنقلي في ${applicationName}"
-            ]
-          }
-        },
-        "bn" : {
-          "stringSet" : {
-            "state" : "translated",
-            "values" : [
-              "${applicationName}-এ একটি চলাচলের নাম পরিবর্তন করুন",
-              "আমার ${applicationName} চলাচলের নাম দিন"
-            ]
-          }
-        },
         "en" : {
           "stringSet" : {
             "state" : "translated",
@@ -455,100 +917,178 @@
             ]
           }
         },
-        "es" : {
-          "stringSet" : {
+        "ar" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "Cambiar el nombre de un desplazamiento en ${applicationName}",
-              "Nombra mi desplazamiento de ${applicationName}"
-            ]
+            "value" : "أعد تسمية تنقّل في ${applicationName}"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName}-এ একটি চলাচলের নাম পরিবর্তন করুন"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Omdøb en bevægelse i ${applicationName}"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Bewegung in ${applicationName} umbenennen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Renombrar un movimiento en ${applicationName}"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nimeä liikkuminen uudelleen: ${applicationName}"
           }
         },
         "fr" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "Renommer un déplacement dans ${applicationName}",
-              "Nommez mon déplacement ${applicationName}"
-            ]
+            "value" : "Renommer un déplacement dans ${applicationName}"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שינוי שם של תנועה ב-${applicationName}"
           }
         },
         "hi" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "${applicationName} में एक मूवमेंट का नाम बदलें",
-              "मेरे ${applicationName} मूवमेंट को नाम दें"
-            ]
+            "value" : "${applicationName} में किसी मूवमेंट का नाम बदलें"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mozgás átnevezése a ${applicationName} alkalmazásban"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ubah nama perpindahan di ${applicationName}"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rinomina uno spostamento in ${applicationName}"
           }
         },
         "ja" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "${applicationName}で移動の名前を変更します",
-              "私の${applicationName}の移動に名前を付けます"
-            ]
+            "value" : "${applicationName}で移動の名前を変更"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName}에서 이동 이름 변경"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gi nytt navn til en bevegelse i ${applicationName}"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Een verplaatsing hernoemen in ${applicationName}"
           }
         },
         "pl" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "Zmień nazwę przemieszczenia w ${applicationName}",
-              "Nazwij przemieszczenie w ${applicationName}"
-            ]
+            "value" : "Zmień nazwę przemieszczenia w ${applicationName}"
           }
         },
         "pt-BR" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "Renomeie um deslocamento em ${applicationName}",
-              "Dê um nome ao meu deslocamento ${applicationName}"
-            ]
+            "value" : "Renomear um deslocamento no ${applicationName}"
           }
         },
         "ru" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "Переименовать перемещение в ${applicationName}",
-              "Назвать моё перемещение в ${applicationName}"
-            ]
+            "value" : "Переименовать перемещение в ${applicationName}"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Byt namn på en förflyttning i ${applicationName}"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} இல் ஒரு பயணத்தின் பெயரை மாற்று"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เปลี่ยนชื่อการเคลื่อนที่ใน ${applicationName}"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} uygulamasında bir hareketi yeniden adlandır"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перейменувати переміщення в ${applicationName}"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} میں کسی نقل و حرکت کا نام تبدیل کریں"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đổi tên một chuyến di chuyển trong ${applicationName}"
           }
         },
         "zh-Hans" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "重命名${applicationName}中的行程",
-              "为我的${applicationName}行程命名"
-            ]
+            "value" : "在 ${applicationName} 中重命名行程"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重新命名 ${applicationName} 中的移動紀錄"
           }
         }
       }
     },
     "Rename a visit in ${applicationName}" : {
       "localizations" : {
-        "ar" : {
-          "stringSet" : {
-            "state" : "translated",
-            "values" : [
-              "إعادة تسمية زيارة في ${applicationName}",
-              "قم بتسمية زيارتي في ${applicationName}"
-            ]
-          }
-        },
-        "bn" : {
-          "stringSet" : {
-            "state" : "translated",
-            "values" : [
-              "${applicationName}-এ একটি ভিজিটের নাম পরিবর্তন করুন",
-              "আমার ${applicationName} ভিজিটের নাম দিন"
-            ]
-          }
-        },
         "en" : {
           "stringSet" : {
             "state" : "translated",
@@ -558,100 +1098,178 @@
             ]
           }
         },
-        "es" : {
-          "stringSet" : {
+        "ar" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "Cambiar el nombre de una visita en ${applicationName}",
-              "Nombra mi visita de ${applicationName}"
-            ]
+            "value" : "أعد تسمية زيارة في ${applicationName}"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName}-এ একটি ভিজিটের নাম পরিবর্তন করুন"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Omdøb et besøg i ${applicationName}"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einen Besuch in ${applicationName} umbenennen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Renombrar una visita en ${applicationName}"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nimeä käynti uudelleen: ${applicationName}"
           }
         },
         "fr" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "Renommer une visite dans ${applicationName}",
-              "Nommez ma visite ${applicationName}"
-            ]
+            "value" : "Renommer une visite dans ${applicationName}"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שינוי שם של ביקור ב-${applicationName}"
           }
         },
         "hi" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "${applicationName} में एक विज़िट का नाम बदलें",
-              "मेरी ${applicationName} विज़िट को नाम दें"
-            ]
+            "value" : "${applicationName} में किसी विज़िट का नाम बदलें"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Látogatás átnevezése a ${applicationName} alkalmazásban"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ubah nama kunjungan di ${applicationName}"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rinomina una visita in ${applicationName}"
           }
         },
         "ja" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "${applicationName}で訪問の名前を変更します",
-              "私の${applicationName}の訪問に名前を付けます"
-            ]
+            "value" : "${applicationName}で訪問の名前を変更"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName}에서 방문 이름 변경"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gi nytt navn til et besøk i ${applicationName}"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Een bezoek hernoemen in ${applicationName}"
           }
         },
         "pl" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "Zmień nazwę wizyty w ${applicationName}",
-              "Nazwij wizytę w ${applicationName}"
-            ]
+            "value" : "Zmień nazwę wizyty w ${applicationName}"
           }
         },
         "pt-BR" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "Renomeie uma visita em ${applicationName}",
-              "Dê um nome à minha visita ${applicationName}"
-            ]
+            "value" : "Renomear uma visita no ${applicationName}"
           }
         },
         "ru" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "Переименовать посещение в ${applicationName}",
-              "Назвать моё посещение в ${applicationName}"
-            ]
+            "value" : "Переименовать посещение в ${applicationName}"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Byt namn på ett besök i ${applicationName}"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} இல் ஒரு வருகையின் பெயரை மாற்று"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เปลี่ยนชื่อการเยือนใน ${applicationName}"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} uygulamasında bir ziyareti yeniden adlandır"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перейменувати відвідування в ${applicationName}"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} میں کسی وزٹ کا نام تبدیل کریں"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đổi tên một lượt ghé thăm trong ${applicationName}"
           }
         },
         "zh-Hans" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "重命名${applicationName}中的访问",
-              "为我的${applicationName}访问命名"
-            ]
+            "value" : "在 ${applicationName} 中重命名到访记录"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重新命名 ${applicationName} 中的到訪紀錄"
           }
         }
       }
     },
     "Rename current outing in ${applicationName}" : {
       "localizations" : {
-        "ar" : {
-          "stringSet" : {
-            "state" : "translated",
-            "values" : [
-              "إعادة تسمية النزهة الحالية في ${applicationName}",
-              "قم بتسمية نزهة ${applicationName} الخاصة بي"
-            ]
-          }
-        },
-        "bn" : {
-          "stringSet" : {
-            "state" : "translated",
-            "values" : [
-              "${applicationName} -এ বর্তমান ভ্রমণের নাম পরিবর্তন করুন",
-              "আমার ${applicationName} ভ্রমণের নাম দিন"
-            ]
-          }
-        },
         "en" : {
           "stringSet" : {
             "state" : "translated",
@@ -661,102 +1279,178 @@
             ]
           }
         },
-        "es" : {
-          "stringSet" : {
+        "ar" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "Cambiar el nombre de la salida actual en ${applicationName}",
-              "Nombra mi salida ${applicationName}"
-            ]
+            "value" : "أعد تسمية الخروجة الحالية في ${applicationName}"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName}-এ বর্তমান বাইরে যাওয়ার নাম পরিবর্তন করুন"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Omdøb nuværende tur i ${applicationName}"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktuellen Ausflug in ${applicationName} umbenennen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Renombrar la salida actual en ${applicationName}"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nimeä nykyinen retki uudelleen: ${applicationName}"
           }
         },
         "fr" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "Renommer la sortie en cours en ${applicationName}",
-              "Nommez ma sortie ${applicationName}"
-            ]
+            "value" : "Renommer la sortie en cours dans ${applicationName}"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שינוי שם של היציאה הנוכחית ב-${applicationName}"
           }
         },
         "hi" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "${applicationName} में वर्तमान आउटिंग का नाम बदलें",
-              "मेरी ${applicationName} आउटिंग को नाम दें"
-            ]
+            "value" : "${applicationName} में मौजूदा आउटिंग का नाम बदलें"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jelenlegi kirándulás átnevezése a ${applicationName} alkalmazásban"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ubah nama perjalanan saat ini di ${applicationName}"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rinomina l'uscita attuale in ${applicationName}"
           }
         },
         "ja" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "${applicationName}の現在の外出の名前を変更します",
-              "${applicationName}外出に名前を付けます"
-            ]
+            "value" : "${applicationName}で現在のお出かけの名前を変更"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName}에서 현재 외출 이름 변경"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gi nytt navn til gjeldende tur i ${applicationName}"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Huidige uitstap hernoemen in ${applicationName}"
           }
         },
         "pl" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "Zmień nazwę bieżącej podróży w ${applicationName}",
-              "Nazwij podróż w ${applicationName}"
-            ]
+            "value" : "Zmień nazwę bieżącego wyjścia w ${applicationName}"
           }
         },
         "pt-BR" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "Renomeie a saída atual em ${applicationName}",
-              "Dê um nome ao meu passeio ${applicationName}"
-            ]
+            "value" : "Renomear o passeio atual no ${applicationName}"
           }
         },
         "ru" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "Переименовать текущую прогулку в ${applicationName}",
-              "Назвать мою прогулку в ${applicationName}"
-            ]
+            "value" : "Переименовать текущую прогулку в ${applicationName}"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Byt namn på pågående utflykt i ${applicationName}"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} இல் தற்போதைய வெளிப்பயணத்தின் பெயரை மாற்று"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เปลี่ยนชื่อการออกไปข้างนอกปัจจุบันใน ${applicationName}"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} uygulamasında mevcut çıkışı yeniden adlandır"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перейменувати поточну прогулянку в ${applicationName}"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} میں موجودہ سیر کا نام تبدیل کریں"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đổi tên chuyến đi hiện tại trong ${applicationName}"
           }
         },
         "zh-Hans" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "重命名${applicationName}中当前的出行记录",
-              "为我的${applicationName}出行记录命名"
-            ]
+            "value" : "在 ${applicationName} 中重命名当前外出"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重新命名 ${applicationName} 中目前的外出"
           }
         }
       }
     },
     "Start ${applicationName}" : {
       "localizations" : {
-        "ar" : {
-          "stringSet" : {
-            "state" : "translated",
-            "values" : [
-              "ابدأ ${applicationName}",
-              "ابدأ التسجيل في ${applicationName}",
-              "سجل المسار باستخدام ${applicationName}"
-            ]
-          }
-        },
-        "bn" : {
-          "stringSet" : {
-            "state" : "translated",
-            "values" : [
-              "${applicationName} শুরু করুন",
-              "${applicationName} এ রেকর্ডিং শুরু করুন",
-              "${applicationName} দিয়ে রুট রেকর্ড করুন"
-            ]
-          }
-        },
         "en" : {
           "stringSet" : {
             "state" : "translated",
@@ -767,108 +1461,178 @@
             ]
           }
         },
-        "es" : {
-          "stringSet" : {
+        "ar" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "Iniciar ${applicationName}",
-              "Comience a grabar en ${applicationName}",
-              "Grabar ruta con ${applicationName}"
-            ]
+            "value" : "ابدأ ${applicationName}"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} শুরু করুন"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start ${applicationName}"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} starten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iniciar ${applicationName}"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Käynnistä ${applicationName}"
           }
         },
         "fr" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "Démarrer ${applicationName}",
-              "Commencer l'enregistrement dans ${applicationName}",
-              "Enregistrer l'itinéraire avec ${applicationName}"
-            ]
+            "value" : "Démarrer ${applicationName}"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הפעלת ${applicationName}"
           }
         },
         "hi" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "${applicationName} प्रारंभ करें",
-              "${applicationName} में रिकॉर्डिंग प्रारंभ करें",
-              "${applicationName} के साथ मार्ग रिकॉर्ड करें"
-            ]
+            "value" : "${applicationName} शुरू करें"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} indítása"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mulai ${applicationName}"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avvia ${applicationName}"
           }
         },
         "ja" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "${applicationName}を開始します",
-              "${applicationName}で記録を開始します",
-              "${applicationName}でルートを記録する"
-            ]
+            "value" : "${applicationName}を開始"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} 시작"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start ${applicationName}"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} starten"
           }
         },
         "pl" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "Uruchom ${applicationName}",
-              "Rozpocznij rejestrowanie w ${applicationName}",
-              "Rejestruj trasę z ${applicationName}"
-            ]
+            "value" : "Uruchom ${applicationName}"
           }
         },
         "pt-BR" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "Iniciar ${applicationName}",
-              "Comece a gravar em ${applicationName}",
-              "Registrar rota com ${applicationName}"
-            ]
+            "value" : "Iniciar ${applicationName}"
           }
         },
         "ru" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "Запустить ${applicationName}",
-              "Начать запись в ${applicationName}",
-              "Запишите маршрут с помощью ${applicationName}"
-            ]
+            "value" : "Запустить ${applicationName}"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starta ${applicationName}"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} தொடங்கு"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เริ่ม ${applicationName}"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} uygulamasını başlat"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запустити ${applicationName}"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} شروع کریں"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bắt đầu ${applicationName}"
           }
         },
         "zh-Hans" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "启动${applicationName}",
-              "开始在${applicationName}中记录",
-              "使用${applicationName}记录路线"
-            ]
+            "value" : "启动 ${applicationName}"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "啟動 ${applicationName}"
           }
         }
       }
     },
     "Stop tracking with ${applicationName}" : {
       "localizations" : {
-        "ar" : {
-          "stringSet" : {
-            "state" : "translated",
-            "values" : [
-              "إيقاف التتبع باستخدام ${applicationName}",
-              "أوقف تتبع ${applicationName}"
-            ]
-          }
-        },
-        "bn" : {
-          "stringSet" : {
-            "state" : "translated",
-            "values" : [
-              "${applicationName} দিয়ে ট্র্যাক করা বন্ধ করুন",
-              "${applicationName} ট্র্যাকিং বন্ধ করুন"
-            ]
-          }
-        },
         "en" : {
           "stringSet" : {
             "state" : "translated",
@@ -878,76 +1642,172 @@
             ]
           }
         },
-        "es" : {
-          "stringSet" : {
+        "ar" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "Detener el seguimiento con ${applicationName}",
-              "Detener el seguimiento de ${applicationName}"
-            ]
+            "value" : "أوقف التتبع مع ${applicationName}"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} দিয়ে ট্র্যাকিং বন্ধ করুন"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop sporing med ${applicationName}"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tracking mit ${applicationName} beenden"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Detener el registro con ${applicationName}"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lopeta seuranta: ${applicationName}"
           }
         },
         "fr" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "Arrêter le suivi avec ${applicationName}",
-              "Arrêter le suivi de ${applicationName}"
-            ]
+            "value" : "Arrêter le suivi avec ${applicationName}"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הפסקת המעקב ב-${applicationName}"
           }
         },
         "hi" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "${applicationName} से ट्रैकिंग बंद करें",
-              "${applicationName} ट्रैकिंग बंद करें"
-            ]
+            "value" : "${applicationName} में ट्रैकिंग रोकें"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Követés leállítása a ${applicationName} alkalmazásban"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berhenti melacak dengan ${applicationName}"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Interrompi il tracciamento con ${applicationName}"
           }
         },
         "ja" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "${applicationName}による追跡を停止する",
-              "${applicationName}追跡を停止します"
-            ]
+            "value" : "${applicationName}で記録を停止"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName}에서 기록 중지"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stopp sporing med ${applicationName}"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stoppen met volgen met ${applicationName}"
           }
         },
         "pl" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "Zatrzymaj śledzenie w ${applicationName}",
-              "Zakończ śledzenie w ${applicationName}"
-            ]
+            "value" : "Zatrzymaj śledzenie w ${applicationName}"
           }
         },
         "pt-BR" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "Pare de rastrear com ${applicationName}",
-              "Interromper o rastreamento ${applicationName}"
-            ]
+            "value" : "Parar o registro com ${applicationName}"
           }
         },
         "ru" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "Прекратите отслеживание с помощью ${applicationName}",
-              "Прекратить отслеживание ${applicationName}"
-            ]
+            "value" : "Остановить отслеживание в ${applicationName}"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sluta spåra med ${applicationName}"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} மூலம் கண்காணிப்பதை நிறுத்து"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "หยุดติดตามด้วย ${applicationName}"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} ile takibi durdur"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зупинити відстеження в ${applicationName}"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} کے ساتھ ٹریکنگ بند کریں"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dừng theo dõi bằng ${applicationName}"
           }
         },
         "zh-Hans" : {
-          "stringSet" : {
+          "stringUnit" : {
             "state" : "translated",
-            "values" : [
-              "停止使用${applicationName}进行跟踪",
-              "停止${applicationName}跟踪"
-            ]
+            "value" : "停止使用 ${applicationName} 追踪"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "停止使用 ${applicationName} 追蹤"
           }
         }
       }
