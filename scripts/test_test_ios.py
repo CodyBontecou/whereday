@@ -73,6 +73,15 @@ class IOSTestRunnerTests(unittest.TestCase):
         self.assertEqual(self.run_runner().returncode, 0)
         self.assertIn("platform=iOS Simulator,id=shutdown", self.invocation()["args"])
 
+    def test_skips_device_specific_runtime_names(self):
+        devices = json.loads(self.env["DEVICES"])
+        devices["devices"]["com.apple.CoreSimulator.SimRuntime.iOS-26-5-iPhone19-4"] = [
+            {"name": "iPhone device runtime", "udid": "device-runtime", "isAvailable": True, "state": "Booted"}]
+        self.env["DEVICES"] = json.dumps(devices)
+        result = self.run_runner()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("platform=iOS Simulator,id=booted", self.invocation()["args"])
+
     def test_older_booted_runtime_does_not_override_sdk_match(self):
         devices = json.loads(self.env["DEVICES"])
         devices["devices"]["com.apple.CoreSimulator.SimRuntime.iOS-26-4-1"] = [
