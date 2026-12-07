@@ -1,15 +1,10 @@
 name: Website publishing
 
+# Pull requests: no `paths:` filter on the trigger, because a required check that never reports blocks the merge
+# forever. The `changes` job decides whether `validate` runs (a skipped job counts as passing), and the
+# always-running `Website gate` job is the check to require.
 on:
   pull_request:
-    paths:
-      - "marketing/content/**"
-      - "marketing/public/**"
-      - "marketing/scripts/**"
-      - "marketing/worker.js"
-      - "marketing/package*.json"
-      - ".github/workflows/website-publish.yml"
-      - ".github/scripts/**"
   push:
     branches: [main]
     paths:
@@ -25,12 +20,39 @@ on:
 permissions:
   contents: read
 
+# Main publishes one at a time and never cancels a running publish. Each pull request has its own group: in one
+# shared group a third queued run cancels the waiting one, which would leave a required check cancelled.
 concurrency:
-  group: website-publishing
-  cancel-in-progress: false
+  group: ${{ github.event_name == 'pull_request' && format('website-pr-{0}', github.ref) || 'website-publishing' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      website: ${{ github.event_name != 'pull_request' || steps.filter.outputs.website == 'true' }}
+    steps:
+      - uses: dorny/paths-filter@v3
+        id: filter
+        if: github.event_name == 'pull_request'
+        with:
+          filters: |
+            website:
+              - 'marketing/content/**'
+              - 'marketing/public/**'
+              - 'marketing/scripts/**'
+              - 'marketing/worker.js'
+              - 'marketing/package*.json'
+              - '.github/workflows/website-publish.yml'
+              - '.github/scripts/**'
+
   validate:
+    needs: changes
+    if: needs.changes.outputs.website == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -120,3 +142,20 @@ jobs:
           PREVIEW_URL: ${{ steps.preview.outputs.url }}
         run: |
           printf 'Verified website revision `%s` at https://whereday.com\n\nPreview: %s\n' "$GITHUB_SHA" "$PREVIEW_URL" >> "$GITHUB_STEP_SUMMARY"
+
+  gate:
+    name: Website gate
+    # Always reports, so it can be the required check: fails when validation failed or was cancelled, passes when it
+    # passed or was skipped because the pull request touches no website input. Publishing is not part of it.
+    if: always()
+    needs: [changes, validate]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check website validation
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+          FAILED: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
+        run: |
+          echo "Website job results: $RESULTS"
+          if [ "$FAILED" = true ]; then echo "::error::Website validation failed or was cancelled"; exit 1; fi

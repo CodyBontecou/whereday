@@ -39,6 +39,11 @@ jobs:
       - name: Run IsoMe tests
         run: scripts/test-ios.sh --result-bundle-path artifacts/test-results/IsoMe.xcresult
 
+      # CI retries a failed test once (scripts/test-ios.sh); list the ones that passed only on retry.
+      - name: Report tests that passed only on retry
+        if: always()
+        run: python3 .github/scripts/flaky_tests.py xcresult artifacts/test-results/IsoMe.xcresult
+
       - name: Upload xcresult on failure
         if: failure()
         uses: actions/upload-artifact@v4

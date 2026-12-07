@@ -2,8 +2,10 @@ name: Android heavy emulator tests
 
 # The full instrumented UI selection (about 600 tests, with map pixel checks, sharded over three emulators) and the million-record import
 # scale checks take hours on a hosted 2-core emulator, so they run nightly and on demand instead of on every
-# pull request. The PR workflow (android-tests.yml) keeps the build, unit, lint, provenance and the faster
-# emulator checks.
+# pull request. The viewport-marker scale check and the location-service process recovery moved here from the PR
+# workflow too (2026-12-07): hosted emulators made them the flakiest PR checks. The PR workflow (android-tests.yml)
+# keeps the build, unit, lint and provenance checks. A failed or cancelled scheduled run opens, or comments on, the
+# one open issue labelled `ci-nightly`; the next green scheduled run closes it.
 on:
   schedule:
     - cron: '0 7 * * *'
@@ -168,3 +170,117 @@ jobs:
             android/build/reports/app-qa-snapshots/
             android/platform/build/reports/androidTests/
             android/platform/build/outputs/androidTest-results/
+
+  map-point-scale:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17.0.21+9'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Enable KVM access
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Put the runner's Android command-line tools on PATH
+        run: echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
+      - name: Install compile SDK
+        run: sdkmanager 'platforms;android-36' 'build-tools;35.0.0'
+      - name: Sample viewport markers from one million synthetic disk records
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          working-directory: android
+          script: |
+            bash scripts/quiet_test_emulator.sh
+            ./gradlew :data:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.bontecou.whereday.data.PointMarkerScalingTest --max-workers=1 --no-daemon
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-map-point-scale-reports
+          path: |
+            android/data/build/reports/androidTests/
+            android/data/build/outputs/androidTest-results/
+
+  location-recovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17.0.21+9'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Enable KVM access
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Put the runner's Android command-line tools on PATH
+        run: echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
+      - name: Install compile SDK
+        run: sdkmanager 'platforms;android-36' 'build-tools;35.0.0'
+      - name: Verify real location-service process and reboot recovery
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          working-directory: android
+          # The Pixel Launcher's "isn't responding" dialog on the fresh emulator held window focus, so the seed's
+          # foreground service never acknowledged ("Seed did not acknowledge live services", failure-activities.log,
+          # 2026-12-04 to -07, main included). Quiet it before each case: a reboot case can raise it again.
+          script: |
+            ./gradlew :app:assembleMapQa :app:assembleMapQaAndroidTest --no-daemon
+            ci_location_serial=$(adb get-serialno); ci_location_avd=$(adb -s "$ci_location_serial" emu avd name | sed -n '1p' | tr -d '\r'); for mode in route visits both; do for termination in kill force-stop reboot; do bash scripts/quiet_test_emulator.sh; python3 scripts/verify_location_process_recovery.py --adb "$(command -v adb)" --aapt2 "$ANDROID_HOME/build-tools/35.0.0/aapt2" --serial "$ci_location_serial" --avd "$ci_location_avd" --apk app/build/outputs/apk/mapQa/app-mapQa.apk --test-apk app/build/outputs/apk/androidTest/mapQa/app-mapQa-androidTest.apk --mode "$mode" --termination "$termination" --output "build/reports/location-recovery/$mode-$termination" || exit; done; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-location-process-recovery
+          path: android/build/reports/location-recovery/
+
+  # Scheduled runs only: a manual dispatch has someone watching it.
+  report:
+    name: Report nightly result
+    needs: [ui, system, import-scale, map-point-scale, location-recovery]
+    if: always() && github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Open, comment on or close the ci-nightly issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NEEDS: ${{ toJSON(needs) }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          failed=$(printf '%s' "$NEEDS" | jq -r 'to_entries[] | select(.value.result == "failure" or .value.result == "cancelled") | "\(.key) (\(.value.result))"')
+          issue=$(gh issue list --label ci-nightly --state open --limit 1 --json number --jq '.[0].number // empty')
+          if [ -z "$failed" ]; then
+            if [ -n "$issue" ]; then
+              gh issue comment "$issue" --body "Nightly Android heavy tests passed again: $RUN_URL"
+              gh issue close "$issue"
+            fi
+            exit 0
+          fi
+          body=$(printf 'Nightly Android heavy tests failed on `%s`: %s\n\nFailed jobs:\n%s\n' "${GITHUB_SHA:0:12}" "$RUN_URL" "$(printf '%s\n' "$failed" | sed 's/^/- /')")
+          if [ -n "$issue" ]; then
+            gh issue comment "$issue" --body "$body"
+          else
+            gh label create ci-nightly --color B60205 --description 'Nightly CI failure' 2>/dev/null || true
+            gh issue create --title 'Nightly CI is failing' --label ci-nightly --body "$body"
+          fi

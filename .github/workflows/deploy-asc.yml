@@ -1,5 +1,10 @@
 name: Deploy GitHub release to App Store Connect
 
+# Archives and uploads a build only. It creates no App Store version and submits nothing for review, so it has no
+# phased-release step: the isobot release train (isobot runner/src/production.ts) stages the version, creates the
+# 7-day phased release, checks it exists and only then submits. A workflow that ever creates or submits a version
+# here must do the same (`asc versions phased-release create`, then `view` returning an id) before submitting.
+
 on:
   release:
     types: [published]
