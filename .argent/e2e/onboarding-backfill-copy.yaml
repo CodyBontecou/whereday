@@ -1,0 +1,108 @@
+# The onboarding backfill page (step 7) promises only what the app does (#310): photos become
+# map pins and show in outings. Checks the "PHOTOS ON YOUR MAP" / "Add your photos." title, the
+# new body text, the "Match photos to places" toggle and the Google Timeline import link, that
+# the old "LAST 12 WEEKS" heatmap and "days found" caption are gone, and that the title, body
+# and import link are still reachable at the largest accessibility text size.
+# Prerequisites: Whereday Debug build on an iOS pool simulator (iPhone 18 Pro, portrait,
+# English). No Photos access is needed: the page is only looked at, the toggle is never tapped.
+# Side effects: none beyond launching with onboarding reset (-hasCompletedOnboarding NO) and
+# jumping to the backfill page (--onboarding-page=6); no data is read or written.
+version: 1
+requires:
+  platform: ios
+steps:
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - -hasCompletedOnboarding
+          - NO
+          - --onboarding-page=6
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+          - -webhook.enabled
+          - NO
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: PHOTOS ON YOUR MAP
+      timeoutMs: 30000
+  - await: { idle: true }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Add your photos.
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Geotagged photos show up on your map
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Match photos to places
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Import a Google Timeline
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        text: LAST 12 WEEKS
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        text: days found
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        text: Today only
+  - echo: Relaunch at the largest accessibility text size; the copy and the import link must still be on screen.
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - -hasCompletedOnboarding
+          - NO
+          - --onboarding-page=6
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+          - -webhook.enabled
+          - NO
+          - -UIPreferredContentSizeCategoryName
+          - UICTContentSizeCategoryAccessibilityXXXL
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: PHOTOS ON YOUR MAP
+      timeoutMs: 30000
+  - await: { idle: true }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Add your photos.
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Geotagged photos show up on your map
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        text: days found

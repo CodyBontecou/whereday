@@ -60,7 +60,6 @@ struct OnboardingView: View {
     @State private var stampFix: CLLocation?
     @State private var stampFixTimedOut = false
     @State private var stampedPlaceName: String?
-    @State private var photoDayCounts: [Int]?
     @State private var isConfiguringAutomaticPhotoSync = false
     @State private var exportSample: OnboardingExportSample?
     /// The "Evening recap" toggle: Every evening when on, Off when off. Applied only on the last button.
@@ -767,7 +766,6 @@ struct OnboardingView: View {
 
         guard isEnabled else {
             viewModel.setAutomaticPhotoSyncEnabled(false)
-            photoDayCounts = nil
             return
         }
 
@@ -776,20 +774,7 @@ struct OnboardingView: View {
             await viewModel.requestPhotoLibraryAccessAndStartAutomaticSync()
             automaticPhotoSyncEnabled = LocationViewModel.isAutomaticPhotoSyncEnabled && viewModel.photoLibraryAccessState.canRead
             isConfiguringAutomaticPhotoSync = false
-            await loadPhotoDays()
         }
-    }
-
-    /// Counts real days with geotagged photos, off the main thread. Nothing leaves the device.
-    private func loadPhotoDays() async {
-        guard automaticPhotoSyncEnabled, PhotoLibraryManager.shared.authorizationState.canRead else {
-            photoDayCounts = nil
-            return
-        }
-        let today = Date()
-        photoDayCounts = await Task.detached(priority: .userInitiated) {
-            OnboardingPhotoDays.counts(today: today)
-        }.value
     }
 
     // MARK: 8 · Glance
@@ -945,7 +930,6 @@ struct OnboardingView: View {
     private var timelineToday: OnboardingTrialTimeline.Today {
         OnboardingTrialTimeline.Today(
             placeName: stampedPlaceName,
-            earlierPhotoDays: OnboardingTrialTimeline.earlierPhotoDays(in: photoDayCounts),
             canRecord: locationManager.hasLocationPermission
         )
     }
@@ -1142,8 +1126,6 @@ struct OnboardingView: View {
         switch step {
         case .stamp:
             requestStampFix()
-        case .backfill:
-            Task { await loadPhotoDays() }
         case .glance:
             liveActivitiesAllowed = LiveActivityManager.shared.areActivitiesEnabled
         case .tonight:
@@ -1191,28 +1173,6 @@ struct OnboardingView: View {
 }
 
 // MARK: - Services
-
-/// Reads only creation dates and whether a photo has a location; never uploads anything.
-enum OnboardingPhotoDays {
-    static func counts(today: Date, calendar: Calendar = .current) -> [Int] {
-        let options = PHFetchOptions()
-        options.predicate = NSPredicate(
-            format: "creationDate >= %@",
-            PhotoDayHistogram.startDate(today: today, calendar: calendar) as NSDate
-        )
-        options.includeAssetSourceTypes = [.typeUserLibrary, .typeCloudShared, .typeiTunesSynced]
-        let result = PHAsset.fetchAssets(with: .image, options: options)
-        var dates: [Date] = []
-        dates.reserveCapacity(result.count)
-        result.enumerateObjects { asset, _, _ in
-            guard let date = asset.creationDate,
-                  let location = asset.location,
-                  CLLocationCoordinate2DIsValid(location.coordinate) else { return }
-            dates.append(date)
-        }
-        return PhotoDayHistogram.counts(for: dates, today: today, calendar: calendar)
-    }
-}
 
 // MARK: - Small views
 
