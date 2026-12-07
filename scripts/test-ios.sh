@@ -8,10 +8,11 @@ cd "$ROOT"
 fail() { echo "test-ios: $*" >&2; exit 2; }
 usage() {
     echo "Usage: scripts/test-ios.sh [--destination 'platform=iOS Simulator,id=UDID']"
-    echo "       [--result-bundle-path PATH] [-only-testing:TARGET/CLASS[/METHOD]] [-skip-testing:TARGET/CLASS[/METHOD]]"
+    echo "       [--result-bundle-path PATH] [--derived-data-path PATH] [-only-testing:TARGET/CLASS[/METHOD]] [-skip-testing:TARGET/CLASS[/METHOD]]"
 }
 
 DESTINATION=""
+DERIVED_DATA=""
 RESULT_BUNDLE="artifacts/test-results/IsoMe-$(date +%Y%m%d-%H%M%S)-$$.xcresult"
 XCODE_ARGS=(test -project IsoMe.xcodeproj -scheme IsoMe -configuration Debug)
 
@@ -26,9 +27,13 @@ fi
 while [[ $# -gt 0 ]]; do
     case "$1" in
         --help|-h) usage; exit 0 ;;
-        --destination|--result-bundle-path)
+        --destination|--result-bundle-path|--derived-data-path)
             [[ $# -ge 2 && -n "$2" && "$2" != -* ]] || fail "$1 requires a value"
-            if [[ "$1" == --destination ]]; then DESTINATION="$2"; else RESULT_BUNDLE="$2"; fi
+            case "$1" in
+                --destination) DESTINATION="$2" ;;
+                --result-bundle-path) RESULT_BUNDLE="$2" ;;
+                *) DERIVED_DATA="$2" ;;
+            esac
             shift 2 ;;
         -only-testing:?*|-skip-testing:?*) XCODE_ARGS+=("$1"); shift ;;
         CODE_SIGNING_ALLOWED=*) fail "Signing overrides are not supported. Simulator Keychain tests require CODE_SIGNING_ALLOWED=YES." ;;
@@ -63,6 +68,8 @@ mkdir -p "$(dirname "$RESULT_BUNDLE")"
 if [[ "${CI:-}" == true ]]; then
     XCODE_ARGS+=(-retry-tests-on-failure -test-iterations 2)
 fi
+# Optional: reuse one DerivedData folder across runs (CI on the Mac mini does).
+[[ -z "$DERIVED_DATA" ]] || XCODE_ARGS+=(-derivedDataPath "$DERIVED_DATA")
 echo "Testing IsoMe (Debug) on $DESTINATION with simulator signing enabled."
 echo "Result bundle: $RESULT_BUNDLE"
 exec xcodebuild "${XCODE_ARGS[@]}" \

@@ -14,12 +14,24 @@ concurrency:
 jobs:
   test:
     name: IsoMe XCTest
-    runs-on: macos-latest
-    timeout-minutes: 30
+    # Same-repo PRs and manual runs use the Mac mini runner: hosted macOS queues for hours at
+    # times. This repo is public, so PRs from forks stay on hosted macOS and never run code
+    # on the mini.
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON('["self-hosted","whereday-mini"]') || 'macos-26' }}
+    # On the mini the job may first wait for a CI slot and a simulator slot.
+    timeout-minutes: 90
 
     steps:
       - name: Check out repository
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      # Mini only: pin Xcode 27.2 (no sudo; exports DEVELOPER_DIR) and reuse one DerivedData
+      # folder across runs. Hosted runs use the image's default Xcode and a fresh build.
+      - name: Select Xcode 27.2 (mini)
+        if: runner.environment == 'self-hosted'
+        run: |
+          "$HOME/ci-hooks/select-xcode.sh" 27.2
+          echo "WHEREDAY_DERIVED=$HOME/ci-derived/whereday-xcodebuild-tests" >> "$GITHUB_ENV"
 
       - name: Show Xcode version
         run: xcodebuild -version
@@ -36,8 +48,21 @@ jobs:
           python3 scripts/check_changelog.py CHANGELOG.md --ios-project IsoMe.xcodeproj/project.pbxproj
           python3 scripts/check_changelog.py android/CHANGELOG.android.md
 
+      # Mini only: lock an iPhone simulator matching Xcode's iOS SDK, wait for a device slot and
+      # erase it. The runner's job-completed hook shuts it down and unlocks it.
+      - name: Reserve a simulator (mini)
+        id: simulator
+        if: runner.environment == 'self-hosted'
+        run: '"$HOME/ci-hooks/sim-slot.sh" acquire "whereday-${{ github.run_id }}-${{ github.run_attempt }}-xcodebuild-tests" 45'
+
       - name: Run IsoMe tests
-        run: scripts/test-ios.sh --result-bundle-path artifacts/test-results/IsoMe.xcresult
+        env:
+          SIM_UDID: ${{ steps.simulator.outputs.udid }}
+        run: |
+          args=(--result-bundle-path artifacts/test-results/IsoMe.xcresult)
+          if [[ -n "$SIM_UDID" ]]; then args+=(--destination "platform=iOS Simulator,id=$SIM_UDID"); fi
+          if [[ -n "${WHEREDAY_DERIVED:-}" ]]; then args+=(--derived-data-path "$WHEREDAY_DERIVED"); fi
+          scripts/test-ios.sh "${args[@]}"
 
       # CI retries a failed test once (scripts/test-ios.sh); list the ones that passed only on retry.
       - name: Report tests that passed only on retry
@@ -51,3 +76,7 @@ jobs:
           name: IsoMe.xcresult
           path: artifacts/test-results/IsoMe.xcresult
           if-no-files-found: ignore
+
+      - name: Remove build output (mini)
+        if: always() && runner.environment == 'self-hosted'
+        run: rm -rf build artifacts

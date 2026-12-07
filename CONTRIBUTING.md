@@ -67,7 +67,7 @@ scripts/test-ios.sh --destination 'platform=iOS Simulator,id=YOUR_SIMULATOR_UDID
 
 Simulator Keychain tests require normal signing. The runner sets `CODE_SIGNING_ALLOWED=YES` and rejects signing overrides or a conflicting environment variable. It also requires `XCODE_XCCONFIG_FILE` to be unset (even if empty), because this environment override takes precedence over command-line build settings and can disable signing. `CODE_SIGNING_ALLOWED=NO` causes `errSecMissingEntitlement` (-34018), not credential-logic failures; WebhookManager test setup reports this explicitly. A local simulator signature does not require distribution credentials. Keep signing enabled when running tests from Xcode as well.
 
-Use `--result-bundle-path PATH` to choose a new result bundle location; existing bundles are never deleted. To test the runner's guardrails without building the app, run `python3 -m unittest discover -s scripts -p test_test_ios.py`.
+Use `--result-bundle-path PATH` to choose a new result bundle location; existing bundles are never deleted. Use `--derived-data-path PATH` to reuse a DerivedData folder across runs (CI on the self-hosted Mac mini does). To test the runner's guardrails without building the app, run `python3 -m unittest discover -s scripts -p test_test_ios.py`.
 
 The current tests use isolated in-memory or system test state where possible. Tests that touch `UserDefaults` clean up their keys in `setUp`/`tearDown`, and Keychain tests write only to test-specific account names.
 
