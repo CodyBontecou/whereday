@@ -5,6 +5,9 @@
 # "Show photos on the map" on; switching it off and on again there snaps back to off, the status
 # row reads Denied, and the Open iOS Settings row is present.
 #
+# A fresh install also asks for notification permission at launch (which no launch argument
+# suppresses); the test answers it with a tap.
+#
 # Prerequisites: an iOS pool simulator (portrait, default text size, English) with a Debug install.
 # Side effects (synthetic data only): --seed-screenshot-data replaces all app data with the
 # synthetic screenshot days and sets hasCompletedOnboarding; Photos permission for the app is
@@ -31,6 +34,11 @@ steps:
           - (en)
           - -AppleLocale
           - en_US
+  - echo: A fresh install shows the system notification prompt over the app. Tap its Don't Allow
+      button by point (0.16, 0.59); with no prompt that point is empty map and the tap is harmless.
+  - await: { idle: true, timeout: 20000 }
+  - tap: { x: 0.16, y: 0.59 }
+  - await: { idle: true }
   - tool: settings-permissions
     args:
       action: deny
