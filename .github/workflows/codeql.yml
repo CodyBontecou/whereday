@@ -31,7 +31,6 @@ concurrency:
 
 jobs:
   analyze-pr:
-    name: analyze (${{ matrix.language }})
     if: github.event_name != 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -56,7 +55,6 @@ jobs:
           category: /language:${{ matrix.language }}
 
   analyze-nightly:
-    name: analyze (${{ matrix.language }})
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ${{ matrix.os }}
     # Swift: the IsoMe build under CodeQL's tracer (the XCTest job's build alone is most of its 30 minutes).
