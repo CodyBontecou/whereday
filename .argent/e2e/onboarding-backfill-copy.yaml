@@ -1,13 +1,16 @@
 # The onboarding backfill page (step 7) promises only what the app does (#310): photos become
 # map pins and show in outings. Checks the "PHOTOS ON YOUR MAP" / "Add your photos." title, the
 # new body text, the "Match photos to places" toggle and the Google Timeline import link, that
-# the old "LAST 12 WEEKS" heatmap and "days found" caption are gone, and that the title, body
-# and import link are still reachable at the largest accessibility text size.
-# Prerequisites: a FRESH Debug install on an iOS pool simulator (iPhone 18 Pro, portrait,
-# English): a fresh launch asks for notifications and the run answers that alert (Allow).
+# the old "LAST 12 WEEKS" heatmap and "days found" caption are gone, and that at the largest
+# accessibility text size the title and body show and the page scrolls to the toggle and the
+# import link (the Continue and Skip controls are pinned below the scrolling page).
+# Prerequisites: a Debug install on an iOS pool simulator (iPhone 18 Pro, portrait,
+# English) where the notification permission alert has already been answered (the first
+# launch on a never-asked simulator shows it over the page and this test then fails at its
+# first check; answer it once and re-run).
 # No Photos access is needed: the page is only looked at, the toggle is never tapped.
 # Side effects: none beyond launching with onboarding reset (-hasCompletedOnboarding NO) and
-# answering the notification alert with Allow and jumping to the backfill page (--onboarding-page=6); no data is read or written.
+# jumping to the backfill page (--onboarding-page=6); no data is read or written.
 version: 1
 requires:
   platform: ios
@@ -26,16 +29,6 @@ steps:
           - en_US
           - -webhook.enabled
           - NO
-  - tool: await-ui-element
-    args:
-      condition: visible
-      selector:
-        text: Would Like to Send You Notifications
-      timeoutMs: 30000
-  - await: { idle: true }
-  - echo: "System alert (SpringBoard): tap Allow at (0.684, 0.592) on a 402x874 pt iPhone 18 Pro."
-  - tool: gesture-tap
-    args: { x: 0.684, y: 0.592 }
   - tool: await-ui-element
     args:
       condition: visible
@@ -112,6 +105,23 @@ steps:
       condition: visible
       selector:
         text: Geotagged photos show up on your map
+  - echo: "Scroll the page (above the pinned Continue/Skip buttons) up by dragging from (0.5, 0.6) to (0.5, 0.2)."
+  - tool: gesture-swipe
+    args: { fromX: 0.5, fromY: 0.6, toX: 0.5, toY: 0.2, durationMs: 400, momentum: false }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: onboarding-photos-toggle
+  - tool: gesture-swipe
+    args: { fromX: 0.5, fromY: 0.6, toX: 0.5, toY: 0.2, durationMs: 400, momentum: false }
+  - tool: gesture-swipe
+    args: { fromX: 0.5, fromY: 0.6, toX: 0.5, toY: 0.2, durationMs: 400, momentum: false }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: onboarding-backfill-import
   - tool: await-ui-element
     args:
       condition: hidden
