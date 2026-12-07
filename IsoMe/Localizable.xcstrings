@@ -180977,76 +180977,6 @@
         }
       }
     },
-    "DON’T START ON A BLANK PAGE" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DON’T START ON A BLANK PAGE"
-          }
-        },
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "لا تبدأ على صفحة فارغة"
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "একটি ফাঁকা পৃষ্ঠায় শুরু করবেন না"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "NO EMPIECES EN UNA PÁGINA EN BLANCO"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "NE COMMENCEZ PAS SUR UNE PAGE BLANCHE"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "किसी खाली पृष्ठ से प्रारंभ न करें"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "空白のページから始めないでください"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "NIE ZACZYNAJ OD PUSTEJ STRONY"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "NÃO COMECE EM UMA PÁGINA EM BRANCO"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "НЕ НАЧИНАЙТЕ С ПУСТОЙ СТРАНИЦЫ"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "不要从空白页开始"
-          }
-        }
-      }
-    },
     "DRAFTING" : {
       "comment" : "Badge on an unfinished day page.",
       "localizations" : {
@@ -181675,76 +181605,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "导出格式"
-          }
-        }
-      }
-    },
-    "Fill earlier pages." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fill earlier pages."
-          }
-        },
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ملء الصفحات السابقة."
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "আগের পৃষ্ঠাগুলি পূরণ করুন।"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Llene páginas anteriores."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Remplissez les pages précédentes."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "पहले के पन्ने भरें."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "前のページを埋めてください。"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wypełnij wcześniejsze strony."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Preencha as páginas anteriores."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Заполните предыдущие страницы."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "填写前面的页面。"
           }
         }
       }
@@ -187221,76 +187081,6 @@
         }
       }
     },
-    "Your photos already know where you’ve been. Whereday pins them to days and places. They never leave your library." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your photos already know where you’ve been. Whereday pins them to days and places. They never leave your library."
-          }
-        },
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "صورك تعرف بالفعل أين كنت. Whereday يعلقهم على الأيام والأماكن. إنهم لا يغادرون مكتبتك أبدًا."
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "আপনি কোথায় ছিলেন তা আপনার ফটোগুলি ইতিমধ্যেই জানে৷ Whereday দিন দিন এবং স্থান তাদের পিন. তারা কখনই আপনার লাইব্রেরি ছেড়ে যায় না।"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tus fotos ya saben dónde has estado. Whereday los fija en días y lugares. Nunca salen de tu biblioteca."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vos photos savent déjà où vous étiez. Whereday les épingle à des jours et des lieux. Ils ne quittent jamais votre bibliothèque."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "आपकी तस्वीरें पहले से ही जानती हैं कि आप कहां हैं। Whereday उन्हें दिनों और स्थानों पर पिन करता है। वे आपकी लाइब्रेरी कभी नहीं छोड़ते."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "あなたの写真はあなたがどこに行ったかをすでに知っています。 Wheredayそれらを日付と場所にピン留めします。彼らは決してあなたの図書館から離れることはありません。"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Twoje zdjęcia już wiedzą, gdzie byłeś. Whereday przypina je do dni i miejsc. Nigdy nie opuszczają Twojej biblioteki."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Suas fotos já sabem onde você esteve. Whereday os fixa em dias e lugares. Eles nunca saem da sua biblioteca."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ваши фотографии уже знают, где вы были. Whereday привязывает их к дням и местам. Они никогда не покидают вашу библиотеку."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "你的照片已经知道你去过哪里。 Whereday将它们固定在日子和地点。他们永远不会离开你的图书馆。"
-          }
-        }
-      }
-    },
     "Your Watch records the run and hands the points to your iPhone when they’re back together." : {
       "localizations" : {
         "en" : {
@@ -188058,6 +187848,216 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "这次出行是根据你的推断出行设置，从 GPS 历史记录中自动推断的。通过快捷指令开始/停止的新记录会被准确保存并可命名。选择出行方式会保存这次出行，使其保留该方式。"
+          }
+        }
+      }
+    },
+    "PHOTOS ON YOUR MAP" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PHOTOS ON YOUR MAP"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صورك على خريطتك"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "আপনার মানচিত্রে ছবি"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TUS FOTOS EN EL MAPA"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VOS PHOTOS SUR LA CARTE"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपके नक्शे पर फ़ोटो"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "写真を地図に"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ZDJĘCIA NA TWOJEJ MAPIE"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SUAS FOTOS NO MAPA"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ФОТО НА ВАШЕЙ КАРТЕ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "照片上地图"
+          }
+        }
+      }
+    },
+    "Add your photos." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add your photos."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أضف صورك."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "আপনার ছবি যোগ করুন।"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añade tus fotos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajoutez vos photos."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अपनी फ़ोटो जोड़ें।"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "写真を追加しましょう。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dodaj swoje zdjęcia."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicione suas fotos."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавьте свои фото."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "添加你的照片。"
+          }
+        }
+      }
+    },
+    "Geotagged photos show up on your map and in your outings, next to what Whereday records. They never leave your library." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geotagged photos show up on your map and in your outings, next to what Whereday records. They never leave your library."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تظهر الصور المرتبطة بمواقع على خريطتك وفي خرجاتك، بجانب ما يسجله Whereday. لا تغادر مكتبتك أبدًا."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "লোকেশন-ট্যাগ করা ছবি আপনার মানচিত্রে এবং আউটিংয়ে Whereday-এর রেকর্ডের পাশে দেখা যায়। সেগুলো কখনও আপনার লাইব্রেরি ছাড়ে না।"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las fotos con ubicación aparecen en tu mapa y en tus salidas, junto a lo que registra Whereday. Nunca salen de tu biblioteca."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les photos géolocalisées apparaissent sur votre carte et dans vos sorties, à côté de ce que Whereday enregistre. Elles ne quittent jamais votre photothèque."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जियोटैग वाली फ़ोटो आपके नक्शे और आउटिंग में, Whereday की रिकॉर्डिंग के साथ दिखती हैं। वे आपकी लाइब्रेरी से बाहर कभी नहीं जातीं।"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "位置情報付きの写真は、Whereday の記録とあわせて地図とお出かけ記録に表示されます。写真がライブラリの外に出ることはありません。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zdjęcia z lokalizacją pojawiają się na mapie i w wyjściach, obok tego, co zapisuje Whereday. Nigdy nie opuszczają Twojej biblioteki."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotos com localização aparecem no seu mapa e nos seus passeios, ao lado do que o Whereday registra. Elas nunca saem da sua biblioteca."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фото с геометками появляются на карте и в прогулках рядом с тем, что записывает Whereday. Они никогда не покидают вашу библиотеку."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "带地理标记的照片会显示在你的地图和外出记录中，与 Whereday 记录的内容并列。照片不会离开你的相册。"
           }
         }
       }

@@ -722,45 +722,12 @@ struct OnboardingView: View {
     // MARK: 7 · Backfill
 
     private var backfillPage: some View {
-        let counts = photoDayCounts ?? Array(repeating: 0, count: PhotoDayHistogram.dayCount)
-        let showsPhotos = photoDayCounts != nil
-        let found = PhotoDayHistogram.daysFound(in: counts)
-        return VStack(alignment: .leading, spacing: 16) {
-            titleBlock("DON’T START ON A BLANK PAGE", "Fill earlier pages.")
-            Text("Your photos already know where you’ve been. Whereday pins them to days and places. They never leave your library.")
+        VStack(alignment: .leading, spacing: 16) {
+            titleBlock("PHOTOS ON YOUR MAP", "Add your photos.")
+            Text("Geotagged photos show up on your map and in your outings, next to what Whereday records. They never leave your library.")
                 .font(.subheadline)
                 .foregroundStyle(TE.textMuted)
                 .fixedSize(horizontal: false, vertical: true)
-            VStack(alignment: .leading, spacing: 10) {
-                HStack(alignment: .firstTextBaseline) {
-                    Text("LAST 12 WEEKS")
-                        .font(TE.mono(.caption2))
-                        .tracking(0.7)
-                        .foregroundStyle(TE.textMuted)
-                    Spacer()
-                    Group {
-                        if !showsPhotos {
-                            Text("Today only")
-                        } else if found == 1 {
-                            Text("1 day found")
-                        } else {
-                            Text("\(found) days found")
-                        }
-                    }
-                    .font(TE.mono(.caption, weight: .medium))
-                }
-                OnboardingHeatmap(counts: counts, showsPhotos: showsPhotos)
-            }
-            .padding(16)
-            .background(RoundedRectangle(cornerRadius: 16).fill(TE.card))
-            .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(TE.border, lineWidth: 1))
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel(Text("Last 12 weeks"))
-            .accessibilityValue(showsPhotos
-                                ? Text("\(found) days with geotagged photos")
-                                : Text("Only today is marked"))
-            .accessibilityIdentifier("onboarding-heatmap")
-
             Toggle(isOn: Binding(
                 get: { automaticPhotoSyncEnabled },
                 set: { handleAutomaticPhotoSyncToggle($0) }
