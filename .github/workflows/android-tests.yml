@@ -149,6 +149,9 @@ jobs:
     # times. Public repo, so PRs from forks stay on hosted macOS.
     runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON('["self-hosted","whereday-mini"]') || 'macos-latest' }}
     timeout-minutes: 10
+    # The fixtures expect UTC, which hosted runners use; the mini runs in local time.
+    env:
+      TZ: UTC
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
