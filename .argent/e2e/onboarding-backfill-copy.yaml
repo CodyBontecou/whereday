@@ -3,10 +3,11 @@
 # new body text, the "Match photos to places" toggle and the Google Timeline import link, that
 # the old "LAST 12 WEEKS" heatmap and "days found" caption are gone, and that the title, body
 # and import link are still reachable at the largest accessibility text size.
-# Prerequisites: Whereday Debug build on an iOS pool simulator (iPhone 18 Pro, portrait,
-# English). No Photos access is needed: the page is only looked at, the toggle is never tapped.
+# Prerequisites: a FRESH Debug install on an iOS pool simulator (iPhone 18 Pro, portrait,
+# English): a fresh launch asks for notifications and the run answers that alert (Allow).
+# No Photos access is needed: the page is only looked at, the toggle is never tapped.
 # Side effects: none beyond launching with onboarding reset (-hasCompletedOnboarding NO) and
-# jumping to the backfill page (--onboarding-page=6); no data is read or written.
+# answering the notification alert with Allow and jumping to the backfill page (--onboarding-page=6); no data is read or written.
 version: 1
 requires:
   platform: ios
@@ -25,6 +26,16 @@ steps:
           - en_US
           - -webhook.enabled
           - NO
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Would Like to Send You Notifications
+      timeoutMs: 30000
+  - await: { idle: true }
+  - echo: "System alert (SpringBoard): tap Allow at (0.684, 0.592) on a 402x874 pt iPhone 18 Pro."
+  - tool: gesture-tap
+    args: { x: 0.684, y: 0.592 }
   - tool: await-ui-element
     args:
       condition: visible
