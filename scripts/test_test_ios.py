@@ -97,6 +97,15 @@ class IOSTestRunnerTests(unittest.TestCase):
         for value in ["platform=iOS Simulator,name=iPhone Test", *filters]:
             self.assertIn(value, self.invocation()["args"])
 
+    def test_derived_data_path_is_passed_only_when_given(self):
+        self.assertEqual(self.run_runner().returncode, 0)
+        self.assertNotIn("-derivedDataPath", self.invocation()["args"])
+        derived = str(self.folder / "derived data")
+        result = self.run_runner("--derived-data-path", derived)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        args = self.invocation()["args"]
+        self.assertEqual(args[args.index("-derivedDataPath") + 1], derived)
+
     def test_rejects_signing_override_before_building(self):
         result = self.run_runner("CODE_SIGNING_ALLOWED=NO")
         self.assertNotEqual(result.returncode, 0)
@@ -153,7 +162,7 @@ class IOSTestRunnerTests(unittest.TestCase):
         self.assertEqual(self.run_runner().returncode, 65)
 
     def test_rejects_unsupported_and_incomplete_arguments(self):
-        for args in [("--destination",), ("--result-bundle-path",), ("-xcconfig", "unsigned.xcconfig")]:
+        for args in [("--destination",), ("--result-bundle-path",), ("--derived-data-path",), ("-xcconfig", "unsigned.xcconfig")]:
             with self.subTest(args=args):
                 self.assertNotEqual(self.run_runner(*args).returncode, 0)
                 self.assertFalse(self.capture.exists())
