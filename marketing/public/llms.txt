@@ -1,6 +1,6 @@
 # Whereday
 
-> Whereday is an open source, private location journal for iPhone, Apple Watch and Android, built by Cody Bontecou at isolated.tech. Get it on the [App Store](https://apps.apple.com/app/id6761960794) (iOS 17 or later, watchOS 10 or later) or [Google Play](https://play.google.com/store/apps/details?id=com.bontecou.whereday) (Android 10 or later). The website documents a native app; it does not host users' location histories or expose a public journal API.
+> Whereday (formerly iso.me; renamed in version 1.8, same App Store listing) is an open source, private location journal for iPhone, Apple Watch and Android, built by Cody Bontecou at isolated.tech. Get it on the [App Store](https://apps.apple.com/app/id6761960794) (iOS 17 or later, watchOS 10 or later) or [Google Play](https://play.google.com/store/apps/details?id=com.bontecou.whereday) (Android 10 or later). The website documents a native app; it does not host users' location histories or expose a public journal API.
 
 ## When to use Whereday
 
