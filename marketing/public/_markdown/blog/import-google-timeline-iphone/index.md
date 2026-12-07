@@ -16,6 +16,8 @@ To import Google Timeline into Whereday on iPhone, save your Google export as a 
 
 Google Timeline import is included in Whereday 1.8 (build 52). Supported import is free. Tracking new routes and writing exports depend on your plan and existing purchase rights; see [current access and pricing](https://whereday.com/#pricing). Import reads the file locally without signing into Google or uploading the archive.
 
+Still choosing an app? See [Google Timeline alternatives for iPhone](https://whereday.com/compare/google-timeline-alternatives-iphone/).
+
 Keep the original Google archive separately. Imported visits and timed points are a working copy, not a guarantee that every Google field, activity, or label will be reproduced.
 
 ## 1. Export and keep your Google archive
@@ -111,5 +113,9 @@ Choose supported visit and point exports after checking the import.
 - [Compare recording workflows](https://whereday.com/compare/google-maps-timeline/)
 
 Review access, backups, privacy, and portability before switching.
+
+- [Compare Timeline alternatives](https://whereday.com/compare/google-timeline-alternatives-iphone/)
+
+See which apps read which Google export.
 
 Source: https://whereday.com/blog/import-google-timeline-iphone/

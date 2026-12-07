@@ -1,0 +1,108 @@
+<section aria-labelledby="short-answer">
+  <h2 id="short-answer">Short answer: what replaces Google Maps Timeline on iPhone?</h2>
+  <p>No app can pull your history out of Google for you, so export it from Google first. Then pick by job: for an on-device diary with portable files and no account, use Whereday (formerly iso.me), which imports Google’s on-device and Takeout JSON, or Arc Timeline 4; for your own server, use Dawarich; or keep using Google Timeline on the phone.</p>
+  <p><strong>Disclosure: Whereday publishes this page and is one of the apps compared.</strong> Each app is judged on what someone leaving Timeline needs: which Google export it can read, whether it records visits and routes, whether it has a day view, where the data lives, and what you keep if you stop paying. Every claim about another product links to its own listing or documentation. For family location sharing and Apple’s built-in features, see <a href="/compare/location-history-apps-iphone/">location history apps for iPhone compared</a>.</p>
+  <nav class="article-toc" aria-label="In this post"><strong>In this post</strong><ol><li><a href="#export-first">Step 0: save your Google Timeline</a></li><li><a href="#comparison-table">Comparison table</a></li><li><a href="#whereday">Whereday</a></li><li><a href="#arc-timeline">Arc Timeline 4</a></li><li><a href="#dawarich">Self-hosted with Dawarich</a></li><li><a href="#newer-apps">Newer iPhone timeline apps</a></li><li><a href="#staying-on-google">Staying with Google Maps Timeline</a></li><li><a href="#switch-checklist">How to switch without losing days</a></li><li><a href="#faq">FAQ</a></li><li><a href="#start">Download</a></li></ol></nav>
+</section>
+
+<section aria-labelledby="export-first">
+  <h2 id="export-first">Step 0: how do I save my Google Timeline before I switch?</h2>
+  <p>On iPhone, open your profile picture in Google Maps, then <strong>Settings → Location &amp; Privacy → Export Timeline data</strong>. It saves <code>location-history.json</code>. Per <a href="https://support.google.com/maps/answer/6258979?co=GENIE.Platform%3DiOS&amp;hl=en">Google’s Timeline help for iPhone</a>, Timeline now lives on your device rather than in your Google account. Auto-delete can remove older activity at 3, 18 or 36 months, and the optional encrypted backup requires auto-delete to be off. See also Google’s <a href="https://support.google.com/accounts/answer/4388034">Timeline account help</a>.</p>
+  <p>Not sure which file you have? Read <a href="/blog/google-timeline-json-formats/">the Google Timeline JSON formats</a> and check the file locally with the <a href="/tools/google-timeline-inspector/">Timeline inspector</a>. For where Timeline sits on iPhone today, see <a href="/blog/google-maps-timeline-iphone/">Google Maps Timeline on iPhone</a>.</p>
+</section>
+
+<section aria-labelledby="comparison-table">
+  <h2 id="comparison-table">Which Timeline alternative does what? Comparison table</h2>
+  <div class="table-scroll" role="region" aria-label="Google Timeline alternatives compared" tabindex="0">
+    <table>
+      <caption>Google Maps Timeline alternatives for iPhone, compared on a leaver’s criteria</caption>
+      <thead><tr><th scope="col">App</th><th scope="col">Records visits / routes</th><th scope="col">Day view</th><th scope="col">Where data lives</th><th scope="col">Account</th><th scope="col">Imports Google on-device JSON</th><th scope="col">Imports Takeout JSON</th><th scope="col">Export formats</th><th scope="col">If you stop paying</th><th scope="col">Price model</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Whereday, formerly iso.me (publisher of this page)</th><td>Visits and GPS routes; the Apple Watch records on its own (<a href="/docs/apple-watch/">docs</a>)</td><td>Yes (<a href="/docs/">docs</a>)</td><td>On your iPhone (<a href="/docs/privacy-data/">privacy and data</a>)</td><td>No Whereday account</td><td>Yes, free, since version 1.8</td><td>Yes, raw and legacy semantic formats, free, since version 1.8</td><td>JSON, CSV, Markdown, GPX, KML, GeoJSON, OwnTracks, Overland (<a href="/docs/export-import/">docs</a>)</td><td>New users keep file export after a subscription ends. Existing free users keep their earlier export-unlock requirement.</td><td>New users: trial, subscription or Lifetime. <a href="https://apps.apple.com/app/id6761960794">App Store listing</a></td></tr>
+        <tr><th scope="row">Arc Timeline 4 (Big Paua)</th><td>“Automatically detects and records your visits and trips” (<a href="https://apps.apple.com/us/app/arc-timeline-4/id6740688708">listing</a>)</td><td>“a detailed, searchable timeline of your daily life” (listing)</td><td>“All data stored on your device” (listing); optional iCloud backup (<a href="https://www.bigpaua.com/arcapp/">Big Paua</a>)</td><td>“No accounts, no sign-ups” (listing)</td><td>Not documented</td><td>Not documented</td><td>JSON or GPX (Big Paua)</td><td>Not documented for Arc Timeline 4</td><td>“A free trial is included. An active subscription or lifetime purchase is required after the trial period.” (listing)</td></tr>
+        <tr><th scope="row">Dawarich with OwnTracks or Overland</th><td>The points your tracking app sends (<a href="https://dawarich.app/docs/getting-started/track-your-location/">Dawarich docs</a>)</td><td>Not documented</td><td>Your own server (<a href="https://owntracks.org/booklet/">OwnTracks: “a server of your choice”</a>)</td><td>Not documented</td><td>Yes: <code>Timeline.json</code> and <code>location-history.json</code> (<a href="https://dawarich.app/docs/tutorials/import-existing-data">Dawarich docs</a>)</td><td>Yes: <code>Records.json</code> and Semantic Location History (<a href="https://dawarich.app/docs/features/imports/">Dawarich imports</a>)</td><td>Not documented on the imports page</td><td>“Self-host for free — every Pro feature, your server, zero cost”; paid hosted plans (<a href="https://dawarich.app/pricing">pricing</a>)</td><td>Free to self-host; hosted plans are paid</td></tr>
+        <tr><th scope="row">Google Maps Timeline (staying put)</th><td>Visits and routes saved on signed-in devices (<a href="https://support.google.com/maps/answer/6258979?co=GENIE.Platform%3DiOS&amp;hl=en">Google Help</a>)</td><td>Yes, Your Timeline (Google Help)</td><td>On your device; optional encrypted backup on Google’s servers (Google Help)</td><td>Google account</td><td>Not applicable</td><td>Not applicable</td><td>JSON (<code>location-history.json</code>, Google Help)</td><td>Not documented</td><td>Not documented</td></tr>
+        <tr><th scope="row">Apple Visited Places / Significant Locations (built in)</th><td>Places and predictive routes (<a href="https://support.apple.com/en-us/HT207056">Apple</a>)</td><td>Not documented</td><td>On your devices, end-to-end encrypted (Apple)</td><td>Apple Account for sync</td><td>Apple documents no import</td><td>Apple documents no import</td><td>Apple documents no export</td><td>Not a paid service</td><td>Part of iOS</td></tr>
+        <tr><th scope="row">Replay: Life &amp; Travel Map</th><td>“places visited, routes taken, and photos from that moment” (<a href="https://apps.apple.com/app/id6759650866">listing</a>)</td><td>Not documented</td><td>“All data operations and storage occur locally on your device”; optional iCloud sync (listing)</td><td>“No sign-in necessary” (listing)</td><td>Not documented</td><td>Not documented</td><td>“Download your complete timeline data anytime” (format not stated)</td><td>Not documented</td><td>Free with in-app purchase (listing)</td></tr>
+        <tr><th scope="row">Mapling: Location History Map</th><td>“records the places you visit and the journeys between them” (<a href="https://apps.apple.com/app/id6794524903">listing</a>)</td><td>“See where you were, when, and how you got there” (listing)</td><td>Observations kept on the device for up to fourteen days, then synced to your account (listing)</td><td>Yes: the listing mentions deleting the account</td><td>“Import your exported file and keep years of history.” Which Google file is not stated.</td><td>Not documented</td><td>Not documented</td><td>Not documented</td><td>“It is free to start.” (listing)</td></tr>
+        <tr><th scope="row">Where was I? My Travel Map</th><td>Visits: “quietly records when you arrive and leave places”; routes not documented (<a href="https://apps.apple.com/app/id6758056060">listing</a>)</td><td>Not documented</td><td>“Your location data stays on your device” (listing)</td><td>“No accounts required” (listing)</td><td>Lists “Google Timeline (Google Maps export or Google Takeout)”; which files is not stated</td><td>Same listing line</td><td>“Export capabilities”; formats not stated</td><td>Not documented</td><td>Free with in-app purchases (listing)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="source-note">Checked December 7, 2026. “Not documented” means we found no statement in the linked sources, not that the feature is absent. WHIB and other apps are left out because we could not check their listings for these cells. Prices are not copied because they change; follow each listing. Whereday cells are checked against the app and its <a href="/docs/">documentation</a>.</p>
+</section>
+
+<section aria-labelledby="whereday">
+  <h2 id="whereday">Whereday: what does it do for someone leaving Timeline?</h2>
+  <p>We make Whereday (formerly iso.me), so weigh this section accordingly. It records visits and GPS routes on your iPhone, and the Apple Watch records on its own (<a href="/docs/apple-watch/">Apple Watch docs</a>). Records are stored locally and there is no Whereday account (<a href="/docs/privacy-data/">privacy and data</a>).</p>
+  <p>Export writes eight formats: JSON, CSV, Markdown, GPX, KML, GeoJSON, OwnTracks and Overland (<a href="/docs/export-import/">export and import docs</a>). Since version 1.8 it imports Google Timeline JSON in the raw, legacy semantic and on-device formats, with a preview of new records, approximate duplicates and skipped entries before anything is saved. Import and Export Preview are free. It does not import Arc, Apple or GPX, KML or GeoJSON data.</p>
+  <p><strong>Access rules.</strong> From version 1.8, new users need an eligible trial, subscription or Lifetime purchase to track. Existing users keep free tracking and prior purchase rights. New users keep file export after a subscription ends. Existing free users keep their earlier export-unlock requirement.</p>
+  <p><a class="button" href="https://apps.apple.com/app/id6761960794">Download free for iPhone</a></p>
+</section>
+
+<section aria-labelledby="arc-timeline">
+  <h2 id="arc-timeline">Arc Timeline 4: how does it compare?</h2>
+  <p>This is Arc Timeline from Big Paua, not the Arc browser. The <a href="https://apps.apple.com/us/app/arc-timeline-4/id6740688708">Arc Timeline 4 listing</a> says “All data stored on your device”, “No accounts, no sign-ups”, and “A free trial is included. An active subscription or lifetime purchase is required after the trial period.” <a href="https://www.bigpaua.com/arcapp/">Big Paua’s Arc page</a> says your timeline is stored on your iPhone, backups to your own iCloud account are optional, and you can export “as JSON or GPX”.</p>
+  <p>Google Timeline import: not documented in the sources checked. The original <a href="https://apps.apple.com/us/app/arc-timeline-trips-places/id1063151918">Arc Timeline listing</a> stays in place for existing subscribers, while new subscriptions and Lifetime purchases happen in Arc Timeline 4.</p>
+</section>
+
+<section aria-labelledby="dawarich">
+  <h2 id="dawarich">Self-hosted with Dawarich: when does it make sense?</h2>
+  <p>Dawarich’s docs say it accepts the Google Maps app export (<code>Timeline.json</code> and <code>location-history.json</code>) and Google Takeout <code>Records.json</code> and Semantic Location History (<a href="https://dawarich.app/docs/tutorials/import-existing-data">import guide</a>, <a href="https://dawarich.app/docs/features/imports/">imports</a>). On iPhone you send points with OwnTracks or Overland (<a href="https://owntracks.org/booklet/">OwnTracks booklet</a>), or with Whereday’s <a href="/integrations/dawarich/">Dawarich integration</a>. Its <a href="https://dawarich.app/pricing">pricing page</a> says self-hosting is free, with paid hosted plans.</p>
+  <p>The trade-off is effort: you run, secure and back up the server yourself.</p>
+</section>
+
+<section aria-labelledby="newer-apps">
+  <h2 id="newer-apps">Which newer iPhone timeline apps are there?</h2>
+  <p>These entries are limited to what each App Store listing says on the day we checked, and we have not tested them.</p>
+  <ul>
+    <li><strong><a href="https://apps.apple.com/app/id6759650866">Replay: Life &amp; Travel Map</a></strong> says it records “places visited, routes taken, and photos from that moment”, with local storage and no sign-in. It does not mention Google import.</li>
+    <li><strong><a href="https://apps.apple.com/app/id6794524903">Mapling: Location History Map</a></strong> says “Import your exported file and keep years of history.” Its listing describes syncing to an account, so read it for the data location.</li>
+    <li><strong><a href="https://apps.apple.com/app/id6758056060">Where was I? My Travel Map</a></strong> lists “Google Timeline (Google Maps export or Google Takeout)” as an import source, says “No accounts required”, and records visits.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="staying-on-google">
+  <h2 id="staying-on-google">Should I stay with Google Maps Timeline?</h2>
+  <p>It is a fair choice. Per <a href="https://support.google.com/maps/answer/6258979?co=GENIE.Platform%3DiOS&amp;hl=en">Google Help</a>, Timeline is still available on iPhone, saved on your device, with an optional encrypted backup. The costs are a Google account, auto-delete at 3, 18 or 36 months unless you turn it off, and a backup that needs auto-delete off. For the head-to-head, read <a href="/compare/google-maps-timeline/">Whereday and Google Timeline compared</a>.</p>
+</section>
+
+<section aria-labelledby="switch-checklist">
+  <h2 id="switch-checklist">How do I switch without losing days?</h2>
+  <ol>
+    <li>Export from Google and keep the original file.</li>
+    <li>Install the new app and grant Always location access.</li>
+    <li>Run both for a week, so nothing is missed while you compare.</li>
+    <li>Import the old file and check the dates on a few days you remember.</li>
+    <li>Keep the original export, even after a successful import.</li>
+  </ol>
+  <p>For Whereday, follow <a href="/blog/import-google-timeline-iphone/">the Google Timeline import walkthrough</a> and <a href="/blog/back-up-iphone-location-history/">back up your history</a> afterwards. See <a href="/docs/export-import/">export and import docs</a> for supported files.</p>
+</section>
+
+<section aria-labelledby="faq">
+  <h2 id="faq">FAQ</h2>
+  <h3>Is Google Timeline going away on iPhone?</h3>
+  <p>Google Help describes Timeline on iPhone as available and stored on your device. We did not find a shutdown notice in the sources checked. Its auto-delete setting can still remove old activity, so export a copy.</p>
+  <h3>Can I import Google Timeline into Apple Maps?</h3>
+  <p>Apple documents no import for Visited Places or Significant Locations (<a href="https://support.apple.com/en-us/HT207056">Apple</a>).</p>
+  <h3>Which alternative keeps data off the cloud?</h3>
+  <p>Whereday (formerly iso.me) stores records on your iPhone with no Whereday account. Arc Timeline 4’s listing says “All data stored on your device”, with optional iCloud backup. Dawarich keeps data on a server you run.</p>
+  <h3>Can I move my history from Arc to Whereday?</h3>
+  <p>No. Whereday does not import Arc, Apple, GPX, KML or GeoJSON data. You can inspect GPX files in the <a href="/tools/gpx-viewer/">GPX viewer</a>.</p>
+  <h3>Is there a free option?</h3>
+  <p>Self-hosting Dawarich is free according to its pricing page, and Google Timeline has no listed fee. Whereday import and Export Preview are free, but new users need an eligible trial, subscription or Lifetime purchase to track from version 1.8. Existing users keep free tracking.</p>
+  <h3>Does an app recover days Google never recorded?</h3>
+  <p>No. An importer reads only what is in the file. See <a href="/blog/missing-location-history-iphone/">missing location history</a>.</p>
+</section>
+
+<figure class="product-example">
+  <img src="/screenshots/map-home-480.webp" srcset="/screenshots/map-home-480.webp 480w, /screenshots/map-home-720.webp 720w, /screenshots/map-home.webp 900w" sizes="240px" alt="Whereday’s map home: today’s route coloured by place, visit names, date range chips and the day card" width="1206" height="2622" loading="lazy" decoding="async">
+  <figcaption>Whereday’s map of the day. The screenshot is illustrative and uses an invented journal.</figcaption>
+</figure>
+
+<section class="closing" aria-labelledby="start">
+  <h2 id="start">Start your next diary today.</h2>
+  <p>Export from Google first, then record a short outing in the new app.</p>
+  <a class="button" href="https://apps.apple.com/app/id6761960794">Download free for iPhone</a>
+  <p>Access rules for new and existing users are on the <a href="/#export-access">homepage</a>.</p>
+</section>

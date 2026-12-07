@@ -36,6 +36,7 @@ const pages = {
   "/blog/what-is-a-gpx-file/": "/_markdown/blog/what-is-a-gpx-file/index.md",
   "/compare/days-in-country-tracker-apps/": "/_markdown/compare/days-in-country-tracker-apps/index.md",
   "/compare/google-maps-timeline/": "/_markdown/compare/google-maps-timeline/index.md",
+  "/compare/google-timeline-alternatives-iphone/": "/_markdown/compare/google-timeline-alternatives-iphone/index.md",
   "/compare/": "/_markdown/compare/index.md",
   "/compare/location-history-apps-iphone/": "/_markdown/compare/location-history-apps-iphone/index.md",
   "/compare/travel-journal-apps-iphone/": "/_markdown/compare/travel-journal-apps-iphone/index.md",

@@ -48,7 +48,7 @@ PAGES = [
         "headline": "Choose how you keep your location history.",
         "description": "Compare Whereday with Google Timeline on iPhone: accounts, recording, backups, exports, and the limits of moving an existing archive.",
         "lede": "Understand the account, recording, backup, and export choices before changing the way you keep your own visits and routes.",
-        "content": '<section class="card"><h2><a href="/compare/location-history-apps-iphone/">Location history apps for iPhone</a></h2><p>Apple’s built-in features, Whereday, Arc Timeline 4, Google Maps Timeline, self-hosted Dawarich and family sharing apps, compared on routes, storage, exports and what you can see if you stop paying.</p><a href="/compare/location-history-apps-iphone/">Compare location history apps</a></section><section class="card"><h2><a href="/compare/days-in-country-tracker-apps/">Apps that track days in each country</a></h2><p>Whereday, Country Days Tracker apps, TaxBird, Domicile365, Monaeo, Flamingo and TrackingDays, compared by job: travel and visa counts, US state residency, team compliance, and exportable dates.</p><a href="/compare/days-in-country-tracker-apps/">Compare day-counting apps</a></section><section class="card"><h2><a href="/compare/travel-journal-apps-iphone/">Travel journal apps for iPhone</a></h2><p>Polarsteps, FindPenguins, Journi, Day One, Apple Journal and Whereday, compared on automatic recording, where the journal lives, export formats and price.</p><a href="/compare/travel-journal-apps-iphone/">Compare travel journal apps</a></section><section class="card"><h2><a href="/compare/google-maps-timeline/">Whereday and Google Timeline</a></h2><p>A comparison of recording controls, device storage, backup, export formats, and payment. Learn where each fits and why your existing Google archive needs to be kept separately.</p><a href="/compare/google-maps-timeline/">Read the Google Timeline comparison</a></section><section><h2>Moving an existing Google archive?</h2><p>Choose the <a href="/blog/import-google-timeline-iphone/">Google Timeline import walkthrough</a> if you already have a supported JSON file and want its visits and timed points in Whereday. Version 1.8 previews new records, approximate duplicates, and skipped entries before saving. Keep your original archive: importing selected records does not reproduce every Google activity or replace Google’s device-transfer backup.</p><p>For records already in Whereday, use the <a href="/blog/back-up-iphone-location-history/">backup and restore guide</a>. A GPX route for a viewer and a restorable journal copy are different outputs.</p></section><section><h2>New to recording your own history?</h2><p>Start with <a href="/blog/private-location-journal-iphone/">the private location journal guide</a>, or check <a href="/docs/export-import/">which files Whereday can export and restore</a>.</p></section>',
+        "content": '<section class="card"><h2><a href="/compare/location-history-apps-iphone/">Location history apps for iPhone</a></h2><p>Apple’s built-in features, Whereday, Arc Timeline 4, Google Maps Timeline, self-hosted Dawarich and family sharing apps, compared on routes, storage, exports and what you can see if you stop paying.</p><a href="/compare/location-history-apps-iphone/">Compare location history apps</a></section><section class="card"><h2><a href="/compare/google-timeline-alternatives-iphone/">Google Maps Timeline alternatives for iPhone</a></h2><p>Whereday, Arc Timeline 4, Dawarich and newer iPhone diary apps, compared on which Google export each can read, visits and routes, day view and storage.</p><a href="/compare/google-timeline-alternatives-iphone/">Compare Timeline alternatives</a></section><section class="card"><h2><a href="/compare/days-in-country-tracker-apps/">Apps that track days in each country</a></h2><p>Whereday, Country Days Tracker apps, TaxBird, Domicile365, Monaeo, Flamingo and TrackingDays, compared by job: travel and visa counts, US state residency, team compliance, and exportable dates.</p><a href="/compare/days-in-country-tracker-apps/">Compare day-counting apps</a></section><section class="card"><h2><a href="/compare/travel-journal-apps-iphone/">Travel journal apps for iPhone</a></h2><p>Polarsteps, FindPenguins, Journi, Day One, Apple Journal and Whereday, compared on automatic recording, where the journal lives, export formats and price.</p><a href="/compare/travel-journal-apps-iphone/">Compare travel journal apps</a></section><section class="card"><h2><a href="/compare/google-maps-timeline/">Whereday and Google Timeline</a></h2><p>A comparison of recording controls, device storage, backup, export formats, and payment. Learn where each fits and why your existing Google archive needs to be kept separately.</p><a href="/compare/google-maps-timeline/">Read the Google Timeline comparison</a></section><section><h2>Moving an existing Google archive?</h2><p>Choose the <a href="/blog/import-google-timeline-iphone/">Google Timeline import walkthrough</a> if you already have a supported JSON file and want its visits and timed points in Whereday. Version 1.8 previews new records, approximate duplicates, and skipped entries before saving. Keep your original archive: importing selected records does not reproduce every Google activity or replace Google’s device-transfer backup.</p><p>For records already in Whereday, use the <a href="/blog/back-up-iphone-location-history/">backup and restore guide</a>. A GPX route for a viewer and a restorable journal copy are different outputs.</p></section><section><h2>New to recording your own history?</h2><p>Start with <a href="/blog/private-location-journal-iphone/">the private location journal guide</a>, or check <a href="/docs/export-import/">which files Whereday can export and restore</a>.</p></section>',
     },
     {
         "path": "/compare/google-maps-timeline/",
@@ -179,6 +179,18 @@ PAGES.append({
     "lede": "Choose an app to record your own history from now on, judged on the same criteria. Whereday publishes this page and is one of the apps compared.",
     "published": "2026-11-20", "modified": "2026-11-20",
     "source": "location-history-apps-iphone.html",
+    "image": "/screenshots/map-home.png",
+    "image_alt": "Whereday’s map home with today’s route coloured by place, using an invented journal",
+})
+PAGES.append({
+    "path": "/compare/google-timeline-alternatives-iphone/", "section": "Compare", "section_path": "/compare/",
+    "breadcrumb": "Google Timeline alternatives", "type": "BlogPosting",
+    "title": "Google Maps Timeline Alternatives for iPhone, Compared — Whereday",
+    "headline": "Google Maps Timeline alternatives for iPhone, compared",
+    "description": "Compare Google Maps Timeline alternatives for iPhone on which Google export they read, visits and routes, day view, storage and exports.",
+    "lede": "Leaving Google Timeline? Compare apps on which Google export they can read and what you keep. Whereday publishes this page and is one of the apps compared.",
+    "published": "2026-12-07", "modified": "2026-12-07",
+    "source": "google-timeline-alternatives-iphone.html",
     "image": "/screenshots/map-home.png",
     "image_alt": "Whereday’s map home with today’s route coloured by place, using an invented journal",
 })
@@ -649,7 +661,8 @@ RELATED = {
  '/blog/google-maps-timeline-iphone/': [
      ('/blog/import-google-timeline-iphone/', 'Import a saved Google JSON', 'Preview visits and points before saving anything.'),
      ('/tools/google-timeline-inspector/', 'Check what is inside your export', 'Inspect a Timeline JSON locally in your browser.'),
-     ('/compare/google-maps-timeline/', 'Compare Whereday and Google Timeline', 'Recording, storage, backup and export side by side.')],
+     ('/compare/google-maps-timeline/', 'Compare Whereday and Google Timeline', 'Recording, storage, backup and export side by side.'),
+     ('/compare/google-timeline-alternatives-iphone/', 'Leaving Timeline?', 'Compare apps that can replace it, by Google export format.')],
  '/blog/iphone-photos-map/': [
      ('/docs/photos/', 'Read the photo feature reference',
       'Matching order, the 15-minute window, privacy and controls.'),
@@ -802,7 +815,8 @@ RELATED = {
      ('/blog/find-my-location-history/', 'Looking in Find My instead?', 'Find My keeps no history, only a current or last known location.')],
  '/blog/import-google-timeline-iphone/': [
      ('/blog/back-up-iphone-location-history/', 'Keep a restorable Whereday copy', 'Choose supported visit and point exports after checking the import.'),
-     ('/compare/google-maps-timeline/', 'Compare recording workflows', 'Review access, backups, privacy, and portability before switching.')],
+     ('/compare/google-maps-timeline/', 'Compare recording workflows', 'Review access, backups, privacy, and portability before switching.'),
+     ('/compare/google-timeline-alternatives-iphone/', 'Compare Timeline alternatives', 'See which apps read which Google export.')],
  '/integrations/dawarich/': [('/docs/webhooks/', 'Review send modes and queue limits', 'Check realtime, batching, retries, and manual-send behavior.'), ('/blog/back-up-iphone-location-history/', 'Keep a separate backup', 'A receiver copy is different from a restorable Whereday journal.')],
  '/tools/naturalization-physical-presence-calculator/': [
      ('/blog/irish-citizenship-reckonable-residence/', 'Applying in Ireland instead?', 'Count 1,826 days and the 70-day limit.'),
@@ -983,6 +997,9 @@ RELATED = {
  '/compare/location-history-apps-iphone/': [
      ('/blog/view-location-history-iphone/', 'Find your existing history', 'Check Apple Maps, Google Timeline and Whereday before choosing an app.'),
      ('/docs/export-import/', 'Check the export formats', 'See the files Whereday writes and the files it can import.')],
+ '/compare/google-timeline-alternatives-iphone/': [
+     ('/blog/import-google-timeline-iphone/', 'Import a Google Timeline export', 'Preview visits and points before saving anything.'),
+     ('/compare/google-maps-timeline/', 'Compare Whereday and Google Timeline', 'Recording, storage, backup and export side by side.')],
  '/compare/google-maps-timeline/': [('/blog/view-location-history-iphone/',
                                      'Find your existing records',
                                      'Check the service that recorded them before changing apps.'),
