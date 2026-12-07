@@ -159,7 +159,7 @@ steps:
       timeoutMs: 10000
   - tool: await-ui-element
     args:
-      condition: not-visible
+      condition: hidden
       selector:
         identifier: settings-photos-open-settings
       timeoutMs: 10000
