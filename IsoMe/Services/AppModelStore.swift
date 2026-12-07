@@ -63,6 +63,10 @@ enum AppModelStore {
 
     private static func defaultConfiguration() -> ModelConfiguration {
         #if DEBUG && targetEnvironment(simulator)
+        if PhotoSyncFixture.isEnabled {
+            // A new, empty store each launch, like a fresh install.
+            return ModelConfiguration(schema: schema, isStoredInMemoryOnly: true, allowsSave: true)
+        }
         if ProcessInfo.processInfo.arguments.contains("--watch-sync-replay") {
             let directory = URL.documentsDirectory.appendingPathComponent("WatchSyncReplay")
             try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
