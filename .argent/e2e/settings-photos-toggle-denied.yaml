@@ -1,0 +1,141 @@
+# Settings has a Photos section whose toggle mirrors the map's Layers > Photos switch (#312), and
+# turning it on while photo access is denied reverts it to off and leaves the "Open iOS Settings"
+# row in view.
+# Expected: with Photos denied, switching Photos on in Map > Layers shows Settings > Photos
+# "Show photos on the map" on; switching it off and on again there snaps back to off, the status
+# row reads Denied, and the Open iOS Settings row is present.
+#
+# Prerequisites: an iOS pool simulator (portrait, default text size, English) with a Debug install.
+# Side effects (synthetic data only): --seed-screenshot-data replaces all app data with the
+# synthetic screenshot days and sets hasCompletedOnboarding; Photos permission for the app is
+# denied; recap reminders are left off (so no notification prompt appears); the map's Photos layer
+# ends off; the app is left on Settings.
+#
+# Coordinate exceptions: the main tab bar, the Settings gear and the Layers sheet's Photos row
+# carry no usable ids in Argent's iOS tree, so those taps keep their recorded points (402x874 pt
+# iPhone portrait): Archive tab (0.838, 0.922), Settings gear (0.885, 0.117), Map tab (0.163,
+# 0.922), Photos layer row (0.5, 0.752). Each is followed by an await-ui-element check.
+version: 1
+requires:
+  platform: ios
+steps:
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --seed-screenshot-data
+          - -recapReminder.frequency
+          - "off"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - tool: settings-permissions
+    args:
+      action: deny
+      permission: photos
+      bundleId: com.bontecou.isome
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --seed-screenshot-data
+          - -recapReminder.frequency
+          - "off"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: map-peek-card
+      timeoutMs: 20000
+  - echo: Map > Layers (id square.3.layers.3d); turn the Photos layer on, expect value 1.
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: square.3.layers.3d
+      timeoutMs: 10000
+  - tap: { x: 0.9, y: 0.313 }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: About Photo markers
+      timeoutMs: 10000
+  - await: { idle: true }
+  - tap: { x: 0.5, y: 0.752 }
+  - await: { idle: true }
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        text: Photos, Matched by time and place, never copied
+      expectedText: "1"
+      timeoutMs: 10000
+  - echo: Close the sheet, open Archive > Settings; expect the Photos toggle on, mirroring Layers.
+  - tap: { x: 0.85, y: 0.12 }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: map-peek-card
+      timeoutMs: 10000
+  - await: { idle: true }
+  - tap: { x: 0.838, y: 0.922 }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: archive-listening-link
+      timeoutMs: 10000
+  - tap: { x: 0.885, y: 0.117 }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: settings-photos-status
+      timeoutMs: 10000
+  - await: { idle: true }
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: settings-photos-toggle
+      expectedText: "adds markers to the map 1"
+      timeoutMs: 10000
+  - echo: Switch it off (value 0), then on again with access denied; expect it back at 0.
+  - tap: { x: 0.5, y: 0.482 }
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: settings-photos-toggle
+      expectedText: "adds markers to the map 0"
+      timeoutMs: 10000
+  - tap: { x: 0.5, y: 0.482 }
+  - await: { idle: true }
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: settings-photos-toggle
+      expectedText: "adds markers to the map 0"
+      timeoutMs: 10000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: settings-photos-open-settings
+      timeoutMs: 10000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Denied
+      timeoutMs: 10000

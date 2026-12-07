@@ -1,0 +1,144 @@
+# Settings > Photos shows the photo access label and explanation, and shows the new access after
+# the user changes it in iOS Settings and comes back (#312).
+# Expected: with Photos denied the status row reads "Denied" with the "Photo access is off..."
+# explanation and an Open iOS Settings row; tapping that row opens the iOS Settings app; after
+# access is granted and Whereday is reopened the row reads "Connected" with the "Photos from your
+# library can appear on the map..." explanation and the Open iOS Settings row is gone.
+# (iOS restarts an app when its Photos access changes, so "returning" is a relaunch; the status is
+# read fresh from the system.)
+#
+# Prerequisites: an iOS pool simulator (portrait, default text size, English) with a Debug install.
+# Side effects (synthetic data only): --seed-screenshot-data replaces all app data with the
+# synthetic screenshot days and sets hasCompletedOnboarding; Photos permission for the app is
+# denied, then granted; recap reminders are left off (so no notification prompt appears); the
+# app ends on Settings with the Photos section in view.
+#
+# Coordinate exceptions: the Archive tab (0.838, 0.922), the Settings gear (0.885, 0.117) and the
+# Open iOS Settings row (0.5, 0.627) are tapped by recorded point (402x874 pt iPhone, portrait);
+# each is followed by an await-ui-element check.
+version: 1
+requires:
+  platform: ios
+steps:
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --seed-screenshot-data
+          - -recapReminder.frequency
+          - "off"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - tool: settings-permissions
+    args:
+      action: deny
+      permission: photos
+      bundleId: com.bontecou.isome
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --seed-screenshot-data
+          - -recapReminder.frequency
+          - "off"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: map-peek-card
+      timeoutMs: 20000
+  - tap: { x: 0.838, y: 0.922 }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: archive-listening-link
+      timeoutMs: 10000
+  - tap: { x: 0.885, y: 0.117 }
+  - echo: Settings > Photos with access denied; expect the Denied label, its explanation and the Open iOS Settings row.
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Denied
+      timeoutMs: 10000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Photo access is off. Enable it in Settings to show photo pins on the map.
+      timeoutMs: 10000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: settings-photos-open-settings
+      timeoutMs: 10000
+  - await: { idle: true }
+  - echo: Tap Open iOS Settings; expect the iOS Settings app.
+  - tap: { x: 0.5, y: 0.627 }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: com.apple.settings.general
+      timeoutMs: 15000
+  - echo: Grant Photos access (as the user would in iOS Settings), then reopen Whereday.
+  - tool: settings-permissions
+    args:
+      action: grant
+      permission: photos
+      bundleId: com.bontecou.isome
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --seed-screenshot-data
+          - -recapReminder.frequency
+          - "off"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: map-peek-card
+      timeoutMs: 20000
+  - tap: { x: 0.838, y: 0.922 }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: archive-listening-link
+      timeoutMs: 10000
+  - tap: { x: 0.885, y: 0.117 }
+  - echo: Settings > Photos after access was granted; expect Connected, its explanation, and no Open iOS Settings row.
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Connected
+      timeoutMs: 10000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Photos from your library can appear on the map using photo GPS or nearby Whereday route/visit matches. Photo files stay in Photos.
+      timeoutMs: 10000
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: settings-photos-open-settings
+      timeoutMs: 10000

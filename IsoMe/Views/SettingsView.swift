@@ -29,7 +29,7 @@ struct SettingsView: View {
 
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.openURL) private var openURL
-    @AppStorage(LocationViewModel.automaticPhotoSyncEnabledKey) private var automaticPhotoSyncEnabled = false
+    @AppStorage(LocationViewModel.showPhotoMarkersKey) private var showPhotoMarkers = false
     @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
     @AppStorage("discordPromoDismissed") private var discordPromoDismissed = false
     @AppStorage("appAppearance") private var appAppearance = AppAppearance.system.rawValue
@@ -514,7 +514,7 @@ struct SettingsView: View {
 
     private var photoSyncBinding: Binding<Bool> {
         Binding(
-            get: { automaticPhotoSyncEnabled },
+            get: { showPhotoMarkers },
             set: { isOn in
                 if isOn {
                     Task {
@@ -1028,7 +1028,7 @@ private struct BackPageWrapLayout: Layout {
 }
 
 private enum SettingsPane: String, CaseIterable, Identifiable {
-    case plan, recording, photos, look, importFile, webhook, shortcuts, help
+    case plan, photos, recording, look, importFile, webhook, shortcuts, help
     var id: String { rawValue }
 
     var label: LocalizedStringKey {
@@ -1057,7 +1057,7 @@ private enum SettingsPane: String, CaseIterable, Identifiable {
 }
 
 private enum SettingsSection: String, CaseIterable, Identifiable {
-    case plan, recording, photos, look, data, help
+    case plan, photos, recording, look, data, help
     var id: String { rawValue }
 
     var label: LocalizedStringKey {

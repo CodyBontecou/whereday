@@ -1,0 +1,165 @@
+# Settings > Photos shows the photo access label and explanation, and they follow a change of
+# access made in iOS Settings (#312).
+# Expected: with Photos denied the status row reads "Denied" with its explanation and the Open iOS
+# Settings row is present; tapping that row opens the iOS Settings app; after access is granted
+# there and Whereday is opened again, the row reads "Connected" with the granted explanation and
+# the Open iOS Settings row is gone.
+# Note: iOS ends an app's process when its access changes in Settings, so "returning" is a fresh
+# launch of the app; the same screens read the state at appearance and on becoming active.
+#
+# Prerequisites: an iOS pool simulator (portrait, default text size, English) with a Debug install.
+# Side effects (synthetic data only): --seed-screenshot-data replaces all app data with the
+# synthetic screenshot days and sets hasCompletedOnboarding; Photos permission for the app is
+# denied, then granted; recap reminders are left off (so no notification prompt appears); the
+# app is left on Settings.
+#
+# Coordinate exceptions: the tab bar and Settings gear carry no usable ids in Argent's iOS tree,
+# so those taps keep their recorded points (402x874 pt iPhone portrait): Archive tab (0.838,
+# 0.922), Settings gear (0.885, 0.117). Each is followed by an await-ui-element check.
+version: 1
+requires:
+  platform: ios
+steps:
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --seed-screenshot-data
+          - -recapReminder.frequency
+          - "off"
+          - -Notelet.LatestSeenAppVersion
+          - "2.0"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - tool: settings-permissions
+    args:
+      action: deny
+      permission: photos
+      bundleId: com.bontecou.isome
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --seed-screenshot-data
+          - -recapReminder.frequency
+          - "off"
+          - -Notelet.LatestSeenAppVersion
+          - "2.0"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: map-peek-card
+      timeoutMs: 20000
+  - tap: { x: 0.838, y: 0.922 }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: archive-listening-link
+      timeoutMs: 10000
+  - tap: { x: 0.885, y: 0.117 }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: settings-photos-status
+      timeoutMs: 10000
+  - await: { idle: true }
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: settings-photos-status
+      expectedText: "Denied"
+      timeoutMs: 10000
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: settings-photos-status
+      expectedText: "Photo access is off. Enable it in Settings"
+      timeoutMs: 10000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: settings-photos-open-settings
+      timeoutMs: 10000
+  - echo: Tap Open iOS Settings; expect the iOS Settings app.
+  - tap: { x: 0.5, y: 0.628 }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: com.apple.settings.general
+      timeoutMs: 15000
+  - echo: Grant Photos access (as the user would in iOS Settings), then open Whereday again.
+  - tool: settings-permissions
+    args:
+      action: grant
+      permission: photos
+      bundleId: com.bontecou.isome
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --seed-screenshot-data
+          - -recapReminder.frequency
+          - "off"
+          - -Notelet.LatestSeenAppVersion
+          - "2.0"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: map-peek-card
+      timeoutMs: 20000
+  - tap: { x: 0.838, y: 0.922 }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: archive-listening-link
+      timeoutMs: 10000
+  - tap: { x: 0.885, y: 0.117 }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: settings-photos-status
+      timeoutMs: 10000
+  - await: { idle: true }
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: settings-photos-status
+      expectedText: "Connected"
+      timeoutMs: 10000
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: settings-photos-status
+      expectedText: "Photos from your library can appear on the map"
+      timeoutMs: 10000
+  - tool: await-ui-element
+    args:
+      condition: not-visible
+      selector:
+        identifier: settings-photos-open-settings
+      timeoutMs: 10000
