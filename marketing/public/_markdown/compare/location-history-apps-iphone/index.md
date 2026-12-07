@@ -105,7 +105,7 @@ No app can rebuild days that were never recorded. See [missing location history]
 
 ## Switching: moving existing history
 
-Whereday imports Google Timeline JSON in the raw, legacy semantic and on-device formats, and its own JSON, CSV, Markdown and backup files. Follow [the Google Timeline import walkthrough](https://whereday.com/blog/import-google-timeline-iphone/). Whereday does not import GPX, KML or GeoJSON, and it does not import Arc, Life360 or Apple data. You can still inspect GPX files in the [GPX viewer](https://whereday.com/tools/gpx-viewer/) and combine them with [Merge GPX](https://whereday.com/tools/merge-gpx/).
+Whereday imports Google Timeline JSON in the raw, legacy semantic and on-device formats, and its own JSON, CSV, Markdown and backup files. Follow [the Google Timeline import walkthrough](https://whereday.com/blog/import-google-timeline-iphone/), or see [Google Timeline alternatives compared by import format](https://whereday.com/compare/google-timeline-alternatives-iphone/). Whereday does not import GPX, KML or GeoJSON, and it does not import Arc, Life360 or Apple data. You can still inspect GPX files in the [GPX viewer](https://whereday.com/tools/gpx-viewer/) and combine them with [Merge GPX](https://whereday.com/tools/merge-gpx/).
 
 ## FAQ
 
