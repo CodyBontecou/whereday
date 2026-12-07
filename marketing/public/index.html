@@ -51,6 +51,7 @@
       "@type": "SoftwareApplication",
       "@id": "https://whereday.com/#app",
       "name": "Whereday",
+      "alternateName": ["iso.me"],
       "url": "https://whereday.com/",
       "downloadUrl": ["https://apps.apple.com/app/id6761960794", "https://play.google.com/store/apps/details?id=com.bontecou.whereday"],
       "operatingSystem": "iOS, watchOS, Android",
@@ -98,6 +99,14 @@
       "@type": "FAQPage",
       "@id": "https://whereday.com/#faq",
       "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is Whereday the same app as iso.me?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Whereday was renamed from iso.me in version 1.8 and kept the same App Store listing (id6761960794). What has not changed: your history stays on your phone, there is no account, there is no iCloud sync, and export works in eight formats. Access: new users since version 1.8 choose a subscription, with a 7-day trial when eligible, or Lifetime. iPhone users from before 1.8 keep the access they already had. Older descriptions that say free tracking with a lifetime export upgrade describe the pre-1.8 terms, which existing users keep. Whereday stores history only on your iPhone: no account, no Whereday server, no iCloud sync. Download free for iPhone: https://apps.apple.com/app/id6761960794"
+          }
+        },
         {
           "@type": "Question",
           "name": "Where is my location data stored?",
@@ -503,6 +512,7 @@ nav.top.shared-navigation { background: rgba(243, 239, 230, 0.9); border-bottom-
         <p class="kicker quiet">On-device location tracking</p>
         <h1>Your location history, <em>kept on your phone.</em></h1>
         <p class="hero-lede">Continuous GPS capture that never leaves your device. Export it anytime as GPX, CSV, GeoJSON or JSON.</p>
+        <p class="hero-lede">Whereday was called iso.me until version 1.8. Same app, same App Store listing.</p>
         <div class="store-badges">
           <a class="store-badge" data-placement="hero" href="https://apps.apple.com/app/apple-store/id6761960794?pt=126424970&amp;ct=seo-home&amp;mt=8"><img src="/assets/store-badges/download-on-app-store.svg" width="120" height="40" alt="Download Whereday on the App Store"></a>
           <a class="store-badge store-badge-google" data-placement="hero" href="https://play.google.com/store/apps/details?id=com.bontecou.whereday"><img src="/assets/store-badges/get-it-on-google-play.png" width="646" height="250" alt="Get Whereday on Google Play"></a>
@@ -1511,6 +1521,7 @@ nav.top.shared-navigation { background: rgba(243, 239, 230, 0.9); border-bottom-
       </div>
       <div class="faq-list">
         <h2>QUESTIONS</h2>
+        <details><summary><span>Is Whereday the same app as iso.me?</span><span class="plus" aria-hidden="true">+</span></summary><p>Yes. Whereday was renamed from iso.me in version 1.8 and kept the same App Store listing (id6761960794). What has not changed: your history stays on your phone, there is no account, there is no iCloud sync, and export works in eight formats. Access: new users since version 1.8 choose a subscription, with a 7-day trial when eligible, or Lifetime. iPhone users from before 1.8 keep the access they already had. Older descriptions that say free tracking with a lifetime export upgrade describe the pre-1.8 terms, which existing users keep. Whereday stores history only on your iPhone: no account, no Whereday server, <a href="/docs/privacy-data/">no iCloud sync</a>. <a href="https://apps.apple.com/app/apple-store/id6761960794?pt=126424970&amp;ct=seo-home&amp;mt=8">Download free for iPhone</a></p></details>
         <details><summary><span>Where is my location data stored?</span><span class="plus" aria-hidden="true">+</span></summary><p>On your phone. Whereday has no account and no location server, so your history never reaches us.</p></details>
         <details><summary><span>Does Whereday track continuously in the background?</span><span class="plus" aria-hidden="true">+</span></summary><p>Yes, while tracking is on. Whereday logs visits and GPS points in the background. Accuracy, distance filters and auto-stop timers keep battery use in check.</p></details>
         <details><summary><span>How do I export my location history?</span><span class="plus" aria-hidden="true">+</span></summary><p>Export any date range as GPX, GeoJSON, KML, CSV, JSON, Markdown, OwnTracks or Overland. Auto Export can save a dated file to a folder daily, or as often as hourly. See the <a href="/docs/export-import/">export reference</a>.</p></details>
