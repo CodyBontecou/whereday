@@ -169,9 +169,9 @@ Apple details checked December 8, 2026: the iOS 26 Visited Places guide, the Cle
 
 ## Read next
 
-- [See and clear Apple Maps history](https://whereday.com/blog/apple-maps-history/)
+- [Does Apple Maps have a timeline?](https://whereday.com/blog/apple-maps-history/)
 
-Recents, Visited Places and Significant Locations compared.
+What Maps keeps.
 
 - [Check every kind of iPhone history](https://whereday.com/blog/view-location-history-iphone/)
 
