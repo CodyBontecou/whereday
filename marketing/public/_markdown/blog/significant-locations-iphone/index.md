@@ -71,7 +71,7 @@ Sources: Apple’s [Visited Places guide for iOS 26](https://support.apple.com/g
 
 ### What you’ll see
 
-The screen has the on/off switch and a Clear History button. Depending on your iOS version, it may also show a short summary or a list of recent records. Apple’s iPhone guides don’t describe a browsable, day-by-day history here, so don’t expect one. Apple says the feature exists to power other features. It isn’t meant to be a journal you read.
+The screen has the on/off switch and a Clear History button. Depending on your iOS version, it may also show a short summary or a list of recent records. Apple’s iPhone guides don’t describe a browsable, day-by-day history here, so don’t expect one; for what can open a date, see [iPhone location history by date](https://whereday.com/blog/iphone-location-history-by-date/). Apple says the feature exists to power other features. It isn’t meant to be a journal you read.
 
 According to Apple, your devices signed in to iCloud keep track of “places you have recently been, how often and when you visited them, and the routes you take to get there,” to learn which places and routes are significant to you. Apple says devices use this to provide relevant information in apps such as Maps, Calendar and Photos, including predictive route suggestions and better Memories in Photos ([Apple’s Location Services & Privacy](https://www.apple.com/legal/privacy/data/en/location-services/); [Apple’s Personal Safety guide](https://support.apple.com/guide/personal-safety/manage-location-services-settings-ips9bf20ad2f/web)).
 
