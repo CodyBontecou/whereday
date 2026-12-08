@@ -1,0 +1,15 @@
+version: 1
+requires:
+  platform: ios
+steps:
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --photo-visit-fixture
+          - --default-tab=3
+  - await: { visible: { text: Suggested from photos } }
+  - tap: { text: Suggested from photos }
+  - await: { visible: { text: Sample Cafe } }
+  - await: { visible: { id: photo-visit-range } }

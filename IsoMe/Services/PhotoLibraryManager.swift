@@ -75,7 +75,7 @@ enum PhotoLibraryAccessState: String, Equatable {
 final class PhotoLibraryManager: NSObject, PHPhotoLibraryChangeObserver {
     static let shared = PhotoLibraryManager()
 
-    private let imageManager = PHCachingImageManager()
+    private lazy var imageManager = PHCachingImageManager()
     private var isObservingChanges = false
 
     var authorizationState: PhotoLibraryAccessState {
@@ -107,6 +107,10 @@ final class PhotoLibraryManager: NSObject, PHPhotoLibraryChangeObserver {
 
     func startObservingChangesIfNeeded() {
         guard authorizationState.canRead, !isObservingChanges else { return }
+        #if DEBUG
+        // The fixture has no library to observe, and registering would raise the real Photos prompt.
+        if PhotoVisitFixture.isEnabled { return }
+        #endif
         PHPhotoLibrary.shared().register(self)
         isObservingChanges = true
     }
