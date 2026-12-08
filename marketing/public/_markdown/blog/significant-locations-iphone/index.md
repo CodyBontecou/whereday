@@ -238,9 +238,9 @@ Apple steps checked November 25, 2026 against Apple’s iOS 26 iPhone User Guide
 
 ## Read next
 
-- [See and clear Apple Maps history](https://whereday.com/blog/apple-maps-history/)
+- [Does Apple Maps have a timeline?](https://whereday.com/blog/apple-maps-history/)
 
-Recents, Visited Places and Significant Locations compared.
+What Maps keeps.
 
 - [Looking in Find My instead?](https://whereday.com/blog/find-my-location-history/)
 
