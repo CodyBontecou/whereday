@@ -10,6 +10,9 @@
 # today (nothing personal). --reset-full-routes (debug builds only) clears the saved Full routes
 # choice on that launch so every run starts from the default; the relaunch omits it.
 #
+# Taps use coordinates from the accessibility tree (402x874 pt iPhone), each followed by a check on
+# the live tree, because the runner does not resolve this app's SwiftUI ids for taps.
+#
 # Prerequisites: an iOS simulator with a Debug install of com.bontecou.isome.
 # Side effects: the app is left seeded with sample data and Full routes turned off.
 version: 1
@@ -44,7 +47,8 @@ steps:
       timeoutMs: 10000
       bundleId: com.bontecou.isome
   - echo: Open the layers sheet and turn Full routes on.
-  - tap: { text: Layers }
+  # Coordinate tap: the runner tree does not resolve this app's SwiftUI ids for taps. Layers button centre (402x874 pt screen).
+  - tap: { x: 0.9, y: 0.313 }
   - tool: await-ui-element
     args:
       condition: visible
@@ -52,8 +56,12 @@ steps:
         identifier: map.fullRoutesToggle
       timeoutMs: 10000
       bundleId: com.bontecou.isome
-  - tap: { id: map.fullRoutesToggle }
-  - tap: { text: Done }
+  - await: { idle: true }
+  # Coordinate tap: "Full routes" chip centre (map.fullRoutesToggle); the next step checks the sheet reacted.
+  - tap: { x: 0.3, y: 0.441 }
+  - await: { idle: true }
+  # Coordinate tap: "Done" in the layers sheet header.
+  - tap: { x: 0.86, y: 0.121 }
   - tool: await-ui-element
     args:
       condition: text
@@ -82,7 +90,8 @@ steps:
       timeoutMs: 40000
       bundleId: com.bontecou.isome
   - echo: Turn Full routes off in the layers sheet; the arcs return.
-  - tap: { text: Layers }
+  # Coordinate tap: the runner tree does not resolve this app's SwiftUI ids for taps. Layers button centre (402x874 pt screen).
+  - tap: { x: 0.9, y: 0.313 }
   - tool: await-ui-element
     args:
       condition: visible
@@ -90,8 +99,12 @@ steps:
         identifier: map.fullRoutesToggle
       timeoutMs: 10000
       bundleId: com.bontecou.isome
-  - tap: { id: map.fullRoutesToggle }
-  - tap: { text: Done }
+  - await: { idle: true }
+  # Coordinate tap: "Full routes" chip centre (map.fullRoutesToggle); the next step checks the sheet reacted.
+  - tap: { x: 0.3, y: 0.441 }
+  - await: { idle: true }
+  # Coordinate tap: "Done" in the layers sheet header.
+  - tap: { x: 0.86, y: 0.121 }
   - tool: await-ui-element
     args:
       condition: text
@@ -101,7 +114,8 @@ steps:
       timeoutMs: 10000
       bundleId: com.bontecou.isome
   - echo: One tap on the chip shows the recorded route, another hides it again.
-  - tap: { id: map.movementChip }
+  # Coordinate tap: the movement chip (map.movementChip), top left under the range chips.
+  - tap: { x: 0.12, y: 0.236 }
   - tool: await-ui-element
     args:
       condition: text
@@ -110,7 +124,8 @@ steps:
       expectedText: Recorded route shown
       timeoutMs: 10000
       bundleId: com.bontecou.isome
-  - tap: { id: map.movementChip }
+  # Coordinate tap: the movement chip (map.movementChip), top left under the range chips.
+  - tap: { x: 0.12, y: 0.236 }
   - tool: await-ui-element
     args:
       condition: text
