@@ -708,6 +708,10 @@ private enum ScreenshotFeatureDemoSeeder {
         defaults.set(true, forKey: "snapTravelPathToRoads")
         defaults.set(true, forKey: "showStraightLinePathSegments")
         defaults.set(true, forKey: "discordPromoDismissed")
+        // First launch of a test: start from the default (arcs). Relaunches omit the flag to check persistence.
+        if ProcessInfo.processInfo.arguments.contains("--reset-full-routes") {
+            defaults.removeObject(forKey: MapLayerPreferences.fullRoutesKey)
+        }
         defaults.set(true, forKey: RecordingSessionInferenceConfiguration.includesInferredSessionsKey)
         defaults.set(RecordingSessionGapPreset.thirtyMinutes.rawValue, forKey: RecordingSessionInferenceConfiguration.gapPresetKey)
         defaults.set(RecordingSessionMinimumDurationPreset.fiveMinutes.rawValue, forKey: RecordingSessionInferenceConfiguration.minimumDurationPresetKey)

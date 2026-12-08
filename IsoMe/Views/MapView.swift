@@ -622,6 +622,9 @@ struct LocationMapView: View {
                     if replayBridge != nil {
                         tabletopLabel
                     }
+                    if day.isSingleDay, showTravelPath, !replaying {
+                        movementChip
+                    }
                     Spacer(minLength: 0)
                     if !replaying {
                         rightRail(day: day)
@@ -660,6 +663,32 @@ struct LocationMapView: View {
                 daySheet(day: day, container: container)
             }
         }
+    }
+
+    /// One tap switches the day's movements between arcs and the full recorded route; the same switch as
+    /// "Full routes" in the layers sheet.
+    private var movementChip: some View {
+        Button { showFullRoutes.toggle() } label: {
+            HStack(spacing: 6) {
+                Image(systemName: showFullRoutes ? "point.topleft.down.to.point.bottomright.curvepath" : "arrow.triangle.swap")
+                    .font(.system(size: 12, weight: .semibold))
+                    .accessibilityHidden(true)
+                Text(showFullRoutes ? "Full route" : "Arcs")
+                    .font(TE.mono(.caption, weight: .medium))
+            }
+            .foregroundStyle(TE.textPrimary)
+            .padding(.horizontal, 12)
+            .frame(minHeight: 32)
+            .background(Capsule().fill(TE.card.opacity(0.92)))
+            .overlay(Capsule().strokeBorder(TE.border, lineWidth: 1))
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("map.movementChip")
+        .accessibilityLabel("Movements")
+        .accessibilityValue(showFullRoutes ? "Recorded route shown" : "Arc shown")
+        .accessibilityHint("Switches between arcs and the full recorded route.")
     }
 
     private var tabletopLabel: some View {

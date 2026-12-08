@@ -1,0 +1,121 @@
+# Movements on the day map are drawn as origin→destination arcs by default; "Full routes" in the
+# layers sheet shows the recorded GPS route, turning it off brings the arcs back, and the choice
+# survives a relaunch (#179).
+#
+# The map polylines themselves are not in the accessibility tree, so the state is read from the
+# movement chip (map.movementChip), whose value is "Arc shown" or "Recorded route shown". The
+# chip is bound to the same setting that decides what the map draws.
+#
+# --seed-screenshot-data skips onboarding and loads sample San Francisco visits and movements for
+# today (nothing personal). --reset-full-routes (debug builds only) clears the saved Full routes
+# choice on that launch so every run starts from the default; the relaunch omits it.
+#
+# Prerequisites: an iOS simulator with a Debug install of com.bontecou.isome.
+# Side effects: the app is left seeded with sample data and Full routes turned off.
+version: 1
+requires:
+  platform: ios
+steps:
+  - echo: Fresh launch with sample data; the default is arcs.
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --seed-screenshot-data
+          - --reset-full-routes
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: map.movementChip
+      timeoutMs: 40000
+      bundleId: com.bontecou.isome
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: map.movementChip
+      expectedText: Arc shown
+      timeoutMs: 10000
+      bundleId: com.bontecou.isome
+  - echo: Open the layers sheet and turn Full routes on.
+  - tap: { text: Layers }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: map.fullRoutesToggle
+      timeoutMs: 10000
+      bundleId: com.bontecou.isome
+  - tap: { id: map.fullRoutesToggle }
+  - tap: { text: Done }
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: map.movementChip
+      expectedText: Recorded route shown
+      timeoutMs: 10000
+      bundleId: com.bontecou.isome
+  - echo: Relaunch without the reset flag; the choice is still on.
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --seed-screenshot-data
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: map.movementChip
+      expectedText: Recorded route shown
+      timeoutMs: 40000
+      bundleId: com.bontecou.isome
+  - echo: Turn Full routes off in the layers sheet; the arcs return.
+  - tap: { text: Layers }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: map.fullRoutesToggle
+      timeoutMs: 10000
+      bundleId: com.bontecou.isome
+  - tap: { id: map.fullRoutesToggle }
+  - tap: { text: Done }
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: map.movementChip
+      expectedText: Arc shown
+      timeoutMs: 10000
+      bundleId: com.bontecou.isome
+  - echo: One tap on the chip shows the recorded route, another hides it again.
+  - tap: { id: map.movementChip }
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: map.movementChip
+      expectedText: Recorded route shown
+      timeoutMs: 10000
+      bundleId: com.bontecou.isome
+  - tap: { id: map.movementChip }
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: map.movementChip
+      expectedText: Arc shown
+      timeoutMs: 10000
+      bundleId: com.bontecou.isome
