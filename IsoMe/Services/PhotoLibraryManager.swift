@@ -79,7 +79,10 @@ final class PhotoLibraryManager: NSObject, PHPhotoLibraryChangeObserver {
     private var isObservingChanges = false
 
     var authorizationState: PhotoLibraryAccessState {
-        PhotoLibraryAccessState.from(PHPhotoLibrary.authorizationStatus(for: .readWrite))
+        #if DEBUG
+        if PhotoVisitFixture.isEnabled { return PhotoVisitFixture.deniesAccess ? .denied : .authorized }
+        #endif
+        return PhotoLibraryAccessState.from(PHPhotoLibrary.authorizationStatus(for: .readWrite))
     }
 
     func requestAuthorization() async -> PhotoLibraryAccessState {
@@ -112,6 +115,7 @@ final class PhotoLibraryManager: NSObject, PHPhotoLibraryChangeObserver {
         guard authorizationState.canRead else { return [] }
         startObservingChangesIfNeeded()
         #if DEBUG
+        if PhotoVisitFixture.isEnabled { return PhotoVisitFixture.metadata(in: range) }
         if PhotoSyncFixture.isEnabled { return PhotoSyncFixture.metadata(in: range) }
         #endif
 

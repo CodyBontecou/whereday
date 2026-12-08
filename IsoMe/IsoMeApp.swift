@@ -15,6 +15,7 @@ struct IsoMeApp: App {
     init() {
         #if DEBUG
         PhotoSyncFixture.resetStateIfRequested()
+        PhotoVisitFixture.resetStateIfRequested()
         OnboardingLaunchConfiguration.consumeOverride()
         AppReviewPromptCoordinator.applyDebugSeedIfRequested()
         #endif
@@ -24,6 +25,7 @@ struct IsoMeApp: App {
             DebugSelfie.install()
         }
         DebugScrollDiagnostics.installIfRequested()
+        PhotoVisitFixture.seedIfRequested(in: AppModelStore.shared.mainContext)
         #endif
         let receiver = WatchLocationSyncReceiver()
         if AppModelStore.openFailure == nil {

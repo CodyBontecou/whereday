@@ -44,6 +44,7 @@ struct PhotoVisitSuggestionsView: View {
             .multilineTextAlignment(.center)
             .padding(24)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .accessibilityIdentifier("photo-visit-access-message")
     }
 
     private var list: some View {
@@ -59,6 +60,7 @@ struct PhotoVisitSuggestionsView: View {
                 }
             } header: {
                 Text("Last \(PhotoVisitSuggestionRange.stepDays * (1 + extensions) / 7) weeks")
+                    .accessibilityIdentifier("photo-visit-range")
             } footer: {
                 Text("Built from the time and place of your geotagged photos, on this device. Accepted visits are marked “From photos”.")
             }
@@ -74,8 +76,9 @@ struct PhotoVisitSuggestionsView: View {
 
     private func row(_ suggestion: PhotoVisitSuggestion) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(names[suggestion.id] ?? String(localized: "Photo stop"))
+            Text(displayName(suggestion))
                 .font(.body.weight(.semibold))
+                .accessibilityIdentifier("photo-visit-name-\(displayName(suggestion))")
             Text("\(suggestion.arrivedAt.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day().hour().minute())) – \(suggestion.departedAt.formatted(.dateTime.hour().minute())) · \(suggestion.photoCount) photos")
                 .font(TE.mono(.caption))
                 .foregroundStyle(TE.textMuted)
@@ -83,11 +86,17 @@ struct PhotoVisitSuggestionsView: View {
                 Button("Add to Timeline") { accept(suggestion) }
                     .buttonStyle(.borderedProminent)
                     .tint(TE.inkRust)
+                    .accessibilityIdentifier("photo-visit-add-\(displayName(suggestion))")
                 Button("Dismiss", role: .cancel) { dismissSuggestion(suggestion) }
                     .buttonStyle(.bordered)
+                    .accessibilityIdentifier("photo-visit-dismiss-\(displayName(suggestion))")
             }
         }
         .padding(.vertical, 4)
+    }
+
+    private func displayName(_ suggestion: PhotoVisitSuggestion) -> String {
+        names[suggestion.id] ?? String(localized: "Photo stop")
     }
 
     // MARK: - Loading
@@ -131,7 +140,7 @@ struct PhotoVisitSuggestionsView: View {
 
     private func accept(_ suggestion: PhotoVisitSuggestion) {
         let store = ManualVisitStore(context: modelContext)
-        let name = names[suggestion.id] ?? String(localized: "Photo stop")
+        let name = displayName(suggestion)
         let visit = store.createManualVisit(
             name: name,
             address: nil,

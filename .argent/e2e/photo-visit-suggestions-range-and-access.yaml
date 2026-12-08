@@ -1,0 +1,65 @@
+# "Look further back" in Timeline > "Suggested from photos" extends the range from 12 to 24 weeks
+# and loads older suggestions; with Photos access denied the sheet shows the access message
+# instead of a list (#313).
+#
+# --photo-visit-fixture (Debug builds only): a fresh install that finished onboarding with an
+# empty in-memory store, four saved places, and synthetic geotagged photos at them (Sample Cafe
+# yesterday, Sample Library 3 days ago, Sample Park 9 days ago, Sample Museum 100 days ago).
+# --photo-visit-fixture-denied makes the stand-in report Photos access as denied.
+# --default-tab=3 opens the Timeline over the map.
+#
+# Prerequisites: an iOS pool simulator (English, portrait) with a Debug install of
+# com.bontecou.isome. No Photos permission or system dialog is involved.
+# Side effects: none outside the app; its data lives in memory and is reset on every launch.
+version: 1
+requires:
+  platform: ios
+steps:
+  - echo: Launch the fixture with Photos access granted, straight into the Timeline.
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --photo-visit-fixture
+          - --default-tab=3
+          - -Notelet.LatestSeenAppVersion
+          - "2.0"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - await: { visible: { id: timeline-photo-suggestions } }
+  - await: { idle: true }
+  - tap: { id: timeline-photo-suggestions }
+  - await: { visible: { id: photo-visit-range } }
+  - await: { visible: { id: photo-visit-name-Sample Park } }
+  - assert: { text: { in: { id: photo-visit-range }, contains: 12 weeks } }
+  - assert: { hidden: { id: photo-visit-name-Sample Museum } }
+  - echo: Look further back; the header reads 24 weeks and the 100-day-old Museum appears.
+  - scroll-to: { id: photo-visit-further-back }
+  - tap: { id: photo-visit-further-back }
+  - await: { visible: { id: photo-visit-name-Sample Museum } }
+  - assert: { text: { in: { id: photo-visit-range }, contains: 24 weeks } }
+  - echo: Relaunch with Photos access denied; the sheet shows the access message and no list.
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --photo-visit-fixture
+          - --photo-visit-fixture-denied
+          - --default-tab=3
+          - -Notelet.LatestSeenAppVersion
+          - "2.0"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - await: { visible: { id: timeline-photo-suggestions } }
+  - await: { idle: true }
+  - tap: { id: timeline-photo-suggestions }
+  - await: { visible: { id: photo-visit-access-message } }
+  - assert: { hidden: { id: photo-visit-range } }
+  - assert: { hidden: { id: photo-visit-further-back } }
+  - assert: { hidden: { id: photo-visit-name-Sample Cafe } }

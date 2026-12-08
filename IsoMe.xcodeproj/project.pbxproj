@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0B0A00000000000000000B04 /* PhotoVisitFixture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B0A00000000000000000A04 /* PhotoVisitFixture.swift */; };
 		0B0A00000000000000000B03 /* PhotoVisitSuggestionsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B0A00000000000000000A03 /* PhotoVisitSuggestionsTests.swift */; };
 		0B0A00000000000000000B02 /* PhotoVisitSuggestionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B0A00000000000000000A02 /* PhotoVisitSuggestionsView.swift */; };
 		0B0A00000000000000000B01 /* PhotoVisitSuggestions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B0A00000000000000000A01 /* PhotoVisitSuggestions.swift */; };
@@ -317,6 +318,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		0B0A00000000000000000A04 /* PhotoVisitFixture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoVisitFixture.swift; sourceTree = "<group>"; };
 		0B0A00000000000000000A03 /* PhotoVisitSuggestionsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoVisitSuggestionsTests.swift; sourceTree = "<group>"; };
 		0B0A00000000000000000A02 /* PhotoVisitSuggestionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoVisitSuggestionsView.swift; sourceTree = "<group>"; };
 		0B0A00000000000000000A01 /* PhotoVisitSuggestions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoVisitSuggestions.swift; sourceTree = "<group>"; };
@@ -932,6 +934,7 @@
 			children = (
 				779ADAB4E6F611FD4614C8A9 /* DebugSelfie.swift */,
 				779ADAB4E6F611FD46140001 /* PhotoSyncFixture.swift */,
+				0B0A00000000000000000A04 /* PhotoVisitFixture.swift */,
 			);
 			name = Debug;
 			path = Debug;
@@ -1316,6 +1319,7 @@
 				B4BEE4EDDABA4EBEA161EC3D /* WebhookSettingsView.swift in Sources */,
 				9038E89D0D7D984DC89F365B /* DebugSelfie.swift in Sources */,
 				9038E89D0D7D984DC8930001 /* PhotoSyncFixture.swift in Sources */,
+				0B0A00000000000000000B04 /* PhotoVisitFixture.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
