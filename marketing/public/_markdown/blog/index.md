@@ -121,6 +121,14 @@ Combine CBP records, passports, email and phone history into one checked list of
 
 Guide
 
+### [I-94 Travel History: What It Shows, What It Misses](https://whereday.com/blog/i94-travel-history/)
+
+Where to see it, why a trip can be missing, which CBP office handles which error.
+
+[Read the I-94 travel history guide](https://whereday.com/blog/i94-travel-history/)
+
+Guide
+
 ### [How Long Can a Green Card Holder Stay Outside the US?](https://whereday.com/blog/green-card-time-outside-us/)
 
 The 180-day, 6-month, 1-year and 2-year points, each with its primary source, and how to count your own absences.
