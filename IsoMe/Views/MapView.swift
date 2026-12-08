@@ -78,6 +78,7 @@ struct LocationMapView: View {
     @State private var pendingSessionAutoFocus = false
     @State private var appliedMapFocusRequestID: UUID?
     @State private var activePreset: MapDatePreset? = .today
+    @AppStorage(MapLayerPreferences.fullRoutesKey) private var showFullRoutes = false
     @AppStorage("showOutliers") private var showOutliers = false
     @AppStorage(MapLayerSettings.minimumStayMinutesKey) private var minimumStayMinutes = 0
     @AppStorage("photoPlacesPromptDismissed") private var photoPlacesPromptDismissed = false
@@ -1147,7 +1148,11 @@ struct LocationMapView: View {
                         coloredRoute(legs: legs, day: day, upTo: nil, opacity: 0.35)
                         coloredRoute(legs: legs, day: day, upTo: replayIndex, opacity: 1)
                     } else if showTravelPath && filteredPoints.count >= 2 {
-                        coloredRoute(legs: legs, day: day, upTo: nil, opacity: 1)
+                        if showFullRoutes {
+                            coloredRoute(legs: legs, day: day, upTo: nil, opacity: 1)
+                        } else {
+                            movementArcs(legs: legs, day: day)
+                        }
                     }
                 } else if showTravelPath || isRouteReplayEnabled {
                     rangeRoute(day: day)
@@ -1503,6 +1508,28 @@ struct LocationMapView: View {
         ForEach(pieces) { piece in
             MapPolyline(coordinates: piece.coordinates)
                 .stroke(piece.ink.opacity(opacity), style: Self.pathStroke5)
+        }
+    }
+
+    /// Each movement as one arc from where it began to where it ended; no raw GPS polyline.
+    @MapContentBuilder
+    private func movementArcs(legs: [RouteLeg], day: TraceDay) -> some MapContent {
+        let points = filteredPoints
+        let arcs: [RoutePiece] = legs.compactMap { leg in
+            guard leg.isMove, leg.startIndex < leg.endIndex, leg.endIndex < points.count else { return nil }
+            return RoutePiece(
+                id: "arc-\(leg.startIndex)-\(leg.endIndex)",
+                coordinates: MovementArc.coordinates(from: points[leg.startIndex].coordinate, to: points[leg.endIndex].coordinate),
+                ink: day.ink(forPlace: leg.destinationKey)
+            )
+        }
+        ForEach(arcs) { piece in
+            MapPolyline(coordinates: piece.coordinates)
+                .stroke(TE.surface, style: Self.casingStroke)
+        }
+        ForEach(arcs) { piece in
+            MapPolyline(coordinates: piece.coordinates)
+                .stroke(piece.ink, style: Self.pathStroke5)
         }
     }
 

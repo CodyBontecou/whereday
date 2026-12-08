@@ -665,3 +665,27 @@ final class MapSheetDragTests: XCTestCase {
         XCTAssertLessThan(pulledUp, large + 40)
     }
 }
+
+final class MovementArcTests: XCTestCase {
+    func testArcRunsFromOriginToDestinationAndBends() {
+        let a = CLLocationCoordinate2D(latitude: 40, longitude: -74)
+        let b = CLLocationCoordinate2D(latitude: 41, longitude: -73)
+        let arc = MovementArc.coordinates(from: a, to: b)
+        XCTAssertEqual(arc.count, MovementArc.segments + 1)
+        XCTAssertEqual(arc.first?.latitude, a.latitude)
+        XCTAssertEqual(arc.last?.longitude ?? 0, b.longitude, accuracy: 1e-9)
+        let mid = arc[arc.count / 2]
+        XCTAssertNotEqual(mid.latitude, 40.5, accuracy: 0.01)
+    }
+
+    func testIdenticalEndpointsGiveTwoPoints() {
+        let a = CLLocationCoordinate2D(latitude: 1, longitude: 1)
+        XCTAssertEqual(MovementArc.coordinates(from: a, to: a).count, 2)
+    }
+
+    func testFullRoutesDefaultsOff() {
+        let d = UserDefaults(suiteName: "arc-test")!
+        d.removePersistentDomain(forName: "arc-test")
+        XCTAssertFalse(MapLayerPreferences.value(for: MapLayerPreferences.fullRoutesKey, in: d))
+    }
+}
