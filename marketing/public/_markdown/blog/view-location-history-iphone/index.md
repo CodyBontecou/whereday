@@ -191,9 +191,9 @@ Reviewed November 24, 2026 against the linked Apple iOS 26 guides, Apple’s Loc
 
 ## Read next
 
-- [See and clear Apple Maps history](https://whereday.com/blog/apple-maps-history/)
+- [Does Apple Maps have a timeline?](https://whereday.com/blog/apple-maps-history/)
 
-Recents, Visited Places and Significant Locations compared.
+What Maps keeps.
 
 - [Check what an Apple Watch keeps](https://whereday.com/blog/apple-watch-location-history/)
 
