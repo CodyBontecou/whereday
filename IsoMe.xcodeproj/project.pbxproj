@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0B0A00000000000000000B03 /* PhotoVisitSuggestionsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B0A00000000000000000A03 /* PhotoVisitSuggestionsTests.swift */; };
+		0B0A00000000000000000B02 /* PhotoVisitSuggestionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B0A00000000000000000A02 /* PhotoVisitSuggestionsView.swift */; };
+		0B0A00000000000000000B01 /* PhotoVisitSuggestions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B0A00000000000000000A01 /* PhotoVisitSuggestions.swift */; };
 		C4A9E1000000000000000002 /* Changelog.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4A9E1000000000000000001 /* Changelog.swift */; };
 		C4A9E1000000000000000004 /* CHANGELOG.md in Resources */ = {isa = PBXBuildFile; fileRef = C4A9E1000000000000000003 /* CHANGELOG.md */; };
 		C4A9E1000000000000000006 /* ChangelogParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4A9E1000000000000000005 /* ChangelogParserTests.swift */; };
@@ -314,6 +317,9 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		0B0A00000000000000000A03 /* PhotoVisitSuggestionsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoVisitSuggestionsTests.swift; sourceTree = "<group>"; };
+		0B0A00000000000000000A02 /* PhotoVisitSuggestionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoVisitSuggestionsView.swift; sourceTree = "<group>"; };
+		0B0A00000000000000000A01 /* PhotoVisitSuggestions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoVisitSuggestions.swift; sourceTree = "<group>"; };
 		C4A9E1000000000000000001 /* Changelog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Changelog.swift; sourceTree = "<group>"; };
 		C4A9E1000000000000000003 /* CHANGELOG.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = CHANGELOG.md; sourceTree = "<group>"; };
 		C4A9E1000000000000000005 /* ChangelogParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChangelogParserTests.swift; sourceTree = "<group>"; };
@@ -696,6 +702,7 @@
 				A1000006212F000000000006 /* GeocodingService.swift */,
 				D2A10001212F000000000001 /* PlaceSearchService.swift */,
 				C0DE0102212F000000000102 /* PhotoLibraryManager.swift */,
+				0B0A00000000000000000A01 /* PhotoVisitSuggestions.swift */,
 				A100001B212F00000000001B /* LiveActivityManager.swift */,
 				7A2C2BFF043232B2FF2E0BED /* StoreManager.swift */,
 				CA1029A00000000000000001 /* RetiredAnalyticsCleanup.swift */,
@@ -752,6 +759,7 @@
 				D2A10002212F000000000002 /* PlaceSelectionView.swift */,
 				C0DE0103212F000000000103 /* PhotoMomentViews.swift */,
 				C0DE0002212F000000000002 /* OutingsView.swift */,
+				0B0A00000000000000000A02 /* PhotoVisitSuggestionsView.swift */,
 				A100000C212F00000000000C /* SettingsView.swift */,
 				2BF3AA76C3AB454B8655127B /* ImportPreviewView.swift */,
 				CC1090010000000000000002 /* MyselfClaimView.swift */,
@@ -879,6 +887,7 @@
 				ADC016151E6D0BFAAE919E34 /* MapHomeTests.swift */,
 				0B0A00000000000000000004 /* OnboardingPageOneTests.swift */,
 				0B0A00000000000000000007 /* OnboardingFreeWeekTests.swift */,
+				0B0A00000000000000000A03 /* PhotoVisitSuggestionsTests.swift */,
 				0C0B00000000000000000004 /* RecapReminderTests.swift */,
 				0D1D00000000000000000002 /* DayDistanceTests.swift */,
 				0B0A00000000000000000008 /* StoreKitQASessionTests.swift */,
@@ -1220,6 +1229,7 @@
 				A1000006212F000100000006 /* GeocodingService.swift in Sources */,
 				D2A10001212F000100000001 /* PlaceSearchService.swift in Sources */,
 				C0DE0102212F000100000102 /* PhotoLibraryManager.swift in Sources */,
+				0B0A00000000000000000B01 /* PhotoVisitSuggestions.swift in Sources */,
 				A1000007212F000100000007 /* ExportService.swift in Sources */,
 				E9A100000000000000000002 /* IsoMeExportKitAdapter.swift in Sources */,
 				A1000030212F000100000030 /* ExportOptions.swift in Sources */,
@@ -1248,6 +1258,7 @@
 				D2A10002212F000100000002 /* PlaceSelectionView.swift in Sources */,
 				C0DE0103212F000100000103 /* PhotoMomentViews.swift in Sources */,
 				C0DE0002212F000100000002 /* OutingsView.swift in Sources */,
+				0B0A00000000000000000B02 /* PhotoVisitSuggestionsView.swift in Sources */,
 				A100000C212F00010000000C /* SettingsView.swift in Sources */,
 				2CC3A28B9A3146D59DF28C11 /* ImportPreviewView.swift in Sources */,
 				CC1090010000000000000001 /* MyselfClaimView.swift in Sources */,
@@ -1369,6 +1380,7 @@
 				AE16151E6D0BFAAE919E3458 /* MapHomeTests.swift in Sources */,
 				0B0A00000000000000000104 /* OnboardingPageOneTests.swift in Sources */,
 				0B0A00000000000000000107 /* OnboardingFreeWeekTests.swift in Sources */,
+				0B0A00000000000000000B03 /* PhotoVisitSuggestionsTests.swift in Sources */,
 				0C0B00000000000000000104 /* RecapReminderTests.swift in Sources */,
 				0D1D00000000000000000102 /* DayDistanceTests.swift in Sources */,
 				0B0A00000000000000000108 /* StoreKitQASessionTests.swift in Sources */,

@@ -727,7 +727,7 @@ struct OnboardingView: View {
         let found = PhotoDayHistogram.daysFound(in: counts)
         return VStack(alignment: .leading, spacing: 16) {
             titleBlock("DON’T START ON A BLANK PAGE", "Fill earlier pages.")
-            Text("Your photos already know where you’ve been. Whereday pins them to days and places. They never leave your library.")
+            Text("Your photos already know where you’ve been. Whereday pins them to days and places, and suggests visits you can add to your Timeline. It all stays on this device.")
                 .font(.subheadline)
                 .foregroundStyle(TE.textMuted)
                 .fixedSize(horizontal: false, vertical: true)

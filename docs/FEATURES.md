@@ -103,6 +103,10 @@ The feature-by-feature free/paid labels below are the August 2026 baseline. They
 - Fetches image assets by capture-date range; resolves coordinates by priority: photo GPS → nearest route point (±15 min) → containing visit (±15 min grace); skipped if none. Stored as `PhotoMoment` (asset local ID, coordinate source, lastSyncedAt). Missing assets cleaned up (full-access only).
 - Auto-sync opt-in (`automaticPhotoSyncEnabled`, **default off**), 10-min cooldown, re-syncs on library-change notification and app foreground.
 
+**PHT-3 Suggested visits from photos** — free to browse · iOS · permission: Photos (read/limited)
+- Timeline → "Suggested from photos" clusters geotagged photos (photo GPS only; within 150 m of the cluster centre, gaps >2 h split it, ≥2 photos spanning ≥5 min) into suggested visits: arrival = first photo, departure = last photo + 5 min. Covers the last 12 weeks (the onboarding heatmap window); "Look further back" adds 12 weeks at a time.
+- Named from saved places, else reverse geocoding. Suggestions are computed on device, never stored until accepted, and never mixed into recorded visits. Accepting saves a visit with `source: photos` (kept by export/backup/import); suggestions overlapping any recorded or imported visit are hidden, and re-checked on accept. Dismissals are kept on device (`dismissedPhotoVisitSuggestions`). (`PhotoVisitClusterer`)
+
 **PHT-2 Photo UI** — free · iOS
 - Map photo markers (opt-in `showPhotoMarkers`, default off; thumbnails toggleable), 35 m clustering with stacked previews and "99+" badges; outing detail photo strips; quick-view sheets; full-screen pager with swipe.
 

@@ -289,12 +289,15 @@ enum VisitSource: String, Codable, CaseIterable {
     case automatic
     case manual
     case imported
+    /// Created from geotagged photos the person accepted from the suggestions sheet.
+    case photos
 
     var displayName: String {
         switch self {
         case .automatic: return String(localized: "Automatic")
         case .manual: return String(localized: "Manual")
         case .imported: return String(localized: "Imported")
+        case .photos: return String(localized: "From photos")
         }
     }
 }
