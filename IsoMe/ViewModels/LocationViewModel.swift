@@ -693,9 +693,21 @@ final class LocationViewModel {
         }
     }
 
-    private func automaticPhotoSyncRange(referenceDate: Date = Date()) -> ClosedRange<Date> {
+    /// Earliest day automatic photo sync always covers: the window the onboarding
+    /// heatmap shows, so new users with no recorded history still get those photos.
+    static func photoSyncHistoryFloor(referenceDate: Date, calendar: Calendar = .current) -> Date {
+        let today = calendar.startOfDay(for: referenceDate)
+        return calendar.date(byAdding: .day, value: -(PhotoDayHistogram.dayCount - 1), to: today) ?? today
+    }
+
+    func automaticPhotoSyncRange(referenceDate: Date = Date()) -> ClosedRange<Date> {
         let calendar = Calendar.current
-        var dates: [Date] = [mapDateRange.lowerBound, mapDateRange.upperBound, referenceDate]
+        var dates: [Date] = [
+            mapDateRange.lowerBound,
+            mapDateRange.upperBound,
+            referenceDate,
+            Self.photoSyncHistoryFloor(referenceDate: referenceDate, calendar: calendar)
+        ]
 
         for visit in allVisits {
             dates.append(visit.arrivedAt)

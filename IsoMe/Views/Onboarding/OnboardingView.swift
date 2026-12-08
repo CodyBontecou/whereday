@@ -1228,6 +1228,12 @@ struct OnboardingView: View {
 /// Reads only creation dates and whether a photo has a location; never uploads anything.
 enum OnboardingPhotoDays {
     static func counts(today: Date, calendar: Calendar = .current) -> [Int] {
+        #if DEBUG
+        if PhotoSyncFixture.isEnabled {
+            return PhotoDayHistogram.counts(for: PhotoSyncFixture.metadata(today: today, calendar: calendar).map(\.takenAt),
+                                            today: today, calendar: calendar)
+        }
+        #endif
         let options = PHFetchOptions()
         options.predicate = NSPredicate(
             format: "creationDate >= %@",
