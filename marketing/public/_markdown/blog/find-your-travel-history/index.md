@@ -33,7 +33,7 @@ The I-94 website is run by U.S. Customs and Border Protection (CBP): [i94.cbp.dh
 
 To look for it, open the I-94 site and choose View Travel History. Follow the prompts on the official site, which may change; this guide does not reproduce its screens or fields. USA.gov also has a page on the [Form I-94 arrival-departure record](https://www.usa.gov/).
 
-What it leaves out. DHS’s privacy impact assessment for I-94 automation says the record covers only trips where an I-94 was issued, and that departures appear only when they were confirmed ([DHS privacy impact assessment](https://dhs.gov/sites/default/files/publications/privacy-pia-cbp016-i94automation-september2017.pdf)). A missing trip or a missing departure on the page does not by itself mean it did not happen. Official sources describe this tool in terms of non-immigrant visitors; check the I-94 site itself to see whether it applies to you.
+What it leaves out. DHS’s privacy impact assessment for I-94 automation says the record covers only trips where an I-94 was issued, and that departures appear only when they were confirmed ([DHS privacy impact assessment](https://dhs.gov/sites/default/files/publications/privacy-pia-cbp016-i94automation-september2017.pdf)). A missing trip or a missing departure on the page does not by itself mean it did not happen. More on reading and fixing it: [I-94 travel history guide](https://whereday.com/blog/i94-travel-history/). Official sources describe this tool in terms of non-immigrant visitors; check the I-94 site itself to see whether it applies to you.
 
 ## 2. Request your records from CBP (FOIA)
 
@@ -104,6 +104,10 @@ Want to keep a journal of future trips? See [travel journal apps for iPhone comp
 [Download free for iPhone](https://apps.apple.com/app/id6761960794)
 
 ## Read next
+
+- [Read your I-94 history](https://whereday.com/blog/i94-travel-history/)
+
+What the CBP list shows, what it misses and how to fix gaps.
 
 - [Counting for US citizenship?](https://whereday.com/tools/naturalization-physical-presence-calculator/)
 
