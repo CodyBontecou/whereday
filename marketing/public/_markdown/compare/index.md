@@ -33,6 +33,12 @@ Polarsteps, FindPenguins, Journi, Day One, Apple Journal and Whereday, compared 
 
 [Compare travel journal apps](https://whereday.com/compare/travel-journal-apps-iphone/)
 
+## [Polarsteps alternatives for iPhone](https://whereday.com/compare/polarsteps-alternatives/)
+
+FindPenguins, Journi, Day One, Apple Journal, Visited, Wanderlog and Whereday, sorted by why you are leaving Polarsteps: privacy, file export, writing, a country map or planning.
+
+[Compare Polarsteps alternatives](https://whereday.com/compare/polarsteps-alternatives/)
+
 ## [Whereday and Google Timeline](https://whereday.com/compare/google-maps-timeline/)
 
 A comparison of recording controls, device storage, backup, export formats, and payment. Learn where each fits and why your existing Google archive needs to be kept separately.

@@ -14,7 +14,7 @@ By [Cody Bontecou](https://isolated.tech), Whereday’s developer · Reviewed No
 
 Disclosure: Whereday publishes this page and is one of the apps compared. Every app is judged on the same four questions, and each claim about another product links to that vendor’s own page, help article or App Store listing, checked on November 24, 2026.
 
-If you want a social, shareable trip blog with photos and a printed book, look at the Polarsteps, FindPenguins and Journi group. If you want to write, with location as context, look at Day One or Apple Journal. If you want an automatic, private record of every place and route that you can export, look at Whereday. Many people use one app from each group; see [how to combine them](https://whereday.com/compare/travel-journal-apps-iphone/#combine).
+If you want a social, shareable trip blog with photos and a printed book, look at the Polarsteps, FindPenguins and Journi group. If you want to write, with location as context, look at Day One or Apple Journal. If you want an automatic, private record of every place and route that you can export, look at Whereday. Many people use one app from each group; see [how to combine them](https://whereday.com/compare/travel-journal-apps-iphone/#combine). Leaving Polarsteps? See [Polarsteps alternatives](https://whereday.com/compare/polarsteps-alternatives/).
 
 In this post
 - [The four questions](https://whereday.com/compare/travel-journal-apps-iphone/#criteria)
@@ -55,7 +55,7 @@ Checked November 24, 2026. Apps change; confirm on the linked page before you re
 
 Does well: the [App Store listing](https://apps.apple.com/us/app/polarsteps/id947925763) promises “Automatic route tracking” on a world map, trip updates friends and family can follow, and a printed Travel Book of your route and memories. Privacy controls let you decide who sees a trip: “everyone, followers only, or you only”. The [help centre](https://support.polarsteps.com/hc/en-us/articles/24266264821138-How-can-I-export-a-copy-of-my-data) describes a “Download my data” request in your account settings.
 
-Doesn’t do (per its help centre): Polarsteps says you cannot export a trip to a PDF file right now ([help](https://support.polarsteps.com/hc/en-us/articles/24268063526802-Can-I-export-my-trip-into-a-PDF-file)) and cannot import a GPX file ([help](https://support.polarsteps.com/hc/en-us/articles/24267546737426-Can-I-import-a-GPX-or-other-location-file-into-Polarsteps)). We found no GPX export statement.
+Doesn’t do (per its help centre): Polarsteps says you cannot export a trip to a PDF file right now ([help](https://support.polarsteps.com/hc/en-us/articles/24268063526802-Can-I-export-my-trip-into-a-PDF-file)) and cannot import a GPX file ([help](https://support.polarsteps.com/hc/en-us/articles/24267546737426-Can-I-import-a-GPX-or-other-location-file-into-Polarsteps)). We found no GPX export statement. Leaving Polarsteps? See [Polarsteps alternatives](https://whereday.com/compare/polarsteps-alternatives/), sorted by why you’re leaving.
 
 Sources: [App Store listing](https://apps.apple.com/us/app/polarsteps/id947925763), [export a copy of my data](https://support.polarsteps.com/hc/en-us/articles/24266264821138-How-can-I-export-a-copy-of-my-data), [PDF export](https://support.polarsteps.com/hc/en-us/articles/24268063526802-Can-I-export-my-trip-into-a-PDF-file).
 
@@ -142,6 +142,10 @@ Record every place and route automatically, keep it on your iPhone, and export i
 Access rules for new and existing users are on the [homepage](https://whereday.com/#export-access).
 
 ## Read next
+
+- [Leaving Polarsteps?](https://whereday.com/compare/polarsteps-alternatives/)
+
+See alternatives sorted by why you are leaving.
 
 - [Turn your visits into journal notes](https://whereday.com/blog/iphone-location-journal-obsidian/)
 

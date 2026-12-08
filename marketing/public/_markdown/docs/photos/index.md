@@ -41,7 +41,7 @@ Photo files never leave your Photos library. Whereday stores only each photo's l
 ## Controls
 
 - Automatic syncing (off by default) re-scans your library in the background, at most every 10 minutes, and re-syncs whenever your library changes.
-- Map markers (off by default) — enable with Photos in the map's Layers sheet or in Settings; nearby photos group into stacked clusters with a count badge.
+- Map markers (off by default) — enable with Photos in the map's Layers sheet or in Settings → Photos (Show photos on the map); nearby photos group into stacked clusters with a count badge.
 - Images, Pins, or Dots — the Photos row in Layers chooses thumbnails, plain pins, or small dots for the markers.
 - Tap any marker for a quick view, or open it full-screen to swipe through the day's photos.
 
