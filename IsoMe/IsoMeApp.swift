@@ -14,6 +14,7 @@ struct IsoMeApp: App {
 
     init() {
         #if DEBUG
+        PhotoSyncFixture.resetStateIfRequested()
         OnboardingLaunchConfiguration.consumeOverride()
         AppReviewPromptCoordinator.applyDebugSeedIfRequested()
         #endif
