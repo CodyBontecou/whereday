@@ -15,6 +15,12 @@ Apple’s built-in features, Whereday, Arc Timeline 4, Google Maps Timeline, sel
 
 [Compare location history apps](https://whereday.com/compare/location-history-apps-iphone/)
 
+## [Google Maps Timeline alternatives for iPhone](https://whereday.com/compare/google-timeline-alternatives-iphone/)
+
+Whereday, Arc Timeline 4, Dawarich and newer iPhone diary apps, compared on which Google export each can read, visits and routes, day view and storage.
+
+[Compare Timeline alternatives](https://whereday.com/compare/google-timeline-alternatives-iphone/)
+
 ## [Apps that track days in each country](https://whereday.com/compare/days-in-country-tracker-apps/)
 
 Whereday, Country Days Tracker apps, TaxBird, Domicile365, Monaeo, Flamingo and TrackingDays, compared by job: travel and visa counts, US state residency, team compliance, and exportable dates.
@@ -26,6 +32,12 @@ Whereday, Country Days Tracker apps, TaxBird, Domicile365, Monaeo, Flamingo and 
 Polarsteps, FindPenguins, Journi, Day One, Apple Journal and Whereday, compared on automatic recording, where the journal lives, export formats and price.
 
 [Compare travel journal apps](https://whereday.com/compare/travel-journal-apps-iphone/)
+
+## [Polarsteps alternatives for iPhone](https://whereday.com/compare/polarsteps-alternatives/)
+
+FindPenguins, Journi, Day One, Apple Journal, Visited, Wanderlog and Whereday, sorted by why you are leaving Polarsteps: privacy, file export, writing, a country map or planning.
+
+[Compare Polarsteps alternatives](https://whereday.com/compare/polarsteps-alternatives/)
 
 ## [Whereday and Google Timeline](https://whereday.com/compare/google-maps-timeline/)
 

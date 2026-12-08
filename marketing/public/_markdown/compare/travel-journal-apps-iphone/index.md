@@ -14,7 +14,7 @@ By [Cody Bontecou](https://isolated.tech), Whereday’s developer · Reviewed No
 
 Disclosure: Whereday publishes this page and is one of the apps compared. Every app is judged on the same four questions, and each claim about another product links to that vendor’s own page, help article or App Store listing, checked on November 24, 2026.
 
-If you want a social, shareable trip blog with photos and a printed book, look at the Polarsteps, FindPenguins and Journi group. If you want to write, with location as context, look at Day One or Apple Journal. If you want an automatic, private record of every place and route that you can export, look at Whereday. Many people use one app from each group; see [how to combine them](https://whereday.com/compare/travel-journal-apps-iphone/#combine).
+If you want a social, shareable trip blog with photos and a printed book, look at the Polarsteps, FindPenguins and Journi group. If you want to write, with location as context, look at Day One or Apple Journal. If you want an automatic, private record of every place and route that you can export, look at Whereday. Many people use one app from each group; see [how to combine them](https://whereday.com/compare/travel-journal-apps-iphone/#combine). Leaving Polarsteps? See [Polarsteps alternatives](https://whereday.com/compare/polarsteps-alternatives/).
 
 In this post
 - [The four questions](https://whereday.com/compare/travel-journal-apps-iphone/#criteria)
@@ -47,7 +47,7 @@ Travel journal apps for iPhone, compared on the same four questions (sources che
 | Journi | Groups photos by time and location data. Automatic route tracking: not stated by the vendor. ([listing](https://apps.apple.com/us/app/journi-blog-travel-tracker/id884030844)) | Each journal can be Just for you, Secret, Only on request or Public; use offline; account: not stated by the vendor ([listing](https://apps.apple.com/us/app/journi-blog-travel-tracker/id884030844)) | Back-up to Dropbox and Google Drive; save photos in full size; photo book order ([listing](https://apps.apple.com/us/app/journi-blog-travel-tracker/id884030844)) | Free app with Journi Premium Membership as an in-app purchase ([listing](https://apps.apple.com/us/app/journi-blog-travel-tracker/id884030844))
 | Day One | You write entries; time, date, weather and step count are added to every entry ([features](https://dayoneapp.com/features/)) | “End-to-end encryption” ([features](https://dayoneapp.com/features/)); free plan is 1 device, paid plans unlimited devices ([pricing](https://dayoneapp.com/pricing/)) | PDF and CSV/JSON on every plan, including free ([pricing](https://dayoneapp.com/pricing/)); “pdf, plain text, etc.” ([listing](https://apps.apple.com/us/app/day-one-journal-private-diary/id1044867788)) | Free, Silver $49.99 and Gold $74.99 per year ([pricing](https://dayoneapp.com/pricing/))
 | Apple Journal | You write entries; Journaling Suggestions group outings, photos and workouts ([Apple](https://support.apple.com/guide/iphone/write-in-your-journal-iph9824e83ce/ios)) | Lock with Face ID, Touch ID or passcode; optional iCloud sync; optional encrypted local backup ([Apple](https://support.apple.com/guide/iphone/protect-your-journal-entries-iph9c59b1557/ios)) | Print, or export entries as PDF ([Apple](https://support.apple.com/guide/iphone/print-and-export-entries-iph4cad323fe/ios)) | Not stated by the vendor on the pages checked
-| Whereday (publisher of this page) | Automatic visit detection and continuous GPS route tracking; Apple Watch app; manual visits and notes ([docs](https://whereday.com/docs/tracking/), [Watch docs](https://whereday.com/docs/apple-watch/)) | Working history on your iPhone; no Whereday account ([docs](https://whereday.com/docs/privacy-data/)) | JSON, CSV, Markdown and GPX, among others ([docs](https://whereday.com/docs/export-import/)) | Free to download; [App Store listing](https://apps.apple.com/app/id6761960794). Access rules: see [below](https://whereday.com/compare/travel-journal-apps-iphone/#whereday).
+| Whereday (formerly iso.me; publisher of this page) | Automatic visit detection and continuous GPS route tracking; Apple Watch app; manual visits and notes ([docs](https://whereday.com/docs/tracking/), [Watch docs](https://whereday.com/docs/apple-watch/)) | Working history on your iPhone; no Whereday account ([docs](https://whereday.com/docs/privacy-data/)) | JSON, CSV, Markdown and GPX, among others ([docs](https://whereday.com/docs/export-import/)) | Free to download; [App Store listing](https://apps.apple.com/app/id6761960794). Access rules: see [below](https://whereday.com/compare/travel-journal-apps-iphone/#whereday).
 
 Checked November 24, 2026. Apps change; confirm on the linked page before you rely on a cell.
 
@@ -55,7 +55,7 @@ Checked November 24, 2026. Apps change; confirm on the linked page before you re
 
 Does well: the [App Store listing](https://apps.apple.com/us/app/polarsteps/id947925763) promises “Automatic route tracking” on a world map, trip updates friends and family can follow, and a printed Travel Book of your route and memories. Privacy controls let you decide who sees a trip: “everyone, followers only, or you only”. The [help centre](https://support.polarsteps.com/hc/en-us/articles/24266264821138-How-can-I-export-a-copy-of-my-data) describes a “Download my data” request in your account settings.
 
-Doesn’t do (per its help centre): Polarsteps says you cannot export a trip to a PDF file right now ([help](https://support.polarsteps.com/hc/en-us/articles/24268063526802-Can-I-export-my-trip-into-a-PDF-file)) and cannot import a GPX file ([help](https://support.polarsteps.com/hc/en-us/articles/24267546737426-Can-I-import-a-GPX-or-other-location-file-into-Polarsteps)). We found no GPX export statement.
+Doesn’t do (per its help centre): Polarsteps says you cannot export a trip to a PDF file right now ([help](https://support.polarsteps.com/hc/en-us/articles/24268063526802-Can-I-export-my-trip-into-a-PDF-file)) and cannot import a GPX file ([help](https://support.polarsteps.com/hc/en-us/articles/24267546737426-Can-I-import-a-GPX-or-other-location-file-into-Polarsteps)). We found no GPX export statement. Leaving Polarsteps? See [Polarsteps alternatives](https://whereday.com/compare/polarsteps-alternatives/), sorted by why you’re leaving.
 
 Sources: [App Store listing](https://apps.apple.com/us/app/polarsteps/id947925763), [export a copy of my data](https://support.polarsteps.com/hc/en-us/articles/24266264821138-How-can-I-export-a-copy-of-my-data), [PDF export](https://support.polarsteps.com/hc/en-us/articles/24268063526802-Can-I-export-my-trip-into-a-PDF-file).
 
@@ -142,6 +142,10 @@ Record every place and route automatically, keep it on your iPhone, and export i
 Access rules for new and existing users are on the [homepage](https://whereday.com/#export-access).
 
 ## Read next
+
+- [Leaving Polarsteps?](https://whereday.com/compare/polarsteps-alternatives/)
+
+See alternatives sorted by why you are leaving.
 
 - [Turn your visits into journal notes](https://whereday.com/blog/iphone-location-journal-obsidian/)
 
