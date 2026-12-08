@@ -1172,8 +1172,6 @@ struct OnboardingView: View {
     }
 }
 
-// MARK: - Services
-
 // MARK: - Small views
 
 /// A still map of the first fix with a pulsing pin.
