@@ -160,14 +160,14 @@ steps:
       selector:
         text: Save “Home”
   - echo: "Stamp: tap Save “Home” at (0.5, 0.912) (creates a SavedPlace at the
-      simulated fix); expect the backfill heatmap."
+      simulated fix); expect the backfill page."
   - tool: gesture-tap
     args: { x: 0.5, y: 0.912 }
   - tool: await-ui-element
     args:
       condition: visible
       selector:
-        identifier: onboarding-heatmap
+        identifier: onboarding-photos-toggle
   - await: { idle: true }
   - echo: "Backfill: leave photos off and tap Skip — start fresh at (0.5, 0.917);
       expect the glance screen titled Leaving Home."

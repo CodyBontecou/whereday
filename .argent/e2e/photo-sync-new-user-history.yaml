@@ -1,7 +1,7 @@
 # A new user who turns on "Match photos to places" in onboarding gets the last weeks of
 # geotagged photos on the map, with no recorded history (#311). Before the fix the automatic
-# photo sync covered only today for a fresh install, so the 12 weeks the onboarding heatmap
-# shows were never imported and the map showed no pins.
+# photo sync covered only today for a fresh install, so the 12 weeks of photos
+# were never imported and the map showed no pins.
 #
 # --photo-sync-fixture makes every launch behave like a fresh install (empty in-memory store,
 # cleared preferences) and replaces the Photos library reads with five synthetic geotagged
@@ -128,22 +128,14 @@ steps:
       bundleId: com.bontecou.isome
   - tool: await-ui-element
     args:
-      condition: text
+      condition: visible
       selector:
-        identifier: onboarding-heatmap
-      expectedText: Only today is marked
+        identifier: onboarding-photos-toggle
       timeoutMs: 10000
       bundleId: com.bontecou.isome
-  - echo: "Backfill (onboarding-photos-toggle 'Match photos to places'): turn it on; expect the heatmap to count the five fixture days."
+  - echo: "Backfill (onboarding-photos-toggle 'Match photos to places'): turn it on (the page no longer shows a day count)."
   - tap: { x: 0.5, y: 0.67 }
-  - tool: await-ui-element
-    args:
-      condition: text
-      selector:
-        identifier: onboarding-heatmap
-      expectedText: 5 days with geotagged photos
-      timeoutMs: 20000
-      bundleId: com.bontecou.isome
+  - await: { idle: true }
   - echo: "Backfill (onboarding-next 'Continue'): tap; expect the Lock Screen page."
   - tap: { x: 0.5, y: 0.857 }
   - tool: await-ui-element
