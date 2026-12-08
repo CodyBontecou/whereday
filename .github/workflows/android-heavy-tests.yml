@@ -66,7 +66,7 @@ jobs:
             ./gradlew :app:connectedMapQaAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.bontecou.whereday.RoadAttributionRenderingTest,com.bontecou.whereday.GeoapifyRoutingConfigurationTest,com.bontecou.whereday.PhotoDotRenderingTest,com.bontecou.whereday.SoftwareNoticesTest,com.bontecou.whereday.SoftwareNoticesNavigationTest,com.bontecou.whereday.RoadConsentScreenTest,com.bontecou.whereday.RoadDisplayProducerTest,com.bontecou.whereday.RoadMapRenderingTest,com.bontecou.whereday.NativeMapInputReadinessTest,com.bontecou.whereday.PhotoMapRenderingTest,com.bontecou.whereday.PhotoStripInteractionTest,com.bontecou.whereday.PhotoPagingInteractionTest,com.bontecou.whereday.PhotoViewerRestorationTest,com.bontecou.whereday.PhotoRemovalReviewTest,com.bontecou.whereday.PhotoDirectoryRestorationTest,com.bontecou.whereday.PhotoPlaceBrowserTest,com.bontecou.whereday.PhotoMapLayerBrowserTest,com.bontecou.whereday.PhotoPickerContractTest,com.bontecou.whereday.WebhookGraphIntegrationTest,com.bontecou.whereday.WebhookScreenTest,com.bontecou.whereday.WebhookNavigationIntegrationTest,com.bontecou.whereday.EditorBackGuardTest,com.bontecou.whereday.VisitEditorRestorationTest,com.bontecou.whereday.VisitLocalizationTest,com.bontecou.whereday.VisitTimestampControlTest,com.bontecou.whereday.VisitTimestampEditorIntegrationTest,com.bontecou.whereday.VisitTimestampDensityTest,com.bontecou.whereday.SavedPlacesLocalizationTest,com.bontecou.whereday.SavedPlaceActionLifecycleTest,com.bontecou.whereday.PlaceSearchDialogTest,com.bontecou.whereday.PlaceLocationPickerTest,com.bontecou.whereday.CountryStayEditorTest,com.bontecou.whereday.CountryDaysFlowTest,com.bontecou.whereday.ExportDeliveryFlowTest,com.bontecou.whereday.ExportOptionsFlowTest,com.bontecou.whereday.ExportDateOwnershipTest,com.bontecou.whereday.WebhookLocalizationTest,com.bontecou.whereday.AutomaticExportLocalizationTest,com.bontecou.whereday.SettingsLocalizationTest,com.bontecou.whereday.JournalClearBarrierTest,com.bontecou.whereday.GeographicLicensesTest,com.bontecou.whereday.AutomationLocalizationTest,com.bontecou.whereday.SettingsGraphIntegrationTest,com.bontecou.whereday.VisitReviewLifecycleTest,com.bontecou.whereday.VisitOverlapFlowTest,com.bontecou.whereday.CalendarEventFlowTest,com.bontecou.whereday.VisitLinkFlowTest,com.bontecou.whereday.TimelineLocalizationTest,com.bontecou.whereday.OutingLocalizationTest,com.bontecou.whereday.ReplayLocalizationTest,com.bontecou.whereday.PhotoLocalizationTest,com.bontecou.whereday.PhotoPlaceLocalizationTest,com.bontecou.whereday.CurrentSavedPlaceSuggestionTest,com.bontecou.whereday.CurrentBusinessSuggestionTest,com.bontecou.whereday.NearbyPlacesDialogTest,com.bontecou.whereday.NearbyVisitSelectionTest,com.bontecou.whereday.AutomationClearIntegrationTest,com.bontecou.whereday.AutomationScreenTest,com.bontecou.whereday.AutomationTransportTest,com.bontecou.whereday.LauncherShortcutsTest,com.bontecou.whereday.LauncherConfirmationTest,com.bontecou.whereday.LauncherLocalizationTest,com.bontecou.whereday.LauncherLifecycleTest,com.bontecou.whereday.OnboardingReadyTest,com.bontecou.whereday.LaunchLocalizationTest,com.bontecou.whereday.RecordingFeedbackTest,com.bontecou.whereday.RecordingAccessTest,com.bontecou.whereday.RecordingAccessIntegrationTest,com.bontecou.whereday.MapLocalizationTest,com.bontecou.whereday.CustomDateRangeTest,com.bontecou.whereday.MapDateRangeControlTest,com.bontecou.whereday.JournalMapCustomDateTest,com.bontecou.whereday.JournalMapRangeTest,com.bontecou.whereday.ExportFiltersTest,com.bontecou.whereday.HistoryImportScreenTest,com.bontecou.whereday.JournalVisitInspectionTest,com.bontecou.whereday.VisitMapFocusTest,com.bontecou.whereday.MapPointInspectionFlowTest,com.bontecou.whereday.MapPointMarkerLoadTest,com.bontecou.whereday.MapPointOutlierSourceTest,com.bontecou.whereday.MapPointSamplingFlowTest,com.bontecou.whereday.MapPointCallerUnitsTest,com.bontecou.whereday.JournalWorkspaceFrameTest,com.bontecou.whereday.JournalWorkspaceShellTest,com.bontecou.whereday.InlineVisitInspectorTest,com.bontecou.whereday.WorkspaceDialogTest,com.bontecou.whereday.WorkspaceCallerDialogTest,com.bontecou.whereday.MapFollowTest,com.bontecou.whereday.ActiveRecordingMapRenderingTest,com.bontecou.whereday.SupportScreenTest,com.bontecou.whereday.SupportNavigationTest,com.bontecou.whereday.UsageAnalyticsScreenTest,com.bontecou.whereday.UsageAnalyticsNavigationTest,com.bontecou.whereday.UsageAnalyticsConsentIntegrationTest -Pandroid.testInstrumentationRunnerArguments.numShards=3 -Pandroid.testInstrumentationRunnerArguments.shardIndex=${{ matrix.shard }} -Pandroid.testInstrumentationRunnerArguments.timeout_msec=600000 || bash scripts/rerun_failed_ui_classes.sh
             mkdir -p build/reports/app-qa-snapshots
             cp -R app/build/outputs/androidTest-results/connected/mapQa build/reports/app-qa-snapshots/default
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: android-ui-reports-${{ matrix.shard }}
@@ -112,7 +112,7 @@ jobs:
             # A system app's 'isn't responding' dialog on the fresh hosted emulator takes window focus from every test.
             bash scripts/quiet_test_emulator.sh
             bash scripts/run_heavy_system_suites.sh
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: android-system-reports
@@ -161,7 +161,7 @@ jobs:
             # A system app's 'isn't responding' dialog on the fresh hosted emulator takes window focus from every test.
             bash scripts/quiet_test_emulator.sh
             ./gradlew :platform:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.bontecou.whereday.platform.DiskHistoryImportScaleTest --no-daemon
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: android-import-scale-reports
@@ -202,7 +202,7 @@ jobs:
           script: |
             bash scripts/quiet_test_emulator.sh
             ./gradlew :data:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.bontecou.whereday.data.PointMarkerScalingTest --max-workers=1 --no-daemon
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: android-map-point-scale-reports
@@ -244,7 +244,7 @@ jobs:
           script: |
             ./gradlew :app:assembleMapQa :app:assembleMapQaAndroidTest --no-daemon
             ci_location_serial=$(adb get-serialno); ci_location_avd=$(adb -s "$ci_location_serial" emu avd name | sed -n '1p' | tr -d '\r'); for mode in route visits both; do for termination in kill force-stop reboot; do bash scripts/quiet_test_emulator.sh; python3 scripts/verify_location_process_recovery.py --adb "$(command -v adb)" --aapt2 "$ANDROID_HOME/build-tools/35.0.0/aapt2" --serial "$ci_location_serial" --avd "$ci_location_avd" --apk app/build/outputs/apk/mapQa/app-mapQa.apk --test-apk app/build/outputs/apk/androidTest/mapQa/app-mapQa-androidTest.apk --mode "$mode" --termination "$termination" --output "build/reports/location-recovery/$mode-$termination" || exit; done; done
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: android-location-process-recovery
