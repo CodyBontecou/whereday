@@ -4,17 +4,44 @@
 # the old "LAST 12 WEEKS" heatmap and "days found" caption are gone, and that at the largest
 # accessibility text size the title and body show and the page scrolls to the toggle and the
 # import link (the Continue and Skip controls are pinned below the scrolling page).
-# Prerequisites: a Debug install on an iOS pool simulator (iPhone 18 Pro, portrait,
-# English) where the notification permission alert has already been answered (the first
-# launch on a never-asked simulator shows it over the page and this test then fails at its
-# first check; answer it once and re-run).
+# Prerequisites: a Debug install on an iOS pool simulator (iPhone 18 Pro, portrait, English).
+# Works whether or not the one-time notification permission alert has been answered: the first
+# launch lands on the cover, where a tap at the alert's Allow button is a tap on empty space
+# when no alert is up.
 # No Photos access is needed: the page is only looked at, the toggle is never tapped.
-# Side effects: none beyond launching with onboarding reset (-hasCompletedOnboarding NO) and
-# jumping to the backfill page (--onboarding-page=6); no data is read or written.
+# Side effects: notification permission may end up allowed; launches with onboarding reset
+# (-hasCompletedOnboarding NO) and jumps to the backfill page (--onboarding-page=6); no data is
+# read or written.
 version: 1
 requires:
   platform: ios
 steps:
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - -hasCompletedOnboarding
+          - NO
+          - --onboarding-page=0
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+          - -webhook.enabled
+          - NO
+  - await: { idle: true }
+  - await: { idle: true }
+  - echo: "Cover: if the notification alert is up, tap Allow at (0.684, 0.592) (SpringBoard, 402x874 pt
+      iPhone 18 Pro); with no alert that point is empty space on the cover. Expect the cover."
+  - tool: gesture-tap
+    args: { x: 0.684, y: 0.592 }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: onboarding-step-0
+      timeoutMs: 20000
   - launch:
       native: com.bontecou.isome
       ios:
