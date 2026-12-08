@@ -18,6 +18,8 @@ jobs:
   track-review-state:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    # Reads the App Store Connect API key from this environment (repository_dispatch runs on main).
+    environment: app-store
     env:
       ASCV_ID: ${{ github.event.client_payload.appStoreVersionId }}
       REVIEW_STATE: ${{ github.event.client_payload.state }}

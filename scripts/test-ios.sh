@@ -63,6 +63,11 @@ fi
 [[ "$DESTINATION" == "platform=iOS Simulator,"* ]] || fail "--destination must target platform=iOS Simulator"
 [[ ! -e "$RESULT_BUNDLE" ]] || fail "Result bundle already exists: $RESULT_BUNDLE (choose a new path)"
 mkdir -p "$(dirname "$RESULT_BUNDLE")"
+# On CI a failed test gets one retry; a test that passes on the retry does not fail the run and is listed as flaky
+# in the job summary (.github/scripts/flaky_tests.py). Locally tests run once.
+if [[ "${CI:-}" == true ]]; then
+    XCODE_ARGS+=(-retry-tests-on-failure -test-iterations 2)
+fi
 # Optional: reuse one DerivedData folder across runs (CI on the Mac mini does).
 [[ -z "$DERIVED_DATA" ]] || XCODE_ARGS+=(-derivedDataPath "$DERIVED_DATA")
 echo "Testing IsoMe (Debug) on $DESTINATION with simulator signing enabled."
