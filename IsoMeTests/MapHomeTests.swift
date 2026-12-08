@@ -427,7 +427,7 @@ final class MapLayerPreferencesTests: XCTestCase {
         XCTAssertEqual(MapLayerPreferences.photoImagesKey, PhotoMapMarkerStyle.imagesKey)
         XCTAssertEqual(MapLayerPreferences.photoDotsKey, PhotoMapMarkerStyle.dotsKey)
         XCTAssertEqual(MapLayerPreferences.showOutliersKey, "showOutliers")
-        XCTAssertEqual(Set(MapLayerPreferences.defaults.keys).count, 12)
+        XCTAssertEqual(Set(MapLayerPreferences.defaults.keys).count, 13)
     }
 
     func testPhotoDisplayRoundTripsThroughTheOlderSwitches() {
