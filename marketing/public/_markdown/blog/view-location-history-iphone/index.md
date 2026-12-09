@@ -191,6 +191,10 @@ Reviewed November 24, 2026 against the linked Apple iOS 26 guides, Apple’s Loc
 
 ## Read next
 
+- [Is Timeline still available?](https://whereday.com/blog/google-maps-timeline/)
+
+Where to find it on each device, and why it may be empty.
+
 - [Does Apple Maps have a timeline?](https://whereday.com/blog/apple-maps-history/)
 
 What Maps keeps.
