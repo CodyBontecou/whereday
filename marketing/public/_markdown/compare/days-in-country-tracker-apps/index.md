@@ -19,7 +19,7 @@ Disclosure: Whereday publishes this page and is one of the apps compared. Every 
 - Employer or adviser compliance with team dashboards: a compliance platform such as Monaeo or Flamingo, not a personal counter.
 - A personal location record you can export and recount later: this is where Whereday is strongest. See [keep the evidence](https://whereday.com/compare/days-in-country-tracker-apps/#keep-the-evidence).
 
-No app gives legal or tax advice. Confirm your status with the relevant tax or immigration authority or an adviser.
+No app gives legal or tax advice. Confirm your status with the relevant tax or immigration authority or an adviser. Want a map of countries rather than a day count? See [countries visited apps compared](https://whereday.com/compare/countries-visited-apps/).
 
 In this post
 - [How we compared](https://whereday.com/compare/days-in-country-tracker-apps/#how-we-compared)

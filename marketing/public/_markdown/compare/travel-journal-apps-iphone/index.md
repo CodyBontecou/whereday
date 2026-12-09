@@ -14,7 +14,7 @@ By [Cody Bontecou](https://isolated.tech), Whereday’s developer · Reviewed No
 
 Disclosure: Whereday publishes this page and is one of the apps compared. Every app is judged on the same four questions, and each claim about another product links to that vendor’s own page, help article or App Store listing, checked on November 24, 2026.
 
-If you want a social, shareable trip blog with photos and a printed book, look at the Polarsteps, FindPenguins and Journi group. If you want to write, with location as context, look at Day One or Apple Journal. If you want an automatic, private record of every place and route that you can export, look at Whereday. Many people use one app from each group; see [how to combine them](https://whereday.com/compare/travel-journal-apps-iphone/#combine). Leaving Polarsteps? See [Polarsteps alternatives](https://whereday.com/compare/polarsteps-alternatives/).
+If you want a social, shareable trip blog with photos and a printed book, look at the Polarsteps, FindPenguins and Journi group. If you want to write, with location as context, look at Day One or Apple Journal. If you want an automatic, private record of every place and route that you can export, look at Whereday. Many people use one app from each group; see [how to combine them](https://whereday.com/compare/travel-journal-apps-iphone/#combine). Leaving Polarsteps? See [Polarsteps alternatives](https://whereday.com/compare/polarsteps-alternatives/). Want a countries map rather than a journal? See [countries visited apps compared](https://whereday.com/compare/countries-visited-apps/).
 
 In this post
 - [The four questions](https://whereday.com/compare/travel-journal-apps-iphone/#criteria)
