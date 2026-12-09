@@ -305,6 +305,19 @@ PAGES.append({
 })
 
 PAGES.append({
+    "path": "/blog/google-maps-timeline/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Google Maps Timeline",
+    "type": "BlogPosting",
+    "title": "Google Maps Timeline: Is It Still Available? Where to Find It — Whereday",
+    "headline": "Google Maps Timeline: is it still available, and where is it now?",
+    "description": "Google Maps Timeline is still on phones, not on the web. See where to find it, why it is empty and how to keep a copy of your history.",
+    "lede": "Is Timeline still there? Where to find it on Android, iPhone and computer, why it looks empty, and how to keep a copy.",
+    "published": "2026-12-09", "modified": "2026-12-09",
+    "source": "google-maps-timeline-status.html",
+    "image": "/screenshots/map-home.png",
+    "image_alt": "Whereday map of a day’s route; the data is invented",
+})
+
+PAGES.append({
     "path": "/blog/android-location-history/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Android location history",
     "type": "BlogPosting",
     "title": "Android Location History: Find Google Timeline — Whereday",
@@ -675,12 +688,19 @@ RELATED = {
      ('/blog/gpx-kml-geojson-location-history/', 'Choose between GPX, KML, GeoJSON and CSV',
       'See what each format keeps, with the same invented trip.'),
      ('/blog/gpx-to-google-maps/', 'Put it on Google Maps', 'Import the GPX into My Maps on a computer, then view it on iPhone.')],
+ '/blog/google-maps-timeline/': [
+     ('/blog/google-maps-timeline-iphone/', 'Timeline on iPhone', 'Find, back up and export it on iPhone.'),
+     ('/blog/android-location-history/', 'Timeline on Android', 'Open it, fix gaps and export it.'),
+     ('/blog/import-google-timeline-iphone/', 'Import a Google Timeline export', 'Preview visits and points before saving anything.'),
+     ('/compare/google-maps-timeline/', 'Compare Whereday and Google Timeline', 'Recording, storage, backup and export side by side.')],
  '/blog/android-location-history/': [
+     ('/blog/google-maps-timeline/', 'Is Timeline still available?', 'Where to find it on each device, and why it may be empty.'),
      ('/blog/google-maps-timeline-iphone/', 'On iPhone instead?', 'Find Timeline, back it up and export it on iPhone.'),
      ('/blog/import-google-timeline-iphone/', 'Import a Google Timeline export', 'Preview visits and points before saving anything.'),
      ('/tools/google-timeline-inspector/', 'Check what is inside your export', 'Inspect a Timeline JSON locally in your browser.'),
      ('/blog/google-timeline-json-formats/', 'Understand the JSON formats', 'See what each Google Timeline export contains.')],
  '/blog/google-maps-timeline-iphone/': [
+     ('/blog/google-maps-timeline/', 'Is Timeline still available?', 'Where to find it on each device, and why it may be empty.'),
      ('/blog/import-google-timeline-iphone/', 'Import a saved Google JSON', 'Preview visits and points before saving anything.'),
      ('/tools/google-timeline-inspector/', 'Check what is inside your export', 'Inspect a Timeline JSON locally in your browser.'),
      ('/compare/google-maps-timeline/', 'Compare Whereday and Google Timeline', 'Recording, storage, backup and export side by side.'),
@@ -960,7 +980,8 @@ RELATED = {
       'Export visits and points as Whereday JSON and check the files.'),
      ('/blog/iphone-photos-map/', 'See your photos on a map',
       'Use the Photos map and place photos that have no GPS.')],
- '/blog/view-location-history-iphone/': [('/blog/apple-maps-history/',
+ '/blog/view-location-history-iphone/': [
+     ('/blog/google-maps-timeline/', 'Is Timeline still available?', 'Where to find it on each device, and why it may be empty.'),('/blog/apple-maps-history/',
                                           'Does Apple Maps have a timeline?',
                                           'What Maps keeps.'),
                                          ('/blog/apple-watch-location-history/',
@@ -1036,9 +1057,11 @@ RELATED = {
      ('/blog/view-location-history-iphone/', 'Find your existing history', 'Check Apple Maps, Google Timeline and Whereday before choosing an app.'),
      ('/docs/export-import/', 'Check the export formats', 'See the files Whereday writes and the files it can import.')],
  '/compare/google-timeline-alternatives-iphone/': [
+     ('/blog/google-maps-timeline/', 'Is Timeline still available?', 'Where to find it on each device, and why it may be empty.'),
      ('/blog/import-google-timeline-iphone/', 'Import a Google Timeline export', 'Preview visits and points before saving anything.'),
      ('/compare/google-maps-timeline/', 'Compare Whereday and Google Timeline', 'Recording, storage, backup and export side by side.')],
- '/compare/google-maps-timeline/': [('/blog/view-location-history-iphone/',
+ '/compare/google-maps-timeline/': [
+     ('/blog/google-maps-timeline/', 'Is Timeline still available?', 'Where to find it on each device, and why it may be empty.'),('/blog/view-location-history-iphone/',
                                      'Find your existing records',
                                      'Check the service that recorded them before changing apps.'),
                                     ('/blog/record-iphone-route-gpx/',
