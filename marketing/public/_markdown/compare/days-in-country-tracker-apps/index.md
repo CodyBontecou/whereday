@@ -112,6 +112,7 @@ A spreadsheet of entry and exit dates works for many visa and citizenship counts
 These tools run in your browser and work with dates from any app, or none.
 
 - [Days-in-country calculator](https://whereday.com/tools/country-days-calculator/) (Schengen 90/180, rolling and calendar-year views)
+- [Schengen calculator](https://whereday.com/tools/schengen-calculator/) (days left, last legal day, next entry and planned-trip check)
 - [Visited countries map](https://whereday.com/tools/visited-countries-map/)
 - [Substantial presence test calculator](https://whereday.com/tools/substantial-presence-test-calculator/)
 - [UK statutory residence test calculator](https://whereday.com/tools/statutory-residence-test-calculator/)

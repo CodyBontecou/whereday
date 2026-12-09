@@ -76,6 +76,7 @@ const pages = {
   "/tools/naturalization-physical-presence-calculator/": "/_markdown/tools/naturalization-physical-presence-calculator/index.md",
   "/tools/nz-citizenship-presence-calculator/": "/_markdown/tools/nz-citizenship-presence-calculator/index.md",
   "/tools/pr-residency-obligation-calculator/": "/_markdown/tools/pr-residency-obligation-calculator/index.md",
+  "/tools/schengen-calculator/": "/_markdown/tools/schengen-calculator/index.md",
   "/tools/statutory-residence-test-calculator/": "/_markdown/tools/statutory-residence-test-calculator/index.md",
   "/tools/substantial-presence-test-calculator/": "/_markdown/tools/substantial-presence-test-calculator/index.md",
   "/tools/uk-ilr-absence-calculator/": "/_markdown/tools/uk-ilr-absence-calculator/index.md",
