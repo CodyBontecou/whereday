@@ -33,6 +33,12 @@ Polarsteps, FindPenguins, Journi, Day One, Apple Journal and Whereday, compared 
 
 [Compare travel journal apps](https://whereday.com/compare/travel-journal-apps-iphone/)
 
+## [Countries visited apps compared](https://whereday.com/compare/countries-visited-apps/)
+
+Visited, been, Countries Been, Skratch, visitedplaces.com, Polarsteps and Whereday, sorted by how the list is made: ticked off by hand or recorded with dates.
+
+[Compare countries visited apps](https://whereday.com/compare/countries-visited-apps/)
+
 ## [Polarsteps alternatives for iPhone](https://whereday.com/compare/polarsteps-alternatives/)
 
 FindPenguins, Journi, Day One, Apple Journal, Visited, Wanderlog and Whereday, sorted by why you are leaving Polarsteps: privacy, file export, writing, a country map or planning.
