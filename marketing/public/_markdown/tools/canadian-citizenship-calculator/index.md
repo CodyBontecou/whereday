@@ -147,4 +147,8 @@ See how Whereday records country days and exports the CSV.
 
 Check 1,350 days and 240 a year.
 
+- [Counting for Australian citizenship?](https://whereday.com/tools/australian-citizenship-calculator/)
+
+Check the 4-year, 12-month and 90-day limits.
+
 Source: https://whereday.com/tools/canadian-citizenship-calculator/

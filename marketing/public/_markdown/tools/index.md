@@ -117,6 +117,12 @@ Check the 1,350 days and 240 days a year for New Zealand citizenship from trips 
 
 Want the rule first? [Read the NZ guide](https://whereday.com/blog/new-zealand-citizenship-presence-requirement/).
 
+## [Australian citizenship calculator](https://whereday.com/tools/australian-citizenship-calculator/)
+
+Check the three residence limits for Australian citizenship by conferral: lawful presence across the 4 years, no more than 12 months away in those years, and 12 months as a permanent resident with no more than 90 days away. See each check with its margin, the earliest day you could lodge and both travel-day conventions. A guide only: the Home Affairs Residence Calculator is the authority. Your dates stay in your browser.
+
+Want the rule first? [Read the Australian guide](https://whereday.com/blog/australian-citizenship-residence-requirement/).
+
 ## [GPX viewer and file inspector](https://whereday.com/tools/gpx-viewer/)
 
 Plot tracks and routes, check timestamps and invalid coordinates, and save CSV or GeoJSON with documented field limits. Your chosen file stays in your browser.

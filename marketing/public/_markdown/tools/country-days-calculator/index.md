@@ -188,6 +188,10 @@ Whereday records the countries you visit on your iPhone and exports this CSV. Vi
 
 Check 1,350 days and 240 a year, and the earliest date to apply.
 
+- [Counting for Australian citizenship?](https://whereday.com/tools/australian-citizenship-calculator/)
+
+Check the three residence limits and the earliest date to lodge.
+
 - [Counting UK absences for ILR?](https://whereday.com/tools/uk-ilr-absence-calculator/)
 
 Check 180 days in any rolling 12 months and the 450 and 90-day citizenship limits.
