@@ -77,6 +77,12 @@ class CurrentLocationFlowTest {
     }
     private fun openLocation() {compose.onNodeWithText("Buscar ubicación actual").performScrollTo().performClick()}
     private fun requestLocation() {compose.onNodeWithTag("current-location-request").performScrollTo().performClick()}
+    /** Choosing a suggestion re-reads saved places from Room before it fills the form. That read is not part of
+     *  Compose idleness, so wait for the field instead of asserting right after the click. */
+    private fun awaitField(tag:String,text:String) {
+        compose.waitUntil(10000) {runCatching {compose.onNodeWithTag(tag).assertTextContains(text)}.isSuccess}
+        compose.onNodeWithTag(tag).performScrollTo().assertTextContains(text)
+    }
     private fun waitText(text:String) {
         compose.waitUntil(5000) {compose.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()}
         compose.onNodeWithText(text).performScrollTo().assertIsDisplayed()
@@ -101,8 +107,8 @@ class CurrentLocationFlowTest {
             capture()
         }
         compose.onNodeWithTag("current-business-use").performScrollTo().performClick()
-        compose.onNodeWithTag("visit-name").performScrollTo().assertTextContains("Current business QA")
-        compose.onNodeWithTag("visit-address").performScrollTo().assertTextContains("Business street")
+        awaitField("visit-name","Current business QA")
+        awaitField("visit-address","Business street")
         assertEquals(0L,graph.history.dao.totalVisitCount())
         // Saving writes to the database, which can take several seconds on a loaded 2-core CI emulator.
         compose.onNodeWithText("Guardar").performClick()

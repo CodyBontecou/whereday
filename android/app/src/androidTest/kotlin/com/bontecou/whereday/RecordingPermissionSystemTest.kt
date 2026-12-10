@@ -40,8 +40,14 @@ abstract class RecordingPermissionSystemScenario {
         compose.walkOnboarding()
         compose.onNodeWithTag("onboarding-start-now").assertDoesNotExist()
         compose.onNodeWithText("Open Whereday").performScrollTo().performClick()
-        appFocused();compose.onNodeWithContentDescription("Start recording").assertExists()
+        appFocused();awaitStartRecording()
         assertFalse(RecordingRuntime.active.value)
+    }
+    /** The map home appears only after asynchronous work Compose idleness doesn't track (finishing onboarding saves the
+     *  preference through DataStore; returning from Settings re-reads permission state), so wait for its record control. */
+    protected fun awaitStartRecording() {
+        compose.waitUntil(15000) {compose.onAllNodesWithContentDescription("Start recording").fetchSemanticsNodes().isNotEmpty()}
+        compose.onNodeWithContentDescription("Start recording").assertExists()
     }
     protected fun appFocused() {
         await("QA activity window focus") {compose.activity.hasWindowFocus()}
@@ -112,7 +118,7 @@ abstract class RecordingPermissionSystemScenario {
         await("own app details in Android Settings") {nativeNode(text=target.getString(R.string.app_name))!=null}
         assertFalse(RecordingRuntime.active.value)
         assertTrue(instrumentation.uiAutomation.performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK))
-        appFocused();compose.onNodeWithContentDescription("Start recording").assertExists()
+        appFocused();awaitStartRecording()
         assertFalse(RecordingRuntime.active.value)
         runBlocking {assertTrue(graph.history.dao.recording()?.requested!=true)}
     }
