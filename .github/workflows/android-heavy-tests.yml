@@ -2,8 +2,10 @@ name: Android heavy emulator tests
 
 # The full instrumented UI selection (about 600 tests, with map pixel checks, sharded over three emulators) and the million-record import
 # scale checks take hours on a hosted 2-core emulator, so they run nightly and on demand instead of on every
-# pull request. The PR workflow (android-tests.yml) keeps the build, unit, lint, provenance and the faster
-# emulator checks.
+# pull request. The viewport-marker scale check and the location-service process recovery moved here from the PR
+# workflow too (2026-12-07): hosted emulators made them the flakiest PR checks. The PR workflow (android-tests.yml)
+# keeps the build, unit, lint and provenance checks. A failed or cancelled scheduled run opens, or comments on, the
+# one open issue labelled `ci-nightly`; the next green scheduled run closes it.
 on:
   schedule:
     - cron: '0 7 * * *'
@@ -27,13 +29,13 @@ jobs:
       matrix:
         shard: [0, 1, 2]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
         with:
           distribution: temurin
           java-version: '17.0.21+9'
       # Caches Gradle's dependencies and wrapper between runs (written from main, read by branches).
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4.4.3
       - name: Enable KVM access
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -46,7 +48,7 @@ jobs:
       - name: Record the runner's CPU
         run: lscpu | grep -E 'Model name|^CPU\(s\)'
       - name: Run the instrumented UI selection (one shard)
-        uses: reactivecircus/android-emulator-runner@v2
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
           api-level: 35
           target: google_apis
@@ -64,7 +66,7 @@ jobs:
             ./gradlew :app:connectedMapQaAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.bontecou.whereday.RoadAttributionRenderingTest,com.bontecou.whereday.GeoapifyRoutingConfigurationTest,com.bontecou.whereday.PhotoDotRenderingTest,com.bontecou.whereday.SoftwareNoticesTest,com.bontecou.whereday.SoftwareNoticesNavigationTest,com.bontecou.whereday.RoadConsentScreenTest,com.bontecou.whereday.RoadDisplayProducerTest,com.bontecou.whereday.RoadMapRenderingTest,com.bontecou.whereday.NativeMapInputReadinessTest,com.bontecou.whereday.PhotoMapRenderingTest,com.bontecou.whereday.PhotoStripInteractionTest,com.bontecou.whereday.PhotoPagingInteractionTest,com.bontecou.whereday.PhotoViewerRestorationTest,com.bontecou.whereday.PhotoRemovalReviewTest,com.bontecou.whereday.PhotoDirectoryRestorationTest,com.bontecou.whereday.PhotoPlaceBrowserTest,com.bontecou.whereday.PhotoMapLayerBrowserTest,com.bontecou.whereday.PhotoPickerContractTest,com.bontecou.whereday.WebhookGraphIntegrationTest,com.bontecou.whereday.WebhookScreenTest,com.bontecou.whereday.WebhookNavigationIntegrationTest,com.bontecou.whereday.EditorBackGuardTest,com.bontecou.whereday.VisitEditorRestorationTest,com.bontecou.whereday.VisitLocalizationTest,com.bontecou.whereday.VisitTimestampControlTest,com.bontecou.whereday.VisitTimestampEditorIntegrationTest,com.bontecou.whereday.VisitTimestampDensityTest,com.bontecou.whereday.SavedPlacesLocalizationTest,com.bontecou.whereday.SavedPlaceActionLifecycleTest,com.bontecou.whereday.PlaceSearchDialogTest,com.bontecou.whereday.PlaceLocationPickerTest,com.bontecou.whereday.CountryStayEditorTest,com.bontecou.whereday.CountryDaysFlowTest,com.bontecou.whereday.ExportDeliveryFlowTest,com.bontecou.whereday.ExportOptionsFlowTest,com.bontecou.whereday.ExportDateOwnershipTest,com.bontecou.whereday.WebhookLocalizationTest,com.bontecou.whereday.AutomaticExportLocalizationTest,com.bontecou.whereday.SettingsLocalizationTest,com.bontecou.whereday.JournalClearBarrierTest,com.bontecou.whereday.GeographicLicensesTest,com.bontecou.whereday.AutomationLocalizationTest,com.bontecou.whereday.SettingsGraphIntegrationTest,com.bontecou.whereday.VisitReviewLifecycleTest,com.bontecou.whereday.VisitOverlapFlowTest,com.bontecou.whereday.CalendarEventFlowTest,com.bontecou.whereday.VisitLinkFlowTest,com.bontecou.whereday.TimelineLocalizationTest,com.bontecou.whereday.OutingLocalizationTest,com.bontecou.whereday.ReplayLocalizationTest,com.bontecou.whereday.PhotoLocalizationTest,com.bontecou.whereday.PhotoPlaceLocalizationTest,com.bontecou.whereday.CurrentSavedPlaceSuggestionTest,com.bontecou.whereday.CurrentBusinessSuggestionTest,com.bontecou.whereday.NearbyPlacesDialogTest,com.bontecou.whereday.NearbyVisitSelectionTest,com.bontecou.whereday.AutomationClearIntegrationTest,com.bontecou.whereday.AutomationScreenTest,com.bontecou.whereday.AutomationTransportTest,com.bontecou.whereday.LauncherShortcutsTest,com.bontecou.whereday.LauncherConfirmationTest,com.bontecou.whereday.LauncherLocalizationTest,com.bontecou.whereday.LauncherLifecycleTest,com.bontecou.whereday.OnboardingReadyTest,com.bontecou.whereday.LaunchLocalizationTest,com.bontecou.whereday.RecordingFeedbackTest,com.bontecou.whereday.RecordingAccessTest,com.bontecou.whereday.RecordingAccessIntegrationTest,com.bontecou.whereday.MapLocalizationTest,com.bontecou.whereday.CustomDateRangeTest,com.bontecou.whereday.MapDateRangeControlTest,com.bontecou.whereday.JournalMapCustomDateTest,com.bontecou.whereday.JournalMapRangeTest,com.bontecou.whereday.ExportFiltersTest,com.bontecou.whereday.HistoryImportScreenTest,com.bontecou.whereday.JournalVisitInspectionTest,com.bontecou.whereday.VisitMapFocusTest,com.bontecou.whereday.MapPointInspectionFlowTest,com.bontecou.whereday.MapPointMarkerLoadTest,com.bontecou.whereday.MapPointOutlierSourceTest,com.bontecou.whereday.MapPointSamplingFlowTest,com.bontecou.whereday.MapPointCallerUnitsTest,com.bontecou.whereday.JournalWorkspaceFrameTest,com.bontecou.whereday.JournalWorkspaceShellTest,com.bontecou.whereday.InlineVisitInspectorTest,com.bontecou.whereday.WorkspaceDialogTest,com.bontecou.whereday.WorkspaceCallerDialogTest,com.bontecou.whereday.MapFollowTest,com.bontecou.whereday.ActiveRecordingMapRenderingTest,com.bontecou.whereday.SupportScreenTest,com.bontecou.whereday.SupportNavigationTest,com.bontecou.whereday.UsageAnalyticsScreenTest,com.bontecou.whereday.UsageAnalyticsNavigationTest,com.bontecou.whereday.UsageAnalyticsConsentIntegrationTest -Pandroid.testInstrumentationRunnerArguments.numShards=3 -Pandroid.testInstrumentationRunnerArguments.shardIndex=${{ matrix.shard }} -Pandroid.testInstrumentationRunnerArguments.timeout_msec=600000 || bash scripts/rerun_failed_ui_classes.sh
             mkdir -p build/reports/app-qa-snapshots
             cp -R app/build/outputs/androidTest-results/connected/mapQa build/reports/app-qa-snapshots/default
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:
           name: android-ui-reports-${{ matrix.shard }}
@@ -78,13 +80,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
         with:
           distribution: temurin
           java-version: '17.0.21+9'
       # Caches Gradle's dependencies and wrapper between runs (written from main, read by branches).
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4.4.3
       - name: Enable KVM access
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -97,7 +99,7 @@ jobs:
       - name: Record the runner's CPU
         run: lscpu | grep -E 'Model name|^CPU\(s\)'
       - name: Run synthetic persistence, migration and country-analysis regressions
-        uses: reactivecircus/android-emulator-runner@v2
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
           api-level: 35
           target: google_apis
@@ -110,7 +112,7 @@ jobs:
             # A system app's 'isn't responding' dialog on the fresh hosted emulator takes window focus from every test.
             bash scripts/quiet_test_emulator.sh
             bash scripts/run_heavy_system_suites.sh
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:
           name: android-system-reports
@@ -129,12 +131,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
         with:
           distribution: temurin
           java-version: '17.0.21+9'
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4.4.3
       - name: Enable KVM access
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -147,7 +149,7 @@ jobs:
       - name: Record the runner's CPU
         run: lscpu | grep -E 'Model name|^CPU\(s\)'
       - name: Review, import, deduplicate and clear one million records per format
-        uses: reactivecircus/android-emulator-runner@v2
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
           api-level: 35
           target: google_apis
@@ -159,7 +161,7 @@ jobs:
             # A system app's 'isn't responding' dialog on the fresh hosted emulator takes window focus from every test.
             bash scripts/quiet_test_emulator.sh
             ./gradlew :platform:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.bontecou.whereday.platform.DiskHistoryImportScaleTest --no-daemon
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:
           name: android-import-scale-reports
@@ -168,3 +170,117 @@ jobs:
             android/build/reports/app-qa-snapshots/
             android/platform/build/reports/androidTests/
             android/platform/build/outputs/androidTest-results/
+
+  map-point-scale:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
+        with:
+          distribution: temurin
+          java-version: '17.0.21+9'
+      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4.4.3
+      - name: Enable KVM access
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Put the runner's Android command-line tools on PATH
+        run: echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
+      - name: Install compile SDK
+        run: sdkmanager 'platforms;android-36' 'build-tools;35.0.0'
+      - name: Sample viewport markers from one million synthetic disk records
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          working-directory: android
+          script: |
+            bash scripts/quiet_test_emulator.sh
+            ./gradlew :data:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.bontecou.whereday.data.PointMarkerScalingTest --max-workers=1 --no-daemon
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: android-map-point-scale-reports
+          path: |
+            android/data/build/reports/androidTests/
+            android/data/build/outputs/androidTest-results/
+
+  location-recovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
+        with:
+          distribution: temurin
+          java-version: '17.0.21+9'
+      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4.4.3
+      - name: Enable KVM access
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Put the runner's Android command-line tools on PATH
+        run: echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
+      - name: Install compile SDK
+        run: sdkmanager 'platforms;android-36' 'build-tools;35.0.0'
+      - name: Verify real location-service process and reboot recovery
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          working-directory: android
+          # The Pixel Launcher's "isn't responding" dialog on the fresh emulator held window focus, so the seed's
+          # foreground service never acknowledged ("Seed did not acknowledge live services", failure-activities.log,
+          # 2026-12-04 to -07, main included). Quiet it before each case: a reboot case can raise it again.
+          script: |
+            ./gradlew :app:assembleMapQa :app:assembleMapQaAndroidTest --no-daemon
+            ci_location_serial=$(adb get-serialno); ci_location_avd=$(adb -s "$ci_location_serial" emu avd name | sed -n '1p' | tr -d '\r'); for mode in route visits both; do for termination in kill force-stop reboot; do bash scripts/quiet_test_emulator.sh; python3 scripts/verify_location_process_recovery.py --adb "$(command -v adb)" --aapt2 "$ANDROID_HOME/build-tools/35.0.0/aapt2" --serial "$ci_location_serial" --avd "$ci_location_avd" --apk app/build/outputs/apk/mapQa/app-mapQa.apk --test-apk app/build/outputs/apk/androidTest/mapQa/app-mapQa-androidTest.apk --mode "$mode" --termination "$termination" --output "build/reports/location-recovery/$mode-$termination" || exit; done; done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: android-location-process-recovery
+          path: android/build/reports/location-recovery/
+
+  # Scheduled runs only: a manual dispatch has someone watching it.
+  report:
+    name: Report nightly result
+    needs: [ui, system, import-scale, map-point-scale, location-recovery]
+    if: always() && github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Open, comment on or close the ci-nightly issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NEEDS: ${{ toJSON(needs) }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          failed=$(printf '%s' "$NEEDS" | jq -r 'to_entries[] | select(.value.result == "failure" or .value.result == "cancelled") | "\(.key) (\(.value.result))"')
+          issue=$(gh issue list --label ci-nightly --state open --limit 1 --json number --jq '.[0].number // empty')
+          if [ -z "$failed" ]; then
+            if [ -n "$issue" ]; then
+              gh issue comment "$issue" --body "Nightly Android heavy tests passed again: $RUN_URL"
+              gh issue close "$issue"
+            fi
+            exit 0
+          fi
+          body=$(printf 'Nightly Android heavy tests failed on `%s`: %s\n\nFailed jobs:\n%s\n' "${GITHUB_SHA:0:12}" "$RUN_URL" "$(printf '%s\n' "$failed" | sed 's/^/- /')")
+          if [ -n "$issue" ]; then
+            gh issue comment "$issue" --body "$body"
+          else
+            gh label create ci-nightly --color B60205 --description 'Nightly CI failure' 2>/dev/null || true
+            gh issue create --title 'Nightly CI is failing' --label ci-nightly --body "$body"
+          fi

@@ -1,0 +1,85 @@
+<section aria-labelledby="status">
+  <h2 id="status">Is Google Maps Timeline still available?</h2>
+  <p><strong>Yes, on your phone: Google Maps Timeline is still in the Google Maps app on Android and iPhone.</strong> It isn’t available for Maps on a computer, and Google’s help says to use the Google Maps app instead (<a href="https://support.google.com/maps/answer/6258979">Google Maps Help</a>).</p>
+  <div class="callout" role="note"><p><strong>Status, checked December 9, 2026:</strong> Timeline is in the Maps app on your phone. It is off by default, and you have to opt in. Nothing here has a deadline: Google’s pages I checked give no date.</p></div>
+  <p>What changed: in its <a href="https://blog.google/products/maps/updates-to-location-history-and-new-controls-coming-soon-to-maps/">announcement</a>, Google said Timeline would be saved on your device instead of only in the cloud, with an optional encrypted backup. Google’s <a href="https://support.google.com/accounts/answer/14200149">account help</a> says Timeline saves visits and routes on each signed-in device. To use an older device’s data on another, <a href="https://support.google.com/maps/answer/14169818">you import it from a backup</a>.</p>
+  <nav class="article-toc" aria-label="In this post"><strong>In this post</strong><ol><li><a href="#where">Where to find Timeline</a></li><li><a href="#computer">On a computer</a></li><li><a href="#missing">Empty or missing data</a></li><li><a href="#backup-export">Back up and export</a></li><li><a href="#own-history">Keep your own history</a></li><li><a href="#faq">Common questions</a></li></ol></nav>
+</section>
+
+<section aria-labelledby="where">
+  <h2 id="where">Where do you find Google Maps Timeline on each device?</h2>
+  <div class="table-scroll" role="region" aria-label="Where to find Timeline" tabindex="0"><table>
+    <caption>Where Timeline is, per Google’s help pages</caption>
+    <thead><tr><th scope="col">Device</th><th scope="col">Where</th><th scope="col">Full guide</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Android</th><td>Google Maps → your profile picture → <strong>Your Timeline</strong></td><td><a href="/blog/android-location-history/#open-timeline">Open Timeline on Android</a></td></tr>
+      <tr><th scope="row">iPhone</th><td>Same path in the Google Maps app</td><td><a href="/blog/google-maps-timeline-iphone/#answer">Timeline on iPhone</a></td></tr>
+      <tr><th scope="row">Computer</th><td>Not available for Maps on your computer. Use the Google Maps app on your phone.</td><td><a href="#computer">See below</a></td></tr>
+    </tbody>
+  </table></div>
+  <p>Source: <a href="https://support.google.com/maps/answer/6258979">Google Maps Help: Manage your Google Maps Timeline</a>. Menu labels can vary by device.</p>
+</section>
+
+<section aria-labelledby="computer">
+  <h2 id="computer">Can you see Google Maps Timeline on a computer?</h2>
+  <p>Not in Google Maps. Google’s help says <a href="https://support.google.com/maps/answer/6258979">Timeline is not available for Maps on your computer</a>. There are two honest options:</p>
+  <ul>
+    <li><strong>View it on your phone</strong> in the Google Maps app.</li>
+    <li><strong>Export it from the phone</strong> and open the file on a computer. The <a href="/tools/google-timeline-inspector/">Google Timeline inspector</a> reads the export locally in your browser, with no upload, and the <a href="/blog/google-timeline-json-formats/">JSON formats guide</a> explains what the file holds. The export steps are in the <a href="/blog/android-location-history/#export-timeline">Android guide</a> and the <a href="/blog/google-maps-timeline-iphone/#export">iPhone guide</a>.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="missing">
+  <h2 id="missing">Why is Timeline empty, missing days or missing old years?</h2>
+  <p>Work down this list. Each cause is from Google’s <a href="https://support.google.com/maps/answer/6258979">Timeline help</a> or <a href="https://support.google.com/accounts/answer/14200149">account help</a>.</p>
+  <div class="table-scroll" role="region" aria-label="Missing Timeline causes" tabindex="0"><table>
+    <caption>Causes and whether the data can come back</caption>
+    <thead><tr><th scope="col">Cause</th><th scope="col">Can it be recovered?</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Timeline or Location was off on this phone</th><td>Turn it on to record from now. Days it was off were never saved and can’t be recovered.</td></tr>
+      <tr><th scope="row">Signed in to a different Google account</th><td>Yes: switch to the account that recorded it.</td></tr>
+      <tr><th scope="row">Auto-delete removed older data (3, 18 or 36 months)</th><td>No, deleted data is gone unless you have an export or backup from before.</td></tr>
+      <tr><th scope="row">New phone, backup not turned on or not imported</th><td>Only if an encrypted backup exists: in Timeline, tap the cloud icon, choose the old device and import. Without one, no.</td></tr>
+      <tr><th scope="row">Data never moved to a device, or the old phone was reset or Maps data cleared</th><td>Only from a backup or export. Google says a reset deletes Timeline data on that device.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Step-by-step checks: <a href="/blog/google-maps-timeline-iphone/#empty">iPhone</a> and <a href="/blog/android-location-history/#timeline-empty">Android</a>.</p>
+</section>
+
+<section aria-labelledby="backup-export">
+  <h2 id="backup-export">How do you back up and export what you have?</h2>
+  <p><strong>Encrypted backup.</strong> Optional, per device, and meant for changing phones. Google says that as long as backup is on, you can import onto another device even if you lose or damage yours (<a href="https://support.google.com/maps/answer/14169818">source</a>). Steps: <a href="/blog/google-maps-timeline-iphone/#backup">iPhone</a>, <a href="/blog/android-location-history/#on-device-change">Android</a>.</p>
+  <p><strong>On-device export.</strong> Saves a file you control. Keep the original untouched and work on copies. Steps: <a href="/blog/android-location-history/#export-timeline">Android</a>, <a href="/blog/google-maps-timeline-iphone/#export">iPhone</a>. To bring a file into Whereday, see <a href="/blog/import-google-timeline-iphone/">importing a Google Timeline export</a>.</p>
+</section>
+
+<section aria-labelledby="own-history">
+  <h2 id="own-history">How can you keep a location history that doesn’t depend on one Google setting?</h2>
+  <p>Several apps can do this; the <a href="/compare/google-timeline-alternatives-iphone/">Timeline alternatives comparison</a> lists them by which Google export each can read. This site makes Whereday, so weigh that.</p>
+  <p>Whereday records visits and routes on iPhone and stores them on the device. It exports GPX, CSV and GeoJSON (<a href="/docs/export-import/">export and import reference</a>), and imports a Google Timeline export with a preview before anything is saved. It records from the day you start and can’t recover days Google never saved. Compare it with Google in <a href="/compare/google-maps-timeline/">Whereday and Google Timeline</a>.</p>
+  <figure class="product-example"><img src="/screenshots/map-home.png" width="1206" height="2622" alt="Whereday map of a day’s route; the data is invented" loading="lazy" decoding="async" style="max-width:240px"><figcaption>Whereday’s map. Illustrative screenshot with invented data, not real locations.</figcaption></figure>
+  <p><a class="button" href="https://apps.apple.com/app/id6761960794">Download free for iPhone</a></p>
+</section>
+
+<section aria-labelledby="faq">
+  <h2 id="faq">Common questions</h2>
+  <h3>How do I see the timeline of Google Maps?</h3>
+  <p>Open Google Maps on your phone, tap your profile picture, then <strong>Your Timeline</strong>. See <a href="#where">the table above</a>.</p>
+  <h3>Is the Google Maps timeline still available?</h3>
+  <p>Yes, in the Maps app on your phone, if you opted in. It isn’t available for Maps on a computer.</p>
+  <h3>What happened to the Timeline on Google Maps?</h3>
+  <p>Google said it would be saved on your device, with an optional encrypted backup, rather than only in the cloud (<a href="https://blog.google/products/maps/updates-to-location-history-and-new-controls-coming-soon-to-maps/">Google’s announcement</a>).</p>
+  <h3>Is Timeline the same as Location History?</h3>
+  <p>Timeline is the current name for the setting Google’s 2023 announcement called Location History. It saves your visits and routes.</p>
+  <h3>Can Google tell me where I have been?</h3>
+  <p>Only if Timeline was on. It is off by default, and your visits and routes are saved on your device (<a href="https://support.google.com/accounts/answer/14200149">Google</a>).</p>
+  <h3>Can I see a history of my location?</h3>
+  <p>Yes, from Timeline if it was on, or from an app that records it. For iPhone, see <a href="/blog/view-location-history-iphone/">how to view your location history</a>.</p>
+</section>
+
+<section class="closing" aria-labelledby="start-history">
+  <h2 id="start-history">Keep your own on-device history.</h2>
+  <p>Whereday records your visits and routes on your iPhone, exports them whenever you want, and can import your Google Timeline export so it sits beside new days.</p>
+  <a class="button" href="https://apps.apple.com/app/id6761960794">Download free for iPhone</a>
+</section>
+
+<p class="source-note">Google details checked December 9, 2026 against Google Maps Help (answers 6258979 and 14169818), Google Account Help (answer 14200149) and Google’s Timeline announcement. Google can change labels and settings. Whereday details follow its <a href="/docs/export-import/">docs</a>. The screenshot uses invented data.</p>

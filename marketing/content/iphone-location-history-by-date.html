@@ -1,12 +1,16 @@
 <section aria-labelledby="quick-answer">
   <h2 id="quick-answer">Quick answer: where was I on a specific date?</h2>
+  <p>For iPhone location history by date, only two built-in places can jump to a date: Apple Maps Visited Places (iOS 26 or later, where available) and Google Maps Timeline, if it was on.</p>
   <ul>
     <li><strong>Apple Maps:</strong> open <strong>Maps → Places → Visited Places</strong> and filter by date. Apple documents this for iOS 26 and later, where available, and it only has visits if the feature was on and Keep Visits hadn’t removed them.</li>
     <li><strong>Google Maps:</strong> if you used Timeline, tap your profile picture, then <strong>Your Timeline</strong>, and select the date.</li>
     <li><strong>If neither was on,</strong> rebuild the day from records that carry a real date: photos, workouts, calendar events, receipts and messages. They show where you were <em>probably</em>, not a route.</li>
   </ul>
-  <p>Don’t use Significant Locations &amp; Routes for this: Apple documents no date filter for it. Find My keeps no history at all.</p>
-  <nav class="article-toc" aria-label="In this guide"><strong>In this guide</strong><ol><li><a href="#sources-by-date">Every source, by date</a></li><li><a href="#apple-maps-date">Apple Maps: jump to a date</a></li><li><a href="#google-timeline-date">Google Maps Timeline: jump to a date</a></li><li><a href="#rebuild-a-day">Rebuild a day from other records</a></li><li><a href="#date-time-trick">The Date &amp; Time trick</a></li><li><a href="#empty-date">Why the date is empty</a></li><li><a href="#next-time">Next time, open the date and see it</a></li><li><a href="#questions">Common questions</a></li></ol></nav>
+  <ul>
+    <li><a href="#significant-locations-records">Significant Locations shows a record count, not dates you can open.</a></li>
+    <li><a href="#icloud-find-my">iCloud.com and Find My show a current or last known location, not history.</a></li>
+  </ul>
+  <nav class="article-toc" aria-label="In this guide"><strong>In this guide</strong><ol><li><a href="#sources-by-date">Every source, by date</a></li><li><a href="#apple-maps-date">Apple Maps: jump to a date</a></li><li><a href="#google-timeline-date">Google Maps Timeline: jump to a date</a></li><li><a href="#significant-locations-records">Significant Locations: records but no dates</a></li><li><a href="#icloud-find-my">iCloud and Find My</a></li><li><a href="#rebuild-a-day">Rebuild a day from other records</a></li><li><a href="#date-time-trick">The Date &amp; Time trick</a></li><li><a href="#empty-date">Why the date is empty</a></li><li><a href="#next-time">Next time, open the date and see it</a></li><li><a href="#questions">Common questions</a></li></ol></nav>
 </section>
 
 <section aria-labelledby="sources-by-date">
@@ -18,7 +22,7 @@
       <tr><th scope="row">Apple Maps Visited Places</th><td>Yes, filter by date</td><td>Your Keep Visits choice</td><td>None documented</td><td>iOS 26 or later, where available. Visits only, no route.</td></tr>
       <tr><th scope="row">Significant Locations &amp; Routes</th><td>No date filter documented</td><td>No retention setting documented</td><td>None documented</td><td>Exists to power other features, not as a journal.</td></tr>
       <tr><th scope="row">Google Maps Timeline (on device)</th><td>Yes, select a date</td><td>Until you delete it or auto-delete removes it</td><td>Yes, from Timeline settings</td><td>Only if Timeline was on, on this device.</td></tr>
-      <tr><th scope="row">Find My</th><td>No</td><td>No history; at most a last known location</td><td>None</td><td>See <a href="/blog/find-my-location-history/">Find My keeps no history</a>.</td></tr>
+      <tr><th scope="row">iCloud.com / Find My</th><td>No</td><td>No history. Current or last known location only.</td><td>None</td><td>See <a href="#icloud-find-my">iCloud and Find My</a> and <a href="/blog/find-my-location-history/">Find My keeps no history</a>.</td></tr>
       <tr><th scope="row">Photos</th><td>Yes, browse by day, month or year</td><td>As long as you keep the photo</td><td>Share or save the photo</td><td>Shows where a photo was taken, if it has a location.</td></tr>
       <tr><th scope="row">Fitness / Health workouts</th><td>Open the workout from that day</td><td>As long as the workout is kept</td><td>Not covered here</td><td>Only workouts you recorded; a route map only if one was captured.</td></tr>
       <tr><th scope="row">Calendar</th><td>Yes, open the day</td><td>As long as events are kept</td><td>Not covered here</td><td>A planned place, not proof you went.</td></tr>
@@ -47,6 +51,18 @@
     <li>Select the date you want.</li>
   </ol>
   <p>Timeline is stored on the device, and the auto-delete setting you chose applies, so older dates may be gone. If Timeline was off that day, there is nothing to show. Google changes these screens during rollouts; if yours differ, follow <a href="https://support.google.com/maps/answer/6258979">Google Maps Help: Manage your Timeline</a>. For backups, moving to a new phone and export, read the <a href="/blog/google-maps-timeline-iphone/">Google Maps Timeline guide</a>. If you saved a Google JSON file, you can <a href="/blog/import-google-timeline-iphone/">import it into Whereday with a preview</a>.</p>
+</section>
+
+<section aria-labelledby="significant-locations-records">
+  <h2 id="significant-locations-records">Significant Locations: why you see records but no dates</h2>
+  <p>Open <strong>Settings → Privacy &amp; Security → Location Services → System Services → Significant Locations &amp; Routes</strong> (<strong>Significant Locations</strong> on some versions). Your iPhone may ask for Face ID, Touch ID or your passcode first. Labels differ between iOS versions.</p>
+  <p>A “Summary: N records” line counts what is stored. It doesn’t let you browse those records by day. Apple documents no date filter and no export for it. What Apple does document is its purpose: devices signed in to iCloud use it so that Maps, Calendar, Photos and other features can make suggestions, and you can clear it or turn it off (<a href="https://www.apple.com/legal/privacy/data/en/location-services/">Location Services &amp; Privacy</a>, <a href="https://support.apple.com/guide/iphone/clear-location-history-iph32b15b22f/26/ios/26">Clear location history</a>). For the full picture, read the <a href="/blog/significant-locations-iphone/">Significant Locations and Visited Places guide</a>.</p>
+</section>
+
+<section aria-labelledby="icloud-find-my">
+  <h2 id="icloud-find-my">iCloud and Find My don’t keep history by date</h2>
+  <p>Find My on iCloud.com and in the app shows a device’s current location or, when it can’t be reached, its last known location. It isn’t a list of past locations. Apple’s page for <a href="https://support.apple.com/guide/icloud/locate-a-device-mmfc0f2442/icloud">locating a device in Find Devices on iCloud.com</a> describes locating a device, not browsing where it was on an earlier date. See <a href="/blog/find-my-location-history/">what Find My keeps</a>.</p>
+  <p>Apps that advertise “location history by date” for someone else’s phone are monitoring software and are outside this guide. If you’re worried about being tracked, see Apple’s <a href="https://support.apple.com/guide/personal-safety/manage-location-services-settings-ips9bf20ad2f/web">Personal Safety guide</a>.</p>
 </section>
 
 <section aria-labelledby="rebuild-a-day">
@@ -101,6 +117,10 @@
   <p>Only if something was recording then and still has it. Check Visited Places (within your Keep Visits choice), Google Timeline (within its auto-delete setting), photos and receipts.</p>
   <h3>Does Find My show past locations?</h3>
   <p>No. It shows a current or last known location only. See <a href="/blog/find-my-location-history/">what Find My keeps</a>.</p>
+  <h3>Can I see my iPhone location history by date on iCloud?</h3>
+  <p>No. iCloud.com and Find My show a current or last known location, not past ones. See <a href="#icloud-find-my">iCloud and Find My</a> and <a href="/blog/find-my-location-history/">what Find My keeps</a>.</p>
+  <h3>Why does Significant Locations show records but no dates?</h3>
+  <p>The record count is a tally of what’s stored, and Apple documents no way to open it by date. See <a href="#significant-locations-records">Significant Locations: records but no dates</a>.</p>
   <h3>Can I see the exact time I arrived?</h3>
   <p>Photo info shows the time a photo was taken, and a Wallet or calendar entry has a time. For an arrival time you need a recorded visit, such as one in Whereday.</p>
   <h3>Can I export one day?</h3>
@@ -118,4 +138,4 @@
   <p><a href="/docs/tracking/">Read how tracking works</a></p>
 </section>
 
-<p class="source-note">Apple details checked November 22, 2026 against the iOS 26 Visited Places guide and the current iPhone User Guide pages for finding photos by date and seeing photo information. Maps menus follow iOS 26; labels can vary by iOS version and region. The Google steps follow the existing Timeline guide and the linked Google Maps Help page, which could not be re-opened for this check. Fitness, Calendar and Wallet are described generally, without menu paths. Whereday features follow its published timeline, places and export references. The screenshot shows Whereday with invented data.</p>
+<p class="source-note">Apple details checked December 8, 2026: the iOS 26 Visited Places guide, the Clear location history guide (Significant Locations), Location Services &amp; Privacy, Apple’s Find Devices on iCloud.com page and the Personal Safety guide, plus the iPhone User Guide pages for finding photos by date and seeing photo information. The Significant Locations menu path follows the site’s existing guide; labels vary by iOS version and region. The Google steps follow the existing Timeline guide and the linked Google Maps Help page. Fitness, Calendar and Wallet are described generally, without menu paths. Whereday features follow its published timeline, places and export references. The screenshot shows Whereday with invented data.</p>

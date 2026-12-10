@@ -1,0 +1,153 @@
+name: CodeQL
+
+# Advanced CodeQL setup; replaces the repository's CodeQL "default setup" (GitHub rejects SARIF from an advanced
+# workflow while default setup is on, so default setup is disabled in the repository settings).
+#
+# Two tiers:
+# - analyze-pr (pull requests to main, pushes to main, nightly): actions, javascript-typescript and python need no
+#   build (`build-mode: none`) and run on Linux in a few minutes.
+# - analyze-nightly (nightly and on demand): swift and java-kotlin need a real build. Default setup's autobuild guessed
+#   a macOS build for every pull request (slow, and it starved the macOS runners the XCTest check needs) and failed
+#   for java-kotlin, so these build manually here, once a night, with the same commands the test workflows use:
+#   swift as xcodebuild-tests.yml's IsoMe build, java-kotlin as android-tests.yml's JDK/Gradle/SDK setup.
+# A failed or cancelled scheduled run opens, or comments on, the one open issue labelled `ci-nightly` (shared with
+# android-heavy-tests.yml, which closes it when its own nightly run is green again).
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  schedule:
+    # 04:30 UTC: a quiet hour, clear of the 07:00 UTC Android heavy tests.
+    - cron: '30 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: codeql-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  analyze-pr:
+    if: github.event_name != 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      security-events: write
+      actions: read
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [actions, javascript-typescript, python]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+      - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          category: /language:${{ matrix.language }}
+
+  analyze-nightly:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ${{ matrix.os }}
+    # Swift: the IsoMe build under CodeQL's tracer (the XCTest job's build alone is most of its 30 minutes).
+    timeout-minutes: ${{ matrix.language == 'swift' && 120 || 60 }}
+    permissions:
+      security-events: write
+      actions: read
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - language: swift
+            os: macos-latest
+          - language: java-kotlin
+            os: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      # java-kotlin: the JDK, Gradle cache and SDK setup of android-tests.yml's build job.
+      - if: matrix.language == 'java-kotlin'
+        uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
+        with:
+          distribution: temurin
+          java-version: '17.0.21+9'
+      # Caches Gradle's dependencies and wrapper between runs (written from main, read by branches).
+      - if: matrix.language == 'java-kotlin'
+        uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4.4.3
+      - name: Put the runner's Android command-line tools on PATH
+        if: matrix.language == 'java-kotlin'
+        run: echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
+      - name: Install compile SDK
+        if: matrix.language == 'java-kotlin'
+        working-directory: android
+        run: sdkmanager 'platforms;android-36' 'build-tools;35.0.0' "ndk;$(python3 scripts/verify_native_provenance.py --print-ndk-version)"
+
+      # swift: the runner's default Xcode, as in xcodebuild-tests.yml.
+      - name: Show Xcode version
+        if: matrix.language == 'swift'
+        run: xcodebuild -version
+
+      - uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: manual
+
+      # The XCTest workflow's project, scheme and configuration (scripts/test-ios.sh), as a build for any simulator
+      # without signing: CodeQL needs the compilation, not a runnable app.
+      - name: Build IsoMe (iOS Simulator)
+        if: matrix.language == 'swift'
+        run: >-
+          xcodebuild build -project IsoMe.xcodeproj -scheme IsoMe -configuration Debug
+          -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO
+
+      # The debug variants of every Android module (the app pulls in the JVM modules). A fresh runner has no build
+      # output and the build cache is off, so every Kotlin/Java source compiles under the tracer.
+      - name: Build Android debug
+        if: matrix.language == 'java-kotlin'
+        working-directory: android
+        run: ./gradlew assembleDebug --no-daemon --no-build-cache -Pkotlin.compiler.execution.strategy=in-process
+
+      - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          category: /language:${{ matrix.language }}
+
+  # Scheduled runs only: a manual dispatch has someone watching it.
+  report:
+    name: Report nightly result
+    needs: [analyze-pr, analyze-nightly]
+    if: always() && github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      # Opens or comments only: the issue is shared with android-heavy-tests.yml, so a green CodeQL run doesn't close it.
+      - name: Open or comment on the ci-nightly issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NEEDS: ${{ toJSON(needs) }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          failed=$(printf '%s' "$NEEDS" | jq -r 'to_entries[] | select(.value.result == "failure" or .value.result == "cancelled") | "\(.key) (\(.value.result))"')
+          [ -n "$failed" ] || exit 0
+          issue=$(gh issue list --label ci-nightly --state open --limit 1 --json number --jq '.[0].number // empty')
+          body=$(printf 'Nightly CodeQL failed on `%s`: %s\n\nFailed jobs:\n%s\n' "${GITHUB_SHA:0:12}" "$RUN_URL" "$(printf '%s\n' "$failed" | sed 's/^/- /')")
+          if [ -n "$issue" ]; then
+            gh issue comment "$issue" --body "$body"
+          else
+            gh label create ci-nightly --color B60205 --description 'Nightly CI failure' 2>/dev/null || true
+            gh issue create --title 'Nightly CI is failing' --label ci-nightly --body "$body"
+          fi

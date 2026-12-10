@@ -69,6 +69,12 @@ Count the days you spent in each country from a Whereday Country Days CSV or sta
 
 Expand each count to see its dates. [See how Whereday records country days](https://whereday.com/blog/track-days-in-country-iphone/).
 
+## [Schengen 90/180 calculator](https://whereday.com/tools/schengen-calculator/)
+
+Enter past and planned trips to see days used and left in the 180-day window, your last legal day, the earliest date for your next stay and the first day a planned trip would break the rule. Entry and exit days count as full days. This is a count, not a ruling. Your dates stay in your browser.
+
+Other countries or 183-day totals? [Use the days-in-country calculator](https://whereday.com/tools/country-days-calculator/).
+
 ## [Substantial presence test calculator](https://whereday.com/tools/substantial-presence-test-calculator/)
 
 Apply the IRS weighted three-year formula (31 days this year, 183 weighted days) to a Country Days CSV, US stays you type in or yearly counts. See the weight for each year, the total and which dates were counted. This is a count, not tax advice. Your file stays in your browser.
