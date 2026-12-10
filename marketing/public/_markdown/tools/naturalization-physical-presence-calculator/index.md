@@ -107,7 +107,7 @@ Filing early does not make you eligible sooner: you must still complete the resi
 
 ## Where to get your trip dates
 
-Form N-400 asks about trips outside the United States (see the [Form N-400 page](https://www.uscis.gov/n-400)). [Find your travel history](https://whereday.com/blog/find-your-travel-history/) explains how to get your CBP I-94 history, and how to check it against passports and booking records. Keeping your own record as you travel avoids rebuilding it from memory later.
+Form N-400 asks about trips outside the United States (see the [Form N-400 page](https://www.uscis.gov/n-400)). [Find your travel history](https://whereday.com/blog/find-your-travel-history/) explains how to get your CBP I-94 history, and how to check it against passports and booking records. For what the I-94 list shows and misses, see the [I-94 travel history guide](https://whereday.com/blog/i94-travel-history/). Keeping your own record as you travel avoids rebuilding it from memory later.
 
 The [substantial presence test calculator](https://whereday.com/tools/substantial-presence-test-calculator/) is for a different question: the IRS tax test has its own 183-day weighted formula and is unrelated to these immigration counts. To count days in each country, use the [days-in-country calculator](https://whereday.com/tools/country-days-calculator/), and see [how Whereday records country days](https://whereday.com/blog/track-days-in-country-iphone/).
 

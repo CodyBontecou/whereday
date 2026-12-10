@@ -81,6 +81,14 @@ Find existing Apple or Google records, check why a day is empty, and understand 
 
 Guide
 
+### [Google Maps Timeline: is it still available, and where is it now?](https://whereday.com/blog/google-maps-timeline/)
+
+Where to find Timeline on Android, iPhone and computer, why it is empty, and how to keep a copy.
+
+[Read the Timeline guide](https://whereday.com/blog/google-maps-timeline/)
+
+Guide
+
 ### [Android location history: where Google Timeline lives now](https://whereday.com/blog/android-location-history/)
 
 Open Timeline on Android, see why it is empty, export it and keep your own history.
@@ -118,6 +126,14 @@ Guide
 Combine CBP records, passports, email and phone history into one checked list of trips and dates.
 
 [Read the travel history guide](https://whereday.com/blog/find-your-travel-history/)
+
+Guide
+
+### [I-94 Travel History: What It Shows, What It Misses](https://whereday.com/blog/i94-travel-history/)
+
+Where to see it, why a trip can be missing, which CBP office handles which error.
+
+[Read the I-94 travel history guide](https://whereday.com/blog/i94-travel-history/)
 
 Guide
 

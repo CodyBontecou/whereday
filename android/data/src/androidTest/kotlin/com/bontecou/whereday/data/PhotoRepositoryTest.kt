@@ -138,25 +138,34 @@ class PhotoRepositoryTest {
     @Test fun revocationRemovalAndClearInvalidatePagingAndRecomputeRanks()=runBlocking {
         val assets=(0..2).map {PhotoAssetMetadata("content://synthetic/rank-$it",now,coordinate)}
         photos.sync(assets,range,true)
-        suspend fun liveSource():Pair<androidx.paging.PagingSource<Int,PhotoRow>,CompletableDeferred<Unit>> {
-            val source=photos.pagingSource(range)
-            val changed=CompletableDeferred<Unit>()
-            source.registerInvalidatedCallback {changed.complete(Unit)}
-            source.load(androidx.paging.PagingSource.LoadParams.Refresh(null,50,true))
-            return source to changed
-        }
-        var (source,changed)=liveSource()
-        photos.unavailable(assets[0].uri)
-        withTimeout(5000) {changed.await()};assertTrue(source.invalid)
-        assertNull(photos.rank(range,assets[0].uri));assertEquals(0,photos.rank(range,assets[1].uri))
-        val next=liveSource();source=next.first;changed=next.second
-        photos.remove(assets[1].uri)
-        withTimeout(5000) {changed.await()};assertTrue(source.invalid)
-        assertNull(photos.rank(range,assets[1].uri));assertEquals(0,photos.rank(range,assets[2].uri))
-        val finalSource=liveSource()
-        withContext(Dispatchers.IO) {db.clearAllTables()}
-        withTimeout(5000) {finalSource.second.await()};assertTrue(finalSource.first.invalid)
-        assertNull(photos.rank(range,assets[2].uri))
+        // Each paging source starts observing on its own coroutine, and the first observer of a table installs Room's
+        // change triggers asynchronously. When each invalidated source dropped the triggers and the next one had to put
+        // them back, a write could land before them and the await below timed out (nightly, 2026-12-05 and -06).
+        // One observer held for the whole test keeps the triggers installed; its first emission follows their sync.
+        val triggersReady=CompletableDeferred<Unit>()
+        val holdTriggers=launch(Dispatchers.IO) {db.invalidationTracker.createFlow("visible_photo_assets","photo_moments").collect {triggersReady.complete(Unit)}}
+        try {
+            withTimeout(5000) {triggersReady.await()}
+            suspend fun liveSource():Pair<androidx.paging.PagingSource<Int,PhotoRow>,CompletableDeferred<Unit>> {
+                val source=photos.pagingSource(range)
+                val changed=CompletableDeferred<Unit>()
+                source.registerInvalidatedCallback {changed.complete(Unit)}
+                source.load(androidx.paging.PagingSource.LoadParams.Refresh(null,50,true))
+                return source to changed
+            }
+            var (source,changed)=liveSource()
+            photos.unavailable(assets[0].uri)
+            withTimeout(5000) {changed.await()};assertTrue(source.invalid)
+            assertNull(photos.rank(range,assets[0].uri));assertEquals(0,photos.rank(range,assets[1].uri))
+            val next=liveSource();source=next.first;changed=next.second
+            photos.remove(assets[1].uri)
+            withTimeout(5000) {changed.await()};assertTrue(source.invalid)
+            assertNull(photos.rank(range,assets[1].uri));assertEquals(0,photos.rank(range,assets[2].uri))
+            val finalSource=liveSource()
+            withContext(Dispatchers.IO) {db.clearAllTables()}
+            withTimeout(5000) {finalSource.second.await()};assertTrue(finalSource.first.invalid)
+            assertNull(photos.rank(range,assets[2].uri))
+        } finally {holdTriggers.cancel()}
     }
     @Test fun fullLibraryPagingAndRanksIncludeUnknownDatesUnavailableAndUnmatchedReferences()=runBlocking {
         val unknown=(0 until 65).map {PhotoAssetMetadata("content://synthetic/unknown-%03d".format(it),null)}

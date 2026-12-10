@@ -137,6 +137,10 @@ Google steps follow Google Maps Help, Manage your Timeline (iOS), checked Novemb
 
 ## Read next
 
+- [Is Timeline still available?](https://whereday.com/blog/google-maps-timeline/)
+
+Where to find it on each device, and why it may be empty.
+
 - [Import a saved Google JSON](https://whereday.com/blog/import-google-timeline-iphone/)
 
 Preview visits and points before saving anything.
