@@ -167,7 +167,7 @@ steps:
     args:
       condition: visible
       selector:
-        identifier: onboarding-photos-toggle
+        identifier: onboarding-step-6
   - await: { idle: true }
   - echo: "Backfill: leave photos off and tap Skip — start fresh at (0.5, 0.917);
       expect the glance screen titled Leaving Home."

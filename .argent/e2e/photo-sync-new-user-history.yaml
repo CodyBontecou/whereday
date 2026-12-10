@@ -130,10 +130,10 @@ steps:
     args:
       condition: visible
       selector:
-        identifier: onboarding-photos-toggle
+        identifier: onboarding-step-6
       timeoutMs: 10000
       bundleId: com.bontecou.isome
-  - echo: "Backfill (onboarding-photos-toggle 'Match photos to places'): turn it on (the page no longer shows a day count)."
+  - echo: "Backfill (onboarding-step-6; 'Match photos to places' toggle): turn it on (the page no longer shows a day count)."
   - tap: { x: 0.5, y: 0.67 }
   - await: { idle: true }
   - echo: "Backfill (onboarding-next 'Continue'): tap; expect the Lock Screen page."

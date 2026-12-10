@@ -144,6 +144,13 @@ final class OnboardingFreeWeekTests: XCTestCase {
         }
         XCTAssertEqual(text(.init(placeName: "Home", canRecord: true)), "Home is stamped. Recording starts now.")
         XCTAssertEqual(text(.init(placeName: "  ", canRecord: true)), "Recording starts now.")
+        XCTAssertEqual(text(.init(placeName: nil, canRecord: true)), "Recording starts now.")
+        // No photo claim: photos are never turned into visits.
+        for today in [OnboardingTrialTimeline.Today(placeName: "Home", canRecord: true),
+                      .init(placeName: nil, canRecord: false)] {
+            XCTAssertFalse(text(today).contains("Photos"))
+            XCTAssertFalse(text(today).contains("earlier"))
+        }
         XCTAssertEqual(text(.init(placeName: nil, canRecord: false)), "Recording starts once location is allowed.")
     }
 
