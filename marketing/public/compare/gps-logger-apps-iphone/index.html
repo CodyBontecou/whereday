@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GPS Logger Apps for iPhone, Compared — Whereday</title>
+  <meta name="description" content="Compare iPhone GPS logger apps on background recording, Apple Watch, GPX export, free tiers and open source: myTracks, Open GPX Tracker, SensorLog, Whereday.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://whereday.com/compare/gps-logger-apps-iphone/">
+  <meta name="theme-color" content="#F3EFE6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F1626" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="GPS Logger Apps for iPhone, Compared — Whereday">
+  <meta property="og:description" content="Compare iPhone GPS logger apps on background recording, Apple Watch, GPX export, free tiers and open source: myTracks, Open GPX Tracker, SensorLog, Whereday.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://whereday.com/compare/gps-logger-apps-iphone/">
+  <meta property="og:image" content="https://whereday.com/screenshots/map-home.png">
+  <meta property="og:image:alt" content="Whereday’s map home with today’s route coloured by place, using an invented journal">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GPS Logger Apps for iPhone, Compared — Whereday">
+  <meta name="twitter:description" content="Compare iPhone GPS logger apps on background recording, Apple Watch, GPX export, free tiers and open source: myTracks, Open GPX Tracker, SensorLog, Whereday.">
+  <meta name="twitter:image" content="https://whereday.com/screenshots/map-home.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <style>:root {
+  color-scheme: light dark;
+  --paper: #F3EFE6;
+  --card: #FBF9F4;
+  --ink: #1E2B45;
+  --muted: #66645D;
+  --rule: #D8D2C3;
+  --rule-soft: #E4DED0;
+  --accent: #A8381F;
+  --rust: #C2462A;
+  --serif: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); font-size: 17px; line-height: 1.6; }
+a { color: var(--accent); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--rust); outline-offset: 4px; }
+.skip-link { position: absolute; left: 16px; top: -80px; padding: 12px; background: var(--card); z-index: 10; }
+.skip-link:focus { top: 16px; }
+.site-nav, .site-footer { max-width: 1120px; margin: auto; padding: 24px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.brand { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); font-family: var(--serif); font-size: 1.3rem; font-weight: 500; text-decoration: none; }
+.brand img { border-radius: 7px; }
+.nav-links, .footer-links { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+.nav-links a, .footer-links a { font-size: 14px; line-height: 20px; }
+.footer-links a { color: var(--ink); }
+.button { display: inline-flex; justify-content: center; align-items: center; min-height: 44px; padding: 10px 20px; border: 1px solid var(--ink); border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 15px; line-height: 22px; font-weight: 600; text-decoration: none; }
+.button:hover { background: #8E2E19; border-color: #8E2E19; text-decoration: none; }
+.button:active { transform: translateY(1px); }
+main { max-width: 960px; margin: auto; padding: 32px 24px 72px; }
+.breadcrumbs { font-family: var(--mono); font-size: 12px; line-height: 20px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 32px; }
+.breadcrumbs a { color: var(--muted); }
+.breadcrumbs ol { padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.breadcrumbs li { margin: 0; }
+.breadcrumbs li + li::before { content: "·"; margin-right: 8px; }
+.eyebrow, .byline, .source-note { color: var(--muted); font-size: 14px; line-height: 20px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; }
+h1, h2, h3 { font-family: var(--serif); text-wrap: balance; letter-spacing: -0.01em; color: var(--ink); }
+h1 { max-width: 760px; font-size: 52px; line-height: 1.05; margin: 16px 0 24px; font-weight: 400; }
+h2 { font-size: 32px; line-height: 1.15; font-weight: 400; margin: 0 0 16px; }
+h3 { font-size: 22px; line-height: 1.25; font-weight: 500; margin: 0 0 12px; }
+p { text-wrap: pretty; margin: 0 0 16px; }
+.lede { max-width: 680px; font-size: 20px; line-height: 1.55; color: var(--ink-soft, #3A465F); }
+header { padding-bottom: 40px; border-bottom: 1px solid var(--rule); }
+section { margin-top: 56px; }
+li { margin-bottom: 12px; }
+ul, ol { padding-left: 24px; }
+li::marker { color: var(--rust); }
+.table-scroll { overflow-x: auto; border: 1px solid var(--rule); border-radius: 18px; margin-bottom: 16px; background: var(--card); }
+table { width: 100%; border-collapse: collapse; background: var(--card); }
+caption { text-align: left; font-family: var(--serif); font-size: 19px; font-weight: 500; padding: 16px; }
+th, td { text-align: left; vertical-align: top; padding: 16px; border-bottom: 1px solid var(--rule-soft); min-width: 160px; }
+th + th, td + td { border-left: 1px solid var(--rule-soft); }
+thead { background: var(--paper-deep, #ECE6D8); }
+thead th { font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.product-example { margin: 48px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
+.product-example img { width: 240px; max-width: 100%; height: auto; border-radius: 28px; border: 6px solid var(--ink); }
+.route-example { margin: 48px 0; }
+.route-example img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--rule); }
+.route-example figcaption { max-width: none; margin-top: 12px; }
+figcaption { max-width: 320px; color: var(--muted); font-size: 14px; line-height: 20px; }
+.closing { padding: 36px; border-radius: 22px; background: var(--ink); color: var(--paper); }
+.closing h2, .closing h3 { color: var(--paper); font-size: 36px; line-height: 1.1; }
+.closing a:not(.button) { color: #F08A6B; }
+.closing .button { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+.closing .button:hover { background: #ECE6D8; border-color: #ECE6D8; }
+.card { padding: 24px; border: 1px solid var(--rule); border-radius: 18px; background: var(--card); }
+.site-footer { border-top: 1px solid var(--rule); }
+.article-toc { padding: 24px; border: 1px solid var(--rule); border-radius: 18px; background: var(--card); margin-top: 24px; }
+.article-toc ol { margin-bottom: 0; }
+pre { padding: 16px; border: 1px solid var(--rule); border-radius: 14px; background: var(--card); overflow-x: auto; font-size: 14px; line-height: 20px; }
+code, pre { font-family: var(--mono); }
+code { overflow-wrap: anywhere; font-size: 0.92em; }
+pre code { overflow-wrap: normal; }
+@media (max-width: 640px) {
+  .site-nav, .site-footer { padding: 16px; gap: 16px; }
+  .nav-links { gap: 12px; }
+  .nav-links a:not(.button) { display: none; }
+  main { padding: 24px 16px 48px; }
+  h1 { font-size: 38px; line-height: 1.08; }
+  h2 { font-size: 26px; line-height: 1.2; }
+  .lede { font-size: 18px; line-height: 28px; }
+  .closing { padding: 24px; }
+  .closing h2 { font-size: 30px; line-height: 36px; }
+  .product-example { flex-direction: column; align-items: flex-start; }
+}
+</style>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://whereday.com/compare/gps-logger-apps-iphone/",
+      "url": "https://whereday.com/compare/gps-logger-apps-iphone/",
+      "name": "GPS Logger Apps for iPhone, Compared — Whereday",
+      "description": "Compare iPhone GPS logger apps on background recording, Apple Watch, GPX export, free tiers and open source: myTracks, Open GPX Tracker, SensorLog, Whereday.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-10",
+      "author": {
+        "@type": "Person",
+        "name": "Cody Bontecou",
+        "url": "https://isolated.tech"
+      },
+      "headline": "GPS logger apps for iPhone, compared",
+      "datePublished": "2026-12-10",
+      "mainEntityOfPage": "https://whereday.com/compare/gps-logger-apps-iphone/",
+      "image": "https://whereday.com/screenshots/map-home.png",
+      "publisher": {
+        "@type": "Organization",
+        "name": "isolated.tech",
+        "url": "https://isolated.tech"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Whereday",
+          "item": "https://whereday.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Compare",
+          "item": "https://whereday.com/compare/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "GPS logger apps for iPhone",
+          "item": "https://whereday.com/compare/gps-logger-apps-iphone/"
+        }
+      ]
+    }
+  ]
+}</script>
+<style id="shared-navigation-styles">/* Whereday "Reimagined" theme — shared fonts, tokens and base type. Inlined on every page by build_navigation.py, after each page's own styles, so these tokens win. */
+@font-face { font-family: "Inter"; src: url("/assets/fonts/inter-latin-var.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Geist"; src: url("/assets/fonts/geist-var.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("/assets/fonts/ibm-plex-mono-latin-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "IBM Plex Mono"; src: url("/assets/fonts/ibm-plex-mono-latin-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+:root {
+  color-scheme: light dark;
+  --paper: #F3EFE6; --paper-deep: #ECE6D8; --paper-warm: #F7F4EC; --card: #FBF9F4;
+  --ink: #1E2B45; --ink-soft: #3A465F; --mute: #66645D; --muted: #66645D;
+  --rule: #D8D2C3; --rule-soft: #E4DED0;
+  --accent: #A8381F; --accent-deep: #8E2E19; --accent-soft: rgba(194, 70, 42, 0.10); --rust: #C2462A;
+  --ochre: #B7862B; --sage: #5E7F5A; --slate: #7A86A8;
+  --lcd: #3F5C3C; --lcd-bright: #5E7F5A; --lcd-bg: #DFE6D6;
+  --danger: #A8381F; --warning: #8A6420;
+  --serif: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --display: var(--serif);
+  --radius: 14px; --radius-lg: 22px;
+  --shadow: 0 18px 50px -30px rgba(30, 43, 69, 0.45);
+}
+html { background: var(--paper); }
+body { font-family: var(--sans); color: var(--ink); background: var(--paper); }
+::selection { background: rgba(194, 70, 42, 0.18); }
+:where(h1, h2, h3) { font-family: var(--serif); letter-spacing: -0.02em; }
+:where(h1, h2, h3) em { font-style: normal; }
+:where(a):focus-visible { outline: 2px solid var(--rust); outline-offset: 3px; border-radius: 4px; }
+/* Shared components across hand-built pages */
+.btn { border-radius: 999px; font-family: var(--sans); text-transform: none; letter-spacing: 0; font-weight: 600; }
+.btn-primary, .btn.btn-primary { background: var(--ink); border-color: var(--ink); color: var(--paper) !important; }
+.btn-primary:hover { background: var(--accent-deep); border-color: var(--accent-deep); }
+.btn-ghost { border-color: var(--ink); }
+.eyebrow::before { background: var(--rust); }
+.ticker { background: var(--ink); border-color: var(--ink); }
+.ticker-track { color: var(--paper); }
+.ticker-track span::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #F08A6B; }
+/* Navigation */
+.shared-navigation .brand { font-family: var(--serif); font-size: 1.3rem; font-weight: 500; letter-spacing: -0.01em; text-transform: none; color: var(--ink); }
+.shared-navigation .brand img { border-radius: 7px; border: 0; }
+.shared-navigation .brand-dot { display: none; }
+nav.top.shared-navigation { background: rgba(243, 239, 230, 0.9); border-bottom-color: var(--rule); }
+.shared-navigation .nav-links > .btn, .shared-navigation .nav-links > .button { border-radius: 999px; padding-inline: 18px; background: var(--ink); border-color: var(--ink); color: var(--paper) !important; font-family: var(--sans); text-transform: none; letter-spacing: 0; font-weight: 600; }
+.shared-navigation .nav-links > .btn:hover, .shared-navigation .nav-links > .button:hover { background: var(--accent-deep); border-color: var(--accent-deep); transform: none; }
+.shared-navigation .nav-links { display:flex; align-items:center; gap:16px; margin-left:auto; position:relative; }
+.shared-navigation .desktop-navigation { display:flex; align-items:center; gap:16px; }
+.shared-navigation .desktop-navigation a { display:inline-block; font:inherit; font-size:14px; line-height:20px; letter-spacing:normal; text-transform:none; color:var(--ink, #1E2B45); text-decoration:none; }
+.shared-navigation .desktop-navigation a:hover { text-decoration:underline; }
+.shared-navigation a[aria-current] { text-decoration:underline; text-underline-offset:4px; }
+.shared-navigation .mobile-navigation { display:none; }
+.shared-navigation summary { cursor:pointer; padding:8px 12px; min-height:44px; border:1px solid var(--rule, #D8D2C3); border-radius:999px; background:var(--paper, #F3EFE6); color:var(--ink, #1E2B45); font:inherit; font-size:14px; line-height:24px; font-weight:600; }
+.shared-navigation summary:active { transform:translateY(1px); }
+.shared-navigation summary:focus-visible, .shared-navigation a:focus-visible { outline:2px solid var(--rust, #C2462A); outline-offset:4px; }
+.shared-navigation .nav-links > .btn, .shared-navigation .nav-links > .button { min-height:44px; font-size:14px; line-height:20px; }
+.shared-navigation .mobile-navigation-links { position:absolute; right:0; top:calc(100% + 8px); width:min(320px, calc(100vw - 32px)); max-height:70vh; max-height:calc(100dvh - 160px); overflow-y:auto; background:var(--paper, #F3EFE6); border:1px solid var(--rule, #D8D2C3); border-radius:8px; padding:8px; z-index:100; }
+.shared-navigation .mobile-navigation-links a { display:block; font:inherit; font-size:16px; line-height:24px; letter-spacing:normal; text-transform:none; color:var(--ink, #1E2B45); padding:12px 16px; min-height:44px; text-decoration:none; border-radius:4px; }
+.shared-navigation .mobile-navigation-links a[aria-current] { text-decoration:underline; }
+.shared-navigation .mobile-navigation-links a:active { background:#ECE6D8; }
+@media (hover:hover) and (pointer:fine) { .shared-navigation summary:hover, .shared-navigation .mobile-navigation-links a:hover { background:#ECE6D8; } }
+@media (max-width:960px) {
+  .shared-navigation .desktop-navigation { display:none; }
+  .shared-navigation .mobile-navigation { display:block; }
+  .shared-navigation .nav-inner { flex-wrap:wrap; gap:12px; padding:16px; }
+  nav.site-nav.shared-navigation { padding:16px; gap:12px; }
+  .shared-navigation .nav-links { gap:8px; flex-wrap:nowrap; }
+}
+/* Night ink: dark appearance follows the system setting */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #0F1626; --paper-deep: #141C30; --paper-warm: #121A2C; --card: #18213A;
+    --ink: #ECE6D8; --ink-soft: #C9CEDA; --mute: #9AA3B8; --muted: #9AA3B8;
+    --rule: #2C3754; --rule-soft: #222C46;
+    --accent: #F0805F; --accent-deep: #F4A088; --accent-soft: rgba(240, 128, 95, 0.14); --rust: #F0805F;
+    --ochre: #E0B565; --sage: #9DC097; --slate: #8E9BC2;
+    --lcd: #9DC097; --lcd-bright: #9DC097; --lcd-bg: #1F2D24;
+    --danger: #F0805F; --warning: #E0B565; --warn-bg: #2A2416;
+    --shadow: 0 18px 50px -30px rgba(0, 0, 0, 0.8);
+  }
+  /* Panels that are ink-on-paper inverted in light mode stay dark here, one step above the page */
+  .privacy-strip, .trust-card, footer, .ticker, .closing, .cta-panel {
+    --paper: #ECE6D8; --ink: #1B2540; --card: #1B2540; --rule: #2C3754;
+    border: 1px solid #2C3754;
+  }
+  .privacy-readout { background: #141C30 !important; }
+  nav.top, nav.top.shared-navigation { background: rgba(15, 22, 38, 0.9); }
+  .hero-stats { background: var(--card); }
+  .phone { box-shadow: 0 40px 80px -36px rgba(0, 0, 0, 0.9); outline: 1px solid #2C3754; }
+  img[src*="app-store-qr"] { background: #FBF9F4; padding: 8px; border-radius: 10px; }
+  .shared-navigation .nav-links > .btn, .shared-navigation .nav-links > .button { color: #0F1626 !important; }
+  .btn-primary, .btn.btn-primary { color: #0F1626 !important; }
+  .pricing-side .anti-features li::before, .checklist li::before { background-color: #3F5C3C; }
+}
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="site-nav shared-navigation" aria-label="Primary navigation"><a class="brand" href="/"><img src="/app-icon-28.webp" srcset="/app-icon-28.webp 1x, /app-icon-84.webp 3x" width="28" height="28" alt="">Whereday</a><div class="nav-links"><div class="desktop-navigation"><a href="/blog/">Guides</a><a href="/tools/">Tools</a><a href="/compare/" aria-current="true">Compare</a><a href="/docs/">Docs</a><a href="/#pricing">Pricing</a></div><details class="mobile-navigation"><summary>Explore</summary><div class="mobile-navigation-links"><a href="/blog/">Guides</a><a href="/tools/">Tools</a><a href="/compare/" aria-current="true">Compare</a><a href="/docs/">Docs</a><a href="/#pricing">Pricing</a></div></details><a class="button" href="https://apps.apple.com/app/id6761960794">Download free</a></div></nav>
+  <main id="main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Whereday</a></li><li><a href="/compare/">Compare</a></li><li>GPS logger apps for iPhone</li></ol></nav>
+    <article aria-labelledby="article-title">
+    <header><p class="eyebrow">Practical iPhone guides</p><h1 id="article-title">GPS logger apps for iPhone, compared</h1><p class="lede">Which iPhone app should record a GPS track you can export as GPX? Compare apps by job. Whereday publishes this page and is one of the apps compared.</p><p class="byline">By <a href="https://isolated.tech">Cody Bontecou</a>, Whereday’s developer · Reviewed <time datetime="2026-12-10">December 10, 2026</time></p></header>
+    <section aria-labelledby="quick-answer">
+  <h2 id="quick-answer">Quick answer: which GPS logger app for iPhone?</h2>
+  <p>The best GPS logger app for iPhone depends on the job. For a plain track file from a hike or ride, look at myTracks or Open GPX Tracker; for raw sensor logs to analyse, SensorLog; for a whole day logged automatically, with places and routes, and exported as GPX, Whereday or Arc Timeline 4. Geo Tracker for iOS, GPS Logger Plus, Simple Logger and WayLog are also on the App Store.</p>
+  <p><strong>Disclosure: Whereday publishes this page and is one of the apps compared.</strong> Every claim about another app comes from that app’s own App Store listing, developer site or GitHub README, linked beside it, and was checked on December 10, 2026. We did not test the other apps; “the listing says” means exactly that. Where a source says nothing, the cell reads “not stated”, which means we found no statement, not that the feature is absent.</p>
+  <nav class="article-toc" aria-label="In this post"><strong>In this post</strong><ol><li><a href="#which-kind">Logger, tracker or journal: which do you need?</a></li><li><a href="#comparison">Comparison table</a></li><li><a href="#notes">App notes</a></li><li><a href="#before-trip">What should you check before a long trip?</a></li><li><a href="#after-gpx">What can you do with the GPX afterwards?</a></li><li><a href="#faq">FAQ</a></li></ol></nav>
+</section>
+
+<section aria-labelledby="which-kind">
+  <h2 id="which-kind">Logger, tracker or journal: which do you need?</h2>
+  <ul>
+    <li><strong>A logger</strong> writes location points to a file, usually GPX, and nothing more. You start it, stop it and open the file elsewhere.</li>
+    <li><strong>A workout or hiking tracker</strong> records one session with distance, pace and a map. Apple Watch workout routes are in this group: they appear in the Fitness app (<a href="https://support.apple.com/guide/watch/apd91635a9e6/watchos">Apple</a>), and Apple doesn’t document a GPX export of them. See <a href="/blog/apple-watch-location-history/">Apple Watch location history</a>.</li>
+    <li><strong>A journal</strong> records all day and infers visits and places from the points. See <a href="/compare/location-history-apps-iphone/">location history apps for iPhone</a> for that job.</li>
+  </ul>
+  <p>Searching “GPS logger app” mostly returns Android apps. GPSLogger by mendhak and BasicAirData GPS Logger are Android apps, so they are not in the table. If you are on Android, read <a href="/blog/android-location-history/">Android location history</a>. This page is for iPhone only.</p>
+  <p>A GPX file stores tracks, routes and waypoints as XML; the format is defined by the <a href="https://www.topografix.com/gpx.asp">GPX 1.1 schema</a>. New to it? Read <a href="/blog/what-is-a-gpx-file/">what a GPX file is</a>.</p>
+</section>
+
+<section aria-labelledby="comparison">
+  <h2 id="comparison">Which iPhone GPS logger does what? Comparison table</h2>
+  <div class="table-scroll" role="region" aria-label="iPhone GPS logger apps compared" tabindex="0">
+    <table>
+      <caption>iPhone GPS logger apps compared on the same criteria (sources checked December 10, 2026)</caption>
+      <thead><tr><th scope="col">App</th><th scope="col">Records in background</th><th scope="col">Apple Watch</th><th scope="col">Interval / filter control</th><th scope="col">Export formats</th><th scope="col">Free tier exports?</th><th scope="col">Open source</th><th scope="col">Account needed</th><th scope="col">Visits / places</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">myTracks – The GPS-Logger</th><td>Listing warns that “background and standby tracking” use battery; Diary Mode makes one track per day (<a href="https://apps.apple.com/us/app/mytracks-the-gps-logger/id358697908">listing</a>)</td><td>Record, start, stop and add waypoints from the watch “even without your iPhone” (<a href="https://apps.apple.com/us/app/mytracks-the-gps-logger/id358697908">listing</a>)</td><td>Watch recording: accuracy threshold, time interval, record only when moving, smoothing; iPhone settings not stated (<a href="https://apps.apple.com/us/app/mytracks-the-gps-logger/id358697908">listing</a>)</td><td>GPX, KML, KMZ, ZIP (<a href="https://apps.apple.com/us/app/mytracks-the-gps-logger/id358697908">listing</a>)</td><td>Not stated: free to download with optional Premium, what it unlocks not stated (<a href="https://apps.apple.com/us/app/mytracks-the-gps-logger/id358697908">listing</a>)</td><td>Not stated</td><td>Listing: none required; iCloud sync (<a href="https://apps.apple.com/us/app/mytracks-the-gps-logger/id358697908">listing</a>)</td><td>Not stated</td></tr>
+        <tr><th scope="row">Open GPX Tracker</th><td>Listing: “may use your location even when it isn’t open” (<a href="https://apps.apple.com/us/app/open-gpx-tracker/id984503772">listing</a>)</td><td>Yes: create GPX files on the Watch and send them to the iPhone (<a href="https://github.com/merlos/iOS-Open-GPX-Tracker">README</a>)</td><td>Not stated</td><td>GPX (<a href="https://apps.apple.com/us/app/open-gpx-tracker/id984503772">listing</a>)</td><td>Free, “no ads, no in-app purchases” (<a href="https://apps.apple.com/us/app/open-gpx-tracker/id984503772">listing</a>)</td><td>Yes, GPL-3.0 (<a href="https://github.com/merlos/iOS-Open-GPX-Tracker">README</a>)</td><td>Not stated; data kept on phone or in your iCloud (<a href="https://github.com/merlos/iOS-Open-GPX-Tracker">README</a>)</td><td>No: tracks and waypoints (<a href="https://github.com/merlos/iOS-Open-GPX-Tracker">README</a>)</td></tr>
+        <tr><th scope="row">Geo Tracker for iOS</th><td>Site: records “for hours while minimizing battery drain” (<a href="https://geo-tracker.org">site</a>)</td><td>Not stated</td><td>Not stated</td><td>GPX, KML, KMZ (<a href="https://apps.apple.com/app/geo-tracker-gps-tracker/id1610586137">listing</a>)</td><td>Not stated: free with in-app purchases (<a href="https://apps.apple.com/app/geo-tracker-gps-tracker/id1610586137">listing</a>)</td><td>Not stated</td><td>Not stated; tracks stored locally (<a href="https://apps.apple.com/app/geo-tracker-gps-tracker/id1610586137">listing</a>)</td><td>Emoji-tagged map markers, not inferred places (<a href="https://geo-tracker.org">site</a>)</td></tr>
+        <tr><th scope="row">GPS Logger Plus</th><td>Not stated; listing mentions turning the screen off while recording (<a href="https://apps.apple.com/us/app/gps-logger-plus/id1620993644">listing</a>)</td><td>Not stated; listing names no watchOS support (<a href="https://apps.apple.com/us/app/gps-logger-plus/id1620993644">listing</a>)</td><td>Recorded at a 1.0-second interval (<a href="https://apps.apple.com/us/app/gps-logger-plus/id1620993644">listing</a>)</td><td>Text log files in the Files app; GPX not stated (<a href="https://apps.apple.com/us/app/gps-logger-plus/id1620993644">listing</a>)</td><td>Paid app; US listing showed $2.99 on December 10, 2026 (<a href="https://apps.apple.com/us/app/gps-logger-plus/id1620993644">listing</a>)</td><td>Not stated</td><td>Not stated</td><td>Not stated</td></tr>
+        <tr><th scope="row">Simple Logger</th><td>Listing: “may use your location even when it isn’t open” (<a href="https://apps.apple.com/us/app/simple-logger/id861791141">listing</a>)</td><td>Not stated; listing names no watchOS support (<a href="https://apps.apple.com/us/app/simple-logger/id861791141">listing</a>)</td><td>You can set the interval of points (<a href="https://apps.apple.com/us/app/simple-logger/id861791141">listing</a>)</td><td>.gpx and .kml (<a href="https://apps.apple.com/us/app/simple-logger/id861791141">listing</a>)</td><td>Listed as free (<a href="https://apps.apple.com/us/app/simple-logger/id861791141">listing</a>)</td><td>Not stated</td><td>No app account; iCloud for Mac sharing (<a href="https://apps.apple.com/us/app/simple-logger/id861791141">listing</a>)</td><td>Not stated</td></tr>
+        <tr><th scope="row">WayLog – Simple GPS Tracker</th><td>Listing: “may use your location even when it isn’t open”; can resume a recording after an unexpected quit (<a href="https://apps.apple.com/us/app/waylog-simple-gps-tracker/id1600437626">listing</a>)</td><td>Yes, records on the Watch alone; requires watchOS 10 (<a href="https://apps.apple.com/us/app/waylog-simple-gps-tracker/id1600437626">listing</a>)</td><td>Not stated</td><td>GPX; exporting several records as one ZIP needs the paid version (<a href="https://apps.apple.com/us/app/waylog-simple-gps-tracker/id1600437626">listing</a>)</td><td>Single-record GPX export: not stated; free with in-app purchases (<a href="https://apps.apple.com/us/app/waylog-simple-gps-tracker/id1600437626">listing</a>)</td><td>Not stated</td><td>Not stated</td><td>Not stated; records are searchable by address, date and tag (<a href="https://apps.apple.com/us/app/waylog-simple-gps-tracker/id1600437626">listing</a>)</td></tr>
+        <tr><th scope="row">SensorLog</th><td>iPhone: listing says long-term accelerometer recording up to 12 hours with the app not active; other sensors not stated (<a href="https://apps.apple.com/us/app/sensorlog/id388014573">listing</a>)</td><td>Yes, with limits on background logging (<a href="https://apps.apple.com/us/app/sensorlog/id388014573">listing</a>)</td><td>Sampling rate up to 100 Hz depending on device and sensor (<a href="https://apps.apple.com/us/app/sensorlog/id388014573">listing</a>)</td><td>CSV, JSON, TCP/UDP, HTTP(S); no GPX stated (<a href="https://apps.apple.com/us/app/sensorlog/id388014573">listing</a>)</td><td>Paid app; listing showed $2.99 on December 10, 2026 (<a href="https://apps.apple.com/us/app/sensorlog/id388014573">listing</a>)</td><td>Not stated</td><td>Not stated</td><td>No: raw sensors including location</td></tr>
+        <tr><th scope="row">Arc Timeline 4 (Big Paua)</th><td>Not stated in the sources checked</td><td>Not stated</td><td>Not stated</td><td>JSON or GPX (<a href="https://www.bigpaua.com/arcapp/">Big Paua</a>)</td><td>“A free trial is included. An active subscription or lifetime purchase is required after the trial period.” (<a href="https://apps.apple.com/us/app/arc-timeline-4/id6740688708">listing</a>)</td><td>Not stated</td><td>“No accounts, no sign-ups” (<a href="https://apps.apple.com/us/app/arc-timeline-4/id6740688708">listing</a>)</td><td>Yes: automatic timeline of where you go and how long you stay (<a href="https://apps.apple.com/us/app/arc-timeline-4/id6740688708">listing</a>)</td></tr>
+        <tr><th scope="row">Whereday (formerly iso.me; publisher of this page)</th><td>Yes, with Always location permission (<a href="/docs/tracking/">docs</a>)</td><td>Yes, records on the Watch and syncs to the iPhone (<a href="/docs/apple-watch/">docs</a>)</td><td>Distance filter 5 to 200 m, default 5 m (<a href="/docs/tracking/">docs</a>)</td><td>Points export as GPX, CSV or GeoJSON (<a href="/blog/record-iphone-route-gpx/">guide</a>)</td><td>Import and Export Preview are free; new users from 1.8 keep exports after tracking access expires; existing free users keep their earlier export-unlock requirement</td><td>No open-source licence stated</td><td>No Whereday account (<a href="/docs/privacy-data/">docs</a>)</td><td>Yes, visits and GPS routes (<a href="/docs/tracking/">docs</a>)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="source-note">Checked December 10, 2026. Apps change; confirm on the linked page before you rely on a cell. We don’t list competitor prices except where noted with a date.</p>
+</section>
+
+<section aria-labelledby="notes">
+  <h2 id="notes">App notes: what each one does well and where it stops</h2>
+
+  <h3 id="mytracks">myTracks – The GPS-Logger</h3>
+  <p><strong>Does well:</strong> the listing says it turns an iPhone or Apple Watch into a GPS logger, with waypoints, a Diary Mode that creates one track per day, and export as GPX, KML, KMZ or ZIP. No account is required and data syncs by iCloud. <strong>Limits:</strong> the listing doesn’t say which features the optional Premium subscription locks, and doesn’t mention visits or places. <strong>Suits:</strong> a plain track file from a hike, ride or trip, with an Apple Watch option. Sources: <a href="https://apps.apple.com/us/app/mytracks-the-gps-logger/id358697908">App Store listing</a>, <a href="https://mytracks4mac.info/">developer site</a>; checked December 10, 2026.</p>
+
+  <h3 id="open-gpx-tracker">Open GPX Tracker</h3>
+  <p><strong>Does well:</strong> an open-source (GPL-3.0) app that shows your route on a map, adds waypoints, caches browsed map areas for offline use and creates GPX files on an Apple Watch. The App Store listing says “no ads, no in-app purchases” and “Data Not Collected”. <strong>Limits:</strong> the README doesn’t describe background recording or interval settings, and the listing’s only background statement is the standard location notice. <strong>Suits:</strong> anyone who wants a free, inspectable track recorder. Sources: <a href="https://github.com/merlos/iOS-Open-GPX-Tracker">GitHub README</a>, <a href="https://apps.apple.com/us/app/open-gpx-tracker/id984503772">App Store listing</a>; checked December 10, 2026.</p>
+
+  <h3 id="geo-tracker">Geo Tracker for iOS</h3>
+  <p><strong>Does well:</strong> the site says it records tracks for hours while minimizing battery drain, turns a track into a navigation route, adds emoji-tagged markers and exports GPX, KML and KMZ. It says location data stays on your phone and that recording needs only a GPS signal, while map display may need a network. <strong>Limits:</strong> Apple Watch support, an account requirement and interval settings are not stated. The listing shows in-app purchases. <strong>Suits:</strong> a hiker who wants to follow a recorded track again. Sources: <a href="https://geo-tracker.org">geo-tracker.org</a>, <a href="https://apps.apple.com/app/geo-tracker-gps-tracker/id1610586137">App Store listing</a>; checked December 10, 2026.</p>
+
+  <h3 id="gps-logger-plus">GPS Logger Plus</h3>
+  <p><strong>Does well:</strong> a small paid logger. The listing says data is recorded at a 1.0-second interval, with each record including coordinates, altitude, speed, distance and heading, and shows a map and graph preview. Log files sit in the Files app and open in a text editor. <strong>Limits:</strong> the listing doesn’t state a GPX export, Apple Watch support or background behaviour. <strong>Suits:</strong> someone who wants a dense text log to process themselves. Source: <a href="https://apps.apple.com/us/app/gps-logger-plus/id1620993644">App Store listing</a>; checked December 10, 2026.</p>
+
+  <h3 id="simple-logger">Simple Logger</h3>
+  <p><strong>Does well:</strong> the listing describes a logger for GPS logs only, with a user-set interval of points, sharing as .gpx or .kml and no app account. It is listed as free. <strong>Limits:</strong> no Apple Watch support is listed, and the listing warns that continued background GPS use can drain the battery. <strong>Suits:</strong> a minimal, free track log. Source: <a href="https://apps.apple.com/us/app/simple-logger/id861791141">App Store listing</a>; checked December 10, 2026.</p>
+
+  <h3 id="waylog">WayLog – Simple GPS Tracker</h3>
+  <p><strong>Does well:</strong> the listing says you can record with an Apple Watch alone (watchOS 10 or later), view speed and altitude charts, tag and search records and import and export GPX. <strong>Limits:</strong> exporting several records as one ZIP needs the paid version, and the listing says the app contains advertising. It requires iOS 18.0 or later. <strong>Suits:</strong> walks, rides and drives where you want the Watch to record on its own. Source: <a href="https://apps.apple.com/us/app/waylog-simple-gps-tracker/id1600437626">App Store listing</a>; checked December 10, 2026.</p>
+
+  <h3 id="sensorlog">SensorLog</h3>
+  <p><strong>Does well:</strong> the listing describes logging iPhone, iPad and Apple Watch sensors, including location, accelerometer, device motion, pedometer and altimeter data, at up to 100 Hz depending on device and sensor, saved as CSV or JSON or streamed over TCP/UDP or HTTP(S). <strong>Limits:</strong> it is a sensor logger, not a map or track recorder, and the listing states no GPX export. Background logging has limits that the listing spells out. <strong>Suits:</strong> field researchers and data people who want raw timestamps, altitude and motion data. Source: <a href="https://apps.apple.com/us/app/sensorlog/id388014573">App Store listing</a>; checked December 10, 2026.</p>
+
+  <h3 id="arc-timeline">Arc Timeline 4</h3>
+  <p>This is Arc Timeline from Big Paua, not the Arc browser. <strong>Does well:</strong> the listing calls it an automatic timeline of where you go, how you get there and how long you stay, with all data stored on your device, no accounts, and export as JSON or GPX. <strong>Limits:</strong> we found no statement on background recording or Apple Watch, and after a free trial it needs a subscription or lifetime purchase. <strong>Suits:</strong> job 3, a whole day logged automatically. See <a href="/compare/location-history-apps-iphone/">location history apps for iPhone</a> for more. Sources: <a href="https://apps.apple.com/us/app/arc-timeline-4/id6740688708">App Store listing</a>, <a href="https://www.bigpaua.com/arcapp/">Big Paua</a>; checked December 10, 2026.</p>
+
+  <h3 id="whereday">Whereday</h3>
+  <p>We make Whereday, so weigh this section accordingly. <strong>Does well:</strong> Start records GPS routes and monitors visits together, and Always location permission allows background recording. The distance filter is 5, 10, 25, 50, 100 or 200 m. A Watch app can record without the iPhone nearby and syncs to the phone. In Export, choose <strong>Points</strong> and <strong>GPX</strong>, CSV or GeoJSON, and use Preview before saving. Sources: <a href="/docs/tracking/">tracking docs</a>, <a href="/docs/apple-watch/">Watch docs</a>, <a href="/blog/record-iphone-route-gpx/">how to record an iPhone route as GPX</a>.</p>
+  <p><strong>Limits:</strong> it is a journal first, so it records continuously rather than giving you a separate file per hike unless you export an outing. Detailed GPS uses battery while recording, and it does not import GPX. If you want only a track file, a plain logger above is simpler.</p>
+  <p><strong>Access:</strong> from version 1.8, new users need an eligible trial, subscription or Lifetime purchase to track. Existing users keep free tracking and prior purchase rights. Import and Export Preview are free. New users from 1.8 retain exports after tracking access expires; existing free users keep their previous export-unlock requirement. Prices are on <a href="/#pricing">the pricing section</a>.</p>
+</section>
+
+<section aria-labelledby="before-trip">
+  <h2 id="before-trip">What should you check in a GPS logger before a long trip?</h2>
+  <ol>
+    <li><strong>Location permission.</strong> Set it to Always, or the app may stop when the screen locks.</li>
+    <li><strong>Low Power Mode and background limits.</strong> Check the app keeps recording with the screen off.</li>
+    <li><strong>Distance filter against battery.</strong> A larger filter saves battery and thins the track; see the <a href="/blog/iphone-location-tracking-battery/">battery checklist</a>.</li>
+    <li><strong>A 10-minute walk.</strong> Record it, stop, export it.</li>
+    <li><strong>Open the file.</strong> Load it in the <a href="/tools/gpx-viewer/">GPX viewer</a> and follow <a href="/blog/check-gpx-file/">how to check a GPX file</a>.</li>
+  </ol>
+</section>
+
+<section aria-labelledby="after-gpx">
+  <h2 id="after-gpx">What can you do with the GPX afterwards?</h2>
+  <p>Trim or edit it in the <a href="/tools/gpx-editor/">GPX editor</a>, join days with <a href="/tools/merge-gpx/">merge GPX</a>, open it in <a href="/blog/gpx-to-google-maps/">Google Maps</a>, or convert with <a href="/tools/csv-to-gpx/">CSV to GPX</a> and <a href="/tools/kml-to-gpx/">KML to GPX</a>. These tools run in your browser.</p>
+</section>
+
+<section aria-labelledby="faq">
+  <h2 id="faq">FAQ</h2>
+  <h3>Does iPhone have a built-in GPS logger?</h3>
+  <p>No built-in app is documented as a GPS logger that exports a track file. Apple Watch workout routes appear in Fitness (<a href="https://support.apple.com/guide/watch/apd91635a9e6/watchos">Apple</a>), and Apple doesn’t document a GPX export for them. Install one of the apps above.</p>
+  <h3>Can an iPhone log GPS without cellular data?</h3>
+  <p>Geo Tracker’s site says recording needs only a GPS signal, while showing the map may need a network; Mapbox-based maps are what it recommends for offline use (<a href="https://geo-tracker.org">source</a>). Open GPX Tracker caches browsed map areas for offline use (<a href="https://github.com/merlos/iOS-Open-GPX-Tracker">README</a>). Check any app’s offline map support before you go.</p>
+  <h3>Which iPhone GPS logger is open source?</h3>
+  <p>Open GPX Tracker, which its README says is released under GPL-3.0 (<a href="https://github.com/merlos/iOS-Open-GPX-Tracker">GitHub</a>). We found no open-source statement for the others.</p>
+  <h3>Can I log GPS on Apple Watch without my iPhone?</h3>
+  <p>Per their own pages: myTracks (record “even without your iPhone”), WayLog (Apple Watch alone) and Whereday (<a href="/docs/apple-watch/">docs</a>) say yes. Open GPX Tracker creates GPX files on the Watch and sends them to the paired iPhone. Check the transfer back to the phone afterwards.</p>
+</section>
+
+<section class="closing" aria-labelledby="start">
+  <h2 id="start">Want your whole day logged automatically, with a GPX export?</h2>
+  <p>Whereday records visits and GPS routes on your iPhone, with an Apple Watch app, and exports Points as GPX. From version 1.8, new users need an eligible trial, subscription or Lifetime purchase to track; existing users keep free tracking and prior purchase rights.</p>
+  <a class="button" href="https://apps.apple.com/app/id6761960794">Download free for iPhone</a>
+  <p>See <a href="/#pricing">pricing</a>, or read <a href="/blog/record-iphone-route-gpx/">how to record an iPhone route as GPX</a>.</p>
+</section>
+
+    </article>
+    <nav class="article-toc" aria-labelledby="read-next-title"><h2 id="read-next-title">Read next</h2><ul><li><a href="/blog/record-iphone-route-gpx/">Record a route as GPX</a><p>Start, stop and export Points as GPX with Whereday.</p></li><li><a href="/tools/gpx-viewer/">Check a GPX file</a><p>Open a track in your browser without uploading it.</p></li><li><a href="/blog/android-location-history/">On Android?</a><p>Where Android keeps location history.</p></li></ul></nav>
+  </main>
+  <footer class="site-footer"><a class="brand" href="/">Whereday · isolated.tech</a><div class="footer-links"><a href="/blog/">Guides</a><a href="/compare/">Compare</a><a href="/docs/">Docs</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><!--email_off--><a href="mailto:cody.bontecou@gmail.com">Support</a><!--/email_off--></div></footer>
+  <!-- Cloudflare Web Analytics -->
+<script>
+(function () {
+  var productionHosts = {
+    'instareply.isolated.tech': true,
+    'voxboard.isolated.tech': true,
+    'healthmd.isolated.tech': true,
+    'whereday.com': true,
+    'gitsyncmd.isolated.tech': true,
+    'timemd.isolated.tech': true,
+    'imghost.isolated.tech': true
+  };
+
+  if (!productionHosts[window.location.hostname]) {
+    return;
+  }
+
+  function loadCloudflareBeacon() {
+    if (document.querySelector('script[src="https://static.cloudflareinsights.com/beacon.min.js"]')) {
+      return;
+    }
+
+    var script = document.createElement('script');
+    script.defer = true;
+    script.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    script.setAttribute('data-cf-beacon', '{"token":"090f363070334cddad5c5cc1509b8807"}');
+    document.head.appendChild(script);
+  }
+
+  fetch('https://img-host.costream.workers.dev/analytics-gate', {
+    cache: 'no-store',
+    mode: 'cors',
+    credentials: 'omit'
+  })
+    .then(function (response) {
+      return response.ok ? response.json() : { track: false };
+    })
+    .then(function (gate) {
+      if (gate && gate.track) {
+        loadCloudflareBeacon();
+      }
+    })
+    .catch(function () {
+      // Fail closed so excluded IPs are not accidentally tracked.
+    });
+})();
+</script>
+<!-- End Cloudflare Web Analytics -->
+<script id="shared-navigation-script" type="module" src="/assets/navigation.mjs?v=20261030"></script>
+<script defer src="/assets/acquisition.js"></script>
+</body>
+</html>

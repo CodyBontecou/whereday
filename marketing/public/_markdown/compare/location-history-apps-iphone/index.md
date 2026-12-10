@@ -31,6 +31,8 @@ In this post
 
 ## How we compared
 
+Need a plain track logger instead? Read [GPS logger apps for iPhone, compared](https://whereday.com/compare/gps-logger-apps-iphone/).
+
 Counting days per country? Read [apps that track days in each country, compared](https://whereday.com/compare/days-in-country-tracker-apps/).
 
 Looking for a travel journal rather than a location log? Read [travel journal apps for iPhone compared](https://whereday.com/compare/travel-journal-apps-iphone/).
