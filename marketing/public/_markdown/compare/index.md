@@ -9,6 +9,12 @@ Understand the account, recording, backup, and export choices before changing th
 
 By [Cody Bontecou](https://isolated.tech), Whereday’s developer · Reviewed October 30, 2026
 
+## [GPS logger apps for iPhone](https://whereday.com/compare/gps-logger-apps-iphone/)
+
+myTracks, Open GPX Tracker, Geo Tracker, GPS Logger Plus, Simple Logger, WayLog, SensorLog, Arc Timeline 4 and Whereday, compared on background recording, Apple Watch, GPX export and free tiers.
+
+[Compare GPS logger apps](https://whereday.com/compare/gps-logger-apps-iphone/)
+
 ## [Location history apps for iPhone](https://whereday.com/compare/location-history-apps-iphone/)
 
 Apple’s built-in features, Whereday, Arc Timeline 4, Google Maps Timeline, self-hosted Dawarich and family sharing apps, compared on routes, storage, exports and what you can see if you stop paying.

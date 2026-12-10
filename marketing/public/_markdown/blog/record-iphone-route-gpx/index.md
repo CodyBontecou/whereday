@@ -12,6 +12,8 @@ By [Cody Bontecou](https://isolated.tech), Whereday’s developer · Reviewed Oc
 
 ## Record first, then export the points
 
+Comparing apps first? See [GPS logger apps for iPhone](https://whereday.com/compare/gps-logger-apps-iphone/).
+
 To record an iPhone route as GPX with Whereday, start tracking before your trip, stop when you finish, then choose Points and GPX in Export. Select the right date range, preview the result, and save the file to Files or share it with a compatible route viewer.
 
 From version 1.8, new users need an eligible trial, subscription, or Lifetime purchase to track. Existing users keep free tracking and prior purchase rights. Supported import and Export Preview are free. New users from 1.8 retain exports after tracking access expires; existing free users keep their previous export-unlock requirement. This workflow exports a route recorded in Whereday; it does not extract old Apple Maps or Google Timeline history.
