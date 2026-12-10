@@ -166,16 +166,6 @@ struct OutingsView: View {
                             header
                             dayStepper
                                 .padding(.top, 14)
-                            overviewSection
-                                .padding(.top, 18)
-
-                            if timelineEvents.isEmpty {
-                                emptyTimelineSection
-                                    .padding(.top, 22)
-                            } else {
-                                timelineSection
-                                    .padding(.top, 22)
-                            }
 
                             Button {
                                 showingPhotoSuggestions = true
@@ -186,8 +176,18 @@ struct OutingsView: View {
                                     .frame(minHeight: 44)
                             }
                             .padding(.horizontal, 24)
-                            .padding(.top, 12)
+                            .padding(.top, 4)
                             .accessibilityIdentifier("timeline-photo-suggestions")
+                            overviewSection
+                                .padding(.top, 18)
+
+                            if timelineEvents.isEmpty {
+                                emptyTimelineSection
+                                    .padding(.top, 22)
+                            } else {
+                                timelineSection
+                                    .padding(.top, 22)
+                            }
 
                             DisclosureGroup {
                                 dayControlsSection
