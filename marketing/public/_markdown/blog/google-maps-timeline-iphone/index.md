@@ -14,6 +14,8 @@ By [Cody Bontecou](https://isolated.tech), Whereday’s developer · Reviewed No
 
 Open Google Maps, tap your profile picture or initial, then tap Your Timeline. That screen shows what Google Maps on this iPhone saved while Timeline was on. If Timeline was off, or the data was auto-deleted, deleted by you, or lives on another device, those days will be empty here.
 
+Wondering about Apple’s equivalent? Read whether there is an [Apple Maps timeline](https://whereday.com/blog/apple-maps-history/).
+
 Thinking of leaving Timeline? See [Google Timeline alternatives for iPhone, compared](https://whereday.com/compare/google-timeline-alternatives-iphone/).
 
 The rest of this guide covers why Timeline often looks different from what you remember, how to turn it on, what to check when days are missing, how to back it up and move it to a new iPhone, and how to export a copy you control.
@@ -134,6 +136,10 @@ Whereday records from now on and can’t fill in days nobody recorded.
 Google steps follow Google Maps Help, Manage your Timeline (iOS), checked November 21, 2026; menu labels can change during rollouts. The 2023 changes are as stated in Google’s Keyword post of December 12, 2023. Whereday claims follow its export and import, tracking and timeline docs.
 
 ## Read next
+
+- [Is Timeline still available?](https://whereday.com/blog/google-maps-timeline/)
+
+Where to find it on each device, and why it may be empty.
 
 - [Import a saved Google JSON](https://whereday.com/blog/import-google-timeline-iphone/)
 

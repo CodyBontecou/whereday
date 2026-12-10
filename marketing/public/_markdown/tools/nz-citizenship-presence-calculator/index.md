@@ -196,9 +196,9 @@ See how Whereday records country days and exports the CSV.
 
 Check past trips against official and personal records.
 
-- [Applying in Australia instead?](https://whereday.com/blog/australian-citizenship-residence-requirement/)
+- [Applying in Australia instead?](https://whereday.com/tools/australian-citizenship-calculator/)
 
-Count days in and outside Australia.
+Check the 4-year, 12-month and 90-day limits.
 
 - [Keeping Canadian PR status?](https://whereday.com/tools/pr-residency-obligation-calculator/)
 

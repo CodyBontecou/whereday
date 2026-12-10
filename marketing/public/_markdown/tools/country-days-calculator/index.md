@@ -105,6 +105,8 @@ Common situations
 
 ## How the Schengen 90/180 rule works
 
+Only need Schengen? Use the [Schengen calculator](https://whereday.com/tools/schengen-calculator/) for days left, your last legal day and when days come back.
+
 Short stays in the Schengen area are limited to 90 days in any 180-day period ([Regulation (EU) 2016/399, Article 6](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0399)). The 180 days are not a fixed calendar half-year. On any day you check, look back over the 180 days ending on that day, including it. Every date you spent in any member state in that window counts once, and the total must not be more than 90.
 
 Days drop out of the window as time passes, so your allowance comes back gradually. To be sure of another full 90-day stay, you need 90 days in a row with no Schengen presence before it. The calculator shows that date as the earliest start for a full 90 days, assuming you spend no more Schengen days after the reference date. The European Commission’s [short-stay calculator](https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/short-stay-calculator_en) uses the same rolling count.
@@ -185,6 +187,10 @@ Whereday records the countries you visit on your iPhone and exports this CSV. Vi
 - [Counting for NZ citizenship?](https://whereday.com/tools/nz-citizenship-presence-calculator/)
 
 Check 1,350 days and 240 a year, and the earliest date to apply.
+
+- [Counting for Australian citizenship?](https://whereday.com/tools/australian-citizenship-calculator/)
+
+Check the three residence limits and the earliest date to lodge.
 
 - [Counting UK absences for ILR?](https://whereday.com/tools/uk-ilr-absence-calculator/)
 

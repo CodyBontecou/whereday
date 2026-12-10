@@ -18,6 +18,8 @@ That makes three checks, and all three must pass on the day you apply: the 4-yea
 
 This is not legal advice. If your history is complicated, get professional help.
 
+Want to try your own dates? The [Australian citizenship calculator](https://whereday.com/tools/australian-citizenship-calculator/) runs the three checks in your browser and finds the earliest day you could lodge.
+
 In this guide
 - [The rule in one paragraph](https://whereday.com/blog/australian-citizenship-residence-requirement/#the-rule)
 - [The three counts](https://whereday.com/blog/australian-citizenship-residence-requirement/#three-counts)
@@ -56,7 +58,7 @@ The Act asks for presence for the 4 years immediately before you apply, and trea
 
 ## The official Residence Calculator
 
-Home Affairs has a [Residence Calculator](https://immi.homeaffairs.gov.au/help-support/tools/residence-calculator). It asks for the exact dates of your permanent residence and lawful residence, your intended lodgement date, and each trip out of and into Australia in the last 4 years. Its results are a guide only. This page complements it: it helps you build the trip list the calculator needs and check the totals by hand.
+Home Affairs has a [Residence Calculator](https://immi.homeaffairs.gov.au/help-support/tools/residence-calculator). It asks for the exact dates of your permanent residence and lawful residence, your intended lodgement date, and each trip out of and into Australia in the last 4 years. Its results are a guide only. This page complements it: it helps you build the trip list the calculator needs and check the totals by hand. Check your dates with the [Australian citizenship calculator](https://whereday.com/tools/australian-citizenship-calculator/) first, then confirm them in the official calculator.
 
 ## Build your trip list
 
@@ -64,7 +66,7 @@ List every trip out of Australia in the last 4 years: the date you left, the dat
 
 - Passport stamps. Australia does not stamp most passports, so don’t rely on them. Check every passport you held, and treat any stamps as one clue.
 - Airline and booking emails. Search for “boarding pass”, “e-ticket” and “itinerary”. A booking is a plan, not proof of travel, so confirm the dates against another source.
-- Phone location history. Whereday’s Country Days (see [how it works](https://whereday.com/blog/track-days-in-country-iphone/)) or an [imported Google Timeline export](https://whereday.com/blog/import-google-timeline-iphone/), if you have one, can show which days you were in another country. [How to find your travel history](https://whereday.com/blog/find-your-travel-history/) covers more sources.
+- Phone location history. Whereday’s Country Days (see [how it works](https://whereday.com/blog/track-days-in-country-iphone/)) or an [imported Google Timeline export](https://whereday.com/blog/import-google-timeline-iphone/), if you have one, can show which days you were in another country. [How to request your Australian movement records](https://whereday.com/blog/find-your-travel-history/#australia-movement-records) and [other sources](https://whereday.com/blog/find-your-travel-history/) are covered in the travel history guide.
 
 Cross-check. Put the trips in one table. Every departure should have a return, and every return a departure. A trip with only one end is a gap to resolve. Two trips that overlap are an error in one of the sources. Where sources disagree by a day, check the ticket before choosing a date.
 
@@ -128,6 +130,10 @@ Whereday records the countries you’re in on your iPhone, so your next count st
 [Download free for iPhone](https://apps.apple.com/app/id6761960794)
 
 ## Read next
+
+- [Check your dates with the calculator](https://whereday.com/tools/australian-citizenship-calculator/)
+
+Three checks, the earliest lodgement day and both travel-day conventions.
 
 - [Applying in Canada instead?](https://whereday.com/blog/canadian-citizenship-physical-presence/)
 

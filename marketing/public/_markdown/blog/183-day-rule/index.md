@@ -142,6 +142,10 @@ Written November 28, 2026 from the IRS, HMRC and OECD pages linked above, and fr
 
 Check 1,350 days and 240 a year.
 
+- [Counting for Australian citizenship?](https://whereday.com/tools/australian-citizenship-calculator/)
+
+Check the 4-year, 12-month and 90-day limits.
+
 - [Applying for Irish citizenship?](https://whereday.com/blog/irish-citizenship-reckonable-residence/)
 
 Count 1,826 days and the 70-day limit.

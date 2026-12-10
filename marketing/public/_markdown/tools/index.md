@@ -69,6 +69,12 @@ Count the days you spent in each country from a Whereday Country Days CSV or sta
 
 Expand each count to see its dates. [See how Whereday records country days](https://whereday.com/blog/track-days-in-country-iphone/).
 
+## [Schengen 90/180 calculator](https://whereday.com/tools/schengen-calculator/)
+
+Enter past and planned trips to see days used and left in the 180-day window, your last legal day, the earliest date for your next stay and the first day a planned trip would break the rule. Entry and exit days count as full days. This is a count, not a ruling. Your dates stay in your browser.
+
+Other countries or 183-day totals? [Use the days-in-country calculator](https://whereday.com/tools/country-days-calculator/).
+
 ## [Substantial presence test calculator](https://whereday.com/tools/substantial-presence-test-calculator/)
 
 Apply the IRS weighted three-year formula (31 days this year, 183 weighted days) to a Country Days CSV, US stays you type in or yearly counts. See the weight for each year, the total and which dates were counted. This is a count, not tax advice. Your file stays in your browser.
@@ -110,6 +116,12 @@ Want the rules first? [Read the 1,095-day guide](https://whereday.com/blog/canad
 Check the 1,350 days and 240 days a year for New Zealand citizenship from trips you type or a Country Days CSV. See each of the 5 years before the application date, the total, the lowest rolling 365 days, and the earliest date you could apply, with a choice of how travel days count. This is a count, not legal advice. Your dates stay in your browser.
 
 Want the rule first? [Read the NZ guide](https://whereday.com/blog/new-zealand-citizenship-presence-requirement/).
+
+## [Australian citizenship calculator](https://whereday.com/tools/australian-citizenship-calculator/)
+
+Check the three residence limits for Australian citizenship by conferral: lawful presence across the 4 years, no more than 12 months away in those years, and 12 months as a permanent resident with no more than 90 days away. See each check with its margin, the earliest day you could lodge and both travel-day conventions. A guide only: the Home Affairs Residence Calculator is the authority. Your dates stay in your browser.
+
+Want the rule first? [Read the Australian guide](https://whereday.com/blog/australian-citizenship-residence-requirement/).
 
 ## [GPX viewer and file inspector](https://whereday.com/tools/gpx-viewer/)
 

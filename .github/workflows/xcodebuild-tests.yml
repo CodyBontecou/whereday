@@ -23,7 +23,7 @@ jobs:
 
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       # Mini only: pin Xcode 27.2 (no sudo; exports DEVELOPER_DIR) and reuse one DerivedData
       # folder across runs. Hosted runs use the image's default Xcode and a fresh build.
@@ -64,9 +64,14 @@ jobs:
           if [[ -n "${WHEREDAY_DERIVED:-}" ]]; then args+=(--derived-data-path "$WHEREDAY_DERIVED"); fi
           scripts/test-ios.sh "${args[@]}"
 
+      # CI retries a failed test once (scripts/test-ios.sh); list the ones that passed only on retry.
+      - name: Report tests that passed only on retry
+        if: always()
+        run: python3 .github/scripts/flaky_tests.py xcresult artifacts/test-results/IsoMe.xcresult
+
       - name: Upload xcresult on failure
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: IsoMe.xcresult
           path: artifacts/test-results/IsoMe.xcresult

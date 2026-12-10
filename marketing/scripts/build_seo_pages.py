@@ -48,7 +48,7 @@ PAGES = [
         "headline": "Choose how you keep your location history.",
         "description": "Compare Whereday with Google Timeline on iPhone: accounts, recording, backups, exports, and the limits of moving an existing archive.",
         "lede": "Understand the account, recording, backup, and export choices before changing the way you keep your own visits and routes.",
-        "content": '<section class="card"><h2><a href="/compare/location-history-apps-iphone/">Location history apps for iPhone</a></h2><p>Apple’s built-in features, Whereday, Arc Timeline 4, Google Maps Timeline, self-hosted Dawarich and family sharing apps, compared on routes, storage, exports and what you can see if you stop paying.</p><a href="/compare/location-history-apps-iphone/">Compare location history apps</a></section><section class="card"><h2><a href="/compare/google-timeline-alternatives-iphone/">Google Maps Timeline alternatives for iPhone</a></h2><p>Whereday, Arc Timeline 4, Dawarich and newer iPhone diary apps, compared on which Google export each can read, visits and routes, day view and storage.</p><a href="/compare/google-timeline-alternatives-iphone/">Compare Timeline alternatives</a></section><section class="card"><h2><a href="/compare/days-in-country-tracker-apps/">Apps that track days in each country</a></h2><p>Whereday, Country Days Tracker apps, TaxBird, Domicile365, Monaeo, Flamingo and TrackingDays, compared by job: travel and visa counts, US state residency, team compliance, and exportable dates.</p><a href="/compare/days-in-country-tracker-apps/">Compare day-counting apps</a></section><section class="card"><h2><a href="/compare/travel-journal-apps-iphone/">Travel journal apps for iPhone</a></h2><p>Polarsteps, FindPenguins, Journi, Day One, Apple Journal and Whereday, compared on automatic recording, where the journal lives, export formats and price.</p><a href="/compare/travel-journal-apps-iphone/">Compare travel journal apps</a></section><section class="card"><h2><a href="/compare/polarsteps-alternatives/">Polarsteps alternatives for iPhone</a></h2><p>FindPenguins, Journi, Day One, Apple Journal, Visited, Wanderlog and Whereday, sorted by why you are leaving Polarsteps: privacy, file export, writing, a country map or planning.</p><a href="/compare/polarsteps-alternatives/">Compare Polarsteps alternatives</a></section><section class="card"><h2><a href="/compare/google-maps-timeline/">Whereday and Google Timeline</a></h2><p>A comparison of recording controls, device storage, backup, export formats, and payment. Learn where each fits and why your existing Google archive needs to be kept separately.</p><a href="/compare/google-maps-timeline/">Read the Google Timeline comparison</a></section><section><h2>Moving an existing Google archive?</h2><p>Choose the <a href="/blog/import-google-timeline-iphone/">Google Timeline import walkthrough</a> if you already have a supported JSON file and want its visits and timed points in Whereday. Version 1.8 previews new records, approximate duplicates, and skipped entries before saving. Keep your original archive: importing selected records does not reproduce every Google activity or replace Google’s device-transfer backup.</p><p>For records already in Whereday, use the <a href="/blog/back-up-iphone-location-history/">backup and restore guide</a>. A GPX route for a viewer and a restorable journal copy are different outputs.</p></section><section><h2>New to recording your own history?</h2><p>Start with <a href="/blog/private-location-journal-iphone/">the private location journal guide</a>, or check <a href="/docs/export-import/">which files Whereday can export and restore</a>.</p></section>',
+        "content": '<section class="card"><h2><a href="/compare/gps-logger-apps-iphone/">GPS logger apps for iPhone</a></h2><p>myTracks, Open GPX Tracker, Geo Tracker, GPS Logger Plus, Simple Logger, WayLog, SensorLog, Arc Timeline 4 and Whereday, compared on background recording, Apple Watch, GPX export and free tiers.</p><a href="/compare/gps-logger-apps-iphone/">Compare GPS logger apps</a></section><section class="card"><h2><a href="/compare/location-history-apps-iphone/">Location history apps for iPhone</a></h2><p>Apple’s built-in features, Whereday, Arc Timeline 4, Google Maps Timeline, self-hosted Dawarich and family sharing apps, compared on routes, storage, exports and what you can see if you stop paying.</p><a href="/compare/location-history-apps-iphone/">Compare location history apps</a></section><section class="card"><h2><a href="/compare/google-timeline-alternatives-iphone/">Google Maps Timeline alternatives for iPhone</a></h2><p>Whereday, Arc Timeline 4, Dawarich and newer iPhone diary apps, compared on which Google export each can read, visits and routes, day view and storage.</p><a href="/compare/google-timeline-alternatives-iphone/">Compare Timeline alternatives</a></section><section class="card"><h2><a href="/compare/days-in-country-tracker-apps/">Apps that track days in each country</a></h2><p>Whereday, Country Days Tracker apps, TaxBird, Domicile365, Monaeo, Flamingo and TrackingDays, compared by job: travel and visa counts, US state residency, team compliance, and exportable dates.</p><a href="/compare/days-in-country-tracker-apps/">Compare day-counting apps</a></section><section class="card"><h2><a href="/compare/travel-journal-apps-iphone/">Travel journal apps for iPhone</a></h2><p>Polarsteps, FindPenguins, Journi, Day One, Apple Journal and Whereday, compared on automatic recording, where the journal lives, export formats and price.</p><a href="/compare/travel-journal-apps-iphone/">Compare travel journal apps</a></section><section class="card"><h2><a href="/compare/countries-visited-apps/">Countries visited apps compared</a></h2><p>Visited, been, Countries Been, Skratch, visitedplaces.com, Polarsteps and Whereday, sorted by how the list is made: ticked off by hand or recorded with dates.</p><a href="/compare/countries-visited-apps/">Compare countries visited apps</a></section><section class="card"><h2><a href="/compare/polarsteps-alternatives/">Polarsteps alternatives for iPhone</a></h2><p>FindPenguins, Journi, Day One, Apple Journal, Visited, Wanderlog and Whereday, sorted by why you are leaving Polarsteps: privacy, file export, writing, a country map or planning.</p><a href="/compare/polarsteps-alternatives/">Compare Polarsteps alternatives</a></section><section class="card"><h2><a href="/compare/google-maps-timeline/">Whereday and Google Timeline</a></h2><p>A comparison of recording controls, device storage, backup, export formats, and payment. Learn where each fits and why your existing Google archive needs to be kept separately.</p><a href="/compare/google-maps-timeline/">Read the Google Timeline comparison</a></section><section><h2>Moving an existing Google archive?</h2><p>Choose the <a href="/blog/import-google-timeline-iphone/">Google Timeline import walkthrough</a> if you already have a supported JSON file and want its visits and timed points in Whereday. Version 1.8 previews new records, approximate duplicates, and skipped entries before saving. Keep your original archive: importing selected records does not reproduce every Google activity or replace Google’s device-transfer backup.</p><p>For records already in Whereday, use the <a href="/blog/back-up-iphone-location-history/">backup and restore guide</a>. A GPX route for a viewer and a restorable journal copy are different outputs.</p></section><section><h2>New to recording your own history?</h2><p>Start with <a href="/blog/private-location-journal-iphone/">the private location journal guide</a>, or check <a href="/docs/export-import/">which files Whereday can export and restore</a>.</p></section>',
     },
     {
         "path": "/compare/google-maps-timeline/",
@@ -58,7 +58,8 @@ PAGES = [
         "lede": "Choose a location journal by the way you record, review, and keep a copy of your own history.",
         "source": "google-maps-timeline.html",
     },
-    {"path": "/blog/find-your-travel-history/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Find your travel history", "type": "BlogPosting", "title": "Find Your Travel History: Every Past Trip and Date — Whereday", "headline": "How to find your travel history, every past trip and date", "description": "Where to find past trips and dates: U.S. CBP I-94 travel history, a CBP records request, passports, email bookings and phone records, then merge them into one checked list.", "lede": "Official records and personal records each miss something. Combine them, check the dates, and keep the list going.", "published": "2026-11-22", "modified": "2026-11-22", "source": "find-your-travel-history.html"},
+    {"path": "/blog/find-your-travel-history/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Find your travel history", "type": "BlogPosting", "title": "Travel History: How to Find Every Past Trip and Date (US, Canada, UK, Australia) — Whereday", "headline": "How to find your travel history, every past trip and date", "description": "Where to find your travel history: the CBP I-94 record in the US, the CBSA Traveller History Report in Canada, a Home Office subject access request in the UK and Australian movement records, plus how to fill the gaps.", "lede": "Official records and personal records each miss something. Find your record by country, check the dates against each other, and keep the list going.", "published": "2026-11-22", "modified": "2026-12-10", "source": "find-your-travel-history.html"},
+    {"path": "/blog/i94-travel-history/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "I-94 travel history", "type": "BlogPosting", "title": "I-94 Travel History: What It Shows, What It Misses, How to Fix Gaps — Whereday", "headline": "I-94 travel history: what it shows, what it misses and how to fix gaps", "description": "Where to see your I-94 travel history, why a trip can be missing, which CBP office handles which error, and how to reconcile it into an N-400 trips table.", "lede": "The CBP list is informational, not a complete record. Check it against your own evidence and keep a record from now on.", "published": "2026-12-08", "modified": "2026-12-08", "source": "i94-travel-history.html"},
     {"path": "/blog/green-card-time-outside-us/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Green card time outside the US", "type": "BlogPosting", "title": "How long can a green card holder stay outside the US? — Whereday", "headline": "How long can a green card holder stay outside the US?", "description": "The 180-day, 6-month, 1-year and 2-year points for green card holders, each tied to its primary source, and how to count your own longest absence.", "lede": "There is no safe day count: abandonment depends on intent. Here is what changes at each limit, and how to count your trips.", "published": "2026-12-02", "modified": "2026-12-02", "source": "green-card-time-outside-us.html"},
     {"path": "/blog/gpx-to-google-maps/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Open a GPX file in Google Maps", "type": "BlogPosting", "title": "Open a GPX file in Google Maps (via My Maps) — Whereday", "headline": "How to open a GPX file in Google Maps, via My Maps", "description": "Google Maps has no open-GPX button. Import the file into Google My Maps on a computer, then view it in the Google Maps app on iPhone. Limits and fixes included.", "lede": "The documented route, the import limits, what the iPhone app can and cannot do, and what to check when it fails.", "published": "2026-11-22", "modified": "2026-11-22", "source": "gpx-to-google-maps.html"},
     {"path": "/blog/what-is-a-gpx-file/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "What is a GPX file", "type": "BlogPosting", "title": "What Is a GPX File? How to Open One on iPhone — Whereday", "headline": "What is a GPX file, and how do you open one on iPhone?", "description": "A GPX file is a text file of GPS points. See what is inside, how tracks, routes and waypoints differ, and how to open one on iPhone, Mac or Windows.", "lede": "What GPX is, what it holds, which kind you have, and how to open it without uploading it.", "published": "2026-11-22", "modified": "2026-11-22", "source": "what-is-a-gpx-file.html"},
@@ -230,13 +231,37 @@ PAGES.append({
     "image": "/screenshots/map-home.png",
     "image_alt": "Whereday’s map home with today’s route coloured by place, using an invented journal",
 })
+PAGES.append({
+    "path": "/compare/gps-logger-apps-iphone/", "section": "Compare", "section_path": "/compare/",
+    "breadcrumb": "GPS logger apps for iPhone", "type": "BlogPosting",
+    "title": "GPS Logger Apps for iPhone, Compared — Whereday",
+    "headline": "GPS logger apps for iPhone, compared",
+    "description": "Compare iPhone GPS logger apps on background recording, Apple Watch, GPX export, free tiers and open source: myTracks, Open GPX Tracker, SensorLog, Whereday.",
+    "lede": "Which iPhone app should record a GPS track you can export as GPX? Compare apps by job. Whereday publishes this page and is one of the apps compared.",
+    "published": "2026-12-10", "modified": "2026-12-10",
+    "source": "gps-logger-apps-iphone.html",
+    "image": "/screenshots/map-home.png",
+    "image_alt": "Whereday’s map home with today’s route coloured by place, using an invented journal",
+})
+PAGES.append({
+    "path": "/compare/countries-visited-apps/", "section": "Compare", "section_path": "/compare/",
+    "breadcrumb": "Countries visited apps", "type": "BlogPosting",
+    "title": "Countries Visited Apps Compared: Tick-Off Maps vs Automatic Records — Whereday",
+    "headline": "Countries visited apps compared: tick-off maps vs automatic records",
+    "description": "Compare countries visited apps by how the list is made: tick-off maps (Visited, been, Countries Been, Skratch), Polarsteps, and Whereday’s dated Country Days.",
+    "lede": "Most countries visited apps have you tick countries off from memory; a few build the list from where your phone went. Whereday publishes this page and is one of the apps listed.",
+    "published": "2026-12-09", "modified": "2026-12-09",
+    "source": "countries-visited-apps.html",
+    "image": "/screenshots/country-days.webp",
+    "image_alt": "Country Days on iPhone, with period filters and Add stay controls",
+})
 DRAFTS = []
 
 
 
 # Keep next steps specific to the task on each page.
 PAGES.extend([
-    {"path": "/tools/", "section": "Tools", "section_path": "/tools/", "title": "Free Location File Tools — Whereday", "headline": "Make sense of your location files", "description": "Free browser tools for your location files: map visited countries, convert KML and GPX, view KML, KMZ and GeoJSON, merge, edit or inspect GPX, convert CSV to GPX and back, convert KML or KMZ to CSV and back, convert KMZ to GPX and back, check Google Timeline JSON, or count days in each country. Nothing is uploaded.", "lede": "Practical tools for checking your own files before importing or converting them.", "modified": "2026-12-04", "content": '<section class="card"><h2><a href="/tools/visited-countries-map/">Visited countries map</a></h2><p>Turn a GPX, KML, GeoJSON, Google Timeline JSON or Country Days CSV file into a shaded world map with a count and a per-country list of first and last dates. Add or remove countries by hand, then save the map as SVG or PNG and the table as CSV.</p><p>Borders and coastlines are simplified, so points near them are listed rather than guessed. Your files stay in your browser.</p></section><section class="card"><h2><a href="/tools/merge-gpx/">Merge GPX files</a></h2><p>Combine several GPX files into one, such as a week of daily exports. Keep tracks separate, join them as segments or make one continuous line, drop exact duplicate points, and check the summary and preview before you download.</p><p>Then <a href="/tools/gpx-viewer/">open the result in the GPX viewer</a>. Your files stay in your browser.</p></section><section class="card"><h2><a href="/tools/gpx-editor/">GPX editor</a></h2><p>Trim a recorded track, split it into one file per day or at gaps, hide a home or work zone, remove GPS spikes and reverse it. See what changed before you download. Your file stays in your browser.</p><p>Need to join files first? <a href="/tools/merge-gpx/">Merge GPX files</a>.</p></section><section class="card"><h2><a href="/tools/csv-to-gpx/">CSV to GPX converter</a></h2><p>Turn a CSV of latitude and longitude, from a spreadsheet or a GPS logger, into a GPX track or waypoints, or turn a GPX file into CSV. Columns are detected for you, and times, skipped rows and segments are shown before you download. Your file stays in your browser.</p><p>Then <a href="/tools/gpx-viewer/">check the GPX in the viewer</a>.</p></section><section class="card"><h2><a href="/tools/kml-to-csv/">KML to CSV converter</a></h2><p>Turn a KML or KMZ file into a CSV for Excel or Google Sheets, with one row per placemark or per vertex, or turn a CSV of coordinates into a KML or KMZ. A report shows what was read, written and skipped before you download. Your file stays in your browser.</p><p>Then <a href="/tools/kml-viewer/">look inside a KML file</a> or <a href="/tools/kml-to-gpx/">convert it to GPX</a>.</p></section><section class="card"><h2><a href="/tools/kmz-to-gpx/">KMZ to GPX and GPX to KMZ converter</a></h2><p>Drop a KMZ to get a GPX 1.1 file, or a GPX to get a KMZ or KML. A report lists the KML file read, the images and extra files ignored and what was converted or skipped. Your file stays in your browser.</p><p>Then <a href="/tools/kml-viewer/">look inside the KMZ</a> or <a href="/tools/gpx-viewer/">check the GPX</a>.</p></section><section class="card"><h2><a href="/tools/kml-viewer/">KML and KMZ viewer</a></h2><p>Open a KML or KMZ file and see its placemarks, lines, polygons and timed gx:Track points, plus a list of what the viewer skips. Your file stays in your browser.</p><p>Then <a href="/tools/kml-to-gpx/">convert it to GPX</a> or <a href="/tools/gpx-viewer/">check a GPX file</a>.</p></section><section class="card"><h2><a href="/tools/geojson-viewer/">GeoJSON viewer</a></h2><p>Open a GeoJSON file and see feature counts by geometry type, per-feature times and a list of what was skipped. Save points and lines as GPX or KML, with the dropped fields named. Your file stays in your browser.</p><p>Then <a href="/tools/gpx-viewer/">check a GPX file</a> or <a href="/tools/kml-viewer/">open a KML file</a>.</p></section><section class="card"><h2><a href="/tools/kml-to-gpx/">KML ⇄ GPX converter</a></h2><p>Convert KML to GPX or GPX to KML, including Google Earth <code>gx:Track</code> timestamps, with a report of what was kept and skipped before you download. Your file stays in your browser.</p><p>Then <a href="/tools/gpx-viewer/">check the result in the GPX viewer</a>.</p></section><section class="card"><h2><a href="/tools/country-days-calculator/">Days-in-country calculator</a></h2><p>Count the days you spent in each country from a Whereday Country Days CSV or stays you type in. Check the Schengen 90/180 rule, any rolling window and calendar-year 183-day totals.</p><p>Expand each count to see its dates. <a href="/blog/track-days-in-country-iphone/">See how Whereday records country days</a>.</p></section><section class="card"><h2><a href="/tools/substantial-presence-test-calculator/">Substantial presence test calculator</a></h2><p>Apply the IRS weighted three-year formula (31 days this year, 183 weighted days) to a Country Days CSV, US stays you type in or yearly counts. See the weight for each year, the total and which dates were counted. This is a count, not tax advice. Your file stays in your browser.</p><p>Then <a href="/tools/country-days-calculator/">count days in other countries</a>.</p></section><section class="card"><h2><a href="/tools/statutory-residence-test-calculator/">UK statutory residence test day counter</a></h2><p>Count UK midnight days by tax year (6 April to 5 April) from a Country Days CSV or stays you type in. Work out the end-of-day country for travel days, apply the automatic overseas and UK day tests, the 90-day and country ties, the deeming rule and the ties table, with every step shown. This is a count, not tax advice. Your file stays in your browser.</p><p>Then <a href="/tools/substantial-presence-test-calculator/">check the US test</a>.</p></section><section class="card"><h2><a href="/tools/uk-ilr-absence-calculator/">UK ILR and citizenship absence calculator</a></h2><p>List your trips outside the UK and check 180 days in any rolling 12-month window for indefinite leave to remain, with the worst window and its dates. Check the 450-day and 90-day British citizenship limits and the headroom, with every step shown. This is a count, not legal advice. Your dates stay in your browser.</p><p>Counting UK tax days instead? <a href="/tools/statutory-residence-test-calculator/">Use the residence test counter</a>.</p></section><section class="card"><h2><a href="/tools/naturalization-physical-presence-calculator/">US citizenship physical presence calculator</a></h2><p>List your trips abroad and check 913 days of physical presence on the 5-year path (or 18 months for spouses of US citizens), absences that risk continuous residence and the earliest N-400 filing date, with the working for each. This is a count, not legal advice. Your dates stay in your browser.</p><p>Not a citizenship question? <a href="/tools/substantial-presence-test-calculator/">Check the IRS tax test</a>.</p></section><section class="card"><h2><a href="/tools/pr-residency-obligation-calculator/">Canada PR residency obligation calculator</a></h2><p>Check the 730 days in 5 years for Canadian permanent residents from trips you type or a Country Days CSV. See your days in Canada, whether you meet it, the latest date to be back if you are under 5 years, and how long you can still be away if you are over. This is a count, not legal advice. Your dates stay in your browser.</p><p>Counting for citizenship instead? <a href="/blog/canadian-citizenship-physical-presence/">Read the 1,095-day guide</a>.</p></section><section class="card"><h2><a href="/tools/canadian-citizenship-calculator/">Canadian citizenship calculator</a></h2><p>Count the 1,095 days in the 5 years before you sign, the 730 PR days and the half-day credit for time before PR, from trips you type or paste. See the working and the earliest date you could sign. This is a count, not legal advice: IRCC’s calculator is authoritative. Your dates stay in your browser.</p><p>Want the rules first? <a href="/blog/canadian-citizenship-physical-presence/">Read the 1,095-day guide</a>.</p></section><section class="card"><h2><a href="/tools/nz-citizenship-presence-calculator/">NZ citizenship presence calculator</a></h2><p>Check the 1,350 days and 240 days a year for New Zealand citizenship from trips you type or a Country Days CSV. See each of the 5 years before the application date, the total, the lowest rolling 365 days, and the earliest date you could apply, with a choice of how travel days count. This is a count, not legal advice. Your dates stay in your browser.</p><p>Want the rule first? <a href="/blog/new-zealand-citizenship-presence-requirement/">Read the NZ guide</a>.</p></section><section class="card"><h2><a href="/tools/gpx-viewer/">GPX viewer and file inspector</a></h2><p>Plot tracks and routes, check timestamps and invalid coordinates, and save CSV or GeoJSON with documented field limits. Your chosen file stays in your browser.</p><p><a href="/blog/check-gpx-file/">Follow the worked inspection tutorial</a> with an invented five-point example.</p><p>Have a different file type? <a href="/blog/gpx-kml-geojson-location-history/">Compare GPX, KML, GeoJSON and CSV</a> before choosing a destination. The current viewer accepts GPX; renaming a file does not convert it.</p></section><section class="card"><h2><a href="/tools/google-timeline-inspector/">Google Timeline JSON inspector</a></h2><p>Identify supported raw, semantic and device Timeline structures. Check coordinates and times, inspect findings and try invented examples before opening your own archive.</p><p><a href="/blog/google-timeline-json-formats/">Learn which Timeline JSON file you have</a> and why browser counts can differ from a native import preview. Your selected file stays in the tool page.</p></section>'},
+    {"path": "/tools/", "section": "Tools", "section_path": "/tools/", "title": "Free Location File Tools — Whereday", "headline": "Make sense of your location files", "description": "Free browser tools for your location files: map visited countries, convert KML and GPX, view KML, KMZ and GeoJSON, merge, edit or inspect GPX, convert CSV to GPX and back, convert KML or KMZ to CSV and back, convert KMZ to GPX and back, check Google Timeline JSON, or count days in each country. Nothing is uploaded.", "lede": "Practical tools for checking your own files before importing or converting them.", "modified": "2026-12-04", "content": '<section class="card"><h2><a href="/tools/visited-countries-map/">Visited countries map</a></h2><p>Turn a GPX, KML, GeoJSON, Google Timeline JSON or Country Days CSV file into a shaded world map with a count and a per-country list of first and last dates. Add or remove countries by hand, then save the map as SVG or PNG and the table as CSV.</p><p>Borders and coastlines are simplified, so points near them are listed rather than guessed. Your files stay in your browser.</p></section><section class="card"><h2><a href="/tools/merge-gpx/">Merge GPX files</a></h2><p>Combine several GPX files into one, such as a week of daily exports. Keep tracks separate, join them as segments or make one continuous line, drop exact duplicate points, and check the summary and preview before you download.</p><p>Then <a href="/tools/gpx-viewer/">open the result in the GPX viewer</a>. Your files stay in your browser.</p></section><section class="card"><h2><a href="/tools/gpx-editor/">GPX editor</a></h2><p>Trim a recorded track, split it into one file per day or at gaps, hide a home or work zone, remove GPS spikes and reverse it. See what changed before you download. Your file stays in your browser.</p><p>Need to join files first? <a href="/tools/merge-gpx/">Merge GPX files</a>.</p></section><section class="card"><h2><a href="/tools/csv-to-gpx/">CSV to GPX converter</a></h2><p>Turn a CSV of latitude and longitude, from a spreadsheet or a GPS logger, into a GPX track or waypoints, or turn a GPX file into CSV. Columns are detected for you, and times, skipped rows and segments are shown before you download. Your file stays in your browser.</p><p>Then <a href="/tools/gpx-viewer/">check the GPX in the viewer</a>.</p></section><section class="card"><h2><a href="/tools/kml-to-csv/">KML to CSV converter</a></h2><p>Turn a KML or KMZ file into a CSV for Excel or Google Sheets, with one row per placemark or per vertex, or turn a CSV of coordinates into a KML or KMZ. A report shows what was read, written and skipped before you download. Your file stays in your browser.</p><p>Then <a href="/tools/kml-viewer/">look inside a KML file</a> or <a href="/tools/kml-to-gpx/">convert it to GPX</a>.</p></section><section class="card"><h2><a href="/tools/kmz-to-gpx/">KMZ to GPX and GPX to KMZ converter</a></h2><p>Drop a KMZ to get a GPX 1.1 file, or a GPX to get a KMZ or KML. A report lists the KML file read, the images and extra files ignored and what was converted or skipped. Your file stays in your browser.</p><p>Then <a href="/tools/kml-viewer/">look inside the KMZ</a> or <a href="/tools/gpx-viewer/">check the GPX</a>.</p></section><section class="card"><h2><a href="/tools/kml-viewer/">KML and KMZ viewer</a></h2><p>Open a KML or KMZ file and see its placemarks, lines, polygons and timed gx:Track points, plus a list of what the viewer skips. Your file stays in your browser.</p><p>Then <a href="/tools/kml-to-gpx/">convert it to GPX</a> or <a href="/tools/gpx-viewer/">check a GPX file</a>.</p></section><section class="card"><h2><a href="/tools/geojson-viewer/">GeoJSON viewer</a></h2><p>Open a GeoJSON file and see feature counts by geometry type, per-feature times and a list of what was skipped. Save points and lines as GPX or KML, with the dropped fields named. Your file stays in your browser.</p><p>Then <a href="/tools/gpx-viewer/">check a GPX file</a> or <a href="/tools/kml-viewer/">open a KML file</a>.</p></section><section class="card"><h2><a href="/tools/kml-to-gpx/">KML ⇄ GPX converter</a></h2><p>Convert KML to GPX or GPX to KML, including Google Earth <code>gx:Track</code> timestamps, with a report of what was kept and skipped before you download. Your file stays in your browser.</p><p>Then <a href="/tools/gpx-viewer/">check the result in the GPX viewer</a>.</p></section><section class="card"><h2><a href="/tools/country-days-calculator/">Days-in-country calculator</a></h2><p>Count the days you spent in each country from a Whereday Country Days CSV or stays you type in. Check the Schengen 90/180 rule, any rolling window and calendar-year 183-day totals.</p><p>Expand each count to see its dates. <a href="/blog/track-days-in-country-iphone/">See how Whereday records country days</a>.</p></section><section class="card"><h2><a href="/tools/schengen-calculator/">Schengen 90/180 calculator</a></h2><p>Enter past and planned trips to see days used and left in the 180-day window, your last legal day, the earliest date for your next stay and the first day a planned trip would break the rule. Entry and exit days count as full days. This is a count, not a ruling. Your dates stay in your browser.</p><p>Other countries or 183-day totals? <a href="/tools/country-days-calculator/">Use the days-in-country calculator</a>.</p></section><section class="card"><h2><a href="/tools/substantial-presence-test-calculator/">Substantial presence test calculator</a></h2><p>Apply the IRS weighted three-year formula (31 days this year, 183 weighted days) to a Country Days CSV, US stays you type in or yearly counts. See the weight for each year, the total and which dates were counted. This is a count, not tax advice. Your file stays in your browser.</p><p>Then <a href="/tools/country-days-calculator/">count days in other countries</a>.</p></section><section class="card"><h2><a href="/tools/statutory-residence-test-calculator/">UK statutory residence test day counter</a></h2><p>Count UK midnight days by tax year (6 April to 5 April) from a Country Days CSV or stays you type in. Work out the end-of-day country for travel days, apply the automatic overseas and UK day tests, the 90-day and country ties, the deeming rule and the ties table, with every step shown. This is a count, not tax advice. Your file stays in your browser.</p><p>Then <a href="/tools/substantial-presence-test-calculator/">check the US test</a>.</p></section><section class="card"><h2><a href="/tools/uk-ilr-absence-calculator/">UK ILR and citizenship absence calculator</a></h2><p>List your trips outside the UK and check 180 days in any rolling 12-month window for indefinite leave to remain, with the worst window and its dates. Check the 450-day and 90-day British citizenship limits and the headroom, with every step shown. This is a count, not legal advice. Your dates stay in your browser.</p><p>Counting UK tax days instead? <a href="/tools/statutory-residence-test-calculator/">Use the residence test counter</a>.</p></section><section class="card"><h2><a href="/tools/naturalization-physical-presence-calculator/">US citizenship physical presence calculator</a></h2><p>List your trips abroad and check 913 days of physical presence on the 5-year path (or 18 months for spouses of US citizens), absences that risk continuous residence and the earliest N-400 filing date, with the working for each. This is a count, not legal advice. Your dates stay in your browser.</p><p>Not a citizenship question? <a href="/tools/substantial-presence-test-calculator/">Check the IRS tax test</a>.</p></section><section class="card"><h2><a href="/tools/pr-residency-obligation-calculator/">Canada PR residency obligation calculator</a></h2><p>Check the 730 days in 5 years for Canadian permanent residents from trips you type or a Country Days CSV. See your days in Canada, whether you meet it, the latest date to be back if you are under 5 years, and how long you can still be away if you are over. This is a count, not legal advice. Your dates stay in your browser.</p><p>Counting for citizenship instead? <a href="/blog/canadian-citizenship-physical-presence/">Read the 1,095-day guide</a>.</p></section><section class="card"><h2><a href="/tools/canadian-citizenship-calculator/">Canadian citizenship calculator</a></h2><p>Count the 1,095 days in the 5 years before you sign, the 730 PR days and the half-day credit for time before PR, from trips you type or paste. See the working and the earliest date you could sign. This is a count, not legal advice: IRCC’s calculator is authoritative. Your dates stay in your browser.</p><p>Want the rules first? <a href="/blog/canadian-citizenship-physical-presence/">Read the 1,095-day guide</a>.</p></section><section class="card"><h2><a href="/tools/nz-citizenship-presence-calculator/">NZ citizenship presence calculator</a></h2><p>Check the 1,350 days and 240 days a year for New Zealand citizenship from trips you type or a Country Days CSV. See each of the 5 years before the application date, the total, the lowest rolling 365 days, and the earliest date you could apply, with a choice of how travel days count. This is a count, not legal advice. Your dates stay in your browser.</p><p>Want the rule first? <a href="/blog/new-zealand-citizenship-presence-requirement/">Read the NZ guide</a>.</p></section><section class="card"><h2><a href="/tools/australian-citizenship-calculator/">Australian citizenship calculator</a></h2><p>Check the three residence limits for Australian citizenship by conferral: lawful presence across the 4 years, no more than 12 months away in those years, and 12 months as a permanent resident with no more than 90 days away. See each check with its margin, the earliest day you could lodge and both travel-day conventions. A guide only: the Home Affairs Residence Calculator is the authority. Your dates stay in your browser.</p><p>Want the rule first? <a href="/blog/australian-citizenship-residence-requirement/">Read the Australian guide</a>.</p></section><section class="card"><h2><a href="/tools/gpx-viewer/">GPX viewer and file inspector</a></h2><p>Plot tracks and routes, check timestamps and invalid coordinates, and save CSV or GeoJSON with documented field limits. Your chosen file stays in your browser.</p><p><a href="/blog/check-gpx-file/">Follow the worked inspection tutorial</a> with an invented five-point example.</p><p>Have a different file type? <a href="/blog/gpx-kml-geojson-location-history/">Compare GPX, KML, GeoJSON and CSV</a> before choosing a destination. The current viewer accepts GPX; renaming a file does not convert it.</p></section><section class="card"><h2><a href="/tools/google-timeline-inspector/">Google Timeline JSON inspector</a></h2><p>Identify supported raw, semantic and device Timeline structures. Check coordinates and times, inspect findings and try invented examples before opening your own archive.</p><p><a href="/blog/google-timeline-json-formats/">Learn which Timeline JSON file you have</a> and why browser counts can differ from a native import preview. Your selected file stays in the tool page.</p></section>'},
     {"path": "/tools/gpx-viewer/", "section": "Tools", "section_path": "/tools/", "breadcrumb": "GPX viewer", "title": "Free GPX Viewer and File Inspector — Whereday", "headline": "See your route. Understand your GPX.", "description": "View GPX files locally, check tracks and timestamps, and convert GPX to CSV or GeoJSON. Keep segments separate without uploading your location file.", "lede": "A free GPX viewer with clear file checks and a local route plot. Your file stays on your device.", "modified": "2026-10-30", "local_file_tool": True, "source": "gpx-viewer.html"},
     {"path": "/blog/check-gpx-file/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Check a GPX file", "type": "BlogPosting", "title": "Check a GPX File Before Importing It — Whereday", "headline": "Check your GPX before you import it", "description": "Inspect GPX points, segments and timestamps locally. Follow a five-point example, understand warnings, and check documented CSV and GeoJSON downloads.", "lede": "Start with a known example, check your file’s actual records, and keep the original before making changes.", "published": "2026-10-30", "modified": "2026-11-01", "source": "check-gpx-file.html"}
 ])
@@ -265,13 +290,13 @@ PAGES.append({
 })
 
 PAGES.append({
-    "path": "/blog/apple-maps-history/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Apple Maps history",
+    "path": "/blog/apple-maps-history/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Apple Maps timeline & history",
     "type": "BlogPosting",
-    "title": "Apple Maps history: see and clear what Maps remembers — Whereday",
-    "headline": "Apple Maps history: see and clear what Maps remembers",
-    "description": "Apple Maps keeps Recents and Visited Places, and Settings has Significant Locations. See where each lives, how to clear it, and why there is no timeline or export.",
-    "lede": "Recents, Visited Places and Significant Locations side by side, with Apple’s steps to view and delete each, and a way to keep a history you can export.",
-    "published": "2026-11-28", "modified": "2026-11-28",
+    "title": "Apple Maps Timeline and Location History, Explained — Whereday",
+    "headline": "Apple Maps timeline and location history: what Maps keeps and how to see it",
+    "description": "Apple Maps has no Google-style timeline. Visited Places is the closest: see where it lives, how far back it goes, how to clear it, and why it won’t export.",
+    "lede": "Apple Maps has no Google-style timeline; Visited Places is the closest. Where it lives, how far back it goes, how to clear it, and a way to keep a history you can export.",
+    "published": "2026-11-28", "modified": "2026-12-08",
     "source": "apple-maps-history.html",
     "image": "/screenshots/map-home.png",
     "image_alt": "Whereday’s map home, with an invented day’s route coloured by place",
@@ -301,6 +326,19 @@ PAGES.append({
     "source": "google-maps-timeline-iphone.html",
     "image": "/screenshots/map-home.png",
     "image_alt": "Whereday map of a day’s route",
+})
+
+PAGES.append({
+    "path": "/blog/google-maps-timeline/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Google Maps Timeline",
+    "type": "BlogPosting",
+    "title": "Google Maps Timeline: Is It Still Available? Where to Find It — Whereday",
+    "headline": "Google Maps Timeline: is it still available, and where is it now?",
+    "description": "Google Maps Timeline is still on phones, not on the web. See where to find it, why it is empty and how to keep a copy of your history.",
+    "lede": "Is Timeline still there? Where to find it on Android, iPhone and computer, why it looks empty, and how to keep a copy.",
+    "published": "2026-12-09", "modified": "2026-12-09",
+    "source": "google-maps-timeline-status.html",
+    "image": "/screenshots/map-home.png",
+    "image_alt": "Whereday map of a day’s route; the data is invented",
 })
 
 PAGES.append({
@@ -446,11 +484,11 @@ PAGES.append({
 PAGES.append({
     "path": "/blog/iphone-location-history-by-date/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Location history by date",
     "type": "BlogPosting",
-    "title": "See where you were on a specific date on iPhone — Whereday",
-    "headline": "See where you were on a specific date on iPhone",
-    "description": "Find where you were on a given date: Apple Maps Visited Places, Google Timeline, photos, workouts and receipts, and why changing the Date & Time won’t work.",
+    "title": "iPhone Location History by Date: See Where You Were on a Day — Whereday",
+    "headline": "iPhone location history by date: see where you were on a specific day",
+    "description": "Visited Places and Google Timeline can open a date. Significant Locations has no dates, iCloud and Find My keep no history. Photos can fill gaps.",
     "lede": "Which iPhone sources can jump to a date, how to rebuild a day when none were on, and how to make the next date answerable.",
-    "published": "2026-11-22", "modified": "2026-11-22",
+    "published": "2026-11-22", "modified": "2026-12-08",
     "source": "iphone-location-history-by-date.html",
     "image": "/screenshots/map-home.png",
     "image_alt": "Whereday’s map home, with an invented day’s route coloured by place",
@@ -565,6 +603,15 @@ PAGES.append({
 })
 
 PAGES.append({
+    "path": "/tools/schengen-calculator/", "section": "Tools", "section_path": "/tools/", "breadcrumb": "Schengen calculator",
+    "title": "Schengen Calculator: 90/180 Days Left and Last Legal Day — Whereday",
+    "headline": "Schengen 90/180 calculator",
+    "description": "Enter your Schengen trips to see days used, days left, your last legal day and when days come back. Runs in your browser; nothing is uploaded.",
+    "lede": "Enter past and planned trips to see days used and left, the last legal day of a stay, the earliest date for your next stay and the day a planned trip would break the rule. A count, not a ruling.",
+    "published": "2026-12-09", "modified": "2026-12-09", "local_file_tool": True, "source": "schengen-calculator.html",
+})
+
+PAGES.append({
     "path": "/tools/uk-ilr-absence-calculator/", "section": "Tools", "section_path": "/tools/", "breadcrumb": "UK ILR absences",
     "title": "UK ILR Absence Calculator: 180 Days in Any 12 Months — Whereday",
     "headline": "UK ILR and citizenship absence calculator",
@@ -589,6 +636,15 @@ PAGES.append({
     "description": "Count the 1,350 days and 240 days a year for NZ citizenship from your trips or a Country Days CSV, and find the earliest date to apply. Nothing is uploaded.",
     "lede": "List your trips outside New Zealand and see your days in each of the 5 years before you apply, the total against 1,350, and the earliest date you could apply, with every step. A count, not legal advice.",
     "published": "2026-12-04", "modified": "2026-12-04", "local_file_tool": True, "source": "nz-citizenship-presence-calculator.html",
+})
+
+PAGES.append({
+    "path": "/tools/australian-citizenship-calculator/", "section": "Tools", "section_path": "/tools/", "breadcrumb": "Australian citizenship days",
+    "title": "Australian Citizenship Calculator: 4 Years, 12 Months PR, 90 Days — Whereday",
+    "headline": "Australian citizenship residence calculator",
+    "description": "Check the three residence limits for Australian citizenship (4 years, 12 months as a permanent resident, 90 days away) from your trips or a Country Days CSV, and find the earliest date to apply. Nothing is uploaded.",
+    "lede": "Enter your dates and trips to see each of the three checks with its margin, the earliest day you could lodge, and how the two travel-day conventions compare. A guide only; the official Residence Calculator is the authority.",
+    "published": "2026-12-10", "modified": "2026-12-10", "local_file_tool": True, "source": "australian-citizenship-calculator.html",
 })
 
 PAGES.append({
@@ -665,12 +721,19 @@ RELATED = {
      ('/blog/gpx-kml-geojson-location-history/', 'Choose between GPX, KML, GeoJSON and CSV',
       'See what each format keeps, with the same invented trip.'),
      ('/blog/gpx-to-google-maps/', 'Put it on Google Maps', 'Import the GPX into My Maps on a computer, then view it on iPhone.')],
+ '/blog/google-maps-timeline/': [
+     ('/blog/google-maps-timeline-iphone/', 'Timeline on iPhone', 'Find, back up and export it on iPhone.'),
+     ('/blog/android-location-history/', 'Timeline on Android', 'Open it, fix gaps and export it.'),
+     ('/blog/import-google-timeline-iphone/', 'Import a Google Timeline export', 'Preview visits and points before saving anything.'),
+     ('/compare/google-maps-timeline/', 'Compare Whereday and Google Timeline', 'Recording, storage, backup and export side by side.')],
  '/blog/android-location-history/': [
+     ('/blog/google-maps-timeline/', 'Is Timeline still available?', 'Where to find it on each device, and why it may be empty.'),
      ('/blog/google-maps-timeline-iphone/', 'On iPhone instead?', 'Find Timeline, back it up and export it on iPhone.'),
      ('/blog/import-google-timeline-iphone/', 'Import a Google Timeline export', 'Preview visits and points before saving anything.'),
      ('/tools/google-timeline-inspector/', 'Check what is inside your export', 'Inspect a Timeline JSON locally in your browser.'),
      ('/blog/google-timeline-json-formats/', 'Understand the JSON formats', 'See what each Google Timeline export contains.')],
  '/blog/google-maps-timeline-iphone/': [
+     ('/blog/google-maps-timeline/', 'Is Timeline still available?', 'Where to find it on each device, and why it may be empty.'),
      ('/blog/import-google-timeline-iphone/', 'Import a saved Google JSON', 'Preview visits and points before saving anything.'),
      ('/tools/google-timeline-inspector/', 'Check what is inside your export', 'Inspect a Timeline JSON locally in your browser.'),
      ('/compare/google-maps-timeline/', 'Compare Whereday and Google Timeline', 'Recording, storage, backup and export side by side.'),
@@ -718,6 +781,8 @@ RELATED = {
      ('/tools/csv-to-gpx/', 'Have a CSV and need GPX?',
       'Convert a CSV of coordinates to GPX, or a GPX to CSV, locally.')],
  '/blog/green-card-time-outside-us/': [
+    ('/blog/i94-travel-history/', 'Read your I-94 history',
+      'What the CBP list shows, what it misses and how to fix gaps.'),
      ('/tools/naturalization-physical-presence-calculator/', 'Counting for US citizenship?',
       'Check physical presence and continuous residence from your trip list.'),
      ('/blog/find-your-travel-history/', 'Find the dates for your trips',
@@ -727,7 +792,14 @@ RELATED = {
      ('/blog/track-days-in-country-iphone/', 'Record the dates automatically',
       'See how Whereday records country days and adds a missing stay.'),
      ('/blog/canada-pr-residency-obligation/', 'The Canadian equivalent', 'Count 730 days in 5 years to keep Canadian PR status.')],
+ '/blog/i94-travel-history/': [
+     ('/blog/find-your-travel-history/', 'Find the dates for your trips', 'Request CBP records and combine them with personal ones.'),
+     ('/tools/naturalization-physical-presence-calculator/', 'Counting for US citizenship?', 'Check physical presence from your trip list.'),
+     ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days.'),
+     ('/tools/country-days-calculator/', 'Count the days', 'Count days per country from a Country Days CSV.')],
  '/blog/find-your-travel-history/': [
+    ('/blog/i94-travel-history/', 'Read your I-94 history',
+      'What the CBP list shows, what it misses and how to fix gaps.'),
      ('/tools/naturalization-physical-presence-calculator/', 'Counting for US citizenship?',
       'Turn a checked trip list into physical presence and continuous residence counts.'),
      ('/blog/track-days-in-country-iphone/', 'Record the dates automatically',
@@ -763,7 +835,7 @@ RELATED = {
      ('/blog/gpx-kml-geojson-location-history/', 'Choose another file format',
       'Compare GPX, KML, GeoJSON and CSV with the same invented trip.')],
  '/blog/iphone-location-history-by-date/': [
-     ('/blog/apple-maps-history/', 'See and clear Apple Maps history', 'Recents, Visited Places and Significant Locations compared.'),
+     ('/blog/apple-maps-history/', 'Does Apple Maps have a timeline?', 'What Maps keeps.'),
      ('/blog/view-location-history-iphone/', 'Check every kind of iPhone history', 'Apple Maps, Google Timeline and Whereday, by source.'),
      ('/blog/iphone-photos-map/', 'See your photos on a map', 'Use photos as dated evidence of where you were.'),
      ('/docs/timeline-outings/', 'Review a day in Whereday', 'Date chips, Pick a day and outings.')],
@@ -789,6 +861,7 @@ RELATED = {
      ('/tools/canadian-citizenship-calculator/', 'Check your dates with our calculator', 'Count 1,095 days and find the earliest date you could sign.'),
      ('/tools/pr-residency-obligation-calculator/', 'Keeping PR status? Count your 730 days', 'Check days in Canada and how long you can still be away.')],
  '/blog/australian-citizenship-residence-requirement/': [
+     ('/tools/australian-citizenship-calculator/', 'Check your dates with the calculator', 'Three checks, the earliest lodgement day and both travel-day conventions.'),
      ('/blog/canadian-citizenship-physical-presence/', 'Applying in Canada instead?', 'Count 1,095 days and list your absences.'),
      ('/blog/irish-citizenship-reckonable-residence/', 'Applying in Ireland instead?', 'Count 1,826 days and the 70-day limit.'),
      ('/tools/country-days-calculator/', 'Count days outside Australia', 'Check 365-day and 1,461-day rolling windows.'),
@@ -810,6 +883,7 @@ RELATED = {
      ('/blog/green-card-time-outside-us/', 'Compare the US green card rule', 'Time outside the US for permanent residents.')],
  '/blog/183-day-rule/': [
      ('/tools/nz-citizenship-presence-calculator/', 'Counting for NZ citizenship?', 'Check 1,350 days and 240 a year.'),
+     ('/tools/australian-citizenship-calculator/', 'Counting for Australian citizenship?', 'Check the 4-year, 12-month and 90-day limits.'),
      ('/blog/irish-citizenship-reckonable-residence/', 'Applying for Irish citizenship?', 'Count 1,826 days and the 70-day limit.'),
      ('/blog/canadian-citizenship-physical-presence/', 'Applying for Canadian citizenship?', 'Count 1,095 days and list your absences.'),
      ('/tools/substantial-presence-test-calculator/', 'Apply the US weighted test', 'Use a Country Days CSV or US stays you type in.'),
@@ -849,7 +923,8 @@ RELATED = {
      ('/tools/pr-residency-obligation-calculator/', 'Keeping PR status instead?', 'Count 730 days in 5 years.'),
      ('/blog/find-your-travel-history/', 'Find the dates for your trips', 'Check past trips against official and personal records.'),
      ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.'),
-     ('/tools/nz-citizenship-presence-calculator/', 'Counting for NZ citizenship?', 'Check 1,350 days and 240 a year.')],
+     ('/tools/nz-citizenship-presence-calculator/', 'Counting for NZ citizenship?', 'Check 1,350 days and 240 a year.'),
+     ('/tools/australian-citizenship-calculator/', 'Counting for Australian citizenship?', 'Check the 4-year, 12-month and 90-day limits.')],
  '/tools/pr-residency-obligation-calculator/': [
      ('/blog/canada-pr-residency-obligation/', 'Read the rule behind the count', 'Which window applies, what counts and what to do if you are short.'),
      ('/tools/canadian-citizenship-calculator/', 'Applying for citizenship next?', 'Count 1,095 days and find the earliest date you could sign.'),
@@ -858,6 +933,12 @@ RELATED = {
      ('/blog/find-your-travel-history/', 'Find the dates for your trips', 'Check past trips against official and personal records.'),
      ('/blog/back-up-iphone-location-history/', 'Keep the records behind the count', 'Back up the visits and points your Country Days summarise.'),
      ('/blog/green-card-time-outside-us/', 'US green card instead?', 'Time outside the US and your green card.')],
+ '/tools/schengen-calculator/': [
+     ('/tools/country-days-calculator/', 'Count other countries or 183 days', 'Check any rolling window and calendar-year totals.'),
+     ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.'),
+     ('/compare/days-in-country-tracker-apps/', 'Compare days-in-country apps', 'What each app counts, exports and costs.'),
+     ('/blog/183-day-rule/', 'Which 183-day rule do you mean?', 'What counts as a day under the US, UK and treaty tests.'),
+     ('/tools/visited-countries-map/', 'Map the countries you have visited', 'Shade the countries in a location file.')],
  '/tools/uk-ilr-absence-calculator/': [
      ('/blog/irish-citizenship-reckonable-residence/', 'Applying in Ireland instead?', 'Count 1,826 days and the 70-day limit.'),
      ('/tools/statutory-residence-test-calculator/', 'Counting for UK tax instead?', 'Count UK midnight days by tax year: a different rule from absences.'),
@@ -887,21 +968,29 @@ RELATED = {
      ('/tools/naturalization-physical-presence-calculator/', 'Counting for US citizenship?',
       'Physical presence, continuous residence and the earliest N-400 filing date.'),
      ('/blog/canadian-snowbird-days-in-us/', 'Canadian snowbird?', 'Four clocks for US winters: admission, registration, tax and health coverage.')],
+ '/tools/australian-citizenship-calculator/': [
+     ('/blog/australian-citizenship-residence-requirement/', 'Read the rule behind the checks', 'The three counts, the 90-day wording and an invented example.'),
+     ('/tools/country-days-calculator/', 'Count days in other countries', 'Check Schengen 90/180, any rolling window and calendar-year totals.'),
+     ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.'),
+     ('/blog/find-your-travel-history/', 'Rebuild your past trips', 'Check past trips against official and personal records.'),
+     ('/tools/nz-citizenship-presence-calculator/', 'Counting for NZ citizenship?', 'Check 1,350 days and 240 a year.'),
+     ('/tools/canadian-citizenship-calculator/', 'Counting for Canadian citizenship?', 'Count 1,095 days and find the earliest date you could sign.')],
  '/tools/nz-citizenship-presence-calculator/': [
      ('/blog/new-zealand-citizenship-presence-requirement/', 'Read the rule behind the count', 'What govt.nz leaves open, and an invented example worked two ways.'),
      ('/tools/country-days-calculator/', 'Count days in other countries', 'Check Schengen 90/180, any rolling window and calendar-year totals.'),
      ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.'),
      ('/blog/find-your-travel-history/', 'Find the dates for your trips', 'Check past trips against official and personal records.'),
-     ('/blog/australian-citizenship-residence-requirement/', 'Applying in Australia instead?', 'Count days in and outside Australia.'),
+     ('/tools/australian-citizenship-calculator/', 'Applying in Australia instead?', 'Check the 4-year, 12-month and 90-day limits.'),
      ('/tools/pr-residency-obligation-calculator/', 'Keeping Canadian PR status?', 'Count 730 days in 5 years.')],
  '/blog/new-zealand-citizenship-presence-requirement/': [
      ('/tools/nz-citizenship-presence-calculator/', 'Count your 1,350 days and 240 a year', 'Enter your trips or a Country Days CSV and find the earliest date to apply.'),
      ('/tools/country-days-calculator/', 'Count days from a CSV', 'Check rolling windows and calendar-year totals.'),
      ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.'),
      ('/blog/find-your-travel-history/', 'Find the dates for your trips', 'Check past trips against official and personal records.'),
-     ('/blog/australian-citizenship-residence-requirement/', 'Applying in Australia instead?', 'Count days in and outside Australia.')],
+     ('/tools/australian-citizenship-calculator/', 'Applying in Australia instead?', 'Check the 4-year, 12-month and 90-day limits.')],
  '/tools/country-days-calculator/': [
      ('/tools/nz-citizenship-presence-calculator/', 'Counting for NZ citizenship?', 'Check 1,350 days and 240 a year, and the earliest date to apply.'),
+     ('/tools/australian-citizenship-calculator/', 'Counting for Australian citizenship?', 'Check the three residence limits and the earliest date to lodge.'),
      ('/tools/uk-ilr-absence-calculator/', 'Counting UK absences for ILR?',
       'Check 180 days in any rolling 12 months and the 450 and 90-day citizenship limits.'),
      ('/tools/substantial-presence-test-calculator/', 'Apply the US substantial presence test',
@@ -926,7 +1015,7 @@ RELATED = {
       'A country-date summary is not a complete backup.'),
      ('/blog/canadian-snowbird-days-in-us/', 'Canadian snowbird?', 'Four clocks for US winters: admission, registration, tax and health coverage.')],
  '/blog/significant-locations-iphone/': [
-     ('/blog/apple-maps-history/', 'See and clear Apple Maps history', 'Recents, Visited Places and Significant Locations compared.'),
+     ('/blog/apple-maps-history/', 'Does Apple Maps have a timeline?', 'What Maps keeps.'),
      ('/blog/find-my-location-history/', 'Looking in Find My instead?',
       'Find My keeps no history, only a current or last known location.'),
      ('/blog/view-location-history-iphone/', 'Find any iPhone location history',
@@ -935,9 +1024,10 @@ RELATED = {
       'Export visits and points as Whereday JSON and check the files.'),
      ('/blog/iphone-photos-map/', 'See your photos on a map',
       'Use the Photos map and place photos that have no GPS.')],
- '/blog/view-location-history-iphone/': [('/blog/apple-maps-history/',
-                                          'See and clear Apple Maps history',
-                                          'Recents, Visited Places and Significant Locations compared.'),
+ '/blog/view-location-history-iphone/': [
+     ('/blog/google-maps-timeline/', 'Is Timeline still available?', 'Where to find it on each device, and why it may be empty.'),('/blog/apple-maps-history/',
+                                          'Does Apple Maps have a timeline?',
+                                          'What Maps keeps.'),
                                          ('/blog/apple-watch-location-history/',
                                           'Check what an Apple Watch keeps',
                                           'See where workout routes, Find My and the iPhone store '
@@ -1000,6 +1090,14 @@ RELATED = {
                                               'Review automatic export behavior',
                                               'Check what a scheduled run writes and which files '
                                               'it can replace.')],
+ '/compare/gps-logger-apps-iphone/': [
+     ('/blog/record-iphone-route-gpx/', 'Record a route as GPX', 'Start, stop and export Points as GPX with Whereday.'),
+     ('/tools/gpx-viewer/', 'Check a GPX file', 'Open a track in your browser without uploading it.'),
+     ('/blog/android-location-history/', 'On Android?', 'Where Android keeps location history.')],
+ '/compare/countries-visited-apps/': [
+     ('/tools/visited-countries-map/', 'Make a map from your files', 'Shade the countries in a Timeline, GPX, KML, GeoJSON or Country Days file.'),
+     ('/compare/days-in-country-tracker-apps/', 'Count days, not just countries', 'Compare apps that count days in each country.'),
+     ('/blog/find-your-travel-history/', 'Rebuild past trips', 'Fill gaps from official and personal records.')],
  '/compare/days-in-country-tracker-apps/': [
      ('/tools/country-days-calculator/', 'Check your dates', 'Count days from any app’s dates, with Schengen 90/180 and rolling windows.'),
      ('/blog/183-day-rule/', 'Understand what counts as a day', 'See how the IRS, UK and other tests count days differently.')],
@@ -1011,9 +1109,11 @@ RELATED = {
      ('/blog/view-location-history-iphone/', 'Find your existing history', 'Check Apple Maps, Google Timeline and Whereday before choosing an app.'),
      ('/docs/export-import/', 'Check the export formats', 'See the files Whereday writes and the files it can import.')],
  '/compare/google-timeline-alternatives-iphone/': [
+     ('/blog/google-maps-timeline/', 'Is Timeline still available?', 'Where to find it on each device, and why it may be empty.'),
      ('/blog/import-google-timeline-iphone/', 'Import a Google Timeline export', 'Preview visits and points before saving anything.'),
      ('/compare/google-maps-timeline/', 'Compare Whereday and Google Timeline', 'Recording, storage, backup and export side by side.')],
- '/compare/google-maps-timeline/': [('/blog/view-location-history-iphone/',
+ '/compare/google-maps-timeline/': [
+     ('/blog/google-maps-timeline/', 'Is Timeline still available?', 'Where to find it on each device, and why it may be empty.'),('/blog/view-location-history-iphone/',
                                      'Find your existing records',
                                      'Check the service that recorded them before changing apps.'),
                                     ('/blog/record-iphone-route-gpx/',

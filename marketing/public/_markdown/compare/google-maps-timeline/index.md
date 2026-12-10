@@ -99,6 +99,10 @@ Check your tracking and export access, then record a short session before relyin
 
 ## Read next
 
+- [Is Timeline still available?](https://whereday.com/blog/google-maps-timeline/)
+
+Where to find it on each device, and why it may be empty.
+
 - [Find your existing records](https://whereday.com/blog/view-location-history-iphone/)
 
 Check the service that recorded them before changing apps.
