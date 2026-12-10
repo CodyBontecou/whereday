@@ -1,19 +1,21 @@
 # Settings › How Whereday listens › Fine-tune › "Save battery when still" (#182) on a seeded Debug
 # install: open How Whereday listens from Archive, check the toggle is off by default with its
-# explanatory subtitle, turn it on, and check that it reports on. Cleanup turns it off again.
+# explanatory subtitle, turn it on, check it reports on, then turn it off again and check it
+# reports off.
 #
-# Prerequisites: an iOS simulator (recorded on an iPhone 17, portrait, default text size, English)
-# with a Debug install whose notification prompt has already been answered (a fresh install asks on
-# first launch and the alert covers the tab bar), and "Save battery when still" off.
-# Side effects (synthetic data only): --seed-screenshot-data replaces all data with the synthetic San
-# Francisco screenshot day and sets hasCompletedOnboarding. The adaptiveStationaryTracking preference
-# ends off again (shutdown). Recording is not started, so no location is used.
+# Prerequisites: an iOS simulator (iPhone, portrait, default text size, English) with a Debug
+# install and "Save battery when still" off. A fresh install asks for notifications on first launch
+# and that system alert covers the tab bar; the run dismisses it with a point tap on Don't Allow
+# (the app-only accessibility tree cannot see SpringBoard alerts). With no alert that point is empty
+# map and the tap is harmless (same approach as settings-photos-toggle-denied.yaml).
+# Side effects (synthetic data only): --seed-screenshot-data replaces all data with the synthetic
+# San Francisco screenshot day and sets hasCompletedOnboarding. The adaptiveStationaryTracking
+# preference is turned back off by the last main step. Recording is not started, so no location
+# is used.
 #
-# Coordinate exceptions: Argent's iOS runner tree exposes these SwiftUI controls only as anonymous
-# AXScrollArea nodes (see settings-reminders.yaml), so each tap keeps its recorded point (accessibility
-# frame centres on a 402x874 pt iPhone 17) and is followed by an accessibility-tree check on the
-# control's id (raw await-ui-element). The Archive tab tap is a point too: the recorder derived
-# `text: Map` for it, which would tap the wrong tab. The scroll is a raw swipe that brings Fine-tune
+# Taps use accessibility ids (main-tab-archive, archive-listening-link, listening-adaptive-tracking).
+# Toggle state is asserted the way settings-photos-toggle-denied.yaml does: select the row by its
+# visible label text and check the value "0"/"1". The scroll is a raw swipe that brings Fine-tune
 # into view; the next check proves the toggle is on screen.
 version: 2
 requires:
@@ -35,33 +37,34 @@ steps:
           - en_US
           - -usesMetricDistanceUnits
           - YES
+  - echo: A fresh install shows the system notification prompt over the app. Tap its Don't Allow
+      button by point (0.16, 0.59); with no prompt that point is empty map and the tap is harmless.
+  - await: { idle: true, timeout: 20000 }
+  - tap: { x: 0.16, y: 0.59 }
+  - await: { idle: true }
   - tool: await-ui-element
     args:
       condition: visible
       selector:
         identifier: main-tab-archive
       timeoutMs: 20000
-  - await: { idle: true }
-  - echo: "Map: tap the Archive tab (main-tab-archive) at (0.838, 0.922); expect
-      Archive with the How Whereday listens link (archive-listening-link)."
-  - tap: { x: 0.838, y: 0.922 }
+  - echo: "Map: tap the Archive tab by id; expect Archive with the How Whereday listens link."
+  - tap: { id: main-tab-archive }
   - tool: await-ui-element
     args:
       condition: visible
       selector:
         identifier: archive-listening-link
   - await: { idle: true }
-  - echo: "Archive: open How Whereday listens (archive-listening-link) at (0.5,
-      0.63); expect its header."
-  - tap: { x: 0.5, y: 0.63 }
+  - echo: "Archive: open How Whereday listens by id; expect its header."
+  - tap: { id: archive-listening-link }
   - tool: await-ui-element
     args:
       condition: visible
       selector:
         text: RECORDING · WHAT STAYS ON THIS IPHONE
   - await: { idle: true }
-  - echo: "How Whereday listens: scroll Fine-tune into view; expect Save battery
-      when still (listening-adaptive-tracking), off, with its subtitle."
+  - echo: "How Whereday listens: scroll Fine-tune into view; expect Save battery when still, off."
   - tool: gesture-swipe
     args:
       fromX: 0.95
@@ -74,30 +77,28 @@ steps:
     args:
       condition: text
       selector:
-        identifier: listening-adaptive-tracking
-      expectedText: GPS rests after 5 min in one place
+        text: Save battery when still, GPS rests after 5 min in one place and wakes when you move
+      expectedText: "0"
+  - echo: "Fine-tune: turn Save battery when still on by id; expect the toggle value 1."
+  - tap: { id: listening-adaptive-tracking }
   - tool: await-ui-element
     args:
       condition: text
       selector:
-        identifier: listening-adaptive-tracking
-      expectedText: when you move 0
-  - echo: "Fine-tune: turn Save battery when still on (listening-adaptive-tracking)
-      at (0.5, 0.614); expect the toggle value 1."
-  - tap: { x: 0.5, y: 0.614 }
+        text: Save battery when still, GPS rests after 5 min in one place and wakes when you move
+      expectedText: "1"
+  - echo: "Fine-tune: turn it off again by id; expect the toggle value 0."
+  - tap: { id: listening-adaptive-tracking }
   - tool: await-ui-element
     args:
       condition: text
       selector:
-        identifier: listening-adaptive-tracking
-      expectedText: when you move 1
+        text: Save battery when still, GPS rests after 5 min in one place and wakes when you move
+      expectedText: "0"
 shutdown:
-  - echo: "Cleanup: turn Save battery when still off again at (0.5, 0.614); expect
-      the toggle value 0."
-  - tap: { x: 0.5, y: 0.614 }
-  - tool: await-ui-element
-    args:
-      condition: text
-      selector:
-        identifier: listening-adaptive-tracking
-      expectedText: when you move 0
+  - echo: Cleanup makes no taps, so it is safe when earlier steps failed. The main flow ends with the
+      setting off; a relaunch only resets the app to a known screen.
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
