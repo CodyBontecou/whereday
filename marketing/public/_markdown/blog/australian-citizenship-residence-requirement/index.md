@@ -64,7 +64,7 @@ List every trip out of Australia in the last 4 years: the date you left, the dat
 
 - Passport stamps. Australia does not stamp most passports, so don’t rely on them. Check every passport you held, and treat any stamps as one clue.
 - Airline and booking emails. Search for “boarding pass”, “e-ticket” and “itinerary”. A booking is a plan, not proof of travel, so confirm the dates against another source.
-- Phone location history. Whereday’s Country Days (see [how it works](https://whereday.com/blog/track-days-in-country-iphone/)) or an [imported Google Timeline export](https://whereday.com/blog/import-google-timeline-iphone/), if you have one, can show which days you were in another country. [How to find your travel history](https://whereday.com/blog/find-your-travel-history/) covers more sources.
+- Phone location history. Whereday’s Country Days (see [how it works](https://whereday.com/blog/track-days-in-country-iphone/)) or an [imported Google Timeline export](https://whereday.com/blog/import-google-timeline-iphone/), if you have one, can show which days you were in another country. [How to request your Australian movement records](https://whereday.com/blog/find-your-travel-history/#australia-movement-records) and [other sources](https://whereday.com/blog/find-your-travel-history/) are covered in the travel history guide.
 
 Cross-check. Put the trips in one table. Every departure should have a return, and every return a departure. A trip with only one end is a gap to resolve. Two trips that overlap are an error in one of the sources. Where sources disagree by a day, check the ticket before choosing a date.
 

@@ -103,6 +103,10 @@ Google Help describes Timeline on iPhone as available and stored on your device.
 
 Apple documents no import for Visited Places or Significant Locations ([Apple](https://support.apple.com/en-us/HT207056)).
 
+### Does Apple Maps have a timeline?
+
+Not one Apple documents. [Does Apple Maps have a timeline?](https://whereday.com/blog/apple-maps-history/#timeline) compares Visited Places with Google Timeline.
+
 ### Which alternative keeps data off the cloud?
 
 Whereday (formerly iso.me) stores records on your iPhone with no Whereday account. Arc Timeline 4’s listing says “All data stored on your device”, with optional iCloud backup. Dawarich keeps data on a server you run.
@@ -132,6 +136,10 @@ Export from Google first, then record a short outing in the new app.
 Access rules for new and existing users are on the [homepage](https://whereday.com/#export-access).
 
 ## Read next
+
+- [Is Timeline still available?](https://whereday.com/blog/google-maps-timeline/)
+
+Where to find it on each device, and why it may be empty.
 
 - [Import a Google Timeline export](https://whereday.com/blog/import-google-timeline-iphone/)
 

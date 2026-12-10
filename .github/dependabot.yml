@@ -1,0 +1,38 @@
+# Weekly dependency updates, one grouped PR for minor and patch updates per ecosystem; major updates come as their
+# own PRs. Swift packages are not listed: the iOS app's packages are managed by the Xcode project
+# (IsoMe.xcodeproj Package.resolved, no Package.swift), which Dependabot's swift ecosystem does not update.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3
+    labels: [dependencies]
+    groups:
+      github-actions-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: npm
+    directories:
+      - /marketing
+      - /worker/onboarding-analytics
+      - /worker/play-purchase-verifier
+      - /worker/scheduled-notifications
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3
+    labels: [dependencies]
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: gradle
+    directory: /android
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3
+    labels: [dependencies]
+    groups:
+      gradle-minor-patch:
+        update-types: [minor, patch]
