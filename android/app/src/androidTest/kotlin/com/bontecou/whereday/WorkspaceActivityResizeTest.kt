@@ -513,7 +513,8 @@ class WorkspaceActivityResizeTest {
             compose.openSettings()
             compose.onNodeWithTag("settings-screen").performScrollToNode(hasText(target.getString(R.string.settings_photos)))
             compose.onNodeWithText(target.getString(R.string.settings_photos)).performClick();awaitTag("photo-library-content")
-            compose.onNodeWithTag("photo-library-content").performScrollToNode(hasTestTag("photo-library-card"))
+            // The library list appears before its paged photo cards load; scroll once a card exists.
+            compose.waitUntil(15000) {runCatching {compose.onNodeWithTag("photo-library-content").performScrollToNode(hasTestTag("photo-library-card"))}.isSuccess}
             compose.onAllNodesWithTag("photo-library-card").onFirst().performClick();awaitPhoto(1)
             repeat(2) {compose.onNodeWithTag("photo-pager-next").performScrollTo().performClick()};awaitPhoto(3)
             resize(true);awaitPhoto(3);capture("photo-library-wide")
