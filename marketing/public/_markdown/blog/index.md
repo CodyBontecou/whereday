@@ -277,6 +277,14 @@ Six months per entry, what leaving and returning does, how Canada records exits,
 
 Guide
 
+### [How long can a US citizen stay in Mexico?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-mexico/)
+
+Up to 180 days per entry, why the officer’s date and your FMM count, what leaving and returning does, and why tax residence is a different test.
+
+[Read the guide](https://whereday.com/blog/how-long-can-us-citizen-stay-in-mexico/)
+
+Guide
+
 ### [Canadian snowbirds: count your US days](https://whereday.com/blog/canadian-snowbird-days-in-us/)
 
 Admission, 30-day registration, the IRS 183-day test and provincial health coverage, each counted its own way.

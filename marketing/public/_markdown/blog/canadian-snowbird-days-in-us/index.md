@@ -52,7 +52,7 @@ USCIS says aliens aged 14 and over who were not registered and fingerprinted whe
 
 USCIS must be told of an address change within 10 days. Read the [USCIS page](https://www.uscis.gov/alienregistration) for the current details before you travel.
 
-Going the other way? See [how long a US citizen can stay in Canada](https://whereday.com/blog/how-long-can-us-citizen-stay-in-canada/).
+Going the other way? See [how long a US citizen can stay in Canada](https://whereday.com/blog/how-long-can-us-citizen-stay-in-canada/). Wintering in Mexico instead? See [how long a US citizen can stay in Mexico](https://whereday.com/blog/how-long-can-us-citizen-stay-in-mexico/).
 
 ## US tax days: the substantial presence test
 
@@ -144,5 +144,9 @@ Time outside the US for permanent residents.
 - [Going the other way? US citizens in Canada](https://whereday.com/blog/how-long-can-us-citizen-stay-in-canada/)
 
 Six months per entry, Entry/Exit records and the 183-day tax test.
+
+- [Heading to Mexico instead?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-mexico/)
+
+Up to 180 days per entry, the officer’s date and the FMM.
 
 Source: https://whereday.com/blog/canadian-snowbird-days-in-us/

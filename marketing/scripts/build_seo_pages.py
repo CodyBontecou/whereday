@@ -438,6 +438,17 @@ PAGES.append({
 })
 
 PAGES.append({
+    "path": "/blog/how-long-can-us-citizen-stay-in-mexico/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "US citizen stay in Mexico",
+    "type": "BlogPosting",
+    "title": "How Long Can a US Citizen Stay in Mexico? — Whereday",
+    "headline": "How long can a US citizen stay in Mexico? (180 days, FMM, re-entry)",
+    "description": "Up to 180 days per entry, but the immigration officer decides and your FMM date counts. How to read and count it, what re-entry does, and why tax residence differs.",
+    "lede": "The 180-day visitor limit, where to see the days you were given, an invented count, what leaving and returning does, and how tax residence differs.",
+    "published": "2026-12-11", "modified": "2026-12-11",
+    "source": "how-long-can-us-citizen-stay-in-mexico.html",
+})
+
+PAGES.append({
     "path": "/blog/irish-citizenship-reckonable-residence/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Irish citizenship days",
     "type": "BlogPosting",
     "title": "Irish Citizenship: Count 1,826 Days and the 70-Day Rule — Whereday",
@@ -886,6 +897,13 @@ RELATED = {
      ('/blog/canadian-citizenship-physical-presence/', 'Applying in Canada instead?', 'Count 1,095 days and list your absences.'),
      ('/tools/uk-ilr-absence-calculator/', 'Applying in the UK instead?', 'Check ILR absences and the British citizenship limits.'),
      ('/blog/new-zealand-citizenship-presence-requirement/', 'Applying in New Zealand instead?', 'Count 1,350 days and 240 a year.')],
+  '/blog/how-long-can-us-citizen-stay-in-mexico/': [
+     ('/blog/how-long-can-us-citizen-stay-in-canada/', 'Sister guide: US citizens in Canada', 'Six months per entry, Entry/Exit records and the 183-day tax test.'),
+     ('/tools/country-days-calculator/', 'Count your days', 'Check rolling windows and calendar-year totals.'),
+     ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.'),
+     ('/blog/183-day-rule/', 'Which 183-day rule do you mean?', 'Why 183 days is a tax concept, not an immigration one.'),
+     ('/blog/find-your-travel-history/', 'Find the dates for your trips', 'Check past entries and exits against official and personal records.'),
+     ('/compare/days-in-country-tracker-apps/', 'Compare days-in-country tracker apps', 'Side by side.')],
   '/blog/how-long-can-us-citizen-stay-in-canada/': [
      ('/blog/canadian-snowbird-days-in-us/', 'The mirror case', 'Canadians counting US days: admission, registration, tax and health coverage.'),
      ('/blog/183-day-rule/', 'Which 183-day rule do you mean?', 'The US, UK and treaty tests compared.'),
@@ -893,7 +911,8 @@ RELATED = {
      ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.'),
      ('/blog/find-your-travel-history/', 'Find the dates for your trips', 'Request your CBSA Traveller History Report and check it against your own records.'),
      ('/tools/substantial-presence-test-calculator/', 'Check the US tax side', 'Apply the IRS weighted three-year formula.'),
-     ('/tools/pr-residency-obligation-calculator/', 'Hold Canadian PR?', 'A different status with a different count: 730 days in 5 years.')],
+     ('/tools/pr-residency-obligation-calculator/', 'Hold Canadian PR?', 'A different status with a different count: 730 days in 5 years.'),
+     ('/blog/how-long-can-us-citizen-stay-in-mexico/', 'Heading to Mexico instead?', 'Up to 180 days per entry, the officer’s date and the FMM.')],
  '/blog/canadian-snowbird-days-in-us/': [
      ('/tools/substantial-presence-test-calculator/', 'Check the IRS weighted test', 'Enter your US days or a Country Days CSV.'),
      ('/blog/183-day-rule/', 'Which 183-day rule do you mean?', 'The US, UK and treaty tests compared.'),
@@ -901,7 +920,8 @@ RELATED = {
      ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.'),
      ('/blog/canada-pr-residency-obligation/', 'Canadian PR wintering abroad?', 'Count 730 days in 5 years.'),
      ('/blog/green-card-time-outside-us/', 'Compare the US green card rule', 'Time outside the US for permanent residents.'),
-     ('/blog/how-long-can-us-citizen-stay-in-canada/', 'Going the other way? US citizens in Canada', 'Six months per entry, Entry/Exit records and the 183-day tax test.')],
+     ('/blog/how-long-can-us-citizen-stay-in-canada/', 'Going the other way? US citizens in Canada', 'Six months per entry, Entry/Exit records and the 183-day tax test.'),
+     ('/blog/how-long-can-us-citizen-stay-in-mexico/', 'Heading to Mexico instead?', 'Up to 180 days per entry, the officer’s date and the FMM.')],
  '/blog/183-day-rule/': [
      ('/tools/nz-citizenship-presence-calculator/', 'Counting for NZ citizenship?', 'Check 1,350 days and 240 a year.'),
      ('/tools/australian-citizenship-calculator/', 'Counting for Australian citizenship?', 'Check the 4-year, 12-month and 90-day limits.'),
@@ -912,7 +932,8 @@ RELATED = {
      ('/blog/track-days-in-country-iphone/', 'See how Whereday counts days', 'Travel days, time zones, manual stays and the CSV.'),
      ('/blog/find-your-travel-history/', 'Rebuild past trips', 'Find dates from official and personal records.'),
      ('/blog/canadian-snowbird-days-in-us/', 'Canadian snowbird?', 'Four clocks for US winters: admission, registration, tax and health coverage.'),
-     ('/blog/how-long-can-us-citizen-stay-in-canada/', 'Going the other way? US citizens in Canada', 'Six months per entry, Entry/Exit records and the 183-day tax test.')],
+     ('/blog/how-long-can-us-citizen-stay-in-canada/', 'Going the other way? US citizens in Canada', 'Six months per entry, Entry/Exit records and the 183-day tax test.'),
+     ('/blog/how-long-can-us-citizen-stay-in-mexico/', 'Heading to Mexico instead?', 'Up to 180 days per entry, the officer’s date and the FMM.')],
  '/blog/life360-location-history/': [
      ('/blog/find-my-location-history/', 'Looking in Find My instead?', 'Find My keeps no history, only a current or last known location.'),
      ('/compare/location-history-apps-iphone/', 'Compare location history apps', 'Family sharing apps and personal journals, side by side.'),

@@ -178,4 +178,8 @@ Four clocks for US winters: admission, registration, tax and health coverage.
 
 Six months per entry, Entry/Exit records and the 183-day tax test.
 
+- [Heading to Mexico instead?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-mexico/)
+
+Up to 180 days per entry, the officer’s date and the FMM.
+
 Source: https://whereday.com/blog/183-day-rule/
