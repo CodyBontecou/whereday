@@ -177,7 +177,12 @@ Intro text, with an example that must not parse:
         assertTrue(releases.all {it.sections.isNotEmpty()})
         // Android versionNames are major.minor.patch.
         assertTrue(releases.all {it.version.matches(Regex("""\d+\.\d+\.\d+"""))})
-        assertEquals(listOf("2.0.6","2.0.5","2.0.4","2.0.1","2.0.0"),releases.map {it.version})
+        // The Play release workflow writes the new version's entry into this file before it builds, so newer
+        // entries than the committed ones are expected here: check the committed history is present, not the exact list.
+        val versions=releases.map {it.version}
+        assertEquals("duplicate versions in $versions",versions.distinct(),versions)
+        assertTrue("known releases missing from $versions",versions.containsAll(listOf("2.0.6","2.0.5","2.0.4","2.0.1","2.0.0")))
+        assertEquals("2.0.0",versions.last())
         for(item in entries(releases).mapNotNull {it.media}) {
             assertTrue("missing media ${item.path}",File(root,"IsoMe/${item.path}").isFile)
             assertTrue(item.alt.isNotEmpty())
