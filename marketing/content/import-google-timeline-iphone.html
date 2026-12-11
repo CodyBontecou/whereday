@@ -1,12 +1,22 @@
 <section aria-labelledby="answer">
-  <h2 id="answer">Import the JSON, then inspect the copy</h2>
-  <p>To import Google Timeline into Whereday on iPhone, save your Google export as a JSON file in Files, then open <strong>Settings → Data Import → Import File</strong> in Whereday. Review the detected format, new records, duplicates, and skipped entries before confirming.</p>
+  <h2 id="answer">Two ways to import Google Timeline on iPhone</h2>
+  <p><strong>Keep using Google Maps? Restore the backup. Want the history in an app you control? Export the JSON and import it.</strong> To restore into Google Maps on a new iPhone, import your old phone’s encrypted Timeline backup (<strong>Your Timeline → cloud icon → your backup → More → Import</strong>). To move the history into another app such as Whereday, save Google’s exported <code>location-history.json</code> in Files, then open <strong>Settings → Data Import → Import File</strong> in Whereday and review the detected format, new records, duplicates, and skipped entries before confirming.</p>
   <p>Google Timeline import is included in Whereday <strong>1.8 (build 52)</strong>. Supported import is free. Tracking new routes and writing exports depend on your plan and existing purchase rights; see <a href="/#pricing">current access and pricing</a>. Import reads the file locally without signing into Google or uploading the archive.</p>
   <p>Still choosing an app? See <a href="/compare/google-timeline-alternatives-iphone/">Google Timeline alternatives for iPhone</a>.</p>
   <p>Keep the original Google archive separately. Imported visits and timed points are a working copy, not a guarantee that every Google field, activity, or label will be reproduced.</p>
 </section>
+<section aria-labelledby="restore">
+  <h2 id="restore">How do you restore Timeline in Google Maps on a new iPhone?</h2>
+  <ol><li>On the old phone, open <strong>Your Timeline</strong> in Google Maps and tap the cloud icon. If auto-delete is on, tap <strong>Don’t auto delete activity</strong>; Google says backup requires auto-delete to be off. Turn on <strong>Backup</strong>, then tap <strong>Yes</strong>.</li><li>On the new iPhone, sign in to Google Maps with the same Google Account.</li><li>Open <strong>Your Timeline</strong> and tap the cloud icon. Under “Your backups”, select the old device.</li><li>Tap <strong>More</strong>, then <strong>Import</strong>, then <strong>Import</strong> again.</li></ol>
+  <p>Google says changes can take a few days to appear in a backup, and that turning off backups doesn’t delete data already on your devices. This keeps your history inside Google Maps and gives you no file. To get a file, use the JSON export in step 1 below. These steps follow <a href="https://support.google.com/maps/answer/6258979?co=GENIE.Platform%3DiOS&amp;hl=en">Google Maps Help: Manage your Timeline (iPhone)</a> and <a href="https://support.google.com/maps/answer/14169818">Update Google Maps to use Timeline on your device</a>, checked December 2026; Google can change labels during rollouts. For the full iPhone walkthrough, see the <a href="/blog/google-maps-timeline-iphone/#backup">Google Maps Timeline on iPhone guide</a>.</p>
+</section>
+<section aria-labelledby="no-backup">
+  <h2 id="no-backup">Why doesn’t the backup show up?</h2>
+  <ul><li><strong>Different account.</strong> Sign in to Google Maps on the new phone with the Google Account that recorded the Timeline.</li><li><strong>Backup was never turned on for the old device.</strong> Backup is optional and set per device. If it was off, there is no backup to import. If the old phone still works, turn it on there first, or export the JSON below.</li><li><strong>Encrypted data is locked.</strong> If you see “your encrypted data is locked”, re-enter your password when prompted.</li></ul>
+  <p>Not sure Timeline is still available to you? Read <a href="/blog/google-maps-timeline/">Google Maps Timeline: is it still available, and where is it now?</a></p>
+</section>
 <section aria-labelledby="keep-original">
-  <h2 id="keep-original">1. Export and keep your Google archive</h2>
+  <h2 id="keep-original">1. To move it to an app: export and keep your Google archive</h2>
   <ol><li>In Google Maps on iPhone, open your profile picture or initial, then <strong>Settings → Location &amp; Privacy → Export Timeline data</strong>.</li><li>In the share sheet, choose <strong>Save to Files</strong>, select a location, and save <code>location-history.json</code>.</li><li>Retain an unchanged copy before selecting the file in another app.</li></ol>
   <p>Timeline empty or missing days? See the <a href="/blog/google-maps-timeline-iphone/">Google Maps Timeline on iPhone guide</a> for backup and checks.</p>
   <p>These steps follow <a href="https://support.google.com/maps/answer/6258979?co=GENIE.Platform%3DiOS&amp;hl=en">Google’s iPhone export instructions</a>, checked October 30, 2026. Google notes that settings can vary during rollouts. Its encrypted device-transfer backup is separate from the downloadable JSON.</p>
@@ -41,6 +51,18 @@
   <h2 id="verify">4. Check the destination day</h2>
   <p>Open Timeline or Map at a date represented in your archive. Check a known visit, its times, and the available route points. The preview formats dates in the phone’s timezone: this sample’s January 1 UTC timestamps appeared as December 31 in the UTC−4 test environment.</p>
   <p>Keep the original while you inspect the result. Before confirming the same file again, inspect the duplicate counts. If records you already imported are offered as new, cancel and investigate rather than assuming another import is harmless. Native tests check repeat-import matching, but approximate matching is not an identity guarantee.</p>
+</section>
+<section aria-labelledby="apps">
+  <h2 id="apps">Which iPhone apps import Google Timeline JSON?</h2>
+  <div class="table-scroll" role="region" aria-label="iPhone apps and Google Timeline import" tabindex="0"><table><caption>What each app’s own listing or docs say, checked December 2026</caption><thead><tr><th scope="col">App</th><th scope="col">What its own source says about importing Google</th><th scope="col">Where the data lives</th></tr></thead><tbody>
+  <tr><th scope="row">Whereday (formerly iso.me)</th><td>Imports the raw, legacy semantic and on-device Google formats, and previews before saving. Supported import is free (<a href="/docs/export-import/">export and import docs</a>).</td><td>On your iPhone, with no Whereday account.</td></tr>
+  <tr><th scope="row"><a href="https://apps.apple.com/app/id6758056060">Where was I? My Travel Map</a></th><td>Its listing names “Google Timeline (Google Maps export or Google Takeout)” as an import source. Which files is not stated.</td><td>“Your location data stays on your device” (listing).</td></tr>
+  <tr><th scope="row"><a href="https://apps.apple.com/app/id6794524903">Mapling: Location History Map</a></th><td>Its listing says “Import your exported file and keep years of history.” Which Google file is not stated.</td><td>Synced to an account, according to its listing.</td></tr>
+  <tr><th scope="row"><a href="https://dawarich.app/">Dawarich</a></th><td>Imports Google Timeline exports (<a href="https://dawarich.app/docs/tutorials/import-existing-data">Dawarich docs</a>).</td><td>Self-hosted or cloud, so not kept on the phone.</td></tr>
+  <tr><th scope="row"><a href="https://apps.apple.com/us/app/arc-timeline-trips-places/id1063151918">Arc Timeline</a></th><td>Google import: not documented in the sources checked.</td><td>Not applicable.</td></tr>
+  </tbody></table></div>
+  <p>“Not documented” means we found no statement in the linked sources, not that a feature is absent. See the <a href="/compare/google-timeline-alternatives-iphone/">full alternatives comparison</a> for more detail. Whereday is our app. If an app only takes GPX, use the <a href="/tools/google-timeline-inspector/">local Timeline JSON inspector</a> to convert supported records.</p>
+  <p>Want the history in an app that keeps it on your phone? Import it into Whereday free and preview before anything is saved.</p>
 </section>
 <section aria-labelledby="errors">
   <h2 id="errors">If the file is rejected or looks incomplete</h2>
