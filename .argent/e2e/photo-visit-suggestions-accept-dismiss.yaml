@@ -1,0 +1,140 @@
+# Timeline > "Suggested from photos" lists one suggested visit per place photographed in the last
+# 12 weeks (#313), and Add to Timeline / Dismiss behave: an added suggestion lands on its day in
+# the Timeline, a dismissed one stays dismissed after the sheet is reopened.
+#
+# --photo-visit-fixture (Debug builds only) makes every launch a fresh install that finished
+# onboarding: empty in-memory store (no recorded visits), cleared preferences, and four saved
+# places (Sample Cafe, Sample Library, Sample Park, Sample Museum). It stands in for the Photos
+# library with synthetic geotagged photos at those places: the Cafe yesterday, the Library 3 days
+# ago, the Park 9 days ago, the Museum 100 days ago (outside the first 12 weeks). Only the PHAsset
+# reads and the access state are replaced; clustering, naming, accepting and dismissing run as in
+# production. --default-tab=3 opens the Timeline over the map.
+#
+# Prerequisites: an iOS pool simulator (iPhone 18 Pro, portrait, English) with a Debug install of
+# com.bontecou.isome. No Photos permission or system dialog is involved.
+# Side effects: none outside the app; its data lives in memory and is reset on every launch.
+#
+# Coordinate exceptions: Argent's iOS runner tree does not carry this app's SwiftUI ids or labels
+# (a text or id selector finds nothing there), so every tap keeps a recorded point (accessibility
+# frame centres on a 402x874 pt iPhone 18 Pro) and is followed by an await-ui-element check on the
+# accessibility tree, which does carry the ids.
+version: 1
+requires:
+  platform: ios
+steps:
+  - echo: "Launch the fixture straight into the Timeline (no recorded visits, three suggestions expected)."
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --photo-visit-fixture
+          - --default-tab=3
+          - -Notelet.LatestSeenAppVersion
+          - "2.0"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: timeline-photo-suggestions
+      timeoutMs: 20000
+  - await: { idle: true }
+  - echo: "Open Suggested from photos (timeline-photo-suggestions)."
+  - tap: { x: 0.26, y: 0.441 }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: photo-visit-range
+      timeoutMs: 10000
+  - await: { idle: true }
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: photo-visit-range
+      expectedText: 12 weeks
+      textMatch: contains
+  - echo: "One suggestion per place, named from the saved places; the 100-day-old Museum is outside the range."
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: photo-visit-name-Sample Cafe
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: photo-visit-name-Sample Library
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: photo-visit-name-Sample Park
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: photo-visit-name-Sample Museum
+  - echo: "Add the Cafe (photo-visit-add-Sample Cafe)."
+  - tap: { x: 0.268, y: 0.3095 }
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: photo-visit-name-Sample Cafe
+  - echo: "The Library moved up a row; dismiss it (photo-visit-dismiss-Sample Library)."
+  - tap: { x: 0.578, y: 0.3095 }
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: photo-visit-name-Sample Library
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: photo-visit-name-Sample Park
+  - echo: "Close the sheet with Done."
+  - tap: { x: 0.868, y: 0.1255 }
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: photo-visit-range
+  - await: { idle: true }
+  - echo: "Previous day: the Cafe visit is on yesterday's page of the Timeline."
+  - tap: { x: 0.115, y: 0.197 }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Visit at Sample Cafe
+  - echo: "Reopen the sheet from yesterday's page."
+  - tap: { x: 0.26, y: 0.441 }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: photo-visit-range
+      timeoutMs: 10000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: photo-visit-name-Sample Park
+  - echo: "Only the untouched Park is still suggested; the added Cafe and the dismissed Library are gone."
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: photo-visit-name-Sample Library
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: photo-visit-name-Sample Cafe

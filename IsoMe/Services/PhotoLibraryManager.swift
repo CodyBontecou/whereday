@@ -75,11 +75,14 @@ enum PhotoLibraryAccessState: String, Equatable {
 final class PhotoLibraryManager: NSObject, PHPhotoLibraryChangeObserver {
     static let shared = PhotoLibraryManager()
 
-    private let imageManager = PHCachingImageManager()
+    private lazy var imageManager = PHCachingImageManager()
     private var isObservingChanges = false
 
     var authorizationState: PhotoLibraryAccessState {
-        PhotoLibraryAccessState.from(PHPhotoLibrary.authorizationStatus(for: .readWrite))
+        #if DEBUG
+        if PhotoVisitFixture.isEnabled { return PhotoVisitFixture.deniesAccess ? .denied : .authorized }
+        #endif
+        return PhotoLibraryAccessState.from(PHPhotoLibrary.authorizationStatus(for: .readWrite))
     }
 
     func requestAuthorization() async -> PhotoLibraryAccessState {
@@ -104,6 +107,10 @@ final class PhotoLibraryManager: NSObject, PHPhotoLibraryChangeObserver {
 
     func startObservingChangesIfNeeded() {
         guard authorizationState.canRead, !isObservingChanges else { return }
+        #if DEBUG
+        // The fixture has no library to observe, and registering would raise the real Photos prompt.
+        if PhotoVisitFixture.isEnabled { return }
+        #endif
         PHPhotoLibrary.shared().register(self)
         isObservingChanges = true
     }
@@ -112,6 +119,7 @@ final class PhotoLibraryManager: NSObject, PHPhotoLibraryChangeObserver {
         guard authorizationState.canRead else { return [] }
         startObservingChangesIfNeeded()
         #if DEBUG
+        if PhotoVisitFixture.isEnabled { return PhotoVisitFixture.metadata(in: range) }
         if PhotoSyncFixture.isEnabled { return PhotoSyncFixture.metadata(in: range) }
         #endif
 

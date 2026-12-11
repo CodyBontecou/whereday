@@ -1,0 +1,128 @@
+# "Look further back" in Timeline > "Suggested from photos" extends the range from 12 to 24 weeks
+# and loads older suggestions; with Photos access denied the sheet shows the access message
+# instead of a list (#313).
+#
+# --photo-visit-fixture (Debug builds only): a fresh install that finished onboarding with an
+# empty in-memory store, four saved places, and synthetic geotagged photos at them (Sample Cafe
+# yesterday, Sample Library 3 days ago, Sample Park 9 days ago, Sample Museum 100 days ago).
+# --photo-visit-fixture-denied makes the stand-in report Photos access as denied.
+# --default-tab=3 opens the Timeline over the map.
+#
+# Prerequisites: an iOS pool simulator (iPhone 18 Pro, portrait, English) with a Debug install of
+# com.bontecou.isome. No Photos permission or system dialog is involved.
+# Side effects: none outside the app; its data lives in memory and is reset on every launch.
+#
+# Coordinate exceptions: Argent's iOS runner tree does not carry this app's SwiftUI ids or labels
+# (a text or id selector finds nothing there), so every tap keeps a recorded point (accessibility
+# frame centres on a 402x874 pt iPhone 18 Pro) and is followed by an await-ui-element check on the
+# accessibility tree, which does carry the ids.
+version: 1
+requires:
+  platform: ios
+steps:
+  - echo: "Launch the fixture with Photos access granted, straight into the Timeline."
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --photo-visit-fixture
+          - --default-tab=3
+          - -Notelet.LatestSeenAppVersion
+          - "2.0"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: timeline-photo-suggestions
+      timeoutMs: 20000
+  - await: { idle: true }
+  - echo: "Open Suggested from photos."
+  - tap: { x: 0.26, y: 0.443 }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: photo-visit-range
+      timeoutMs: 10000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: photo-visit-name-Sample Park
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: photo-visit-range
+      expectedText: 12 weeks
+      textMatch: contains
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: photo-visit-name-Sample Museum
+  - echo: "Look further back (photo-visits-further-back); the header reads 24 weeks and the 100-day-old Museum appears."
+  - tap: { x: 0.5, y: 0.755 }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: photo-visit-name-Sample Museum
+      timeoutMs: 10000
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: photo-visit-range
+      expectedText: 24 weeks
+      textMatch: contains
+  - echo: "Relaunch with Photos access denied; the sheet shows the access message and no list."
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --photo-visit-fixture
+          - --photo-visit-fixture-denied
+          - --default-tab=3
+          - -Notelet.LatestSeenAppVersion
+          - "2.0"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: timeline-photo-suggestions
+      timeoutMs: 20000
+  - await: { idle: true }
+  - echo: "Open Suggested from photos."
+  - tap: { x: 0.26, y: 0.443 }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: photo-visit-access-message
+      timeoutMs: 10000
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: photo-visit-range
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: photo-visits-further-back
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: photo-visit-name-Sample Cafe

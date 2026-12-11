@@ -63,7 +63,7 @@ enum AppModelStore {
 
     private static func defaultConfiguration() -> ModelConfiguration {
         #if DEBUG && targetEnvironment(simulator)
-        if PhotoSyncFixture.isEnabled {
+        if PhotoSyncFixture.isEnabled || PhotoVisitFixture.isEnabled {
             // A new, empty store each launch, like a fresh install.
             return ModelConfiguration(schema: schema, isStoredInMemoryOnly: true, allowsSave: true)
         }

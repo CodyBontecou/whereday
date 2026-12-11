@@ -34,6 +34,7 @@ struct OutingsView: View {
     @State private var latestActivityDate: Date?
     @State private var hasAutoSelectedInitialTimelineDate = false
     @State private var showingDayPicker = false
+    @State private var showingPhotoSuggestions = false
 
     @AppStorage(RecordingSessionInferenceConfiguration.includesInferredSessionsKey)
     private var includesInferredSessions = RecordingSessionInferenceConfiguration.defaultIncludesInferredSessions
@@ -165,6 +166,18 @@ struct OutingsView: View {
                             header
                             dayStepper
                                 .padding(.top, 14)
+
+                            Button {
+                                showingPhotoSuggestions = true
+                            } label: {
+                                Text("Suggested from photos")
+                                    .font(.subheadline)
+                                    .foregroundStyle(TE.inkRust)
+                                    .frame(minHeight: 44)
+                            }
+                            .padding(.horizontal, 24)
+                            .padding(.top, 4)
+                            .accessibilityIdentifier("timeline-photo-suggestions")
                             overviewSection
                                 .padding(.top, 18)
 
@@ -202,6 +215,9 @@ struct OutingsView: View {
             }
             .sheet(isPresented: $showingDayPicker) {
                 dayPickerSheet
+            }
+            .sheet(isPresented: $showingPhotoSuggestions) {
+                PhotoVisitSuggestionsView()
             }
             .task(id: timelineQueryKey) {
                 refreshTimelineData()
