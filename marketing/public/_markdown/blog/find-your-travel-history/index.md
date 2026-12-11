@@ -165,4 +165,8 @@ Count days per country from a Country Days CSV.
 
 Turn a location file into a list of countries visited.
 
+- [Going the other way? US citizens in Canada](https://whereday.com/blog/how-long-can-us-citizen-stay-in-canada/)
+
+Six months per entry, Entry/Exit records and the 183-day tax test.
+
 Source: https://whereday.com/blog/find-your-travel-history/

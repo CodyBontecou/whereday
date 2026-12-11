@@ -216,4 +216,8 @@ What counts as a day under the US, UK and treaty tests, with a worked count.
 
 A country-date CSV is a summary, not a backup of your visits and points.
 
+- [Going the other way? US citizens in Canada](https://whereday.com/blog/how-long-can-us-citizen-stay-in-canada/)
+
+Six months per entry, Entry/Exit records and the 183-day tax test.
+
 Source: https://whereday.com/tools/country-days-calculator/
