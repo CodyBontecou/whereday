@@ -54,7 +54,7 @@ steps:
   - await: { visible: { id: onboarding-place-home }, timeout: 40000 }
   - echo: A real fix arrived (place chips shown). Skip naming it so no place is saved at the real location.
   - tap: { id: onboarding-continue }
-  - await: { visible: { id: onboarding-heatmap } }
+  - await: { visible: { id: onboarding-photos-toggle } }
   - await: { idle: true }
   - echo: Leave photo matching off (no access to the real photo library) and continue; expect the glance step.
   - tap: { id: onboarding-continue }

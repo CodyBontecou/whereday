@@ -60,7 +60,6 @@ struct OnboardingView: View {
     @State private var stampFix: CLLocation?
     @State private var stampFixTimedOut = false
     @State private var stampedPlaceName: String?
-    @State private var photoDayCounts: [Int]?
     @State private var isConfiguringAutomaticPhotoSync = false
     @State private var exportSample: OnboardingExportSample?
     /// The "Evening recap" toggle: Every evening when on, Off when off. Applied only on the last button.
@@ -722,45 +721,12 @@ struct OnboardingView: View {
     // MARK: 7 · Backfill
 
     private var backfillPage: some View {
-        let counts = photoDayCounts ?? Array(repeating: 0, count: PhotoDayHistogram.dayCount)
-        let showsPhotos = photoDayCounts != nil
-        let found = PhotoDayHistogram.daysFound(in: counts)
-        return VStack(alignment: .leading, spacing: 16) {
-            titleBlock("DON’T START ON A BLANK PAGE", "Fill earlier pages.")
-            Text("Your photos already know where you’ve been. Whereday pins them to days and places. They never leave your library.")
+        VStack(alignment: .leading, spacing: 16) {
+            titleBlock("PHOTOS ON YOUR MAP", "Add your photos.")
+            Text("Geotagged photos show up on your map and in your outings, next to what Whereday records. They never leave your library.")
                 .font(.subheadline)
                 .foregroundStyle(TE.textMuted)
                 .fixedSize(horizontal: false, vertical: true)
-            VStack(alignment: .leading, spacing: 10) {
-                HStack(alignment: .firstTextBaseline) {
-                    Text("LAST 12 WEEKS")
-                        .font(TE.mono(.caption2))
-                        .tracking(0.7)
-                        .foregroundStyle(TE.textMuted)
-                    Spacer()
-                    Group {
-                        if !showsPhotos {
-                            Text("Today only")
-                        } else if found == 1 {
-                            Text("1 day found")
-                        } else {
-                            Text("\(found) days found")
-                        }
-                    }
-                    .font(TE.mono(.caption, weight: .medium))
-                }
-                OnboardingHeatmap(counts: counts, showsPhotos: showsPhotos)
-            }
-            .padding(16)
-            .background(RoundedRectangle(cornerRadius: 16).fill(TE.card))
-            .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(TE.border, lineWidth: 1))
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel(Text("Last 12 weeks"))
-            .accessibilityValue(showsPhotos
-                                ? Text("\(found) days with geotagged photos")
-                                : Text("Only today is marked"))
-            .accessibilityIdentifier("onboarding-heatmap")
-
             Toggle(isOn: Binding(
                 get: { automaticPhotoSyncEnabled },
                 set: { handleAutomaticPhotoSyncToggle($0) }
@@ -800,7 +766,6 @@ struct OnboardingView: View {
 
         guard isEnabled else {
             viewModel.setAutomaticPhotoSyncEnabled(false)
-            photoDayCounts = nil
             return
         }
 
@@ -809,20 +774,7 @@ struct OnboardingView: View {
             await viewModel.requestPhotoLibraryAccessAndStartAutomaticSync()
             automaticPhotoSyncEnabled = LocationViewModel.isAutomaticPhotoSyncEnabled && viewModel.photoLibraryAccessState.canRead
             isConfiguringAutomaticPhotoSync = false
-            await loadPhotoDays()
         }
-    }
-
-    /// Counts real days with geotagged photos, off the main thread. Nothing leaves the device.
-    private func loadPhotoDays() async {
-        guard automaticPhotoSyncEnabled, PhotoLibraryManager.shared.authorizationState.canRead else {
-            photoDayCounts = nil
-            return
-        }
-        let today = Date()
-        photoDayCounts = await Task.detached(priority: .userInitiated) {
-            OnboardingPhotoDays.counts(today: today)
-        }.value
     }
 
     // MARK: 8 · Glance
@@ -978,7 +930,6 @@ struct OnboardingView: View {
     private var timelineToday: OnboardingTrialTimeline.Today {
         OnboardingTrialTimeline.Today(
             placeName: stampedPlaceName,
-            earlierPhotoDays: OnboardingTrialTimeline.earlierPhotoDays(in: photoDayCounts),
             canRecord: locationManager.hasLocationPermission
         )
     }
@@ -1175,8 +1126,6 @@ struct OnboardingView: View {
         switch step {
         case .stamp:
             requestStampFix()
-        case .backfill:
-            Task { await loadPhotoDays() }
         case .glance:
             liveActivitiesAllowed = LiveActivityManager.shared.areActivitiesEnabled
         case .tonight:
@@ -1220,36 +1169,6 @@ struct OnboardingView: View {
     private func openSettings() {
         guard let url = URL(string: UIApplication.openSettingsURLString) else { return }
         UIApplication.shared.open(url)
-    }
-}
-
-// MARK: - Services
-
-/// Reads only creation dates and whether a photo has a location; never uploads anything.
-enum OnboardingPhotoDays {
-    static func counts(today: Date, calendar: Calendar = .current) -> [Int] {
-        #if DEBUG
-        if PhotoSyncFixture.isEnabled {
-            return PhotoDayHistogram.counts(for: PhotoSyncFixture.metadata(today: today, calendar: calendar).map(\.takenAt),
-                                            today: today, calendar: calendar)
-        }
-        #endif
-        let options = PHFetchOptions()
-        options.predicate = NSPredicate(
-            format: "creationDate >= %@",
-            PhotoDayHistogram.startDate(today: today, calendar: calendar) as NSDate
-        )
-        options.includeAssetSourceTypes = [.typeUserLibrary, .typeCloudShared, .typeiTunesSynced]
-        let result = PHAsset.fetchAssets(with: .image, options: options)
-        var dates: [Date] = []
-        dates.reserveCapacity(result.count)
-        result.enumerateObjects { asset, _, _ in
-            guard let date = asset.creationDate,
-                  let location = asset.location,
-                  CLLocationCoordinate2DIsValid(location.coordinate) else { return }
-            dates.append(date)
-        }
-        return PhotoDayHistogram.counts(for: dates, today: today, calendar: calendar)
     }
 }
 

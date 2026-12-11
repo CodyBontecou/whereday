@@ -166,8 +166,6 @@ enum OnboardingTrialTimeline {
     /// What onboarding really did; nil or zero values drop their clause instead of being invented.
     struct Today: Equatable {
         var placeName: String?
-        /// Days before today with geotagged photos, counted only when photo matching is on.
-        var earlierPhotoDays: Int?
         var canRecord: Bool
     }
 
@@ -212,16 +210,7 @@ enum OnboardingTrialTimeline {
 
     static func todayText(_ today: Today, bundle: Bundle = .main) -> String {
         let place = today.placeName?.trimmingCharacters(in: .whitespacesAndNewlines).nilIfEmpty
-        let days = today.earlierPhotoDays.flatMap { $0 > 0 ? $0 : nil }
-        let stamped: String?
-        switch (place, days) {
-        case let (place?, 1?): stamped = String(localized: "\(place) is stamped and 1 earlier day is in from Photos.", bundle: bundle)
-        case let (place?, days?): stamped = String(localized: "\(place) is stamped and \(days) earlier days are in from Photos.", bundle: bundle)
-        case let (place?, nil): stamped = String(localized: "\(place) is stamped.", bundle: bundle)
-        case (nil, 1?): stamped = String(localized: "1 earlier day is in from Photos.", bundle: bundle)
-        case let (nil, days?): stamped = String(localized: "\(days) earlier days are in from Photos.", bundle: bundle)
-        case (nil, nil): stamped = nil
-        }
+        let stamped = place.map { String(localized: "\($0) is stamped.", bundle: bundle) }
         let recording = today.canRecord
             ? String(localized: "Recording starts now.", bundle: bundle)
             : String(localized: "Recording starts once location is allowed.", bundle: bundle)
@@ -242,12 +231,6 @@ enum OnboardingTrialTimeline {
         case let (.week, price?): String(localized: "\(price) a week, renewing until you cancel in Apple settings.", bundle: bundle)
         case (_, nil): String(localized: "Renews until you cancel in Apple settings.", bundle: bundle)
         }
-    }
-
-    /// Days before today that have geotagged photos; nil when photos weren't read.
-    static func earlierPhotoDays(in counts: [Int]?) -> Int? {
-        guard let counts, !counts.isEmpty else { return nil }
-        return PhotoDayHistogram.daysFound(in: Array(counts.dropLast()))
     }
 }
 

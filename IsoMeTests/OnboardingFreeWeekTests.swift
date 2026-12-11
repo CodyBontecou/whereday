@@ -104,10 +104,10 @@ final class OnboardingFreeWeekTests: XCTestCase {
         let now = date(2026, 11, 23, 14, 5)
         let entries = OnboardingTrialTimeline.entries(
             offer: .trial(.year, displayPrice: "$29.99"),
-            today: .init(placeName: "Café", earlierPhotoDays: 75, canRecord: true),
+            today: .init(placeName: "Café", canRecord: true),
             recapTime: nine, now: now, calendar: calendar, locale: locale, bundle: english)
         XCTAssertEqual(entries.map(\.kind), [.today, .recap, .reminder, .renewal])
-        XCTAssertEqual(entries[0].text, "Café is stamped and 75 earlier days are in from Photos. Recording starts now.")
+        XCTAssertEqual(entries[0].text, "Café is stamped. Recording starts now.")
         XCTAssertEqual(entries[1].text, "A short recap of your day: where you went and how far.")
         XCTAssertEqual(entries[1].when.replacingOccurrences(of: "\u{202F}", with: " "), "Every evening · 9:00 PM")
         XCTAssertEqual(entries[2].when, "Day 5 · Nov 28")
@@ -142,20 +142,16 @@ final class OnboardingFreeWeekTests: XCTestCase {
         func text(_ today: OnboardingTrialTimeline.Today) -> String {
             OnboardingTrialTimeline.todayText(today, bundle: english)
         }
-        XCTAssertEqual(text(.init(placeName: "Home", earlierPhotoDays: nil, canRecord: true)), "Home is stamped. Recording starts now.")
-        XCTAssertEqual(text(.init(placeName: "Home", earlierPhotoDays: 0, canRecord: true)), "Home is stamped. Recording starts now.")
-        XCTAssertEqual(text(.init(placeName: "Home", earlierPhotoDays: 1, canRecord: true)),
-                       "Home is stamped and 1 earlier day is in from Photos. Recording starts now.")
-        XCTAssertEqual(text(.init(placeName: nil, earlierPhotoDays: 12, canRecord: true)),
-                       "12 earlier days are in from Photos. Recording starts now.")
-        XCTAssertEqual(text(.init(placeName: "  ", earlierPhotoDays: nil, canRecord: true)), "Recording starts now.")
-        XCTAssertEqual(text(.init(placeName: nil, earlierPhotoDays: nil, canRecord: false)), "Recording starts once location is allowed.")
-    }
-
-    func testEarlierPhotoDaysExcludeTodayAndNeedPhotos() {
-        XCTAssertNil(OnboardingTrialTimeline.earlierPhotoDays(in: nil))
-        XCTAssertEqual(OnboardingTrialTimeline.earlierPhotoDays(in: [0, 3, 0, 1, 5]), 2)
-        XCTAssertEqual(OnboardingTrialTimeline.earlierPhotoDays(in: [0, 0, 4]), 0)
+        XCTAssertEqual(text(.init(placeName: "Home", canRecord: true)), "Home is stamped. Recording starts now.")
+        XCTAssertEqual(text(.init(placeName: "  ", canRecord: true)), "Recording starts now.")
+        XCTAssertEqual(text(.init(placeName: nil, canRecord: true)), "Recording starts now.")
+        // No photo claim: photos are never turned into visits.
+        for today in [OnboardingTrialTimeline.Today(placeName: "Home", canRecord: true),
+                      .init(placeName: nil, canRecord: false)] {
+            XCTAssertFalse(text(today).contains("Photos"))
+            XCTAssertFalse(text(today).contains("earlier"))
+        }
+        XCTAssertEqual(text(.init(placeName: nil, canRecord: false)), "Recording starts once location is allowed.")
     }
 
     func testLifetimeAndNonTrialTimelinesMakeNoFreeClaims() {
