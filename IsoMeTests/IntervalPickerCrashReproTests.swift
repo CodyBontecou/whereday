@@ -8,7 +8,10 @@ final class IntervalPickerCrashReproTests: XCTestCase {
     @MainActor
     func testSettingIntervalHoursWhileEnabledDoesNotCrash() {
         let scheduler = DailyExportScheduler.shared
-        scheduler.setEnabledFromUserSetup(true)
+        // Enable directly, not through setEnabledFromUserSetup: that user path asks for
+        // notification permission, and the unanswered system alert outlives the test run
+        // and covers the app in later UI tests on the same simulator.
+        scheduler.isEnabled = true
         scheduler.intervalHours = 1
         scheduler.intervalHours = 3
         scheduler.intervalHours = 0
@@ -17,6 +20,6 @@ final class IntervalPickerCrashReproTests: XCTestCase {
         scheduler.intervalHours = 24
         scheduler.intervalHours = -5
         scheduler.intervalHours = 0
-        scheduler.setEnabledFromUserSetup(false)
+        scheduler.isEnabled = false
     }
 }

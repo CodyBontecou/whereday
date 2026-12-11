@@ -43,6 +43,7 @@ The feature-by-feature free/paid labels below are the August 2026 baseline. They
 - Stop ends the active outing, ends Live Activity, syncs watch snapshot.
 - Options: distance filter **5/10/25/50/100/200 m (default 5)**; auto-stop **Never/1h/2h/4h/8h/12h (default Never)** — safety-net timer stops tracking at deadline.
 - Background launch from location events supported (`AppDelegate`, `UIBackgroundModes: location`).
+- **Save battery when still** (off by default, #182): after 5 min within 50 m, stops continuous updates and monitors a 100 m geofence (Always) or drops to ±100 m Wi-Fi/cell updates (While Using); geofence exit, a fix >100 m away, or a visit departure resumes Best accuracy (`StationaryDetection.swift`, [docs](battery-and-adaptive-tracking.md)).
 
 **TRK-2 Visit detection (CLVisit)** — free · iOS
 - Arrival closes older open visits and creates a `Visit`; departure matched to an open visit by scored distance/arrival-time (match window **150 m / 15 min**, checked against current + detected + original coordinates).

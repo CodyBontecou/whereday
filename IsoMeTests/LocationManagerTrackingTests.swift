@@ -180,6 +180,42 @@ final class LocationManagerTrackingTests: XCTestCase {
                        DayDistance.leg(DistanceFix(savedPoints[0]), DistanceFix(savedPoints[2])), accuracy: 0.01)
     }
 
+    /// While the GPS rests (#182) iOS can suspend the app, so the "Stop after" timer can't fire. The first fix
+    /// after the deadline stops the recording at the deadline, and is not saved as part of it.
+    func testFixPastTheAutoStopDeadlineEndsTheRecordingAtTheDeadline() async throws {
+        defaults.set(false, forKey: "allowNetworkGeocoding")
+        let container = try makeInMemoryContainer()
+        let context = container.mainContext
+        let start = Date().addingTimeInterval(-3 * 3600)
+        manager.isLiveActivityEnabled = false
+        manager.isTrackingEnabled = true
+        manager.trackingStartTime = start
+        manager.stopAfterHours = 1
+        manager.setModelContext(context)
+        XCTAssertEqual(try context.fetch(FetchDescriptor<RecordingSession>()).count, 1)
+
+        let lateFix = makeLocation(latitude: 18.3270, longitude: -67.2200, timestamp: Date())
+        manager.locationManager(CLLocationManager(), didUpdateLocations: [lateFix])
+
+        let deadline = Date().addingTimeInterval(2)
+        while manager.isTrackingEnabled, Date() < deadline {
+            try await Task.sleep(nanoseconds: 20_000_000)
+        }
+        XCTAssertFalse(manager.isTrackingEnabled, "A fix past the deadline stops the recording")
+        let sessions = try context.fetch(FetchDescriptor<RecordingSession>())
+        XCTAssertEqual(sessions.first?.endedAt, start.addingTimeInterval(3600),
+                       "The recording ends at its deadline, not when the late fix arrived")
+        XCTAssertTrue(try savedPointsInTimeOrder(container).isEmpty, "No point is saved after auto-stop")
+    }
+
+    func testAutoStopDeadline() {
+        let start = Date(timeIntervalSince1970: 1_800_000_000)
+        XCTAssertNil(LocationManager.autoStopDeadline(start: start, stopAfterHours: 0))
+        XCTAssertNil(LocationManager.autoStopDeadline(start: nil, stopAfterHours: 2))
+        XCTAssertEqual(LocationManager.autoStopDeadline(start: start, stopAfterHours: 2),
+                       start.addingTimeInterval(7200))
+    }
+
     func testReconcilingOpenVisitsLeavesOnlyLatestVisitCurrent() throws {
         let container = try makeInMemoryContainer()
         let context = container.mainContext
