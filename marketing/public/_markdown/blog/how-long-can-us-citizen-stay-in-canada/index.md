@@ -151,4 +151,8 @@ Apply the IRS weighted three-year formula.
 
 A different status with a different count: 730 days in 5 years.
 
+- [Heading to Mexico instead?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-mexico/)
+
+Up to 180 days per entry, the officer’s date and the FMM.
+
 Source: https://whereday.com/blog/how-long-can-us-citizen-stay-in-canada/
