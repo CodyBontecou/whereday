@@ -427,6 +427,17 @@ PAGES.append({
 })
 
 PAGES.append({
+    "path": "/blog/how-long-can-us-citizen-stay-in-canada/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "US citizen stay in Canada",
+    "type": "BlogPosting",
+    "title": "How Long Can a US Citizen Stay in Canada? — Whereday",
+    "headline": "How long can a US citizen stay in Canada? (6 months, re-entry, 183 days)",
+    "description": "Most visitors can stay up to 6 months per entry, and the officer's date wins. See how it is counted, what leaving and returning does, and how the 183-day tax rule differs.",
+    "lede": "The six-month limit, how Canada records your entries and exits, how to extend, and an invented year counted against the 183-day tax test.",
+    "published": "2026-12-11", "modified": "2026-12-11",
+    "source": "how-long-can-us-citizen-stay-in-canada.html",
+})
+
+PAGES.append({
     "path": "/blog/irish-citizenship-reckonable-residence/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Irish citizenship days",
     "type": "BlogPosting",
     "title": "Irish Citizenship: Count 1,826 Days and the 70-Day Rule — Whereday",
@@ -807,7 +818,8 @@ RELATED = {
      ('/tools/country-days-calculator/', 'Count the days',
       'Count days per country from a Country Days CSV.'),
      ('/tools/visited-countries-map/', 'Map the countries',
-      'Turn a location file into a list of countries visited.')],
+      'Turn a location file into a list of countries visited.'),
+     ('/blog/how-long-can-us-citizen-stay-in-canada/', 'Going the other way? US citizens in Canada', 'Six months per entry, Entry/Exit records and the 183-day tax test.')],
  '/blog/gpx-to-google-maps/': [
      ('/tools/gpx-viewer/', 'View it without uploading',
       'See the route, point counts and dates locally in your browser.'),
@@ -874,13 +886,22 @@ RELATED = {
      ('/blog/canadian-citizenship-physical-presence/', 'Applying in Canada instead?', 'Count 1,095 days and list your absences.'),
      ('/tools/uk-ilr-absence-calculator/', 'Applying in the UK instead?', 'Check ILR absences and the British citizenship limits.'),
      ('/blog/new-zealand-citizenship-presence-requirement/', 'Applying in New Zealand instead?', 'Count 1,350 days and 240 a year.')],
+  '/blog/how-long-can-us-citizen-stay-in-canada/': [
+     ('/blog/canadian-snowbird-days-in-us/', 'The mirror case', 'Canadians counting US days: admission, registration, tax and health coverage.'),
+     ('/blog/183-day-rule/', 'Which 183-day rule do you mean?', 'The US, UK and treaty tests compared.'),
+     ('/tools/country-days-calculator/', 'Count days from a CSV', 'Check rolling windows and calendar-year totals.'),
+     ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.'),
+     ('/blog/find-your-travel-history/', 'Find the dates for your trips', 'Request your CBSA Traveller History Report and check it against your own records.'),
+     ('/tools/substantial-presence-test-calculator/', 'Check the US tax side', 'Apply the IRS weighted three-year formula.'),
+     ('/tools/pr-residency-obligation-calculator/', 'Hold Canadian PR?', 'A different status with a different count: 730 days in 5 years.')],
  '/blog/canadian-snowbird-days-in-us/': [
      ('/tools/substantial-presence-test-calculator/', 'Check the IRS weighted test', 'Enter your US days or a Country Days CSV.'),
      ('/blog/183-day-rule/', 'Which 183-day rule do you mean?', 'The US, UK and treaty tests compared.'),
      ('/tools/country-days-calculator/', 'Count days from a CSV', 'Check rolling windows and calendar-year totals.'),
      ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.'),
      ('/blog/canada-pr-residency-obligation/', 'Canadian PR wintering abroad?', 'Count 730 days in 5 years.'),
-     ('/blog/green-card-time-outside-us/', 'Compare the US green card rule', 'Time outside the US for permanent residents.')],
+     ('/blog/green-card-time-outside-us/', 'Compare the US green card rule', 'Time outside the US for permanent residents.'),
+     ('/blog/how-long-can-us-citizen-stay-in-canada/', 'Going the other way? US citizens in Canada', 'Six months per entry, Entry/Exit records and the 183-day tax test.')],
  '/blog/183-day-rule/': [
      ('/tools/nz-citizenship-presence-calculator/', 'Counting for NZ citizenship?', 'Check 1,350 days and 240 a year.'),
      ('/tools/australian-citizenship-calculator/', 'Counting for Australian citizenship?', 'Check the 4-year, 12-month and 90-day limits.'),
@@ -890,7 +911,8 @@ RELATED = {
      ('/tools/country-days-calculator/', 'Count calendar years and rolling windows', 'Check 183-day totals, any window and Schengen 90/180.'),
      ('/blog/track-days-in-country-iphone/', 'See how Whereday counts days', 'Travel days, time zones, manual stays and the CSV.'),
      ('/blog/find-your-travel-history/', 'Rebuild past trips', 'Find dates from official and personal records.'),
-     ('/blog/canadian-snowbird-days-in-us/', 'Canadian snowbird?', 'Four clocks for US winters: admission, registration, tax and health coverage.')],
+     ('/blog/canadian-snowbird-days-in-us/', 'Canadian snowbird?', 'Four clocks for US winters: admission, registration, tax and health coverage.'),
+     ('/blog/how-long-can-us-citizen-stay-in-canada/', 'Going the other way? US citizens in Canada', 'Six months per entry, Entry/Exit records and the 183-day tax test.')],
  '/blog/life360-location-history/': [
      ('/blog/find-my-location-history/', 'Looking in Find My instead?', 'Find My keeps no history, only a current or last known location.'),
      ('/compare/location-history-apps-iphone/', 'Compare location history apps', 'Family sharing apps and personal journals, side by side.'),
@@ -1001,7 +1023,8 @@ RELATED = {
       'See how Whereday records country days, adds a missing stay and analyses older records.'),
      ('/blog/183-day-rule/', 'Which 183-day rule do you mean?', 'What counts as a day under the US, UK and treaty tests, with a worked count.'),
      ('/blog/back-up-iphone-location-history/', 'Keep the records behind the count',
-      'A country-date CSV is a summary, not a backup of your visits and points.')],
+      'A country-date CSV is a summary, not a backup of your visits and points.'),
+     ('/blog/how-long-can-us-citizen-stay-in-canada/', 'Going the other way? US citizens in Canada', 'Six months per entry, Entry/Exit records and the 183-day tax test.')],
  '/blog/track-days-in-country-iphone/': [
      ('/blog/irish-citizenship-reckonable-residence/', 'Applying for Irish citizenship?', 'Count 1,826 days and the 70-day limit.'),
      ('/blog/canadian-citizenship-physical-presence/', 'Applying for Canadian citizenship?', 'Count 1,095 days and list your absences.'),

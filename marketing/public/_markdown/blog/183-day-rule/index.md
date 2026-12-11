@@ -174,4 +174,8 @@ Find dates from official and personal records.
 
 Four clocks for US winters: admission, registration, tax and health coverage.
 
+- [Going the other way? US citizens in Canada](https://whereday.com/blog/how-long-can-us-citizen-stay-in-canada/)
+
+Six months per entry, Entry/Exit records and the 183-day tax test.
+
 Source: https://whereday.com/blog/183-day-rule/

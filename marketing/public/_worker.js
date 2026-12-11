@@ -19,6 +19,7 @@ const pages = {
   "/blog/gpx-kml-geojson-location-history/": "/_markdown/blog/gpx-kml-geojson-location-history/index.md",
   "/blog/gpx-to-google-maps/": "/_markdown/blog/gpx-to-google-maps/index.md",
   "/blog/green-card-time-outside-us/": "/_markdown/blog/green-card-time-outside-us/index.md",
+  "/blog/how-long-can-us-citizen-stay-in-canada/": "/_markdown/blog/how-long-can-us-citizen-stay-in-canada/index.md",
   "/blog/i94-travel-history/": "/_markdown/blog/i94-travel-history/index.md",
   "/blog/import-google-timeline-iphone/": "/_markdown/blog/import-google-timeline-iphone/index.md",
   "/blog/": "/_markdown/blog/index.md",

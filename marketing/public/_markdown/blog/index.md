@@ -269,6 +269,14 @@ Which 5-year window applies, what counts as a day, and how many days you can sti
 
 Guide
 
+### [How long can a US citizen stay in Canada?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-canada/)
+
+Six months per entry, what leaving and returning does, how Canada records exits, and why the 183-day tax rule is a different count.
+
+[Read the guide](https://whereday.com/blog/how-long-can-us-citizen-stay-in-canada/)
+
+Guide
+
 ### [Canadian snowbirds: count your US days](https://whereday.com/blog/canadian-snowbird-days-in-us/)
 
 Admission, 30-day registration, the IRS 183-day test and provincial health coverage, each counted its own way.

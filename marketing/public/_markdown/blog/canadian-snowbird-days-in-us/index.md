@@ -52,6 +52,8 @@ USCIS says aliens aged 14 and over who were not registered and fingerprinted whe
 
 USCIS must be told of an address change within 10 days. Read the [USCIS page](https://www.uscis.gov/alienregistration) for the current details before you travel.
 
+Going the other way? See [how long a US citizen can stay in Canada](https://whereday.com/blog/how-long-can-us-citizen-stay-in-canada/).
+
 ## US tax days: the substantial presence test
 
 You meet the IRS substantial presence test if you were in the US on at least 31 days this year and 183 days over three years. The 183 is weighted: all your days this year, plus one third of your days last year, plus one sixth of your days the year before ([IRS](https://www.irs.gov/individuals/international-taxpayers/substantial-presence-test)). The IRS counts any day you are physically in the US at any time during the day.
@@ -138,5 +140,9 @@ Count 730 days in 5 years.
 - [Compare the US green card rule](https://whereday.com/blog/green-card-time-outside-us/)
 
 Time outside the US for permanent residents.
+
+- [Going the other way? US citizens in Canada](https://whereday.com/blog/how-long-can-us-citizen-stay-in-canada/)
+
+Six months per entry, Entry/Exit records and the 183-day tax test.
 
 Source: https://whereday.com/blog/canadian-snowbird-days-in-us/
