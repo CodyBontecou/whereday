@@ -427,7 +427,7 @@ final class MapLayerPreferencesTests: XCTestCase {
         XCTAssertEqual(MapLayerPreferences.photoImagesKey, PhotoMapMarkerStyle.imagesKey)
         XCTAssertEqual(MapLayerPreferences.photoDotsKey, PhotoMapMarkerStyle.dotsKey)
         XCTAssertEqual(MapLayerPreferences.showOutliersKey, "showOutliers")
-        XCTAssertEqual(Set(MapLayerPreferences.defaults.keys).count, 12)
+        XCTAssertEqual(Set(MapLayerPreferences.defaults.keys).count, 13)
     }
 
     func testPhotoDisplayRoundTripsThroughTheOlderSwitches() {
@@ -663,5 +663,29 @@ final class MapSheetDragTests: XCTestCase {
         let pulledUp = MapSheetDetent.sheetHeight(detent: .large, containerHeight: height, dragOffset: -400)
         XCTAssertGreaterThan(pulledUp, large)
         XCTAssertLessThan(pulledUp, large + 40)
+    }
+}
+
+final class MovementArcTests: XCTestCase {
+    func testArcRunsFromOriginToDestinationAndBends() {
+        let a = CLLocationCoordinate2D(latitude: 40, longitude: -74)
+        let b = CLLocationCoordinate2D(latitude: 41, longitude: -73)
+        let arc = MovementArc.coordinates(from: a, to: b)
+        XCTAssertEqual(arc.count, MovementArc.segments + 1)
+        XCTAssertEqual(arc.first?.latitude, a.latitude)
+        XCTAssertEqual(arc.last?.longitude ?? 0, b.longitude, accuracy: 1e-9)
+        let mid = arc[arc.count / 2]
+        XCTAssertNotEqual(mid.latitude, 40.5, accuracy: 0.01)
+    }
+
+    func testIdenticalEndpointsGiveTwoPoints() {
+        let a = CLLocationCoordinate2D(latitude: 1, longitude: 1)
+        XCTAssertEqual(MovementArc.coordinates(from: a, to: a).count, 2)
+    }
+
+    func testFullRoutesDefaultsOff() {
+        let d = UserDefaults(suiteName: "arc-test")!
+        d.removePersistentDomain(forName: "arc-test")
+        XCTAssertFalse(MapLayerPreferences.value(for: MapLayerPreferences.fullRoutesKey, in: d))
     }
 }

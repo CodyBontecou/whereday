@@ -1,0 +1,136 @@
+# Movements on the day map are drawn as origin→destination arcs by default; "Full routes" in the
+# layers sheet shows the recorded GPS route, turning it off brings the arcs back, and the choice
+# survives a relaunch (#179).
+#
+# The map polylines themselves are not in the accessibility tree, so the state is read from the
+# movement chip (map.movementChip), whose value is "Arc shown" or "Recorded route shown". The
+# chip is bound to the same setting that decides what the map draws.
+#
+# --seed-screenshot-data skips onboarding and loads sample San Francisco visits and movements for
+# today (nothing personal). --reset-full-routes (debug builds only) clears the saved Full routes
+# choice on that launch so every run starts from the default; the relaunch omits it.
+#
+# Taps use coordinates from the accessibility tree (402x874 pt iPhone), each followed by a check on
+# the live tree, because the runner does not resolve this app's SwiftUI ids for taps.
+#
+# Prerequisites: an iOS simulator with a Debug install of com.bontecou.isome.
+# Side effects: the app is left seeded with sample data and Full routes turned off.
+version: 1
+requires:
+  platform: ios
+steps:
+  - echo: Fresh launch with sample data; the default is arcs.
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --seed-screenshot-data
+          - --reset-full-routes
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: map.movementChip
+      timeoutMs: 40000
+      bundleId: com.bontecou.isome
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: map.movementChip
+      expectedText: Arc shown
+      timeoutMs: 10000
+      bundleId: com.bontecou.isome
+  - echo: Open the layers sheet and turn Full routes on.
+  # Coordinate tap: the runner tree does not resolve this app's SwiftUI ids for taps. Layers button centre (402x874 pt screen).
+  - tap: { x: 0.9, y: 0.313 }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: map.fullRoutesToggle
+      timeoutMs: 10000
+      bundleId: com.bontecou.isome
+  - await: { idle: true }
+  # Coordinate tap: "Full routes" chip centre (map.fullRoutesToggle); the next step checks the sheet reacted.
+  - tap: { x: 0.3, y: 0.441 }
+  - await: { idle: true }
+  # Coordinate tap: "Done" in the layers sheet header.
+  - tap: { x: 0.86, y: 0.121 }
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: map.movementChip
+      expectedText: Recorded route shown
+      timeoutMs: 10000
+      bundleId: com.bontecou.isome
+  - echo: Relaunch without the reset flag; the choice is still on.
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --seed-screenshot-data
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: map.movementChip
+      expectedText: Recorded route shown
+      timeoutMs: 40000
+      bundleId: com.bontecou.isome
+  - echo: Turn Full routes off in the layers sheet; the arcs return.
+  # Coordinate tap: the runner tree does not resolve this app's SwiftUI ids for taps. Layers button centre (402x874 pt screen).
+  - tap: { x: 0.9, y: 0.313 }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: map.fullRoutesToggle
+      timeoutMs: 10000
+      bundleId: com.bontecou.isome
+  - await: { idle: true }
+  # Coordinate tap: "Full routes" chip centre (map.fullRoutesToggle); the next step checks the sheet reacted.
+  - tap: { x: 0.3, y: 0.441 }
+  - await: { idle: true }
+  # Coordinate tap: "Done" in the layers sheet header.
+  - tap: { x: 0.86, y: 0.121 }
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: map.movementChip
+      expectedText: Arc shown
+      timeoutMs: 10000
+      bundleId: com.bontecou.isome
+  - echo: One tap on the chip shows the recorded route, another hides it again.
+  # Coordinate tap: the movement chip (map.movementChip), top left under the range chips.
+  - tap: { x: 0.12, y: 0.236 }
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: map.movementChip
+      expectedText: Recorded route shown
+      timeoutMs: 10000
+      bundleId: com.bontecou.isome
+  # Coordinate tap: the movement chip (map.movementChip), top left under the range chips.
+  - tap: { x: 0.12, y: 0.236 }
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: map.movementChip
+      expectedText: Arc shown
+      timeoutMs: 10000
+      bundleId: com.bontecou.isome

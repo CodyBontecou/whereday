@@ -23,6 +23,7 @@ struct MapLayersSheet: View {
     @AppStorage(MapLayerPreferences.travelPathKey) private var travelPath = true
     @AppStorage(MapLayerPreferences.snapToRoadsKey) private var snapToRoads = true
     @AppStorage(MapLayerPreferences.straightGapsKey) private var straightGaps = false
+    @AppStorage(MapLayerPreferences.fullRoutesKey) private var fullRoutes = false
     @AppStorage(MapLayerPreferences.pointMarkersKey) private var gpsPoints = false
     @AppStorage(MapLayerPreferences.startEndKey) private var startEnd = true
     @AppStorage(MapLayerPreferences.sessionPathKey) private var liveSession = false
@@ -62,6 +63,11 @@ struct MapLayersSheet: View {
                         subRow {
                             subChip("Match roads", isOn: $snapToRoads, help: .roadMatchedPath)
                             subChip("Show straight gaps", isOn: $straightGaps, help: .straightLinePathGaps)
+                        }
+                        subRow {
+                            subChip("Full routes", isOn: $fullRoutes, help: .travelPath)
+                                .accessibilityIdentifier("map.fullRoutesToggle")
+                            Spacer(minLength: 0)
                         }
                     }
                     divider

@@ -78,6 +78,7 @@ struct LocationMapView: View {
     @State private var pendingSessionAutoFocus = false
     @State private var appliedMapFocusRequestID: UUID?
     @State private var activePreset: MapDatePreset? = .today
+    @AppStorage(MapLayerPreferences.fullRoutesKey) private var showFullRoutes = false
     @AppStorage("showOutliers") private var showOutliers = false
     @AppStorage(MapLayerSettings.minimumStayMinutesKey) private var minimumStayMinutes = 0
     @AppStorage("photoPlacesPromptDismissed") private var photoPlacesPromptDismissed = false
@@ -621,6 +622,9 @@ struct LocationMapView: View {
                     if replayBridge != nil {
                         tabletopLabel
                     }
+                    if day.isSingleDay, showTravelPath, !replaying {
+                        movementChip
+                    }
                     Spacer(minLength: 0)
                     if !replaying {
                         rightRail(day: day)
@@ -659,6 +663,32 @@ struct LocationMapView: View {
                 daySheet(day: day, container: container)
             }
         }
+    }
+
+    /// One tap switches the day's movements between arcs and the full recorded route; the same switch as
+    /// "Full routes" in the layers sheet.
+    private var movementChip: some View {
+        Button { showFullRoutes.toggle() } label: {
+            HStack(spacing: 6) {
+                Image(systemName: showFullRoutes ? "point.topleft.down.to.point.bottomright.curvepath" : "arrow.triangle.swap")
+                    .font(.system(size: 12, weight: .semibold))
+                    .accessibilityHidden(true)
+                Text(showFullRoutes ? "Full route" : "Arcs")
+                    .font(TE.mono(.caption, weight: .medium))
+            }
+            .foregroundStyle(TE.textPrimary)
+            .padding(.horizontal, 12)
+            .frame(minHeight: 32)
+            .background(Capsule().fill(TE.card.opacity(0.92)))
+            .overlay(Capsule().strokeBorder(TE.border, lineWidth: 1))
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("map.movementChip")
+        .accessibilityLabel("Movements")
+        .accessibilityValue(showFullRoutes ? "Recorded route shown" : "Arc shown")
+        .accessibilityHint("Switches between arcs and the full recorded route.")
     }
 
     private var tabletopLabel: some View {
@@ -1147,7 +1177,11 @@ struct LocationMapView: View {
                         coloredRoute(legs: legs, day: day, upTo: nil, opacity: 0.35)
                         coloredRoute(legs: legs, day: day, upTo: replayIndex, opacity: 1)
                     } else if showTravelPath && filteredPoints.count >= 2 {
-                        coloredRoute(legs: legs, day: day, upTo: nil, opacity: 1)
+                        if showFullRoutes {
+                            coloredRoute(legs: legs, day: day, upTo: nil, opacity: 1)
+                        } else {
+                            movementArcs(legs: legs, day: day)
+                        }
                     }
                 } else if showTravelPath || isRouteReplayEnabled {
                     rangeRoute(day: day)
@@ -1503,6 +1537,28 @@ struct LocationMapView: View {
         ForEach(pieces) { piece in
             MapPolyline(coordinates: piece.coordinates)
                 .stroke(piece.ink.opacity(opacity), style: Self.pathStroke5)
+        }
+    }
+
+    /// Each movement as one arc from where it began to where it ended; no raw GPS polyline.
+    @MapContentBuilder
+    private func movementArcs(legs: [RouteLeg], day: TraceDay) -> some MapContent {
+        let points = filteredPoints
+        let arcs: [RoutePiece] = legs.compactMap { leg in
+            guard leg.isMove, leg.startIndex < leg.endIndex, leg.endIndex < points.count else { return nil }
+            return RoutePiece(
+                id: "arc-\(leg.startIndex)-\(leg.endIndex)",
+                coordinates: MovementArc.coordinates(from: points[leg.startIndex].coordinate, to: points[leg.endIndex].coordinate),
+                ink: day.ink(forPlace: leg.destinationKey)
+            )
+        }
+        ForEach(arcs) { piece in
+            MapPolyline(coordinates: piece.coordinates)
+                .stroke(TE.surface, style: Self.casingStroke)
+        }
+        ForEach(arcs) { piece in
+            MapPolyline(coordinates: piece.coordinates)
+                .stroke(piece.ink, style: Self.pathStroke5)
         }
     }
 

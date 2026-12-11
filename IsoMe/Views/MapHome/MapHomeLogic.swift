@@ -26,6 +26,30 @@ struct RouteLeg: Equatable {
     let isMove: Bool
 }
 
+/// A movement drawn as a gentle quadratic arc from its origin to its destination, so GPS gaps never show.
+enum MovementArc {
+    static let segments = 24
+
+    /// Points along the arc; the control point sits off the midpoint, perpendicular to the chord.
+    static func coordinates(from a: CLLocationCoordinate2D, to b: CLLocationCoordinate2D, bend: Double = 0.18) -> [CLLocationCoordinate2D] {
+        guard segments > 0, a.latitude != b.latitude || a.longitude != b.longitude else { return [a, b] }
+        let dLat = b.latitude - a.latitude
+        let dLon = b.longitude - a.longitude
+        let control = CLLocationCoordinate2D(
+            latitude: (a.latitude + b.latitude) / 2 + dLon * bend,
+            longitude: (a.longitude + b.longitude) / 2 - dLat * bend
+        )
+        return (0...segments).map { i in
+            let t = Double(i) / Double(segments)
+            let u = 1 - t
+            return CLLocationCoordinate2D(
+                latitude: u * u * a.latitude + 2 * u * t * control.latitude + t * t * b.latitude,
+                longitude: u * u * a.longitude + 2 * u * t * control.longitude + t * t * b.longitude
+            )
+        }
+    }
+}
+
 enum RouteLegPlanner {
     /// Where a moment of the route belongs: the stay it falls inside, otherwise the next stay it leads to.
     static func destination(at time: Date, stays: [RouteStay], now: Date) -> (key: String?, isMove: Bool) {
@@ -359,6 +383,8 @@ enum MapLayerPreferences {
     static let photoDotsKey = PhotoMapMarkerStyle.dotsKey
     static let suggestionsKey = "showVisitSuggestions" // LocationViewModel.showVisitSuggestionsKey
     static let showOutliersKey = "showOutliers"
+    /// Off: each movement is an arc from origin to destination. On: the full recorded GPS route.
+    static let fullRoutesKey = "mapLayer.fullRoutes"
 
     /// Defaults match the old map, except GPS points: the map home starts uncluttered and Replay shows them.
     static let defaults: [String: Bool] = [
@@ -373,7 +399,8 @@ enum MapLayerPreferences {
         photoImagesKey: true,
         photoDotsKey: false,
         suggestionsKey: false,
-        showOutliersKey: false
+        showOutliersKey: false,
+        fullRoutesKey: false
     ]
 
     static func value(for key: String, in defaults: UserDefaults = .standard) -> Bool {
