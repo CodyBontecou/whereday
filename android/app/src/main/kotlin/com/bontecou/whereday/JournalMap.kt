@@ -463,12 +463,14 @@ private class JournalMapRenderer {
         }
         val pulsing=renderer.home?.now!=null && !rememberReduceMotion()
         LaunchedEffect(pulsing) {
-            if(!pulsing) {onMainThread {renderer.pulse(1f)};return@LaunchedEffect}
+            // The pulse is cosmetic: off the main thread (Compose UI tests, where delay() runs on virtual time) it is
+            // skipped rather than posted, which would flood the main thread.
+            val onMain={android.os.Looper.myLooper()===android.os.Looper.getMainLooper()}
+            if(!pulsing) {if(onMain()) renderer.pulse(1f);return@LaunchedEffect}
             val started=withFrameNanos {it}
             while(true) {
                 val elapsed=(withFrameNanos {it}-started)/1_000_000_000.0
-                val scale=(1.0+0.25*kotlin.math.sin(elapsed*2*Math.PI/1.6)).toFloat()
-                onMainThread {renderer.pulse(scale)}
+                if(onMain()) renderer.pulse((1.0+0.25*kotlin.math.sin(elapsed*2*Math.PI/1.6)).toFloat())
                 kotlinx.coroutines.delay(50)
             }
         }

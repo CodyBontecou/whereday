@@ -256,22 +256,7 @@ class WorkspaceActivityResizeTest {
         }
     }
 
-    /** After a recreation into the wide window the launcher rebuilds its taskbar, and on a loaded CI emulator the recreated
-     *  clock dialog can take longer than Espresso's fixed 10 s to receive window focus. Wait for it here (and say which
-     *  window held focus if it never arrives) before Espresso looks for the dialog root. */
-    private fun awaitFrameworkClockFocus() {
-        fun android.view.View.hasClock():Boolean = this is android.widget.TimePicker || (this is android.view.ViewGroup && (0 until childCount).any {getChildAt(it).hasClock()})
-        val focused={
-            var result=false
-            instrumentation.runOnMainSync {result=android.view.inspector.WindowInspector.getGlobalWindowViews().any {it.isShown && it.hasWindowFocus() && it.hasClock()}}
-            result
-        }
-        val deadline=android.os.SystemClock.uptimeMillis()+30000
-        while(!focused() && android.os.SystemClock.uptimeMillis()<deadline) Thread.sleep(100)
-        check(focused()) {"The clock dialog never received window focus; ${shell("dumpsys window displays").lines().filter {"mCurrentFocus" in it || "mFocusedApp" in it}.joinToString(" ").trim()}"}
-    }
     private fun editFrameworkClock(hour:Int,minute:Int) {
-        awaitFrameworkClockFocus()
         androidx.test.espresso.Espresso.onView(androidx.test.espresso.matcher.ViewMatchers.isAssignableFrom(android.widget.TimePicker::class.java)).inRoot(androidx.test.espresso.matcher.RootMatchers.isDialog()).perform(object:androidx.test.espresso.ViewAction {
             override fun getConstraints():org.hamcrest.Matcher<android.view.View> = androidx.test.espresso.matcher.ViewMatchers.isAssignableFrom(android.widget.TimePicker::class.java)
             override fun getDescription()="Edit the real recreation clock draft"
@@ -279,7 +264,6 @@ class WorkspaceActivityResizeTest {
         })
     }
     private fun assertFrameworkClock(hour:Int,minute:Int) {
-        awaitFrameworkClockFocus()
         androidx.test.espresso.Espresso.onView(androidx.test.espresso.matcher.ViewMatchers.isAssignableFrom(android.widget.TimePicker::class.java)).inRoot(androidx.test.espresso.matcher.RootMatchers.isDialog()).check {view,error->
             if(error!=null) throw error
             val clock=view as android.widget.TimePicker
