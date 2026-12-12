@@ -51,7 +51,7 @@ No page cited here sets a “180 days in 12 months” rule for visitors to the U
 - The risk is the pattern. No single stay may exceed 6 months and the pattern can still look like living in the UK.
 - Planning many visits? Read the visitor rules on gov.uk and ask the Home Office or an immigration lawyer.
 
-Side trips to Europe use a different clock: Schengen days are counted separately from UK days (see the [Schengen calculator](https://whereday.com/tools/schengen-calculator/)). For the same question elsewhere, see [Canada](https://whereday.com/blog/how-long-can-us-citizen-stay-in-canada/) and [Mexico](https://whereday.com/blog/how-long-can-us-citizen-stay-in-mexico/).
+Side trips to Europe use a different clock: Schengen days are counted separately from UK days (see the [Schengen calculator](https://whereday.com/tools/schengen-calculator/)). The Schengen 90-in-180 rule is covered in [how long a US citizen can stay in Europe](https://whereday.com/blog/how-long-can-us-citizen-stay-in-europe/). For the same question elsewhere, see [Canada](https://whereday.com/blog/how-long-can-us-citizen-stay-in-canada/), [Mexico](https://whereday.com/blog/how-long-can-us-citizen-stay-in-mexico/) and [Europe](https://whereday.com/blog/how-long-can-us-citizen-stay-in-europe/).
 
 ## Why keep your own dates?
 
