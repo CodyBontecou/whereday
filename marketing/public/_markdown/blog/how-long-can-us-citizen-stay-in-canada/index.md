@@ -155,4 +155,8 @@ A different status with a different count: 730 days in 5 years.
 
 Up to 180 days per entry, the officer’s date and the FMM.
 
+- [Heading to the UK instead?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-uk/)
+
+Six months per visit, the ETA and repeat visits.
+
 Source: https://whereday.com/blog/how-long-can-us-citizen-stay-in-canada/

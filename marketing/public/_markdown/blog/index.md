@@ -285,6 +285,14 @@ Up to 180 days per entry, why the officer’s date and your FMM count, what leav
 
 Guide
 
+### [How long can a US citizen stay in the UK?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-uk/)
+
+Up to 6 months per visit, what the ETA changes, why repeat visits matter, and why UK tax residence is a different test.
+
+[Read the guide](https://whereday.com/blog/how-long-can-us-citizen-stay-in-uk/)
+
+Guide
+
 ### [Canadian snowbirds: count your US days](https://whereday.com/blog/canadian-snowbird-days-in-us/)
 
 Admission, 30-day registration, the IRS 183-day test and provincial health coverage, each counted its own way.
