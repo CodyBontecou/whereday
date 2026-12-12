@@ -45,8 +45,8 @@ import kotlinx.coroutines.*
     val purchase by graph.purchases.state.collectAsStateWithLifecycle()
     val checkout by graph.purchases.checkoutInFlight.collectAsStateWithLifecycle()
     // Visits only is tracking too: without a plan, starting it opens the plans instead of an error.
-    if(plans) PaywallDialog(purchase,checkout,{plan->context.visitActivity()?.let {graph.purchases.purchase(it,plan,com.bontecou.whereday.platform.UsagePaywall.settings)}},
-        {graph.purchases.restore(com.bontecou.whereday.platform.UsagePaywall.settings)},{plans=false})
+    if(plans) PaywallDialog(purchase,checkout,{plan->context.visitActivity()?.let {graph.purchases.purchase(it,plan,com.bontecou.whereday.platform.PurchaseSource.recording)}},
+        {graph.purchases.restore(com.bontecou.whereday.platform.PurchaseSource.recording)},{plans=false},source=com.bontecou.whereday.platform.PurchaseSource.recording)
     val mode by VisitMonitoringRuntime.state.collectAsStateWithLifecycle()
     val row by graph.history.dao.observeVisitMonitoring().collectAsStateWithLifecycle(initialValue=null)
     val clear by graph.journalClear.state.collectAsStateWithLifecycle()

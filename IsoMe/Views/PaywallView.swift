@@ -65,6 +65,9 @@ struct PaywallView: View {
             if !pages.contains(page) { page = .plans }
         }
         .onAppear {
+            if !managing {
+                AppMilestoneRecorder.shared.record(.paywallView, AppMilestoneLabels.paywallView(context, isRequired: isRequired))
+            }
             #if DEBUG
             let arguments = ProcessInfo.processInfo.arguments
             if arguments.contains("--review-family-paywall") {
@@ -471,8 +474,12 @@ struct PaywallView: View {
     private func purchaseButton(_ option: IsoMePurchaseOption) -> some View {
         Button {
             Task {
+                let milestones = AppMilestoneRecorder.shared
+                milestones.record(.paywallTap, AppMilestoneLabels.plan(option))
                 let result = await storeManager.purchase(option)
                 guard result == .succeeded else { return }
+                milestones.record(.paywallDone, AppMilestoneLabels.plan(option))
+                Task { await milestones.flush() }
                 if !isRequired { dismiss() }
                 // `purchase` returns after the trial-reminder permission prompt is answered; the review
                 // request waits for this sheet (or the launch paywall) to close and is skipped otherwise.
@@ -492,6 +499,10 @@ struct PaywallView: View {
     private func restore() {
         Task {
             let result = await storeManager.restorePurchases()
+            if result == .restored {
+                AppMilestoneRecorder.shared.record(.paywallDone, "restored")
+                Task { await AppMilestoneRecorder.shared.flush() }
+            }
             if result == .restored && !isRequired { dismiss() }
         }
     }

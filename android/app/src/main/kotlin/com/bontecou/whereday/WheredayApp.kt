@@ -1,5 +1,7 @@
 package com.bontecou.whereday
 
+import com.bontecou.whereday.platform.milestones.MilestoneLabels
+import com.bontecou.whereday.platform.milestones.MilestoneName
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -33,7 +35,7 @@ import kotlinx.coroutines.launch
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun WheredayApp(graph: AppGraph, journal: JournalViewModel, onRecord: () -> Unit, onRequestLocation: () -> Unit, onRequestNotifications: () -> Unit,onOnboardingStart:suspend()->Unit,
-    launcherAction:LauncherAction?=null,onLauncherActionHandled:()->Unit={},onStartRecording:()->Unit={},onStopRecording:()->Unit={},onboardingAuthorization:UsageAuthorization=UsageAuthorization.unknown,
+    launcherAction:LauncherAction?=null,onLauncherActionHandled:()->Unit={},onStartRecording:()->Unit={},onStopRecording:()->Unit={},onboardingAuthorization:LocationAuthorization=LocationAuthorization.unknown,
     access:RecordingAccessState?=null,accessReview:PermissionReview?=null,onAccessOptions:(PermissionAccessKind)->Unit={},
     onAccessDismiss:(Long)->Unit={},onAccessRequest:(Long)->Unit={},onAccessSettings:(Long)->Unit={},visitLink:VisitLinkRequest?=null,onVisitLinkHandled:(String)->Unit={},windowFocused:Boolean=true,
     trackingPaywall:Boolean=false,onTrackingPaywallDismiss:()->Unit={}) {
@@ -77,13 +79,13 @@ internal fun WheredayApp(graph: AppGraph, journal: JournalViewModel, onRecord: (
 @Composable private fun ReadyJournal(graph:AppGraph,journal:JournalViewModel,current:AppSettings,onRecord:()->Unit,
     onRequestLocation:()->Unit,onRequestNotifications:()->Unit,onOnboardingStart:suspend()->Unit,
     launcherAction:LauncherAction?,onLauncherActionHandled:()->Unit,onStartRecording:()->Unit,onStopRecording:()->Unit,
-    onboardingAuthorization:UsageAuthorization,initialDestination:MainTabs.Destination,access:RecordingAccessState?,onAccessOptions:(PermissionAccessKind)->Unit,visitLink:VisitLinkRequest?,onVisitLinkHandled:(String)->Unit,windowFocused:Boolean,
+    onboardingAuthorization:LocationAuthorization,initialDestination:MainTabs.Destination,access:RecordingAccessState?,onAccessOptions:(PermissionAccessKind)->Unit,visitLink:VisitLinkRequest?,onVisitLinkHandled:(String)->Unit,windowFocused:Boolean,
     trackingPaywall:Boolean,onTrackingPaywallDismiss:()->Unit) {
         val scope = rememberCoroutineScope()
         val purchase by graph.purchases.state.collectAsStateWithLifecycle()
         val checkout by graph.purchases.checkoutInFlight.collectAsStateWithLifecycle()
         val activity=LocalActivity.current
-        fun buy(plan:com.bontecou.whereday.billing.StorePlan,entry:UsagePaywall) {if(activity!=null) graph.purchases.purchase(activity,plan,entry)}
+        fun buy(plan:com.bontecou.whereday.billing.StorePlan,entry:PurchaseSource) {if(activity!=null) graph.purchases.purchase(activity,plan,entry)}
         // Onboarding's "start now" waits behind the plans when tracking needs one, then starts once access is verified.
         var startAfterAccess by rememberSaveable {mutableStateOf(false)}
         LaunchedEffect(purchase.access,current.onboarded) {
@@ -96,12 +98,10 @@ internal fun WheredayApp(graph: AppGraph, journal: JournalViewModel, onRecord: (
             val onboardingContext=LocalContext.current.applicationContext
             val services=remember(graph) {onboardingServices(graph)}
             // The last step sells the free week through the same PurchaseController as every paywall; unconfigured billing keeps the tonight step.
-            val offer=OnboardingOffer(purchase,checkout,{buy(it,UsagePaywall.onboarding)},{graph.purchases.restore(UsagePaywall.onboarding)},graph.purchases::refresh)
-            JournalWorkspaceFrame(false,primary={Onboarding(onRequestLocation,onRequestNotifications,graph.usageAnalytics,onboardingAuthorization,access,onAccessOptions,
+            val offer=OnboardingOffer(purchase,checkout,{buy(it,PurchaseSource.onboarding)},{graph.purchases.restore(PurchaseSource.onboarding)},graph.purchases::refresh)
+            JournalWorkspaceFrame(false,primary={Onboarding(onRequestLocation,onRequestNotifications,graph.milestones,onboardingAuthorization,access,onAccessOptions,
                 current.onboardingPreset,{preset->graph.settingsActions.update {it.applying(preset)}},services,OnboardingIntent.decode(current.onboardingIntents),offer=offer,recapTime=current.recap.time) {decision->
                 val start=decision.start
-                val permit=decision.permit
-                val authorization=decision.authorization
                 val deferred=start && purchase.trackingLocked
                 if(deferred) startAfterAccess=true
                 completeOnboarding(start && !deferred,onOnboardingStart,{
@@ -110,8 +110,10 @@ internal fun WheredayApp(graph: AppGraph, journal: JournalViewModel, onRecord: (
                         recapFrequency=OnboardingRecap.frequency(decision).key)}
                     scheduleRecap(onboardingContext,graph.preferences,onboarding=decision.recap)
                 }) {
-                    graph.usageAnalytics.track(permit) {UsageEvent(UsageEventName.onboardingCompleted,step=UsageStep.ready,authorization=authorization,
-                        tracking=if(start) UsageTrackingIntent.startImmediately else if(authorization in setOf(UsageAuthorization.foreground,UsageAuthorization.always)) UsageTrackingIntent.later else UsageTrackingIntent.unavailable)}
+                    // Counted once the finish is saved, outside the onboarding screen that this save removes.
+                    val located=onboardingAuthorization==LocationAuthorization.foreground || onboardingAuthorization==LocationAuthorization.always
+                    graph.milestones.record(MilestoneName.onboardingDone,MilestoneLabels.onboardingDone(start=located,opensImport=false))
+                    graph.milestones.flush()
                 }
             }},companion={})
             return
@@ -119,13 +121,13 @@ internal fun WheredayApp(graph: AppGraph, journal: JournalViewModel, onRecord: (
         // New installs choose a plan once, right after onboarding, as on iOS. A plan that later lapses never brings this back:
         // history stays open and only starting tracking asks again.
         if(purchase.enforced && !current.accessGateCleared && purchase.access!=com.bontecou.whereday.billing.AccessState.active) {
-            JournalWorkspaceFrame(false,primary={Paywall(purchase,checkout,{buy(it,UsagePaywall.onboarding)},{graph.purchases.restore(UsagePaywall.onboarding)},{},
-                entry=PaywallEntry.gate)},companion={})
+            JournalWorkspaceFrame(false,primary={Paywall(purchase,checkout,{buy(it,PurchaseSource.gate)},{graph.purchases.restore(PurchaseSource.gate)},{},
+                entry=PaywallEntry.gate,source=PurchaseSource.gate)},companion={})
             return
         }
         // What's new after an update, once onboarding and the first plan choice are behind.
         WhatsNewLauncher()
-        if(trackingPaywall) PaywallDialog(purchase,checkout,{buy(it,UsagePaywall.settings)},{graph.purchases.restore(UsagePaywall.settings)},onTrackingPaywallDismiss)
+        if(trackingPaywall) PaywallDialog(purchase,checkout,{buy(it,PurchaseSource.recording)},{graph.purchases.restore(PurchaseSource.recording)},onTrackingPaywallDismiss,source=PurchaseSource.recording)
         val places by graph.history.dao.observePlaces().collectAsStateWithLifecycle(emptyList())
         val count by graph.history.dao.pointCount().collectAsStateWithLifecycle(0L)
         val recording by graph.history.dao.observeRecording().collectAsStateWithLifecycle(null)

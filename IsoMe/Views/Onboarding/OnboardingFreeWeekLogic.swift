@@ -283,13 +283,17 @@ final class OnboardingCheckout: ObservableObject {
     private let scheduleTrialReminder: () async -> Void
     /// Applies the "Evening recap" toggle (Every evening or Off) and, when on, asks for notification permission.
     private let applyRecap: (Bool) async -> Void
+    /// Anonymous setup counts (`purchase_tap`, `purchase_done`); a no-op in tests unless injected.
+    private let recordMilestone: (AppMilestoneName, String) -> Void
     private var hasFinished = false
 
     init(purchase: @escaping (IsoMePurchaseOption) async -> StorePurchaseOutcome,
          restore: @escaping () async -> StoreRestoreOutcome,
          expiration: @escaping () -> Date?,
          scheduleTrialReminder: @escaping () async -> Void,
-         applyRecap: @escaping (Bool) async -> Void) {
+         applyRecap: @escaping (Bool) async -> Void,
+         recordMilestone: @escaping (AppMilestoneName, String) -> Void = { _, _ in }) {
+        self.recordMilestone = recordMilestone
         self.purchase = purchase
         self.restore = restore
         self.expiration = expiration
@@ -306,7 +310,8 @@ final class OnboardingCheckout: ObservableObject {
             restore: { [weak store] in await store?.restorePurchases() ?? .failed },
             expiration: { [weak store] in store?.trackingExpiration },
             scheduleTrialReminder: { [weak store] in await store?.scheduleDeferredTrialReminder() },
-            applyRecap: { enabled in await RecapReminderScheduler.shared.applyOnboardingChoice(enabled: enabled) }
+            applyRecap: { enabled in await RecapReminderScheduler.shared.applyOnboardingChoice(enabled: enabled) },
+            recordMilestone: { name, label in AppMilestoneRecorder.shared.record(name, label) }
         )
     }
 
@@ -319,12 +324,15 @@ final class OnboardingCheckout: ObservableObject {
     func buy(_ option: IsoMePurchaseOption, startsTrial: Bool) async {
         guard phase == .choosing else { return }
         phase = .working
+        let plan = AppMilestoneLabels.plan(option)
+        recordMilestone(.purchaseTap, plan)
         let outcome = await purchase(option)
         lastOutcome = outcome
         guard outcome == .succeeded else {
             phase = .choosing
             return
         }
+        recordMilestone(.purchaseDone, plan)
         if !option.isSubscription {
             phase = .done(.lifetime)
         } else if startsTrial {
@@ -338,6 +346,7 @@ final class OnboardingCheckout: ObservableObject {
         guard phase == .choosing else { return }
         phase = .working
         let outcome = await restore()
+        if outcome == .restored { recordMilestone(.purchaseDone, "restored") }
         phase = outcome == .restored ? .done(.restored) : .choosing
     }
 

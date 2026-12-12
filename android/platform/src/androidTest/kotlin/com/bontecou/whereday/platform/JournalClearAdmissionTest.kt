@@ -25,10 +25,9 @@ class JournalClearAdmissionTest {
         try {
             withTimeout(15000) {entered.await()};operation=graph.journalClear.clear();withTimeout(15000) {canceling.await()}
             assertTrue(graph.journalClear.state.value.blocked)
-            val analytics=TestListenableWorkerBuilder.from(context,UsageAnalyticsWorker::class.java).build()
             val exports=TestListenableWorkerBuilder.from(context,ScheduledExportWorker::class.java).build()
             val webhook=TestListenableWorkerBuilder.from(context,WebhookWorker::class.java).setInputData(workDataOf(WebhookWorkScheduler.REVISION to UUID.randomUUID().toString())).build()
-            for(worker in listOf(analytics,exports,webhook)) {
+            for(worker in listOf(exports,webhook)) {
                 val reader=async(start=CoroutineStart.UNDISPATCHED) {worker.doWork()};readers+=reader
                 assertFalse("A real worker passed the clear barrier",reader.isCompleted)
             }

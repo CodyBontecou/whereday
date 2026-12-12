@@ -1,7 +1,7 @@
 {
   "locale": "b+zh+Hans",
   "catalogLocale": "zh-Hans",
-  "defaultSourceSha256": "8d1487e4c0a44e313cf8f9c647c5c39fa1cd8fd96efad15693d6e469e20ea129",
+  "defaultSourceSha256": "745ef18a8db98be7ee42bcd7e84fe58584c84f166da1ce2b6ef92a6e1aba3495",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -1842,25 +1842,6 @@
     "trial_reminder_body_yearly": "你的 Whereday 方案将以每年 %1$s 开始。在此之前于 Google Play 中取消，就不会被收费。",
     "trial_reminder_channel": "免费试用提醒",
     "trial_reminder_title": "你的免费一周将在 2 天后结束",
-    "usage_allow": "同意并共享",
-    "usage_back": "返回",
-    "usage_cancel": "保持共享关闭",
-    "usage_collected": "你将共享的内容",
-    "usage_consent_body": "要允许 Whereday 从现在起收集并发送此屏幕上所述的使用事件吗？你可以随时在“设置”→“使用情况分析”中关闭此功能。",
-    "usage_consent_title": "要共享可选的使用情况分析吗？",
-    "usage_disabled": "共享已关闭。排队中的事件和本地标识符已被移除。",
-    "usage_excluded": "位置历史、坐标、日志文本、支持日志、设备型号和广告标识符均不包括在内。你同意后，绝不会补发之前的操作。",
-    "usage_onboarding": "可选的使用情况分析",
-    "usage_optional": "可选，默认关闭。即使不共享使用情况分析，你也可以使用所有功能。",
-    "usage_payload": "粗略的新手引导步骤、权限选择以及购买或恢复结果；应用版本、内部版本号和 Android 平台；以及你同意时创建的随机标识符。",
-    "usage_provider": "Whereday 通过 Cloudflare 接收这些事件。与其他互联网连接一样，处理请求的服务可以看到连接元数据，例如你的 IP 地址。",
-    "usage_reset": "将共享重置为关闭",
-    "usage_revoke": "关闭共享会取消发送，并移除排队中的事件和本地标识符。已被接收的事件无法撤回。再次同意会创建新的标识符。",
-    "usage_scheduling_error": "无法更新后台发送。请再次打开 Whereday 以重试。",
-    "usage_share": "共享使用情况分析",
-    "usage_storage_error": "无法读取或保存你的共享偏好设置。本次会话的共享已停止。请先重置共享再重试；在重置成功之前，之前保存的偏好设置可能仍然有效。",
-    "usage_title": "使用情况分析",
-    "usage_unavailable": "此版本不支持共享。不会发送任何使用情况分析。",
     "visit_address": "地址",
     "visit_apply_date": "应用日期",
     "visit_apply_time": "应用时间",
@@ -2193,6 +2174,12 @@
     "whats_new_badge_video": "视频",
     "whats_new_badge_image": "图片",
     "whats_new_play": "播放",
-    "whats_new_title": "新功能"
+    "whats_new_title": "新功能",
+    "milestones_allow": "允许",
+    "milestones_decline": "不用了",
+    "milestones_notice": "匿名设置统计有助于改进 Whereday。可在设置中关闭。",
+    "milestones_prompt": "共享匿名设置统计以帮助改进 Whereday？",
+    "milestones_settings_body": "统计完成了哪些设置步骤。不含位置、个人数据或标识符。",
+    "milestones_settings_title": "共享匿名设置统计"
   }
 }
