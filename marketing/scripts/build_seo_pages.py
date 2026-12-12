@@ -460,6 +460,17 @@ PAGES.append({
 })
 
 PAGES.append({
+    "path": "/blog/how-long-can-us-citizen-stay-in-europe/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "US citizen stay in Europe",
+    "type": "BlogPosting",
+    "title": "How long can a US citizen stay in Europe? 90/180 days explained — Whereday",
+    "headline": "How long can a US citizen stay in Europe? (90 days in 180, Schengen, EES)",
+    "description": "Up to 90 days in any 180-day period across all Schengen countries. Country-hopping does not reset it; a worked example with the last legal day, EES and ETIAS, and how to stay longer.",
+    "lede": "One shared 90-in-180 clock for the Schengen area, how the rolling window works, an invented winter counted day by day, and what EES and ETIAS change.",
+    "published": "2026-12-12", "modified": "2026-12-12",
+    "source": "how-long-can-us-citizen-stay-in-europe.html",
+})
+
+PAGES.append({
     "path": "/blog/irish-citizenship-reckonable-residence/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Irish citizenship days",
     "type": "BlogPosting",
     "title": "Irish Citizenship: Count 1,826 Days and the 70-Day Rule — Whereday",
@@ -908,6 +919,12 @@ RELATED = {
      ('/blog/canadian-citizenship-physical-presence/', 'Applying in Canada instead?', 'Count 1,095 days and list your absences.'),
      ('/tools/uk-ilr-absence-calculator/', 'Applying in the UK instead?', 'Check ILR absences and the British citizenship limits.'),
      ('/blog/new-zealand-citizenship-presence-requirement/', 'Applying in New Zealand instead?', 'Count 1,350 days and 240 a year.')],
+  '/blog/how-long-can-us-citizen-stay-in-europe/': [
+     ('/tools/schengen-calculator/', 'Count your Schengen days', 'Days used, days left and your last legal day.'),
+     ('/blog/how-long-can-us-citizen-stay-in-uk/', 'Heading to the UK instead?', 'Six months per visit, the ETA and repeat visits.'),
+     ('/tools/country-days-calculator/', 'Count days from a CSV', 'Check rolling windows and calendar-year totals.'),
+     ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.'),
+     ('/blog/183-day-rule/', 'Which 183-day rule do you mean?', 'Why 183 days is a tax concept, not an immigration one.')],
   '/blog/how-long-can-us-citizen-stay-in-mexico/': [
      ('/blog/how-long-can-us-citizen-stay-in-canada/', 'Sister guide: US citizens in Canada', 'Six months per entry, Entry/Exit records and the 183-day tax test.'),
      ('/tools/country-days-calculator/', 'Count your days', 'Check rolling windows and calendar-year totals.'),

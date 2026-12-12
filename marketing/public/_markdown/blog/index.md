@@ -293,6 +293,14 @@ Up to 6 months per visit, what the ETA changes, why repeat visits matter, and wh
 
 Guide
 
+### [How long can a US citizen stay in Europe?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-europe/)
+
+Up to 90 days in any 180 across all Schengen countries, why country-hopping does not reset it, a worked example, and what EES and ETIAS change.
+
+[Read the guide](https://whereday.com/blog/how-long-can-us-citizen-stay-in-europe/)
+
+Guide
+
 ### [Canadian snowbirds: count your US days](https://whereday.com/blog/canadian-snowbird-days-in-us/)
 
 Admission, 30-day registration, the IRS 183-day test and provincial health coverage, each counted its own way.
