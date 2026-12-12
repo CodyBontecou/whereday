@@ -449,6 +449,17 @@ PAGES.append({
 })
 
 PAGES.append({
+    "path": "/blog/how-long-can-us-citizen-stay-in-uk/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "US citizen stay in the UK",
+    "type": "BlogPosting",
+    "title": "How Long Can a US Citizen Stay in the UK? — Whereday",
+    "headline": "How long can a US citizen stay in the UK? (6 months, ETA, repeat visits)",
+    "description": "Up to 6 months per visit as a Standard Visitor with an ETA. No fixed yearly cap, but you cannot live in the UK through repeat visits, and UK tax residence is a separate test.",
+    "lede": "The 6-month limit per visit, what the ETA changes, why repeat visits matter, an invented rolling-window count, and how the tax test differs.",
+    "published": "2026-12-12", "modified": "2026-12-12",
+    "source": "how-long-can-us-citizen-stay-in-uk.html",
+})
+
+PAGES.append({
     "path": "/blog/irish-citizenship-reckonable-residence/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Irish citizenship days",
     "type": "BlogPosting",
     "title": "Irish Citizenship: Count 1,826 Days and the 70-Day Rule — Whereday",
@@ -903,7 +914,8 @@ RELATED = {
      ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.'),
      ('/blog/183-day-rule/', 'Which 183-day rule do you mean?', 'Why 183 days is a tax concept, not an immigration one.'),
      ('/blog/find-your-travel-history/', 'Find the dates for your trips', 'Check past entries and exits against official and personal records.'),
-     ('/compare/days-in-country-tracker-apps/', 'Compare days-in-country tracker apps', 'Side by side.')],
+     ('/compare/days-in-country-tracker-apps/', 'Compare days-in-country tracker apps', 'Side by side.'),
+     ('/blog/how-long-can-us-citizen-stay-in-uk/', 'Heading to the UK instead?', 'Six months per visit, the ETA and repeat visits.')],
   '/blog/how-long-can-us-citizen-stay-in-canada/': [
      ('/blog/canadian-snowbird-days-in-us/', 'The mirror case', 'Canadians counting US days: admission, registration, tax and health coverage.'),
      ('/blog/183-day-rule/', 'Which 183-day rule do you mean?', 'The US, UK and treaty tests compared.'),
@@ -912,7 +924,8 @@ RELATED = {
      ('/blog/find-your-travel-history/', 'Find the dates for your trips', 'Request your CBSA Traveller History Report and check it against your own records.'),
      ('/tools/substantial-presence-test-calculator/', 'Check the US tax side', 'Apply the IRS weighted three-year formula.'),
      ('/tools/pr-residency-obligation-calculator/', 'Hold Canadian PR?', 'A different status with a different count: 730 days in 5 years.'),
-     ('/blog/how-long-can-us-citizen-stay-in-mexico/', 'Heading to Mexico instead?', 'Up to 180 days per entry, the officer’s date and the FMM.')],
+     ('/blog/how-long-can-us-citizen-stay-in-mexico/', 'Heading to Mexico instead?', 'Up to 180 days per entry, the officer’s date and the FMM.'),
+     ('/blog/how-long-can-us-citizen-stay-in-uk/', 'Heading to the UK instead?', 'Six months per visit, the ETA and repeat visits.')],
  '/blog/canadian-snowbird-days-in-us/': [
      ('/tools/substantial-presence-test-calculator/', 'Check the IRS weighted test', 'Enter your US days or a Country Days CSV.'),
      ('/blog/183-day-rule/', 'Which 183-day rule do you mean?', 'The US, UK and treaty tests compared.'),
@@ -933,7 +946,8 @@ RELATED = {
      ('/blog/find-your-travel-history/', 'Rebuild past trips', 'Find dates from official and personal records.'),
      ('/blog/canadian-snowbird-days-in-us/', 'Canadian snowbird?', 'Four clocks for US winters: admission, registration, tax and health coverage.'),
      ('/blog/how-long-can-us-citizen-stay-in-canada/', 'Going the other way? US citizens in Canada', 'Six months per entry, Entry/Exit records and the 183-day tax test.'),
-     ('/blog/how-long-can-us-citizen-stay-in-mexico/', 'Heading to Mexico instead?', 'Up to 180 days per entry, the officer’s date and the FMM.')],
+     ('/blog/how-long-can-us-citizen-stay-in-mexico/', 'Heading to Mexico instead?', 'Up to 180 days per entry, the officer’s date and the FMM.'),
+     ('/blog/how-long-can-us-citizen-stay-in-uk/', 'Heading to the UK instead?', 'Six months per visit, the ETA and repeat visits.')],
  '/blog/life360-location-history/': [
      ('/blog/find-my-location-history/', 'Looking in Find My instead?', 'Find My keeps no history, only a current or last known location.'),
      ('/compare/location-history-apps-iphone/', 'Compare location history apps', 'Family sharing apps and personal journals, side by side.'),
@@ -998,7 +1012,8 @@ RELATED = {
       'Check Schengen 90/180, any rolling window and calendar-year totals.'),
      ('/blog/183-day-rule/', 'Which 183-day rule do you mean?', 'What counts as a day under the US, UK and treaty tests, with a worked count.'),
      ('/tools/substantial-presence-test-calculator/', 'Asking about US tax instead?',
-      'The IRS substantial presence test counts any part of a day and weights three years.')],
+      'The IRS substantial presence test counts any part of a day and weights three years.'),
+     ('/blog/how-long-can-us-citizen-stay-in-uk/', 'Visiting the UK as a US citizen?', 'Six months per visit and the ETA: a different clock from tax residence.')],
  '/tools/substantial-presence-test-calculator/': [
      ('/tools/statutory-residence-test-calculator/', 'Counting for UK tax instead?',
       'Count UK midnight days by tax year and check the automatic tests and ties.'),

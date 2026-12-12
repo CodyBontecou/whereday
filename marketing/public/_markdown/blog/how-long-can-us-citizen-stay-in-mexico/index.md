@@ -141,4 +141,8 @@ Check past entries and exits against official and personal records.
 
 Side by side.
 
+- [Heading to the UK instead?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-uk/)
+
+Six months per visit, the ETA and repeat visits.
+
 Source: https://whereday.com/blog/how-long-can-us-citizen-stay-in-mexico/

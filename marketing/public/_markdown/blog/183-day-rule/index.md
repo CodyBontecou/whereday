@@ -182,4 +182,8 @@ Six months per entry, Entry/Exit records and the 183-day tax test.
 
 Up to 180 days per entry, the officer’s date and the FMM.
 
+- [Heading to the UK instead?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-uk/)
+
+Six months per visit, the ETA and repeat visits.
+
 Source: https://whereday.com/blog/183-day-rule/
