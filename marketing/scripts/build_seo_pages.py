@@ -484,12 +484,14 @@ PAGES.append({
 PAGES.append({
     "path": "/blog/life360-location-history/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Life360 history",
     "type": "BlogPosting",
-    "title": "Life360 Location History: How Far Back It Goes — Whereday",
-    "headline": "Life360 location history: how far back it goes",
-    "description": "Life360 shows 2 days on Free, 7 on Silver and 30 on Gold and Platinum. See why history has gaps and how to keep your own longer record.",
+    "title": "How Far Back Does Life360 Go? Location History by Plan — Whereday",
+    "headline": "Life360 location history: how far back it goes and how long it's kept",
+    "description": "Life360 shows 2, 7 or 30 days of history by plan, never more than 30. What Life360 itself keeps, and how to keep a year of your own days.",
     "lede": "How many days of history Life360 shows on each plan, why you may see gaps or only 2 days, what it documents about exports, and how to keep a longer record of your own days.",
-    "published": "2026-11-27", "modified": "2026-11-27",
+    "published": "2026-11-27", "modified": "2026-12-12",
     "source": "life360-location-history.html",
+    "image": "/screenshots/map-home.png",
+    "image_alt": "Whereday’s map home with today’s route coloured by place, using an invented journal",
 })
 
 PAGES.append({

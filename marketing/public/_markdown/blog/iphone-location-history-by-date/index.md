@@ -75,6 +75,8 @@ A “Summary: N records” line counts what is stored. It doesn’t let you brow
 
 Find My on iCloud.com and in the app shows a device’s current location or, when it can’t be reached, its last known location. It isn’t a list of past locations. Apple’s page for [locating a device in Find Devices on iCloud.com](https://support.apple.com/guide/icloud/locate-a-device-mmfc0f2442/icloud) describes locating a device, not browsing where it was on an earlier date. See [what Find My keeps](https://whereday.com/blog/find-my-location-history/).
 
+Family-sharing apps differ too: see [how far back Life360 history goes](https://whereday.com/blog/life360-location-history/).
+
 Apps that advertise “location history by date” for someone else’s phone are monitoring software and are outside this guide. If you’re worried about being tracked, see Apple’s [Personal Safety guide](https://support.apple.com/guide/personal-safety/manage-location-services-settings-ips9bf20ad2f/web).
 
 ## Rebuild a day from records you already have

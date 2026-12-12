@@ -53,7 +53,7 @@ Most answers say to open Settings → Privacy & Security → Location Services �
 
 Apple’s [Location Services & Privacy](https://www.apple.com/legal/privacy/data/en/location-services/) page describes it as tracking places you recently visited, how often and when, and the routes you took, and says it syncs with end-to-end encryption. The browsable list is in Maps → Places → Visited Places. The [full guide to Significant Locations and Visited Places](https://whereday.com/blog/significant-locations-iphone/) covers clearing it, turning it off and why neither feature exports.
 
-Looking in Find My instead? [Find My keeps no location history](https://whereday.com/blog/find-my-location-history/), only a current or last known location. Want photos on a map? See [how to see your photos on a map on iPhone](https://whereday.com/blog/iphone-photos-map/).
+Looking in Find My instead? [Find My keeps no location history](https://whereday.com/blog/find-my-location-history/), only a current or last known location. Using a family-sharing app? See [how far back Life360 history goes](https://whereday.com/blog/life360-location-history/). Want photos on a map? See [how to see your photos on a map on iPhone](https://whereday.com/blog/iphone-photos-map/).
 
 ## What each source can show
 
