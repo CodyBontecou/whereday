@@ -117,6 +117,12 @@ Check the 1,350 days and 240 days a year for New Zealand citizenship from trips 
 
 Want the rule first? [Read the NZ guide](https://whereday.com/blog/new-zealand-citizenship-presence-requirement/).
 
+## [Irish citizenship calculator](https://whereday.com/tools/irish-citizenship-calculator/)
+
+Check the 70-day absence limit in your final year and 1,825 days of reckonable residence from trips you type or paste, with excluded periods removed. See both day conventions, a trip-by-trip breakdown and the earliest date you could apply. This is a count, not legal advice: the official residency calculator is the one to confirm in. Your dates stay in your browser.
+
+Want the rule first? [Read the Irish guide](https://whereday.com/blog/irish-citizenship-reckonable-residence/).
+
 ## [Australian citizenship calculator](https://whereday.com/tools/australian-citizenship-calculator/)
 
 Check the three residence limits for Australian citizenship by conferral: lawful presence across the 4 years, no more than 12 months away in those years, and 12 months as a permanent resident with no more than 90 days away. See each check with its margin, the earliest day you could lodge and both travel-day conventions. A guide only: the Home Affairs Residence Calculator is the authority. Your dates stay in your browser.

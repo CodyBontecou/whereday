@@ -1,0 +1,148 @@
+<link rel="stylesheet" href="/assets/gpx-viewer.css">
+<link rel="stylesheet" href="/assets/country-days.css">
+<nav class="article-toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#short-answer">Short answer</a></li><li><a href="#calculator">The calculator</a></li><li><a href="#how-it-counts">How does it count?</a></li><li><a href="#worked-example">Worked example</a></li><li><a href="#not-covered">What the tool does not do</a></li><li><a href="#build-list">How do I build my trip list?</a></li><li><a href="#faq">Questions</a></li></ol></nav>
+
+<section aria-labelledby="short-answer">
+  <h2 id="short-answer">Do I have 1,825 days, and is my last year under 70 days abroad?</h2>
+  <p>This free Irish citizenship calculator checks two counts side by side from a list of trips: the full days abroad in your final continuous year against the 70-day limit, and your reckonable residence in the 4 years within the 8 before that year against 1,460 days (1,825 or 1,826 days in all). It then finds the earliest application date on which both pass. It runs in your browser: nothing is uploaded.</p>
+  <p>The rule: you need 1 year of continuous residence immediately before the application, plus a total of 4 years’ residence in the 8 years before that year (<a href="https://revisedacts.lawreform.ie/eli/1956/act/26/section/15/revised/en/html">Irish Nationality and Citizenship Act 1956, s.15</a>). In that final year, absences totalling up to 70 days still count as residence, and up to 30 more can count in exceptional circumstances; a day does not include part of a day (<a href="https://revisedacts.lawreform.ie/eli/1956/act/26/section/15C/revised/en/html">s.15C</a>, inserted by <a href="https://www.irishstatutebook.ie/2023/en/act/pub/0018/sec0008.html">s.8 of the Courts and Civil Law (Miscellaneous Provisions) Act 2023</a>).</p>
+  <p><strong>This is not legal advice and not the authority.</strong> The Irish Immigration Service’s <a href="https://irishimmigration.ie/residency-calculator"><strong>official residency calculator</strong></a> is the one to confirm in before you apply. Use this page to check your trips and see the dates behind every number.</p>
+</section>
+
+<section class="gpx-tool cdc-tool" aria-labelledby="calculator">
+  <h2 id="calculator">Calculate your Irish citizenship dates</h2>
+  <p class="cdc-limits"><strong>A count, not legal advice.</strong> Enter the day you plan to apply and the date your reckonable residence began. Add any periods that are not reckonable (<a href="https://revisedacts.lawreform.ie/eli/1956/act/26/section/16A/revised/en/html">s.16A</a>), then your trips outside Ireland. Confirm everything in the <a href="https://irishimmigration.ie/residency-calculator">official residency calculator</a>.</p>
+  <p>Nothing is uploaded or stored, there is no analytics and the page makes no network requests after it loads, including when you calculate or paste a CSV. It works offline once loaded.</p>
+  <noscript><p>JavaScript is needed to count dates in your browser. The explanations and worked example below work without it.</p></noscript>
+  <div id="ie-tool" hidden>
+    <fieldset>
+      <legend>Your dates</legend>
+      <div class="cdc-row">
+        <div><label for="ie-application">Application date <span class="gpx-small">(defaults to today)</span></label><input id="ie-application" type="date" min="1900-01-01" max="2100-12-31" required></div>
+        <div><label for="ie-start">Date reckonable residence began</label><input id="ie-start" type="date" min="1900-01-01" max="2100-12-31" required></div>
+      </div>
+      <label for="ie-mode">How the day you leave and the day you return count</label>
+      <select id="ie-mode" aria-describedby="ie-mode-help"></select>
+      <p id="ie-mode-help" class="gpx-small">The default counts the full days between departure and return. The stricter view also counts both dates. The results show both; the choice sets the headline. <a href="#how-it-counts">More</a>.</p>
+    </fieldset>
+    <fieldset>
+      <legend>Excluded periods (not reckonable)</legend>
+      <p class="gpx-small">Time that does not count under s.16A, such as time on a permission granted for a course of education or study. Which of your permissions fall in these categories is for the <a href="https://www.irishimmigration.ie/citizenship/become-an-irish-citizen-by-naturalisation/">official guide</a>; this tool only removes the dates you enter.</p>
+      <form id="ie-period-form" novalidate>
+        <div class="cdc-row">
+          <div><label for="ie-pfirst">First day</label><input id="ie-pfirst" type="date" min="1900-01-01" max="2100-12-31" required></div>
+          <div><label for="ie-plast">Last day</label><input id="ie-plast" type="date" min="1900-01-01" max="2100-12-31" required></div>
+          <div><label for="ie-plabel">Label <span class="gpx-small">(optional)</span></label><input id="ie-plabel" type="text" maxlength="200"></div>
+        </div>
+        <div class="gpx-actions"><button type="submit">Add excluded period</button></div>
+        <p id="ie-period-error" class="cdc-error" role="alert"></p>
+      </form>
+      <p id="ie-periods-empty" class="gpx-small">None yet.</p>
+      <ul id="ie-periods" aria-label="Excluded periods"></ul>
+    </fieldset>
+    <fieldset>
+      <legend>Trips outside Ireland</legend>
+      <form id="ie-trip-form" novalidate>
+        <div class="cdc-row">
+          <div><label for="ie-dep">Departure date</label><input id="ie-dep" type="date" min="1900-01-01" max="2100-12-31" required></div>
+          <div><label for="ie-ret">Return date <span class="gpx-small">(empty: flagged)</span></label><input id="ie-ret" type="date" min="1900-01-01" max="2100-12-31"></div>
+          <div><label for="ie-note">Note <span class="gpx-small">(optional)</span></label><input id="ie-note" type="text" maxlength="200"></div>
+        </div>
+        <div class="gpx-actions"><button type="submit">Add trip</button></div>
+        <p id="ie-trip-error" class="cdc-error" role="alert"></p>
+      </form>
+      <label for="ie-paste">Or paste a CSV <span class="gpx-small">(one trip per line as <code>departure,return</code>, dates as YYYY-MM-DD or DD/MM/YYYY; or a whole Whereday Country Days CSV)</span></label>
+      <textarea id="ie-paste" rows="5" spellcheck="false" autocomplete="off" placeholder="2025-07-12,2025-07-26&#10;20/12/2025,06/01/2026"></textarea>
+      <div class="gpx-actions"><button id="ie-paste-add" type="button">Add pasted trips</button></div>
+      <p class="gpx-small">A Country Days CSV has the columns <code>country_code</code> and <code>local_date</code>. Consecutive dates with a country other than <code>IE</code> and no <code>IE</code> row make one trip, from the day before the first to the day after the last. A boundary day with no row is flagged, and a run that reaches the last date in the file has no return date. Every row that is not used is listed below.</p>
+      <h3 id="ie-trips-title">Your trips</h3>
+      <p id="ie-trips-empty" class="gpx-small">None yet. With no trips, every day counts as a day in Ireland.</p>
+      <ul id="ie-trips" aria-labelledby="ie-trips-title"></ul>
+    </fieldset>
+    <div class="gpx-actions"><button id="ie-example" type="button">Load example</button><button id="ie-clear" type="button" disabled>Clear everything</button></div>
+    <p>Invented sample CSV: <a href="/samples/synthetic-ie-country-days.csv" download>synthetic-ie-country-days.csv</a> (the example’s final year). Paste its contents above and add the example’s dates from <a href="#worked-example">the worked example</a>.</p>
+    <p id="ie-status" role="status" aria-live="polite">Enter your dates and trips, or load the example. The example contains invented dates, not anyone’s real trips.</p>
+    <div id="ie-rejected" hidden>
+      <h3 id="ie-rejected-title">Rows that were not used</h3>
+      <div class="table-scroll" role="region" aria-labelledby="ie-rejected-title" tabindex="0"><table><thead><tr><th scope="col">Line</th><th scope="col">Problem</th><th scope="col">Row text</th></tr></thead><tbody id="ie-rejected-rows"></tbody></table></div>
+    </div>
+    <h3>Result</h3>
+    <div id="ie-result" aria-live="polite"></div>
+  </div>
+</section>
+
+<section aria-labelledby="how-it-counts">
+  <h2 id="how-it-counts">How does the calculator count?</h2>
+  <div class="table-scroll" role="region" aria-label="The windows and limits" tabindex="0"><table>
+    <thead><tr><th scope="col">Count</th><th scope="col">Window</th><th scope="col">Limit</th><th scope="col">Source</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Final continuous year</th><td>The year ending the day before the application date (365 or 366 days)</td><td>Absences up to 70 days; up to 30 more in exceptional circumstances</td><td><a href="https://revisedacts.lawreform.ie/eli/1956/act/26/section/15C/revised/en/html">s.15C</a></td></tr>
+      <tr><th scope="row">The 4-in-8 part</th><td>The 8 years before that year</td><td>4 years of reckonable residence: 1,460 days on the official guide’s figures</td><td><a href="https://revisedacts.lawreform.ie/eli/1956/act/26/section/15/revised/en/html">s.15</a>, <a href="https://www.irishimmigration.ie/citizenship/become-an-irish-citizen-by-naturalisation/">guide</a></td></tr>
+      <tr><th scope="row">Total</th><td>Both parts together</td><td>1,825 or 1,826 days, including 365 or 366 of continuous residence</td><td><a href="https://www.irishimmigration.ie/citizenship/become-an-irish-citizen-by-naturalisation/">guide</a></td></tr>
+      <tr><th scope="row">Not reckonable</th><td>Any day in an excluded period you enter</td><td>Removed, never added</td><td><a href="https://revisedacts.lawreform.ie/eli/1956/act/26/section/16A/revised/en/html">s.16A</a></td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><strong>Window boundaries.</strong> For an application on 1 June 2026 the continuous year is 1 June 2025 to 31 May 2026, and the 8 years before it run from 1 June 2017 to 31 May 2025. A trip that crosses a boundary is clipped: only the days inside each window count there.</li>
+    <li><strong>The full-day rule.</strong> Section 15C(5) says a day does not include part of a day. The default therefore counts the full days between departure and return, so a trip from 12 to 26 July is 13 days. The stricter view also counts the departure and return dates (15 days). The Act does not spell out how departure and return dates are treated, so the tool shows both and flags a different verdict or earliest date. This page does not say how the official calculator counts them.</li>
+    <li><strong>Leap years.</strong> The continuous year has 365 or 366 days, depending on whether it contains 29 February. The tool needs 1,460 days in the 4-in-8 part plus the length of the continuous year, which gives the official guide’s 1,825 or 1,826.</li>
+    <li><strong>Excluded periods.</strong> The days in each excluded period are removed once, even if periods or trips overlap. They are never added. An excluded period inside the continuous year means that year is not wholly reckonable, and the tool says so.</li>
+    <li><strong>Days abroad in the earlier 8 years.</strong> The tool also leaves out days abroad on trips you enter that fall in the 8-year window, so the count is of days in Ireland. The official guide’s example does not use any, and the statute section above sets no separate limit for them. Check those years in the official calculator.</li>
+    <li><strong>Earliest date.</strong> The tool moves the application date forward one day at a time, for up to 5 years, and reports the first date on which the final year has at most 70 days abroad, the 4-in-8 part has at least 1,460 reckonable days and the continuous year is wholly reckonable. It assumes no further trips and does not count the extra 30 days, because those depend on the Minister’s decision.</li>
+    <li><strong>Overlaps and gaps.</strong> Overlapping trips are flagged and each day is counted once. A trip with no return date is flagged and counted as still away.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="worked-example">
+  <h2 id="worked-example">Worked example (invented data)</h2>
+  <p><strong>This example is invented for illustration, not anyone’s real history.</strong> It is the same as in the <a href="/blog/irish-citizenship-reckonable-residence/#example">Irish citizenship guide</a>. Press <strong>Load example</strong> in the calculator to reproduce it. Application date 1 June 2026; reckonable residence began 1 September 2018, on a student permission from 1 September 2018 to 31 August 2020 that is excluded.</p>
+  <div class="table-scroll" role="region" aria-label="The invented trips" tabindex="0"><table>
+    <thead><tr><th scope="col">Trip</th><th scope="col">Left</th><th scope="col">Returned</th><th scope="col">Full days abroad</th><th scope="col">Both ends counted</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">A</th><td>12 Jul 2025</td><td>26 Jul 2025</td><td>13</td><td>15</td></tr>
+      <tr><th scope="row">B</th><td>20 Dec 2025</td><td>6 Jan 2026</td><td>16</td><td>18</td></tr>
+      <tr><th scope="row">C</th><td>9 Mar 2026</td><td>22 Mar 2026</td><td>12</td><td>14</td></tr>
+      <tr><th scope="row">D</th><td>2 May 2026</td><td>5 May 2026</td><td>2</td><td>4</td></tr>
+      <tr><th scope="row">Total</th><td></td><td></td><td>43</td><td>51</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li>Final year: 43 full days abroad, 27 days of margin under 70 (51 with both ends counted, 19 under).</li>
+    <li>The 4-in-8 part: 1 September 2020 to 31 May 2025 is 1,734 days, which is at least 1,460, with the 731 student days excluded.</li>
+    <li>Total: 365 + 1,734 = 2,099 days against 1,825. The earliest date is the one entered, 1 June 2026.</li>
+  </ul>
+  <p>The sample file <a href="/samples/synthetic-ie-country-days.csv" download>synthetic-ie-country-days.csv</a> holds the same final year as a Country Days CSV and gives the same four trips.</p>
+</section>
+
+<section aria-labelledby="not-covered">
+  <h2 id="not-covered">What does this tool not do?</h2>
+  <ul>
+    <li><strong>The 3-year route for spouses and civil partners.</strong> Not covered. The <a href="https://www.irishimmigration.ie/citizenship/become-an-irish-citizen-by-naturalisation/">official guide</a> sets it out.</li>
+    <li><strong>The extra 30 days.</strong> It shows where you stand against 70 and against 100, but cannot predict whether the Minister will accept exceptional circumstances (<a href="https://revisedacts.lawreform.ie/eli/1956/act/26/section/15C/revised/en/html">s.15C</a>).</li>
+    <li><strong>Deciding which stamps are reckonable.</strong> You enter the excluded periods. Which permissions fall under <a href="https://revisedacts.lawreform.ie/eli/1956/act/26/section/16A/revised/en/html">s.16A</a> is for the <a href="https://www.irishimmigration.ie/citizenship/become-an-irish-citizen-by-naturalisation/">official guide</a>.</li>
+    <li><strong>Anything else about your application.</strong> It says nothing about processing times, fees or whether an application succeeds. The <a href="https://irishimmigration.ie/residency-calculator">official residency calculator</a> and the Irish Immigration Service decide.</li>
+  </ul>
+  <p>Counting for another country? See the <a href="/tools/uk-ilr-absence-calculator/">UK ILR and citizenship absence calculator</a>, the <a href="/tools/australian-citizenship-calculator/">Australian</a>, <a href="/tools/canadian-citizenship-calculator/">Canadian</a> and <a href="/tools/nz-citizenship-presence-calculator/">NZ</a> calculators, or the <a href="/tools/country-days-calculator/">days-in-country calculator</a>.</p>
+</section>
+
+<section aria-labelledby="build-list">
+  <h2 id="build-list">How do I build my trip list?</h2>
+  <p>List every trip out of Ireland with its departure and return dates. The <a href="/blog/irish-citizenship-reckonable-residence/#absences-list">guide’s section on building your absences list</a> covers passport stamps, booking emails and permission letters, and <a href="/blog/find-your-travel-history/">how to find your travel history</a> covers more sources. If you have a Whereday Country Days export, paste it into the box above. See <a href="/blog/track-days-in-country-iphone/">how Whereday records country days</a>, and compare options on the <a href="/compare/days-in-country-tracker-apps/">days-in-country apps comparison</a>.</p>
+</section>
+
+<section aria-labelledby="faq">
+  <h2 id="faq">Questions</h2>
+  <h3>What happened to the six-week rule?</h3>
+  <p>Section 15C, in force from 31 July 2023, now sets the limit for the continuous year: up to 70 days of absence, plus up to 30 in exceptional circumstances (<a href="https://revisedacts.lawreform.ie/eli/1956/act/26/section/15C/revised/en/html">s.15C</a>). It replaced the older administrative “six weeks” practice for that year.</p>
+  <h3>Does a day trip to Northern Ireland count as a day abroad?</h3>
+  <p>Section 15C says a day does not include part of a day, so on a reading of the wording a day you spent partly in Ireland is not a full day abroad. That is a reading, not a ruling: check the <a href="https://www.irishimmigration.ie/citizenship/become-an-irish-citizen-by-naturalisation/">official guide</a> if it decides your case. Enter the trip as a same-day trip to see both conventions.</p>
+  <h3>Do student years count?</h3>
+  <p>Time on a permission granted for a course of education or study is not reckonable (<a href="https://revisedacts.lawreform.ie/eli/1956/act/26/section/16A/revised/en/html">s.16A</a>). Enter it as an excluded period. The <a href="https://www.irishimmigration.ie/citizenship/become-an-irish-citizen-by-naturalisation/">official guide</a> explains how this applies to your permission.</p>
+  <h3>What if I am a few days short?</h3>
+  <p>The earliest-date line shows the first date your entered trips pass both counts. Check that date in the <a href="https://irishimmigration.ie/residency-calculator">official residency calculator</a>, and plan to apply with a margin. If you are over 70 days abroad, the extra 30 are not automatic.</p>
+  <h3>Is my data sent anywhere?</h3>
+  <p>No. Dates and pasted text are processed in your browser, and the page has no analytics.</p>
+</section>
+
+<section class="closing" aria-labelledby="record-next"><h2 id="record-next">Keep a day-by-day record of where you were</h2><p>Whereday records the countries you’re in on your iPhone, so your next count starts from dated records instead of a reconstruction, and its Country Days CSV can be pasted into this tool. The record starts when you install the app and does not cover earlier years.</p><a class="button" href="https://apps.apple.com/app/id6761960794">Download free for iPhone</a></section>
+<script type="module" src="/assets/irish.mjs?v=20261213b"></script>
