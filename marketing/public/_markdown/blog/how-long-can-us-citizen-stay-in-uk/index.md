@@ -98,4 +98,22 @@ Whereday records which country you were in each day on your iPhone, and you can 
 
 [Download free for iPhone](https://apps.apple.com/app/id6761960794)
 
+## Read next
+
+- [Count your days](https://whereday.com/tools/country-days-calculator/)
+
+Check rolling windows and calendar-year totals.
+
+- [Record the dates automatically](https://whereday.com/blog/track-days-in-country-iphone/)
+
+See how Whereday records country days and exports the CSV.
+
+- [Which 183-day rule do you mean?](https://whereday.com/blog/183-day-rule/)
+
+Why 183 days is a tax concept, not an immigration one.
+
+- [Heading to the Philippines?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-philippines/)
+
+Thirty days, extensions at BI and the ECC after six months.
+
 Source: https://whereday.com/blog/how-long-can-us-citizen-stay-in-uk/

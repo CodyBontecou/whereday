@@ -293,6 +293,14 @@ Up to 6 months per visit, what the ETA changes, why repeat visits matter, and wh
 
 Guide
 
+### [How long can a US citizen stay in the Philippines?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-philippines/)
+
+30 days visa-free, how extensions work at the Bureau of Immigration, the ECC after six months, the Balikbayan one-year privilege, and an invented day-by-day count.
+
+[Read the guide](https://whereday.com/blog/how-long-can-us-citizen-stay-in-philippines/)
+
+Guide
+
 ### [How long can a US citizen stay in Europe?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-europe/)
 
 Up to 90 days in any 180 across all Schengen countries, why country-hopping does not reset it, a worked example, and what EES and ETIAS change.

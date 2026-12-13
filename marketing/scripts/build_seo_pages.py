@@ -471,6 +471,17 @@ PAGES.append({
 })
 
 PAGES.append({
+    "path": "/blog/how-long-can-us-citizen-stay-in-philippines/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "US citizen stay in the Philippines",
+    "type": "BlogPosting",
+    "title": "How Long Can a US Citizen Stay in the Philippines? — Whereday",
+    "headline": "How long can a US citizen stay in the Philippines? (30 days, extensions, ECC)",
+    "description": "30 days visa-free, extendable at the Bureau of Immigration in steps. The ECC you need after six months, the Balikbayan 1-year privilege, and an invented day-by-day count.",
+    "lede": "The 30-day entry, the extension ladder, the ECC before leaving after six months, who gets different rules, and an invented count of each deadline.",
+    "published": "2026-12-13", "modified": "2026-12-13",
+    "source": "how-long-can-us-citizen-stay-in-philippines.html",
+})
+
+PAGES.append({
     "path": "/blog/irish-citizenship-reckonable-residence/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Irish citizenship days",
     "type": "BlogPosting",
     "title": "Irish Citizenship: Count 1,826 Days and the 70-Day Rule — Whereday",
@@ -919,12 +930,28 @@ RELATED = {
      ('/blog/canadian-citizenship-physical-presence/', 'Applying in Canada instead?', 'Count 1,095 days and list your absences.'),
      ('/tools/uk-ilr-absence-calculator/', 'Applying in the UK instead?', 'Check ILR absences and the British citizenship limits.'),
      ('/blog/new-zealand-citizenship-presence-requirement/', 'Applying in New Zealand instead?', 'Count 1,350 days and 240 a year.')],
+ '/blog/how-long-can-us-citizen-stay-in-uk/': [
+     ('/tools/country-days-calculator/', 'Count your days', 'Check rolling windows and calendar-year totals.'),
+     ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.'),
+     ('/blog/183-day-rule/', 'Which 183-day rule do you mean?', 'Why 183 days is a tax concept, not an immigration one.'),
+     ('/blog/how-long-can-us-citizen-stay-in-philippines/', 'Heading to the Philippines?', 'Thirty days, extensions at BI and the ECC after six months.')],
+ '/blog/how-long-can-us-citizen-stay-in-philippines/': [
+     ('/blog/how-long-can-us-citizen-stay-in-mexico/', 'Heading to Mexico instead?', 'Up to 180 days per entry, the officer’s date and the FMM.'),
+     ('/blog/how-long-can-us-citizen-stay-in-canada/', 'Heading to Canada instead?', 'Six months per entry, Entry/Exit records and the 183-day tax test.'),
+     ('/blog/how-long-can-us-citizen-stay-in-uk/', 'Heading to the UK instead?', 'Six months per visit, the ETA and repeat visits.'),
+     ('/blog/how-long-can-us-citizen-stay-in-europe/', 'Heading to Europe instead?', 'Ninety days in 180 across Schengen.'),
+     ('/tools/country-days-calculator/', 'Count your days', 'Check rolling windows and calendar-year totals.'),
+     ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.'),
+     ('/blog/183-day-rule/', 'Which 183-day rule do you mean?', 'Why 183 days is a tax concept, not an immigration one.'),
+     ('/blog/find-your-travel-history/', 'Find the dates for your trips', 'Check past trips against official and personal records.'),
+     ('/compare/days-in-country-tracker-apps/', 'Compare days-in-country tracker apps', 'Side by side.')],
   '/blog/how-long-can-us-citizen-stay-in-europe/': [
      ('/tools/schengen-calculator/', 'Count your Schengen days', 'Days used, days left and your last legal day.'),
      ('/blog/how-long-can-us-citizen-stay-in-uk/', 'Heading to the UK instead?', 'Six months per visit, the ETA and repeat visits.'),
      ('/tools/country-days-calculator/', 'Count days from a CSV', 'Check rolling windows and calendar-year totals.'),
      ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.'),
-     ('/blog/183-day-rule/', 'Which 183-day rule do you mean?', 'Why 183 days is a tax concept, not an immigration one.')],
+     ('/blog/183-day-rule/', 'Which 183-day rule do you mean?', 'Why 183 days is a tax concept, not an immigration one.'),
+     ('/blog/how-long-can-us-citizen-stay-in-philippines/', 'Heading to the Philippines?', 'Thirty days, extensions at BI and the ECC after six months.')],
   '/blog/how-long-can-us-citizen-stay-in-mexico/': [
      ('/blog/how-long-can-us-citizen-stay-in-canada/', 'Sister guide: US citizens in Canada', 'Six months per entry, Entry/Exit records and the 183-day tax test.'),
      ('/tools/country-days-calculator/', 'Count your days', 'Check rolling windows and calendar-year totals.'),
@@ -932,7 +959,8 @@ RELATED = {
      ('/blog/183-day-rule/', 'Which 183-day rule do you mean?', 'Why 183 days is a tax concept, not an immigration one.'),
      ('/blog/find-your-travel-history/', 'Find the dates for your trips', 'Check past entries and exits against official and personal records.'),
      ('/compare/days-in-country-tracker-apps/', 'Compare days-in-country tracker apps', 'Side by side.'),
-     ('/blog/how-long-can-us-citizen-stay-in-uk/', 'Heading to the UK instead?', 'Six months per visit, the ETA and repeat visits.')],
+     ('/blog/how-long-can-us-citizen-stay-in-uk/', 'Heading to the UK instead?', 'Six months per visit, the ETA and repeat visits.'),
+     ('/blog/how-long-can-us-citizen-stay-in-philippines/', 'Heading to the Philippines?', 'Thirty days, extensions at BI and the ECC after six months.')],
   '/blog/how-long-can-us-citizen-stay-in-canada/': [
      ('/blog/canadian-snowbird-days-in-us/', 'The mirror case', 'Canadians counting US days: admission, registration, tax and health coverage.'),
      ('/blog/183-day-rule/', 'Which 183-day rule do you mean?', 'The US, UK and treaty tests compared.'),
@@ -942,7 +970,8 @@ RELATED = {
      ('/tools/substantial-presence-test-calculator/', 'Check the US tax side', 'Apply the IRS weighted three-year formula.'),
      ('/tools/pr-residency-obligation-calculator/', 'Hold Canadian PR?', 'A different status with a different count: 730 days in 5 years.'),
      ('/blog/how-long-can-us-citizen-stay-in-mexico/', 'Heading to Mexico instead?', 'Up to 180 days per entry, the officer’s date and the FMM.'),
-     ('/blog/how-long-can-us-citizen-stay-in-uk/', 'Heading to the UK instead?', 'Six months per visit, the ETA and repeat visits.')],
+     ('/blog/how-long-can-us-citizen-stay-in-uk/', 'Heading to the UK instead?', 'Six months per visit, the ETA and repeat visits.'),
+     ('/blog/how-long-can-us-citizen-stay-in-philippines/', 'Heading to the Philippines?', 'Thirty days, extensions at BI and the ECC after six months.')],
  '/blog/canadian-snowbird-days-in-us/': [
      ('/tools/substantial-presence-test-calculator/', 'Check the IRS weighted test', 'Enter your US days or a Country Days CSV.'),
      ('/blog/183-day-rule/', 'Which 183-day rule do you mean?', 'The US, UK and treaty tests compared.'),
@@ -964,7 +993,8 @@ RELATED = {
      ('/blog/canadian-snowbird-days-in-us/', 'Canadian snowbird?', 'Four clocks for US winters: admission, registration, tax and health coverage.'),
      ('/blog/how-long-can-us-citizen-stay-in-canada/', 'Going the other way? US citizens in Canada', 'Six months per entry, Entry/Exit records and the 183-day tax test.'),
      ('/blog/how-long-can-us-citizen-stay-in-mexico/', 'Heading to Mexico instead?', 'Up to 180 days per entry, the officer’s date and the FMM.'),
-     ('/blog/how-long-can-us-citizen-stay-in-uk/', 'Heading to the UK instead?', 'Six months per visit, the ETA and repeat visits.')],
+     ('/blog/how-long-can-us-citizen-stay-in-uk/', 'Heading to the UK instead?', 'Six months per visit, the ETA and repeat visits.'),
+     ('/blog/how-long-can-us-citizen-stay-in-philippines/', 'Heading to the Philippines?', 'Thirty days, extensions at BI and the ECC after six months.')],
  '/blog/life360-location-history/': [
      ('/blog/find-my-location-history/', 'Looking in Find My instead?', 'Find My keeps no history, only a current or last known location.'),
      ('/compare/location-history-apps-iphone/', 'Compare location history apps', 'Family sharing apps and personal journals, side by side.'),
@@ -1089,7 +1119,8 @@ RELATED = {
       'Start a local journal before you leave.'),
      ('/blog/back-up-iphone-location-history/', 'Keep the underlying records',
       'A country-date summary is not a complete backup.'),
-     ('/blog/canadian-snowbird-days-in-us/', 'Canadian snowbird?', 'Four clocks for US winters: admission, registration, tax and health coverage.')],
+     ('/blog/canadian-snowbird-days-in-us/', 'Canadian snowbird?', 'Four clocks for US winters: admission, registration, tax and health coverage.'),
+     ('/blog/how-long-can-us-citizen-stay-in-philippines/', 'Heading to the Philippines?', 'Thirty days, extensions at BI and the ECC after six months.')],
  '/blog/significant-locations-iphone/': [
      ('/blog/apple-maps-history/', 'Does Apple Maps have a timeline?', 'What Maps keeps.'),
      ('/blog/find-my-location-history/', 'Looking in Find My instead?',

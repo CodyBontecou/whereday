@@ -145,4 +145,8 @@ Side by side.
 
 Six months per visit, the ETA and repeat visits.
 
+- [Heading to the Philippines?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-philippines/)
+
+Thirty days, extensions at BI and the ECC after six months.
+
 Source: https://whereday.com/blog/how-long-can-us-citizen-stay-in-mexico/
