@@ -293,6 +293,14 @@ Up to 6 months per visit, what the ETA changes, why repeat visits matter, and wh
 
 Guide
 
+### [How long can a US citizen stay in Japan?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-japan/)
+
+Up to 90 days per visa-free entry, what is officer discretion versus a published rule, extensions, long-stay and digital nomad options, JESTA, and an invented three-trip count.
+
+[Read the guide](https://whereday.com/blog/how-long-can-us-citizen-stay-in-japan/)
+
+Guide
+
 ### [How long can a US citizen stay in the Philippines?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-philippines/)
 
 30 days visa-free, how extensions work at the Bureau of Immigration, the ECC after six months, the Balikbayan one-year privilege, and an invented day-by-day count.

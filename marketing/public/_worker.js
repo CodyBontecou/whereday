@@ -21,6 +21,7 @@ const pages = {
   "/blog/green-card-time-outside-us/": "/_markdown/blog/green-card-time-outside-us/index.md",
   "/blog/how-long-can-us-citizen-stay-in-canada/": "/_markdown/blog/how-long-can-us-citizen-stay-in-canada/index.md",
   "/blog/how-long-can-us-citizen-stay-in-europe/": "/_markdown/blog/how-long-can-us-citizen-stay-in-europe/index.md",
+  "/blog/how-long-can-us-citizen-stay-in-japan/": "/_markdown/blog/how-long-can-us-citizen-stay-in-japan/index.md",
   "/blog/how-long-can-us-citizen-stay-in-mexico/": "/_markdown/blog/how-long-can-us-citizen-stay-in-mexico/index.md",
   "/blog/how-long-can-us-citizen-stay-in-philippines/": "/_markdown/blog/how-long-can-us-citizen-stay-in-philippines/index.md",
   "/blog/how-long-can-us-citizen-stay-in-uk/": "/_markdown/blog/how-long-can-us-citizen-stay-in-uk/index.md",

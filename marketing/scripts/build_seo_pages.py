@@ -482,6 +482,17 @@ PAGES.append({
 })
 
 PAGES.append({
+    "path": "/blog/how-long-can-us-citizen-stay-in-japan/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "US citizens in Japan",
+    "type": "BlogPosting",
+    "title": "How Long Can a US Citizen Stay in Japan? 90 Days, Re-entry — Whereday",
+    "headline": "How long can a US citizen stay in Japan? (90 days, re-entry, long-stay options)",
+    "description": "Up to 90 days per visa-free entry in Japan; the date is on your landing permission. Re-entry, extensions, long-stay options, JESTA and counting your days.",
+    "lede": "The 90-day entry, what is officer discretion versus a published rule, extensions, long-stay and digital nomad options, JESTA, and an invented three-trip count.",
+    "published": "2026-12-13", "modified": "2026-12-13",
+    "source": "how-long-can-us-citizen-stay-in-japan.html",
+})
+
+PAGES.append({
     "path": "/blog/irish-citizenship-reckonable-residence/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Irish citizenship days",
     "type": "BlogPosting",
     "title": "Irish Citizenship: Count 1,826 Days and the 70-Day Rule — Whereday",
@@ -954,6 +965,10 @@ RELATED = {
      ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.'),
      ('/blog/183-day-rule/', 'Which 183-day rule do you mean?', 'Why 183 days is a tax concept, not an immigration one.'),
      ('/blog/find-your-travel-history/', 'Find the dates for your trips', 'Check past trips against official and personal records.'),
+     ('/compare/days-in-country-tracker-apps/', 'Compare days-in-country tracker apps', 'Side by side.')],
+  '/blog/how-long-can-us-citizen-stay-in-japan/': [
+     ('/tools/country-days-calculator/', 'Count your days', 'Check rolling windows and calendar-year totals.'),
+     ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.'),
      ('/compare/days-in-country-tracker-apps/', 'Compare days-in-country tracker apps', 'Side by side.')],
   '/blog/how-long-can-us-citizen-stay-in-europe/': [
      ('/tools/schengen-calculator/', 'Count your Schengen days', 'Days used, days left and your last legal day.'),
