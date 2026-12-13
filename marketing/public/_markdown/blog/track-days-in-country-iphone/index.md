@@ -134,4 +134,8 @@ A country-date summary is not a complete backup.
 
 Four clocks for US winters: admission, registration, tax and health coverage.
 
+- [Heading to the Philippines?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-philippines/)
+
+Thirty days, extensions at BI and the ECC after six months.
+
 Source: https://whereday.com/blog/track-days-in-country-iphone/

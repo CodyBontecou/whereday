@@ -131,4 +131,8 @@ See how Whereday records country days and exports the CSV.
 
 Why 183 days is a tax concept, not an immigration one.
 
+- [Heading to the Philippines?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-philippines/)
+
+Thirty days, extensions at BI and the ECC after six months.
+
 Source: https://whereday.com/blog/how-long-can-us-citizen-stay-in-europe/
