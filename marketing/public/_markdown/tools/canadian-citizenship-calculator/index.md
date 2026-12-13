@@ -151,4 +151,8 @@ Check 1,350 days and 240 a year.
 
 Check the 4-year, 12-month and 90-day limits.
 
+- [Counting for Irish citizenship?](https://whereday.com/tools/irish-citizenship-calculator/)
+
+Check 70 days in the final year and 1,825 days.
+
 Source: https://whereday.com/tools/canadian-citizenship-calculator/
