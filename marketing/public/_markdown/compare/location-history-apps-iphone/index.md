@@ -77,6 +77,8 @@ Access rules for new and existing users are on the [homepage](https://whereday.c
 
 This is Arc Timeline, the location app from Big Paua, not the Arc browser. The current app is [Arc Timeline 4](https://apps.apple.com/us/app/arc-timeline-4/id6740688708). Its listing says “All data stored on your device”, “No accounts, no sign-ups” and “Export your data anytime in standard JSON format”. It also says: “A free trial is included. An active subscription or lifetime purchase is required after the trial period.” [Big Paua’s Arc page](https://www.bigpaua.com/arcapp/) says data is stored on iPhone, with no account and optional iCloud backup, and that you can “export your data at any time, as JSON or GPX”.
 
+Leaving Arc? See [Arc Timeline alternatives for iPhone](https://whereday.com/compare/arc-timeline-alternatives/).
+
 The original Arc Timeline listing ([id1063151918](https://apps.apple.com/us/app/arc-timeline-trips-places/id1063151918)) says in its 3.17.4 release notes: “All new subscriptions and Lifetime purchases now happen in Arc Timeline 4. This app stays in place for existing subscribers.”
 
 On what happens when you stop paying, Big Paua’s developer wrote on its [support forum](https://support.bigpaua.com/t/accessing-timeline-without-subscription/1040) (November 2025, before Arc Timeline 4): “Currently you need an active subscription to view your data in the app. You can however export your data to GPX and then view it in other apps, but that’s not really ideal.” We found no Arc Timeline 4 statement on this, so we don’t claim it applies. The safe advice is to export while your access is active.

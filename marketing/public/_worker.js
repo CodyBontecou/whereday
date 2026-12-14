@@ -42,6 +42,7 @@ const pages = {
   "/blog/track-days-in-country-iphone/": "/_markdown/blog/track-days-in-country-iphone/index.md",
   "/blog/view-location-history-iphone/": "/_markdown/blog/view-location-history-iphone/index.md",
   "/blog/what-is-a-gpx-file/": "/_markdown/blog/what-is-a-gpx-file/index.md",
+  "/compare/arc-timeline-alternatives/": "/_markdown/compare/arc-timeline-alternatives/index.md",
   "/compare/countries-visited-apps/": "/_markdown/compare/countries-visited-apps/index.md",
   "/compare/days-in-country-tracker-apps/": "/_markdown/compare/days-in-country-tracker-apps/index.md",
   "/compare/google-maps-timeline/": "/_markdown/compare/google-maps-timeline/index.md",

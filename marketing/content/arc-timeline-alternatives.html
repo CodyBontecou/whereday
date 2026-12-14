@@ -1,0 +1,105 @@
+<section aria-labelledby="short-answer">
+  <h2 id="short-answer">Short answer: what is the best Arc Timeline alternative for iPhone?</h2>
+  <p>It depends on why you are leaving Arc Timeline: for more export formats or an Apple Watch that records on its own, look at Whereday (formerly iso.me); for your own server, Dawarich; for a plain track from a hike or ride, a GPS logger. Whichever you pick, export your Arc history first: Whereday cannot import Arc, GPX, KML or GeoJSON data, so keep those files and use free local tools on them.</p>
+  <p>This page is about Arc Timeline from Big Paua, the iPhone location history app. It is <strong>not the Arc browser</strong>.</p>
+  <p><strong>Disclosure: Whereday publishes this page and is one of the apps compared.</strong> Every claim about another product links to that product’s own listing or documentation, or says “Not documented”, which means we found no statement in the linked sources, not that the feature is absent. We did not test the other apps. Sources checked December 14, 2026.</p>
+  <nav class="article-toc" aria-label="In this post"><strong>In this post</strong><ol><li><a href="#short-answer">Short answer</a></li><li><a href="#export-first">Step 0: export your Arc history</a></li><li><a href="#comparison-table">Comparison table</a></li><li><a href="#by-reason">Pick by reason for leaving</a></li><li><a href="#whereday">Whereday</a></li><li><a href="#arc-timeline-4">Arc Timeline 4</a></li><li><a href="#switch-checklist">How to switch without losing days</a></li><li><a href="#faq">FAQ</a></li><li><a href="#start">Download</a></li></ol></nav>
+</section>
+
+<section aria-labelledby="export-first">
+  <h2 id="export-first">Step 0: how do I export my Arc history before I switch?</h2>
+  <p><a href="https://www.bigpaua.com/arcapp/">Big Paua’s Arc page</a> says: “You can export your data at any time, as JSON or GPX, including automatic daily and weekly exports to iCloud Drive.” Export, then keep the original files somewhere safe. They are your copy of the history.</p>
+  <p>Check a GPX file with the <a href="/tools/gpx-viewer/">GPX viewer</a>, which views files locally. To turn an Arc GPX into countries and dates, drop it into the <a href="/tools/visited-countries-map/">visited countries map</a>, which reads GPX in your browser and shades the countries with the first date, last date and number of dates for each. Neither tool uploads your file.</p>
+</section>
+
+<section aria-labelledby="comparison-table">
+  <h2 id="comparison-table">Which Arc Timeline alternative does what? Comparison table</h2>
+  <div class="table-scroll" role="region" aria-label="Arc Timeline and alternatives compared" tabindex="0">
+    <table>
+      <caption>Arc Timeline 4 and alternatives for iPhone, compared on a leaver’s criteria (sources checked December 14, 2026)</caption>
+      <thead><tr><th scope="col">App</th><th scope="col">Records visits / routes</th><th scope="col">Apple Watch</th><th scope="col">Where data lives</th><th scope="col">Account</th><th scope="col">Imports Google Timeline JSON</th><th scope="col">Imports GPX</th><th scope="col">Export formats</th><th scope="col">Price model</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Arc Timeline 4 (Big Paua; baseline)</th><td>“Automatically detects and records your visits and trips” (<a href="https://apps.apple.com/us/app/arc-timeline-4/id6740688708">listing</a>)</td><td>Not documented</td><td>“All data stored on your device” (listing); optional iCloud backup (<a href="https://www.bigpaua.com/arcapp/">Big Paua</a>)</td><td>“No accounts, no sign-ups” (listing)</td><td>Not documented</td><td>Yes: GPX files can be imported (Big Paua)</td><td>JSON or GPX (Big Paua)</td><td>“A free trial is included. An active subscription or lifetime purchase is required after the trial period.” (listing)</td></tr>
+        <tr><th scope="row">Whereday, formerly iso.me (publisher of this page)</th><td>Visits and GPS routes (<a href="/docs/tracking/">docs</a>)</td><td>Records on its own (<a href="/docs/apple-watch/">docs</a>)</td><td>On your iPhone (<a href="/docs/privacy-data/">privacy and data</a>)</td><td>No Whereday account</td><td>Yes, free, since version 1.8 (<a href="/docs/export-import/">docs</a>)</td><td>No</td><td>JSON, CSV, Markdown, GPX, KML, GeoJSON, OwnTracks, Overland (<a href="/docs/export-import/">docs</a>)</td><td>New users: trial, subscription or Lifetime. <a href="https://apps.apple.com/app/id6761960794">App Store listing</a></td></tr>
+        <tr><th scope="row">Dawarich with OwnTracks or Overland</th><td>The points your tracking app sends (<a href="https://dawarich.app/docs/getting-started/track-your-location/">Dawarich docs</a>)</td><td>Not documented</td><td>Your own server (<a href="https://owntracks.org/booklet/">OwnTracks booklet</a>)</td><td>Not documented</td><td>Yes (<a href="https://dawarich.app/docs/features/imports/">Dawarich imports</a>)</td><td>Yes (Dawarich imports)</td><td>Not documented on the imports page</td><td>Free to self-host; paid hosted plans (<a href="https://dawarich.app/pricing">pricing</a>)</td></tr>
+        <tr><th scope="row">Google Maps Timeline (staying on Google)</th><td>Visits and routes (<a href="https://support.google.com/maps/answer/6258979?co=GENIE.Platform%3DiOS&amp;hl=en">Google Help</a>)</td><td>Not documented</td><td>On your device; optional encrypted backup (Google Help)</td><td>Google account</td><td>Not applicable</td><td>Not documented</td><td>JSON (Google Help)</td><td>Not documented</td></tr>
+        <tr><th scope="row">Apple Visited Places / Significant Locations</th><td>Places and predictive routes (<a href="https://support.apple.com/en-us/HT207056">Apple</a>)</td><td>Not documented</td><td>On your devices, end-to-end encrypted (Apple)</td><td>Apple Account for sync</td><td>Apple documents no import</td><td>Apple documents no import</td><td>Apple documents no export</td><td>Part of iOS</td></tr>
+        <tr><th scope="row">Open GPX Tracker (simple GPS logger)</th><td>Tracks and waypoints, no visits (<a href="https://github.com/merlos/iOS-Open-GPX-Tracker">README</a>)</td><td>Creates GPX files on the Watch (README)</td><td>Phone or your iCloud (README)</td><td>Not stated</td><td>Not documented</td><td>Not documented</td><td>GPX (<a href="https://apps.apple.com/us/app/open-gpx-tracker/id984503772">listing</a>)</td><td>Free, “no ads, no in-app purchases” (listing)</td></tr>
+        <tr><th scope="row">myTracks (simple GPS logger)</th><td>Tracks and waypoints; visits not stated (<a href="https://apps.apple.com/us/app/mytracks-the-gps-logger/id358697908">listing</a>)</td><td>Records from the watch “even without your iPhone” (listing)</td><td>iCloud sync (listing)</td><td>None required (listing)</td><td>Not documented</td><td>Not documented</td><td>GPX, KML, KMZ, ZIP (listing)</td><td>Free to download with optional Premium (listing)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="source-note">Checked December 14, 2026 (logger rows reuse the December 10, 2026 checks on <a href="/compare/gps-logger-apps-iphone/">GPS logger apps for iPhone</a>). “Not documented” means we found no statement in the linked sources. Prices are not copied because they change; follow each listing.</p>
+</section>
+
+<section aria-labelledby="by-reason">
+  <h2 id="by-reason">Which alternative should I pick for my reason for leaving Arc?</h2>
+
+  <h3>I want more export formats or a spreadsheet</h3>
+  <p>Whereday exports JSON, CSV, Markdown, GPX, KML, GeoJSON, OwnTracks and Overland (<a href="/docs/export-import/">export and import docs</a>). Arc’s page names JSON or GPX.</p>
+
+  <h3>I want to bring my Google Timeline</h3>
+  <p>Whereday imports Google’s on-device and Takeout JSON from version 1.8, free (<a href="/blog/import-google-timeline-iphone/">import walkthrough</a>). Dawarich also imports Google Timeline JSON (<a href="https://dawarich.app/docs/features/imports/">imports</a>). Arc’s listing and Big Paua’s page do not mention Google import: not documented, which is not the same as “can’t”. See <a href="/compare/google-timeline-alternatives-iphone/">Google Maps Timeline alternatives for iPhone</a>.</p>
+
+  <h3>I want my Apple Watch to record on its own</h3>
+  <p>Whereday records on the Watch and syncs to the iPhone (<a href="/docs/apple-watch/">Apple Watch docs</a>). Big Paua’s Arc page does not mention a Watch: not documented.</p>
+
+  <h3>I want to own the server</h3>
+  <p><a href="https://dawarich.app/pricing">Dawarich’s pricing page</a> says self-hosting is free. It imports GPX (<a href="https://dawarich.app/docs/features/imports/">imports</a>), so it can hold your Arc exports next to new points sent from OwnTracks or Overland (<a href="https://owntracks.org/booklet/">OwnTracks booklet</a>). You run, secure and back up the server yourself.</p>
+
+  <h3>I just want a GPS track for a hike or ride</h3>
+  <p>A logger fits better than an all-day timeline. See <a href="/compare/gps-logger-apps-iphone/">GPS logger apps for iPhone, compared</a>.</p>
+
+  <h3>I don’t want to pay after the trial</h3>
+  <p>Arc Timeline 4’s <a href="https://apps.apple.com/us/app/arc-timeline-4/id6740688708">listing</a> says: “A free trial is included. An active subscription or lifetime purchase is required after the trial period.”</p>
+  <p><strong>Whereday, new users:</strong> from version 1.8, new users need an eligible trial, subscription or Lifetime purchase to track. New users keep file export after a subscription ends. <strong>Existing users:</strong> existing users keep free tracking and prior purchase rights, and existing free users keep their earlier export-unlock requirement. Details are on the <a href="/#export-access">homepage</a>.</p>
+</section>
+
+<section aria-labelledby="whereday">
+  <h2 id="whereday">Whereday: what does it do for someone leaving Arc?</h2>
+  <p>We make Whereday (formerly iso.me), so weigh this section accordingly. It records visits and GPS routes on your iPhone, the Apple Watch records on its own, records are stored locally, and there is no Whereday account (<a href="/docs/privacy-data/">privacy and data</a>). Export writes eight formats (<a href="/docs/export-import/">docs</a>), and since version 1.8 it imports Google Timeline JSON with a preview before anything is saved.</p>
+  <p><strong>Whereday does not import Arc, GPX, KML or GeoJSON data.</strong> Your Arc history stays in the files you exported.</p>
+  <p><a class="button" href="https://apps.apple.com/app/id6761960794">Download free for iPhone</a></p>
+</section>
+
+<section aria-labelledby="arc-timeline-4">
+  <h2 id="arc-timeline-4">Arc Timeline 4: what does it do well?</h2>
+  <p>In its own words, the <a href="https://apps.apple.com/us/app/arc-timeline-4/id6740688708">listing</a> says “All data stored on your device”, “No accounts, no sign-ups” and offers “Optional iCloud backup to your private iCloud account”. <a href="https://www.bigpaua.com/arcapp/">Big Paua</a> adds export as JSON or GPX, with automatic daily and weekly exports to iCloud Drive, and GPX import. If those suit you, Arc may already fit.</p>
+  <p>The original <a href="https://apps.apple.com/us/app/arc-timeline-trips-places/id1063151918">Arc Timeline listing</a> says in its 3.17.4 release notes: “All new subscriptions and Lifetime purchases now happen in Arc Timeline 4. This app stays in place for existing subscribers.” Per Big Paua, Arc Timeline 4 can bring history across “from the old app on the same iPhone, or from your Arc Timeline 3 backups in iCloud Drive.”</p>
+</section>
+
+<section aria-labelledby="switch-checklist">
+  <h2 id="switch-checklist">How do I switch without losing days?</h2>
+  <ol>
+    <li>Install the new app and grant Always location access.</li>
+    <li>Run both apps side by side for a few days.</li>
+    <li>Export from Arc as GPX or JSON and keep the originals.</li>
+    <li>Check the files: the <a href="/tools/gpx-viewer/">GPX viewer</a> for tracks, the <a href="/tools/visited-countries-map/">visited countries map</a> for countries and dates.</li>
+    <li>Only then stop Arc.</li>
+  </ol>
+  <p>Back up the new app’s history too: <a href="/blog/back-up-iphone-location-history/">back up your iPhone location history</a>. See also <a href="/compare/location-history-apps-iphone/">location history apps for iPhone</a>.</p>
+</section>
+
+<section aria-labelledby="faq">
+  <h2 id="faq">FAQ</h2>
+  <h3>Can I move my Arc history into Whereday?</h3>
+  <p>No. Whereday does not import Arc, GPX, KML or GeoJSON data. Keep the GPX or JSON from Arc and use the <a href="/tools/gpx-viewer/">GPX viewer</a> and <a href="/tools/visited-countries-map/">visited countries map</a>, or import the GPX into Dawarich.</p>
+  <h3>Is Arc Timeline the same as the Arc browser?</h3>
+  <p>No. Arc Timeline is a location history app from Big Paua; the Arc browser is a different product.</p>
+  <h3>Does Arc Timeline import Google Timeline?</h3>
+  <p>Not documented in Arc’s App Store listing or on Big Paua’s Arc page.</p>
+  <h3>Which keeps data on the device?</h3>
+  <p>Both say so. Arc Timeline 4’s listing says “All data stored on your device” (<a href="https://apps.apple.com/us/app/arc-timeline-4/id6740688708">listing</a>); Whereday stores records on your iPhone with no Whereday account (<a href="/docs/privacy-data/">privacy and data</a>).</p>
+</section>
+
+<figure class="product-example">
+  <img src="/screenshots/map-home-480.webp" srcset="/screenshots/map-home-480.webp 480w, /screenshots/map-home-720.webp 720w, /screenshots/map-home.webp 900w" sizes="240px" alt="Whereday’s map home with today’s route, using an invented journal" width="1206" height="2622" loading="lazy" decoding="async">
+  <figcaption>Whereday’s map of the day. The screenshot is illustrative and uses an invented journal.</figcaption>
+</figure>
+
+<section class="closing" aria-labelledby="start">
+  <h2 id="start">Ready to try another app next to Arc?</h2>
+  <p>Export from Arc first, then record a short outing in the new app.</p>
+  <a class="button" href="https://apps.apple.com/app/id6761960794">Download free for iPhone</a>
+  <p>Access rules for new and existing users are on the <a href="/#export-access">homepage</a>.</p>
+</section>
