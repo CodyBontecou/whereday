@@ -224,6 +224,8 @@ No. Find My keeps no history: it shows only a current or last known location. Se
 
 No. Visited Places is a list of places in Apple Maps that syncs across your Apple devices. Google Maps Timeline is a separate history in Google Maps, and Google provides a JSON export for it. See the [iPhone location history guide](https://whereday.com/blog/view-location-history-iphone/) to find each one.
 
+A third-party app, “Significant Locations” by Yun Nuo Chi, shares the name but is not Apple’s setting; see [how it compares](https://whereday.com/compare/location-history-apps-iphone/#significant-locations-app).
+
 Choosing an app to keep your own history? [Compare location history apps for iPhone](https://whereday.com/compare/location-history-apps-iphone/).
 
 ## Keep a location history you can actually open and export.
