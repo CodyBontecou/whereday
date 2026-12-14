@@ -94,7 +94,7 @@ To rebuild past trips see [finding your travel history](https://whereday.com/blo
 
 ### Does staying long create tax questions?
 
-It can: a long stay may raise Japanese tax residence questions. Check the US–Japan tax treaty and the National Tax Agency of Japan; this guide states no day threshold. See the [183-day rule guide](https://whereday.com/blog/183-day-rule/) for why 183 days is a tax concept. Other destinations: [the Philippines](https://whereday.com/blog/how-long-can-us-citizen-stay-in-philippines/) [Europe](https://whereday.com/blog/how-long-can-us-citizen-stay-in-europe/) and [Thailand](https://whereday.com/blog/how-long-can-us-citizen-stay-in-thailand/).
+It can: a long stay may raise Japanese tax residence questions. Check the US–Japan tax treaty and the National Tax Agency of Japan; this guide states no day threshold. See the [183-day rule guide](https://whereday.com/blog/183-day-rule/) for why 183 days is a tax concept. Other destinations: [the Philippines](https://whereday.com/blog/how-long-can-us-citizen-stay-in-philippines/), [Europe](https://whereday.com/blog/how-long-can-us-citizen-stay-in-europe/) and [Thailand](https://whereday.com/blog/how-long-can-us-citizen-stay-in-thailand/).
 
 ## Frequently asked questions
 
