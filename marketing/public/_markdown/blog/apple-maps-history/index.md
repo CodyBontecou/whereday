@@ -155,4 +155,10 @@ Record visits and routes on your iPhone, review them by day, and export a GPX fi
 
 Reviewed against the linked Apple iOS 26 guides; menus may vary by version and region.
 
+## Read next
+
+- [Which apps record places automatically?](https://whereday.com/compare/location-history-apps-iphone/)
+
+Compare Apple, Google and third-party loggers on export and privacy.
+
 Source: https://whereday.com/blog/apple-maps-history/

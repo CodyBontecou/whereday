@@ -174,11 +174,11 @@ PAGES.append({
 PAGES.append({
     "path": "/compare/location-history-apps-iphone/", "section": "Compare", "section_path": "/compare/",
     "breadcrumb": "Location history apps", "type": "BlogPosting",
-    "title": "Location History Apps for iPhone Compared — Whereday",
+    "title": "Location History Apps for iPhone: Which Record Places Automatically — Whereday",
     "headline": "Location history apps for iPhone, compared",
-    "description": "Compare iPhone location history apps on routes, export formats and what you can see if you stop paying: Whereday, Arc Timeline 4, Google, Dawarich.",
-    "lede": "Choose an app to record your own history from now on, judged on the same criteria. Whereday publishes this page and is one of the apps compared.",
-    "published": "2026-11-20", "modified": "2026-11-20",
+    "description": "Which iPhone apps record the places you visit automatically? Compare Whereday, Arc Timeline 4, Traveled, Fog of World, Apple and Google on export and privacy.",
+    "lede": "Which iPhone apps record the places you visit automatically, and which only record trips you start? Compared on the same criteria. Whereday publishes this page and is one of the apps compared.",
+    "published": "2026-11-20", "modified": "2026-12-14",
     "source": "location-history-apps-iphone.html",
     "image": "/screenshots/map-home.png",
     "image_alt": "Whereday’s map home with today’s route coloured by place, using an invented journal",
@@ -755,6 +755,8 @@ PAGES.append({
 })
 
 RELATED = {
+ '/blog/apple-maps-history/': [
+     ('/compare/location-history-apps-iphone/', 'Which apps record places automatically?', 'Compare Apple, Google and third-party loggers on export and privacy.')],
  '/tools/geojson-viewer/': [
      ('/tools/gpx-viewer/', 'Check the GPX you saved',
       'Open the exported GPX and compare points, segments and times.'),

@@ -144,6 +144,8 @@ Whereday’s Country Days does, and other apps do too. See [apps that track days
 
 Yes. [visitedplaces.com](https://visitedplaces.com/) says it has no signup and no account, and Whereday’s [visited countries map](https://whereday.com/tools/visited-countries-map/) runs in your browser with no account or upload.
 
+Want places logged without tapping? [See apps that record automatically](https://whereday.com/compare/location-history-apps-iphone/).
+
 ## Build the list from evidence, with dates.
 
 Record the countries you visit on your iPhone and keep the dates, without an account.
