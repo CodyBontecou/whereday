@@ -293,6 +293,14 @@ Up to 6 months per visit, what the ETA changes, why repeat visits matter, and wh
 
 Guide
 
+### [How long can a US citizen stay in Thailand?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-thailand/)
+
+30 days visa-exempt per entry since 15 September 2026, one 30-day extension, why some sites still say 60, longer-stay visas and the 180-day tax test.
+
+[Read the guide](https://whereday.com/blog/how-long-can-us-citizen-stay-in-thailand/)
+
+Guide
+
 ### [How long can a US citizen stay in Japan?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-japan/)
 
 Up to 90 days per visa-free entry, what is officer discretion versus a published rule, extensions, long-stay and digital nomad options, JESTA, and an invented three-trip count.

@@ -86,7 +86,7 @@ Three things to read from it: each deadline falls on a different date, filing is
 
 ## What about tax?
 
-US citizens are subject to US tax filing wherever they live ([IRS](https://www.irs.gov/individuals/international-taxpayers/us-citizens-and-resident-aliens-abroad)). See the [183-day rule guide](https://whereday.com/blog/183-day-rule/) for why 183 days is a tax concept. Philippine tax residence is outside this guide. Other destinations: [Mexico](https://whereday.com/blog/how-long-can-us-citizen-stay-in-mexico/), [Canada](https://whereday.com/blog/how-long-can-us-citizen-stay-in-canada/), [the UK](https://whereday.com/blog/how-long-can-us-citizen-stay-in-uk/) and [Europe](https://whereday.com/blog/how-long-can-us-citizen-stay-in-europe/). Heading to Japan? See [how long a US citizen can stay in Japan](https://whereday.com/blog/how-long-can-us-citizen-stay-in-japan/).
+US citizens are subject to US tax filing wherever they live ([IRS](https://www.irs.gov/individuals/international-taxpayers/us-citizens-and-resident-aliens-abroad)). See the [183-day rule guide](https://whereday.com/blog/183-day-rule/) for why 183 days is a tax concept. Philippine tax residence is outside this guide. Other destinations: [Mexico](https://whereday.com/blog/how-long-can-us-citizen-stay-in-mexico/), [Canada](https://whereday.com/blog/how-long-can-us-citizen-stay-in-canada/), [the UK](https://whereday.com/blog/how-long-can-us-citizen-stay-in-uk/) and [Europe](https://whereday.com/blog/how-long-can-us-citizen-stay-in-europe/). Heading to Japan? See [how long a US citizen can stay in Japan](https://whereday.com/blog/how-long-can-us-citizen-stay-in-japan/), or [in Thailand](https://whereday.com/blog/how-long-can-us-citizen-stay-in-thailand/).
 
 ## Frequently asked questions
 
@@ -153,5 +153,9 @@ Check past trips against official and personal records.
 - [Compare days-in-country tracker apps](https://whereday.com/compare/days-in-country-tracker-apps/)
 
 Side by side.
+
+- [Heading to Thailand?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-thailand/)
+
+30 days since Sept 2026, one 30-day extension.
 
 Source: https://whereday.com/blog/how-long-can-us-citizen-stay-in-philippines/
