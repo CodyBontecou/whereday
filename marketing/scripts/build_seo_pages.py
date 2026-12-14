@@ -505,6 +505,17 @@ PAGES.append({
 })
 
 PAGES.append({
+    "path": "/blog/how-long-can-us-citizen-stay-in-thailand/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "US citizens in Thailand",
+    "type": "BlogPosting",
+    "title": "How Long Can a US Citizen Stay in Thailand? (30 Days, 2026) — Whereday",
+    "headline": "How long can a US citizen stay in Thailand? (30 days since Sept 2026, extension, 180-day tax rule)",
+    "description": "30 days visa-exempt per entry since 15 September 2026, one extension of up to 30 days. Why sites still say 60, the TDAC, longer-stay visas, overstay and the 180-day tax rule.",
+    "lede": "The 30-day entry since 15 September 2026, why some pages still say 60, the one extension, longer-stay visa options, and when a long stay becomes a tax question.",
+    "published": "2026-12-14", "modified": "2026-12-14",
+    "source": "how-long-can-us-citizen-stay-in-thailand.html",
+})
+
+PAGES.append({
     "path": "/blog/irish-citizenship-reckonable-residence/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Irish citizenship days",
     "type": "BlogPosting",
     "title": "Irish Citizenship: Count 1,826 Days and the 70-Day Rule — Whereday",
@@ -977,11 +988,20 @@ RELATED = {
      ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.'),
      ('/blog/183-day-rule/', 'Which 183-day rule do you mean?', 'Why 183 days is a tax concept, not an immigration one.'),
      ('/blog/find-your-travel-history/', 'Find the dates for your trips', 'Check past trips against official and personal records.'),
-     ('/compare/days-in-country-tracker-apps/', 'Compare days-in-country tracker apps', 'Side by side.')],
+     ('/compare/days-in-country-tracker-apps/', 'Compare days-in-country tracker apps', 'Side by side.'),
+     ('/blog/how-long-can-us-citizen-stay-in-thailand/', 'Heading to Thailand?', '30 days since Sept 2026, one 30-day extension.')],
+  '/blog/how-long-can-us-citizen-stay-in-thailand/': [
+     ('/tools/country-days-calculator/', 'Count your days', 'Check rolling windows and calendar-year totals.'),
+     ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.'),
+     ('/blog/183-day-rule/', 'Which 183-day rule do you mean?', 'Why 183 days is a tax concept, not an immigration one.'),
+     ('/compare/days-in-country-tracker-apps/', 'Compare days-in-country tracker apps', 'Side by side.'),
+     ('/blog/how-long-can-us-citizen-stay-in-philippines/', 'Heading to the Philippines?', 'Thirty days, extensions at BI and the ECC after six months.'),
+     ('/blog/how-long-can-us-citizen-stay-in-japan/', 'Heading to Japan?', 'Up to 90 days per visa-free entry.')],
   '/blog/how-long-can-us-citizen-stay-in-japan/': [
      ('/tools/country-days-calculator/', 'Count your days', 'Check rolling windows and calendar-year totals.'),
      ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.'),
-     ('/compare/days-in-country-tracker-apps/', 'Compare days-in-country tracker apps', 'Side by side.')],
+     ('/compare/days-in-country-tracker-apps/', 'Compare days-in-country tracker apps', 'Side by side.'),
+     ('/blog/how-long-can-us-citizen-stay-in-thailand/', 'Heading to Thailand?', '30 days since Sept 2026, one 30-day extension.')],
   '/blog/how-long-can-us-citizen-stay-in-europe/': [
      ('/tools/schengen-calculator/', 'Count your Schengen days', 'Days used, days left and your last legal day.'),
      ('/blog/how-long-can-us-citizen-stay-in-uk/', 'Heading to the UK instead?', 'Six months per visit, the ETA and repeat visits.'),

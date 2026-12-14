@@ -24,6 +24,7 @@ const pages = {
   "/blog/how-long-can-us-citizen-stay-in-japan/": "/_markdown/blog/how-long-can-us-citizen-stay-in-japan/index.md",
   "/blog/how-long-can-us-citizen-stay-in-mexico/": "/_markdown/blog/how-long-can-us-citizen-stay-in-mexico/index.md",
   "/blog/how-long-can-us-citizen-stay-in-philippines/": "/_markdown/blog/how-long-can-us-citizen-stay-in-philippines/index.md",
+  "/blog/how-long-can-us-citizen-stay-in-thailand/": "/_markdown/blog/how-long-can-us-citizen-stay-in-thailand/index.md",
   "/blog/how-long-can-us-citizen-stay-in-uk/": "/_markdown/blog/how-long-can-us-citizen-stay-in-uk/index.md",
   "/blog/i94-travel-history/": "/_markdown/blog/i94-travel-history/index.md",
   "/blog/import-google-timeline-iphone/": "/_markdown/blog/import-google-timeline-iphone/index.md",
