@@ -412,7 +412,8 @@ struct PaywallView: View {
             Text(verbatim: storeManager.activePurchaseOption?.title ?? String(localized: "Active purchase"))
                 .font(TE.editorial(.title3))
             if let expiration = storeManager.trackingExpiration, storeManager.activePurchaseOption?.isSubscription == true {
-                Text("Current period ends \(expiration.formatted(date: .abbreviated, time: .omitted)).")
+                let date = expiration.formatted(date: .abbreviated, time: .omitted)
+                Text(storeManager.willAutoRenew == true ? "Renews \(date)." : "Ends \(date).")
                     .font(.footnote)
                     .foregroundStyle(TE.textMuted)
             }
@@ -457,7 +458,12 @@ struct PaywallView: View {
                 purchaseButton(selectedOption)
             } else if storeManager.canBuyFamilyUpgrade {
                 purchaseButton(.familyUpgrade)
-            } else if storeManager.activePurchaseOption?.isSubscription == true {
+            } else if let active = storeManager.activePurchaseOption, active.isSubscription {
+                purchaseButton(Self.lifetimeSwitchOption(for: active), switchingFromSubscription: true)
+                Text("One-time purchase. Then cancel your subscription so you aren't billed again.")
+                    .font(.caption)
+                    .foregroundStyle(TE.textMuted)
+                    .multilineTextAlignment(.center)
                 Button("Manage subscription") { showSubscriptionManagement = true }
                     .buttonStyle(BackPagePillButtonStyle(kind: .filled, font: .body.weight(.semibold), minHeight: 56))
             }
@@ -468,11 +474,21 @@ struct PaywallView: View {
         .padding(.bottom, 8)
     }
 
-    private func purchaseButton(_ option: IsoMePurchaseOption) -> some View {
+    /// The Lifetime plan matching a subscriber's plan: Family Lifetime for Family plans.
+    static func lifetimeSwitchOption(for active: IsoMePurchaseOption) -> IsoMePurchaseOption {
+        active.isFamilyPlan ? .family : .individual
+    }
+
+    private func purchaseButton(_ option: IsoMePurchaseOption, switchingFromSubscription: Bool = false) -> some View {
         Button {
             Task {
                 let result = await storeManager.purchase(option)
                 guard result == .succeeded else { return }
+                if switchingFromSubscription {
+                    // Lifetime is bought: send them to cancel the subscription so it stops billing.
+                    showSubscriptionManagement = true
+                    return
+                }
                 if !isRequired { dismiss() }
                 // `purchase` returns after the trial-reminder permission prompt is answered; the review
                 // request waits for this sheet (or the launch paywall) to close and is skipped otherwise.
@@ -481,7 +497,9 @@ struct PaywallView: View {
         } label: {
             HStack(spacing: 10) {
                 if storeManager.purchasingOption == option { ProgressView().tint(TE.surface) }
-                Text(PaywallCopy.purchaseButtonTitle(for: option, hasTrial: storeManager.trialEligibleProductIDs.contains(option.productID)))
+                Text(switchingFromSubscription
+                     ? String(localized: "Switch to Lifetime")
+                     : PaywallCopy.purchaseButtonTitle(for: option, hasTrial: storeManager.trialEligibleProductIDs.contains(option.productID)))
             }
         }
         .buttonStyle(BackPagePillButtonStyle(kind: .filled, font: .body.weight(.semibold), minHeight: 56))
