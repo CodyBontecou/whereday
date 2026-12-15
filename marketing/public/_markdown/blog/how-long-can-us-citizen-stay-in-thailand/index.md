@@ -130,4 +130,8 @@ Thirty days, extensions at BI and the ECC after six months.
 
 Up to 90 days per visa-free entry.
 
+- [Heading to Vietnam?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-vietnam/)
+
+90-day e-visa, single or multiple entry, Phu Quoc.
+
 Source: https://whereday.com/blog/how-long-can-us-citizen-stay-in-thailand/

@@ -516,6 +516,17 @@ PAGES.append({
 })
 
 PAGES.append({
+    "path": "/blog/how-long-can-us-citizen-stay-in-vietnam/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "US citizens in Vietnam",
+    "type": "BlogPosting",
+    "title": "How Long Can a US Citizen Stay in Vietnam? 90-Day E-Visa — Whereday",
+    "headline": "How long can a US citizen stay in Vietnam? (90-day e-visa, multiple entry, Phu Quoc)",
+    "description": "US citizens need an e-visa for up to 90 days, single or multiple entry, from evisa.gov.vn; Phu Quoc allows 30 days visa-free. Why sites say 30 days, extensions, overstay and the 183-day tax test.",
+    "lede": "The 90-day e-visa, why some pages still say 30, single versus multiple entry, Phu Quoc, longer-stay options and an invented three-trip count.",
+    "published": "2026-12-15", "modified": "2026-12-15",
+    "source": "how-long-can-us-citizen-stay-in-vietnam.html",
+})
+
+PAGES.append({
     "path": "/blog/irish-citizenship-reckonable-residence/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Irish citizenship days",
     "type": "BlogPosting",
     "title": "Irish Citizenship: Count 1,826 Days and the 70-Day Rule — Whereday",
@@ -991,14 +1002,23 @@ RELATED = {
      ('/blog/183-day-rule/', 'Which 183-day rule do you mean?', 'Why 183 days is a tax concept, not an immigration one.'),
      ('/blog/find-your-travel-history/', 'Find the dates for your trips', 'Check past trips against official and personal records.'),
      ('/compare/days-in-country-tracker-apps/', 'Compare days-in-country tracker apps', 'Side by side.'),
-     ('/blog/how-long-can-us-citizen-stay-in-thailand/', 'Heading to Thailand?', '30 days since Sept 2026, one 30-day extension.')],
+     ('/blog/how-long-can-us-citizen-stay-in-thailand/', 'Heading to Thailand?', '30 days since Sept 2026, one 30-day extension.'),
+     ('/blog/how-long-can-us-citizen-stay-in-vietnam/', 'Heading to Vietnam?', '90-day e-visa, single or multiple entry, Phu Quoc.')],
   '/blog/how-long-can-us-citizen-stay-in-thailand/': [
      ('/tools/country-days-calculator/', 'Count your days', 'Check rolling windows and calendar-year totals.'),
      ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.'),
      ('/blog/183-day-rule/', 'Which 183-day rule do you mean?', 'Why 183 days is a tax concept, not an immigration one.'),
      ('/compare/days-in-country-tracker-apps/', 'Compare days-in-country tracker apps', 'Side by side.'),
      ('/blog/how-long-can-us-citizen-stay-in-philippines/', 'Heading to the Philippines?', 'Thirty days, extensions at BI and the ECC after six months.'),
-     ('/blog/how-long-can-us-citizen-stay-in-japan/', 'Heading to Japan?', 'Up to 90 days per visa-free entry.')],
+     ('/blog/how-long-can-us-citizen-stay-in-japan/', 'Heading to Japan?', 'Up to 90 days per visa-free entry.'),
+     ('/blog/how-long-can-us-citizen-stay-in-vietnam/', 'Heading to Vietnam?', '90-day e-visa, single or multiple entry, Phu Quoc.')],
+  '/blog/how-long-can-us-citizen-stay-in-vietnam/': [
+     ('/tools/country-days-calculator/', 'Count your days', 'Check rolling windows and calendar-year totals.'),
+     ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.'),
+     ('/blog/183-day-rule/', 'Which 183-day rule do you mean?', 'Why 183 days is a tax concept, not an immigration one.'),
+     ('/compare/days-in-country-tracker-apps/', 'Compare days-in-country tracker apps', 'Side by side.'),
+     ('/blog/how-long-can-us-citizen-stay-in-thailand/', 'Heading to Thailand?', '30 days since Sept 2026, one 30-day extension.'),
+     ('/blog/how-long-can-us-citizen-stay-in-philippines/', 'Heading to the Philippines?', 'Thirty days, extensions at BI and the ECC after six months.')],
   '/blog/how-long-can-us-citizen-stay-in-japan/': [
      ('/tools/country-days-calculator/', 'Count your days', 'Check rolling windows and calendar-year totals.'),
      ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.'),

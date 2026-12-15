@@ -301,6 +301,14 @@ Guide
 
 Guide
 
+### [How long can a US citizen stay in Vietnam?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-vietnam/)
+
+The 90-day e-visa, single or multiple entry, why some sites say 30 days, Phu Quoc visa-free, longer stays and the 183-day tax test.
+
+[Read the guide](https://whereday.com/blog/how-long-can-us-citizen-stay-in-vietnam/)
+
+Guide
+
 ### [How long can a US citizen stay in Japan?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-japan/)
 
 Up to 90 days per visa-free entry, what is officer discretion versus a published rule, extensions, long-stay and digital nomad options, JESTA, and an invented three-trip count.
