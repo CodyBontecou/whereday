@@ -116,6 +116,15 @@ final class StoreManagerTests: XCTestCase {
         XCTAssertFalse(StoreManager.canBuyFamilyUpgrade(unlockedProductID: nil))
     }
 
+    func testLifetimeWithRenewingSubscriptionPromptsCancel() {
+        let life = IsoMePurchaseOption.individual.productID
+        let yearly = IsoMePurchaseOption.individualYearly.productID
+        XCTAssertTrue(StoreManager.isLifetimeWithRenewingSubscription(active: [life, yearly], renewing: [yearly]))
+        XCTAssertFalse(StoreManager.isLifetimeWithRenewingSubscription(active: [life, yearly], renewing: []))
+        XCTAssertFalse(StoreManager.isLifetimeWithRenewingSubscription(active: [yearly], renewing: [yearly]))
+        XCTAssertFalse(StoreManager.isLifetimeWithRenewingSubscription(active: [life], renewing: []))
+    }
+
     func testPreferredEntitlementPrioritizesFamilyOverUpgradeOverIndividual() {
         XCTAssertEqual(
             StoreManager.preferredEntitlementProductID(from: [

@@ -135,6 +135,8 @@ final class StoreManager: ObservableObject {
     /// StoreKit's renewal intent for the active subscription: true renews, false ends at `trackingExpiration`,
     /// nil when there's no subscription or the status couldn't be read.
     @Published private(set) var willAutoRenew: Bool?
+    /// True when Lifetime is owned and a subscription in the entitlements will still renew (and keep charging).
+    @Published private(set) var lifetimeWithRenewingSubscription = false
     @Published private(set) var trialEligibleProductIDs: Set<String> = []
     /// When the free week ends, while the subscription that grants access is in its introductory free trial
     /// and set to renew. Nil otherwise. Settings › Reminders lists the trial reminder only then.
@@ -144,6 +146,8 @@ final class StoreManager: ObservableObject {
     var activePurchaseOption: IsoMePurchaseOption? {
         IsoMePurchaseOption.allCases.first { $0.productID == unlockedProductID }
     }
+    /// A subscription (not Lifetime) grants access and will renew: buying Lifetime now would not stop the charges.
+    var subscriptionWillRenew: Bool { activePurchaseOption?.isSubscription == true && willAutoRenew == true }
     var isIndividualUnlocked: Bool { activePurchaseOption?.isFamilyPlan == false }
     var isFamilyUnlocked: Bool { activePurchaseOption?.isFamilyPlan == true }
     var canBuyFamilyUpgrade: Bool { Self.canBuyFamilyUpgrade(unlockedProductID: unlockedProductID) }
@@ -356,6 +360,14 @@ final class StoreManager: ObservableObject {
         } else {
             willAutoRenew = nil
         }
+        var renewing: Set<String> = []
+        for id in active where IsoMePurchaseOption.allCases.first(where: { $0.productID == id })?.isSubscription == true {
+            if id == preferred { if willAutoRenew == true { renewing.insert(id) } }
+            else if let groupID = groupIDs[id], await Self.autoRenewStatus(productID: id, subscriptionGroupID: groupID) == true {
+                renewing.insert(id)
+            }
+        }
+        lifetimeWithRenewingSubscription = Self.isLifetimeWithRenewingSubscription(active: active, renewing: renewing)
         unlockedProductID = preferred
         isPurchased = preferred != nil
         activeTrialEnds = Self.activeTrialEnd(productID: preferred, introductory: introductory,
@@ -382,6 +394,12 @@ final class StoreManager: ObservableObject {
                 await self?.checkEntitlement()
             }
         }
+    }
+
+    /// Lifetime is among the active products and at least one active subscription will still renew.
+    nonisolated static func isLifetimeWithRenewingSubscription(active: [String], renewing: Set<String>) -> Bool {
+        let lifetime = IsoMePurchaseOption.allCases.filter { !$0.isSubscription }.map(\.productID)
+        return active.contains { lifetime.contains($0) } && !renewing.isEmpty
     }
 
     nonisolated static func activeTrialEnd(productID: String?, introductory: Set<String>, expirations: [String: Date],

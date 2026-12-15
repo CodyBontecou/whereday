@@ -12,6 +12,9 @@ struct ContentView: View {
     @State private var pendingTrackingStart = false
     @State private var startsOnArchive = false
     @ObservedObject private var storeManager = StoreManager.shared
+    @AppStorage("lifetimeSubscriptionNoticeShown") private var lifetimeNoticeShown = false
+    @State private var showLifetimeNotice = false
+    @State private var showCancelSubscription = false
     @State private var showingTrackingPaywall = false
     @State private var showingTrackingPausedNotice = false
 
@@ -78,6 +81,16 @@ struct ContentView: View {
                 ProgressView("Loading...")
             }
         }
+        .onChange(of: storeManager.lifetimeWithRenewingSubscription, initial: true) { _, renewing in
+            if renewing && !lifetimeNoticeShown { lifetimeNoticeShown = true; showLifetimeNotice = true }
+        }
+        .alert("You still have a subscription", isPresented: $showLifetimeNotice) {
+            Button("Cancel subscription") { showCancelSubscription = true }
+            Button("Not now", role: .cancel) {}
+        } message: {
+            Text("You own Lifetime, but your subscription will keep renewing. Cancel it so you aren't charged.")
+        }
+        .manageSubscriptionsSheet(isPresented: $showCancelSubscription)
         .onChange(of: storeManager.canTrack) { _, canTrack in
             if canTrack, hasCompletedOnboarding, let viewModel {
                 startPendingTrackingIfAllowed(viewModel: viewModel)
