@@ -243,6 +243,14 @@ Step by step · 3 of 3
 
 Make a restorable copy or turn your visits into a readable note.
 
+Export guide
+
+### [Export your iPhone location history to GPX or CSV](https://whereday.com/blog/export-iphone-location-history/)
+
+Which sources can be exported (Google Timeline, a recording app) and which can’t (Significant Locations, Visited Places), and how to convert locally.
+
+[See what you can export](https://whereday.com/blog/export-iphone-location-history/)
+
 Backup and restore guide
 
 ### [Back up and restore your location history](https://whereday.com/blog/back-up-iphone-location-history/)

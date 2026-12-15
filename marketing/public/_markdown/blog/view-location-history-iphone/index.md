@@ -101,6 +101,8 @@ Choose the source and destination before saving
 | Whereday route for another viewer | Select Points and GPX in Export, then save through the share sheet. | [Check the GPX points, times and segments](https://whereday.com/blog/check-gpx-file/). GPX is not a Whereday journal restore file.
 | Apple Maps Visited Places | The linked Apple iOS 26 guide documents browsing and managing visits; it does not provide a bulk GPX or JSON export procedure. | Keep access to the original history. Do not assume a screenshot or shared place contains a timestamped route.
 
+For a source-by-source answer on getting GPX or CSV files, read [how to export your iPhone location history](https://whereday.com/blog/export-iphone-location-history/).
+
 ### Check the saved file, not just the download message
 
 - Locate it in Files. Open the destination folder you chose. Note the filename and export date, and keep an untouched copy before converting or editing.

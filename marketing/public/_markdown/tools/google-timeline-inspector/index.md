@@ -71,4 +71,18 @@ Use the [format-identification tutorial](https://whereday.com/blog/google-timeli
 
 Have a GPX instead? Open the [GPX viewer and file inspector](https://whereday.com/tools/gpx-viewer/). Renaming a JSON file to GPX does not convert it.
 
+## Read next
+
+- [Understand the JSON formats](https://whereday.com/blog/google-timeline-json-formats/)
+
+See what each Google Timeline export contains.
+
+- [Timeline on iPhone](https://whereday.com/blog/google-maps-timeline-iphone/)
+
+Find, back up and export it on iPhone.
+
+- [Export it as GPX or CSV](https://whereday.com/blog/export-iphone-location-history/)
+
+Which iPhone sources can be exported, and how to convert them locally.
+
 Source: https://whereday.com/tools/google-timeline-inspector/

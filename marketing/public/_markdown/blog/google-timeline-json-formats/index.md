@@ -76,4 +76,18 @@ If your destination needs a map file, first [compare GPX, KML, GeoJSON and CSV](
 
 On the inspector page, file reading and plotting happen locally, without analytics, uploads, browser storage or external map tiles. Clear removes rendered details without deleting your original. Ordinary page and public-script requests still reach the server; following another link leaves that tool page.
 
+## Read next
+
+- [Check what is inside your export](https://whereday.com/tools/google-timeline-inspector/)
+
+Inspect a Timeline JSON locally in your browser.
+
+- [Timeline on iPhone](https://whereday.com/blog/google-maps-timeline-iphone/)
+
+Find, back up and export it on iPhone.
+
+- [Export it as GPX or CSV](https://whereday.com/blog/export-iphone-location-history/)
+
+Which iPhone sources can be exported, and how to convert them locally.
+
 Source: https://whereday.com/blog/google-timeline-json-formats/

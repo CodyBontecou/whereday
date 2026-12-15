@@ -315,6 +315,19 @@ PAGES.append({
 })
 
 PAGES.append({
+    "path": "/blog/export-iphone-location-history/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Export location history",
+    "type": "BlogPosting",
+    "title": "Export iPhone Location History to GPX or CSV — Whereday",
+    "headline": "How to export your iPhone location history to GPX or CSV",
+    "description": "The iPhone can’t export Significant Locations. Here’s what you can export: Google Timeline JSON, converted to GPX or CSV locally, and history you record from now on.",
+    "lede": "Which iPhone sources can be exported and which can’t, how to turn Google’s JSON into GPX or CSV without uploading it, and how to record history you can export.",
+    "published": "2026-12-15", "modified": "2026-12-15",
+    "source": "export-iphone-location-history.html",
+    "image": "/screenshots/map-home.png",
+    "image_alt": "Whereday’s map home, with an invented day’s route coloured by place",
+})
+
+PAGES.append({
     "path": "/blog/significant-locations-iphone/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Significant Locations",
     "type": "BlogPosting",
     "title": "Frequent Locations and Significant Locations on iPhone — Whereday",
@@ -755,6 +768,14 @@ PAGES.append({
 })
 
 RELATED = {
+ '/tools/google-timeline-inspector/': [
+     ('/blog/google-timeline-json-formats/', 'Understand the JSON formats', 'See what each Google Timeline export contains.'),
+     ('/blog/google-maps-timeline-iphone/', 'Timeline on iPhone', 'Find, back up and export it on iPhone.'),
+     ('/blog/export-iphone-location-history/', 'Export it as GPX or CSV', 'Which iPhone sources can be exported, and how to convert them locally.')],
+ '/blog/google-timeline-json-formats/': [
+     ('/tools/google-timeline-inspector/', 'Check what is inside your export', 'Inspect a Timeline JSON locally in your browser.'),
+     ('/blog/google-maps-timeline-iphone/', 'Timeline on iPhone', 'Find, back up and export it on iPhone.'),
+     ('/blog/export-iphone-location-history/', 'Export it as GPX or CSV', 'Which iPhone sources can be exported, and how to convert them locally.')],
  '/blog/apple-maps-history/': [
      ('/compare/location-history-apps-iphone/', 'Which apps record places automatically?', 'Compare Apple, Google and third-party loggers on export and privacy.')],
  '/tools/geojson-viewer/': [
@@ -837,7 +858,8 @@ RELATED = {
      ('/blog/import-google-timeline-iphone/', 'Import a saved Google JSON', 'Preview visits and points before saving anything.'),
      ('/tools/google-timeline-inspector/', 'Check what is inside your export', 'Inspect a Timeline JSON locally in your browser.'),
      ('/compare/google-maps-timeline/', 'Compare Whereday and Google Timeline', 'Recording, storage, backup and export side by side.'),
-     ('/compare/google-timeline-alternatives-iphone/', 'Leaving Timeline?', 'Compare apps that can replace it, by Google export format.')],
+     ('/compare/google-timeline-alternatives-iphone/', 'Leaving Timeline?', 'Compare apps that can replace it, by Google export format.'),
+     ('/blog/export-iphone-location-history/', 'Export it as GPX or CSV', 'Which iPhone sources can be exported, and how to convert them locally.')],
  '/blog/iphone-photos-map/': [
      ('/docs/photos/', 'Read the photo feature reference',
       'Matching order, the 15-minute window, privacy and controls.'),
@@ -1291,7 +1313,8 @@ RELATED = {
  '/compare/google-timeline-alternatives-iphone/': [
      ('/blog/google-maps-timeline/', 'Is Timeline still available?', 'Where to find it on each device, and why it may be empty.'),
      ('/blog/import-google-timeline-iphone/', 'Import a Google Timeline export', 'Preview visits and points before saving anything.'),
-     ('/compare/google-maps-timeline/', 'Compare Whereday and Google Timeline', 'Recording, storage, backup and export side by side.')],
+     ('/compare/google-maps-timeline/', 'Compare Whereday and Google Timeline', 'Recording, storage, backup and export side by side.'),
+     ('/blog/export-iphone-location-history/', 'Export it as GPX or CSV', 'Which iPhone sources can be exported, and how to convert them locally.')],
  '/compare/google-maps-timeline/': [
      ('/blog/google-maps-timeline/', 'Is Timeline still available?', 'Where to find it on each device, and why it may be empty.'),('/blog/view-location-history-iphone/',
                                      'Find your existing records',

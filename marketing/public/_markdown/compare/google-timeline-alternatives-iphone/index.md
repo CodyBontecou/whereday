@@ -151,4 +151,8 @@ Preview visits and points before saving anything.
 
 Recording, storage, backup and export side by side.
 
+- [Export it as GPX or CSV](https://whereday.com/blog/export-iphone-location-history/)
+
+Which iPhone sources can be exported, and how to convert them locally.
+
 Source: https://whereday.com/compare/google-timeline-alternatives-iphone/

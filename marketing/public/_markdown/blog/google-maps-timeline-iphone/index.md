@@ -157,4 +157,8 @@ Recording, storage, backup and export side by side.
 
 Compare apps that can replace it, by Google export format.
 
+- [Export it as GPX or CSV](https://whereday.com/blog/export-iphone-location-history/)
+
+Which iPhone sources can be exported, and how to convert them locally.
+
 Source: https://whereday.com/blog/google-maps-timeline-iphone/
