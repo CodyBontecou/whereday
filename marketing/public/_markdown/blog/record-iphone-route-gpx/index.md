@@ -198,6 +198,8 @@ Reviewed October 30, 2026; earlier app and viewer checks retain their own dates 
 
 Use the [free local GPX viewer](https://whereday.com/tools/gpx-viewer/) to check the points, separate segments and available times in a file you already have. Follow the [five-point tutorial](https://whereday.com/blog/check-gpx-file/) for expected results and CSV limits.
 
+If you want a trip journal rather than a single route, see [travel journal apps for iPhone compared](https://whereday.com/compare/travel-journal-apps-iphone/).
+
 For a different destination, compare [GPX with KML, GeoJSON and CSV](https://whereday.com/blog/gpx-kml-geojson-location-history/) before converting an archive.
 
 ## Read next

@@ -182,6 +182,7 @@ This is intentionally an advanced feature. A webhook changes the privacy model b
 
 - Looking for an earlier visit? [Check existing iPhone location history](https://whereday.com/blog/view-location-history-iphone/) before starting a new recording.
 - Need a portable path? [Record a route and export GPX](https://whereday.com/blog/record-iphone-route-gpx/), with a sample file and troubleshooting.
+- Choosing between journal apps? See [travel journal apps compared](https://whereday.com/compare/travel-journal-apps-iphone/), including which ones record automatically.
 
 ## Build habits that keep the journal useful
 
