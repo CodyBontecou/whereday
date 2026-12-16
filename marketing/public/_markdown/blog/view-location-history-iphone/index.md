@@ -180,6 +180,8 @@ Permission allows location requests; it does not establish what was saved. Check
 
 Whereday opens on a map of the day; swipe up the day card for the day so far. This illustrative screenshot uses an invented journal.
 
+Need a file? [Export iPhone location history to GPX or CSV](https://whereday.com/blog/export-iphone-location-history/) covers which sources allow it.
+
 ## Remember your next trip.
 Start recording before you go.
 
