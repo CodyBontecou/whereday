@@ -30,7 +30,7 @@ In this post
 
 Where Timeline is, per Google’s help pages
 | Device | Where | Full guide
-| Android | Google Maps → your profile picture → Your Timeline | [Open Timeline on Android](https://whereday.com/blog/android-location-history/#open-timeline)
+| Android | Google Maps → your profile picture → Your Timeline | [Google Maps Timeline on Android](https://whereday.com/blog/android-location-history/#open-timeline)
 | iPhone | Same path in the Google Maps app | [Timeline on iPhone](https://whereday.com/blog/google-maps-timeline-iphone/#answer)
 | Computer | Not available for Maps on your computer. Use the Google Maps app on your phone. | [See below](https://whereday.com/blog/google-maps-timeline/#computer)
 
@@ -41,7 +41,7 @@ Source: [Google Maps Help: Manage your Google Maps Timeline](https://support.goo
 Not in Google Maps. Google’s help says [Timeline is not available for Maps on your computer](https://support.google.com/maps/answer/6258979). There are two honest options:
 
 - View it on your phone in the Google Maps app.
-- Export it from the phone and open the file on a computer. The [Google Timeline inspector](https://whereday.com/tools/google-timeline-inspector/) reads the export locally in your browser, with no upload, and the [JSON formats guide](https://whereday.com/blog/google-timeline-json-formats/) explains what the file holds. The export steps are in the [Android guide](https://whereday.com/blog/android-location-history/#export-timeline) and the [iPhone guide](https://whereday.com/blog/google-maps-timeline-iphone/#export).
+- Export it from the phone and open the file on a computer. The [Google Timeline inspector](https://whereday.com/tools/google-timeline-inspector/) reads the export locally in your browser, with no upload, and the [JSON formats guide](https://whereday.com/blog/google-timeline-json-formats/) explains what the file holds. The export steps are in [Google Maps Timeline on Android](https://whereday.com/blog/android-location-history/#export-timeline) and the [iPhone guide](https://whereday.com/blog/google-maps-timeline-iphone/#export).
 
 ## Why is Timeline empty, missing days or missing old years?
 
@@ -115,7 +115,7 @@ Google details checked December 9, 2026 against Google Maps Help (answers 625897
 
 Find, back up and export it on iPhone.
 
-- [Timeline on Android](https://whereday.com/blog/android-location-history/)
+- [Google Maps Timeline on Android](https://whereday.com/blog/android-location-history/)
 
 Open it, fix gaps and export it.
 

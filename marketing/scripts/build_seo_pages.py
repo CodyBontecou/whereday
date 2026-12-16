@@ -356,11 +356,11 @@ PAGES.append({
 PAGES.append({
     "path": "/blog/android-location-history/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Android location history",
     "type": "BlogPosting",
-    "title": "Android Location History: Find Google Timeline — Whereday",
-    "headline": "Android location history: where Google Timeline lives now",
-    "description": "Where Android keeps location history now, how to open Google Maps Timeline, why it is empty, how to export it and how to keep your own history.",
-    "lede": "Where Timeline lives on Android, why it looks empty or short, how to export it, and how to keep a history of your own.",
-    "published": "2026-12-04", "modified": "2026-12-04",
+    "title": "Google Maps Timeline on Android: Open, Fix and Export It — Whereday",
+    "headline": "Google Maps Timeline on Android: where your location history is now",
+    "description": "Open Google Maps Timeline on Android, why it is empty, why there is no computer view, how to export it, and how to keep your own location history.",
+    "lede": "Google Maps Timeline on Android: how to open it, why it looks empty or short, why it isn’t on a computer, how to export it, and how to keep a history of your own.",
+    "published": "2026-12-04", "modified": "2026-12-16",
     "source": "android-location-history.html",
     "image": "/screenshots/android-map-home.webp",
     "image_alt": "Whereday for Android’s map home with an invented day’s route; the data is invented",
@@ -823,7 +823,7 @@ RELATED = {
      ('/blog/gpx-to-google-maps/', 'Put it on Google Maps', 'Import the GPX into My Maps on a computer, then view it on iPhone.')],
  '/blog/google-maps-timeline/': [
      ('/blog/google-maps-timeline-iphone/', 'Timeline on iPhone', 'Find, back up and export it on iPhone.'),
-     ('/blog/android-location-history/', 'Timeline on Android', 'Open it, fix gaps and export it.'),
+     ('/blog/android-location-history/', 'Google Maps Timeline on Android', 'Open it, fix gaps and export it.'),
      ('/blog/import-google-timeline-iphone/', 'Import a Google Timeline export', 'Preview visits and points before saving anything.'),
      ('/compare/google-maps-timeline/', 'Compare Whereday and Google Timeline', 'Recording, storage, backup and export side by side.')],
  '/blog/android-location-history/': [
