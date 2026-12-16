@@ -125,6 +125,29 @@ final class StoreManagerTests: XCTestCase {
         XCTAssertFalse(StoreManager.isLifetimeWithRenewingSubscription(active: [life], renewing: []))
     }
 
+    func testSubscriberBuyingLifetimeIsPromptedToCancel() {
+        // The paywall asks before buying Lifetime only while the active subscription still renews.
+        let yearly = IsoMePurchaseOption.individualYearly.productID
+        let life = IsoMePurchaseOption.individual.productID
+        XCTAssertTrue(StoreManager.isLifetimeWithRenewingSubscription(active: [yearly, life], renewing: [yearly]))
+        XCTAssertFalse(StoreManager.isLifetimeWithRenewingSubscription(active: [yearly, life], renewing: []))
+    }
+
+    func testLaunchNoticeAppearsOnce() {
+        XCTAssertTrue(StoreManager.shouldShowLifetimeNotice(renewing: true, alreadyShown: false))
+        XCTAssertFalse(StoreManager.shouldShowLifetimeNotice(renewing: true, alreadyShown: true))
+        XCTAssertFalse(StoreManager.shouldShowLifetimeNotice(renewing: false, alreadyShown: false))
+    }
+
+    func testLifetimeOwnerIsNeverOfferedSubscriptions() {
+        let all = IsoMePurchaseOption.allCases
+        let owner = StoreManager.offerableOptions(all, unlockedProductID: IsoMePurchaseOption.individual.productID)
+        XCTAssertFalse(owner.isEmpty)
+        XCTAssertTrue(owner.allSatisfy { !$0.isSubscription })
+        XCTAssertEqual(StoreManager.offerableOptions(all, unlockedProductID: IsoMePurchaseOption.individualYearly.productID), all)
+        XCTAssertEqual(StoreManager.offerableOptions(all, unlockedProductID: nil), all)
+    }
+
     func testPreferredEntitlementPrioritizesFamilyOverUpgradeOverIndividual() {
         XCTAssertEqual(
             StoreManager.preferredEntitlementProductID(from: [

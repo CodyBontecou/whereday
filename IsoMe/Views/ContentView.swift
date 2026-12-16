@@ -82,7 +82,7 @@ struct ContentView: View {
             }
         }
         .onChange(of: storeManager.lifetimeWithRenewingSubscription, initial: true) { _, renewing in
-            if renewing && !lifetimeNoticeShown { lifetimeNoticeShown = true; showLifetimeNotice = true }
+            if StoreManager.shouldShowLifetimeNotice(renewing: renewing, alreadyShown: lifetimeNoticeShown) { lifetimeNoticeShown = true; showLifetimeNotice = true }
         }
         .alert("You still have a subscription", isPresented: $showLifetimeNotice) {
             Button("Cancel subscription") { showCancelSubscription = true }

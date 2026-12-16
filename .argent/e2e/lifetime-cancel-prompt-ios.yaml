@@ -1,0 +1,29 @@
+# iOS: a yearly subscriber who buys Lifetime is told the subscription needs cancelling first, then (after the purchase)
+# lands on Apple's cancel page (#387).
+# Prerequisites: Whereday debug build on an iOS pool simulator (iPhone 18 Pro, portrait, English) pointed at the local
+# StoreKit catalog (`scripts/qa-storekit-session.sh <udid>`, launch with --use-storekit), onboarded, with a Yearly
+# subscription bought in the StoreKit session (renewing) and Settings > Plan open on the paywall (managing layout is
+# skipped by buying through a context that lists plans).
+# Side effects: a StoreKit test purchase in the simulator session only.
+# Authoring note: written on 2026-12-16 without a device in the authoring sandbox; not yet replayed with `argent e2e run`.
+# Coordinate exceptions: none; every step uses visible text.
+version: 1
+requires:
+  platform: ios
+steps:
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --use-storekit
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - await: { visible: { text: Buy Lifetime }, timeout: 20000 }
+  - tap: { text: Buy Lifetime }
+  - await: { visible: { text: Cancel your subscription too }, timeout: 10000 }
+  - assert: { visible: { text: Not now } }
+  - tap: { text: Not now }
+  - await: { hidden: { text: Cancel your subscription too } }

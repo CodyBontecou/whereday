@@ -102,4 +102,18 @@ class PlanRetentionTest {
         assertEquals(SubscriptionStatus.none,summary(BillingState(AccessState.free,notice=BillingNotice.notEligible),had).status)
         assertEquals(SubscriptionStatus.lapsed,summary(BillingState(AccessState.free,notice=BillingNotice.notFound),had).status)
     }
+
+    @Test fun lifetimeWithARenewingSubscriptionPromptsCancelAndShowsTheLaunchNoticeOnce() {
+        val both=active(lifetime,renewing=false,alsoRenewing=true)
+        assertTrue(LifetimeCancelPrompt.needed(both,sub))
+        assertTrue(LifetimeCancelPrompt.showNoticeAtLaunch(both,sub,alreadyShown=false))
+        assertFalse("shown once",LifetimeCancelPrompt.showNoticeAtLaunch(both,sub,alreadyShown=true))
+    }
+
+    @Test fun noCancelPromptWithoutLifetimeOrWithoutARenewingSubscription() {
+        assertFalse(LifetimeCancelPrompt.needed(active(lifetime,renewing=false),sub))
+        assertFalse("a subscriber is managed on the Subscription page",LifetimeCancelPrompt.needed(active(sub,alsoRenewing=true),sub))
+        assertFalse(LifetimeCancelPrompt.needed(BillingState(AccessState.free),sub))
+        assertFalse(LifetimeCancelPrompt.needed(active(lifetime,alsoRenewing=true).copy(renewalKnown=false),sub))
+    }
 }

@@ -41,7 +41,7 @@ class PurchaseController(private val context: Context,private val usage:()->Usag
         if(code==BillingClient.BillingResponseCode.OK && plan!=null) remember {PlanRetention.checkoutCompleted(it,plan.plan,result.purchaseTokenHash)}
         if(code==BillingClient.BillingResponseCode.OK && plan!=null && plan.freeTrialDays>0 && result.purchasedAt!=null)
             TrialReminder.schedule(context,result.purchasedAt.plus(java.time.Duration.ofDays(plan.freeTrialDays.toLong())),plan.formattedPrice,plan.plan==StorePlan.yearly)
-        if(code==BillingClient.BillingResponseCode.OK) scope.launch {if(refreshUsage(attempt)==BillingRefreshResult.verified && plan!=null) runCatching {onPurchased()}}
+        if(code==BillingClient.BillingResponseCode.OK) scope.launch {if(refreshUsage(attempt)==BillingRefreshResult.verified && plan!=null) {runCatching {onPurchased()};promptCancelIfNeeded()}}
         else {
             usage()?.purchaseFinished(attempt,if(code==BillingClient.BillingResponseCode.USER_CANCELED) UsageOutcome.cancelled else UsageOutcome.failed,
                 if(code==BillingClient.BillingResponseCode.USER_CANCELED) UsageError.userCancelled else UsageError.unknown)
@@ -53,6 +53,10 @@ class PurchaseController(private val context: Context,private val usage:()->Usag
         { LeaseVerifier(configuration.publicKey,context.packageName,configuration.productIds.toSet(),identity.hash()) },
         PurchaseGrantCache(context),Clock.systemUTC())
     val state=session.state
+    private val cancelPrompts=kotlinx.coroutines.flow.MutableSharedFlow<Unit>(extraBufferCapacity=1)
+    /** Emits right after a verified Lifetime purchase or restore while a subscription still renews: open [manageUri]. */
+    val cancelSubscriptionRequests:kotlinx.coroutines.flow.SharedFlow<Unit> = cancelPrompts
+    private fun promptCancelIfNeeded() {if(LifetimeCancelPrompt.needed(state.value,configuration.subscriptionId)) cancelPrompts.tryEmit(Unit)}
     /** Whether this build sells plans (Play billing configured). Fixed for the process; without it every capability is free. */
     val enforced:Boolean=state.value.enforced
 
@@ -122,7 +126,7 @@ class PurchaseController(private val context: Context,private val usage:()->Usag
         if(state.value.busy || checkout.value || !restoring.compareAndSet(false,true)) return null
         val attempt=usage()?.purchase(context,configuration.productId,restore=true)
         return scope.launch {
-            try {refreshUsage(attempt,userRestore=true)}
+            try {if(refreshUsage(attempt,userRestore=true)==BillingRefreshResult.verified) promptCancelIfNeeded()}
             finally {restoring.set(false)}
         }
     }

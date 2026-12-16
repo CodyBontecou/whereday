@@ -30,7 +30,8 @@ struct PaywallView: View {
     }
     /// Only plans the App Store actually returned are offered.
     private var offeredOptions: [IsoMePurchaseOption] {
-        options.filter { storeManager.product(for: $0) != nil }
+        StoreManager.offerableOptions(options, unlockedProductID: storeManager.unlockedProductID)
+            .filter { storeManager.product(for: $0) != nil }
     }
     private var yearlyOption: IsoMePurchaseOption { family ? .familyYearly : .individualYearly }
     /// The free-week page only appears while the yearly plan really offers a trial.
@@ -513,11 +514,13 @@ struct PaywallView: View {
     }
 
     /// Lifetime with a subscription still renewing opens Apple's cancel page before the paywall closes.
+    /// The required launch paywall closes by itself once access exists; ContentView's notice covers that path.
     private func finishAcquiring() {
+        guard !isRequired else { return }
         if storeManager.lifetimeWithRenewingSubscription {
-            dismissAfterManagement = !isRequired
+            dismissAfterManagement = true
             showSubscriptionManagement = true
-        } else if !isRequired {
+        } else {
             dismiss()
         }
     }

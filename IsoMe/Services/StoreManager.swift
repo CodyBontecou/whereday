@@ -435,6 +435,13 @@ final class StoreManager: ObservableObject {
     nonisolated static func isFamilyEntitlement(productID: String) -> Bool {
         IsoMePurchaseOption.allCases.first { $0.productID == productID }?.isFamilyPlan == true
     }
+    /// The launch notice about a renewing subscription appears once.
+    nonisolated static func shouldShowLifetimeNotice(renewing: Bool, alreadyShown: Bool) -> Bool { renewing && !alreadyShown }
+    /// Lifetime owners are never offered a subscription: they would be paying for what they already own.
+    nonisolated static func offerableOptions(_ options: [IsoMePurchaseOption], unlockedProductID: String?) -> [IsoMePurchaseOption] {
+        let ownsLifetime = IsoMePurchaseOption.allCases.first { $0.productID == unlockedProductID }?.isSubscription == false
+        return ownsLifetime ? options.filter { !$0.isSubscription } : options
+    }
     nonisolated static func canBuyFamilyUpgrade(unlockedProductID: String?) -> Bool {
         unlockedProductID == individualProductID
     }
