@@ -301,6 +301,14 @@ Guide
 
 Guide
 
+### [How long can a US citizen stay in India?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-india/)
+
+Up to 180 days per visit and 180 days per calendar year on a tourist visa, a worked two-trip count, longer-stay routes and the 182-day tax test.
+
+[Read the guide](https://whereday.com/blog/how-long-can-us-citizen-stay-in-india/)
+
+Guide
+
 ### [How long can a US citizen stay in Japan?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-japan/)
 
 Up to 90 days per visa-free entry, what is officer discretion versus a published rule, extensions, long-stay and digital nomad options, JESTA, and an invented three-trip count.

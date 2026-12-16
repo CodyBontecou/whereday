@@ -156,4 +156,8 @@ Side by side.
 
 30 days since Sept 2026, one 30-day extension.
 
+- [Heading to India?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-india/)
+
+Up to 180 days a visit, 180 a calendar year.
+
 Source: https://whereday.com/blog/how-long-can-us-citizen-stay-in-japan/
