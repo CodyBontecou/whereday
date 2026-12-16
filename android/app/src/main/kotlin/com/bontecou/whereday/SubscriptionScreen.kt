@@ -93,7 +93,7 @@ import com.bontecou.whereday.billing.SubscriptionSummary
         item {WdSectionHeader(stringResource(R.string.subscription_included))}
         item {Text(stringResource(R.string.subscription_included_body),Modifier.padding(horizontal=20.dp),style=MaterialTheme.typography.bodyLarge,color=wd.textPrimary)}
         if(summary.subscriptionAlsoRenewing) item {SettingsNotice(card.padding(top=20.dp),warning=true) {Text(stringResource(R.string.subscription_lifetime_also_renewing))}}
-        if(switchToLifetime!=null && summary.status in setOf(SubscriptionStatus.renewing,SubscriptionStatus.ending,SubscriptionStatus.active)) item {
+        if(switchToLifetime!=null && SubscriptionText.offersSwitchToLifetime(summary)) item {
             Column(card.padding(top=24.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
                 WdButton(stringResource(R.string.subscription_switch_lifetime),switchToLifetime,Modifier.testTag("subscription-switch-lifetime"),emphasis=WdEmphasis.primary)
                 Text(stringResource(R.string.subscription_switch_lifetime_note),Modifier.padding(horizontal=4.dp),style=MaterialTheme.typography.bodySmall,color=wd.textMuted)

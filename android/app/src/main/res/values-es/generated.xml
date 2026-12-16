@@ -1728,6 +1728,8 @@
     <string name="subscription_status_ending">Termina con este periodo</string>
     <string name="subscription_status_lifetime">Pago único</string>
     <string name="subscription_status_renewing">Se renueva automáticamente</string>
+    <string name="subscription_switch_lifetime">Cambiar a De por vida</string>
+    <string name="subscription_switch_lifetime_note">Pago único. Después, cancela tu suscripción en Google Play para que no se te cobre de nuevo.</string>
     <string name="subscription_title">Suscripción</string>
     <string name="subscription_title_weekly">Suscripción semanal</string>
     <string name="subscription_title_yearly">Suscripción anual</string>

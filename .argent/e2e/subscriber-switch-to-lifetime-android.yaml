@@ -1,0 +1,29 @@
+# Android: an active Yearly subscriber opens Settings › Subscription and sees "Switch to Lifetime" (#390) next to Manage or
+# cancel; a Lifetime owner does not. The purchase itself needs real Play billing, so the fixture only checks the offer; after a
+# real purchase PurchaseController.cancelSubscriptionRequests opens Play's subscription page (#387, LifetimeCancelNotice).
+# Prerequisites: the disposable QA package com.bontecou.whereday.mapqa (never com.bontecou.whereday), built from this
+# branch, onboarded, English; the fixture's store lists the Lifetime product. An adb device reachable from this computer.
+# Side effects (QA package only): none persistent; the last step clears the fixture.
+# Authoring note: written on 2026-12-16 without argent in the authoring sandbox; not yet replayed with `argent e2e run`.
+version: 2
+requires:
+  platform: android
+steps:
+  - launch: com.bontecou.whereday.mapqa
+  - await: { visible: { id: map-header-title }, timeout: 15000 }
+  - await: { idle: true }
+  - script: { path: scripts/qa-subscription-renewing-yearly.mjs }
+  - tap: { id: navigation-archive }
+  - await: { visible: { id: archive-settings } }
+  - tap: { id: archive-settings }
+  - await: { visible: { id: settings-plan } }
+  - tap: { id: settings-plan }
+  - await: { visible: { id: subscription-screen } }
+  - echo: A renewing subscriber is offered Switch to Lifetime and no subscription plans.
+  - await: { visible: { id: subscription-switch-lifetime } }
+  - assert: { visible: { text: Switch to Lifetime } }
+  - assert: { visible: { id: subscription-manage-or-cancel } }
+  - echo: A Lifetime owner is not offered it.
+  - script: { path: scripts/qa-subscription-lifetime-renewing.mjs }
+  - await: { hidden: { id: subscription-switch-lifetime } }
+  - script: { path: scripts/qa-subscription-clear.mjs }

@@ -1682,6 +1682,8 @@
     <string name="subscription_status_ending">本期结束时终止</string>
     <string name="subscription_status_lifetime">一次性付款</string>
     <string name="subscription_status_renewing">自动续订</string>
+    <string name="subscription_switch_lifetime">切换到终身版</string>
+    <string name="subscription_switch_lifetime_note">一次性购买。之后请在 Google Play 中取消订阅，以免再次扣费。</string>
     <string name="subscription_title">订阅</string>
     <string name="subscription_title_weekly">周订阅</string>
     <string name="subscription_title_yearly">年订阅</string>

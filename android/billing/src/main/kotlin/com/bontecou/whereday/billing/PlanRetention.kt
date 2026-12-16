@@ -67,3 +67,12 @@ object PlanRetention {
         }
     }
 }
+
+/** When a Lifetime owner should be sent to Google Play to cancel a subscription that Lifetime doesn't cancel. */
+object LifetimeCancelPrompt {
+    /** Lifetime is the plan granting access and a Play subscription still renews. */
+    fun needed(state:BillingState,subscriptionId:String):Boolean =
+        state.enforced && state.access==AccessState.active && state.activeProductId!=subscriptionId && state.renewalKnown && state.subscriptionRenewing
+    /** The launch notice appears once; [alreadyShown] is remembered by the caller. */
+    fun showNoticeAtLaunch(state:BillingState,subscriptionId:String,alreadyShown:Boolean):Boolean = !alreadyShown && needed(state,subscriptionId)
+}
