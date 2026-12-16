@@ -11,6 +11,7 @@ const pages = {
   "/blog/canadian-citizenship-physical-presence/": "/_markdown/blog/canadian-citizenship-physical-presence/index.md",
   "/blog/canadian-snowbird-days-in-us/": "/_markdown/blog/canadian-snowbird-days-in-us/index.md",
   "/blog/check-gpx-file/": "/_markdown/blog/check-gpx-file/index.md",
+  "/blog/export-iphone-location-history/": "/_markdown/blog/export-iphone-location-history/index.md",
   "/blog/find-my-location-history/": "/_markdown/blog/find-my-location-history/index.md",
   "/blog/find-your-travel-history/": "/_markdown/blog/find-your-travel-history/index.md",
   "/blog/google-maps-timeline/": "/_markdown/blog/google-maps-timeline/index.md",
