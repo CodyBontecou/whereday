@@ -541,29 +541,6 @@ struct PaywallView: View {
         }
     }
 
-    private func buy(_ option: IsoMePurchaseOption) {
-        Task {
-            let result = await storeManager.purchase(option)
-            guard result == .succeeded else { return }
-            finishAcquiring()
-            // `purchase` returns after the trial-reminder permission prompt is answered; the review
-            // request waits for this sheet (or the launch paywall) to close and is skipped otherwise.
-            AppReviewPromptCoordinator.shared.recordSuccess(.purchase)
-        }
-    }
-
-    /// Lifetime with a subscription still renewing opens Apple's cancel page before the paywall closes.
-    /// The required launch paywall closes by itself once access exists; ContentView's notice covers that path.
-    private func finishAcquiring() {
-        guard !isRequired else { return }
-        if storeManager.lifetimeWithRenewingSubscription {
-            dismissAfterManagement = true
-            showSubscriptionManagement = true
-        } else {
-            dismiss()
-        }
-    }
-
     private func restore() {
         Task {
             let restored = await keepingLaunchNoticeQuiet { await storeManager.restorePurchases() == .restored }
