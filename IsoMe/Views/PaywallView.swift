@@ -486,7 +486,7 @@ struct PaywallView: View {
 
     private func purchaseButton(_ option: IsoMePurchaseOption) -> some View {
         Button {
-            if !option.isSubscription && storeManager.subscriptionWillRenew {
+            if storeManager.shouldWarnBeforeBuying(option) {
                 confirmLifetimeOption = option
             } else {
                 buy(option)

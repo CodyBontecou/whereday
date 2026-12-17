@@ -116,4 +116,23 @@ class PlanRetentionTest {
         assertFalse(LifetimeCancelPrompt.needed(BillingState(AccessState.free),sub))
         assertFalse(LifetimeCancelPrompt.needed(active(lifetime,alsoRenewing=true).copy(renewalKnown=false),sub))
     }
+
+    private fun product(id:String,plan:StorePlan)=StoreProduct(id,plan,"$1")
+
+    @Test fun subscriberBuyingLifetimeIsWarnedFirst() {
+        val subscriber=active(sub,renewing=true).copy(products=listOf(product(sub,StorePlan.yearly),product(lifetime,StorePlan.lifetime)))
+        assertTrue(LifetimeCancelPrompt.warnBeforeLifetime(subscriber))
+        assertFalse("an ending subscription needs no cancelling",LifetimeCancelPrompt.warnBeforeLifetime(active(sub,renewing=false)))
+        assertFalse(LifetimeCancelPrompt.warnBeforeLifetime(BillingState(AccessState.free)))
+    }
+
+    @Test fun lifetimeOwnerIsOfferedNoSubscription() {
+        val products=listOf(product(sub,StorePlan.yearly),product(sub,StorePlan.weekly),product(lifetime,StorePlan.lifetime))
+        val owner=active(lifetime,alsoRenewing=true).copy(products=products)
+        assertTrue(LifetimeCancelPrompt.ownsLifetime(owner))
+        assertEquals(listOf(StorePlan.lifetime),LifetimeCancelPrompt.offerable(owner).map {it.plan})
+        assertFalse("a Lifetime owner is not warned before buying",LifetimeCancelPrompt.warnBeforeLifetime(owner))
+        val subscriber=active(sub,renewing=true).copy(products=products)
+        assertEquals(3,LifetimeCancelPrompt.offerable(subscriber).size)
+    }
 }

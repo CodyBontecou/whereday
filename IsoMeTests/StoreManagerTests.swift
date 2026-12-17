@@ -126,11 +126,12 @@ final class StoreManagerTests: XCTestCase {
     }
 
     func testSubscriberBuyingLifetimeIsPromptedToCancel() {
-        // The paywall asks before buying Lifetime only while the active subscription still renews.
         let yearly = IsoMePurchaseOption.individualYearly.productID
-        let life = IsoMePurchaseOption.individual.productID
-        XCTAssertTrue(StoreManager.isLifetimeWithRenewingSubscription(active: [yearly, life], renewing: [yearly]))
-        XCTAssertFalse(StoreManager.isLifetimeWithRenewingSubscription(active: [yearly, life], renewing: []))
+        let life = IsoMePurchaseOption.individual
+        XCTAssertTrue(StoreManager.shouldWarnBeforeBuying(life, unlockedProductID: yearly, willAutoRenew: true))
+        XCTAssertFalse(StoreManager.shouldWarnBeforeBuying(life, unlockedProductID: yearly, willAutoRenew: false), "ending subscription")
+        XCTAssertFalse(StoreManager.shouldWarnBeforeBuying(life, unlockedProductID: nil, willAutoRenew: nil))
+        XCTAssertFalse(StoreManager.shouldWarnBeforeBuying(.individualYearly, unlockedProductID: yearly, willAutoRenew: true), "subscriptions aren't warned")
     }
 
     func testLaunchNoticeAppearsOnce() {

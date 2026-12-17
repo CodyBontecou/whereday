@@ -1,12 +1,11 @@
-# iOS: a yearly subscriber who buys Lifetime is told the subscription needs cancelling first, then (after the purchase)
-# lands on Apple's cancel page (#387).
-# Prerequisites: Whereday debug build on an iOS pool simulator (iPhone 18 Pro, portrait, English) pointed at the local
-# StoreKit catalog (`scripts/qa-storekit-session.sh <udid>`, launch with --use-storekit), onboarded, with a Yearly
-# subscription bought in the StoreKit session (renewing) and Settings > Plan open on the paywall (managing layout is
-# skipped by buying through a context that lists plans).
-# Side effects: a StoreKit test purchase in the simulator session only.
-# Authoring note: written on 2026-12-16 without a device in the authoring sandbox; not yet replayed with `argent e2e run`.
-# Coordinate exceptions: none; every step uses visible text.
+# iOS: a Lifetime owner whose subscription still renews gets a one-time launch notice with a "Cancel subscription"
+# button (#387). A real StoreKit purchase can't be driven reliably, so the Debug-only launch argument
+# --seed-lifetime-renewing puts StoreManager in that state (Lifetime owned, subscription renewing). The pre-purchase
+# warning and the post-purchase manage sheet are covered by IsoMeTests/StoreManagerTests and PaywallView's wiring.
+# Prerequisites: Debug build on an iOS pool simulator (iPhone 18 Pro, portrait, English), already onboarded
+# (-hasCompletedOnboarding YES is passed), with the notice not yet shown: reset first with
+# `devicepool reset <udid> --bundle com.bontecou.isome` (the "shown" flag is the lifetimeSubscriptionNoticeShown default).
+# Side effects: sets lifetimeSubscriptionNoticeShown in the simulator only.
 version: 1
 requires:
   platform: ios
@@ -16,14 +15,34 @@ steps:
       ios:
         app: com.bontecou.isome
         args:
-          - --use-storekit
+          - --seed-lifetime-renewing
+          - -hasCompletedOnboarding
+          - "YES"
+          - -Notelet.LatestSeenAppVersion
+          - "2.0"
           - -AppleLanguages
           - (en)
           - -AppleLocale
           - en_US
-  - await: { visible: { text: Buy Lifetime }, timeout: 20000 }
-  - tap: { text: Buy Lifetime }
-  - await: { visible: { text: Cancel your subscription too }, timeout: 10000 }
+  - await: { visible: { text: You still have a subscription }, timeout: 20000 }
+  - assert: { visible: { text: Cancel subscription } }
   - assert: { visible: { text: Not now } }
   - tap: { text: Not now }
-  - await: { hidden: { text: Cancel your subscription too } }
+  - await: { hidden: { text: You still have a subscription } }
+  - echo: Relaunch; the notice must not come back (one-time).
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --seed-lifetime-renewing
+          - -hasCompletedOnboarding
+          - "YES"
+          - -Notelet.LatestSeenAppVersion
+          - "2.0"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - await: { idle: true }
+  - assert: { hidden: { text: You still have a subscription } }

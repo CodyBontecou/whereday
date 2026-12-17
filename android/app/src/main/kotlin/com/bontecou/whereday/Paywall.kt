@@ -86,8 +86,13 @@ internal fun defaultPlan(available:List<StorePlan>,chosen:StorePlan?):StorePlan?
     }
 }
 
-@Composable internal fun Paywall(purchase:BillingState,checkout:Boolean,buy:(StorePlan)->Unit,restore:()->Unit,dismiss:()->Unit,
+/** Play's subscription page for this app (`PurchaseController.manageUri()`), provided by the app root. */
+internal val LocalManageSubscriptionUri=staticCompositionLocalOf<String?> {null}
+
+@Composable internal fun Paywall(rawPurchase:BillingState,checkout:Boolean,buy:(StorePlan)->Unit,restore:()->Unit,dismiss:()->Unit,
     modifier:Modifier=Modifier,entry:PaywallEntry=PaywallEntry.tracking,reviews:List<PaywallReview> = paywallReviews,initialPage:Int=0) {
+    // Lifetime owners are never offered a subscription.
+    val purchase=rawPurchase.copy(products=LifetimeCancelPrompt.offerable(rawPurchase))
     val active=purchase.access==AccessState.active
     LaunchedEffect(active) {if(active) dismiss()}
     val dismissible=entry!=PaywallEntry.gate
@@ -348,6 +353,16 @@ private val includedRows=listOf(R.string.paywall_included_recording,R.string.pay
     var linkError by remember {mutableStateOf(false)}
     fun open(link:SupportLink) {try {uriHandler.openUri(link.uri);linkError=false} catch(_:Exception) {linkError=true}}
     val product=selected?.let {purchase.product(it)}
+    val manageUri=LocalManageSubscriptionUri.current
+    var confirmLifetime by remember {mutableStateOf(false)}
+    // Buying Lifetime doesn't cancel a renewing subscription: say so first, and offer Play's subscription page.
+    if(confirmLifetime) androidx.compose.material3.AlertDialog(onDismissRequest={confirmLifetime=false},
+        text={Text(stringResource(R.string.subscription_lifetime_also_renewing))},
+        confirmButton={androidx.compose.material3.TextButton({confirmLifetime=false;buy(StorePlan.lifetime)},Modifier.testTag("paywall-lifetime-confirm")) {Text(stringResource(R.string.paywall_cta_lifetime))}},
+        dismissButton={Row {
+            if(manageUri!=null) androidx.compose.material3.TextButton({confirmLifetime=false;runCatching {uriHandler.openUri(manageUri)}},Modifier.testTag("paywall-lifetime-manage")) {Text(stringResource(R.string.subscription_manage_play))}
+            androidx.compose.material3.TextButton({confirmLifetime=false},Modifier.testTag("paywall-lifetime-cancel")) {Text(stringResource(R.string.onboarding_not_now))}
+        }},modifier=Modifier.testTag("paywall-lifetime-warning"))
     Column(Modifier.fillMaxWidth().background(wd.surface).navigationBarsPadding().padding(start=16.dp,end=16.dp,top=12.dp,bottom=8.dp),
         horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(10.dp)) {
         Row(Modifier.testTag("paywall-dots"),verticalAlignment=Alignment.CenterVertically) {
@@ -377,7 +392,8 @@ private val includedRows=listOf(R.string.paywall_included_recording,R.string.pay
                 product.freeTrialDays>0->stringResource(R.string.paywall_cta_trial,product.freeTrialDays)
                 product.isSubscription->stringResource(R.string.paywall_cta_subscribe)
                 else->stringResource(R.string.paywall_cta_lifetime)
-            },{buy(product.plan)},Modifier.heightIn(min=56.dp).testTag("paywall-buy"),emphasis=WdEmphasis.primary,busy=busy)
+            },{if(product.plan==StorePlan.lifetime && LifetimeCancelPrompt.warnBeforeLifetime(purchase)) confirmLifetime=true else buy(product.plan)},
+                Modifier.heightIn(min=56.dp).testTag("paywall-buy"),emphasis=WdEmphasis.primary,busy=busy)
             purchase.access==AccessState.checking->WdButton(stringResource(R.string.export_access_checking),{},Modifier.heightIn(min=56.dp).testTag("paywall-buy"),
                 emphasis=WdEmphasis.primary,enabled=false,busy=true)
             else->WdButton(stringResource(R.string.paywall_buy_unavailable),{},Modifier.heightIn(min=56.dp).testTag("paywall-buy"),emphasis=WdEmphasis.primary,

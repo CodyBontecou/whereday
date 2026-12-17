@@ -148,6 +148,14 @@ final class StoreManager: ObservableObject {
     }
     /// A subscription (not Lifetime) grants access and will renew: buying Lifetime now would not stop the charges.
     var subscriptionWillRenew: Bool { activePurchaseOption?.isSubscription == true && willAutoRenew == true }
+    /// The paywall asks before a Lifetime purchase while a subscription still renews.
+    func shouldWarnBeforeBuying(_ option: IsoMePurchaseOption) -> Bool {
+        Self.shouldWarnBeforeBuying(option, unlockedProductID: unlockedProductID, willAutoRenew: willAutoRenew)
+    }
+    nonisolated static func shouldWarnBeforeBuying(_ option: IsoMePurchaseOption, unlockedProductID: String?, willAutoRenew: Bool?) -> Bool {
+        let owned = IsoMePurchaseOption.allCases.first { $0.productID == unlockedProductID }
+        return !option.isSubscription && owned?.isSubscription == true && willAutoRenew == true
+    }
     var isIndividualUnlocked: Bool { activePurchaseOption?.isFamilyPlan == false }
     var isFamilyUnlocked: Bool { activePurchaseOption?.isFamilyPlan == true }
     var canBuyFamilyUpgrade: Bool { Self.canBuyFamilyUpgrade(unlockedProductID: unlockedProductID) }
@@ -176,7 +184,11 @@ final class StoreManager: ObservableObject {
         hasPurchasedBefore = defaults.bool(forKey: "tracking.hasPurchased.v1")
         #if DEBUG
         if !forceStoreKit && !ProcessInfo.processInfo.arguments.contains("--use-storekit") {
-            if !ProcessInfo.processInfo.arguments.contains("--review-hard-paywall") {
+            if ProcessInfo.processInfo.arguments.contains("--seed-lifetime-renewing") {
+                // Lifetime owned while a subscription still renews: exercises the launch notice without a purchase.
+                applyEntitlement(productID: Self.individualProductID)
+                lifetimeWithRenewingSubscription = true
+            } else if !ProcessInfo.processInfo.arguments.contains("--review-hard-paywall") {
                 let id = ProcessInfo.processInfo.arguments.contains("--review-upgrade-paywall")
                     ? Self.individualProductID : Self.familyProductID
                 applyEntitlement(productID: id)
