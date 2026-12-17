@@ -1,0 +1,20 @@
+# Android: an active yearly subscriber on Settings > Subscription gets "Switch to Lifetime"; tapping it grants Lifetime and
+# then runs the cancel step (Play's subscription page via PurchaseController.manageUri()). Auto-renew off: the plan reads Ends, not Renews.
+# Real Play billing can't run here, so this drives the mapQa-only SwitchLifetimeDemoActivity: the real SubscriptionScreen on a
+# synthetic in-memory subscriber fixture. The Lifetime checkout and the cancel step are stand-ins (qa-lifetime-granted,
+# qa-cancel-step). The trial variant is covered by unit tests (no trial fixture exists). No script: steps.
+# Prerequisites: disposable QA package com.bontecou.whereday.mapqa (never com.bontecou.whereday), English API 33+ emulator.
+# Side effects: none (no purchase, no Play write).
+version: 1
+requires:
+  platform: android
+steps:
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+      activity: com.bontecou.whereday.SwitchLifetimeEndingDemoActivity
+  - await: { visible: { id: subscription-screen }, timeout: 10000 }
+  - await: { visible: { id: subscription-switch-lifetime }, timeout: 10000 }
+  - assert: { visible: { text: Ends with this period } }
+  - tap: { id: subscription-switch-lifetime }
+  - await: { visible: { id: qa-lifetime-granted }, timeout: 5000 }

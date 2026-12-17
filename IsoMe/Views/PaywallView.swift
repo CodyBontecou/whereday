@@ -16,6 +16,8 @@ struct PaywallView: View {
     @State private var family = false
     @State private var selectedOption: IsoMePurchaseOption = .individualYearly
     @State private var showSubscriptionManagement = false
+    @State private var confirmLifetimeOption: IsoMePurchaseOption?
+    @State private var dismissAfterManagement = false
     @State private var page: PaywallPage = .promise
     @Environment(\.modelContext) private var modelContext
     /// Ink index per day for the promise page's grid: recorded days when there are any, else nil.
@@ -28,7 +30,8 @@ struct PaywallView: View {
     }
     /// Only plans the App Store actually returned are offered.
     private var offeredOptions: [IsoMePurchaseOption] {
-        options.filter { storeManager.product(for: $0) != nil }
+        StoreManager.offerableOptions(options, unlockedProductID: storeManager.unlockedProductID)
+            .filter { storeManager.product(for: $0) != nil }
     }
     private var yearlyOption: IsoMePurchaseOption { family ? .familyYearly : .individualYearly }
     /// The free-week page only appears while the yearly plan really offers a trial.
@@ -51,6 +54,19 @@ struct PaywallView: View {
         .foregroundStyle(TE.textPrimary)
         .tint(TE.textPrimary)
         .manageSubscriptionsSheet(isPresented: $showSubscriptionManagement)
+        .onChange(of: showSubscriptionManagement) { _, showing in
+            if !showing && dismissAfterManagement { dismissAfterManagement = false; dismiss() }
+        }
+        .alert("Cancel your subscription too", isPresented: Binding(
+            get: { confirmLifetimeOption != nil }, set: { if !$0 { confirmLifetimeOption = nil } })) {
+            Button("Buy Lifetime") {
+                if let option = confirmLifetimeOption { buy(option) }
+                confirmLifetimeOption = nil
+            }
+            Button("Not now", role: .cancel) {}
+        } message: {
+            Text("Buying Lifetime does not cancel your subscription. After you buy, we'll take you to Apple's page to cancel it so you aren't charged twice.")
+        }
         .interactiveDismissDisabled(isRequired)
         .onChange(of: family) { _, value in
             switch selectedOption {
@@ -412,7 +428,8 @@ struct PaywallView: View {
             Text(verbatim: storeManager.activePurchaseOption?.title ?? String(localized: "Active purchase"))
                 .font(TE.editorial(.title3))
             if let expiration = storeManager.trackingExpiration, storeManager.activePurchaseOption?.isSubscription == true {
-                Text("Current period ends \(expiration.formatted(date: .abbreviated, time: .omitted)).")
+                let date = expiration.formatted(date: .abbreviated, time: .omitted)
+                Text(verbatim: StoreManager.subscriptionDateLabel(date, willAutoRenew: storeManager.willAutoRenew))
                     .font(.footnote)
                     .foregroundStyle(TE.textMuted)
             }
@@ -457,7 +474,12 @@ struct PaywallView: View {
                 purchaseButton(selectedOption)
             } else if storeManager.canBuyFamilyUpgrade {
                 purchaseButton(.familyUpgrade)
-            } else if storeManager.activePurchaseOption?.isSubscription == true {
+            } else if let active = storeManager.activePurchaseOption, active.isSubscription {
+                purchaseButton(Self.lifetimeSwitchOption(for: active), switchingFromSubscription: true)
+                Text("One-time purchase. Then cancel your subscription so you aren't billed again.")
+                    .font(.caption)
+                    .foregroundStyle(TE.textMuted)
+                    .multilineTextAlignment(.center)
                 Button("Manage subscription") { showSubscriptionManagement = true }
                     .buttonStyle(BackPagePillButtonStyle(kind: .filled, font: .body.weight(.semibold), minHeight: 56))
             }
@@ -468,20 +490,24 @@ struct PaywallView: View {
         .padding(.bottom, 8)
     }
 
-    private func purchaseButton(_ option: IsoMePurchaseOption) -> some View {
+    /// The Lifetime plan matching a subscriber's plan: Family Lifetime for Family plans.
+    static func lifetimeSwitchOption(for active: IsoMePurchaseOption) -> IsoMePurchaseOption {
+        active.isFamilyPlan ? .family : .individual
+    }
+
+    private func purchaseButton(_ option: IsoMePurchaseOption, switchingFromSubscription: Bool = false) -> some View {
         Button {
-            Task {
-                let result = await storeManager.purchase(option)
-                guard result == .succeeded else { return }
-                if !isRequired { dismiss() }
-                // `purchase` returns after the trial-reminder permission prompt is answered; the review
-                // request waits for this sheet (or the launch paywall) to close and is skipped otherwise.
-                AppReviewPromptCoordinator.shared.recordSuccess(.purchase)
+            if !option.isSubscription && storeManager.subscriptionWillRenew {
+                confirmLifetimeOption = option
+            } else {
+                buy(option)
             }
         } label: {
             HStack(spacing: 10) {
                 if storeManager.purchasingOption == option { ProgressView().tint(TE.surface) }
-                Text(PaywallCopy.purchaseButtonTitle(for: option, hasTrial: storeManager.trialEligibleProductIDs.contains(option.productID)))
+                Text(switchingFromSubscription
+                     ? String(localized: "Switch to Lifetime")
+                     : PaywallCopy.purchaseButtonTitle(for: option, hasTrial: storeManager.trialEligibleProductIDs.contains(option.productID)))
             }
         }
         .buttonStyle(BackPagePillButtonStyle(kind: .filled, font: .body.weight(.semibold), minHeight: 56))
@@ -489,10 +515,33 @@ struct PaywallView: View {
         .disabled(storeManager.product(for: option) == nil || storeManager.isLoading)
     }
 
+    private func buy(_ option: IsoMePurchaseOption) {
+        Task {
+            let result = await storeManager.purchase(option)
+            guard result == .succeeded else { return }
+            finishAcquiring()
+            // `purchase` returns after the trial-reminder permission prompt is answered; the review
+            // request waits for this sheet (or the launch paywall) to close and is skipped otherwise.
+            AppReviewPromptCoordinator.shared.recordSuccess(.purchase)
+        }
+    }
+
+    /// Lifetime with a subscription still renewing opens Apple's cancel page before the paywall closes.
+    /// The required launch paywall closes by itself once access exists; ContentView's notice covers that path.
+    private func finishAcquiring() {
+        guard !isRequired else { return }
+        if storeManager.lifetimeWithRenewingSubscription {
+            dismissAfterManagement = true
+            showSubscriptionManagement = true
+        } else {
+            dismiss()
+        }
+    }
+
     private func restore() {
         Task {
             let result = await storeManager.restorePurchases()
-            if result == .restored && !isRequired { dismiss() }
+            if result == .restored { finishAcquiring() }
         }
     }
 }
@@ -669,7 +718,7 @@ struct PaywallNotes: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Your existing records remain available to view and export if your subscription ends.")
-            Text("Deleting the app or buying Lifetime does not cancel an existing subscription. Manage it in Apple Account settings.")
+            Text("Deleting the app does not cancel a subscription. If you buy Lifetime while subscribed, we'll take you to Apple's page to cancel it.")
         }
         .font(.caption)
         .foregroundStyle(TE.textMuted)
