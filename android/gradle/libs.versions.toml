@@ -1,11 +1,11 @@
 [versions]
 agp = "8.9.1"
 ndk = "27.0.12077973"
-kotlin = "2.1.20"
-ksp = "2.1.20-2.0.1"
+kotlin = "2.5.0"
+ksp = "2.3.15"
 compose = "2025.06.01"
-room = "2.8.4"
-coroutines = "1.10.2"
+room = "2.8.5"
+coroutines = "1.11.0"
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
@@ -14,7 +14,7 @@ kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
-test-retry = { id = "org.gradle.test-retry", version = "1.6.2" }
+test-retry = { id = "org.gradle.test-retry", version = "1.6.6" }
 
 [libraries]
 kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
@@ -34,13 +34,13 @@ room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
 datastore = { module = "androidx.datastore:datastore-preferences", version = "1.3.0" }
 coroutines = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
 coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "coroutines" }
-location = { module = "com.google.android.gms:play-services-location", version = "21.0.1" }
+location = { module = "com.google.android.gms:play-services-location", version = "21.4.0" }
 core = { module = "androidx.core:core-ktx", version = "1.16.0" }
-work = { module = "androidx.work:work-runtime-ktx", version = "2.10.0" }
-documentfile = { module = "androidx.documentfile:documentfile", version = "1.0.1" }
+work = { module = "androidx.work:work-runtime-ktx", version = "2.12.0" }
+documentfile = { module = "androidx.documentfile:documentfile", version = "1.1.0" }
 junit = { module = "junit:junit", version = "4.13.2" }
-gson = { module = "com.google.code.gson:gson", version = "2.13.2" }
-maplibre = { module = "org.maplibre.gl:android-sdk", version = "13.4.1" }
+gson = { module = "com.google.code.gson:gson", version = "2.15.0" }
+maplibre = { module = "org.maplibre.gl:android-sdk", version = "13.8.0" }
 
 window-manager = { module = "androidx.window:window", version = "1.5.1" }
 window-testing = { module = "androidx.window:window-testing", version = "1.5.1" }
