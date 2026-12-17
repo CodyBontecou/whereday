@@ -28,6 +28,23 @@ to the IsoMe target's resources; English is the fallback.
 ### Changed
 - The photos step in onboarding now explains more clearly that your geotagged photos show up as pins on your map and in outings, and never leave your library.
 
+## [2.0.4] - 2026-12-10
+
+### Added
+- Change the transport mode of any outing, including a new Other option, from its details or by long-pressing it in your day timeline.
+- Set a default transport mode in Settings so new outings start with the mode you use most.
+- Manage your subscription right in the app, with a renewal status you can trust even when you're offline.
+- Settings now has a Photos section where you can choose whether photos show on the map.
+
+### Changed
+- What's New is now a simple changelog listing what was added, changed and fixed in each version, with optional videos, and you can open it anytime from Settings.
+- Lifetime prices are updated to $49.99 for Lifetime and $99.99 for Family Lifetime.
+
+### Fixed
+- Drives are no longer mislabeled as walks or bike rides when you stay parked after arriving or walk before driving.
+- New users now get their geotagged photos from the past 12 weeks, matching the activity heatmap shown during setup.
+- On Android, Google Play purchases are now confirmed properly, so they are no longer refunded automatically.
+
 ## [2.0.3] - 2026-11-21
 
 ### Added
