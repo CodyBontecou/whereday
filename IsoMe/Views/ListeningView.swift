@@ -256,6 +256,16 @@ struct ListeningView: View {
             }
             BackPageDivider()
             BackPageToggleRow(
+                title: "Save battery when still",
+                subtitle: "Rests the GPS after 5 min in one place; moving wakes it again",
+                isOn: Binding(
+                    get: { locationManager.saveBatteryWhenStill },
+                    set: { locationManager.setSaveBatteryWhenStill($0) }
+                )
+            )
+            .accessibilityIdentifier("listening-adaptive-tracking")
+            BackPageDivider()
+            BackPageToggleRow(
                 title: "Live Activity",
                 subtitle: "Tracking progress on the Lock Screen and Dynamic Island",
                 isOn: Binding(

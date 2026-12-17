@@ -255,3 +255,61 @@ extension RecordingSession {
         )
     }
 }
+
+// MARK: - Save battery when still
+
+/// Opt-in setting: once the phone has stayed put for a while, rest the continuous GPS
+/// and rely on visit monitoring, significant-change monitoring and a geofence to wake it.
+enum StationaryPolicy {
+    static let defaultsKey = "saveBatteryWhenStill"
+    static let defaultEnabled = false
+    /// How long the phone must stay within `restRadius` before the GPS rests.
+    static let dwell: TimeInterval = 5 * 60
+    static let restRadius: CLLocationDistance = 50
+    /// Leaving this circle (Always access) wakes the app and resumes normal tracking.
+    static let geofenceRadius: CLLocationDistance = 100
+    static let geofenceIdentifier = "whereday.stationary"
+    /// Fixes less accurate than this say nothing about whether the phone moved.
+    static let maxUsableAccuracy: CLLocationAccuracy = 100
+}
+
+/// Decides from delivered fixes whether the phone is resting or has moved again.
+struct StationaryDetector: Equatable {
+    enum Change: Equatable { case none, didRest, didMove }
+
+    private(set) var anchor: CLLocation?
+    private var anchoredSince: Date?
+    private(set) var isResting = false
+
+    init() {}
+
+    /// Restores a resting anchor saved before the app was relaunched.
+    init(restingAt anchor: CLLocation) {
+        self.anchor = anchor
+        self.anchoredSince = anchor.timestamp
+        self.isResting = true
+    }
+
+    mutating func reset() { self = StationaryDetector() }
+
+    mutating func process(_ locations: [CLLocation]) -> Change {
+        var change = Change.none
+        for fix in locations.sorted(by: { $0.timestamp < $1.timestamp }) {
+            guard fix.horizontalAccuracy >= 0, fix.horizontalAccuracy <= StationaryPolicy.maxUsableAccuracy else { continue }
+            guard let current = anchor, let since = anchoredSince else {
+                anchor = fix
+                anchoredSince = fix.timestamp
+                continue
+            }
+            if fix.distance(from: current) > StationaryPolicy.restRadius {
+                anchor = fix
+                anchoredSince = fix.timestamp
+                if isResting { isResting = false; change = .didMove }
+            } else if !isResting, fix.timestamp.timeIntervalSince(since) >= StationaryPolicy.dwell {
+                isResting = true
+                change = .didRest
+            }
+        }
+        return change
+    }
+}
