@@ -50,6 +50,27 @@ steps:
       selector:
         text: Switch to Lifetime
       timeoutMs: 20000
-  - assert: { visible: { text: Manage subscription } }
-  - assert: { visible: { text: "Ends" } }
-  - assert: { hidden: { text: Start free trial } }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Manage subscription
+      timeoutMs: 5000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Ends
+      timeoutMs: 5000
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        text: Start free trial
+      timeoutMs: 5000
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        text: Renews
+      timeoutMs: 5000
