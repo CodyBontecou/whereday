@@ -767,7 +767,7 @@ struct OnboardingView: View {
             )) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Match photos to places").font(.body.weight(.semibold))
-                    Text("Asks for Photos access. You can turn it off later.")
+                    Text("Asks for Photos access. Later, the Timeline can suggest visits from these photos for you to confirm. You can turn it off any time.")
                         .font(.footnote)
                         .foregroundStyle(TE.textMuted)
                 }

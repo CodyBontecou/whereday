@@ -34,6 +34,8 @@ struct OutingsView: View {
     @State private var latestActivityDate: Date?
     @State private var hasAutoSelectedInitialTimelineDate = false
     @State private var showingDayPicker = false
+    @State private var showingPhotoSuggestions = false
+    @Environment(\.modelContext) private var modelContext
 
     @AppStorage(RecordingSessionInferenceConfiguration.includesInferredSessionsKey)
     private var includesInferredSessions = RecordingSessionInferenceConfiguration.defaultIncludesInferredSessions
@@ -203,6 +205,12 @@ struct OutingsView: View {
             .sheet(isPresented: $showingDayPicker) {
                 dayPickerSheet
             }
+            .sheet(isPresented: $showingPhotoSuggestions, onDismiss: { refreshTimelineData() }) {
+                PhotoVisitSuggestionsView()
+            }
+            .onReceive(NotificationCenter.default.publisher(for: .manualVisitsChanged)) { _ in
+                refreshTimelineData()
+            }
             .task(id: timelineQueryKey) {
                 refreshTimelineData()
                 selectInitialTimelineDateIfNeeded()
@@ -229,6 +237,18 @@ struct OutingsView: View {
                     .accessibilityLabel(selectedDaySubtitle)
             }
             Spacer(minLength: 12)
+            Button {
+                showingPhotoSuggestions = true
+            } label: {
+                Image(systemName: "photo.on.rectangle.angled")
+                    .font(.system(size: 18, weight: .light))
+                    .frame(width: 44, height: 44)
+                    .background(Circle().fill(TE.card))
+                    .overlay(Circle().strokeBorder(TE.border, lineWidth: 1))
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Suggested from photos")
+            .accessibilityIdentifier("timeline-photo-suggestions")
             Button {
                 showingDayPicker = true
             } label: {
