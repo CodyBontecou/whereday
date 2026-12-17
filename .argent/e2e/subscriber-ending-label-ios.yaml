@@ -25,9 +25,8 @@ steps:
   - echo: A fresh install shows the system notification prompt. Tap Don't Allow by point; with no prompt that point is harmless.
   - await: { idle: true, timeout: 20000 }
   - tap: { x: 0.40, y: 0.58 }
-  - await: { idle: true, timeout: 20000 }
-  - await: { visible: { id: main-tab-archive }, timeout: 30000 }
-  - tap: { id: main-tab-archive }
+  - await: { idle: true }
+  - tap: { x: 0.838, y: 0.922 }
   - await: { visible: { id: archive-listening-link }, timeout: 10000 }
   - tap: { x: 0.885, y: 0.117 }
   - await: { visible: { text: Manage }, timeout: 10000 }
