@@ -194,6 +194,8 @@ Check your tracking access and try Export Preview. Export access follows the new
 
 Reviewed October 30, 2026; earlier app and viewer checks retain their own dates above. Steps reflect Whereday’s recording and export controls; labels can vary by app version. For setup, read [the private journal guide](https://whereday.com/blog/private-location-journal-iphone/); for existing Apple or Google records, see [how to view iPhone location history](https://whereday.com/blog/view-location-history-iphone/).
 
+Exporting history you did not record with Whereday? See [export iPhone location history to GPX or CSV](https://whereday.com/blog/export-iphone-location-history/).
+
 ## Inspect a GPX before importing it
 
 Use the [free local GPX viewer](https://whereday.com/tools/gpx-viewer/) to check the points, separate segments and available times in a file you already have. Follow the [five-point tutorial](https://whereday.com/blog/check-gpx-file/) for expected results and CSV limits.
