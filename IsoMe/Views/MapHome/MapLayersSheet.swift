@@ -21,6 +21,7 @@ struct MapLayersSheet: View {
 
     @AppStorage(MapLayerPreferences.visitsKey) private var visits = true
     @AppStorage(MapLayerPreferences.travelPathKey) private var travelPath = true
+    @AppStorage(MapLayerPreferences.fullRoutesKey) private var fullRoutes = false
     @AppStorage(MapLayerPreferences.snapToRoadsKey) private var snapToRoads = true
     @AppStorage(MapLayerPreferences.straightGapsKey) private var straightGaps = false
     @AppStorage(MapLayerPreferences.pointMarkersKey) private var gpsPoints = false
@@ -60,6 +61,7 @@ struct MapLayersSheet: View {
                         help: .travelPath, isOn: $travelPath, subHelps: [.roadMatchedPath, .straightLinePathGaps])
                     if travelPath {
                         subRow {
+                            subChip("Full routes", isOn: $fullRoutes, help: .fullRoutes)
                             subChip("Match roads", isOn: $snapToRoads, help: .roadMatchedPath)
                             subChip("Show straight gaps", isOn: $straightGaps, help: .straightLinePathGaps)
                         }
