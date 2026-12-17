@@ -24,11 +24,17 @@ final class SwitchToLifetimeStoreKitTests: XCTestCase {
         session = nil
     }
 
-    private func makeStore() async throws -> StoreManager {
+    /// StoreKit's test session applies purchases and renewals asynchronously, and under a loaded full-suite run the first read
+    /// can be stale, so re-read the entitlement (a few times, briefly) until `until` holds.
+    private func makeStore(until ready: (StoreManager) -> Bool = { _ in true }) async throws -> StoreManager {
         let defaults = try XCTUnwrap(UserDefaults(suiteName: "SwitchToLifetimeStoreKitTests.\(UUID().uuidString)"))
         let store = StoreManager(defaults: defaults, forceStoreKit: true)
-        await store.checkEntitlement()
         await store.loadProducts()
+        for _ in 0..<20 {
+            await store.checkEntitlement()
+            if ready(store) { break }
+            try await Task.sleep(nanoseconds: 250_000_000)
+        }
         return store
     }
 
@@ -36,7 +42,7 @@ final class SwitchToLifetimeStoreKitTests: XCTestCase {
                               file: StaticString = #filePath, line: UInt = #line) async throws {
         try await session.buyProduct(identifier: plan.productID)
         if paid { try session.forceRenewalOfSubscription(productIdentifier: plan.productID) }
-        let store = try await makeStore()
+        let store = try await makeStore(until: { $0.activePurchaseOption == plan && $0.subscriptionWillRenew })
         XCTAssertEqual(store.activePurchaseOption, plan, file: file, line: line)
         XCTAssertTrue(store.subscriptionWillRenew, "an active renewing subscription", file: file, line: line)
 
@@ -79,7 +85,7 @@ final class SwitchToLifetimeStoreKitTests: XCTestCase {
         let transactions = session.allTransactions()
         let transaction = try XCTUnwrap(transactions.first)
         try session.disableAutoRenewForTransaction(identifier: UInt(transaction.identifier))
-        let store = try await makeStore()
+        let store = try await makeStore(until: { $0.willAutoRenew == false })
         XCTAssertEqual(store.willAutoRenew, false)
         XCTAssertFalse(store.subscriptionWillRenew)
         XCTAssertNotNil(store.trackingExpiration)
