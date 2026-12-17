@@ -4,12 +4,33 @@
 # after the app is terminated and launched again; the test switches it back off at the end.
 #
 # Prerequisites: an iOS pool simulator (portrait, English) with a Debug install of Whereday.
+# A fresh install asks for notification permission at launch; the test answers it with a tap.
+# Coordinate exception: tapping archive-listening-link by id fails in Argent's iOS tree even while
+# the element is visible, so that tap uses its point (0.5, 0.63), followed by a header check. The toggle taps likewise
+# use its point (0.5, 0.704) after scrolling to a fixed reference; each is followed by a value check on the id.
 # Side effects (synthetic data only): --seed-screenshot-data replaces app data with synthetic
 # screenshot days and marks onboarding complete; the setting ends off.
 version: 1
 requires:
   platform: ios
 steps:
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --seed-screenshot-data
+          - -recapReminder.frequency
+          - "off"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - echo: A fresh install shows the system notification prompt over the map tab. Tap Don't Allow by point
+      (0.316, 0.593); with no prompt that point is harmless.
+  - await: { idle: true, timeout: 20000 }
+  - tap: { x: 0.316, y: 0.593 }
+  - await: { idle: true }
   - launch:
       native: com.bontecou.isome
       ios:
@@ -27,31 +48,38 @@ steps:
     args:
       condition: visible
       selector:
-        identifier: gearshape
+        identifier: archive-listening-link
       timeoutMs: 20000
-  - tap:
-      id: gearshape
-  - tool: await-ui-element
-    args:
-      condition: visible
-      selector:
-        text: How Whereday listens
-      timeoutMs: 10000
-  - tap:
-      text: How Whereday listens
+  - await: { idle: true }
+  - tap: { x: 0.5, y: 0.63 }
   - tool: await-ui-element
     args:
       condition: visible
       selector:
         text: RECORDING · WHAT STAYS ON THIS IPHONE
       timeoutMs: 10000
+  - echo: Scroll to the very bottom (a fixed reference), then back up twice so the toggle sits at a known point.
   - tool: gesture-swipe
-    args:
-      fromX: 0.5
-      fromY: 0.78
-      toX: 0.5
-      toY: 0.3
-      momentum: false
+    args: { fromX: 0.5, fromY: 0.85, toX: 0.5, toY: 0.1, momentum: false }
+  - await: { idle: true }
+  - tool: gesture-swipe
+    args: { fromX: 0.5, fromY: 0.85, toX: 0.5, toY: 0.1, momentum: false }
+  - await: { idle: true }
+  - tool: gesture-swipe
+    args: { fromX: 0.5, fromY: 0.85, toX: 0.5, toY: 0.1, momentum: false }
+  - await: { idle: true }
+  - tool: gesture-swipe
+    args: { fromX: 0.5, fromY: 0.85, toX: 0.5, toY: 0.1, momentum: false }
+  - await: { idle: true }
+  - tool: gesture-swipe
+    args: { fromX: 0.5, fromY: 0.85, toX: 0.5, toY: 0.1, momentum: false }
+  - await: { idle: true }
+  - tool: gesture-swipe
+    args: { fromX: 0.5, fromY: 0.2, toX: 0.5, toY: 0.8, momentum: false }
+  - await: { idle: true }
+  - tool: gesture-swipe
+    args: { fromX: 0.5, fromY: 0.2, toX: 0.5, toY: 0.8, momentum: false }
+  - await: { idle: true }
   - tool: await-ui-element
     args:
       condition: text
@@ -60,8 +88,7 @@ steps:
       expectedText: "moving wakes it again 0"
       timeoutMs: 10000
   - echo: Default is off. Switch it on and expect value 1.
-  - tap:
-      id: listening-adaptive-tracking
+  - tap: { x: 0.5, y: 0.704 }
   - tool: await-ui-element
     args:
       condition: text
@@ -90,31 +117,38 @@ steps:
     args:
       condition: visible
       selector:
-        identifier: gearshape
+        identifier: archive-listening-link
       timeoutMs: 20000
-  - tap:
-      id: gearshape
-  - tool: await-ui-element
-    args:
-      condition: visible
-      selector:
-        text: How Whereday listens
-      timeoutMs: 10000
-  - tap:
-      text: How Whereday listens
+  - await: { idle: true }
+  - tap: { x: 0.5, y: 0.63 }
   - tool: await-ui-element
     args:
       condition: visible
       selector:
         text: RECORDING · WHAT STAYS ON THIS IPHONE
       timeoutMs: 10000
+  - echo: Scroll to the very bottom (a fixed reference), then back up twice so the toggle sits at a known point.
   - tool: gesture-swipe
-    args:
-      fromX: 0.5
-      fromY: 0.78
-      toX: 0.5
-      toY: 0.3
-      momentum: false
+    args: { fromX: 0.5, fromY: 0.85, toX: 0.5, toY: 0.1, momentum: false }
+  - await: { idle: true }
+  - tool: gesture-swipe
+    args: { fromX: 0.5, fromY: 0.85, toX: 0.5, toY: 0.1, momentum: false }
+  - await: { idle: true }
+  - tool: gesture-swipe
+    args: { fromX: 0.5, fromY: 0.85, toX: 0.5, toY: 0.1, momentum: false }
+  - await: { idle: true }
+  - tool: gesture-swipe
+    args: { fromX: 0.5, fromY: 0.85, toX: 0.5, toY: 0.1, momentum: false }
+  - await: { idle: true }
+  - tool: gesture-swipe
+    args: { fromX: 0.5, fromY: 0.85, toX: 0.5, toY: 0.1, momentum: false }
+  - await: { idle: true }
+  - tool: gesture-swipe
+    args: { fromX: 0.5, fromY: 0.2, toX: 0.5, toY: 0.8, momentum: false }
+  - await: { idle: true }
+  - tool: gesture-swipe
+    args: { fromX: 0.5, fromY: 0.2, toX: 0.5, toY: 0.8, momentum: false }
+  - await: { idle: true }
   - tool: await-ui-element
     args:
       condition: text
@@ -123,8 +157,7 @@ steps:
       expectedText: "moving wakes it again 1"
       timeoutMs: 10000
   - echo: Clean up, switch it back off.
-  - tap:
-      id: listening-adaptive-tracking
+  - tap: { x: 0.5, y: 0.704 }
   - tool: await-ui-element
     args:
       condition: text
