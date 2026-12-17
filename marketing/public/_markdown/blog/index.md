@@ -243,6 +243,14 @@ Step by step · 3 of 3
 
 Make a restorable copy or turn your visits into a readable note.
 
+Guide
+
+### [Export iPhone location history to GPX or CSV](https://whereday.com/blog/export-iphone-location-history/)
+
+Which sources can be exported, which cannot, and how to get a GPX or CSV file from Google Timeline or from Whereday.
+
+[See what you can export](https://whereday.com/blog/export-iphone-location-history/)
+
 Backup and restore guide
 
 ### [Back up and restore your location history](https://whereday.com/blog/back-up-iphone-location-history/)
@@ -266,6 +274,62 @@ Permanent residence guide
 Which 5-year window applies, what counts as a day, and how many days you can still spend abroad, with an invented example.
 
 [Count your days](https://whereday.com/blog/canada-pr-residency-obligation/)
+
+Guide
+
+### [How long can a US citizen stay in Canada?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-canada/)
+
+Six months per entry, what leaving and returning does, how Canada records exits, and why the 183-day tax rule is a different count.
+
+[Read the guide](https://whereday.com/blog/how-long-can-us-citizen-stay-in-canada/)
+
+Guide
+
+### [How long can a US citizen stay in Mexico?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-mexico/)
+
+Up to 180 days per entry, why the officer’s date and your FMM count, what leaving and returning does, and why tax residence is a different test.
+
+[Read the guide](https://whereday.com/blog/how-long-can-us-citizen-stay-in-mexico/)
+
+Guide
+
+### [How long can a US citizen stay in the UK?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-uk/)
+
+Up to 6 months per visit, what the ETA changes, why repeat visits matter, and why UK tax residence is a different test.
+
+[Read the guide](https://whereday.com/blog/how-long-can-us-citizen-stay-in-uk/)
+
+Guide
+
+### [How long can a US citizen stay in Thailand?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-thailand/)
+
+30 days visa-exempt per entry since 15 September 2026, one 30-day extension, why some sites still say 60, longer-stay visas and the 180-day tax test.
+
+[Read the guide](https://whereday.com/blog/how-long-can-us-citizen-stay-in-thailand/)
+
+Guide
+
+### [How long can a US citizen stay in Japan?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-japan/)
+
+Up to 90 days per visa-free entry, what is officer discretion versus a published rule, extensions, long-stay and digital nomad options, JESTA, and an invented three-trip count.
+
+[Read the guide](https://whereday.com/blog/how-long-can-us-citizen-stay-in-japan/)
+
+Guide
+
+### [How long can a US citizen stay in the Philippines?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-philippines/)
+
+30 days visa-free, how extensions work at the Bureau of Immigration, the ECC after six months, the Balikbayan one-year privilege, and an invented day-by-day count.
+
+[Read the guide](https://whereday.com/blog/how-long-can-us-citizen-stay-in-philippines/)
+
+Guide
+
+### [How long can a US citizen stay in Europe?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-europe/)
+
+Up to 90 days in any 180 across all Schengen countries, why country-hopping does not reset it, a worked example, and what EES and ETIAS change.
+
+[Read the guide](https://whereday.com/blog/how-long-can-us-citizen-stay-in-europe/)
 
 Guide
 

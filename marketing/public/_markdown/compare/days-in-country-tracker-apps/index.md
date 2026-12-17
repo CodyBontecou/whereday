@@ -121,6 +121,7 @@ These tools run in your browser and work with dates from any app, or none.
 - [PR residency obligation calculator](https://whereday.com/tools/pr-residency-obligation-calculator/)
 - [UK ILR absence calculator](https://whereday.com/tools/uk-ilr-absence-calculator/)
 - [NZ citizenship presence calculator](https://whereday.com/tools/nz-citizenship-presence-calculator/)
+- [Australian citizenship calculator](https://whereday.com/tools/australian-citizenship-calculator/)
 
 ## FAQ
 

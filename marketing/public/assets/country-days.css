@@ -32,3 +32,8 @@
   .cdc-tool .cdc-range { display:none; }
 }
 #cdc-window-result { margin-top:16px; }
+.cdc-checks { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:12px; margin:16px 0; }
+.cdc-check { border:1px solid var(--line, #D9D6CC); border-radius:8px; padding:12px 16px; min-width:0; }
+.cdc-check h4 { margin:0 0 6px; }
+.cdc-check p { margin:0 0 6px; }
+.cdc-check ul { margin:0; padding-left:18px; overflow-wrap:anywhere; }

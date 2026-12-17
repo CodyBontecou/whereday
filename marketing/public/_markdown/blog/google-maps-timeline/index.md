@@ -59,7 +59,7 @@ Step-by-step checks: [iPhone](https://whereday.com/blog/google-maps-timeline-iph
 
 ## How do you back up and export what you have?
 
-Encrypted backup. Optional, per device, and meant for changing phones. Google says that as long as backup is on, you can import onto another device even if you lose or damage yours ([source](https://support.google.com/maps/answer/14169818)). Steps: [iPhone](https://whereday.com/blog/google-maps-timeline-iphone/#backup), [Android](https://whereday.com/blog/android-location-history/#on-device-change).
+Encrypted backup. Optional, per device, and meant for changing phones. Google says that as long as backup is on, you can import onto another device even if you lose or damage yours ([source](https://support.google.com/maps/answer/14169818)). Steps: [iPhone](https://whereday.com/blog/google-maps-timeline-iphone/#backup), [Android](https://whereday.com/blog/android-location-history/#on-device-change). Moving to a new iPhone? [Restore the backup](https://whereday.com/blog/import-google-timeline-iphone/#restore) or [import the JSON](https://whereday.com/blog/import-google-timeline-iphone/).
 
 On-device export. Saves a file you control. Keep the original untouched and work on copies. Steps: [Android](https://whereday.com/blog/android-location-history/#export-timeline), [iPhone](https://whereday.com/blog/google-maps-timeline-iphone/#export). To bring a file into Whereday, see [importing a Google Timeline export](https://whereday.com/blog/import-google-timeline-iphone/).
 

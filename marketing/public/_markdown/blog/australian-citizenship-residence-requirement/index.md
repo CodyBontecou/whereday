@@ -18,6 +18,8 @@ That makes three checks, and all three must pass on the day you apply: the 4-yea
 
 This is not legal advice. If your history is complicated, get professional help.
 
+Want to try your own dates? The [Australian citizenship calculator](https://whereday.com/tools/australian-citizenship-calculator/) runs the three checks in your browser and finds the earliest day you could lodge.
+
 In this guide
 - [The rule in one paragraph](https://whereday.com/blog/australian-citizenship-residence-requirement/#the-rule)
 - [The three counts](https://whereday.com/blog/australian-citizenship-residence-requirement/#three-counts)
@@ -56,7 +58,7 @@ The Act asks for presence for the 4 years immediately before you apply, and trea
 
 ## The official Residence Calculator
 
-Home Affairs has a [Residence Calculator](https://immi.homeaffairs.gov.au/help-support/tools/residence-calculator). It asks for the exact dates of your permanent residence and lawful residence, your intended lodgement date, and each trip out of and into Australia in the last 4 years. Its results are a guide only. This page complements it: it helps you build the trip list the calculator needs and check the totals by hand.
+Home Affairs has a [Residence Calculator](https://immi.homeaffairs.gov.au/help-support/tools/residence-calculator). It asks for the exact dates of your permanent residence and lawful residence, your intended lodgement date, and each trip out of and into Australia in the last 4 years. Its results are a guide only. This page complements it: it helps you build the trip list the calculator needs and check the totals by hand. Check your dates with the [Australian citizenship calculator](https://whereday.com/tools/australian-citizenship-calculator/) first, then confirm them in the official calculator.
 
 ## Build your trip list
 
@@ -128,6 +130,10 @@ Whereday records the countries you’re in on your iPhone, so your next count st
 [Download free for iPhone](https://apps.apple.com/app/id6761960794)
 
 ## Read next
+
+- [Check your dates with the calculator](https://whereday.com/tools/australian-citizenship-calculator/)
+
+Three checks, the earliest lodgement day and both travel-day conventions.
 
 - [Applying in Canada instead?](https://whereday.com/blog/canadian-citizenship-physical-presence/)
 

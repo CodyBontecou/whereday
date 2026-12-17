@@ -18,7 +18,7 @@ Google Timeline already keeps history on your device and offers encrypted backup
 
 ## Start with the history you need to keep
 
-- Find or move your existing Google history: keep its archive and check [Timeline export and backup](https://whereday.com/compare/google-maps-timeline/#preserve) first. Whereday 1.8 supports selected Google JSON formats; follow the [import walkthrough](https://whereday.com/blog/import-google-timeline-iphone/).
+- Find or move your existing Google history: keep its archive and check [Timeline export and backup](https://whereday.com/compare/google-maps-timeline/#preserve) first. Whereday 1.8 supports selected Google JSON formats; follow the [import walkthrough](https://whereday.com/blog/import-google-timeline-iphone/), which also covers restoring the backup in Google Maps on a new iPhone.
 - Record future visits and routes without another account: [check Whereday’s recording access](https://whereday.com/compare/google-maps-timeline/#choose), then inspect the saved points before relying on it.
 - Use new records in a map, notes, or your own server: review the [checked export examples](https://whereday.com/compare/google-maps-timeline/#examples) before paying for exports. File compatibility and restoration are separate questions.
 

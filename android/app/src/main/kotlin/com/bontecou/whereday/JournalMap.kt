@@ -52,10 +52,19 @@ import org.json.JSONObject
 
 private data class MapPointSelectionHint(val id:String,val outlier:Boolean)
 
+/** MapLibre sources and layers belong to the main thread. Compose UI tests can run recomposition and effects on a worker
+ *  thread (see the AndroidView update below), so a renderer call from an effect moves to the main thread there. */
+private val mainThread by lazy {android.os.Handler(android.os.Looper.getMainLooper())}
+private fun onMainThread(block:()->Unit) {
+    if(android.os.Looper.myLooper()===android.os.Looper.getMainLooper()) block() else mainThread.post(block)
+}
+
 /** Map renderer owns only presentation. The underlying GPS history stays unchanged. */
 private class JournalMapRenderer {
     /** Counts map view updates so one moved to the main thread is skipped when a newer one already applied. */
     @Volatile var updateGeneration=0
+    /** The same for the marker updates from the composition's SideEffect. */
+    @Volatile var markerGeneration=0
     var map: MapLibreMap? = null
     var disposed=false
     // Map/style readiness can precede native renderer initialization in MapLibre 13.4.1.
@@ -394,7 +403,8 @@ private class JournalMapRenderer {
     SideEffect {
         if(selectedPoint!=null && selectedPoint.id==selectedPointId) selectionHint=MapPointSelectionHint(selectedPoint.id,selectedPoint.outlier)
         else if(selectedPointId==null) selectionHint=null
-        renderer.markerPoints=displayPoints;renderer.selectedPointId=selectedPoint?.id;renderer.update()
+        val generation=++renderer.markerGeneration;val selectedId=selectedPoint?.id
+        onMainThread {if(generation==renderer.markerGeneration) {renderer.markerPoints=displayPoints;renderer.selectedPointId=selectedId;renderer.update()}}
     }
     val roadGeometry=remember(points,contents.segments,layers,replay,allOutlierFallback,displayedRoad,straightSegments) {RoadMapGeometry.build(points,contents.segments,layers,displayedRoad,replay,allOutlierFallback,straightSegments)}
     val photoClusters=photoLayer?.visibleClusters.orEmpty()
@@ -453,11 +463,14 @@ private class JournalMapRenderer {
         }
         val pulsing=renderer.home?.now!=null && !rememberReduceMotion()
         LaunchedEffect(pulsing) {
-            if(!pulsing) {renderer.pulse(1f);return@LaunchedEffect}
+            // The pulse is cosmetic: off the main thread (Compose UI tests, where delay() runs on virtual time) it is
+            // skipped rather than posted, which would flood the main thread.
+            val onMain={android.os.Looper.myLooper()===android.os.Looper.getMainLooper()}
+            if(!pulsing) {if(onMain()) renderer.pulse(1f);return@LaunchedEffect}
             val started=withFrameNanos {it}
             while(true) {
                 val elapsed=(withFrameNanos {it}-started)/1_000_000_000.0
-                renderer.pulse((1.0+0.25*kotlin.math.sin(elapsed*2*Math.PI/1.6)).toFloat())
+                if(onMain()) renderer.pulse((1.0+0.25*kotlin.math.sin(elapsed*2*Math.PI/1.6)).toFloat())
                 kotlinx.coroutines.delay(50)
             }
         }

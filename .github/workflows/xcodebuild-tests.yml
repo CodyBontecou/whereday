@@ -25,12 +25,12 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
-      # Mini only: pin Xcode 27.2 (no sudo; exports DEVELOPER_DIR) and reuse one DerivedData
+      # Mini only: pin Xcode 27.3 (no sudo; exports DEVELOPER_DIR) and reuse one DerivedData
       # folder across runs. Hosted runs use the image's default Xcode and a fresh build.
-      - name: Select Xcode 27.2 (mini)
+      - name: Select Xcode 27.3 (mini)
         if: runner.environment == 'self-hosted'
         run: |
-          "$HOME/ci-hooks/select-xcode.sh" 27.2
+          "$HOME/ci-hooks/select-xcode.sh" 27.3
           echo "WHEREDAY_DERIVED=$HOME/ci-derived/whereday-xcodebuild-tests" >> "$GITHUB_ENV"
 
       - name: Show Xcode version
