@@ -16,16 +16,13 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 
 /**
  * QA-only (mapQa): the real [LifetimeCancelNoticeHost] on a synthetic "Lifetime owned, subscription still renewing" billing state
- * (the `lifetime-renewing` fixture). [LifetimeCancelDemoResetActivity] forgets that the notice was shown; this one keeps the remembered state. "Simulate purchase" emits the request that follows a verified Lifetime purchase. Nothing here touches Play.
+ * (the `lifetime-renewing` fixture). "Forget" clears the remembered "shown" flag so the next start shows the notice again. "Simulate purchase" emits the request that follows a verified Lifetime purchase. Nothing here touches Play.
  */
-open class LifetimeCancelDemoActivity:ComponentActivity() {
-    /** Whether this start forgets that the notice was shown. */
-    protected open val resetsNotice=false
+class LifetimeCancelDemoActivity:ComponentActivity() {
     override fun onCreate(savedInstanceState:Bundle?) {
         super.onCreate(savedInstanceState)
         check(SubscriptionPreview.allowed(packageName,BuildConfig.BUILD_TYPE))
         val store=LifetimeCancelNoticeStore(applicationContext)
-        if(resetsNotice) store.shown=false
         val billing=checkNotNull(SubscriptionPreview.fixture("lifetime-renewing")).billing
         val requests=MutableSharedFlow<Unit>(extraBufferCapacity=1)
         setContent {
@@ -34,6 +31,7 @@ open class LifetimeCancelDemoActivity:ComponentActivity() {
                 Column(Modifier.fillMaxSize().padding(24.dp).semantics {testTagsAsResourceId=true}) {
                     Text("Lifetime cancel demo",Modifier.testTag("demo-title"))
                     Text("Play opened: $playOpened",Modifier.testTag("demo-play-opened"))
+                    Button({store.shown=false},Modifier.testTag("demo-forget-notice")) {Text("Forget that the notice was shown")}
                     Button({requests.tryEmit(Unit)},Modifier.testTag("demo-simulate-purchase")) {Text("Simulate purchase")}
                     LifetimeCancelNoticeHost(billing,"whereday_individual",store,requests) {playOpened++}
                 }
@@ -41,6 +39,3 @@ open class LifetimeCancelDemoActivity:ComponentActivity() {
         }
     }
 }
-
-/** Starts with the notice unseen, so a test run begins from the same state every time. */
-class LifetimeCancelDemoResetActivity:LifetimeCancelDemoActivity() {override val resetsNotice=true}

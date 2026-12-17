@@ -92,7 +92,7 @@ class PurchaseController(private val context: Context,private val usage:()->Usag
         val current=state.value
         val product=current.product(plan)
         if(!configuration.configured || current.busy || product==null || restoring.get() ||
-            current.access in setOf(AccessState.active,AccessState.pending) || !checkout.compareAndSet(false,true)) return null
+            !LifetimeCancelPrompt.mayPurchase(current,plan,configuration.subscriptionId) || !checkout.compareAndSet(false,true)) return null
         val attempt=usage()?.purchase(context,product.id)
         purchaseUsage.set(attempt);checkoutPlan.set(product)
         return scope.launch(Dispatchers.Main.immediate) {

@@ -132,6 +132,8 @@ final class StoreManagerTests: XCTestCase {
         XCTAssertFalse(StoreManager.shouldWarnBeforeBuying(life, unlockedProductID: yearly, willAutoRenew: false), "ending subscription")
         XCTAssertFalse(StoreManager.shouldWarnBeforeBuying(life, unlockedProductID: nil, willAutoRenew: nil))
         XCTAssertFalse(StoreManager.shouldWarnBeforeBuying(.individualYearly, unlockedProductID: yearly, willAutoRenew: true), "subscriptions aren't warned")
+        XCTAssertTrue(StoreManager.isLifetimeWithRenewingSubscription(active: [yearly, life.productID], renewing: [yearly]))
+        XCTAssertFalse(StoreManager.isLifetimeWithRenewingSubscription(active: [yearly, life.productID], renewing: []))
     }
 
     func testLaunchNoticeAppearsOnce() {
@@ -168,6 +170,32 @@ final class StoreManagerTests: XCTestCase {
         XCTAssertTrue(owner.allSatisfy { !$0.isSubscription })
         XCTAssertEqual(StoreManager.offerableOptions(all, unlockedProductID: IsoMePurchaseOption.individualYearly.productID), all)
         XCTAssertEqual(StoreManager.offerableOptions(all, unlockedProductID: nil), all)
+    }
+
+    func testSubscriberSwitchesToTheMatchingLifetime() {
+        for option in IsoMePurchaseOption.allCases where option.isSubscription {
+            let target = PaywallView.lifetimeSwitchOption(for: option)
+            XCTAssertFalse(target.isSubscription, "\(option)")
+            XCTAssertEqual(target.isFamilyPlan, option.isFamilyPlan, "\(option)")
+        }
+        XCTAssertEqual(PaywallView.lifetimeSwitchOption(for: .individualYearly), .individual)
+        XCTAssertEqual(PaywallView.lifetimeSwitchOption(for: .familyWeekly), .family)
+    }
+
+    func testSubscriptionDateSaysEndsWhenAutoRenewIsOff() throws {
+        let english = try XCTUnwrap(Bundle(url: try XCTUnwrap(Bundle.main.url(forResource: "en", withExtension: "lproj"))))
+        XCTAssertEqual(String(format: english.localizedString(forKey: "Renews %@", value: nil, table: nil), "Jan 1"), "Renews Jan 1")
+        XCTAssertEqual(String(format: english.localizedString(forKey: "Ends %@", value: nil, table: nil), "Jan 1"), "Ends Jan 1")
+    }
+
+    func testSwitchToLifetimeCopyIsTranslatedInEveryShippedLocale() throws {
+        let keys = ["Switch to Lifetime", "Ends %@", "One-time purchase. Then cancel your subscription so you aren't billed again."]
+        for locale in ["ar", "bn", "es", "fr", "hi", "ja", "pl", "pt-BR", "ru", "zh-Hans"] {
+            let bundle = try XCTUnwrap(Bundle(url: Bundle.main.bundleURL.appendingPathComponent("\(locale).lproj")))
+            for key in keys {
+                XCTAssertNotEqual(bundle.localizedString(forKey: key, value: nil, table: nil), key, "\(locale): \(key)")
+            }
+        }
     }
 
     func testPreferredEntitlementPrioritizesFamilyOverUpgradeOverIndividual() {

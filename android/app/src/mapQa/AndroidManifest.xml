@@ -11,6 +11,8 @@
         <activity android:name=".ForwardAutomationProbeActivity" android:exported="true" />
         <!-- QA-only demo journal for screenshots; never part of debug or release builds. -->
         <activity android:name=".DemoJournalActivity" android:exported="true" />
+        <activity android:name=".SwitchLifetimeDemoActivity" android:exported="true" />
+        <activity android:name=".SwitchLifetimeEndingDemoActivity" android:exported="true" />
         <activity android:name=".SubscriptionPreviewActivity" android:exported="true" android:permission="android.permission.DUMP">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
@@ -23,7 +25,6 @@
         <activity android:name=".FreeWeekDemoActivity" android:exported="true" />
         <!-- QA-only: the Lifetime cancel notice on synthetic billing state; never part of debug or release builds. -->
         <activity android:name=".LifetimeCancelDemoActivity" android:exported="true" />
-        <activity android:name=".LifetimeCancelDemoResetActivity" android:exported="true" />
         <!-- QA-only: runs the evening recap job now against this package's journal; never part of debug or release builds. -->
         <activity android:name=".RecapDemoActivity" android:exported="true" />
     </application>

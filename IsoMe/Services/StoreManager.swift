@@ -188,6 +188,7 @@ final class StoreManager: ObservableObject {
             defaults.removeObject(forKey: "lifetimeSubscriptionNoticeShown")
         }
         if !forceStoreKit && !ProcessInfo.processInfo.arguments.contains("--use-storekit") {
+            let args = ProcessInfo.processInfo.arguments
             if ProcessInfo.processInfo.arguments.contains("--fake-store") {
                 // A yearly subscriber whose plan renews; purchases are simulated (see `purchase`) so e2e needs no App Store.
                 fakeStore = true
@@ -197,6 +198,11 @@ final class StoreManager: ObservableObject {
                 // Lifetime owned while a subscription still renews: exercises the launch notice without a purchase.
                 applyEntitlement(productID: Self.individualProductID)
                 lifetimeWithRenewingSubscription = true
+            } else if args.contains("--review-subscriber-paywall") || args.contains("--review-subscriber-ending-paywall") {
+                // Debug-only fixture for e2e: an Individual Yearly subscriber, renewing or (ending) with auto-renew off.
+                applyEntitlement(productID: IsoMePurchaseOption.individualYearly.productID)
+                trackingExpiration = Date().addingTimeInterval(30 * 86_400)
+                willAutoRenew = !args.contains("--review-subscriber-ending-paywall")
             } else if !ProcessInfo.processInfo.arguments.contains("--review-hard-paywall") {
                 let id = ProcessInfo.processInfo.arguments.contains("--review-upgrade-paywall")
                     ? Self.individualProductID : Self.familyProductID
@@ -484,6 +490,10 @@ final class StoreManager: ObservableObject {
     nonisolated static func offerableOptions(_ options: [IsoMePurchaseOption], unlockedProductID: String?) -> [IsoMePurchaseOption] {
         let ownsLifetime = IsoMePurchaseOption.allCases.first { $0.productID == unlockedProductID }?.isSubscription == false
         return ownsLifetime ? options.filter { !$0.isSubscription } : options
+    }
+    /// "Renews <date>" only while the subscription will auto-renew; otherwise "Ends <date>". Shared by Settings and the paywall.
+    nonisolated static func subscriptionDateLabel(_ date: String, willAutoRenew: Bool?) -> String {
+        willAutoRenew == true ? String(localized: "Renews \(date)") : String(localized: "Ends \(date)")
     }
     nonisolated static func canBuyFamilyUpgrade(unlockedProductID: String?) -> Bool {
         unlockedProductID == individualProductID

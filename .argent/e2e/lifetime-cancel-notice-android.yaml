@@ -11,11 +11,18 @@ version: 1
 requires:
   platform: android
 steps:
-  - echo: First start (notice unseen); expect the notice with its manage and dismiss buttons.
+  - echo: Make sure the notice is unseen (the first start may already show it; either way "forget" resets the flag).
   - tool: restart-app
     args:
       bundleId: com.bontecou.whereday.mapqa
-      activity: com.bontecou.whereday.LifetimeCancelDemoResetActivity
+      activity: com.bontecou.whereday.LifetimeCancelDemoActivity
+  - await: { visible: { id: demo-title }, timeout: 15000 }
+  - tap: { id: demo-forget-notice }
+  - echo: Start again (notice unseen); expect the notice with its manage and dismiss buttons.
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+      activity: com.bontecou.whereday.LifetimeCancelDemoActivity
   - await: { visible: { id: lifetime-cancel-notice }, timeout: 15000 }
   - assert: { visible: { id: lifetime-cancel-notice-manage } }
   - assert: { visible: { id: lifetime-cancel-notice-dismiss } }

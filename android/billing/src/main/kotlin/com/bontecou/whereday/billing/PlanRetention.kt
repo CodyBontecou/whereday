@@ -73,6 +73,12 @@ object LifetimeCancelPrompt {
     /** Lifetime is the plan granting access and a Play subscription still renews. */
     fun needed(state:BillingState,subscriptionId:String):Boolean =
         state.enforced && state.access==AccessState.active && state.activeProductId!=subscriptionId && state.renewalKnown && state.subscriptionRenewing
+    /** Access-state half of the purchase guard: nothing is sold while pending or active, except Lifetime to an active subscriber. */
+    fun mayPurchase(state:BillingState,plan:StorePlan,subscriptionId:String):Boolean = when(state.access) {
+        AccessState.pending -> false
+        AccessState.active -> plan==StorePlan.lifetime && state.activeProductId==subscriptionId
+        else -> true
+    }
     /** The launch notice appears once; [alreadyShown] is remembered by the caller. */
     fun showNoticeAtLaunch(state:BillingState,subscriptionId:String,alreadyShown:Boolean):Boolean = !alreadyShown && needed(state,subscriptionId)
 
