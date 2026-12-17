@@ -61,7 +61,7 @@ PAGES = [
     {"path": "/blog/find-your-travel-history/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Find your travel history", "type": "BlogPosting", "title": "Travel History: How to Find Every Past Trip and Date (US, Canada, UK, Australia) — Whereday", "headline": "How to find your travel history, every past trip and date", "description": "Where to find your travel history: the CBP I-94 record in the US, the CBSA Traveller History Report in Canada, a Home Office subject access request in the UK and Australian movement records, plus how to fill the gaps.", "lede": "Official records and personal records each miss something. Find your record by country, check the dates against each other, and keep the list going.", "published": "2026-11-22", "modified": "2026-12-10", "source": "find-your-travel-history.html"},
     {"path": "/blog/i94-travel-history/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "I-94 travel history", "type": "BlogPosting", "title": "I-94 Travel History: What It Shows, What It Misses, How to Fix Gaps — Whereday", "headline": "I-94 travel history: what it shows, what it misses and how to fix gaps", "description": "Where to see your I-94 travel history, why a trip can be missing, which CBP office handles which error, and how to reconcile it into an N-400 trips table.", "lede": "The CBP list is informational, not a complete record. Check it against your own evidence and keep a record from now on.", "published": "2026-12-08", "modified": "2026-12-08", "source": "i94-travel-history.html"},
     {"path": "/blog/green-card-time-outside-us/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Green card time outside the US", "type": "BlogPosting", "title": "How long can a green card holder stay outside the US? — Whereday", "headline": "How long can a green card holder stay outside the US?", "description": "The 180-day, 6-month, 1-year and 2-year points for green card holders, each tied to its primary source, and how to count your own longest absence.", "lede": "There is no safe day count: abandonment depends on intent. Here is what changes at each limit, and how to count your trips.", "published": "2026-12-02", "modified": "2026-12-02", "source": "green-card-time-outside-us.html"},
-    {"path": "/blog/gpx-to-google-maps/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Open a GPX file in Google Maps", "type": "BlogPosting", "title": "Open a GPX file in Google Maps (via My Maps) — Whereday", "headline": "How to open a GPX file in Google Maps, via My Maps", "description": "Google Maps has no open-GPX button. Import the file into Google My Maps on a computer, then view it in the Google Maps app on iPhone. Limits and fixes included.", "lede": "The documented route, the import limits, what the iPhone app can and cannot do, and what to check when it fails.", "published": "2026-11-22", "modified": "2026-11-22", "source": "gpx-to-google-maps.html"},
+    {"path": "/blog/gpx-to-google-maps/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Open a GPX file in Google Maps", "type": "BlogPosting", "title": "GPX to Google Maps: Open, View on iPhone, Get GPX Back — Whereday", "headline": "GPX to Google Maps: open it, view it on iPhone, get a GPX back", "description": "Google Maps has no open-GPX button: import into My Maps on a computer and view it on iPhone. Plus Google Earth, navigation, and getting a GPX back out.", "lede": "GPX and Google, both directions: the documented import route, what the iPhone app can do, Google Earth's GPX gap, and how to get a GPX back out.", "published": "2026-11-22", "modified": "2026-12-17", "source": "gpx-to-google-maps.html"},
     {"path": "/blog/what-is-a-gpx-file/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "What is a GPX file", "type": "BlogPosting", "title": "What Is a GPX File? How to Open One on iPhone — Whereday", "headline": "What is a GPX file, and how do you open one on iPhone?", "description": "A GPX file is a text file of GPS points. See what is inside, how tracks, routes and waypoints differ, and how to open one on iPhone, Mac or Windows.", "lede": "What GPX is, what it holds, which kind you have, and how to open it without uploading it.", "published": "2026-11-22", "modified": "2026-11-22", "source": "what-is-a-gpx-file.html"},
     {
         "path": "/blog/view-location-history-iphone/",
@@ -801,6 +801,8 @@ RELATED = {
       'Open it in the GPX viewer and compare points, segments and times.'),
      ('/tools/kml-to-gpx/', 'Convert KML to GPX or back',
       'Keep gx:Track times and see what was dropped.'),
+     ('/blog/gpx-to-google-maps/', 'Too big for My Maps? Split it, then import',
+      'Split by day, then import one file per layer.'),
      ('/blog/record-iphone-route-gpx/', 'Record your next route',
       'Record in Whereday and export points as GPX.')],
  '/tools/kmz-to-gpx/': [
@@ -821,7 +823,7 @@ RELATED = {
       'Combine GPX files into one, without uploading them.'),
      ('/blog/gpx-kml-geojson-location-history/', 'Choose between GPX, KML, GeoJSON and CSV',
       'See what each format keeps, with the same invented trip.'),
-     ('/blog/gpx-to-google-maps/', 'Put it on Google Maps', 'Import the GPX into My Maps on a computer, then view it on iPhone.')],
+     ('/blog/gpx-to-google-maps/', 'Put it on Google Maps or Earth', 'Import the GPX into My Maps on a computer, then view it on iPhone.')],
  '/blog/google-maps-timeline/': [
      ('/blog/google-maps-timeline-iphone/', 'Timeline on iPhone', 'Find, back up and export it on iPhone.'),
      ('/blog/android-location-history/', 'Timeline on Android', 'Open it, fix gaps and export it.'),
@@ -916,7 +918,9 @@ RELATED = {
      ('/tools/merge-gpx/', 'Combine several files first',
       'Merge daily GPX files into one trip file.'),
      ('/blog/record-iphone-route-gpx/', 'Record and export your own route',
-      'Record in Whereday and export Points as GPX.')],
+      'Record in Whereday and export Points as GPX.'),
+     ('/tools/kml-to-gpx/', 'Need KML for Google Earth?',
+      'Convert GPX to KML in your browser, or KML back to GPX.')],
  '/blog/what-is-a-gpx-file/': [
      ('/tools/gpx-viewer/', 'Open your GPX file',
       'See the route, point counts and dates locally in your browser.'),
@@ -933,7 +937,8 @@ RELATED = {
      ('/blog/significant-locations-iphone/', 'Understand Significant Locations', 'What Apple keeps and why it has no export.'),
      ('/tools/google-timeline-inspector/', 'Convert Google Timeline JSON to GPX', 'Check the file and download GPX, locally.'),
      ('/blog/record-iphone-route-gpx/', 'Record a route as GPX', 'Record in Whereday and export points as GPX.'),
-     ('/blog/gpx-kml-geojson-location-history/', 'Compare GPX, CSV and other formats', 'Pick a format using the same invented trip.')],
+     ('/blog/gpx-kml-geojson-location-history/', 'Compare GPX, CSV and other formats', 'Pick a format using the same invented trip.'),
+     ('/blog/gpx-to-google-maps/', 'Put the export on Google Maps', 'Import the GPX into My Maps on a computer, then view it on iPhone.')],
  '/blog/check-gpx-file/': [
      ('/tools/kml-to-gpx/', 'Convert KML to GPX or back',
       'Keep gx:Track times and see what was dropped.'),
