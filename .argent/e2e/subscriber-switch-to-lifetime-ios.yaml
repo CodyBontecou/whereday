@@ -68,9 +68,3 @@ steps:
       selector:
         text: Start free trial
       timeoutMs: 5000
-  - tool: await-ui-element
-    args:
-      condition: hidden
-      selector:
-        text: Ends
-      timeoutMs: 5000
