@@ -21,6 +21,8 @@
     <string name="subscription_status_lifetime">Paid once</string>
     <string name="subscription_included">Included</string>
     <string name="subscription_included_body">Recording, every export format and automation.</string>
+    <string name="subscription_switch_lifetime">Switch to Lifetime</string>
+    <string name="subscription_switch_lifetime_note">One-time purchase. After it, cancel your subscription in Google Play so you aren\'t billed again.</string>
     <string name="subscription_manage_or_cancel">Manage or cancel</string>
     <string name="subscription_change_plan">Change plan in Google Play</string>
     <string name="subscription_manage_play">Manage in Google Play</string>

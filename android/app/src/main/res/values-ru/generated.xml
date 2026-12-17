@@ -1820,6 +1820,8 @@
     <string name="subscription_status_ending">Закончится с этим периодом</string>
     <string name="subscription_status_lifetime">Оплачено один раз</string>
     <string name="subscription_status_renewing">Продлевается автоматически</string>
+    <string name="subscription_switch_lifetime">Перейти на «Навсегда»</string>
+    <string name="subscription_switch_lifetime_note">Разовая покупка. Затем отмените подписку в Google Play, чтобы с вас больше не списывали деньги.</string>
     <string name="subscription_title">Подписка</string>
     <string name="subscription_title_weekly">Подписка на неделю</string>
     <string name="subscription_title_yearly">Подписка на год</string>
