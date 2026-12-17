@@ -1,0 +1,37 @@
+# android-analytics-consent-opt-in (anonymous setup counts, docs/analytics/app-milestones.md): in an
+# opt-in region (EEA, UK, Switzerland, unknown) nothing is recorded until the person allows it. The
+# onboarding cover shows one compact question with No thanks / Allow; Allow hides it (decided).
+# The No thanks path is android-analytics-consent-opt-in-decline.
+#
+# Prerequisite (fragment): the disposable QA package com.bontecou.whereday.mapqa (never the owner's
+# com.bontecou.whereday) on an Android pool emulator, data cleared and started with the opt-in rule forced:
+#   adb -s <serial> shell pm clear com.bontecou.whereday.mapqa
+#   adb -s <serial> shell am start -S -n com.bontecou.whereday.mapqa/com.bontecou.whereday.MainActivity \
+#     --es UITEST_MILESTONES_REGION opt-in
+# Side effects (QA package only): stores the "allowed" choice; leaves onboarding on the intent step. Nothing is
+# posted: `adb logcat -s AppMilestones` shows logged batches with consent "explicit" holding exactly
+# onboarding_step/cover (re-recorded by Allow) and onboarding_step/intent.
+# No coordinate exceptions.
+version: 2
+requires:
+  platform: android
+executionPrerequisite: QA app com.bontecou.whereday.mapqa with cleared data, just started with
+  UITEST_MILESTONES_REGION opt-in (adb commands in the header); the onboarding cover is showing.
+steps:
+  - echo: Onboarding cover, opt-in region, no decision yet. Expect the question with No thanks / Allow
+  - await: { visible: { id: onboarding-cover-dial }, timeout: 20000 }
+  - await: { idle: true }
+  - await: { visible: { id: onboarding-analytics-allow }, timeout: 8000 }
+  - await: { visible: { id: onboarding-analytics-decline } }
+  - await: { text: { in: { id: onboarding-analytics-notice }, contains: Share anonymous setup counts to help improve Whereday? } }
+
+  - echo: "Tap Allow. Expect the question and both buttons to go away (decided: the cover shows nothing more)"
+  - tap: { id: onboarding-analytics-allow }
+  - await: { hidden: { id: onboarding-analytics-allow }, timeout: 5000 }
+  - await: { hidden: { id: onboarding-analytics-decline } }
+  - await: { hidden: { id: onboarding-analytics-notice } }
+
+  - echo: Start my journal. Expect the intent step (its step change sends the cover and intent counts to logcat)
+  - tap: { id: onboarding-continue }
+  - await: { visible: { id: onboarding-intent-days } }
+  - await: { idle: true }

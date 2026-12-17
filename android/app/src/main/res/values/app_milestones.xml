@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Anonymous setup counts (docs/analytics/app-milestones.md). Translations: android/localization/*.json. -->
+<resources>
+    <string name="milestones_notice">Anonymous setup counts help improve Whereday. Turn off in Settings.</string>
+    <string name="milestones_prompt">Share anonymous setup counts to help improve Whereday?</string>
+    <string name="milestones_decline">No thanks</string>
+    <string name="milestones_allow">Allow</string>
+    <string name="milestones_settings_title">Share anonymous setup counts</string>
+    <string name="milestones_settings_body">Counts which setup steps are reached. No locations, personal data or identifiers.</string>
+</resources>

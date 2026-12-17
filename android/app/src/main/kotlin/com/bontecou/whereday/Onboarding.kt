@@ -36,6 +36,8 @@ import com.bontecou.whereday.domain.RecordingPreset
 import com.bontecou.whereday.domain.SavedPlace
 import com.bontecou.whereday.export.ExportFormat
 import com.bontecou.whereday.platform.*
+import com.bontecou.whereday.platform.milestones.MilestoneLabels
+import com.bontecou.whereday.platform.milestones.MilestoneName
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
@@ -43,7 +45,7 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.time.ZonedDateTime
 
-internal data class OnboardingDecision(val start:Boolean,val authorization:UsageAuthorization,val permit:UsageActionPermit?,
+internal data class OnboardingDecision(val start:Boolean,
     /** The "Evening recap" switch, already limited to installs that may post notifications: on is Every evening, off is Off. */
     val recap:Boolean=false,
     /** Finished from "You're in" after a verified free-week (or plan) checkout, not from the tonight step. */
@@ -71,7 +73,7 @@ internal class OnboardingServices(
     val importer:OnboardingImporter?=null,
 )
 
-@Composable internal fun Onboarding(requestLocation: () -> Unit, requestNotifications: () -> Unit, analytics:UsageAnalyticsController?=null, authorization:UsageAuthorization=UsageAuthorization.unknown,access:RecordingAccessState?=null,onAccessOptions:(PermissionAccessKind)->Unit={},
+@Composable internal fun Onboarding(requestLocation: () -> Unit, requestNotifications: () -> Unit, milestones:com.bontecou.whereday.platform.milestones.AppMilestones?=null, authorization:LocationAuthorization=LocationAuthorization.unknown,access:RecordingAccessState?=null,onAccessOptions:(PermissionAccessKind)->Unit={},
     initialPreset:RecordingPreset?=null,choosePreset:(RecordingPreset)->Unit={},services:OnboardingServices=remember {OnboardingServices()},
     initialIntents:Set<OnboardingIntent> = OnboardingIntent.DEFAULT,notificationRequestAvailable:Boolean=android.os.Build.VERSION.SDK_INT>=33,
     /** What the last step can sell; null or unconfigured billing keeps the tonight step. */
@@ -120,30 +122,39 @@ internal class OnboardingServices(
     var startImmediately by rememberSaveable {mutableStateOf(true)}
     var busy by remember {mutableStateOf(false)}
     var failure by remember {mutableStateOf<String?>(null)}
-    val canStart=authorization==UsageAuthorization.foreground || authorization==UsageAuthorization.always
+    val canStart=authorization==LocationAuthorization.foreground || authorization==LocationAuthorization.always
     val locationGranted=canStart || access?.location?.let {it!=LocationPrecision.none}==true
     val notificationsAllowed=access?.notifications==true
-    val intent=if(!canStart) UsageTrackingIntent.unavailable else if(startImmediately) UsageTrackingIntent.startImmediately else UsageTrackingIntent.later
-    var started by rememberSaveable {mutableStateOf(false)}
-    var sharing by rememberSaveable {mutableStateOf(false)}
-    val analyticsState=analytics?.state?.collectAsStateWithLifecycle()?.value
+    // Whether this run asked Android for location, so a refusal counts as `denied`, not `skipped` (location_access).
+    var askedLocation by rememberSaveable {mutableStateOf(false)}
+    val consent=milestones?.consent?.collectAsStateWithLifecycle()?.value
     val importing=services.importer?.active?.invoke()==true
     val context=LocalContext.current
     // Launchers exist only with their services, so component tests need no activity result registry.
     val importLauncher=services.importer?.let {importer->rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) {uris->
-        if(uris.isNotEmpty()) importer.select(context,uris)
+        if(uris.isNotEmpty()) {
+            milestones?.record(MilestoneName.onboardingDone,MilestoneLabels.onboardingDone(start=false,opensImport=true))
+            importer.select(context,uris)
+        }
     }}
     if(importing) {services.importer?.content?.invoke();return}
-    if(sharing && analytics!=null) {UsageAnalyticsScreen(analytics) {sharing=false};return}
-    LaunchedEffect(page,analyticsState?.enabled,sharing) {
-        if(!sharing) {
-            if(page==0 && !started && analytics?.track {UsageEvent(UsageEventName.onboardingStarted,step=UsageStep.welcome)}!=null) started=true
-            analytics?.track {UsageEvent(UsageEventName.stepViewed,step=step.usageStep,authorization=authorization,tracking=intent.takeIf {step==OnboardingStep.tonight})}
-        }
+    // Setup counts (docs/analytics/app-milestones.md): each step that appears, sent as onboarding moves on.
+    LaunchedEffect(page) {
+        milestones?.record(MilestoneName.onboardingStep,step.milestone)
+        milestones?.flush()
     }
+    // What the last step offers (final_offer); a store answer arriving later counts its own label once.
+    val offerLabel=if(step==OnboardingStep.tonight && finale!=OnboardingFinale.done) MilestoneLabels.finalOffer(sells=finale==OnboardingFinale.freeWeek,
+        hasProducts=offer?.state?.products?.isNotEmpty()==true,
+        yearlyTrialDays=offer?.state?.products?.firstOrNull {it.plan==com.bontecou.whereday.billing.StorePlan.yearly}?.freeTrialDays ?: 0) else null
+    LaunchedEffect(offerLabel) {offerLabel?.let {milestones?.record(MilestoneName.finalOffer,it)}}
     // Location granted from this step's request moves on by itself, as the system sheet closing is the answer.
     LaunchedEffect(step,locationGranted,locationRequested) {
-        if(step==OnboardingStep.perm && locationGranted && locationRequested) {locationRequested=false;page++}
+        if(step==OnboardingStep.perm && locationGranted && locationRequested) {
+            locationRequested=false
+            milestones?.record(MilestoneName.locationAccess,MilestoneLabels.locationAccess(authorization,asked=true))
+            page++
+        }
     }
     // The stamp needs one current fix, taken only after permission and only on its own step.
     LaunchedEffect(step,locationGranted,services.locate) {
@@ -243,30 +254,37 @@ internal class OnboardingServices(
                     } else {
                         TonightStep(today,savedName ?: placeName?.takeIf {it.saves && fix!=null}?.let {stringResource(it.label)},stamped=fix!=null,
                             canStart=canStart,startImmediately=startImmediately,busy=busy,
-                            onStartChange={value->
-                                startImmediately=value;failure=null
-                                analytics?.track {UsageEvent(UsageEventName.trackingIntentChanged,step=UsageStep.ready,authorization=authorization,
-                                    tracking=if(value) UsageTrackingIntent.startImmediately else UsageTrackingIntent.later)}
-                            },
+                            onStartChange={value->startImmediately=value;failure=null},
                             recap=recap && notificationsAllowed,recapAvailable=notificationsAllowed,time=recapTime,tomorrow=OnboardingRecap.startsTomorrow(recapTime,now),
                             onRecapChange={recap=it})
                         access?.let {RecordingAccessNotice(it,onAccessOptions,location=true,notifications=false,contentPadding=PaddingValues(0.dp))}
                     }
                 }
             }
-            if(step==OnboardingStep.cover && analyticsState?.available==true) TextButton(onClick={sharing=true},modifier=Modifier.align(Alignment.CenterHorizontally),colors=ButtonDefaults.textButtonColors(contentColor=wd.accent)) {
-                Icon(Icons.Outlined.Insights,null,Modifier.size(16.dp));Spacer(Modifier.width(8.dp))
-                Text(stringResource(R.string.usage_onboarding),style=WdType.caption.copy(fontWeight=FontWeight.SemiBold))
-            }
+            if(step==OnboardingStep.cover && milestones!=null && consent!=null) MilestoneConsentRow(consent.welcome,enabled=!busy,
+                // The cover appeared before the decision; Allow counts it right away, so `intent` never outnumbers `cover`.
+                allow={milestones.allow();milestones.record(MilestoneName.onboardingStep,OnboardingStep.cover.milestone)},decline={milestones.decline()})
             Spacer(Modifier.weight(1f).heightIn(min=8.dp))
             failure?.let {WdNotice(it,icon=Icons.Outlined.ErrorOutline,warning=true)}
             val startError=stringResource(R.string.onboarding_start_error)
             val saveError=stringResource(R.string.onboarding_save_error)
             val placeError=stringResource(R.string.onboarding_stamp_error)
             val chosenLabel=placeName?.let {stringResource(it.label)}
-            fun next() {page=(page+1).coerceAtMost(OnboardingStep.entries.lastIndex);failure=null}
+            // Leaving a step forward records how it ended (labels only: never a place name, fix, date or day count).
+            fun recordLeaving(from:OnboardingStep) {
+                val recorder=milestones ?: return
+                when(from) {
+                    OnboardingStep.intent->(OnboardingIntent.encode(intents).takeIf {it.isNotEmpty()} ?: listOf("none")).forEach {recorder.record(MilestoneName.onboardingIntent,it)}
+                    OnboardingStep.pen->recorder.record(MilestoneName.recordingDetail,preset?.key ?: "custom")
+                    OnboardingStep.perm->recorder.record(MilestoneName.locationAccess,MilestoneLabels.locationAccess(authorization,askedLocation))
+                    OnboardingStep.stamp->recorder.record(MilestoneName.firstPlace,MilestoneLabels.firstPlace(saved=savedName!=null,hadFix=fix!=null))
+                    OnboardingStep.backfill->recorder.record(MilestoneName.photoMatching,MilestoneLabels.photoMatching(photoEnabled && photos?.granted()==true,photoDenied))
+                    else->Unit
+                }
+            }
+            fun next() {recordLeaving(step);page=(page+1).coerceAtMost(OnboardingStep.entries.lastIndex);failure=null}
             val finish:()->Unit=finish@{
-                val decision=OnboardingFinish.decide(finale,startImmediately,canStart,recap,notificationsAllowed,authorization,analytics?.capture()) ?: return@finish
+                val decision=OnboardingFinish.decide(finale,startImmediately,canStart,recap,notificationsAllowed) ?: return@finish
                 busy=true;failure=null
                 scope.launch {
                     try {complete(decision)}
@@ -303,7 +321,7 @@ internal class OnboardingServices(
                 OnboardingStep.scrub->stringResource(R.string.onboarding_scrub_done) to ::next
                 OnboardingStep.pen->stringResource(if(preset==null) R.string.common_continue else R.string.onboarding_pen_use) to {preset?.let(choosePreset);next()}
                 OnboardingStep.perm->if(locationGranted) stringResource(R.string.common_continue) to ::next
-                    else stringResource(R.string.onboarding_allow_location) to {locationRequested=true;requestLocation()}
+                    else stringResource(R.string.onboarding_allow_location) to {locationRequested=true;askedLocation=true;requestLocation()}
                 OnboardingStep.stamp->when {
                     fix!=null && placeName?.saves==true->stringResource(R.string.onboarding_stamp_save,chosenLabel!!) to savePlace
                     placeName==OnboardingPlaceName.other->stringResource(R.string.common_continue) to ::next

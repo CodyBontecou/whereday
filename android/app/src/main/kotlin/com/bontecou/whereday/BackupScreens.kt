@@ -60,8 +60,8 @@ import java.time.format.FormatStyle
                 emphasis=WdEmphasis.destructive,enabled=!clear.busy,icon=Icons.Outlined.DeleteOutline)
         }
     }
-    if(plans) PaywallDialog(purchase,checkout,{plan->if(activity!=null) graph.purchases.purchase(activity,plan,UsagePaywall.settings)},
-        {graph.purchases.restore(UsagePaywall.settings)},{plans=false},entry=PaywallEntry.export)
+    if(plans) PaywallDialog(purchase,checkout,{plan->if(activity!=null) graph.purchases.purchase(activity,plan,PurchaseSource.export)},
+        {graph.purchases.restore(PurchaseSource.export)},{plans=false},entry=PaywallEntry.export,source=PurchaseSource.export)
 }
 
 @Composable private fun backupFailureText(failure:BackupRestoreFailure?)=stringResource(when(failure) {

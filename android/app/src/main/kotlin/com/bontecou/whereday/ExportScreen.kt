@@ -175,17 +175,16 @@ private data class ExportPreviewResult(val request:ExportPreviewRequest,val text
             graph.backupRestore.select(uris.map {com.bontecou.whereday.platform.AndroidHistoryImportInput(context,it)}) {single->graph.historyImports.select(single,locale=locale)}
         }
     }
-    LaunchedEffect(Unit) {graph.usageFunnel.paywall(com.bontecou.whereday.platform.UsagePaywall.export)}
     val deliverable=!busy && ready && picker.loaded && !picker.busy && pending==null
     // Without a plan the pinned buttons show a lock and open the plans, rather than failing with a notice far down the page.
     val locked=exportDeliveryLocked(purchase)
     var plans by rememberSaveable {mutableStateOf(false)}
     val buy:(com.bontecou.whereday.billing.StorePlan)->Unit={plan->
         val activity=generateSequence(context) {(it as? android.content.ContextWrapper)?.baseContext}.filterIsInstance<android.app.Activity>().firstOrNull()
-        if(activity!=null) graph.purchases.purchase(activity,plan,com.bontecou.whereday.platform.UsagePaywall.export)
+        if(activity!=null) graph.purchases.purchase(activity,plan,com.bontecou.whereday.platform.PurchaseSource.export)
     }
-    val restore:()->Unit={graph.purchases.restore(com.bontecou.whereday.platform.UsagePaywall.export)}
-    if(plans) PaywallDialog(purchase,checkout,buy,restore,dismiss={plans=false},entry=PaywallEntry.export)
+    val restore:()->Unit={graph.purchases.restore(com.bontecou.whereday.platform.PurchaseSource.export)}
+    if(plans) PaywallDialog(purchase,checkout,buy,restore,dismiss={plans=false},entry=PaywallEntry.export,source=com.bontecou.whereday.platform.PurchaseSource.export)
     fun deliverOrUnlock(destination:String) {if(locked) {notice=null;plans=true} else deliver(destination)}
     val stacked=LocalDensity.current.fontScale>=1.3f
     Column(Modifier.fillMaxSize().background(wd.surface).semantics {testTagsAsResourceId=true}.testTag("export-screen")) {
