@@ -1,0 +1,77 @@
+# Whole-day "Full routes" layer (#179): the day map draws each movement as an origin-to-destination
+# arc by default; Layers > Full routes switches to the recorded GPS route and back.
+# Checks: the Layers sheet's Full routes chip reads Off on a fresh install (arcs, no raw route), On
+# after one tap, Off after a second tap. The map's polylines are not in the accessibility tree, so the
+# chip's value (the preference the map reads) is the assertion; the drawing itself is covered by the
+# MapLayerPreferences XCTests (shouldDrawRawRoute, MovementArc).
+# Prerequisites: an iOS pool simulator with a Debug install (fresh install is fine).
+# Side effects (synthetic data only): --seed-screenshot-data replaces all data with the synthetic
+# San Francisco day and skips onboarding; the Full routes preference ends Off.
+version: 1
+requires:
+  platform: ios
+steps:
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --seed-screenshot-data
+          - -Notelet.LatestSeenAppVersion
+          - "2.0"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - echo: A fresh install shows the system notification prompt over the app. Coordinate step - tap its
+      Allow button at (0.684, 0.593); with no prompt that point is empty map and the tap is harmless.
+  - await: { idle: true, timeout: 20000 }
+  - tap: { x: 0.684, y: 0.593 }
+  - await: { idle: true }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: main-tab-archive
+      timeoutMs: 20000
+  - await: { idle: true }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: square.3.layers.3d
+      timeoutMs: 20000
+  - echo: Coordinate step - the Layers button (id square.3.layers.3d) is visible but not tappable by id; tap its point (0.9, 0.313) on a 402x874 pt iPhone.
+  - tap: { x: 0.9, y: 0.313 }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: layers.fullRoutes
+      timeoutMs: 10000
+  - await: { idle: true }
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: layers.fullRoutes
+      expectedText: "Off"
+      timeoutMs: 10000
+  - echo: Coordinate step - tap the Full routes chip (id layers.fullRoutes; its tap by id finds no element) at (0.298, 0.379); the value check after it is by id.
+  - tap: { x: 0.298, y: 0.379 }
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: layers.fullRoutes
+      expectedText: "On"
+      timeoutMs: 10000
+  - echo: Coordinate step - tap the Full routes chip (id layers.fullRoutes; its tap by id finds no element) at (0.298, 0.379); the value check after it is by id.
+  - tap: { x: 0.298, y: 0.379 }
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: layers.fullRoutes
+      expectedText: "Off"
+      timeoutMs: 10000
