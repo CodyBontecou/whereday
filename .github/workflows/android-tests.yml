@@ -170,7 +170,7 @@ jobs:
           ./gradlew :app:writeDebugRuntimeNoticeInventory :app:writeReleaseRuntimeNoticeInventory --no-daemon
           python3 scripts/runtime_notices.py app/build/reports/runtime-notices/debug/resolved-inputs.json app/build/reports/runtime-notices/debug/collected
           python3 scripts/runtime_notices.py app/build/reports/runtime-notices/release/resolved-inputs.json app/build/reports/runtime-notices/release/collected
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: android-build-reports
@@ -195,7 +195,7 @@ jobs:
             android/geography-assets/build/reports/tests/
             android/platform/build/generated/geography-assets/timezones/provenance.json
 
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: android-place-provenance-inputs
           path: android/export/build/place-provenance/android-exports.json
@@ -218,7 +218,7 @@ jobs:
         run: python3 android/scripts/generate_visit_map_focus_fixtures.py --check-source
       - name: Verify current SwiftData joint import admission
         run: python3 android/scripts/verify_timeline_admission.py --output android/build/reports/timeline-admission/swift.json
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: android-place-provenance-commit
