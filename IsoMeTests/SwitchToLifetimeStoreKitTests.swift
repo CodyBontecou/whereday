@@ -54,7 +54,12 @@ final class SwitchToLifetimeStoreKitTests: XCTestCase {
         // .userCancelled), so the Lifetime transaction is bought in the local test session and StoreManager
         // re-reads entitlements exactly as it does after a purchase.
         try await session.buyProduct(identifier: lifetime.productID)
-        await store.checkEntitlement()
+        // The test session applies it asynchronously, so re-read until Lifetime shows.
+        for _ in 0..<20 {
+            await store.checkEntitlement()
+            if store.activePurchaseOption?.isSubscription == false && store.lifetimeWithRenewingSubscription { break }
+            try await Task.sleep(nanoseconds: 250_000_000)
+        }
         XCTAssertTrue(store.lifetimeWithRenewingSubscription, "cancel step offered after the Lifetime purchase", file: file, line: line)
         XCTAssertFalse(store.activePurchaseOption?.isSubscription ?? true, "Lifetime is granted", file: file, line: line)
         XCTAssertEqual(store.activePurchaseOption?.isFamilyPlan, lifetime.isFamilyPlan, file: file, line: line)
