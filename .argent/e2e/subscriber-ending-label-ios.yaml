@@ -27,10 +27,13 @@ steps:
   - tap: { x: 0.40, y: 0.58 }
   - await: { idle: true }
   - tap: { x: 0.838, y: 0.922 }
+  - await: { idle: true }
   - await: { visible: { id: archive-listening-link }, timeout: 10000 }
   - tap: { x: 0.885, y: 0.117 }
+  - await: { idle: true }
   - await: { visible: { text: Manage }, timeout: 10000 }
   - tap: { text: Manage }
+  - await: { idle: true }
   - await: { visible: { text: Switch to Lifetime }, timeout: 20000 }
   - assert: { visible: { text: Manage subscription } }
   - assert: { visible: { text: "Ends" } }
