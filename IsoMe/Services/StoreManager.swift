@@ -442,6 +442,10 @@ final class StoreManager: ObservableObject {
         let ownsLifetime = IsoMePurchaseOption.allCases.first { $0.productID == unlockedProductID }?.isSubscription == false
         return ownsLifetime ? options.filter { !$0.isSubscription } : options
     }
+    /// "Renews <date>" only while the subscription will auto-renew; otherwise "Ends <date>". Shared by Settings and the paywall.
+    nonisolated static func subscriptionDateLabel(_ date: String, willAutoRenew: Bool?) -> String {
+        willAutoRenew == true ? String(localized: "Renews \(date)") : String(localized: "Ends \(date)")
+    }
     nonisolated static func canBuyFamilyUpgrade(unlockedProductID: String?) -> Bool {
         unlockedProductID == individualProductID
     }

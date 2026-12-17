@@ -429,7 +429,7 @@ struct PaywallView: View {
                 .font(TE.editorial(.title3))
             if let expiration = storeManager.trackingExpiration, storeManager.activePurchaseOption?.isSubscription == true {
                 let date = expiration.formatted(date: .abbreviated, time: .omitted)
-                Text(storeManager.willAutoRenew == true ? "Renews \(date)" : "Ends \(date)")
+                Text(verbatim: StoreManager.subscriptionDateLabel(date, willAutoRenew: storeManager.willAutoRenew))
                     .font(.footnote)
                     .foregroundStyle(TE.textMuted)
             }

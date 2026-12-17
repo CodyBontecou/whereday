@@ -80,8 +80,8 @@ final class SwitchToLifetimeStoreKitTests: XCTestCase {
         XCTAssertEqual(store.willAutoRenew, false)
         XCTAssertFalse(store.subscriptionWillRenew)
         XCTAssertNotNil(store.trackingExpiration)
-        // The Settings plan line and the paywall's active-plan card both pick "Ends" for willAutoRenew == false.
-        let english = try XCTUnwrap(Bundle(url: try XCTUnwrap(Bundle.main.url(forResource: "en", withExtension: "lproj"))))
-        XCTAssertEqual(String(format: english.localizedString(forKey: "Ends %@", value: nil, table: nil), "Jan 1"), "Ends Jan 1")
+        // Settings' plan line and the paywall's active-plan card both build the line with this helper.
+        XCTAssertEqual(StoreManager.subscriptionDateLabel("Jan 1", willAutoRenew: store.willAutoRenew), "Ends Jan 1")
+        XCTAssertEqual(StoreManager.subscriptionDateLabel("Jan 1", willAutoRenew: true), "Renews Jan 1")
     }
 }
