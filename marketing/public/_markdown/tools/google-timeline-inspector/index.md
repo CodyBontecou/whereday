@@ -69,6 +69,8 @@ The server receives ordinary page and public-script requests when you open the t
 
 Use the [format-identification tutorial](https://whereday.com/blog/google-timeline-json-formats/) for worked examples and unsupported-file cases. For Whereday, follow the [Google Timeline import walkthrough](https://whereday.com/blog/import-google-timeline-iphone/), inspect its actual native preview, and keep the original archive. This tool cannot recover missing records or import a file into Google Maps.
 
+Want CSV, or other sources? See [how to export iPhone location history to GPX or CSV](https://whereday.com/blog/export-iphone-location-history/).
+
 Have a GPX instead? Open the [GPX viewer and file inspector](https://whereday.com/tools/gpx-viewer/). Renaming a JSON file to GPX does not convert it.
 
 Source: https://whereday.com/tools/google-timeline-inspector/

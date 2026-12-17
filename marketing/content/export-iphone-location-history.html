@@ -1,0 +1,99 @@
+<section aria-labelledby="short-answer">
+  <h2 id="short-answer">Short answer: can you export iPhone location history to GPX or CSV?</h2>
+  <p><strong>It depends on where the history lives. Apple documents no export for Significant Locations or Visited Places, so there is nothing to convert to GPX or CSV. Google Maps Timeline does export a JSON file, which you can convert to GPX locally.</strong> To have GPX or CSV from now on, record with an app that writes those formats, such as Whereday (formerly iso.me), an iPhone location journal that exports GPX, CSV and six other formats.</p>
+  <p>Nothing can rebuild history that was never recorded, or that Apple keeps without an export. The table below shows each source and the shortest route to a file.</p>
+  <nav class="article-toc" aria-label="In this guide"><strong>In this guide</strong><ol><li><a href="#sources-table">What can you export, by source?</a></li><li><a href="#apple-built-in">Can you export Significant Locations or Visited Places?</a></li><li><a href="#google-timeline">Export Google Maps Timeline on iPhone and turn it into GPX</a></li><li><a href="#record-and-export">Export from now on: GPX or CSV from Whereday</a></li><li><a href="#gpx-or-csv">GPX or CSV: which should you pick?</a></li><li><a href="#converting">Already have a file in another format?</a></li><li><a href="#faq">Common questions</a></li><li><a href="#start">Keep tomorrow’s history</a></li></ol></nav>
+</section>
+
+<section aria-labelledby="sources-table">
+  <h2 id="sources-table">What can you export, by source?</h2>
+  <div class="table-scroll" role="region" aria-label="Export options by location history source" tabindex="0"><table>
+    <thead><tr><th scope="col">Source</th><th scope="col">Export exists?</th><th scope="col">File you get</th><th scope="col">To GPX</th><th scope="col">To CSV</th><th scope="col">Our guide</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Significant Locations / Visited Places</th><td>Not documented by Apple (<a href="https://support.apple.com/guide/iphone/view-and-manage-visited-places-iph0c2597c4f/26/ios/26">Apple’s Visited Places guide</a>)</td><td>None</td><td>No route</td><td>No route</td><td><a href="/blog/significant-locations-iphone/">Significant Locations</a></td></tr>
+      <tr><th scope="row">Apple Maps history (Recents, Visited Places)</th><td>Not documented by Apple</td><td>None</td><td>No route</td><td>No route</td><td><a href="/blog/apple-maps-history/">Apple Maps history</a></td></tr>
+      <tr><th scope="row">Google Maps Timeline on iPhone</th><td>Yes, <strong>Export Timeline data</strong> (<a href="https://support.google.com/maps/answer/6258979?co=GENIE.Platform%3DiOS&amp;hl=en">Google’s iPhone help</a>)</td><td><code>location-history.json</code></td><td>Convert locally with the <a href="/tools/google-timeline-inspector/">Timeline JSON inspector</a></td><td>Open the GPX in the <a href="/tools/gpx-viewer/">GPX viewer</a>, then download points as CSV</td><td><a href="/blog/google-maps-timeline-iphone/">Timeline on iPhone</a></td></tr>
+      <tr><th scope="row">Find My</th><td>No history is kept, so nothing to export</td><td>None</td><td>No route</td><td>No route</td><td><a href="/blog/find-my-location-history/">Find My</a></td></tr>
+      <tr><th scope="row">Life360</th><td>No in-app export documented in the pages we checked</td><td>None</td><td>No route</td><td>No route</td><td><a href="/blog/life360-location-history/">Life360</a></td></tr>
+      <tr><th scope="row">Apple Watch workout routes</th><td>Apple documents <a href="https://support.apple.com/guide/watch/apd91635a9e6/watchos">viewing a route</a>, not exporting one</td><td>None documented</td><td>No route</td><td>No route</td><td><a href="/blog/apple-watch-location-history/">Apple Watch</a></td></tr>
+      <tr><th scope="row">Whereday (formerly iso.me)</th><td>Yes, eight formats (<a href="/docs/export-import/">export docs</a>)</td><td>GPX, CSV, JSON, Markdown, KML, GeoJSON, OwnTracks, Overland</td><td>Choose GPX</td><td>Choose CSV</td><td><a href="/blog/record-iphone-route-gpx/">Record a route as GPX</a></td></tr>
+    </tbody>
+  </table></div>
+  <p>“No route” means we found no documented way, and we won’t invent one. Be careful with paid “recovery” tools that claim to extract Apple’s history: Apple documents no export for them to use.</p>
+  <p><a class="button" href="https://apps.apple.com/app/id6761960794">Download free for iPhone</a> and keep tomorrow’s history as GPX or CSV you own.</p>
+</section>
+
+<section aria-labelledby="apple-built-in">
+  <h2 id="apple-built-in">Can you export Significant Locations or Visited Places?</h2>
+  <p><strong>No.</strong> Apple’s <a href="https://support.apple.com/guide/iphone/view-and-manage-visited-places-iph0c2597c4f/26/ios/26">Visited Places guide</a> and its <a href="https://support.apple.com/en-us/102515">Location Services and privacy article</a> describe viewing, filtering, removing and clearing these records. Neither describes a download, GPX or CSV file.</p>
+  <p>What you can do instead:</p>
+  <ul>
+    <li><strong>For one day you need to remember:</strong> open Visited Places, filter by the date and write down the places by hand. A screenshot is a picture, not data.</li>
+    <li><strong>For the future:</strong> start recording now with an app that exports files (see <a href="#record-and-export">below</a>).</li>
+  </ul>
+  <p>Details are in <a href="/blog/significant-locations-iphone/">Significant Locations and Visited Places</a> and <a href="/blog/apple-maps-history/">Apple Maps history</a>.</p>
+</section>
+
+<section aria-labelledby="google-timeline">
+  <h2 id="google-timeline">Export Google Maps Timeline on iPhone and turn it into GPX</h2>
+  <p>If you used Google Maps Timeline, you can export it. Google’s <a href="https://support.google.com/maps/answer/6258979?co=GENIE.Platform%3DiOS&amp;hl=en">iPhone and iPad help</a> covers the steps; menus can change by version and region.</p>
+  <ol>
+    <li>In Google Maps on iPhone, open your profile picture or initial, then <strong>Settings → Location &amp; Privacy → Export Timeline data</strong>.</li>
+    <li>In the share sheet, choose <strong>Save to Files</strong> and save <code>location-history.json</code>. Keep an unchanged copy.</li>
+    <li>Open the <a href="/tools/google-timeline-inspector/">Timeline JSON inspector</a> on the device or a computer, choose the file and review what it found.</li>
+    <li>Choose <strong>Download supported records as GPX</strong>. Visit and activity endpoints become waypoints and paths become tracks. The file is processed in your browser, with no upload.</li>
+    <li>For CSV, open that GPX in the <a href="/tools/gpx-viewer/">GPX viewer</a> and choose <strong>Download points as CSV</strong>: one row per point with usable coordinates.</li>
+  </ol>
+  <p>The converter does not reconstruct missing travel or guarantee another app’s import. See <a href="/blog/google-timeline-json-formats/">which Timeline JSON file you have</a>.</p>
+  <p>If you would rather keep the history in an app, Whereday imports this JSON from version 1.8, free, with a preview first. Follow the <a href="/blog/import-google-timeline-iphone/">Google Timeline import walkthrough</a>.</p>
+</section>
+
+<section aria-labelledby="record-and-export">
+  <h2 id="record-and-export">Export from now on: GPX or CSV from Whereday</h2>
+  <p>Whereday (formerly iso.me) records visits and routes on your iPhone and exports them as files. Per the <a href="/docs/export-import/">export and import docs</a>:</p>
+  <ol>
+    <li>Choose the data: visits, route points, outings or all of it.</li>
+    <li>Choose the date range: all time, today, yesterday, last 7 or 30 days, this month or a custom range.</li>
+    <li>Choose one or more formats: JSON, CSV, Markdown, GPX, KML, GeoJSON, OwnTracks or Overland. Each becomes its own file.</li>
+    <li>Use Preview to check the result, then export to a folder you control or the share sheet.</li>
+  </ol>
+  <p>In GPX, visits become waypoints and routes become tracks (<a href="https://www.topografix.com/GPX/1/1/">GPX 1.1 schema</a>). You can also save one file per day, set up <a href="/docs/automatic-exports/">automatic exports to a folder</a>, or run an export from the <a href="/docs/siri-shortcuts/">Shortcuts action</a>. Records stay on your iPhone; see the <a href="/docs/privacy-data/">privacy and data reference</a>.</p>
+  <p><strong>Access:</strong> from version 1.8, new users need an eligible trial, subscription or Lifetime purchase to track. Existing users keep free tracking and prior purchase rights. Import and Export Preview are free. New users from 1.8 keep exports after tracking access ends; existing free users keep their previous export-unlock requirement.</p>
+  <p>Whereday records from the day you start. It can’t read or import Apple’s Significant Locations or Visited Places. Compare other options in <a href="/compare/location-history-apps-iphone/">location history apps for iPhone</a> and <a href="/compare/gps-logger-apps-iphone/">GPS logger apps for iPhone</a>.</p>
+</section>
+
+<section aria-labelledby="gpx-or-csv">
+  <h2 id="gpx-or-csv">GPX or CSV: which should you pick?</h2>
+  <p>Pick GPX for maps and GPS tools: visits become waypoints and routes become tracks, with segments kept apart. Pick CSV for spreadsheets: one row per point, easy to sort and filter, but without the route structure. See the <a href="/blog/gpx-kml-geojson-location-history/">GPX, KML, GeoJSON and CSV comparison</a>, and check any GPX with the <a href="/blog/check-gpx-file/">GPX check tutorial</a>, which uses an invented five-point example.</p>
+</section>
+
+<section aria-labelledby="converting">
+  <h2 id="converting">Already have a file in another format?</h2>
+  <ul>
+    <li><a href="/tools/kml-to-gpx/">KML to GPX converter</a> for Google Earth style files.</li>
+    <li><a href="/tools/csv-to-gpx/">CSV to GPX converter</a> for a spreadsheet of coordinates (and GPX back to CSV).</li>
+    <li><a href="/tools/geojson-viewer/">GeoJSON viewer</a>, which can save points and lines as GPX or KML.</li>
+    <li><a href="/tools/merge-gpx/">Merge GPX files</a> to join one-file-per-day exports into a trip.</li>
+  </ul>
+  <p>All of these run in your browser; your file is not uploaded.</p>
+</section>
+
+<section aria-labelledby="faq">
+  <h2 id="faq">Common questions</h2>
+  <h3>Does iCloud back up my location history so I can download it?</h3>
+  <p>Apple says Visited Places are “end-to-end encrypted, can’t be read by Apple, and appear on all your synced devices” (<a href="https://support.apple.com/guide/iphone/view-and-manage-visited-places-iph0c2597c4f/26/ios/26">Apple’s guide</a>). That describes sync between your devices. It documents no download.</p>
+  <h3>Can I get past years if I never recorded them?</h3>
+  <p>No. An app can only save what it was recording. Check <a href="/blog/view-location-history-iphone/">where existing history lives</a>, including Google Timeline if you used it.</p>
+  <h3>Is there a free way?</h3>
+  <p>Yes for Google Timeline: export the JSON from Google Maps and use the free local inspector and GPX viewer. Whereday import and Export Preview are free; see the access note above for tracking and exports.</p>
+  <h3>Will Google Maps or Strava open the GPX?</h3>
+  <p>For Google Maps, import the GPX into My Maps on a computer, as described in <a href="/blog/gpx-to-google-maps/">open a GPX file in Google Maps</a>. We don’t make claims about Strava’s import; check Strava’s own help.</p>
+</section>
+
+<section class="closing" aria-labelledby="start">
+  <h2 id="start">Keep tomorrow’s history as GPX or CSV you own.</h2>
+  <p>Record visits and routes on your iPhone and export them when you need a file.</p>
+  <a class="button" href="https://apps.apple.com/app/id6761960794">Download free for iPhone</a>
+</section>
+
+<p class="source-note">Reviewed December 16, 2026 against the linked Apple and Google help pages and the Whereday export and tool pages. Apple and Google menus can vary by version and region. Nothing here claims that another product has or lacks an export beyond what its linked documentation says.</p>
