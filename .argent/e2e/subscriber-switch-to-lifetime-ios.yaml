@@ -42,7 +42,7 @@ steps:
       selector:
         text: Manage
       timeoutMs: 10000
-  - tap: { text: Manage }
+  - tap: { x: 0.5, y: 0.296 }
   - await: { idle: true }
   - tool: await-ui-element
     args:
