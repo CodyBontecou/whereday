@@ -176,7 +176,13 @@ final class StoreManager: ObservableObject {
         hasPurchasedBefore = defaults.bool(forKey: "tracking.hasPurchased.v1")
         #if DEBUG
         if !forceStoreKit && !ProcessInfo.processInfo.arguments.contains("--use-storekit") {
-            if !ProcessInfo.processInfo.arguments.contains("--review-hard-paywall") {
+            let args = ProcessInfo.processInfo.arguments
+            if args.contains("--review-subscriber-paywall") || args.contains("--review-subscriber-ending-paywall") {
+                // Debug-only fixture for e2e: an Individual Yearly subscriber, renewing or (ending) with auto-renew off.
+                applyEntitlement(productID: IsoMePurchaseOption.individualYearly.productID)
+                trackingExpiration = Date().addingTimeInterval(30 * 86_400)
+                willAutoRenew = !args.contains("--review-subscriber-ending-paywall")
+            } else if !ProcessInfo.processInfo.arguments.contains("--review-hard-paywall") {
                 let id = ProcessInfo.processInfo.arguments.contains("--review-upgrade-paywall")
                     ? Self.individualProductID : Self.familyProductID
                 applyEntitlement(productID: id)

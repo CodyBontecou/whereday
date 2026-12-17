@@ -1,0 +1,34 @@
+# iOS: an active Individual Yearly subscriber opens Settings > Manage (the paywall's management state) and sees
+# "Switch to Lifetime", "Manage subscription" and the active-plan card reading "Renews <date>"; no subscription plans.
+# Uses the debug-only --review-subscriber-paywall launch argument (a synthetic subscriber fixture; no StoreKit session, no purchase).
+# Prerequisites: Whereday debug build on an iOS pool simulator (iPhone, portrait, English).
+# Side effects: none (the fixture is in memory only).
+version: 1
+requires:
+  platform: ios
+steps:
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --review-subscriber-paywall
+          - --seed-screenshot-data
+          - -recapReminder.frequency
+          - "off"
+          - -Notelet.LatestSeenAppVersion
+          - "2.0"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - await: { visible: { id: map-peek-card }, timeout: 20000 }
+  - tap: { x: 0.838, y: 0.922 }
+  - await: { visible: { id: archive-listening-link }, timeout: 10000 }
+  - tap: { x: 0.885, y: 0.117 }
+  - await: { visible: { text: Manage }, timeout: 10000 }
+  - tap: { text: Manage }
+  - await: { visible: { text: Switch to Lifetime }, timeout: 20000 }
+  - assert: { visible: { text: Manage subscription } }
+  - assert: { visible: { text: "Renews" } }
+  - assert: { hidden: { text: Start free trial } }
