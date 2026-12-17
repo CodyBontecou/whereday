@@ -1,0 +1,134 @@
+# "Save battery when still" (#182) appears under Listening > Fine-tune with identifier
+# listening-adaptive-tracking, is off on a fresh install, and keeps its state after relaunch.
+# Expected: toggle present and reading 0; after switching it on it reads 1, and still reads 1
+# after the app is terminated and launched again; the test switches it back off at the end.
+#
+# Prerequisites: an iOS pool simulator (portrait, English) with a Debug install of Whereday.
+# Side effects (synthetic data only): --seed-screenshot-data replaces app data with synthetic
+# screenshot days and marks onboarding complete; the setting ends off.
+version: 1
+requires:
+  platform: ios
+steps:
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --seed-screenshot-data
+          - --default-tab=2
+          - -recapReminder.frequency
+          - "off"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: gearshape
+      timeoutMs: 20000
+  - tap:
+      id: gearshape
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: How Whereday listens
+      timeoutMs: 10000
+  - tap:
+      text: How Whereday listens
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: RECORDING · WHAT STAYS ON THIS IPHONE
+      timeoutMs: 10000
+  - tool: gesture-swipe
+    args:
+      fromX: 0.5
+      fromY: 0.78
+      toX: 0.5
+      toY: 0.3
+      momentum: false
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: listening-adaptive-tracking
+      expectedText: "moving wakes it again 0"
+      timeoutMs: 10000
+  - echo: Default is off. Switch it on and expect value 1.
+  - tap:
+      id: listening-adaptive-tracking
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: listening-adaptive-tracking
+      expectedText: "moving wakes it again 1"
+      timeoutMs: 10000
+  - echo: Relaunch (terminate first) and check the state persisted.
+  - tool: terminate-app
+    args:
+      bundleId: com.bontecou.isome
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --seed-screenshot-data
+          - --default-tab=2
+          - -recapReminder.frequency
+          - "off"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: gearshape
+      timeoutMs: 20000
+  - tap:
+      id: gearshape
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: How Whereday listens
+      timeoutMs: 10000
+  - tap:
+      text: How Whereday listens
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: RECORDING · WHAT STAYS ON THIS IPHONE
+      timeoutMs: 10000
+  - tool: gesture-swipe
+    args:
+      fromX: 0.5
+      fromY: 0.78
+      toX: 0.5
+      toY: 0.3
+      momentum: false
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: listening-adaptive-tracking
+      expectedText: "moving wakes it again 1"
+      timeoutMs: 10000
+  - echo: Clean up, switch it back off.
+  - tap:
+      id: listening-adaptive-tracking
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: listening-adaptive-tracking
+      expectedText: "moving wakes it again 0"
+      timeoutMs: 10000
