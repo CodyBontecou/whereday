@@ -116,4 +116,26 @@ class PlanRetentionTest {
         assertFalse(LifetimeCancelPrompt.needed(BillingState(AccessState.free),sub))
         assertFalse(LifetimeCancelPrompt.needed(active(lifetime,alsoRenewing=true).copy(renewalKnown=false),sub))
     }
+
+    @Test fun anActiveSubscriberMayBuyOnlyLifetimeTrialOrPaid() {
+        // Trial and paid periods both report the subscription product as active; renewing or ending alike.
+        for(state in listOf(active(sub,renewing=true),active(sub,renewing=false))) {
+            assertTrue(LifetimeCancelPrompt.mayPurchase(state,StorePlan.lifetime,sub))
+            for(plan in StorePlan.entries.filter {it!=StorePlan.lifetime}) assertFalse("$plan",LifetimeCancelPrompt.mayPurchase(state,plan,sub))
+        }
+    }
+
+    @Test fun lifetimeOwnersAndPendingPurchasesCannotBuyAnything() {
+        for(plan in StorePlan.entries) {
+            assertFalse("$plan",LifetimeCancelPrompt.mayPurchase(active(lifetime,renewing=false),plan,sub))
+            assertFalse("$plan",LifetimeCancelPrompt.mayPurchase(BillingState(AccessState.pending),plan,sub))
+            assertTrue("$plan",LifetimeCancelPrompt.mayPurchase(BillingState(AccessState.free),plan,sub))
+        }
+    }
+
+    @Test fun afterTheLifetimePurchaseTheCancelStepIsOfferedOnlyWhileTheSubscriptionRenews() {
+        // PurchaseController.cancelSubscriptionRequests emits when this holds after a verified purchase.
+        assertTrue(LifetimeCancelPrompt.needed(active(lifetime,renewing=false,alsoRenewing=true),sub))
+        assertFalse("auto-renew already off: nothing to cancel",LifetimeCancelPrompt.needed(active(lifetime,renewing=false,alsoRenewing=false),sub))
+    }
 }
