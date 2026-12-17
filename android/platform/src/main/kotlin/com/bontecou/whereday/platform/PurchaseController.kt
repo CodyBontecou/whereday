@@ -53,10 +53,10 @@ class PurchaseController(private val context: Context,private val usage:()->Usag
         { LeaseVerifier(configuration.publicKey,context.packageName,configuration.productIds.toSet(),identity.hash()) },
         PurchaseGrantCache(context),Clock.systemUTC())
     val state=session.state
-    private val cancelPrompts=kotlinx.coroutines.flow.MutableSharedFlow<Unit>(extraBufferCapacity=1)
+    private val cancelPrompts=LifetimeCancelRequests({state.value},configuration.subscriptionId)
     /** Emits right after a verified Lifetime purchase or restore while a subscription still renews: open [manageUri]. */
-    val cancelSubscriptionRequests:kotlinx.coroutines.flow.SharedFlow<Unit> = cancelPrompts
-    private fun promptCancelIfNeeded() {if(LifetimeCancelPrompt.needed(state.value,configuration.subscriptionId)) cancelPrompts.tryEmit(Unit)}
+    val cancelSubscriptionRequests:kotlinx.coroutines.flow.SharedFlow<Unit> get()=cancelPrompts.requests
+    private fun promptCancelIfNeeded() {cancelPrompts.afterVerifiedAcquisition()}
     /** Whether this build sells plans (Play billing configured). Fixed for the process; without it every capability is free. */
     val enforced:Boolean=state.value.enforced
 

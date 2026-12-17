@@ -1,6 +1,7 @@
 package com.bontecou.whereday.billing
 
 import org.junit.Assert.*
+import kotlinx.coroutines.*
 import org.junit.Test
 
 class PlanRetentionTest {
@@ -134,5 +135,22 @@ class PlanRetentionTest {
         assertFalse("a Lifetime owner is not warned before buying",LifetimeCancelPrompt.warnBeforeLifetime(owner))
         val subscriber=active(sub,renewing=true).copy(products=products)
         assertEquals(3,LifetimeCancelPrompt.offerable(subscriber).size)
+    }
+
+    @Test fun verifiedLifetimeAcquisitionWithARenewingSubscriptionEmitsOneCancelRequest() {
+        fun emitted(state:BillingState):Int {
+            val requests=LifetimeCancelRequests({state},sub)
+            var count=0
+            runBlocking {
+                val collector=launch(start=CoroutineStart.UNDISPATCHED) {requests.requests.collect {count++}}
+                requests.afterVerifiedAcquisition()
+                yield()
+                collector.cancel()
+            }
+            return count
+        }
+        assertEquals(1,emitted(active(lifetime,renewing=false,alsoRenewing=true)))
+        assertEquals("no renewing subscription",0,emitted(active(lifetime)))
+        assertEquals("a subscriber buying a subscription",0,emitted(active(sub,alsoRenewing=true)))
     }
 }

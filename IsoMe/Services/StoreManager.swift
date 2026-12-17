@@ -183,8 +183,17 @@ final class StoreManager: ObservableObject {
         )
         hasPurchasedBefore = defaults.bool(forKey: "tracking.hasPurchased.v1")
         #if DEBUG
+        // e2e: forget that the launch notice was shown (a launch-argument override would also hide the app's own writes).
+        if ProcessInfo.processInfo.arguments.contains("--reset-lifetime-notice") {
+            defaults.removeObject(forKey: "lifetimeSubscriptionNoticeShown")
+        }
         if !forceStoreKit && !ProcessInfo.processInfo.arguments.contains("--use-storekit") {
-            if ProcessInfo.processInfo.arguments.contains("--seed-lifetime-renewing") {
+            if ProcessInfo.processInfo.arguments.contains("--fake-store") {
+                // A yearly subscriber whose plan renews; purchases are simulated (see `purchase`) so e2e needs no App Store.
+                fakeStore = true
+                applyEntitlement(productID: IsoMePurchaseOption.individualYearly.productID)
+                willAutoRenew = true
+            } else if ProcessInfo.processInfo.arguments.contains("--seed-lifetime-renewing") {
                 // Lifetime owned while a subscription still renews: exercises the launch notice without a purchase.
                 applyEntitlement(productID: Self.individualProductID)
                 lifetimeWithRenewingSubscription = true
@@ -216,6 +225,10 @@ final class StoreManager: ObservableObject {
     }
 
     func product(for option: IsoMePurchaseOption) -> Product? { productsByID[option.productID] }
+    /// Whether the paywall offers `option`: the App Store returned it (a Debug `--fake-store` run offers every plan).
+    func isOffered(_ option: IsoMePurchaseOption) -> Bool { fakeStore || product(for: option) != nil }
+    /// Debug-only: `--fake-store` simulates a subscriber buying Lifetime without the App Store.
+    private(set) var fakeStore = false
 
     func loadProducts() async {
         guard !isLoadingProducts else { return }
@@ -257,6 +270,9 @@ final class StoreManager: ObservableObject {
             purchaseError = String(localized: "Family Upgrade requires an Individual Lifetime purchase.")
             return .failed(.notEligible)
         }
+        #if DEBUG
+        if fakeStore { return simulatePurchase(option) }
+        #endif
         purchasingOption = option
         purchaseError = nil
         defer { purchasingOption = nil }
@@ -299,6 +315,15 @@ final class StoreManager: ObservableObject {
             return .failed(.storeError)
         }
     }
+
+    #if DEBUG
+    /// The subscription seeded by `--fake-store` keeps renewing after a Lifetime purchase, as it does in the App Store.
+    private func simulatePurchase(_ option: IsoMePurchaseOption) -> StorePurchaseOutcome {
+        applyEntitlement(productID: option.productID)
+        lifetimeWithRenewingSubscription = !option.isSubscription
+        return .succeeded
+    }
+    #endif
 
     /// Schedules the reminder a deferred trial purchase kept back, asking for notification permission then.
     func scheduleDeferredTrialReminder() async {

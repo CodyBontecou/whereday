@@ -1,11 +1,10 @@
-# iOS: a Lifetime owner whose subscription still renews gets a one-time launch notice with a "Cancel subscription"
-# button (#387). A real StoreKit purchase can't be driven reliably, so the Debug-only launch argument
-# --seed-lifetime-renewing puts StoreManager in that state (Lifetime owned, subscription renewing). The pre-purchase
-# warning and the post-purchase manage sheet are covered by IsoMeTests/StoreManagerTests and PaywallView's wiring.
-# Prerequisites: Debug build on an iOS pool simulator (iPhone 18 Pro, portrait, English), already onboarded
-# (-hasCompletedOnboarding YES is passed), with the notice not yet shown: reset first with
-# `devicepool reset <udid> --bundle com.bontecou.isome` (the "shown" flag is the lifetimeSubscriptionNoticeShown default).
-# Side effects: sets lifetimeSubscriptionNoticeShown in the simulator only.
+# iOS: a Lifetime owner whose subscription still renews gets a one-time launch notice with "Cancel subscription" and
+# "Not now"; "Not now" dismisses it and it does not come back on the next launch (#387).
+# The Debug-only launch argument --seed-lifetime-renewing puts StoreManager in that state (Lifetime owned, subscription
+# renewing) without an App Store purchase; -hasCompletedOnboarding YES skips onboarding.
+# Prerequisites: a Debug build of com.bontecou.isome installed on an iOS pool simulator (iPhone 18 Pro, portrait, English).
+# The first launch resets the "shown" flag itself (--reset-lifetime-notice), so the test also passes on a rerun.
+# Side effects (simulator only): sets the lifetimeSubscriptionNoticeShown default.
 version: 1
 requires:
   platform: ios
@@ -18,6 +17,7 @@ steps:
           - --seed-lifetime-renewing
           - -hasCompletedOnboarding
           - "YES"
+          - --reset-lifetime-notice
           - -Notelet.LatestSeenAppVersion
           - "2.0"
           - -AppleLanguages

@@ -85,3 +85,14 @@ object LifetimeCancelPrompt {
     /** Lifetime owners are never offered a subscription: they would be paying for what they already own. */
     fun offerable(state:BillingState):List<StoreProduct> = if(ownsLifetime(state)) state.products.filter {!it.isSubscription} else state.products
 }
+
+/** Emits on [requests] right after a verified Lifetime purchase or restore while a subscription still renews: open Play's page. */
+class LifetimeCancelRequests(private val state:()->BillingState,private val subscriptionId:String) {
+    private val flow=kotlinx.coroutines.flow.MutableSharedFlow<Unit>(extraBufferCapacity=1)
+    val requests:kotlinx.coroutines.flow.SharedFlow<Unit> get()=flow
+    fun afterVerifiedAcquisition():Boolean {
+        val needed=LifetimeCancelPrompt.needed(state(),subscriptionId)
+        if(needed) flow.tryEmit(Unit)
+        return needed
+    }
+}

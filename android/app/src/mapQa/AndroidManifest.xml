@@ -21,6 +21,9 @@
         </activity>
         <!-- QA-only onboarding last step with fake configured billing; never part of debug or release builds. -->
         <activity android:name=".FreeWeekDemoActivity" android:exported="true" />
+        <!-- QA-only: the Lifetime cancel notice on synthetic billing state; never part of debug or release builds. -->
+        <activity android:name=".LifetimeCancelDemoActivity" android:exported="true" />
+        <activity android:name=".LifetimeCancelDemoResetActivity" android:exported="true" />
         <!-- QA-only: runs the evening recap job now against this package's journal; never part of debug or release builds. -->
         <activity android:name=".RecapDemoActivity" android:exported="true" />
     </application>
