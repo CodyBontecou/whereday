@@ -23,11 +23,18 @@ struct PhotoVisitSuggestionsView: View {
                         .accessibilityIdentifier("photo-visit-access-message")
                 } else if suggestions.isEmpty && !isLoading {
                     Text("No suggestions in the last \(weeks) weeks.")
+                        .accessibilityIdentifier("photo-visit-empty")
                 }
-                ForEach(suggestions) { suggestion in
+                if accessState.canRead {
+                    Text("Showing the last \(weeks) weeks")
+                        .font(.footnote)
+                        .accessibilityIdentifier("photo-visit-range")
+                }
+                ForEach(Array(suggestions.enumerated()), id: \.element.id) { index, suggestion in
                     VStack(alignment: .leading, spacing: 8) {
                         Text(names[suggestion.id]?.name ?? String(localized: "Photo stop"))
                             .font(.headline)
+                            .accessibilityIdentifier("photo-visit-suggestion-\(index)")
                         Text("\(suggestion.arrivedAt.formatted(date: .abbreviated, time: .shortened)) – \(suggestion.departedAt.formatted(date: .omitted, time: .shortened)) · \(suggestion.photoCount) photos")
                             .font(.footnote)
                             .foregroundStyle(.secondary)

@@ -1,0 +1,151 @@
+# Timeline "Suggested from photos": the button opens the sheet, and accepting a suggestion saves
+# a visit marked "From photos" (#313).
+#
+# --photo-visit-fixture stands in for the Photos library reads with synthetic geotagged photos
+# (two photos at each of three places yesterday, two more 100 days ago); --photo-visit-fixture-reset
+# starts from an empty store and cleared preferences, so every run begins like a fresh install with
+# no recorded history. -hasCompletedOnboarding YES skips onboarding and --default-tab=3 opens the
+# Timeline. The test grants Photos access itself, so no system dialog shows. Place names come from
+# reverse geocoding, so the checks do not depend on them.
+#
+# Prerequisites: an iOS pool simulator with a Debug install of com.bontecou.isome.
+# Side effects: the app keeps Photos access and ends with one visit saved in its fixture store.
+# No photos are added to the library.
+version: 1
+requires:
+  platform: ios
+steps:
+  - echo: Launch on a clean fixture store, grant Photos access, then relaunch so no system dialog shows.
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --photo-visit-fixture
+          - --photo-visit-fixture-reset
+          - -hasCompletedOnboarding
+          - "YES"
+          - --default-tab=3
+          - -Notelet.LatestSeenAppVersion
+          - "2.0"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: timeline-photo-suggestions
+      timeoutMs: 40000
+      bundleId: com.bontecou.isome
+  - tool: settings-permissions
+    args:
+      action: grant
+      permission: photos
+      bundleId: com.bontecou.isome
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --photo-visit-fixture
+          - --photo-visit-fixture-reset
+          - -hasCompletedOnboarding
+          - "YES"
+          - --default-tab=3
+          - -Notelet.LatestSeenAppVersion
+          - "2.0"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: timeline-photo-suggestions
+      timeoutMs: 40000
+      bundleId: com.bontecou.isome
+  - echo: "Timeline: tap the Suggested from photos button (timeline-photo-suggestions); expect the sheet."
+  - tap: { x: 0.756, y: 0.131 }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Suggested from photos
+      timeoutMs: 20000
+      bundleId: com.bontecou.isome
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: photo-visit-range
+      timeoutMs: 20000
+      bundleId: com.bontecou.isome
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: photo-visit-suggestion-2
+      timeoutMs: 20000
+      bundleId: com.bontecou.isome
+  - await: { idle: true }
+  - echo: "Sheet: tap Add to Timeline on the first suggestion; expect it to leave the list (3 suggestions become 2)."
+  - tap: { x: 0.267, y: 0.363 }
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: photo-visit-suggestion-2
+      timeoutMs: 20000
+      bundleId: com.bontecou.isome
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: photo-visit-suggestion-1
+      timeoutMs: 20000
+      bundleId: com.bontecou.isome
+  - echo: "Sheet: tap Done; expect the Timeline."
+  - tap: { x: 0.869, y: 0.126 }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: timeline-photo-suggestions
+      timeoutMs: 20000
+      bundleId: com.bontecou.isome
+  - echo: "Timeline: the Timeline opens on today, which has no visits; tap JUMP TO LATEST DATA; expect yesterday with the accepted visit."
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: JUMP TO LATEST DATA
+      timeoutMs: 20000
+      bundleId: com.bontecou.isome
+  - await: { idle: true }
+  - tap: { x: 0.249, y: 0.434 }
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        text: JUMP TO LATEST DATA
+      timeoutMs: 10000
+      bundleId: com.bontecou.isome
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        text: VISITS
+      expectedText: "1, VISITS"
+      timeoutMs: 20000
+      bundleId: com.bontecou.isome
+  - echo: The visit row says where it came from.
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Source From photos
+      timeoutMs: 10000
+      bundleId: com.bontecou.isome
