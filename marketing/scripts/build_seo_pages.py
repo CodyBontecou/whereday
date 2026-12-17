@@ -355,13 +355,13 @@ PAGES.append({
 })
 
 PAGES.append({
-    "path": "/blog/android-location-history/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Android location history",
+    "path": "/blog/android-location-history/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Google Maps Timeline on Android",
     "type": "BlogPosting",
-    "title": "Android Location History: Find Google Timeline — Whereday",
-    "headline": "Android location history: where Google Timeline lives now",
-    "description": "Where Android keeps location history now, how to open Google Maps Timeline, why it is empty, how to export it and how to keep your own history.",
-    "lede": "Where Timeline lives on Android, why it looks empty or short, how to export it, and how to keep a history of your own.",
-    "published": "2026-12-04", "modified": "2026-12-04",
+    "title": "Google Maps Timeline on Android: Open, Fix, Export — Whereday",
+    "headline": "Google Maps Timeline on Android: open it, fix an empty Timeline, back it up and export it",
+    "description": "Open Google Maps Timeline on Android, see a past day, fix an empty Timeline, turn on backup before you switch phones, and export a copy.",
+    "lede": "How to open Google Maps Timeline on Android, see a past day, fix an empty Timeline, back it up and export it.",
+    "published": "2026-12-04", "modified": "2026-12-17",
     "source": "android-location-history.html",
     "image": "/screenshots/android-map-home.webp",
     "image_alt": "Whereday for Android’s map home with an invented day’s route; the data is invented",
