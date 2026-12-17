@@ -22,6 +22,9 @@ steps:
           - (en)
           - -AppleLocale
           - en_US
+  - echo: A fresh install shows the system notification prompt. Tap Don't Allow by point; with no prompt that point is harmless.
+  - await: { idle: true, timeout: 20000 }
+  - tap: { x: 0.316, y: 0.593 }
   - await: { visible: { id: map-peek-card }, timeout: 20000 }
   - tap: { x: 0.838, y: 0.922 }
   - await: { visible: { id: archive-listening-link }, timeout: 10000 }
