@@ -62,7 +62,7 @@ struct PaywallView: View {
         }
         .alert("Cancel your subscription too", isPresented: Binding(
             get: { confirmLifetimeOption != nil }, set: { if !$0 { confirmLifetimeOption = nil } })) {
-            Button("Buy Lifetime") {
+            Button("Buy Lifetime and cancel") {
                 if let option = confirmLifetimeOption { buy(option) }
                 confirmLifetimeOption = nil
             }
@@ -543,7 +543,8 @@ struct PaywallView: View {
         let previous = lifetimeNoticeShown
         lifetimeNoticeShown = true
         let succeeded = await work()
-        if !(succeeded && storeManager.lifetimeWithRenewingSubscription) { lifetimeNoticeShown = previous }
+        lifetimeNoticeShown = StoreManager.launchNoticeFlagAfterPaywall(
+            previous: previous, succeeded: succeeded, renewingAfter: storeManager.lifetimeWithRenewingSubscription)
         return succeeded
     }
 }

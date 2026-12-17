@@ -49,7 +49,7 @@ steps:
   - tap: { x: 0.5, y: 0.86 }
   - await: { visible: { text: Cancel your subscription too }, timeout: 10000 }
   - echo: Confirm; the purchase is simulated and the paywall opens the manage sheet (no second alert).
-  - tap: { text: Buy Lifetime }
+  - tap: { text: Buy Lifetime and cancel }
   - await: { hidden: { text: Cancel your subscription too }, timeout: 10000 }
   - await: { idle: true }
   - assert: { hidden: { text: You still have a subscription } }

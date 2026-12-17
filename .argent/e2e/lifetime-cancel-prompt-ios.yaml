@@ -28,7 +28,8 @@ steps:
   - assert: { visible: { text: Cancel subscription } }
   - assert: { visible: { text: Not now } }
   - tap: { text: Not now }
-  - await: { hidden: { text: You still have a subscription } }
+  - await: { idle: true }
+  - await: { hidden: { text: You still have a subscription }, timeout: 10000 }
   - echo: Relaunch; the notice must not come back (one-time).
   - launch:
       native: com.bontecou.isome

@@ -474,6 +474,12 @@ final class StoreManager: ObservableObject {
     }
     /// The launch notice about a renewing subscription appears once.
     nonisolated static func shouldShowLifetimeNotice(renewing: Bool, alreadyShown: Bool) -> Bool { renewing && !alreadyShown }
+    /// The "shown" flag the launch notice reads once the paywall's purchase or restore finishes. While the work runs the
+    /// paywall holds it true so the notice stays quiet. It keeps that only when the paywall itself sends the person to the
+    /// cancel page (success with a renewing subscription); otherwise the earlier value returns and the notice may still appear.
+    nonisolated static func launchNoticeFlagAfterPaywall(previous: Bool, succeeded: Bool, renewingAfter: Bool) -> Bool {
+        succeeded && renewingAfter ? true : previous
+    }
     /// Lifetime owners are never offered a subscription: they would be paying for what they already own.
     nonisolated static func offerableOptions(_ options: [IsoMePurchaseOption], unlockedProductID: String?) -> [IsoMePurchaseOption] {
         let ownsLifetime = IsoMePurchaseOption.allCases.first { $0.productID == unlockedProductID }?.isSubscription == false

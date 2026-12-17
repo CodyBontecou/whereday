@@ -140,6 +140,27 @@ final class StoreManagerTests: XCTestCase {
         XCTAssertFalse(StoreManager.shouldShowLifetimeNotice(renewing: false, alreadyShown: false))
     }
 
+    /// The paywall and ContentView share one "shown" flag; walk the purchase through both and count presentations.
+    func testPaywallCancelPageAndLaunchNoticeNeverBothPresent() {
+        func notices(previous: Bool, succeeded: Bool, renewingAfter: Bool) -> (duringPurchase: Bool, afterwards: Bool) {
+            // While the purchase runs the paywall holds the flag true: entitlements refreshing mid-purchase can't raise the notice.
+            let during = StoreManager.shouldShowLifetimeNotice(renewing: renewingAfter, alreadyShown: true)
+            let flag = StoreManager.launchNoticeFlagAfterPaywall(previous: previous, succeeded: succeeded, renewingAfter: renewingAfter)
+            return (during, StoreManager.shouldShowLifetimeNotice(renewing: renewingAfter, alreadyShown: flag))
+        }
+        // Subscriber buys Lifetime, subscription still renews: the paywall opens the cancel page; no notice now or at the next launch.
+        let bought = notices(previous: false, succeeded: true, renewingAfter: true)
+        XCTAssertFalse(bought.duringPurchase)
+        XCTAssertFalse(bought.afterwards)
+        // Purchase cancelled or failed while a Lifetime + renewing state exists: the notice is not lost.
+        let failed = notices(previous: false, succeeded: false, renewingAfter: true)
+        XCTAssertFalse(failed.duringPurchase)
+        XCTAssertTrue(failed.afterwards)
+        // Restore finds Lifetime with no renewing subscription: nothing to show, and the earlier flag is untouched.
+        XCTAssertFalse(notices(previous: false, succeeded: true, renewingAfter: false).afterwards)
+        XCTAssertTrue(StoreManager.launchNoticeFlagAfterPaywall(previous: true, succeeded: false, renewingAfter: true), "a notice already shown stays shown")
+    }
+
     func testLifetimeOwnerIsNeverOfferedSubscriptions() {
         let all = IsoMePurchaseOption.allCases
         let owner = StoreManager.offerableOptions(all, unlockedProductID: IsoMePurchaseOption.individual.productID)
