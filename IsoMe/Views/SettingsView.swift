@@ -435,9 +435,7 @@ struct SettingsView: View {
         var parts: [String] = []
         if option.isSubscription, let expiration = storeManager.trackingExpiration {
             let date = expiration.formatted(date: .abbreviated, time: .omitted)
-            parts.append(storeManager.willAutoRenew == true
-                ? String(localized: "Renews \(date)")
-                : String(localized: "Through \(date)"))
+            parts.append(StoreManager.subscriptionDateLabel(date, willAutoRenew: storeManager.willAutoRenew))
         } else if !option.isSubscription {
             parts.append(String(localized: "Lifetime"))
         }

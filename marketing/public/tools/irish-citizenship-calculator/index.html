@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Irish Citizenship Calculator: 1,825 Days and the 70-Day Rule — Whereday</title>
+  <meta name="description" content="Check the 70-day absence limit in your final year and 1,825 days of reckonable residence from your trips or a Country Days CSV, and find the earliest date to apply. Nothing is uploaded.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://whereday.com/tools/irish-citizenship-calculator/">
+  <meta name="theme-color" content="#F3EFE6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F1626" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="Irish Citizenship Calculator: 1,825 Days and the 70-Day Rule — Whereday">
+  <meta property="og:description" content="Check the 70-day absence limit in your final year and 1,825 days of reckonable residence from your trips or a Country Days CSV, and find the earliest date to apply. Nothing is uploaded.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://whereday.com/tools/irish-citizenship-calculator/">
+  <meta property="og:image" content="https://whereday.com/screenshots/map-home.png">
+  <meta property="og:image:alt" content="Whereday’s map home, with today’s route coloured by place">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Irish Citizenship Calculator: 1,825 Days and the 70-Day Rule — Whereday">
+  <meta name="twitter:description" content="Check the 70-day absence limit in your final year and 1,825 days of reckonable residence from your trips or a Country Days CSV, and find the earliest date to apply. Nothing is uploaded.">
+  <meta name="twitter:image" content="https://whereday.com/screenshots/map-home.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <style>:root {
+  color-scheme: light dark;
+  --paper: #F3EFE6;
+  --card: #FBF9F4;
+  --ink: #1E2B45;
+  --muted: #66645D;
+  --rule: #D8D2C3;
+  --rule-soft: #E4DED0;
+  --accent: #A8381F;
+  --rust: #C2462A;
+  --serif: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); font-size: 17px; line-height: 1.6; }
+a { color: var(--accent); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--rust); outline-offset: 4px; }
+.skip-link { position: absolute; left: 16px; top: -80px; padding: 12px; background: var(--card); z-index: 10; }
+.skip-link:focus { top: 16px; }
+.site-nav, .site-footer { max-width: 1120px; margin: auto; padding: 24px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.brand { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); font-family: var(--serif); font-size: 1.3rem; font-weight: 500; text-decoration: none; }
+.brand img { border-radius: 7px; }
+.nav-links, .footer-links { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+.nav-links a, .footer-links a { font-size: 14px; line-height: 20px; }
+.footer-links a { color: var(--ink); }
+.button { display: inline-flex; justify-content: center; align-items: center; min-height: 44px; padding: 10px 20px; border: 1px solid var(--ink); border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 15px; line-height: 22px; font-weight: 600; text-decoration: none; }
+.button:hover { background: #8E2E19; border-color: #8E2E19; text-decoration: none; }
+.button:active { transform: translateY(1px); }
+main { max-width: 960px; margin: auto; padding: 32px 24px 72px; }
+.breadcrumbs { font-family: var(--mono); font-size: 12px; line-height: 20px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 32px; }
+.breadcrumbs a { color: var(--muted); }
+.breadcrumbs ol { padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.breadcrumbs li { margin: 0; }
+.breadcrumbs li + li::before { content: "·"; margin-right: 8px; }
+.eyebrow, .byline, .source-note { color: var(--muted); font-size: 14px; line-height: 20px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; }
+h1, h2, h3 { font-family: var(--serif); text-wrap: balance; letter-spacing: -0.01em; color: var(--ink); }
+h1 { max-width: 760px; font-size: 52px; line-height: 1.05; margin: 16px 0 24px; font-weight: 400; }
+h2 { font-size: 32px; line-height: 1.15; font-weight: 400; margin: 0 0 16px; }
+h3 { font-size: 22px; line-height: 1.25; font-weight: 500; margin: 0 0 12px; }
+p { text-wrap: pretty; margin: 0 0 16px; }
+.lede { max-width: 680px; font-size: 20px; line-height: 1.55; color: var(--ink-soft, #3A465F); }
+header { padding-bottom: 40px; border-bottom: 1px solid var(--rule); }
+section { margin-top: 56px; }
+li { margin-bottom: 12px; }
+ul, ol { padding-left: 24px; }
+li::marker { color: var(--rust); }
+.table-scroll { overflow-x: auto; border: 1px solid var(--rule); border-radius: 18px; margin-bottom: 16px; background: var(--card); }
+table { width: 100%; border-collapse: collapse; background: var(--card); }
+caption { text-align: left; font-family: var(--serif); font-size: 19px; font-weight: 500; padding: 16px; }
+th, td { text-align: left; vertical-align: top; padding: 16px; border-bottom: 1px solid var(--rule-soft); min-width: 160px; }
+th + th, td + td { border-left: 1px solid var(--rule-soft); }
+thead { background: var(--paper-deep, #ECE6D8); }
+thead th { font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.product-example { margin: 48px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
+.product-example img { width: 240px; max-width: 100%; height: auto; border-radius: 28px; border: 6px solid var(--ink); }
+.route-example { margin: 48px 0; }
+.route-example img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--rule); }
+.route-example figcaption { max-width: none; margin-top: 12px; }
+figcaption { max-width: 320px; color: var(--muted); font-size: 14px; line-height: 20px; }
+.closing { padding: 36px; border-radius: 22px; background: var(--ink); color: var(--paper); }
+.closing h2, .closing h3 { color: var(--paper); font-size: 36px; line-height: 1.1; }
+.closing a:not(.button) { color: #F08A6B; }
+.closing .button { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+.closing .button:hover { background: #ECE6D8; border-color: #ECE6D8; }
+.card { padding: 24px; border: 1px solid var(--rule); border-radius: 18px; background: var(--card); }
+.site-footer { border-top: 1px solid var(--rule); }
+.article-toc { padding: 24px; border: 1px solid var(--rule); border-radius: 18px; background: var(--card); margin-top: 24px; }
+.article-toc ol { margin-bottom: 0; }
+pre { padding: 16px; border: 1px solid var(--rule); border-radius: 14px; background: var(--card); overflow-x: auto; font-size: 14px; line-height: 20px; }
+code, pre { font-family: var(--mono); }
+code { overflow-wrap: anywhere; font-size: 0.92em; }
+pre code { overflow-wrap: normal; }
+@media (max-width: 640px) {
+  .site-nav, .site-footer { padding: 16px; gap: 16px; }
+  .nav-links { gap: 12px; }
+  .nav-links a:not(.button) { display: none; }
+  main { padding: 24px 16px 48px; }
+  h1 { font-size: 38px; line-height: 1.08; }
+  h2 { font-size: 26px; line-height: 1.2; }
+  .lede { font-size: 18px; line-height: 28px; }
+  .closing { padding: 24px; }
+  .closing h2 { font-size: 30px; line-height: 36px; }
+  .product-example { flex-direction: column; align-items: flex-start; }
+}
+</style>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://whereday.com/tools/irish-citizenship-calculator/",
+      "url": "https://whereday.com/tools/irish-citizenship-calculator/",
+      "name": "Irish Citizenship Calculator: 1,825 Days and the 70-Day Rule — Whereday",
+      "description": "Check the 70-day absence limit in your final year and 1,825 days of reckonable residence from your trips or a Country Days CSV, and find the earliest date to apply. Nothing is uploaded.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-13",
+      "author": {
+        "@type": "Person",
+        "name": "Cody Bontecou",
+        "url": "https://isolated.tech"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Whereday",
+          "item": "https://whereday.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tools",
+          "item": "https://whereday.com/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Irish citizenship calculator",
+          "item": "https://whereday.com/tools/irish-citizenship-calculator/"
+        }
+      ]
+    }
+  ]
+}</script>
+<style id="shared-navigation-styles">/* Whereday "Reimagined" theme — shared fonts, tokens and base type. Inlined on every page by build_navigation.py, after each page's own styles, so these tokens win. */
+@font-face { font-family: "Inter"; src: url("/assets/fonts/inter-latin-var.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Geist"; src: url("/assets/fonts/geist-var.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("/assets/fonts/ibm-plex-mono-latin-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "IBM Plex Mono"; src: url("/assets/fonts/ibm-plex-mono-latin-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+:root {
+  color-scheme: light dark;
+  --paper: #F3EFE6; --paper-deep: #ECE6D8; --paper-warm: #F7F4EC; --card: #FBF9F4;
+  --ink: #1E2B45; --ink-soft: #3A465F; --mute: #66645D; --muted: #66645D;
+  --rule: #D8D2C3; --rule-soft: #E4DED0;
+  --accent: #A8381F; --accent-deep: #8E2E19; --accent-soft: rgba(194, 70, 42, 0.10); --rust: #C2462A;
+  --ochre: #B7862B; --sage: #5E7F5A; --slate: #7A86A8;
+  --lcd: #3F5C3C; --lcd-bright: #5E7F5A; --lcd-bg: #DFE6D6;
+  --danger: #A8381F; --warning: #8A6420;
+  --serif: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --display: var(--serif);
+  --radius: 14px; --radius-lg: 22px;
+  --shadow: 0 18px 50px -30px rgba(30, 43, 69, 0.45);
+}
+html { background: var(--paper); }
+body { font-family: var(--sans); color: var(--ink); background: var(--paper); }
+::selection { background: rgba(194, 70, 42, 0.18); }
+:where(h1, h2, h3) { font-family: var(--serif); letter-spacing: -0.02em; }
+:where(h1, h2, h3) em { font-style: normal; }
+:where(a):focus-visible { outline: 2px solid var(--rust); outline-offset: 3px; border-radius: 4px; }
+/* Shared components across hand-built pages */
+.btn { border-radius: 999px; font-family: var(--sans); text-transform: none; letter-spacing: 0; font-weight: 600; }
+.btn-primary, .btn.btn-primary { background: var(--ink); border-color: var(--ink); color: var(--paper) !important; }
+.btn-primary:hover { background: var(--accent-deep); border-color: var(--accent-deep); }
+.btn-ghost { border-color: var(--ink); }
+.eyebrow::before { background: var(--rust); }
+.ticker { background: var(--ink); border-color: var(--ink); }
+.ticker-track { color: var(--paper); }
+.ticker-track span::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #F08A6B; }
+/* Navigation */
+.shared-navigation .brand { font-family: var(--serif); font-size: 1.3rem; font-weight: 500; letter-spacing: -0.01em; text-transform: none; color: var(--ink); }
+.shared-navigation .brand img { border-radius: 7px; border: 0; }
+.shared-navigation .brand-dot { display: none; }
+nav.top.shared-navigation { background: rgba(243, 239, 230, 0.9); border-bottom-color: var(--rule); }
+.shared-navigation .nav-links > .btn, .shared-navigation .nav-links > .button { border-radius: 999px; padding-inline: 18px; background: var(--ink); border-color: var(--ink); color: var(--paper) !important; font-family: var(--sans); text-transform: none; letter-spacing: 0; font-weight: 600; }
+.shared-navigation .nav-links > .btn:hover, .shared-navigation .nav-links > .button:hover { background: var(--accent-deep); border-color: var(--accent-deep); transform: none; }
+.shared-navigation .nav-links { display:flex; align-items:center; gap:16px; margin-left:auto; position:relative; }
+.shared-navigation .desktop-navigation { display:flex; align-items:center; gap:16px; }
+.shared-navigation .desktop-navigation a { display:inline-block; font:inherit; font-size:14px; line-height:20px; letter-spacing:normal; text-transform:none; color:var(--ink, #1E2B45); text-decoration:none; }
+.shared-navigation .desktop-navigation a:hover { text-decoration:underline; }
+.shared-navigation a[aria-current] { text-decoration:underline; text-underline-offset:4px; }
+.shared-navigation .mobile-navigation { display:none; }
+.shared-navigation summary { cursor:pointer; padding:8px 12px; min-height:44px; border:1px solid var(--rule, #D8D2C3); border-radius:999px; background:var(--paper, #F3EFE6); color:var(--ink, #1E2B45); font:inherit; font-size:14px; line-height:24px; font-weight:600; }
+.shared-navigation summary:active { transform:translateY(1px); }
+.shared-navigation summary:focus-visible, .shared-navigation a:focus-visible { outline:2px solid var(--rust, #C2462A); outline-offset:4px; }
+.shared-navigation .nav-links > .btn, .shared-navigation .nav-links > .button { min-height:44px; font-size:14px; line-height:20px; }
+.shared-navigation .mobile-navigation-links { position:absolute; right:0; top:calc(100% + 8px); width:min(320px, calc(100vw - 32px)); max-height:70vh; max-height:calc(100dvh - 160px); overflow-y:auto; background:var(--paper, #F3EFE6); border:1px solid var(--rule, #D8D2C3); border-radius:8px; padding:8px; z-index:100; }
+.shared-navigation .mobile-navigation-links a { display:block; font:inherit; font-size:16px; line-height:24px; letter-spacing:normal; text-transform:none; color:var(--ink, #1E2B45); padding:12px 16px; min-height:44px; text-decoration:none; border-radius:4px; }
+.shared-navigation .mobile-navigation-links a[aria-current] { text-decoration:underline; }
+.shared-navigation .mobile-navigation-links a:active { background:#ECE6D8; }
+@media (hover:hover) and (pointer:fine) { .shared-navigation summary:hover, .shared-navigation .mobile-navigation-links a:hover { background:#ECE6D8; } }
+@media (max-width:960px) {
+  .shared-navigation .desktop-navigation { display:none; }
+  .shared-navigation .mobile-navigation { display:block; }
+  .shared-navigation .nav-inner { flex-wrap:wrap; gap:12px; padding:16px; }
+  nav.site-nav.shared-navigation { padding:16px; gap:12px; }
+  .shared-navigation .nav-links { gap:8px; flex-wrap:nowrap; }
+}
+/* Night ink: dark appearance follows the system setting */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #0F1626; --paper-deep: #141C30; --paper-warm: #121A2C; --card: #18213A;
+    --ink: #ECE6D8; --ink-soft: #C9CEDA; --mute: #9AA3B8; --muted: #9AA3B8;
+    --rule: #2C3754; --rule-soft: #222C46;
+    --accent: #F0805F; --accent-deep: #F4A088; --accent-soft: rgba(240, 128, 95, 0.14); --rust: #F0805F;
+    --ochre: #E0B565; --sage: #9DC097; --slate: #8E9BC2;
+    --lcd: #9DC097; --lcd-bright: #9DC097; --lcd-bg: #1F2D24;
+    --danger: #F0805F; --warning: #E0B565; --warn-bg: #2A2416;
+    --shadow: 0 18px 50px -30px rgba(0, 0, 0, 0.8);
+  }
+  /* Panels that are ink-on-paper inverted in light mode stay dark here, one step above the page */
+  .privacy-strip, .trust-card, footer, .ticker, .closing, .cta-panel {
+    --paper: #ECE6D8; --ink: #1B2540; --card: #1B2540; --rule: #2C3754;
+    border: 1px solid #2C3754;
+  }
+  .privacy-readout { background: #141C30 !important; }
+  nav.top, nav.top.shared-navigation { background: rgba(15, 22, 38, 0.9); }
+  .hero-stats { background: var(--card); }
+  .phone { box-shadow: 0 40px 80px -36px rgba(0, 0, 0, 0.9); outline: 1px solid #2C3754; }
+  img[src*="app-store-qr"] { background: #FBF9F4; padding: 8px; border-radius: 10px; }
+  .shared-navigation .nav-links > .btn, .shared-navigation .nav-links > .button { color: #0F1626 !important; }
+  .btn-primary, .btn.btn-primary { color: #0F1626 !important; }
+  .pricing-side .anti-features li::before, .checklist li::before { background-color: #3F5C3C; }
+}
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="site-nav shared-navigation" aria-label="Primary navigation"><a class="brand" href="/"><img src="/app-icon-28.webp" srcset="/app-icon-28.webp 1x, /app-icon-84.webp 3x" width="28" height="28" alt="">Whereday</a><div class="nav-links"><div class="desktop-navigation"><a href="/blog/">Guides</a><a href="/tools/" aria-current="true">Tools</a><a href="/compare/">Compare</a><a href="/docs/">Docs</a><a href="/#pricing">Pricing</a></div><details class="mobile-navigation"><summary>Explore</summary><div class="mobile-navigation-links"><a href="/blog/">Guides</a><a href="/tools/" aria-current="true">Tools</a><a href="/compare/">Compare</a><a href="/docs/">Docs</a><a href="/#pricing">Pricing</a></div></details><a class="button" href="https://apps.apple.com/app/id6761960794">Download free</a></div></nav>
+  <main id="main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Whereday</a></li><li><a href="/tools/">Tools</a></li><li>Irish citizenship calculator</li></ol></nav>
+    
+    <header><p class="eyebrow">iPhone location journals</p><h1 id="article-title">Irish citizenship calculator</h1><p class="lede">Enter your trips and excluded periods to see full days abroad in the final year against 70, reckonable days in the 4-in-8 part against 1,460, and the earliest application date. A count, not legal advice; the official residency calculator is the one to confirm in.</p><p class="byline">By <a href="https://isolated.tech">Cody Bontecou</a>, Whereday’s developer · Reviewed <time datetime="2026-12-13">December 13, 2026</time></p></header>
+    <link rel="stylesheet" href="/assets/gpx-viewer.css">
+<link rel="stylesheet" href="/assets/country-days.css">
+<nav class="article-toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#short-answer">Short answer</a></li><li><a href="#calculator">The calculator</a></li><li><a href="#how-it-counts">How does it count?</a></li><li><a href="#worked-example">Worked example</a></li><li><a href="#not-covered">What the tool does not do</a></li><li><a href="#build-list">How do I build my trip list?</a></li><li><a href="#faq">Questions</a></li></ol></nav>
+
+<section aria-labelledby="short-answer">
+  <h2 id="short-answer">Do I have 1,825 days, and is my last year under 70 days abroad?</h2>
+  <p>This free Irish citizenship calculator checks two counts side by side from a list of trips: the full days abroad in your final continuous year against the 70-day limit, and your reckonable residence in the 4 years within the 8 before that year against 1,460 days (1,825 or 1,826 days in all). It then finds the earliest application date on which both pass. It runs in your browser: nothing is uploaded.</p>
+  <p>The rule: you need 1 year of continuous residence immediately before the application, plus a total of 4 years’ residence in the 8 years before that year (<a href="https://revisedacts.lawreform.ie/eli/1956/act/26/section/15/revised/en/html">Irish Nationality and Citizenship Act 1956, s.15</a>). In that final year, absences totalling up to 70 days still count as residence, and up to 30 more can count in exceptional circumstances; a day does not include part of a day (<a href="https://revisedacts.lawreform.ie/eli/1956/act/26/section/15C/revised/en/html">s.15C</a>, inserted by <a href="https://www.irishstatutebook.ie/2023/en/act/pub/0018/sec0008.html">s.8 of the Courts and Civil Law (Miscellaneous Provisions) Act 2023</a>).</p>
+  <p><strong>This is not legal advice and not the authority.</strong> The Irish Immigration Service’s <a href="https://irishimmigration.ie/residency-calculator"><strong>official residency calculator</strong></a> is the one to confirm in before you apply. Use this page to check your trips and see the dates behind every number.</p>
+</section>
+
+<section class="gpx-tool cdc-tool" aria-labelledby="calculator">
+  <h2 id="calculator">Calculate your Irish citizenship dates</h2>
+  <p class="cdc-limits"><strong>A count, not legal advice.</strong> Enter the day you plan to apply and the date your reckonable residence began. Add any periods that are not reckonable (<a href="https://revisedacts.lawreform.ie/eli/1956/act/26/section/16A/revised/en/html">s.16A</a>), then your trips outside Ireland. Confirm everything in the <a href="https://irishimmigration.ie/residency-calculator">official residency calculator</a>.</p>
+  <p>Nothing is uploaded or stored, there is no analytics and the page makes no network requests after it loads, including when you calculate or paste a CSV. It works offline once loaded.</p>
+  <noscript><p>JavaScript is needed to count dates in your browser. The explanations and worked example below work without it.</p></noscript>
+  <div id="ie-tool" hidden>
+    <fieldset>
+      <legend>Your dates</legend>
+      <div class="cdc-row">
+        <div><label for="ie-application">Application date <span class="gpx-small">(defaults to today)</span></label><input id="ie-application" type="date" min="1900-01-01" max="2100-12-31" required></div>
+        <div><label for="ie-start">Date reckonable residence began</label><input id="ie-start" type="date" min="1900-01-01" max="2100-12-31" required></div>
+      </div>
+      <label for="ie-mode">How the day you leave and the day you return count</label>
+      <select id="ie-mode" aria-describedby="ie-mode-help"></select>
+      <p id="ie-mode-help" class="gpx-small">The default counts the full days between departure and return. The stricter view also counts both dates. The results show both; the choice sets the headline. <a href="#how-it-counts">More</a>.</p>
+    </fieldset>
+    <fieldset>
+      <legend>Excluded periods (not reckonable)</legend>
+      <p class="gpx-small">Time that does not count under s.16A, such as time on a permission granted for a course of education or study. Which of your permissions fall in these categories is for the <a href="https://www.irishimmigration.ie/citizenship/become-an-irish-citizen-by-naturalisation/">official guide</a>; this tool only removes the dates you enter.</p>
+      <form id="ie-period-form" novalidate>
+        <div class="cdc-row">
+          <div><label for="ie-pfirst">First day</label><input id="ie-pfirst" type="date" min="1900-01-01" max="2100-12-31" required></div>
+          <div><label for="ie-plast">Last day</label><input id="ie-plast" type="date" min="1900-01-01" max="2100-12-31" required></div>
+          <div><label for="ie-plabel">Label <span class="gpx-small">(optional)</span></label><input id="ie-plabel" type="text" maxlength="200"></div>
+        </div>
+        <div class="gpx-actions"><button type="submit">Add excluded period</button></div>
+        <p id="ie-period-error" class="cdc-error" role="alert"></p>
+      </form>
+      <p id="ie-periods-empty" class="gpx-small">None yet.</p>
+      <ul id="ie-periods" aria-label="Excluded periods"></ul>
+    </fieldset>
+    <fieldset>
+      <legend>Trips outside Ireland</legend>
+      <form id="ie-trip-form" novalidate>
+        <div class="cdc-row">
+          <div><label for="ie-dep">Departure date</label><input id="ie-dep" type="date" min="1900-01-01" max="2100-12-31" required></div>
+          <div><label for="ie-ret">Return date <span class="gpx-small">(empty: flagged)</span></label><input id="ie-ret" type="date" min="1900-01-01" max="2100-12-31"></div>
+          <div><label for="ie-note">Note <span class="gpx-small">(optional)</span></label><input id="ie-note" type="text" maxlength="200"></div>
+        </div>
+        <div class="gpx-actions"><button type="submit">Add trip</button></div>
+        <p id="ie-trip-error" class="cdc-error" role="alert"></p>
+      </form>
+      <label for="ie-paste">Or paste a CSV <span class="gpx-small">(one trip per line as <code>departure,return</code>, dates as YYYY-MM-DD or DD/MM/YYYY; or a whole Whereday Country Days CSV)</span></label>
+      <textarea id="ie-paste" rows="5" spellcheck="false" autocomplete="off" placeholder="2025-07-12,2025-07-26&#10;20/12/2025,06/01/2026"></textarea>
+      <div class="gpx-actions"><button id="ie-paste-add" type="button">Add pasted trips</button></div>
+      <p class="gpx-small">A Country Days CSV has the columns <code>country_code</code> and <code>local_date</code>. Consecutive dates with a country other than <code>IE</code> and no <code>IE</code> row make one trip, from the day before the first to the day after the last. A boundary day with no row is flagged, and a run that reaches the last date in the file has no return date. Every row that is not used is listed below.</p>
+      <h3 id="ie-trips-title">Your trips</h3>
+      <p id="ie-trips-empty" class="gpx-small">None yet. With no trips, every day counts as a day in Ireland.</p>
+      <ul id="ie-trips" aria-labelledby="ie-trips-title"></ul>
+    </fieldset>
+    <div class="gpx-actions"><button id="ie-example" type="button">Load example</button><button id="ie-clear" type="button" disabled>Clear everything</button></div>
+    <p>Invented sample CSV: <a href="/samples/synthetic-ie-country-days.csv" download>synthetic-ie-country-days.csv</a> (the example’s final year). Paste its contents above and add the example’s dates from <a href="#worked-example">the worked example</a>.</p>
+    <p id="ie-status" role="status" aria-live="polite">Enter your dates and trips, or load the example. The example contains invented dates, not anyone’s real trips.</p>
+    <div id="ie-rejected" hidden>
+      <h3 id="ie-rejected-title">Rows that were not used</h3>
+      <div class="table-scroll" role="region" aria-labelledby="ie-rejected-title" tabindex="0"><table><thead><tr><th scope="col">Line</th><th scope="col">Problem</th><th scope="col">Row text</th></tr></thead><tbody id="ie-rejected-rows"></tbody></table></div>
+    </div>
+    <h3>Result</h3>
+    <div id="ie-result" aria-live="polite"></div>
+  </div>
+</section>
+
+<section aria-labelledby="how-it-counts">
+  <h2 id="how-it-counts">How does the calculator count?</h2>
+  <div class="table-scroll" role="region" aria-label="The windows and limits" tabindex="0"><table>
+    <thead><tr><th scope="col">Count</th><th scope="col">Window</th><th scope="col">Limit</th><th scope="col">Source</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Final continuous year</th><td>The year ending the day before the application date (365 or 366 days)</td><td>Absences up to 70 days; up to 30 more in exceptional circumstances</td><td><a href="https://revisedacts.lawreform.ie/eli/1956/act/26/section/15C/revised/en/html">s.15C</a></td></tr>
+      <tr><th scope="row">The 4-in-8 part</th><td>The 8 years before that year</td><td>4 years of reckonable residence: 1,460 days on the official guide’s figures</td><td><a href="https://revisedacts.lawreform.ie/eli/1956/act/26/section/15/revised/en/html">s.15</a>, <a href="https://www.irishimmigration.ie/citizenship/become-an-irish-citizen-by-naturalisation/">guide</a></td></tr>
+      <tr><th scope="row">Total</th><td>Both parts together</td><td>1,825 or 1,826 days, including 365 or 366 of continuous residence</td><td><a href="https://www.irishimmigration.ie/citizenship/become-an-irish-citizen-by-naturalisation/">guide</a></td></tr>
+      <tr><th scope="row">Not reckonable</th><td>Any day in an excluded period you enter</td><td>Removed, never added</td><td><a href="https://revisedacts.lawreform.ie/eli/1956/act/26/section/16A/revised/en/html">s.16A</a></td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><strong>Window boundaries.</strong> For an application on 1 June 2026 the continuous year is 1 June 2025 to 31 May 2026, and the 8 years before it run from 1 June 2017 to 31 May 2025. A trip that crosses a boundary is clipped: only the days inside each window count there.</li>
+    <li><strong>The full-day rule.</strong> Section 15C(5) says a day does not include part of a day. The default therefore counts the full days between departure and return, so a trip from 12 to 26 July is 13 days. The stricter view also counts the departure and return dates (15 days). The Act does not spell out how departure and return dates are treated, so the tool shows both and flags a different verdict or earliest date. This page does not say how the official calculator counts them.</li>
+    <li><strong>Leap years.</strong> The continuous year has 365 or 366 days, depending on whether it contains 29 February. The tool needs 1,460 days in the 4-in-8 part plus the length of the continuous year, which gives the official guide’s 1,825 or 1,826.</li>
+    <li><strong>Excluded periods.</strong> The days in each excluded period are removed once, even if periods or trips overlap. They are never added. An excluded period inside the continuous year means that year is not wholly reckonable, and the tool says so.</li>
+    <li><strong>Days abroad in the earlier 8 years.</strong> The tool also leaves out days abroad on trips you enter that fall in the 8-year window, so the count is of days in Ireland. The official guide’s example does not use any, and the statute section above sets no separate limit for them. Check those years in the official calculator.</li>
+    <li><strong>Earliest date.</strong> The tool moves the application date forward one day at a time, for up to 5 years, and reports the first date on which the final year has at most 70 days abroad, the 4-in-8 part has at least 1,460 reckonable days and the continuous year is wholly reckonable. It assumes no further trips and does not count the extra 30 days, because those depend on the Minister’s decision.</li>
+    <li><strong>Overlaps and gaps.</strong> Overlapping trips are flagged and each day is counted once. A trip with no return date is flagged and counted as still away.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="worked-example">
+  <h2 id="worked-example">Worked example (invented data)</h2>
+  <p><strong>This example is invented for illustration, not anyone’s real history.</strong> It is the same as in the <a href="/blog/irish-citizenship-reckonable-residence/#example">Irish citizenship guide</a>. Press <strong>Load example</strong> in the calculator to reproduce it. Application date 1 June 2026; reckonable residence began 1 September 2018, on a student permission from 1 September 2018 to 31 August 2020 that is excluded.</p>
+  <div class="table-scroll" role="region" aria-label="The invented trips" tabindex="0"><table>
+    <thead><tr><th scope="col">Trip</th><th scope="col">Left</th><th scope="col">Returned</th><th scope="col">Full days abroad</th><th scope="col">Both ends counted</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">A</th><td>12 Jul 2025</td><td>26 Jul 2025</td><td>13</td><td>15</td></tr>
+      <tr><th scope="row">B</th><td>20 Dec 2025</td><td>6 Jan 2026</td><td>16</td><td>18</td></tr>
+      <tr><th scope="row">C</th><td>9 Mar 2026</td><td>22 Mar 2026</td><td>12</td><td>14</td></tr>
+      <tr><th scope="row">D</th><td>2 May 2026</td><td>5 May 2026</td><td>2</td><td>4</td></tr>
+      <tr><th scope="row">Total</th><td></td><td></td><td>43</td><td>51</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li>Final year: 43 full days abroad, 27 days of margin under 70 (51 with both ends counted, 19 under).</li>
+    <li>The 4-in-8 part: 1 September 2020 to 31 May 2025 is 1,734 days, which is at least 1,460, with the 731 student days excluded.</li>
+    <li>Total: 365 + 1,734 = 2,099 days against 1,825. The earliest date is the one entered, 1 June 2026.</li>
+  </ul>
+  <p>The sample file <a href="/samples/synthetic-ie-country-days.csv" download>synthetic-ie-country-days.csv</a> holds the same final year as a Country Days CSV and gives the same four trips.</p>
+</section>
+
+<section aria-labelledby="not-covered">
+  <h2 id="not-covered">What does this tool not do?</h2>
+  <ul>
+    <li><strong>The 3-year route for spouses and civil partners.</strong> Not covered. The <a href="https://www.irishimmigration.ie/citizenship/become-an-irish-citizen-by-naturalisation/">official guide</a> sets it out.</li>
+    <li><strong>The extra 30 days.</strong> It shows where you stand against 70 and against 100, but cannot predict whether the Minister will accept exceptional circumstances (<a href="https://revisedacts.lawreform.ie/eli/1956/act/26/section/15C/revised/en/html">s.15C</a>).</li>
+    <li><strong>Deciding which stamps are reckonable.</strong> You enter the excluded periods. Which permissions fall under <a href="https://revisedacts.lawreform.ie/eli/1956/act/26/section/16A/revised/en/html">s.16A</a> is for the <a href="https://www.irishimmigration.ie/citizenship/become-an-irish-citizen-by-naturalisation/">official guide</a>.</li>
+    <li><strong>Anything else about your application.</strong> It says nothing about processing times, fees or whether an application succeeds. The <a href="https://irishimmigration.ie/residency-calculator">official residency calculator</a> and the Irish Immigration Service decide.</li>
+  </ul>
+  <p>Counting for another country? See the <a href="/tools/uk-ilr-absence-calculator/">UK ILR and citizenship absence calculator</a>, the <a href="/tools/australian-citizenship-calculator/">Australian</a>, <a href="/tools/canadian-citizenship-calculator/">Canadian</a> and <a href="/tools/nz-citizenship-presence-calculator/">NZ</a> calculators, or the <a href="/tools/country-days-calculator/">days-in-country calculator</a>.</p>
+</section>
+
+<section aria-labelledby="build-list">
+  <h2 id="build-list">How do I build my trip list?</h2>
+  <p>List every trip out of Ireland with its departure and return dates. The <a href="/blog/irish-citizenship-reckonable-residence/#absences-list">guide’s section on building your absences list</a> covers passport stamps, booking emails and permission letters, and <a href="/blog/find-your-travel-history/">how to find your travel history</a> covers more sources. If you have a Whereday Country Days export, paste it into the box above. See <a href="/blog/track-days-in-country-iphone/">how Whereday records country days</a>, and compare options on the <a href="/compare/days-in-country-tracker-apps/">days-in-country apps comparison</a>.</p>
+</section>
+
+<section aria-labelledby="faq">
+  <h2 id="faq">Questions</h2>
+  <h3>What happened to the six-week rule?</h3>
+  <p>Section 15C, in force from 31 July 2023, now sets the limit for the continuous year: up to 70 days of absence, plus up to 30 in exceptional circumstances (<a href="https://revisedacts.lawreform.ie/eli/1956/act/26/section/15C/revised/en/html">s.15C</a>). It replaced the older administrative “six weeks” practice for that year.</p>
+  <h3>Does a day trip to Northern Ireland count as a day abroad?</h3>
+  <p>Section 15C says a day does not include part of a day, so on a reading of the wording a day you spent partly in Ireland is not a full day abroad. That is a reading, not a ruling: check the <a href="https://www.irishimmigration.ie/citizenship/become-an-irish-citizen-by-naturalisation/">official guide</a> if it decides your case. Enter the trip as a same-day trip to see both conventions.</p>
+  <h3>Do student years count?</h3>
+  <p>Time on a permission granted for a course of education or study is not reckonable (<a href="https://revisedacts.lawreform.ie/eli/1956/act/26/section/16A/revised/en/html">s.16A</a>). Enter it as an excluded period. The <a href="https://www.irishimmigration.ie/citizenship/become-an-irish-citizen-by-naturalisation/">official guide</a> explains how this applies to your permission.</p>
+  <h3>What if I am a few days short?</h3>
+  <p>The earliest-date line shows the first date your entered trips pass both counts. Check that date in the <a href="https://irishimmigration.ie/residency-calculator">official residency calculator</a>, and plan to apply with a margin. If you are over 70 days abroad, the extra 30 are not automatic.</p>
+  <h3>Is my data sent anywhere?</h3>
+  <p>No. Dates and pasted text are processed in your browser, and the page has no analytics.</p>
+</section>
+
+<section class="closing" aria-labelledby="record-next"><h2 id="record-next">Keep a day-by-day record of where you were</h2><p>Whereday records the countries you’re in on your iPhone, so your next count starts from dated records instead of a reconstruction, and its Country Days CSV can be pasted into this tool. The record starts when you install the app and does not cover earlier years.</p><a class="button" href="https://apps.apple.com/app/id6761960794">Download free for iPhone</a></section>
+<script type="module" src="/assets/irish.mjs?v=20261213b"></script>
+
+    
+    <nav class="article-toc" aria-labelledby="read-next-title"><h2 id="read-next-title">Read next</h2><ul><li><a href="/blog/irish-citizenship-reckonable-residence/">Read the rule behind the count</a><p>The 1 + 4-in-8 structure, the 70 + 30 days and an invented example.</p></li><li><a href="/blog/track-days-in-country-iphone/">Record the dates automatically</a><p>See how Whereday records country days and exports the CSV.</p></li><li><a href="/blog/find-your-travel-history/">Rebuild your past trips</a><p>Check past trips against official and personal records.</p></li><li><a href="/tools/country-days-calculator/">Count days in other countries</a><p>Check Schengen 90/180, any rolling window and calendar-year totals.</p></li><li><a href="/compare/days-in-country-tracker-apps/">Compare days-in-country apps</a><p>What each app counts, exports and costs.</p></li><li><a href="/tools/uk-ilr-absence-calculator/">Applying in the UK instead?</a><p>Check ILR absences and the British citizenship limits.</p></li></ul></nav>
+  </main>
+  <footer class="site-footer"><a class="brand" href="/">Whereday · isolated.tech</a><div class="footer-links"><a href="/blog/">Guides</a><a href="/compare/">Compare</a><a href="/docs/">Docs</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><!--email_off--><a href="mailto:cody.bontecou@gmail.com">Support</a><!--/email_off--></div></footer>
+  
+<script id="shared-navigation-script" type="module" src="/assets/navigation.mjs?v=20261030"></script>
+</body>
+</html>

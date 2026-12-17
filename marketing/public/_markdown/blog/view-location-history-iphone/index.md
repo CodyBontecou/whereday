@@ -133,7 +133,7 @@ Photos, receipts, and calendar entries may help you remember a day, but they are
 
 ## Record your next day with Whereday
 
-Choosing an app to record from now on? [Compare the options](https://whereday.com/compare/location-history-apps-iphone/).
+Choosing an app to record from now on? [Compare the options](https://whereday.com/compare/location-history-apps-iphone/). Want an app that records places automatically? [Compare them](https://whereday.com/compare/location-history-apps-iphone/#automatic-or-manual).
 
 If you want a separate journal without a Whereday account, try a short recording before a longer trip:
 
@@ -179,6 +179,8 @@ Permission allows location requests; it does not establish what was saved. Check
 ![Whereday’s map home: today’s route coloured by place, visit names, date range chips from Today to All, and the day card](https://whereday.com/screenshots/map-home-480.webp)
 
 Whereday opens on a map of the day; swipe up the day card for the day so far. This illustrative screenshot uses an invented journal.
+
+Need a file? [Export iPhone location history to GPX or CSV](https://whereday.com/blog/export-iphone-location-history/) covers which sources allow it.
 
 ## Remember your next trip.
 Start recording before you go.

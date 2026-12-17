@@ -127,6 +127,7 @@ internal fun WheredayApp(graph: AppGraph, journal: JournalViewModel, onRecord: (
         }
         // What's new after an update, once onboarding and the first plan choice are behind.
         WhatsNewLauncher()
+        LifetimeCancelNotice(graph.purchases)
         if(trackingPaywall) PaywallDialog(purchase,checkout,{buy(it,PurchaseSource.recording)},{graph.purchases.restore(PurchaseSource.recording)},onTrackingPaywallDismiss,source=PurchaseSource.recording)
         val places by graph.history.dao.observePlaces().collectAsStateWithLifecycle(emptyList())
         val count by graph.history.dao.pointCount().collectAsStateWithLifecycle(0L)

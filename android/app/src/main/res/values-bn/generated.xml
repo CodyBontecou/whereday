@@ -1734,6 +1734,8 @@
     <string name="subscription_status_ending">এই মেয়াদের সাথে শেষ</string>
     <string name="subscription_status_lifetime">একবার পেমেন্ট</string>
     <string name="subscription_status_renewing">স্বয়ংক্রিয়ভাবে নবায়ন</string>
+    <string name="subscription_switch_lifetime">লাইফটাইমে বদলান</string>
+    <string name="subscription_switch_lifetime_note">এককালীন ক্রয়। এরপর Google Play-তে আপনার সাবস্ক্রিপশন বাতিল করুন, যাতে আবার চার্জ না হয়।</string>
     <string name="subscription_title">সাবস্ক্রিপশন</string>
     <string name="subscription_title_weekly">সাপ্তাহিক সাবস্ক্রিপশন</string>
     <string name="subscription_title_yearly">বার্ষিক সাবস্ক্রিপশন</string>

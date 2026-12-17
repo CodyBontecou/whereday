@@ -1780,6 +1780,8 @@
     <string name="subscription_status_ending">Prend fin avec cette période</string>
     <string name="subscription_status_lifetime">Payé une fois</string>
     <string name="subscription_status_renewing">Renouvellement automatique</string>
+    <string name="subscription_switch_lifetime">Passer à À vie</string>
+    <string name="subscription_switch_lifetime_note">Achat unique. Résiliez ensuite votre abonnement dans Google Play pour ne plus être facturé.</string>
     <string name="subscription_title">Abonnement</string>
     <string name="subscription_title_weekly">Abonnement hebdomadaire</string>
     <string name="subscription_title_yearly">Abonnement annuel</string>

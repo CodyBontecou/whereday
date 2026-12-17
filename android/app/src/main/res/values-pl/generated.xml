@@ -1826,6 +1826,8 @@
     <string name="subscription_status_ending">Kończy się wraz z tym okresem</string>
     <string name="subscription_status_lifetime">Płatność jednorazowa</string>
     <string name="subscription_status_renewing">Odnawia się automatycznie</string>
+    <string name="subscription_switch_lifetime">Przejdź na Dożywotni</string>
+    <string name="subscription_switch_lifetime_note">Jednorazowy zakup. Potem anuluj subskrypcję w Google Play, aby nie była już naliczana opłata.</string>
     <string name="subscription_title">Subskrypcja</string>
     <string name="subscription_title_weekly">Subskrypcja tygodniowa</string>
     <string name="subscription_title_yearly">Subskrypcja roczna</string>

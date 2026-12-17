@@ -1,0 +1,73 @@
+# The onboarding backfill page promises only what the app does (#310): geotagged photos show
+# as pins on the map and in outings. It must show "PHOTOS ON YOUR MAP" and "See your photos on
+# the map.", keep the "Match photos to places" toggle (onboarding-photos-toggle) on screen, and
+# no longer show the old "Fill earlier pages." copy.
+#
+# The launch is a fresh onboarding (-hasCompletedOnboarding NO) opened straight on the backfill
+# page with the Debug-only --onboarding-page=6 argument, so no earlier page or system alert is
+# involved. The toggle is only checked, never turned on, so no Photos access is asked and no
+# data is written.
+#
+# Prerequisites: an iOS pool simulator with a Debug install of com.bontecou.isome.
+# Side effects: the app is left on the onboarding backfill page.
+version: 1
+requires:
+  platform: ios
+steps:
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - -hasCompletedOnboarding
+          - "NO"
+          - --onboarding-page=6
+          - -Notelet.LatestSeenAppVersion
+          - "2.0"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: onboarding-step-6
+      timeoutMs: 40000
+      bundleId: com.bontecou.isome
+  - echo: "Backfill page: new copy shows, toggle is reachable, old copy is gone."
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: PHOTOS ON YOUR MAP
+      timeoutMs: 10000
+      bundleId: com.bontecou.isome
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: See your photos on the map.
+      timeoutMs: 10000
+      bundleId: com.bontecou.isome
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: onboarding-photos-toggle
+      timeoutMs: 10000
+      bundleId: com.bontecou.isome
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        text: Fill earlier pages.
+      timeoutMs: 10000
+      bundleId: com.bontecou.isome
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        text: DON’T START ON A BLANK PAGE
+      timeoutMs: 10000
+      bundleId: com.bontecou.isome

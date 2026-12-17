@@ -1734,6 +1734,8 @@
     <string name="subscription_status_ending">इस अवधि के साथ समाप्त</string>
     <string name="subscription_status_lifetime">एक बार भुगतान</string>
     <string name="subscription_status_renewing">अपने-आप नवीनीकृत</string>
+    <string name="subscription_switch_lifetime">लाइफ़टाइम पर जाएँ</string>
+    <string name="subscription_switch_lifetime_note">एक बार का भुगतान। इसके बाद Google Play में अपनी सदस्यता रद्द करें ताकि दोबारा शुल्क न लगे।</string>
     <string name="subscription_title">सदस्यता</string>
     <string name="subscription_title_weekly">साप्ताहिक सदस्यता</string>
     <string name="subscription_title_yearly">वार्षिक सदस्यता</string>

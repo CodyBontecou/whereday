@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.ui.res.stringResource
+import com.bontecou.whereday.billing.StorePlan
 import com.bontecou.whereday.platform.PurchaseSource
 import androidx.compose.material.icons.filled.UnfoldMore
 import androidx.compose.material.icons.outlined.ErrorOutline
@@ -101,7 +102,10 @@ internal enum class SettingsDestination {whatsNew,listening,support,countries,li
             if(SubscriptionText.pageCloses(summary,purchase.enforced) && !plans) {LaunchedEffect(Unit) {destination=null};return}
             SubscriptionScreen(summary,purchase.trialProduct!=null,graph.purchases.manageUri(),back,seePlans={plans=true},
                 openManagement={presentation.storeAction {runCatching {managementUriHandler.openUri(graph.purchases.manageUri())}}},
-                restore={presentation.storeAction {graph.purchases.restore(PurchaseSource.settings)}},restoreEnabled=!purchase.busy && !checkout)
+                restore={presentation.storeAction {graph.purchases.restore(PurchaseSource.settings)}},restoreEnabled=!purchase.busy && !checkout,
+                switchToLifetime=if(purchase.product(StorePlan.lifetime)!=null && !purchase.busy && !checkout) {
+                    {presentation.storeAction {if(activity!=null) graph.purchases.purchase(activity,StorePlan.lifetime,PurchaseSource.settings)}}
+                } else null)
             if(plans) PaywallDialog(purchase,checkout,{plan->presentation.storeAction {if(activity!=null) graph.purchases.purchase(activity,plan,PurchaseSource.settings)}},
                 {presentation.storeAction {graph.purchases.restore(PurchaseSource.settings)}},{plans=false},source=PurchaseSource.settings)
             return

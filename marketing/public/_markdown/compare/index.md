@@ -45,6 +45,12 @@ Visited, been, Countries Been, Skratch, visitedplaces.com, Polarsteps and Whered
 
 [Compare countries visited apps](https://whereday.com/compare/countries-visited-apps/)
 
+## [Arc Timeline alternatives for iPhone](https://whereday.com/compare/arc-timeline-alternatives/)
+
+Whereday, Dawarich, Google Timeline and GPS loggers, sorted by why you are leaving Arc Timeline: exports, Google import, Apple Watch, your own server or price.
+
+[Compare Arc Timeline alternatives](https://whereday.com/compare/arc-timeline-alternatives/)
+
 ## [Polarsteps alternatives for iPhone](https://whereday.com/compare/polarsteps-alternatives/)
 
 FindPenguins, Journi, Day One, Apple Journal, Visited, Wanderlog and Whereday, sorted by why you are leaving Polarsteps: privacy, file export, writing, a country map or planning.

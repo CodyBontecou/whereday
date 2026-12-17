@@ -1780,6 +1780,8 @@
     <string name="subscription_status_ending">Termina com este período</string>
     <string name="subscription_status_lifetime">Pagamento único</string>
     <string name="subscription_status_renewing">Renova automaticamente</string>
+    <string name="subscription_switch_lifetime">Mudar para Vitalício</string>
+    <string name="subscription_switch_lifetime_note">Compra única. Depois, cancele sua assinatura no Google Play para não ser cobrado de novo.</string>
     <string name="subscription_title">Assinatura</string>
     <string name="subscription_title_weekly">Assinatura semanal</string>
     <string name="subscription_title_yearly">Assinatura anual</string>

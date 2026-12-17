@@ -1688,6 +1688,8 @@
     <string name="subscription_status_ending">この期間で終了</string>
     <string name="subscription_status_lifetime">1回のお支払い</string>
     <string name="subscription_status_renewing">自動更新</string>
+    <string name="subscription_switch_lifetime">買い切りに切り替える</string>
+    <string name="subscription_switch_lifetime_note">1回のお支払いです。その後、再度請求されないよう Google Play でサブスクリプションを解約してください。</string>
     <string name="subscription_title">サブスクリプション</string>
     <string name="subscription_title_weekly">週額サブスクリプション</string>
     <string name="subscription_title_yearly">年額サブスクリプション</string>

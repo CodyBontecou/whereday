@@ -1,0 +1,70 @@
+# iOS: an active Individual Yearly subscriber opens Settings > Manage (the paywall's management state) and sees
+# "Switch to Lifetime", "Manage subscription" and the active-plan card reading "Renews <date>"; no subscription plans.
+# Uses the debug-only --review-subscriber-paywall launch argument (a synthetic subscriber fixture; no StoreKit session, no purchase).
+# Prerequisites: Whereday debug build on an iOS pool simulator (iPhone, portrait, English).
+# Side effects: none (the fixture is in memory only).
+version: 1
+requires:
+  platform: ios
+steps:
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --review-subscriber-paywall
+          - --seed-screenshot-data
+          - -recapReminder.frequency
+          - "off"
+          - -Notelet.LatestSeenAppVersion
+          - "2.0"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - echo: A fresh install shows the system notification prompt. Tap Don't Allow by point; with no prompt that point is harmless.
+  - await: { idle: true, timeout: 20000 }
+  - tap: { x: 0.40, y: 0.58 }
+  - await: { idle: true }
+  - tap: { x: 0.838, y: 0.922 }
+  - await: { idle: true }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: archive-listening-link
+      timeoutMs: 10000
+  - tap: { x: 0.885, y: 0.117 }
+  - await: { idle: true }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Manage
+      timeoutMs: 10000
+  - tap: { x: 0.5, y: 0.296 }
+  - await: { idle: true }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Switch to Lifetime
+      timeoutMs: 20000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Manage subscription
+      timeoutMs: 5000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Renews
+      timeoutMs: 5000
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        text: Start free trial
+      timeoutMs: 5000

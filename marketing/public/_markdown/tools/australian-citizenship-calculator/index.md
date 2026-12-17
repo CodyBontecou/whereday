@@ -203,4 +203,8 @@ Check 1,350 days and 240 a year.
 
 Count 1,095 days and find the earliest date you could sign.
 
+- [Applying in Ireland instead?](https://whereday.com/tools/irish-citizenship-calculator/)
+
+Check 70 days in the final year and 1,825 days.
+
 Source: https://whereday.com/tools/australian-citizenship-calculator/

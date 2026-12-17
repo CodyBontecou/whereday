@@ -1918,6 +1918,8 @@
     <string name="subscription_status_ending">ينتهي مع هذه الفترة</string>
     <string name="subscription_status_lifetime">دفعة واحدة</string>
     <string name="subscription_status_renewing">يتجدد تلقائيًا</string>
+    <string name="subscription_switch_lifetime">التبديل إلى مدى الحياة</string>
+    <string name="subscription_switch_lifetime_note">دفعة واحدة. بعدها ألغِ اشتراكك في Google Play حتى لا يُحاسَب عليه مجددًا.</string>
     <string name="subscription_title">الاشتراك</string>
     <string name="subscription_title_weekly">اشتراك أسبوعي</string>
     <string name="subscription_title_yearly">اشتراك سنوي</string>

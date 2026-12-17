@@ -45,7 +45,7 @@ class PurchaseController(private val context: Context,
         if(code==BillingClient.BillingResponseCode.OK && plan!=null) remember {PlanRetention.checkoutCompleted(it,plan.plan,result.purchaseTokenHash)}
         if(code==BillingClient.BillingResponseCode.OK && plan!=null && plan.freeTrialDays>0 && result.purchasedAt!=null)
             TrialReminder.schedule(context,result.purchasedAt.plus(java.time.Duration.ofDays(plan.freeTrialDays.toLong())),plan.formattedPrice,plan.plan==StorePlan.yearly)
-        if(code==BillingClient.BillingResponseCode.OK) scope.launch {if(refreshAfter(attempt)==BillingRefreshResult.verified && plan!=null) runCatching {onPurchased()}}
+        if(code==BillingClient.BillingResponseCode.OK) scope.launch {if(refreshAfter(attempt)==BillingRefreshResult.verified && plan!=null) {runCatching {onPurchased()};promptCancelIfNeeded()}}
         else {
             if(code==BillingClient.BillingResponseCode.USER_CANCELED) session.notice(BillingNotice.canceled) else refresh()
         }
@@ -55,6 +55,10 @@ class PurchaseController(private val context: Context,
         { LeaseVerifier(configuration.publicKey,context.packageName,configuration.productIds.toSet(),identity.hash()) },
         PurchaseGrantCache(context),Clock.systemUTC())
     val state=session.state
+    private val cancelPrompts=kotlinx.coroutines.flow.MutableSharedFlow<Unit>(extraBufferCapacity=1)
+    /** Emits right after a verified Lifetime purchase or restore while a subscription still renews: open [manageUri]. */
+    val cancelSubscriptionRequests:kotlinx.coroutines.flow.SharedFlow<Unit> = cancelPrompts
+    private fun promptCancelIfNeeded() {if(LifetimeCancelPrompt.needed(state.value,configuration.subscriptionId)) cancelPrompts.tryEmit(Unit)}
     /** Whether this build sells plans (Play billing configured). Fixed for the process; without it every capability is free. */
     val enforced:Boolean=state.value.enforced
 
@@ -90,7 +94,7 @@ class PurchaseController(private val context: Context,
         val current=state.value
         val product=current.product(plan)
         if(!configuration.configured || current.busy || product==null || restoring.get() ||
-            current.access in setOf(AccessState.active,AccessState.pending) || !checkout.compareAndSet(false,true)) return null
+            !LifetimeCancelPrompt.mayPurchase(current,plan,configuration.subscriptionId) || !checkout.compareAndSet(false,true)) return null
         val attempt=PurchaseAttempt(source,plan)
         milestones()?.recordPurchaseTap(source,plan)
         pendingAttempt.set(attempt);checkoutPlan.set(product)
@@ -123,7 +127,7 @@ class PurchaseController(private val context: Context,
         if(state.value.busy || checkout.value || !restoring.compareAndSet(false,true)) return null
         val attempt=PurchaseAttempt(source,null)
         return scope.launch {
-            try {refreshAfter(attempt,userRestore=true)}
+            try {if(refreshAfter(attempt,userRestore=true)==BillingRefreshResult.verified) promptCancelIfNeeded()}
             finally {restoring.set(false)}
         }
     }

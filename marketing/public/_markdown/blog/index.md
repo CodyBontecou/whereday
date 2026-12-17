@@ -243,6 +243,14 @@ Step by step · 3 of 3
 
 Make a restorable copy or turn your visits into a readable note.
 
+Guide
+
+### [Export iPhone location history to GPX or CSV](https://whereday.com/blog/export-iphone-location-history/)
+
+Which sources can be exported, which cannot, and how to get a GPX or CSV file from Google Timeline or from Whereday.
+
+[See what you can export](https://whereday.com/blog/export-iphone-location-history/)
+
 Backup and restore guide
 
 ### [Back up and restore your location history](https://whereday.com/blog/back-up-iphone-location-history/)
@@ -290,6 +298,30 @@ Guide
 Up to 6 months per visit, what the ETA changes, why repeat visits matter, and why UK tax residence is a different test.
 
 [Read the guide](https://whereday.com/blog/how-long-can-us-citizen-stay-in-uk/)
+
+Guide
+
+### [How long can a US citizen stay in Thailand?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-thailand/)
+
+30 days visa-exempt per entry since 15 September 2026, one 30-day extension, why some sites still say 60, longer-stay visas and the 180-day tax test.
+
+[Read the guide](https://whereday.com/blog/how-long-can-us-citizen-stay-in-thailand/)
+
+Guide
+
+### [How long can a US citizen stay in Japan?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-japan/)
+
+Up to 90 days per visa-free entry, what is officer discretion versus a published rule, extensions, long-stay and digital nomad options, JESTA, and an invented three-trip count.
+
+[Read the guide](https://whereday.com/blog/how-long-can-us-citizen-stay-in-japan/)
+
+Guide
+
+### [How long can a US citizen stay in the Philippines?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-philippines/)
+
+30 days visa-free, how extensions work at the Bureau of Immigration, the ECC after six months, the Balikbayan one-year privilege, and an invented day-by-day count.
+
+[Read the guide](https://whereday.com/blog/how-long-can-us-citizen-stay-in-philippines/)
 
 Guide
 

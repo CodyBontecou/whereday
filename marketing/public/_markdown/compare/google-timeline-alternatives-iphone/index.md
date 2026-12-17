@@ -63,6 +63,8 @@ Access rules. From version 1.8, new users need an eligible trial, subscription o
 
 This is Arc Timeline from Big Paua, not the Arc browser. The [Arc Timeline 4 listing](https://apps.apple.com/us/app/arc-timeline-4/id6740688708) says “All data stored on your device”, “No accounts, no sign-ups”, and “A free trial is included. An active subscription or lifetime purchase is required after the trial period.” [Big Paua’s Arc page](https://www.bigpaua.com/arcapp/) says your timeline is stored on your iPhone, backups to your own iCloud account are optional, and you can export “as JSON or GPX”.
 
+Leaving Arc? See [Arc Timeline alternatives, sorted by why you’re leaving](https://whereday.com/compare/arc-timeline-alternatives/).
+
 Google Timeline import: not documented in the sources checked. The original [Arc Timeline listing](https://apps.apple.com/us/app/arc-timeline-trips-places/id1063151918) stays in place for existing subscribers, while new subscriptions and Lifetime purchases happen in Arc Timeline 4.
 
 ## Self-hosted with Dawarich: when does it make sense?
@@ -113,7 +115,7 @@ Whereday (formerly iso.me) stores records on your iPhone with no Whereday accoun
 
 ### Can I move my history from Arc to Whereday?
 
-No. Whereday does not import Arc, Apple, GPX, KML or GeoJSON data. You can inspect GPX files in the [GPX viewer](https://whereday.com/tools/gpx-viewer/).
+No. Whereday does not import Arc, Apple, GPX, KML or GeoJSON data. You can inspect GPX files in the [GPX viewer](https://whereday.com/tools/gpx-viewer/). See [Arc Timeline alternatives](https://whereday.com/compare/arc-timeline-alternatives/) for what to do with the files.
 
 ### Is there a free option?
 

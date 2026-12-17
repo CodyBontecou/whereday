@@ -93,7 +93,7 @@ No. Each country sets tax residence separately, often with a 183-day test, and b
 
 ## How do you stay longer than 90 days?
 
-A stay beyond 90 days in 180 needs a national long-stay (type D) visa or a residence permit from the specific country; each Schengen state sets its own. Start with that country’s embassy or consulate and the [State Department’s](https://travel.state.gov/) country information. This guide gives no advice on which visa fits. For other destinations see [the UK](https://whereday.com/blog/how-long-can-us-citizen-stay-in-uk/), [Canada](https://whereday.com/blog/how-long-can-us-citizen-stay-in-canada/) and [Mexico](https://whereday.com/blog/how-long-can-us-citizen-stay-in-mexico/).
+A stay beyond 90 days in 180 needs a national long-stay (type D) visa or a residence permit from the specific country; each Schengen state sets its own. Start with that country’s embassy or consulate and the [State Department’s](https://travel.state.gov/) country information. This guide gives no advice on which visa fits. For other destinations see [the UK](https://whereday.com/blog/how-long-can-us-citizen-stay-in-uk/), [Canada](https://whereday.com/blog/how-long-can-us-citizen-stay-in-canada/) and [Mexico](https://whereday.com/blog/how-long-can-us-citizen-stay-in-mexico/), and see [Japan](https://whereday.com/blog/how-long-can-us-citizen-stay-in-japan/).
 
 ## How do you track Schengen days automatically?
 
@@ -130,5 +130,9 @@ See how Whereday records country days and exports the CSV.
 - [Which 183-day rule do you mean?](https://whereday.com/blog/183-day-rule/)
 
 Why 183 days is a tax concept, not an immigration one.
+
+- [Heading to the Philippines?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-philippines/)
+
+Thirty days, extensions at BI and the ECC after six months.
 
 Source: https://whereday.com/blog/how-long-can-us-citizen-stay-in-europe/
