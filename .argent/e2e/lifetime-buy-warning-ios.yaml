@@ -7,7 +7,7 @@
 # Coordinate exceptions: the Lifetime plan card has no id or exact text; the tap point is its accessibility frame centre;
 # the purchase button (id paywall-purchase) is tapped by point too, because the runner tree does not expose the id.
 # Points are for a 402x874 pt iPhone 18 Pro.
-# Prerequisites: a Debug build of com.bontecou.isome installed on an iOS pool simulator (iPhone 18 Pro, portrait, English).
+# Prerequisites: a Debug build of com.bontecou.isome built from this branch and freshly installed on an iOS pool simulator (iPhone 18 Pro, portrait, English).
 # The first launch resets the "shown" flag itself (--reset-lifetime-notice).
 # Side effects (simulator only): sets the lifetimeSubscriptionNoticeShown default.
 version: 1

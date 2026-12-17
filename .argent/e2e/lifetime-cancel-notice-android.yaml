@@ -3,8 +3,8 @@
 # subscription page directly (#387). Real Play billing can't run here, so this drives the mapQa-only
 # LifetimeCancelDemoActivity: the real LifetimeCancelNoticeHost fed the synthetic `lifetime-renewing` billing state, with
 # a button that emits the request a verified purchase would. "Play opened" counts the openPlay calls instead of leaving the app.
-# Prerequisites: the disposable QA package com.bontecou.whereday.mapqa (never com.bontecou.whereday) installed from this
-# branch on an English pool emulator. The first start uses LifetimeCancelDemoResetActivity, which forgets the "shown" flag, so a rerun also starts with the notice unseen.
+# Prerequisites: the disposable QA package com.bontecou.whereday.mapqa (never com.bontecou.whereday) freshly installed from this
+# branch (`./gradlew :app:assembleMapQa`, `adb install -r`: an older install lacks the demo activities) on an English pool emulator. The first start uses LifetimeCancelDemoResetActivity, which forgets the "shown" flag, so a rerun also starts with the notice unseen.
 # Side effects (QA package only): the lifetime_cancel_notice "shown" preference. No journal, Play or billing writes.
 # No coordinate exceptions.
 version: 1
