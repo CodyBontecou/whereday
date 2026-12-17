@@ -30,7 +30,7 @@ In this post
 
 Where Timeline is, per Google’s help pages
 | Device | Where | Full guide
-| Android | Google Maps → your profile picture → Your Timeline | [Open Timeline on Android](https://whereday.com/blog/android-location-history/#open-timeline)
+| Android | Google Maps → your profile picture → Your Timeline | [Google Maps Timeline on Android](https://whereday.com/blog/android-location-history/#quick-answer)
 | iPhone | Same path in the Google Maps app | [Timeline on iPhone](https://whereday.com/blog/google-maps-timeline-iphone/#answer)
 | Computer | Not available for Maps on your computer. Use the Google Maps app on your phone. | [See below](https://whereday.com/blog/google-maps-timeline/#computer)
 

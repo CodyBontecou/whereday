@@ -726,8 +726,8 @@ struct OnboardingView: View {
         let showsPhotos = photoDayCounts != nil
         let found = PhotoDayHistogram.daysFound(in: counts)
         return VStack(alignment: .leading, spacing: 16) {
-            titleBlock("DON’T START ON A BLANK PAGE", "Fill earlier pages.")
-            Text("Your photos already know where you’ve been. Whereday pins them to days and places. They never leave your library.")
+            titleBlock("PHOTOS ON YOUR MAP", "See your photos on the map.")
+            Text("Geotagged photos show up as pins on your map and in outings, next to what Whereday records. They never leave your library.")
                 .font(.subheadline)
                 .foregroundStyle(TE.textMuted)
                 .fixedSize(horizontal: false, vertical: true)
