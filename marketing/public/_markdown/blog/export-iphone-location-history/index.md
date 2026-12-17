@@ -138,4 +138,8 @@ Record in Whereday and export points as GPX.
 
 Pick a format using the same invented trip.
 
+- [Put the export on Google Maps](https://whereday.com/blog/gpx-to-google-maps/)
+
+Import the GPX into My Maps on a computer, then view it on iPhone.
+
 Source: https://whereday.com/blog/export-iphone-location-history/

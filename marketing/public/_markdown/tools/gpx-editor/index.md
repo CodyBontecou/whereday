@@ -209,6 +209,10 @@ Open it in the GPX viewer and compare points, segments and times.
 
 Keep gx:Track times and see what was dropped.
 
+- [Too big for My Maps? Split it, then import](https://whereday.com/blog/gpx-to-google-maps/)
+
+Split by day, then import one file per layer.
+
 - [Record your next route](https://whereday.com/blog/record-iphone-route-gpx/)
 
 Record in Whereday and export points as GPX.
