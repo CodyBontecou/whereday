@@ -44,8 +44,11 @@ final class SwitchToLifetimeStoreKitTests: XCTestCase {
         XCTAssertEqual(PaywallView.lifetimeSwitchOption(for: plan), lifetime, file: file, line: line)
         XCTAssertNotNil(store.product(for: lifetime), file: file, line: line)
 
-        let outcome = await store.purchase(lifetime)
-        XCTAssertEqual(outcome, .succeeded, file: file, line: line)
+        // Product.purchase() needs a UI scene and an Apple Account sheet, which a unit-test host lacks (it returns
+        // .userCancelled), so the Lifetime transaction is bought in the local test session and StoreManager
+        // re-reads entitlements exactly as it does after a purchase.
+        try await session.buyProduct(identifier: lifetime.productID)
+        await store.checkEntitlement()
         XCTAssertTrue(store.lifetimeWithRenewingSubscription, "cancel step offered after the Lifetime purchase", file: file, line: line)
         XCTAssertFalse(store.activePurchaseOption?.isSubscription ?? true, "Lifetime is granted", file: file, line: line)
         XCTAssertEqual(store.activePurchaseOption?.isFamilyPlan, lifetime.isFamilyPlan, file: file, line: line)
