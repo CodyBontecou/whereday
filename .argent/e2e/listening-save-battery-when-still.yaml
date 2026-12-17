@@ -7,7 +7,7 @@
 # A fresh install asks for notification permission at launch; the test answers it with a tap.
 # Coordinate exception: tapping archive-listening-link by id fails in Argent's iOS tree even while
 # the element is visible, so that tap uses its point (0.5, 0.63), followed by a header check. The toggle taps likewise
-# use its point (0.5, 0.704) after scrolling to a fixed reference; each is followed by a value check on the id.
+# use its point (0.5, 0.72) after that swipe; each is followed by a value check on the id.
 # Side effects (synthetic data only): --seed-screenshot-data replaces app data with synthetic
 # screenshot days and marks onboarding complete; the setting ends off.
 version: 1
@@ -58,27 +58,15 @@ steps:
       selector:
         text: RECORDING · WHAT STAYS ON THIS IPHONE
       timeoutMs: 10000
-  - echo: Scroll to the very bottom (a fixed reference), then back up twice so the toggle sits at a known point.
+  - echo: Scroll Fine-tune into view with one slow swipe (a slow drag settles to within a few points).
   - tool: gesture-swipe
-    args: { fromX: 0.5, fromY: 0.85, toX: 0.5, toY: 0.1, momentum: false }
-  - await: { idle: true }
-  - tool: gesture-swipe
-    args: { fromX: 0.5, fromY: 0.85, toX: 0.5, toY: 0.1, momentum: false }
-  - await: { idle: true }
-  - tool: gesture-swipe
-    args: { fromX: 0.5, fromY: 0.85, toX: 0.5, toY: 0.1, momentum: false }
-  - await: { idle: true }
-  - tool: gesture-swipe
-    args: { fromX: 0.5, fromY: 0.85, toX: 0.5, toY: 0.1, momentum: false }
-  - await: { idle: true }
-  - tool: gesture-swipe
-    args: { fromX: 0.5, fromY: 0.85, toX: 0.5, toY: 0.1, momentum: false }
-  - await: { idle: true }
-  - tool: gesture-swipe
-    args: { fromX: 0.5, fromY: 0.2, toX: 0.5, toY: 0.8, momentum: false }
-  - await: { idle: true }
-  - tool: gesture-swipe
-    args: { fromX: 0.5, fromY: 0.2, toX: 0.5, toY: 0.8, momentum: false }
+    args:
+      fromX: 0.5
+      fromY: 0.8
+      toX: 0.5
+      toY: 0.35
+      momentum: false
+      durationMs: 1200
   - await: { idle: true }
   - tool: await-ui-element
     args:
@@ -88,7 +76,7 @@ steps:
       expectedText: "moving wakes it again 0"
       timeoutMs: 10000
   - echo: Default is off. Switch it on and expect value 1.
-  - tap: { x: 0.5, y: 0.704 }
+  - tap: { x: 0.5, y: 0.72 }
   - tool: await-ui-element
     args:
       condition: text
@@ -127,27 +115,15 @@ steps:
       selector:
         text: RECORDING · WHAT STAYS ON THIS IPHONE
       timeoutMs: 10000
-  - echo: Scroll to the very bottom (a fixed reference), then back up twice so the toggle sits at a known point.
+  - echo: Scroll Fine-tune into view with one slow swipe (a slow drag settles to within a few points).
   - tool: gesture-swipe
-    args: { fromX: 0.5, fromY: 0.85, toX: 0.5, toY: 0.1, momentum: false }
-  - await: { idle: true }
-  - tool: gesture-swipe
-    args: { fromX: 0.5, fromY: 0.85, toX: 0.5, toY: 0.1, momentum: false }
-  - await: { idle: true }
-  - tool: gesture-swipe
-    args: { fromX: 0.5, fromY: 0.85, toX: 0.5, toY: 0.1, momentum: false }
-  - await: { idle: true }
-  - tool: gesture-swipe
-    args: { fromX: 0.5, fromY: 0.85, toX: 0.5, toY: 0.1, momentum: false }
-  - await: { idle: true }
-  - tool: gesture-swipe
-    args: { fromX: 0.5, fromY: 0.85, toX: 0.5, toY: 0.1, momentum: false }
-  - await: { idle: true }
-  - tool: gesture-swipe
-    args: { fromX: 0.5, fromY: 0.2, toX: 0.5, toY: 0.8, momentum: false }
-  - await: { idle: true }
-  - tool: gesture-swipe
-    args: { fromX: 0.5, fromY: 0.2, toX: 0.5, toY: 0.8, momentum: false }
+    args:
+      fromX: 0.5
+      fromY: 0.8
+      toX: 0.5
+      toY: 0.35
+      momentum: false
+      durationMs: 1200
   - await: { idle: true }
   - tool: await-ui-element
     args:
@@ -157,7 +133,7 @@ steps:
       expectedText: "moving wakes it again 1"
       timeoutMs: 10000
   - echo: Clean up, switch it back off.
-  - tap: { x: 0.5, y: 0.704 }
+  - tap: { x: 0.5, y: 0.72 }
   - tool: await-ui-element
     args:
       condition: text
