@@ -1375,6 +1375,7 @@ struct LocationMapView: View {
             )
             .accessibilityLabel("Location map")
             .accessibilityValue(mapAccessibilitySummary)
+            .accessibilityIdentifier("map.canvas")
         }
     }
 
@@ -2611,6 +2612,11 @@ struct LocationMapView: View {
             parts.append(String(localized: "Showing \(filteredPoints.count) of \(viewModel.mapLocationPointCount) path points"))
         } else {
             parts.append(String(localized: "\(filteredPoints.count) path points"))
+        }
+        if traceDay.isSingleDay, showTravelPath, !isRouteReplayEnabled {
+            // How the day's movements are drawn: arcs by default, the recorded GPS route with Full routes.
+            parts.append(MapLayerPreferences.shouldDrawRawRoute(fullRoutes: showFullRoutes)
+                         ? String(localized: "Movements: recorded routes") : String(localized: "Movements: arcs"))
         }
 
         if showPhotoMarkers {
