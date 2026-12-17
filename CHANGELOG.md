@@ -23,6 +23,11 @@ default), `aspect=W:H`, `duration=M:SS`. Media paths are app bundle resources. T
 in `CHANGELOG.<language>.md` (for example `CHANGELOG.de.md`) next to this file and must be added
 to the IsoMe target's resources; English is the fallback.
 
+## [2.0.5] - 2026-12-17
+
+### Changed
+- The photos step in onboarding now explains more clearly that your geotagged photos show up as pins on your map and in outings, and never leave your library.
+
 ## [2.0.3] - 2026-11-21
 
 ### Added
