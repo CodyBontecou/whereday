@@ -46,6 +46,7 @@ class AppMilestones(
     private var override:RegionRule?=null
     private var choice=SharingChoice.undecided
     private var regionAttempted=false
+    private var lookingUp=false
     private val waiting=mutableListOf<MilestoneEvent>()
     private var flushing=false
     private var started=false
@@ -62,16 +63,34 @@ class AppMilestones(
         if(!started) {started=true;application?.registerActivityLifecycleCallbacks(BackgroundFlush())}
         return scope.launch {
             load()
-            val source=region
-            if(source!=null && override==null && storedRule==null && !regionAttempted) {
-                // A failed lookup is not cached: asked again next launch, and treated as opt-in now.
-                source.fetch()?.let {storedRule=it;store.regionRule=it}
-                regionAttempted=true
-                resolveWaiting()
-            }
+            if(!regionAttempted) lookUpRegion()
             publish()
             send()
         }
+    }
+
+    /**
+     * The app came back to the foreground: after a failed lookup, ask again, so a slow or offline first launch in an
+     * opt-out region still counts the milestones that waited.
+     */
+    fun retryRegion():Job=scope.launch {
+        load()
+        if(!regionAttempted) return@launch // start() is still asking
+        if(lookUpRegion()) send()
+    }
+
+    /** Asks the region once (release builds) when it isn't known; true when this answered it. */
+    private suspend fun lookUpRegion():Boolean {
+        val source=region
+        if(source==null || override!=null || storedRule!=null || lookingUp) return false
+        lookingUp=true
+        // A failed lookup is not cached: treated as opt-in for the prompt, and what was reached keeps waiting.
+        val rule=try {source.fetch()} finally {lookingUp=false}
+        regionAttempted=true
+        if(rule!=null) {storedRule=rule;store.regionRule=rule}
+        resolveWaiting()
+        publish()
+        return rule!=null
     }
 
     /** QA (debug builds, `UITEST_MILESTONES_REGION`): force the rule and start from a fresh install state. */
@@ -133,6 +152,7 @@ class AppMilestones(
     private fun current()=MilestoneConsent(override ?: storedRule,choice,override!=null || storedRule!=null || regionAttempted)
 
     private fun resolveWaiting() {
+        if(current().waiting) return // still unknown: keep waiting for a retry
         val sharing=current().sharing
         var changed=false
         waiting.forEach {changed=ledger.record(it,sharing) || changed}
@@ -165,7 +185,9 @@ class AppMilestones(
     /** Sends the queue when the last activity stops (the app went to the background). */
     private inner class BackgroundFlush:Application.ActivityLifecycleCallbacks {
         private var visible=0
-        override fun onActivityStarted(activity:Activity) {visible++}
+        override fun onActivityStarted(activity:Activity) {
+            if(visible++==0 && !activity.isChangingConfigurations) retryRegion()
+        }
         override fun onActivityStopped(activity:Activity) {
             visible=(visible-1).coerceAtLeast(0)
             if(visible==0 && !activity.isChangingConfigurations) flush()

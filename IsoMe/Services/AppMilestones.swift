@@ -391,10 +391,12 @@ final class AppMilestoneRecorder: ObservableObject {
     private let sender: AppMilestoneSender
     private let regionLookup: AppMilestoneRegionLookup?
     private var state: AppMilestoneState
-    /// Milestones reached while the region lookup is in flight. Kept in memory
-    /// only; queued if the region turns out to be opt-out, otherwise dropped.
+    /// Milestones an undecided install reached before the region answer, including
+    /// while a failed lookup waits for its retry. Kept in memory only; queued if the
+    /// region turns out to be opt-out, dropped if it is opt-in or the user decides first.
     private var awaitingRegion: [AppMilestoneEvent] = []
     private var started = false
+    private var isLookingUp = false
     private var isFlushing = false
     /// Last batch handed to the log in `.logOnly` delivery (QA/test inspection).
     private(set) var lastLoggedPayload: AppMilestonePayload?
@@ -487,18 +489,36 @@ final class AppMilestoneRecorder: ObservableObject {
     func resolveRegionIfNeeded() async {
         // Without a lookup (debug builds) the region stays unknown: onboarding shows
         // nothing and an undecided user records nothing.
-        guard !regionResolved, let regionLookup else { return }
+        guard !regionResolved, let regionLookup, !isLookingUp else { return }
+        isLookingUp = true
         let rule = await regionLookup()
-        if let rule {
-            state.regionRule = rule
-            persist()
-        }
-        // A failed lookup is not cached (asked again next launch) and counts as opt-in.
-        regionRule = rule
+        isLookingUp = false
+        // A failed lookup is not cached and counts as opt-in for the prompt; what was
+        // reached so far keeps waiting for `retryRegionIfNeeded`.
         regionResolved = true
+        if let rule { answerRegion(rule) }
+    }
+
+    /// When the app comes back to the foreground after a failed lookup: asks again,
+    /// so a slow or offline first launch in an opt-out region still counts its first steps.
+    func retryRegionIfNeeded() async {
+        guard delivery != .disabled, regionResolved, regionRule == nil, let regionLookup, !isLookingUp else { return }
+        isLookingUp = true
+        let rule = await regionLookup()
+        isLookingUp = false
+        guard let rule, regionRule == nil else { return }
+        answerRegion(rule)
+        await flush()
+    }
+
+    private func answerRegion(_ rule: AppMilestoneRegionRule) {
+        state.regionRule = rule
+        persist()
+        regionRule = rule
         let held = awaitingRegion
         awaitingRegion = []
-        if isSharing { held.forEach(enqueue) }
+        // Opt-out queues what waited; opt-in never counts it retroactively.
+        if choice == .undecided && isSharing { held.forEach(enqueue) }
     }
 
     // MARK: Consent
@@ -515,9 +535,11 @@ final class AppMilestoneRecorder: ObservableObject {
         guard delivery != .disabled else { return }
         choice = newChoice
         state.choice = newChoice
+        // Milestones reached before the decision never count retroactively (Allow on the
+        // cover re-records it), whatever the region turns out to be.
+        awaitingRegion = []
         if newChoice == .declined {
             state.queue = []
-            awaitingRegion = []
         }
         persist()
     }
@@ -532,8 +554,9 @@ final class AppMilestoneRecorder: ObservableObject {
             assertionFailure("Unknown milestone \(event.key)")
             return
         }
-        if !regionResolved && choice == .undecided {
-            // Decide once the region is known (opt-out queues it, opt-in drops it).
+        if regionRule == nil && choice == .undecided {
+            // Decide once the region is known (opt-out queues it, opt-in drops it); a
+            // failed lookup keeps it waiting for the retry.
             if !awaitingRegion.contains(event) && !state.recorded.contains(event.key) {
                 awaitingRegion.append(event)
             }
