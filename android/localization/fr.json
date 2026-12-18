@@ -1,6 +1,6 @@
 {
   "locale": "fr",
-  "defaultSourceSha256": "745ef18a8db98be7ee42bcd7e84fe58584c84f166da1ce2b6ef92a6e1aba3495",
+  "defaultSourceSha256": "41a7816cfeaa6dc5ea9f9f47154b1530d201fd0e582dcd7563a3c399b7f74684",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -2299,6 +2299,8 @@
     "milestones_notice": "Des statistiques de configuration anonymes aident à améliorer Whereday. Désactivez-les dans Paramètres.",
     "milestones_prompt": "Partager des statistiques de configuration anonymes pour aider à améliorer Whereday ?",
     "milestones_settings_body": "Compte les étapes de configuration atteintes. Aucune position, donnée personnelle ni identifiant.",
-    "milestones_settings_title": "Partager des statistiques de configuration anonymes"
+    "milestones_settings_title": "Partager des statistiques de configuration anonymes",
+    "subscription_switch_lifetime": "Passer à À vie",
+    "subscription_switch_lifetime_note": "Achat unique. Résiliez ensuite votre abonnement dans Google Play pour ne plus être facturé."
   }
 }

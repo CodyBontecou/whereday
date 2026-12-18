@@ -1,6 +1,6 @@
 {
   "locale": "bn",
-  "defaultSourceSha256": "745ef18a8db98be7ee42bcd7e84fe58584c84f166da1ce2b6ef92a6e1aba3495",
+  "defaultSourceSha256": "41a7816cfeaa6dc5ea9f9f47154b1530d201fd0e582dcd7563a3c399b7f74684",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -2239,6 +2239,8 @@
     "milestones_notice": "বেনামী সেটআপ গণনা Whereday উন্নত করতে সাহায্য করে। সেটিংসে বন্ধ করুন।",
     "milestones_prompt": "Whereday উন্নত করতে বেনামী সেটআপ গণনা শেয়ার করবেন?",
     "milestones_settings_body": "কোন সেটআপ ধাপে পৌঁছানো হয়েছে তা গণনা করে। কোনো অবস্থান, ব্যক্তিগত ডেটা বা শনাক্তকারী নয়।",
-    "milestones_settings_title": "বেনামী সেটআপ গণনা শেয়ার করুন"
+    "milestones_settings_title": "বেনামী সেটআপ গণনা শেয়ার করুন",
+    "subscription_switch_lifetime": "লাইফটাইমে বদলান",
+    "subscription_switch_lifetime_note": "এককালীন ক্রয়। এরপর Google Play-তে আপনার সাবস্ক্রিপশন বাতিল করুন, যাতে আবার চার্জ না হয়।"
   }
 }
