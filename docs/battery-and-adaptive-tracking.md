@@ -24,6 +24,10 @@ Off by default (Listening → Fine-tune). When on:
 - The stay is recorded by visit monitoring, so the timeline stays continuous. No new permissions are used (no Motion & Fitness).
 - Expected resume: iOS typically reports a geofence exit after roughly 100–200 m of movement, often within 1–2 minutes. This is not guaranteed.
 
+## Owner decisions
+- Ships without battery or resume-delay measurements (decided 2026-12-18); the table below stays empty until someone measures.
+- Stays opt-in (off by default, `StationaryPolicy.defaultEnabled = false`) until it has been tested properly in the field.
+
 ## Measuring (needs a real iPhone)
 Numbers have **not** been measured yet. To fill in the table: leave the phone idle for 4+ hours with the setting off, then on, comparing Settings → Battery usage (Whereday, background) or an Instruments Energy Log/Location trace; then walk away and note the time until points resume.
 
