@@ -81,6 +81,7 @@ struct IsoMeApp: App {
                 NotificationCenter.default.post(name: .appDidBecomeActive, object: nil)
                 Task { await DailyExportScheduler.shared.runIfDue() }
                 RecapReminderScheduler.shared.noteForeground()
+                Task { await AppMilestoneRecorder.shared.retryRegionIfNeeded() }
             case .inactive:
                 break
             case .background:

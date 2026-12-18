@@ -301,6 +301,22 @@ Up to 6 months per visit, what the ETA changes, why repeat visits matter, and wh
 
 Guide
 
+### [How long can a US citizen stay in Vietnam?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-vietnam/)
+
+Up to 90 days per e-visa entry, the 30-day Phu Quoc exception, why some sites say 30 days, longer-stay options and the 183-day tax rule.
+
+[Read the guide](https://whereday.com/blog/how-long-can-us-citizen-stay-in-vietnam/)
+
+Guide
+
+### [How long can a US citizen stay in India?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-india/)
+
+180 days in a calendar year on e-Tourist and paper tourist visas, the 30-day e-visa, a visa table, an invented three-trip count and longer-stay options.
+
+[Read the guide](https://whereday.com/blog/how-long-can-us-citizen-stay-in-india/)
+
+Guide
+
 ### [How long can a US citizen stay in Thailand?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-thailand/)
 
 30 days visa-exempt per entry since 15 September 2026, one 30-day extension, why some sites still say 60, longer-stay visas and the 180-day tax test.

@@ -29,5 +29,8 @@ class MilestoneConsentTest {
         assertEquals(WelcomeConsent.none,c(null,SharingChoice.undecided,resolved=false).welcome)
         assertTrue(c(null,SharingChoice.undecided,resolved=false).waiting)
         assertFalse(c(null,SharingChoice.allowed,resolved=false).waiting)
+        // A failed lookup shows the prompt, but what was reached keeps waiting for a retry.
+        assertTrue(c(null,SharingChoice.undecided,resolved=true).waiting)
+        assertFalse(c(RegionRule.optIn,SharingChoice.undecided,resolved=true).waiting)
     }
 }
