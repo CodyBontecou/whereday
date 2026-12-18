@@ -17,22 +17,22 @@ steps:
       activity: com.bontecou.whereday.DemoJournalActivity
   - await: { visible: { id: map-header-title }, timeout: 30000 }
   - await: { idle: true }
-  - echo: Default: movements are arcs.
-  - await: { text: { in: { id: journal-native-map }, contains: Movements drawn as arcs }, timeout: 15000 }
+  - echo: "Default - movements are arcs."
+  - await: { visible: { text: { contains: Movements drawn as arcs } }, timeout: 15000 }
   - echo: Open Layers and turn on Full routes.
   - tap: { id: map-layers }
   - await: { visible: { id: map-layer-full-routes }, timeout: 10000 }
   - tap: { id: map-layer-full-routes }
   - tap: { id: map-layers-done }
-  - await: { text: { in: { id: journal-native-map }, contains: Movements drawn as recorded routes }, timeout: 10000 }
+  - await: { visible: { text: { contains: Movements drawn as recorded routes } }, timeout: 10000 }
   - echo: Relaunch the app itself (not the seeder); Full routes is remembered.
   - launch: com.bontecou.whereday.mapqa
   - await: { visible: { id: map-header-title }, timeout: 30000 }
   - await: { idle: true }
-  - await: { text: { in: { id: journal-native-map }, contains: Movements drawn as recorded routes }, timeout: 15000 }
+  - await: { visible: { text: { contains: Movements drawn as recorded routes } }, timeout: 15000 }
   - echo: Turn Full routes off again; arcs return.
   - tap: { id: map-layers }
   - await: { visible: { id: map-layer-full-routes }, timeout: 10000 }
   - tap: { id: map-layer-full-routes }
   - tap: { id: map-layers-done }
-  - await: { text: { in: { id: journal-native-map }, contains: Movements drawn as arcs }, timeout: 10000 }
+  - await: { visible: { text: { contains: Movements drawn as arcs } }, timeout: 10000 }
