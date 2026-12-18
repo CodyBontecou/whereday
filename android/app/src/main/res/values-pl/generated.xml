@@ -724,6 +724,7 @@
     <string name="map_home_last_stop">Ostatni postój · %s</string>
     <string name="map_home_layer_endpoints">Początek i koniec</string>
     <string name="map_home_layer_endpoints_help">Gdzie zaczyna się zakres i ostatni punkt</string>
+    <string name="map_home_layer_full_routes">Pełne trasy</string>
     <string name="map_home_layer_live">Bieżąca sesja</string>
     <string name="map_home_layer_live_help">Trasa nagrywana teraz</string>
     <string name="map_home_layer_match_roads">Dopasuj do dróg</string>

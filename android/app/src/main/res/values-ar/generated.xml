@@ -768,6 +768,7 @@
     <string name="map_home_last_stop">آخر توقف · %s</string>
     <string name="map_home_layer_endpoints">البداية والنهاية</string>
     <string name="map_home_layer_endpoints_help">حيث يبدأ النطاق وآخر نقطة</string>
+    <string name="map_home_layer_full_routes">المسارات الكاملة</string>
     <string name="map_home_layer_live">الجلسة المباشرة</string>
     <string name="map_home_layer_live_help">المسار الذي يُسجَّل الآن</string>
     <string name="map_home_layer_match_roads">طابق الطرق</string>

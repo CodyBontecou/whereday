@@ -658,6 +658,7 @@
     <string name="map_home_last_stop">最後の立ち寄り · %s</string>
     <string name="map_home_layer_endpoints">開始と終了</string>
     <string name="map_home_layer_endpoints_help">期間の始まりと最新の点</string>
+    <string name="map_home_layer_full_routes">完全なルート</string>
     <string name="map_home_layer_live">記録中のセッション</string>
     <string name="map_home_layer_live_help">今記録中のルート</string>
     <string name="map_home_layer_match_roads">道路に合わせる</string>

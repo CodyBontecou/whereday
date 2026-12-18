@@ -443,7 +443,7 @@ private class JournalMapRenderer {
         val art=remember(context,dark) {MapMarkerArt(context,dark)}
         val homeInks=wd
         val strings=mapHomeStrings()
-        renderer.home=remember(home.mode,home.replayAhead,home.focusCandidates,contents,roadGeometry,visits,visitFocus,homeInks,art,strings,layers,replay!=null) {
+        renderer.home=remember(home.mode,home.layers.fullRoutes,home.replayAhead,home.focusCandidates,contents,roadGeometry,visits,visitFocus,homeInks,art,strings,layers,replay!=null) {
             buildMapHomeRender(home,contents,roadGeometry,visits,visitFocus,homeInks,art,strings,layers,replay!=null)
         }
         val density=LocalDensity.current

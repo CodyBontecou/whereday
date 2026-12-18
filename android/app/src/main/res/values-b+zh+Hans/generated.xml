@@ -658,6 +658,7 @@
     <string name="map_home_last_stop">上一个停留 · %s</string>
     <string name="map_home_layer_endpoints">起点和终点</string>
     <string name="map_home_layer_endpoints_help">范围的起点和最新的点</string>
+    <string name="map_home_layer_full_routes">完整路线</string>
     <string name="map_home_layer_live">实时记录</string>
     <string name="map_home_layer_live_help">正在记录的路线</string>
     <string name="map_home_layer_match_roads">匹配道路</string>

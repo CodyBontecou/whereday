@@ -680,6 +680,7 @@
     <string name="map_home_last_stop">Última parada · %s</string>
     <string name="map_home_layer_endpoints">Inicio y fin</string>
     <string name="map_home_layer_endpoints_help">Dónde empieza el rango y el último punto</string>
+    <string name="map_home_layer_full_routes">Rutas completas</string>
     <string name="map_home_layer_live">Sesión en curso</string>
     <string name="map_home_layer_live_help">La ruta que se está grabando ahora</string>
     <string name="map_home_layer_match_roads">Ajustar a calles</string>

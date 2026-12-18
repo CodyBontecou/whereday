@@ -680,6 +680,7 @@
     <string name="map_home_last_stop">पिछला पड़ाव · %s</string>
     <string name="map_home_layer_endpoints">शुरुआत और अंत</string>
     <string name="map_home_layer_endpoints_help">अवधि कहाँ शुरू होती है और सबसे नया पॉइंट</string>
+    <string name="map_home_layer_full_routes">पूरे रूट</string>
     <string name="map_home_layer_live">लाइव सत्र</string>
     <string name="map_home_layer_live_help">अभी रिकॉर्ड हो रहा रास्ता</string>
     <string name="map_home_layer_match_roads">सड़कों से मिलाएँ</string>

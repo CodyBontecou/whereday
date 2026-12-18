@@ -1,6 +1,6 @@
 {
   "locale": "es",
-  "defaultSourceSha256": "41a7816cfeaa6dc5ea9f9f47154b1530d201fd0e582dcd7563a3c399b7f74684",
+  "defaultSourceSha256": "bbfbee5272cacec0b9ee7b75657fa4e82d19c8b311388feeb446d38af0b99427",
   "catalog": {
     "common_continue": "Continue",
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
@@ -698,6 +698,7 @@
     "map_home_layer_endpoints_help": "Dónde empieza el rango y el último punto",
     "map_home_layer_live": "Sesión en curso",
     "map_home_layer_live_help": "La ruta que se está grabando ahora",
+    "map_home_layer_full_routes": "Rutas completas",
     "map_home_layer_match_roads": "Ajustar a calles",
     "map_home_layer_online": "Mapa de calles",
     "map_home_layer_path": "Trayecto",

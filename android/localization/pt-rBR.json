@@ -1,7 +1,7 @@
 {
   "locale": "pt-rBR",
   "catalogLocale": "pt-BR",
-  "defaultSourceSha256": "41a7816cfeaa6dc5ea9f9f47154b1530d201fd0e582dcd7563a3c399b7f74684",
+  "defaultSourceSha256": "bbfbee5272cacec0b9ee7b75657fa4e82d19c8b311388feeb446d38af0b99427",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -717,6 +717,7 @@
     "map_home_layer_endpoints_help": "Onde o período começa e o ponto mais recente",
     "map_home_layer_live": "Sessão ao vivo",
     "map_home_layer_live_help": "O trajeto sendo gravado agora",
+    "map_home_layer_full_routes": "Rotas completas",
     "map_home_layer_match_roads": "Ajustar às ruas",
     "map_home_layer_online": "Mapa de ruas",
     "map_home_layer_path": "Caminho de viagem",
