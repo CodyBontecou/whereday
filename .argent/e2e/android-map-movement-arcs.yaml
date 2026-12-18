@@ -5,7 +5,7 @@
 # Prerequisites: the disposable QA package com.bontecou.whereday.mapqa (never com.bontecou.whereday) on an English
 # Android emulator, freshly installed. DemoJournalActivity (mapQa-only) skips onboarding and seeds a synthetic
 # San Francisco week with today's movements, and resets the map layers, so every run starts from the same state.
-# Side effects (QA package only): replaces the QA package's history with the synthetic week and leaves Full routes on.
+# Side effects (QA package only): replaces the QA package's history with the synthetic week and leaves Full routes off.
 version: 1
 requires:
   platform: android
