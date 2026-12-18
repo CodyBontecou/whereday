@@ -110,7 +110,7 @@ Before tagging, `CHANGELOG.md` (shown in the app's What's new) needs a `## [1.4.
 
 - **SwiftUI-first** — prefer SwiftUI over UIKit unless a feature genuinely requires it.
 - **No external dependencies** — the project deliberately uses only Apple frameworks. Adding a Swift Package needs a strong justification and discussion first.
-- **Privacy by default** — no analytics, no telemetry, no network calls that ship user data off-device.
+- **Privacy by default** — no analytics or telemetry beyond the anonymous, identifier-free setup counts in [docs/analytics/app-milestones.md](docs/analytics/app-milestones.md) (fixed step names only, never locations), and no network calls that ship user data off-device.
 - **Match existing patterns** — read the surrounding files before adding a new model, service, or view.
 
 ## Tests

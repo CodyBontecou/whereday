@@ -24,6 +24,9 @@
 		F8AA00000000000000000001 /* MonthRecapTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8AA00000000000000000002 /* MonthRecapTests.swift */; };
         CB1030000000000000000001 /* OnboardingLaunchConfigurationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB1030000000000000000002 /* OnboardingLaunchConfigurationTests.swift */; };
 		CA1029B00000000000000001 /* RetiredAnalyticsCleanup.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA1029A00000000000000001 /* RetiredAnalyticsCleanup.swift */; };
+		CA1029B00000000000000002 /* AppMilestones.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA1029A00000000000000002 /* AppMilestones.swift */; };
+		CA1029B00000000000000003 /* AppMilestoneRecorderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA1029A00000000000000003 /* AppMilestoneRecorderTests.swift */; };
+		CA1029B00000000000000004 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = CA1029A00000000000000004 /* PrivacyInfo.xcprivacy */; };
 		CA1029B00000000000000000 /* PaywallContext.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA1029A00000000000000000 /* PaywallContext.swift */; };
 		CA1E00870000000000000001 /* TEActionContrastTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA1E00870000000000000002 /* TEActionContrastTests.swift */; };
 		B05100000000000000000002 /* PaidTrackingMigration.swift in Sources */ = {isa = PBXBuildFile; fileRef = B05100000000000000000001 /* PaidTrackingMigration.swift */; };
@@ -332,6 +335,9 @@
 		F8AA00000000000000000002 /* MonthRecapTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonthRecapTests.swift; sourceTree = "<group>"; };
         CB1030000000000000000002 /* OnboardingLaunchConfigurationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingLaunchConfigurationTests.swift; sourceTree = "<group>"; };
 		CA1029A00000000000000001 /* RetiredAnalyticsCleanup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RetiredAnalyticsCleanup.swift; sourceTree = "<group>"; };
+		CA1029A00000000000000002 /* AppMilestones.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppMilestones.swift; sourceTree = "<group>"; };
+		CA1029A00000000000000003 /* AppMilestoneRecorderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppMilestoneRecorderTests.swift; sourceTree = "<group>"; };
+		CA1029A00000000000000004 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		CA1029A00000000000000000 /* PaywallContext.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallContext.swift; sourceTree = "<group>"; };
 		CA1E00870000000000000002 /* TEActionContrastTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TEActionContrastTests.swift; sourceTree = "<group>"; };
 		B05100000000000000000001 /* PaidTrackingMigration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaidTrackingMigration.swift; sourceTree = "<group>"; };
@@ -656,6 +662,7 @@
 				F0A70000212F00000000F0A7 /* Fonts */,
 				A1000010212F000000000010 /* Info.plist */,
 				A100001D212F00000000001D /* IsoMe.entitlements */,
+				CA1029A00000000000000004 /* PrivacyInfo.xcprivacy */,
 				A1FFFFFB212EFFFFFFFF0003 /* Models */,
 				A1FFFFFC212EFFFFFFFF0004 /* Services */,
 				A1FFFFFD212EFFFFFFFF0005 /* Views */,
@@ -701,6 +708,7 @@
 				A100001B212F00000000001B /* LiveActivityManager.swift */,
 				7A2C2BFF043232B2FF2E0BED /* StoreManager.swift */,
 				CA1029A00000000000000001 /* RetiredAnalyticsCleanup.swift */,
+				CA1029A00000000000000002 /* AppMilestones.swift */,
 				CA1029A00000000000000000 /* PaywallContext.swift */,
 				E1000002212F000000000002 /* LogManager.swift */,
 				A7D1C0DE0000000000000003 /* LaunchGuard.swift */,
@@ -881,6 +889,7 @@
 				ADC016151E6D0BFAAE919E34 /* MapHomeTests.swift */,
 				0B0A00000000000000000004 /* OnboardingPageOneTests.swift */,
 				0B0A00000000000000000007 /* OnboardingFreeWeekTests.swift */,
+				CA1029A00000000000000003 /* AppMilestoneRecorderTests.swift */,
 				0C0B00000000000000000004 /* RecapReminderTests.swift */,
 				0D1D00000000000000000002 /* DayDistanceTests.swift */,
 				0B0A00000000000000000008 /* StoreKitQASessionTests.swift */,
@@ -1134,6 +1143,7 @@
 				FEC1000B212F00010000000B /* remote-past-visits.mp4 in Resources */,
 				76CE00000000000000000002 /* manual-visit-shortcuts.mp4 in Resources */,
 				B2000005212F000100000005 /* Localizable.xcstrings in Resources */,
+				CA1029B00000000000000004 /* PrivacyInfo.xcprivacy in Resources */,
 				B2000006212F000100000006 /* InfoPlist.xcstrings in Resources */,
 				B200000B212F00010000000B /* AppShortcuts.xcstrings in Resources */,
 			);
@@ -1273,6 +1283,7 @@
 				AF000001212F000100000001 /* DailyDistanceTracker.swift in Sources */,
 				BC063EB88C436E8BF576E318 /* StoreManager.swift in Sources */,
 				CA1029B00000000000000001 /* RetiredAnalyticsCleanup.swift in Sources */,
+				CA1029B00000000000000002 /* AppMilestones.swift in Sources */,
 				CA1029B00000000000000000 /* PaywallContext.swift in Sources */,
 				DC2E3601C25B2712AD33AE98 /* PaywallView.swift in Sources */,
 				E1000001212F000100000001 /* AppInfo.swift in Sources */,
@@ -1372,6 +1383,7 @@
 				AE16151E6D0BFAAE919E3458 /* MapHomeTests.swift in Sources */,
 				0B0A00000000000000000104 /* OnboardingPageOneTests.swift in Sources */,
 				0B0A00000000000000000107 /* OnboardingFreeWeekTests.swift in Sources */,
+				CA1029B00000000000000003 /* AppMilestoneRecorderTests.swift in Sources */,
 				0C0B00000000000000000104 /* RecapReminderTests.swift in Sources */,
 				0D1D00000000000000000102 /* DayDistanceTests.swift in Sources */,
 				0B0A00000000000000000108 /* StoreKitQASessionTests.swift in Sources */,

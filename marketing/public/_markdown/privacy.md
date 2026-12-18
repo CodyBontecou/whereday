@@ -8,7 +8,7 @@ August 22, 2026
 
 Updated
 
-November 6, 2026
+December 12, 2026
 
 Scope
 
@@ -38,6 +38,7 @@ The App may make network requests in the following circumstances:
 
 - Apple system services (optional): if readable place names are enabled, coordinates are sent to Apple's geocoding service. Place search, nearby-business suggestions, road-matched route lines, and lock-screen map snapshots also use Apple Maps services. These requests are handled by Apple and governed by Apple's privacy policy.
 - Earlier-version onboarding analytics: beginning with version 1.8, production builds disable onboarding/purchase analytics and discard queued unsent events. Earlier versions enable first-party analytics by default: onboarding steps, permission/tracking choices, paywall interactions, product IDs, purchase/restore outcomes, coarse technical errors, app version/build, and platform. Our Cloudflare-hosted service stores these with random installation/event IDs and receipt time. These are installation-linked records, not anonymous aggregate counts. Reports do not include coordinates, visits, routes, addresses, place names, photos, export contents, or text you enter. We use them to understand onboarding/purchases and diagnose failures, not cross-company targeted advertising or data-broker sharing.
+- Anonymous setup counts (newer versions): fixed step names and labels with no identifier, as described under [App setup counts](https://whereday.com/privacy#app-setup-counts). You can turn them off in Settings.
 - Webhook delivery (off by default, Pro): if you configure a webhook, the App posts your location points and visits, in your chosen format, directly to the endpoint you specify. Credentials are stored in the iOS Keychain; Whereday never sees your endpoint or your data.
 - Scheduled export wake-ups (only if enabled): our Cloudflare-hosted service stores a separate installation identifier, Apple push token, platform/bundle identifier, time zone, schedule settings, and service timing information so it can send scheduled wake-ups. It receives no location records, export contents, folder names, or file names. The scheduling identifier is stored in Keychain and may survive uninstalling the app.
 - Optional myself.md purchase claims in earlier versions: if you choose to verify an eligible lifetime purchase, Whereday sends signed App Store purchase proof to myself.md, which verifies eligibility with Apple and retains the purchase source and transaction reference. Redeeming while signed in associates the purchase with your myself.md account to grant access and prevent duplicate claims. The proof request sends neither location history nor payment-card details. This feature is disabled in version 1.8. The separate site describes account handling in its [Privacy Policy](https://myself.md/privacy).
@@ -53,8 +54,21 @@ The Android app keeps your journal on your device in the same way. Android cloud
 - Purchase verification: to unlock paid features, the app sends your Google Play purchase token, the product ID, a public key created on your device for this installation, a signature, and a Google Play Integrity token to our purchase verifier, a Cloudflare-hosted service. The verifier checks the purchase with Google Play and the integrity token with Google, then returns a short-lived signed pass the app keeps on the device. It stores one-time challenges for five minutes, and SHA-256 hashes of the purchase token and device key with the date first seen, to limit each purchase to five devices. Those hashes have no automatic expiry. It stores no location data, account, name, or email.
 - Device location: the app reads your position from Android's location services (Google Play services' fused location provider). Whereday itself does not send that position anywhere except as listed here.
 - Webhook delivery (off by default, paid): works as on iPhone. Location points and visits go only to the endpoint you configure.
+- Anonymous setup counts (newer versions): work as on iPhone; see [App setup counts](https://whereday.com/privacy#app-setup-counts).
 
 Photos you link to places are read on your device and never uploaded. The Android app contains no advertising or third-party analytics SDKs and does not use the advertising ID.
+
+## App setup counts
+
+Newer versions of the iPhone, iPad and Android apps (from December 2026) can send anonymous setup counts so we can see which onboarding steps people reach and where they stop. Each count is a fixed step name with a short fixed label, for example "the location step appeared" or "location access: while using", sent together with whether you allowed sharing or it was on by default, the platform (iOS or Android) and the app version. Each installation sends each count at most once.
+
+- No identifiers: no installation, device, account or advertising ID and no timestamps. Counts cannot be linked to each other or to you.
+- Never your journal: no locations or coordinates, place names, dates, visits, routes, photos, numbers of days, export contents or anything you type.
+- Consent follows this website's rule for your region: in the EEA, the UK and Switzerland, and whenever the region can't be determined, nothing is recorded or sent until you tap Allow on the first onboarding screen or turn the switch on in Settings. Elsewhere sharing is on by default and the first onboarding screen says so. To decide, the app asks whereday.com which rule applies to your connection's region and keeps only that answer on the device.
+- Turn it off at any time with "Share anonymous setup counts" in Settings (iPhone and iPad: Settings › Help & diagnostics; Android: Settings › Data and privacy). Turning it off also deletes counts that were not sent yet.
+- Storage: our Cloudflare-hosted service adds the country Cloudflare derives from the connection and keeps only a daily total per platform, app version, country, consent type and count for 400 days. It does not store your IP address or user agent.
+
+The Apple Watch app, widgets, Live Activities and Shortcuts send nothing. Debug and test builds never send. These counts are separate from the installation-linked events of the earlier versions described under Network Requests.
 
 ## Data Export
 
@@ -62,7 +76,7 @@ You can export visits, route points, and outings at any time as JSON, CSV, Markd
 
 ## Analytics and Tracking
 
-Whereday contains no third-party analytics SDKs, no advertising frameworks, and no trackers from other companies. Production version 1.8 disables optional onboarding/purchase telemetry. Earlier versions collect the installation-linked events described above. Scheduling and optional earlier-version purchase claims use the technical records described in this policy. This website (not the App) additionally uses Cloudflare Web Analytics, which does not use cookies and does not track you across other sites. After the existing analytics exclusion check allows measurement, the website also counts page loads and App Store link activations by public page, link placement, UTC day, and a coarse referrer category (search, internal, other, or direct). These counters use no cookies, browser storage, visitor identifiers, raw referrer URLs, query strings, or location files. They measure activations, not unique visitors, installs, or purchases. This collection is disabled when the browser sends Global Privacy Control or Do Not Track. Cloudflare hosts the aggregate counters. On selected acquisition pages, App Store download links also include a public campaign label and developer provider token so Apple can report campaign downloads and purchases subject to its reporting rules. These labels contain no personal information or location records.
+Whereday contains no third-party analytics SDKs, no advertising frameworks, and no trackers from other companies. Production version 1.8 disables optional onboarding/purchase telemetry; earlier versions collect the installation-linked events described above. Newer versions send only the anonymous, identifier-free setup counts described under App setup counts, which you can turn off. Scheduling and optional earlier-version purchase claims use the technical records described in this policy. This website (not the App) additionally uses Cloudflare Web Analytics, which does not use cookies and does not track you across other sites. After the existing analytics exclusion check allows measurement, the website also counts page loads and App Store link activations by public page, link placement, UTC day, and a coarse referrer category (search, internal, other, or direct). These counters use no cookies, browser storage, visitor identifiers, raw referrer URLs, query strings, or location files. They measure activations, not unique visitors, installs, or purchases. This collection is disabled when the browser sends Global Privacy Control or Do Not Track. Cloudflare hosts the aggregate counters. On selected acquisition pages, App Store download links also include a public campaign label and developer provider token so Apple can report campaign downloads and purchases subject to its reporting rules. These labels contain no personal information or location records.
 
 ## Third-Party Services
 
@@ -84,7 +98,7 @@ You can delete locally stored journal data in Settings. Deleting local records o
 
 ### Retention of technical records
 
-Earlier-version analytics events have no configured automatic expiry in our analytics service. Version 1.8 stops sending these events and discards unsent queued events, but does not automatically erase events already received.
+Earlier-version analytics events have no configured automatic expiry in our analytics service. Version 1.8 stops sending these events and discards unsent queued events, but does not automatically erase events already received. App setup counts are daily totals without any identifier, so there is no per-person record to find or delete; they are kept for 400 days.
 
 After the scheduling service successfully receives a disable request, it deletes the active schedule. Device registrations have no age-based expiry; they are removed when Apple reports an invalid push token or a device-deletion request is processed. Turning scheduling off does not itself remove every device registration.
 

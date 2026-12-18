@@ -1,0 +1,72 @@
+# Setup counts consent, opt-out region: the first onboarding screen shows the one-line notice
+# (sharing on by default) and no Allow / No thanks prompt; the notice belongs to the cover only
+# (docs/analytics/app-milestones.md).
+# iOS pool simulator (iPhone 18 Pro, 402x874 pt, portrait, English, default text size).
+#
+# Prerequisites: Whereday Debug build installed. `-UITEST_ANALYTICS_REGION opt-out` forces the
+# opt-out rule with fresh in-memory consent state on every launch (Debug never POSTs).
+# Side effects: moves onboarding to the intent step (no choice saved); counts are only logged
+# under the AppMilestones logger category.
+#
+# The `hidden` check on onboarding-analytics-allow has no `visible` partner in this file:
+# ios-analytics-consent-opt-in.yaml proves that id resolves when the prompt is shown.
+#
+# Coordinate exception: "Start my journal" (onboarding-next) is an anonymous AXButton in
+# Argent's iOS runner tree (see onboarding-page-one.yaml), so the tap keeps its recorded
+# point and raw await-ui-element checks on the ids prove the destination.
+version: 2
+requires:
+  platform: ios
+steps:
+  - echo: Launch onboarding with an opt-out region forced; expect the cover with the
+      one-line notice and no Allow prompt
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - -hasCompletedOnboarding
+          - NO
+          - --onboarding-page=0
+          - -UITEST_ANALYTICS_REGION
+          - opt-out
+          - -Notelet.LatestSeenAppVersion
+          - "2.0"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+          - -webhook.enabled
+          - NO
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: onboarding-step-0
+      timeoutMs: 20000
+  - await: { idle: true }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: onboarding-analytics-notice
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: onboarding-analytics-allow
+  - echo: Notice shown, no prompt; tap Start my journal; expect the intent screen
+      (onboarding-step-1) and the notice gone
+  - tool: gesture-tap
+    args: { x: 0.5, y: 0.856 }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: onboarding-step-1
+  - await: { idle: true }
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: onboarding-analytics-notice

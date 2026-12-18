@@ -39,7 +39,9 @@ private data class ClearConfirmation(val id:Long,val attempt:Long)
 @Composable internal fun SettingsContent(settings:AppSettings,placeCount:Int,count:Long,commands:SettingsActionState,clear:JournalClearState,
     actions:SettingsActions,scroll:LazyListState=rememberLazyListState(),onBack:(()->Unit)?=null,planCard:(@Composable ()->Unit)?=null,
     /** Reopens the Clear All Data confirmation once, as iOS re-presents ClearDataSheet after a backup. */
-    reopenClear:Boolean=false,reopenedClear:()->Unit={}) {
+    reopenClear:Boolean=false,reopenedClear:()->Unit={},
+    /** "Share anonymous setup counts" (docs/analytics/app-milestones.md); null hides the switch. Off deletes the unsent queue. */
+    setupCounts:Boolean?=null,onSetupCounts:(Boolean)->Unit={}) {
     val resources=LocalContext.current.resources
     val number=NumberFormat.getIntegerInstance(LocalConfiguration.current.locales[0])
     val busy=clear.busy
@@ -115,7 +117,8 @@ private data class ClearConfirmation(val id:Long,val attempt:Long)
         item("place-count") {WdSectionFooter(pluralStringResource(R.plurals.settings_place_count,placeCount,number.format(placeCount)),Modifier.testTag("settings-place-count"))}
         item("privacy") {WdSectionHeader(stringResource(R.string.settings_privacy))}
         item("privacy-card") {WdCard(card) {
-            WdNavRow(stringResource(R.string.usage_title),enabled=!busy,onClick={navigate(SettingsDestination.usage)})
+            if(setupCounts!=null) SettingsToggle(stringResource(R.string.milestones_settings_title),setupCounts,!busy,Modifier.testTag("settings-analytics-toggle"),
+                detail=stringResource(R.string.milestones_settings_body),change=onSetupCounts)
             WdNavRow(stringResource(R.string.road_settings_title),enabled=!busy,onClick={navigate(SettingsDestination.roads)})
             WdNavRow(stringResource(R.string.visits_title),enabled=!busy,onClick={navigate(SettingsDestination.visitsOnly)})
             SettingsToggle(stringResource(R.string.settings_geocoding),settings.networkGeocoding,editable,Modifier.testTag("settings-geocoding").semantics {contentDescription=geocoding},divider=false) {value->edit {it.copy(networkGeocoding=value)}}

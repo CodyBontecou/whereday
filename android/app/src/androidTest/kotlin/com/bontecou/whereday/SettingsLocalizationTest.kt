@@ -94,7 +94,7 @@ class SettingsLocalizationTest {
     }
     @Test fun everyTranslatedDestinationAndSystemActionDispatchesOnlyItsOwnIntent() {
         show()
-        val rows=listOf("Días por país" to SettingsDestination.countries,"Fotos" to SettingsDestination.photos,"Administrar lugares guardados" to SettingsDestination.places,"Añadir lugar guardado" to SettingsDestination.addPlace,"Estadísticas de uso" to SettingsDestination.usage,"Visualización por carreteras" to SettingsDestination.roads,"Exportaciones automáticas" to SettingsDestination.exports,"Webhooks" to SettingsDestination.webhooks,"Acceso de automatización" to SettingsDestination.automation,"Datos geográficos y licencias" to SettingsDestination.licenses,"Ayuda e información" to SettingsDestination.support)
+        val rows=listOf("Días por país" to SettingsDestination.countries,"Fotos" to SettingsDestination.photos,"Administrar lugares guardados" to SettingsDestination.places,"Añadir lugar guardado" to SettingsDestination.addPlace,"Visualización por carreteras" to SettingsDestination.roads,"Exportaciones automáticas" to SettingsDestination.exports,"Webhooks" to SettingsDestination.webhooks,"Acceso de automatización" to SettingsDestination.automation,"Datos geográficos y licencias" to SettingsDestination.licenses,"Ayuda e información" to SettingsDestination.support)
         for((label,destination) in rows) {click(label);assertEquals(destination,destinations.last())}
         click("Permisos de ubicación y notificaciones");click("Elegir carpeta de exportación")
         assertEquals(listOf("permissions","folder"),calls);assertTrue(updates.isEmpty())
