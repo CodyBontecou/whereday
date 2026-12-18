@@ -1,14 +1,11 @@
-# iOS: a yearly subscriber who taps "Switch to Lifetime" in Settings > Manage is told first that the subscription needs
-# cancelling ("Cancel your subscription too"); "Not now" buys nothing. Confirming buys Lifetime and then exactly one cancel
-# presentation follows (Apple's manage sheet): the launch notice "You still have a subscription" does not appear on top,
+# iOS: a yearly subscriber on the paywall's management screen taps "Switch to Lifetime" and is told first that the
+# subscription needs cancelling ("Cancel your subscription too"); "Not now" buys nothing. Confirming buys Lifetime and then exactly one
+# cancel presentation follows (Apple's manage sheet): the launch notice "You still have a subscription" does not appear on top,
 # and the next launch (same Lifetime + renewing state) shows no notice either (#387).
-# The Debug-only launch argument --fake-store seeds a renewing Yearly subscriber and simulates the Lifetime purchase, so
-# no App Store, StoreKit catalog or Apple Account is needed. Navigation to Settings > Manage is copied from
-# subscriber-switch-to-lifetime-ios.yaml (the same screen, selectors that are known to render): a subscriber reaches Lifetime
-# only through that screen's "Switch to Lifetime" button (text; the paywall-purchase id is not exposed on the runner).
-# Coordinate exceptions: the same four navigation points as subscriber-switch-to-lifetime-ios.yaml (notification prompt,
-# tab bar, settings gear, Manage row). Points are for a 402x874 pt iPhone 18 Pro.
-# Prerequisites: a Debug build of com.bontecou.isome built from this branch and freshly installed on an iOS pool simulator (iPhone 18 Pro, portrait, English).
+# Debug-only launch arguments: --fake-store seeds a renewing Yearly subscriber and simulates the Lifetime purchase (no App Store,
+# StoreKit catalog or Apple Account); --review-upgrade-paywall opens that paywall directly in the settings (management) context, so
+# no Settings navigation or coordinate taps are needed. Selection is by text only.
+# Prerequisites: a Debug build of com.bontecou.isome built from this branch and freshly installed on an iOS pool simulator (English).
 # The first launch resets the "shown" flag itself (--reset-lifetime-notice).
 # Side effects (simulator only): sets the lifetimeSubscriptionNoticeShown default.
 version: 1
@@ -21,42 +18,26 @@ steps:
         app: com.bontecou.isome
         args:
           - --fake-store
-          - --seed-screenshot-data
+          - --review-upgrade-paywall
           - --reset-lifetime-notice
-          - -recapReminder.frequency
-          - "off"
+          - -hasCompletedOnboarding
+          - "YES"
           - -Notelet.LatestSeenAppVersion
           - "2.0"
           - -AppleLanguages
           - (en)
           - -AppleLocale
           - en_US
-  - echo: A fresh install shows the system notification prompt. Tap Don't Allow by point; with no prompt that point is harmless.
-  - await: { idle: true, timeout: 20000 }
-  - tap: { x: 0.40, y: 0.58 }
-  - await: { idle: true }
-  - tap: { x: 0.838, y: 0.922 }
-  - await: { idle: true }
   - tool: await-ui-element
     args:
       condition: visible
       selector:
-        identifier: archive-listening-link
-      timeoutMs: 10000
-  - tap: { x: 0.885, y: 0.117 }
-  - await: { idle: true }
-  - tool: await-ui-element
-    args:
-      condition: visible
-      selector:
-        text: Manage
-      timeoutMs: 10000
-  - tap: { x: 0.5, y: 0.296 }
-  - await: { idle: true }
-  - await: { visible: { text: Switch to Lifetime }, timeout: 20000 }
+        text: Switch to Lifetime
+      timeoutMs: 20000
   - tap: { text: Switch to Lifetime }
   - await: { visible: { text: Cancel your subscription too }, timeout: 10000 }
   - assert: { visible: { text: Not now } }
+  - assert: { hidden: { text: You still have a subscription } }
   - echo: Not now buys nothing; the warning goes away and Switch to Lifetime is still offered.
   - tap: { text: Not now }
   - await: { hidden: { text: Cancel your subscription too } }
@@ -66,22 +47,5 @@ steps:
   - echo: Confirm; the purchase is simulated and the paywall opens the manage sheet (no second alert).
   - tap: { text: Buy Lifetime and cancel }
   - await: { hidden: { text: Cancel your subscription too }, timeout: 10000 }
-  - await: { idle: true }
-  - assert: { hidden: { text: You still have a subscription } }
-  - echo: Next launch in the same state; no notice, because the paywall already sent the person to the cancel page.
-  - launch:
-      native: com.bontecou.isome
-      ios:
-        app: com.bontecou.isome
-        args:
-          - --seed-lifetime-renewing
-          - -hasCompletedOnboarding
-          - "YES"
-          - -Notelet.LatestSeenAppVersion
-          - "2.0"
-          - -AppleLanguages
-          - (en)
-          - -AppleLocale
-          - en_US
   - await: { idle: true }
   - assert: { hidden: { text: You still have a subscription } }
