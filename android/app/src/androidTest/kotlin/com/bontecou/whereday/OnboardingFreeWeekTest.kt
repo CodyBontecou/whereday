@@ -8,7 +8,7 @@ import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.test.platform.app.InstrumentationRegistry
 import com.bontecou.whereday.billing.*
-import com.bontecou.whereday.platform.UsageAuthorization
+import com.bontecou.whereday.platform.LocationAuthorization
 import org.junit.*
 import org.junit.Assert.*
 
@@ -33,10 +33,10 @@ class OnboardingFreeWeekTest {
     private var notificationRequests=0
     private val finished=mutableListOf<OnboardingDecision>()
 
-    private fun show(intents:Set<OnboardingIntent> = OnboardingIntent.DEFAULT,authorization:UsageAuthorization=UsageAuthorization.foreground) {
+    private fun show(intents:Set<OnboardingIntent> = OnboardingIntent.DEFAULT,authorization:LocationAuthorization=LocationAuthorization.foreground) {
         compose.setContent {MaterialTheme {
             Onboarding({},{notificationRequests++},authorization=authorization,
-                access=RecordingAccessState(if(authorization==UsageAuthorization.unknown) LocationPrecision.none else LocationPrecision.precise,notifications),
+                access=RecordingAccessState(if(authorization==LocationAuthorization.unknown) LocationPrecision.none else LocationPrecision.precise,notifications),
                 initialIntents=intents,notificationRequestAvailable=true,
                 offer=OnboardingOffer(billing,checkout,{bought+=it},{restores++},{retries++}),initialStep=OnboardingStep.tonight) {finished+=it}
         }}
@@ -181,7 +181,7 @@ class OnboardingFreeWeekTest {
         compose.onNodeWithTag("paywall-lead-routes").assertExists()
     }
     @Test fun withoutLocationTheTimelineSaysWhenRecordingStarts() {
-        show(authorization=UsageAuthorization.unknown)
+        show(authorization=LocationAuthorization.unknown)
         compose.onNodeWithTag("onboarding-trial-timeline").assert(hasContentDescription(target.getString(R.string.onboarding_trial_today_no_location),substring=true))
         startTrial().performClick()
         compose.runOnIdle {billing=billing.copy(access=AccessState.active)}

@@ -49,6 +49,7 @@ struct OnboardingView: View {
 
     @ObservedObject private var locationManager: LocationManager
     @ObservedObject private var storeManager: StoreManager
+    @ObservedObject private var milestones = AppMilestoneRecorder.shared
     @StateObject private var checkout: OnboardingCheckout
 
     @State private var step: OnboardingStep
@@ -152,10 +153,18 @@ struct OnboardingView: View {
         .onChange(of: locationManager.currentLocation) { _, location in
             captureStampFix(location)
         }
-        .onChange(of: step) { _, newStep in
+        .onChange(of: step) { oldStep, newStep in
+            recordLeaving(oldStep, for: newStep)
             prepare(newStep)
+            recordStep(newStep)
         }
-        .onAppear { prepare(step) }
+        .onAppear {
+            prepare(step)
+            recordStep(step)
+        }
+        .onChange(of: finalOfferLabel) { _, _ in
+            if step == .tonight { recordFinalOffer() }
+        }
         .onChange(of: checkout.isDone) { _, isDone in
             if isDone { showsAllPlans = false }
         }
@@ -310,7 +319,7 @@ struct OnboardingView: View {
     private var coverPage: some View {
         VStack(alignment: .leading, spacing: 28) {
             OnboardingCoverDial()
-                .frame(width: 248, height: 248)
+                .frame(width: coverDialSize, height: coverDialSize)
                 .frame(maxWidth: .infinity)
             VStack(alignment: .leading, spacing: 10) {
                 headline("Every day\nis a page.", size: 42)
@@ -1049,6 +1058,9 @@ struct OnboardingView: View {
 
     private var standardControls: some View {
         VStack(spacing: 6) {
+            if step == .cover {
+                setupCountsConsent
+            }
             Button(action: handlePrimaryAction) {
                 Text(primaryTitle)
             }
@@ -1148,6 +1160,7 @@ struct OnboardingView: View {
         switch step {
         case .cover:
             OnboardingIntentStore.save(intents)
+            recordDone(startsTracking: false, opensImport: true)
             onComplete(false, true)
         default:
             // "Not now", "Skip — start fresh", "Set up later": move on without changing anything.
@@ -1192,7 +1205,128 @@ struct OnboardingView: View {
     private func completeOnboarding(opensImport: Bool) {
         OnboardingIntentStore.save(intents)
         ExportPreferencesStore.seedFromOnboarding(intents: intents)
+        recordDone(startsTracking: locationManager.hasLocationPermission, opensImport: opensImport)
         onComplete(locationManager.hasLocationPermission, opensImport)
+    }
+
+    // MARK: Anonymous setup counts (docs/analytics/app-milestones.md)
+
+    /// The cover dial gives up room on short screens (iPhone SE) while the consent row is showing.
+    private var coverDialSize: CGFloat {
+        milestones.welcomePresentation != .none && UIScreen.main.bounds.height < 700 ? 188 : 248
+    }
+
+    /// Opt-out regions: one muted line. Opt-in regions: one compact row with No thanks / Allow.
+    @ViewBuilder
+    private var setupCountsConsent: some View {
+        switch milestones.welcomePresentation {
+        case .none:
+            EmptyView()
+        case .notice:
+            Text("Anonymous setup counts help improve Whereday. Turn off in Settings.")
+                .font(.caption)
+                .foregroundStyle(TE.textMuted)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity)
+                .padding(.bottom, 4)
+                .accessibilityIdentifier("onboarding-analytics-notice")
+        case .prompt:
+            HStack(spacing: 8) {
+                Text("Share anonymous setup counts to help improve Whereday?")
+                    .font(.caption)
+                    .foregroundStyle(TE.textMuted)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                Button {
+                    milestones.decline()
+                } label: {
+                    Text("No thanks")
+                        .font(.caption.weight(.medium))
+                        .foregroundStyle(TE.textMuted)
+                        .padding(.horizontal, 6)
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("onboarding-analytics-decline")
+                Button {
+                    milestones.allow()
+                    milestones.record(.onboardingStep, AppMilestoneLabels.onboardingStep(step))
+                } label: {
+                    Text("Allow")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(TE.surface)
+                        .padding(.horizontal, 14)
+                        .frame(minHeight: 32)
+                        .background(Capsule().fill(TE.textPrimary))
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("onboarding-analytics-allow")
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 2)
+            .background(RoundedRectangle(cornerRadius: 14).fill(TE.card))
+            .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(TE.border, lineWidth: 1))
+            .padding(.bottom, 4)
+        }
+    }
+
+    private func recordStep(_ step: OnboardingStep) {
+        milestones.record(.onboardingStep, AppMilestoneLabels.onboardingStep(step))
+        if step == .tonight { recordFinalOffer() }
+        Task { await milestones.flush() }
+    }
+
+    /// Choices are counted when their step is left forward, so going back and changing them counts once.
+    private func recordLeaving(_ oldStep: OnboardingStep, for newStep: OnboardingStep) {
+        guard newStep.rawValue > oldStep.rawValue else { return }
+        switch oldStep {
+        case .intent:
+            AppMilestoneLabels.intents(intents).forEach { milestones.record(.onboardingIntent, $0) }
+        case .pen:
+            milestones.record(.recordingDetail, AppMilestoneLabels.recordingDetail(recordingDetail))
+        case .permission:
+            milestones.record(.locationAccess, AppMilestoneLabels.locationAccess(locationStatusLabel))
+        case .stamp:
+            milestones.record(.firstPlace, AppMilestoneLabels.firstPlace(saved: stampedPlaceName != nil, hadFix: stampFix != nil))
+        case .backfill:
+            let access = viewModel.photoLibraryAccessState
+            milestones.record(.photoMatching, AppMilestoneLabels.photoMatching(
+                enabled: automaticPhotoSyncEnabled, accessDenied: access == .denied || access == .restricted))
+        default:
+            break
+        }
+    }
+
+    private var locationStatusLabel: CLAuthorizationStatusLabel {
+        switch locationManager.authorizationStatus {
+        case .authorizedAlways: .always
+        case .authorizedWhenInUse: .whileUsing
+        case .denied, .restricted: .denied
+        default: .notDetermined
+        }
+    }
+
+    private var finalOfferLabel: String {
+        let yearly = familyPlan ? IsoMePurchaseOption.familyYearly : .individualYearly
+        return AppMilestoneLabels.finalOffer(
+            route: finalRoute,
+            hasProducts: !storeManager.productsByID.isEmpty,
+            trialEligible: storeManager.trialEligibleProductIDs.contains(yearly.productID)
+        )
+    }
+
+    private func recordFinalOffer() {
+        guard !checkout.isDone else { return }
+        milestones.record(.finalOffer, finalOfferLabel)
+    }
+
+    private func recordDone(startsTracking: Bool, opensImport: Bool) {
+        milestones.record(.onboardingDone, AppMilestoneLabels.onboardingDone(startsTracking: startsTracking, opensImport: opensImport))
+        Task { await milestones.flush() }
     }
 
     private func finish() {

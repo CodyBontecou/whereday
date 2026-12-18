@@ -1,6 +1,6 @@
 # Whereday
 
-The unpublished candidate removes custom in-app analytics, installation-linked event uploads, and advertising attribution. Upgrades erase retired local analytics state. Essential purchase, scheduling, provider and user-requested services remain; myself.md purchase claims stay disabled. Earlier released versions and retained server data require a separate approved retirement. Website measurement is a separate surface and is not removed by this app change.
+Custom in-app analytics, installation-linked event uploads, and advertising attribution are removed, and upgrades erase retired local analytics state. The apps send only anonymous, identifier-free setup counts (fixed onboarding step names, never locations; consent by region, a Settings switch turns them off), described in [docs/analytics/app-milestones.md](docs/analytics/app-milestones.md). Essential purchase, scheduling, provider and user-requested services remain; myself.md purchase claims stay disabled. Earlier released versions and retained server data require a separate approved retirement. Website measurement is a separate surface and is not removed by this app change.
 
 > **Open source location journaling for iPhone and Apple Watch, with your working history stored on your device.**
 
