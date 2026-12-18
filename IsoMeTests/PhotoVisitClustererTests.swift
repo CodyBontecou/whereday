@@ -1,4 +1,5 @@
 import XCTest
+import CoreLocation
 @testable import IsoMe
 
 final class PhotoVisitClustererTests: XCTestCase {
@@ -43,5 +44,14 @@ final class PhotoVisitClustererTests: XCTestCase {
         let twentyFour = PhotoVisitSuggestionRange.dates(weeks: 24, now: now)
         XCTAssertLessThanOrEqual(twelve.lowerBound, Calendar.current.date(byAdding: .day, value: -(PhotoDayHistogram.dayCount - 1), to: Calendar.current.startOfDay(for: now))!)
         XCTAssertLessThan(twentyFour.lowerBound, twelve.lowerBound)
+    }
+
+    func testNearestSavedPlaceWithinItsRadiusNamesTheStop() {
+        let far = SavedPlace(name: "Far", latitude: 40.0010, longitude: -70.0, radiusMeters: 500)
+        let near = SavedPlace(name: "Near", latitude: 40.0003, longitude: -70.0, radiusMeters: 150)
+        let outside = SavedPlace(name: "Outside", latitude: 41.0, longitude: -70.0, radiusMeters: 150)
+        let spot = CLLocationCoordinate2D(latitude: 40.0, longitude: -70.0)
+        XCTAssertEqual(PhotoVisitClusterer.savedPlace(for: spot, in: [far, outside, near])?.name, "Near")
+        XCTAssertNil(PhotoVisitClusterer.savedPlace(for: spot, in: [outside]))
     }
 }

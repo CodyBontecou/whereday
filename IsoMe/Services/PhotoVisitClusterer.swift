@@ -82,3 +82,12 @@ enum PhotoVisitClusterer {
         }
     }
 }
+
+extension PhotoVisitClusterer {
+    /// The saved place whose radius holds the coordinate, nearest first; nil falls back to geocoding.
+    static func savedPlace(for coordinate: CLLocationCoordinate2D, in places: [SavedPlace]) -> SavedPlace? {
+        places
+            .filter { $0.contains(coordinate) }
+            .min { $0.distanceMeters(to: coordinate) < $1.distanceMeters(to: coordinate) }
+    }
+}

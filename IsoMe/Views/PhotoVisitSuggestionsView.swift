@@ -94,9 +94,7 @@ struct PhotoVisitSuggestionsView: View {
         // Saved places name a stop first; reverse geocoding covers the rest.
         let savedPlaces = (try? modelContext.fetch(FetchDescriptor<SavedPlace>())) ?? []
         for suggestion in suggestions where names[suggestion.id] == nil {
-            if let place = savedPlaces
-                .filter({ $0.contains(suggestion.coordinate) })
-                .min(by: { $0.distanceMeters(to: suggestion.coordinate) < $1.distanceMeters(to: suggestion.coordinate) }) {
+            if let place = PhotoVisitClusterer.savedPlace(for: suggestion.coordinate, in: savedPlaces) {
                 names[suggestion.id] = (place.name, place.address, true)
             }
         }
