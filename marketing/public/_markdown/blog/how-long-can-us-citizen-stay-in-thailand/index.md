@@ -130,4 +130,8 @@ Thirty days, extensions at BI and the ECC after six months.
 
 Up to 90 days per visa-free entry.
 
+- [Heading to India?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-india/)
+
+180 days a calendar year on tourist visas.
+
 Source: https://whereday.com/blog/how-long-can-us-citizen-stay-in-thailand/

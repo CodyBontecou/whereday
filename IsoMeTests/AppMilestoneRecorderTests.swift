@@ -112,6 +112,59 @@ final class AppMilestoneRecorderTests: XCTestCase {
         XCTAssertNil(store.state.regionRule)
     }
 
+    func testFailedLookupKeepsMilestonesWaitingForTheRetry() async {
+        var answer: AppMilestoneRegionRule?
+        let sent = SentBodies()
+        let (recorder, store) = makeRecorder(lookup: { answer }, sent: sent)
+        recorder.record(.onboardingStep, "cover")
+        await recorder.resolveRegionIfNeeded()
+        recorder.record(.onboardingStep, "intent")
+        XCTAssertTrue(recorder.pendingEvents.isEmpty, "nothing is queued while the region is unknown")
+        XCTAssertEqual(recorder.welcomePresentation, .prompt)
+
+        await recorder.retryRegionIfNeeded()
+        XCTAssertNil(store.state.regionRule, "a second failure keeps waiting")
+        XCTAssertTrue(sent.bodies.isEmpty)
+
+        answer = .optOut
+        await recorder.retryRegionIfNeeded()
+        XCTAssertEqual(store.state.regionRule, .optOut)
+        XCTAssertEqual(recorder.welcomePresentation, .notice)
+        XCTAssertEqual(sent.bodies.count, 1, "the retry sends what waited")
+        let payload = try? JSONDecoder().decode(AppMilestonePayload.self, from: sent.bodies[0])
+        XCTAssertEqual(payload?.events, [AppMilestoneEvent(.onboardingStep, "cover"), AppMilestoneEvent(.onboardingStep, "intent")])
+    }
+
+    func testRetryInAnOptInRegionDropsWhatWaited() async {
+        var answer: AppMilestoneRegionRule?
+        let (recorder, _) = makeRecorder(lookup: { answer })
+        await recorder.resolveRegionIfNeeded()
+        recorder.record(.onboardingStep, "cover")
+        answer = .optIn
+        await recorder.retryRegionIfNeeded()
+        recorder.allow()
+        XCTAssertTrue(recorder.pendingEvents.isEmpty, "nothing counts retroactively in an opt-in region")
+        XCTAssertFalse(recorder.recordedKeys.contains(AppMilestoneEvent(.onboardingStep, "cover").key))
+    }
+
+    func testChoiceBeforeTheRegionAnswerDropsWhatWaited() async {
+        let (recorder, _) = makeRecorder(lookup: { .optOut })
+        recorder.record(.onboardingStep, "cover")
+        recorder.allow()
+        await recorder.resolveRegionIfNeeded()
+        XCTAssertTrue(recorder.pendingEvents.isEmpty, "like Android: a decision never counts earlier milestones")
+        recorder.record(.onboardingStep, "intent")
+        XCTAssertEqual(recorder.pendingEvents, [AppMilestoneEvent(.onboardingStep, "intent")])
+    }
+
+    func testRetryDoesNothingOnceTheRegionIsKnown() async {
+        let (recorder, _) = makeRecorder(lookup: { .optIn })
+        await recorder.resolveRegionIfNeeded()
+        let (cached, _) = makeRecorder(state: AppMilestoneState(regionRule: .optOut), lookup: { XCTFail("asked again"); return nil })
+        await cached.retryRegionIfNeeded()
+        XCTAssertEqual(recorder.regionRule, .optIn)
+    }
+
     func testSuccessfulRegionLookupIsCached() async {
         let (recorder, store) = makeRecorder(lookup: { .optIn })
         await recorder.resolveRegionIfNeeded()

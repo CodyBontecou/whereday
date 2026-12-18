@@ -97,7 +97,8 @@ when background access was already granted; Android reports `denied` when this r
 The rule is the website's (whereday.com privacy policy, "App setup counts"):
 
 - The app asks `GET https://whereday.com/_i/region` on launch and caches `{ "rule": "opt-in" | "opt-out" }`. If it
-  can't get an answer it treats the user as **opt-in** and asks again on the next launch.
+  can't get an answer it treats the user as **opt-in** for the prompt and asks again each time the app comes back to
+  the foreground (and on the next launch) until it gets one.
 - **Opt-out regions** (most of the world): on by default. The first onboarding screen shows one line: "Anonymous
   setup counts help improve Whereday. Turn off in Settings."
 - **Opt-in regions** (EEA, UK, Switzerland, unknown): nothing is recorded or sent until the user taps **Allow** on the
@@ -106,9 +107,10 @@ The rule is the website's (whereday.com privacy policy, "App setup counts"):
 - **Settings switch "Share anonymous setup counts"** ("Counts which setup steps are reached. No locations, personal
   data or identifiers."): iOS Settings › Help & diagnostics, Android Settings › Data and privacy. Turning it off deletes the
   pending queue at once.
-- Milestones are recorded only while sharing is on. Milestones reached before the region answer arrives wait in
-  memory and are dropped unless the region turns out to be opt-out, so nothing is sent "retroactively" in opt-in
-  regions.
+- Milestones are recorded only while sharing is on. Milestones an undecided install reaches before the region answer
+  arrives (also after a failed lookup, until a retry answers) wait in memory and are dropped unless the region turns
+  out to be opt-out, so nothing is sent "retroactively" in opt-in regions. Allow, No thanks or the Settings switch
+  before the answer drops them too (Allow re-records the cover); both platforms behave the same.
 
 Accessibility ids: `onboarding-analytics-notice`, `onboarding-analytics-allow`, `onboarding-analytics-decline`,
 `settings-analytics-toggle` (both platforms).

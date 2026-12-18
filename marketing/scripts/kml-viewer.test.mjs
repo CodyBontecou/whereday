@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { deflateRawSync } from 'node:zlib';
 import { test } from 'node:test';
 import { DOMParser } from '@xmldom/xmldom';
-import { parseKML, plotShapes, formatBounds } from '../public/assets/kml-viewer-core.mjs';
+import { parseKML, plotShapes, formatBounds, fitView, viewShapes, projector, viewBounds, zoomView, panView, outlinePaths, VIEW_BOX } from '../public/assets/kml-viewer-core.mjs';
 import { readKmz, listEntries, chooseKml, isZip, crc32 } from '../public/assets/kmz-zip.mjs';
 import { KML_VIEWER_SAMPLES } from '../public/assets/kml-viewer-demo.mjs';
 
@@ -160,4 +160,50 @@ test('a deflate stream that lies about its size is refused', async () => {
   const eocd = bytes.length - 22, dir = view.getUint32(eocd + 16, true);
   view.setUint32(dir + 24, 5, true);
   await assert.rejects(() => readKmz(bytes), /wrong size/);
+});
+
+test('the outline layer is added and the boundary module is imported, not fetched', async () => {
+  const src = await readFile(new URL('../public/assets/kml-viewer.mjs', import.meta.url), 'utf8');
+  assert.match(src, /import\('\.\/visited-countries-data\.mjs'\)/);
+  assert.match(src, /kv-country/);
+  assert.doesNotMatch(src.replace('http://www.w3.org/2000/svg', ''), /fetch\(|XMLHttpRequest|https?:\/\//);
+  assert.doesNotMatch(src.split('\n').filter(l => /^import /.test(l)).join('\n'), /visited-countries/, 'boundaries are not loaded eagerly');
+});
+
+test('a known point lands inside the viewBox after fit, and the outlines line up with it', async () => {
+  const m = parse(await sampleText('synthetic-kml-viewer.kml'));
+  const view = fitView(m.bounds), project = projector(view);
+  const [x, y] = project([10.02, 0.03]);
+  assert.ok(x > 0 && x < VIEW_BOX.width && y > 0 && y < VIEW_BOX.height);
+  const shapes = viewShapes(m, view), old = plotShapes(m);
+  assert.equal(shapes.length, old.length);
+  shapes.forEach((s, i) => s.points.forEach((p, j) => { assert.ok(Math.abs(p[0] - old[i].points[j][0]) < 1e-6 && Math.abs(p[1] - old[i].points[j][1]) < 1e-6); }));
+  const { boundaries } = await import('../public/assets/visited-countries-core.mjs');
+  const world = boundaries();
+  const wide = fitView({ west: 5, east: 15, south: -5, north: 5 });
+  const paths = outlinePaths(world, wide);
+  assert.ok(paths.some(p => p.code === 'GA'), 'Gabon is drawn near 0 N 10 E');
+  assert.ok(paths.length < world.list.length, 'countries outside the view are skipped');
+  // 0 N 10 E is in the sea or on the Gabon coast: the point projects within the viewBox while Gabon is drawn.
+  const [gx, gy] = projector(wide)([10, 0]);
+  assert.ok(gx > 0 && gx < VIEW_BOX.width && gy > 0 && gy < VIEW_BOX.height);
+});
+
+test('zoom, pan and fit keep the bounding box reachable and visible', async () => {
+  const m = parse(await sampleText('synthetic-kml-viewer.kml'));
+  const home = fitView(m.bounds), b = m.bounds;
+  const inside = (v, p) => { const vb = viewBounds(v); return p.lon >= vb.west && p.lon <= vb.east && p.lat >= vb.south && p.lat <= vb.north; };
+  const corners = [[b.west, b.south], [b.east, b.north]].map(([lon, lat]) => ({ lon, lat }));
+  for (const c of corners) assert.ok(inside(home, c), 'fit shows the whole file');
+  const out = zoomView(home, 1 / 1.5), zin = zoomView(home, 1.5);
+  assert.ok(out.k < home.k && zin.k > home.k);
+  for (const c of corners) assert.ok(inside(out, c), 'zoom out keeps the box visible');
+  const panned = panView(home, 100, 0);
+  assert.ok(panned.lon < home.lon, 'dragging right moves the map right');
+  assert.deepEqual(fitView(m.bounds), home, 'fit restores the same view');
+  let v = home; for (let i = 0; i < 100; i++) v = zoomView(v, 2);
+  assert.ok(Number.isFinite(v.k)); for (let i = 0; i < 100; i++) v = zoomView(v, 0.5);
+  assert.ok(v.k > 0 && Number.isFinite(v.k));
+  const single = fitView({ west: 5, east: 5, south: 5, north: 5 });
+  assert.ok(Number.isFinite(single.k) && single.k > 0);
 });

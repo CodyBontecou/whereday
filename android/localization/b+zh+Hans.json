@@ -1,7 +1,7 @@
 {
   "locale": "b+zh+Hans",
   "catalogLocale": "zh-Hans",
-  "defaultSourceSha256": "41a7816cfeaa6dc5ea9f9f47154b1530d201fd0e582dcd7563a3c399b7f74684",
+  "defaultSourceSha256": "dede4ad9d7eece7529d867806df59cf4b099f009061c7decfb880749b648991f",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -600,6 +600,8 @@
     "map_a11y_location_hidden": "未显示你的当前位置。",
     "map_a11y_location_shown": "已显示你的当前位置。",
     "map_a11y_path_hidden": "行进路线已隐藏。",
+    "map_a11y_movements_arcs": "移动以弧线显示。",
+    "map_a11y_movements_routes": "移动以记录的路线显示。",
     "map_a11y_path_shown": "行进路线已显示。",
     "map_a11y_photos": {
       "other": "%d 张照片。"
@@ -673,6 +675,7 @@
     "map_home_layer_endpoints_help": "范围的起点和最新的点",
     "map_home_layer_live": "实时记录",
     "map_home_layer_live_help": "正在记录的路线",
+    "map_home_layer_full_routes": "完整路线",
     "map_home_layer_match_roads": "匹配道路",
     "map_home_layer_online": "街道地图",
     "map_home_layer_path": "行进路线",
