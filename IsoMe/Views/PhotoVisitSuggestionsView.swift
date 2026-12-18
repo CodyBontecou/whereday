@@ -10,7 +10,7 @@ struct PhotoVisitSuggestionsView: View {
     /// Weeks of history searched; starts at the onboarding heatmap window.
     @State private var weeks = PhotoVisitSuggestionRange.defaultWeeks
     @State private var suggestions: [SuggestedPhotoVisit] = []
-    @State private var names: [String: (name: String, address: String?)] = [:]
+    @State private var names: [String: (name: String, address: String?, isSaved: Bool)] = [:]
     @State private var accessState = PhotoLibraryManager.shared.authorizationState
     @State private var message: String?
     @State private var isLoading = false
@@ -91,13 +91,22 @@ struct PhotoVisitSuggestionsView: View {
         ).sorted { $0.arrivedAt > $1.arrivedAt }
         isLoading = false
 
+        // Saved places name a stop first; reverse geocoding covers the rest.
+        let savedPlaces = (try? modelContext.fetch(FetchDescriptor<SavedPlace>())) ?? []
+        for suggestion in suggestions where names[suggestion.id] == nil {
+            if let place = savedPlaces
+                .filter({ $0.contains(suggestion.coordinate) })
+                .min(by: { $0.distanceMeters(to: suggestion.coordinate) < $1.distanceMeters(to: suggestion.coordinate) }) {
+                names[suggestion.id] = (place.name, place.address, true)
+            }
+        }
         let pending = suggestions.filter { names[$0.id] == nil }
         Task {
             for suggestion in pending {
                 guard let result = try? await GeocodingService().reverseGeocode(
                     location: CLLocation(latitude: suggestion.latitude, longitude: suggestion.longitude)
                 ), let name = result.name else { continue }
-                names[suggestion.id] = (name, result.address)
+                names[suggestion.id] = (name, result.address, false)
             }
         }
     }
@@ -111,7 +120,7 @@ struct PhotoVisitSuggestionsView: View {
             coordinate: suggestion.coordinate,
             arrivedAt: suggestion.arrivedAt,
             departedAt: suggestion.departedAt,
-            placeSource: resolved == nil ? .userEntered : .coreLocationGeocode,
+            placeSource: resolved?.isSaved == false ? .coreLocationGeocode : .userEntered,
             source: .photos
         )
         if saved != nil {
