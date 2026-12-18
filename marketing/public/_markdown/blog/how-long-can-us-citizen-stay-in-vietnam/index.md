@@ -12,7 +12,7 @@ By [Cody Bontecou](https://isolated.tech), Whereday’s developer · Reviewed De
 
 ## How long can a US citizen stay in Vietnam?
 
-A US citizen can stay in Vietnam up to 90 days per entry on an e-visa, issued as single or multiple entry. US citizens have no general visa-free entry, so you need a visa before you fly. The exception is Phu Quoc island, where the U.S. State Department lists up to 30 days visa-free if you arrive directly on the island and stay there. Sources: the [Vietnam National E-Visa portal](https://evisa.gov.vn/) and, for the visa requirement and Phu Quoc, the [U.S. State Department Vietnam page](https://travel.state.gov/content/travel/en/international-travel/International-Travel-Country-Information-Pages/Vietnam.html); the Phu Quoc and visa-required points are unconfirmed (see the Phu Quoc section).
+A US citizen can stay in Vietnam up to 90 days per entry on an e-visa, issued as single or multiple entry. The United States is not on Vietnam’s visa-exemption list, so you need a visa before you fly. The exception is Phu Quoc island, where foreign passport holders are exempt from visas for up to 30 days if they enter the island directly and stay there. Sources: the [Vietnam National E-Visa portal](https://evisa.gov.vn/), the [Embassy of Viet Nam in Canada](https://vietnamembassy.ca/viet-nams-electronic-visa-or-e-visa-labeled-as-ev-shall-be-applied-for-citizens-of-all-countries-and-territories/) and the [Ministry of Foreign Affairs visa-exemption list](https://mofa.gov.vn/tin-chi-tiet/chi-tiet/viet-nam-39-s-visa-exemption-list-57163-596.html). Checked December 2026.
 
 In short: the limit is the validity printed on your e-visa and your entry stamp, not a rolling 90 in 180 window. This guide is a count, not legal advice.
 
@@ -22,7 +22,7 @@ In short: the limit is the validity printed on your e-visa and your entry stamp,
 | Phu Quoc exemption | Up to 30 days, island only | Arrivals directly on Phu Quoc who stay on the island
 | 5-year visa exemption certificate | The embassy page states a validity of up to 5 years, not a stay length | Vietnamese people residing overseas and their spouses and children ([Embassy of Vietnam in the USA](https://vietnamembassy-usa.org/consular/visa-exemption))
 
-Source note: the e-visa rows come from the e-visa rules in [Vietnam’s embassy notice on the e-visa](https://vietnamembassy.ca/viet-nams-electronic-visa-or-e-visa-labeled-as-ev-shall-be-applied-for-citizens-of-all-countries-and-territories/); the Phu Quoc row from the State Department page above (not independently confirmed). Checked December 2026. Fees and processing times change, so this guide gives none; see the portal.
+Source note: the e-visa rows come from the [Embassy of Viet Nam in Canada’s notice on the e-visa](https://vietnamembassy.ca/viet-nams-electronic-visa-or-e-visa-labeled-as-ev-shall-be-applied-for-citizens-of-all-countries-and-territories/); the Phu Quoc row from the [Vietnam Ministry of Foreign Affairs visa-exemption page](https://mofa.gov.vn/tin-chi-tiet/chi-tiet/viet-nam-39-s-visa-exemption-list-57163-596.html). Checked December 2026. Fees and processing times change, so this guide gives none; see the portal.
 
 In this guide
 - [How long can a US citizen stay in Vietnam?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-vietnam/#short-answer)
@@ -42,18 +42,18 @@ Before 15 August 2023 the Vietnamese e-visa was capped at a maximum of 30 days w
 
 ## What do you need before you fly?
 
-- A visa. The State Department country page says US citizens need a visa for Vietnam; apply for the e-visa only on the official portal, [evisa.gov.vn](https://evisa.gov.vn/).
+- A visa. The United States is not on the [Ministry of Foreign Affairs visa-exemption list](https://mofa.gov.vn/tin-chi-tiet/chi-tiet/viet-nam-39-s-visa-exemption-list-57163-596.html), so US citizens need a visa. Apply for the e-visa only on the official portal, [evisa.gov.vn](https://evisa.gov.vn/).
 - Lookalike sites. Many commercial sites imitate the portal and charge extra. Type the address yourself and check it ends in `.gov.vn`.
 - Passport validity and fees. Read the current requirements and fees on the portal. This guide gives none because they change.
 - Entry points. E-visas are accepted only at listed border gates; confirm yours on the portal. The embassy notice linked above lists the border gates that accepted e-visas when it was published.
 
 ## What is the Phu Quoc exception?
 
-The State Department’s Vietnam page lists a visa-free stay of up to 30 days on Phu Quoc island. It applies if you arrive directly on the island and stay there. It is for the island only: to go to the mainland you need a visa. Confirm the current conditions before booking on the [State Department page](https://travel.state.gov/content/travel/en/international-travel/International-Travel-Country-Information-Pages/Vietnam.html). We could not open that page when writing, so this rule follows the research brief for this guide and is not independently confirmed.
+Vietnam’s Ministry of Foreign Affairs says holders of foreign passports are exempt from the visa requirement for entry into and exit from Phu Quoc island, for a stay of no longer than 30 days; travellers who transit another Vietnamese international border gate before Phu Quoc also qualify ([visa-exemption page](https://mofa.gov.vn/tin-chi-tiet/chi-tiet/viet-nam-39-s-visa-exemption-list-57163-596.html)). The Embassy of Viet Nam in Australia words it as entering Phu Quoc directly through an international airport, or waiting only in the transit area of another Vietnamese airport for the Phu Quoc flight ([embassy FAQ](https://vietnamembassy.org.au/en/faq)). The exemption covers the island only: to go to the mainland you need a visa. Rules can change, so confirm before booking. Checked December 2026.
 
 ## How are your days counted?
 
-Your limit is set by the validity dates on your e-visa and by what the immigration officer stamps at entry. It is not a rolling 90 in 180 window; if you are used to [the Schengen 90/180 rule](https://whereday.com/blog/how-long-can-us-citizen-stay-in-europe/), that does not apply here. This guide cites no primary source that says whether the day of entry counts, so leave Vietnam by the date printed on your visa and the stamp, not on the last day you think you have.
+Your limit is set by the validity dates on your e-visa and by what the immigration officer stamps at entry. It is not a rolling 90 in 180 window; if you are used to [the Schengen 90/180 rule](https://whereday.com/blog/how-long-can-us-citizen-stay-in-europe/), that does not apply here. The official pages cited here do not say whether the day of entry counts, so leave Vietnam by the date printed on your visa and the stamp, not on the last day you think you have.
 
 ## How do you stay longer than 90 days?
 
@@ -63,7 +63,7 @@ Your limit is set by the validity dates on your e-visa and by what the immigrati
 
 ## What happens if you overstay?
 
-This guide states no penalty or fine because we could not confirm one from a primary source. Check Vietnamese immigration rules and the State Department country page for current guidance, and contact Vietnamese immigration before your visa ends if your plans change.
+Overstaying a Vietnamese visa is a matter for Vietnamese immigration, so deal with it before your visa ends: contact the immigration authorities if your plans change, and leave by the date on your visa and stamp.
 
 ## When does a long stay become a tax question?
 
@@ -91,11 +91,11 @@ A multiple-entry e-visa allows several entries within its validity. We found no 
 
 ### Can I extend my Vietnam e-visa inside Vietnam?
 
-This guide does not claim it can. We could not confirm an extension procedure from a primary source; ask Vietnamese immigration.
+Check with Vietnamese immigration before relying on an extension; this guide does not describe an in-country procedure.
 
 ### Do I need a visa for Phu Quoc?
 
-Not for up to 30 days if you arrive directly on the island and stay there, per the State Department. You need a visa to go to the mainland.
+Not for up to 30 days if you enter the island directly and stay there, according to Vietnam’s [Ministry of Foreign Affairs](https://mofa.gov.vn/tin-chi-tiet/chi-tiet/viet-nam-39-s-visa-exemption-list-57163-596.html). You need a visa to go to the mainland.
 
 ### Does Vietnam have a 90/180 rule?
 
