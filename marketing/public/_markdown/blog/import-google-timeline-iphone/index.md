@@ -8,11 +8,11 @@ Practical iPhone guides
 
 Save a Google Timeline JSON to Files, preview it in Whereday, and choose which visits and timed points to add.
 
-By [Cody Bontecou](https://isolated.tech), Whereday’s developer · Reviewed October 30, 2026
+By [Cody Bontecou](https://isolated.tech), Whereday’s developer · Reviewed December 11, 2026
 
-## Import the JSON, then inspect the copy
+## Two ways to import Google Timeline on iPhone
 
-To import Google Timeline into Whereday on iPhone, save your Google export as a JSON file in Files, then open Settings → Data Import → Import File in Whereday. Review the detected format, new records, duplicates, and skipped entries before confirming.
+Keep using Google Maps? Restore the backup. Want the history in an app you control? Export the JSON and import it. To restore into Google Maps on a new iPhone, import your old phone’s encrypted Timeline backup (Your Timeline → cloud icon → your backup → More → Import). To move the history into another app such as Whereday, save Google’s exported `location-history.json` in Files, then open Settings → Data Import → Import File in Whereday and review the detected format, new records, duplicates, and skipped entries before confirming.
 
 Google Timeline import is included in Whereday 1.8 (build 52). Supported import is free. Tracking new routes and writing exports depend on your plan and existing purchase rights; see [current access and pricing](https://whereday.com/#pricing). Import reads the file locally without signing into Google or uploading the archive.
 
@@ -20,7 +20,24 @@ Still choosing an app? See [Google Timeline alternatives for iPhone](https://whe
 
 Keep the original Google archive separately. Imported visits and timed points are a working copy, not a guarantee that every Google field, activity, or label will be reproduced.
 
-## 1. Export and keep your Google archive
+## How do you restore Timeline in Google Maps on a new iPhone?
+
+- On the old phone, open Your Timeline in Google Maps and tap the cloud icon. If auto-delete is on, tap Don’t auto delete activity; Google says backup requires auto-delete to be off. Turn on Backup, then tap Yes.
+- On the new iPhone, sign in to Google Maps with the same Google Account.
+- Open Your Timeline and tap the cloud icon. Under “Your backups”, select the old device.
+- Tap More, then Import, then Import again.
+
+Google says changes can take a few days to appear in a backup, and that turning off backups doesn’t delete data already on your devices. This keeps your history inside Google Maps and gives you no file. To get a file, use the JSON export in step 1 below. These steps follow [Google Maps Help: Manage your Timeline (iPhone)](https://support.google.com/maps/answer/6258979?co=GENIE.Platform%3DiOS&hl=en) and [Update Google Maps to use Timeline on your device](https://support.google.com/maps/answer/14169818), checked December 2026; Google can change labels during rollouts. For the full iPhone walkthrough, see the [Google Maps Timeline on iPhone guide](https://whereday.com/blog/google-maps-timeline-iphone/#backup).
+
+## Why doesn’t the backup show up?
+
+- Different account. Sign in to Google Maps on the new phone with the Google Account that recorded the Timeline.
+- Backup was never turned on for the old device. Backup is optional and set per device. If it was off, there is no backup to import. If the old phone still works, turn it on there first, or export the JSON below.
+- Encrypted data is locked. If you see “your encrypted data is locked”, re-enter your password when prompted.
+
+Not sure Timeline is still available to you? Read [Google Maps Timeline: is it still available, and where is it now?](https://whereday.com/blog/google-maps-timeline/)
+
+## 1. To move it to an app: export and keep your Google archive
 
 - In Google Maps on iPhone, open your profile picture or initial, then Settings → Location & Privacy → Export Timeline data.
 - In the share sheet, choose Save to Files, select a location, and save `location-history.json`.
@@ -82,6 +99,20 @@ The importer, preview, and Settings files match the frozen source manifest for d
 Open Timeline or Map at a date represented in your archive. Check a known visit, its times, and the available route points. The preview formats dates in the phone’s timezone: this sample’s January 1 UTC timestamps appeared as December 31 in the UTC−4 test environment.
 
 Keep the original while you inspect the result. Before confirming the same file again, inspect the duplicate counts. If records you already imported are offered as new, cancel and investigate rather than assuming another import is harmless. Native tests check repeat-import matching, but approximate matching is not an identity guarantee.
+
+## Which iPhone apps import Google Timeline JSON?
+
+What each app’s own listing or docs say, checked December 2026
+| App | What its own source says about importing Google | Where the data lives
+| Whereday (formerly iso.me) | Imports the raw, legacy semantic and on-device Google formats, and previews before saving. Supported import is free ([export and import docs](https://whereday.com/docs/export-import/)). | On your iPhone, with no Whereday account.
+| [Where was I? My Travel Map](https://apps.apple.com/app/id6758056060) | Its listing names “Google Timeline (Google Maps export or Google Takeout)” as an import source. Which files is not stated. | “Your location data stays on your device” (listing).
+| [Mapling: Location History Map](https://apps.apple.com/app/id6794524903) | Its listing says “Import your exported file and keep years of history.” Which Google file is not stated. | Synced to an account, according to its listing.
+| [Dawarich](https://dawarich.app/) | Imports Google Timeline exports ([Dawarich docs](https://dawarich.app/docs/tutorials/import-existing-data)). | Self-hosted or cloud, so not kept on the phone.
+| [Arc Timeline](https://apps.apple.com/us/app/arc-timeline-trips-places/id1063151918) | Google import: not documented in the sources checked. | Not applicable.
+
+“Not documented” means we found no statement in the linked sources, not that a feature is absent. See the [full alternatives comparison](https://whereday.com/compare/google-timeline-alternatives-iphone/) for more detail. Whereday is our app. If an app only takes GPX, use the [local Timeline JSON inspector](https://whereday.com/tools/google-timeline-inspector/) to convert supported records.
+
+Want the history in an app that keeps it on your phone? Import it into Whereday free and preview before anything is saved.
 
 ## If the file is rejected or looks incomplete
 

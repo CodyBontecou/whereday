@@ -142,6 +142,10 @@ Written November 28, 2026 from the IRS, HMRC and OECD pages linked above, and fr
 
 Check 1,350 days and 240 a year.
 
+- [Counting for Australian citizenship?](https://whereday.com/tools/australian-citizenship-calculator/)
+
+Check the 4-year, 12-month and 90-day limits.
+
 - [Applying for Irish citizenship?](https://whereday.com/blog/irish-citizenship-reckonable-residence/)
 
 Count 1,826 days and the 70-day limit.
@@ -169,5 +173,21 @@ Find dates from official and personal records.
 - [Canadian snowbird?](https://whereday.com/blog/canadian-snowbird-days-in-us/)
 
 Four clocks for US winters: admission, registration, tax and health coverage.
+
+- [Going the other way? US citizens in Canada](https://whereday.com/blog/how-long-can-us-citizen-stay-in-canada/)
+
+Six months per entry, Entry/Exit records and the 183-day tax test.
+
+- [Heading to Mexico instead?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-mexico/)
+
+Up to 180 days per entry, the officer’s date and the FMM.
+
+- [Heading to the UK instead?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-uk/)
+
+Six months per visit, the ETA and repeat visits.
+
+- [Heading to the Philippines?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-philippines/)
+
+Thirty days, extensions at BI and the ECC after six months.
 
 Source: https://whereday.com/blog/183-day-rule/

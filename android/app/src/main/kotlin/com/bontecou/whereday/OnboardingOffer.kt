@@ -7,8 +7,6 @@ import com.bontecou.whereday.billing.StoreProduct
 import com.bontecou.whereday.domain.RecapFrequency
 import com.bontecou.whereday.domain.RecapSchedule
 import com.bontecou.whereday.domain.RecapSettings
-import com.bontecou.whereday.platform.UsageActionPermit
-import com.bontecou.whereday.platform.UsageAuthorization
 import java.time.LocalDate
 import java.time.ZonedDateTime
 
@@ -116,13 +114,12 @@ internal object OnboardingTrialTimeline {
 
 /** How the tenth step finishes. Returns null where the step cannot finish: the free-week step completes only through a verified purchase. */
 internal object OnboardingFinish {
-    fun decide(finale:OnboardingFinale,startImmediately:Boolean,canStart:Boolean,recap:Boolean,notificationsAllowed:Boolean,
-        authorization:UsageAuthorization,permit:UsageActionPermit?):OnboardingDecision?=when(finale) {
+    fun decide(finale:OnboardingFinale,startImmediately:Boolean,canStart:Boolean,recap:Boolean,notificationsAllowed:Boolean):OnboardingDecision?=when(finale) {
         // PR #166 unchanged: recording only on an explicit choice; the evening recap only where notifications may post.
-        OnboardingFinale.tonight->OnboardingDecision(startImmediately && canStart,authorization,permit,recap=recap && notificationsAllowed)
+        OnboardingFinale.tonight->OnboardingDecision(startImmediately && canStart,recap=recap && notificationsAllowed)
         OnboardingFinale.freeWeek->null
         // The trial is the choice to record: it starts now wherever location allows. Recaps are turned on only here.
-        OnboardingFinale.done->OnboardingDecision(canStart,authorization,permit,recap=recap && notificationsAllowed,trial=true)
+        OnboardingFinale.done->OnboardingDecision(canStart,recap=recap && notificationsAllowed,trial=true)
     }
 }
 

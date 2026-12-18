@@ -71,7 +71,7 @@ Sources: Apple’s [Visited Places guide for iOS 26](https://support.apple.com/g
 
 ### What you’ll see
 
-The screen has the on/off switch and a Clear History button. Depending on your iOS version, it may also show a short summary or a list of recent records. Apple’s iPhone guides don’t describe a browsable, day-by-day history here, so don’t expect one. Apple says the feature exists to power other features. It isn’t meant to be a journal you read.
+The screen has the on/off switch and a Clear History button. Depending on your iOS version, it may also show a short summary or a list of recent records. Apple’s iPhone guides don’t describe a browsable, day-by-day history here, so don’t expect one; for what can open a date, see [iPhone location history by date](https://whereday.com/blog/iphone-location-history-by-date/). Apple says the feature exists to power other features. It isn’t meant to be a journal you read.
 
 According to Apple, your devices signed in to iCloud keep track of “places you have recently been, how often and when you visited them, and the routes you take to get there,” to learn which places and routes are significant to you. Apple says devices use this to provide relevant information in apps such as Maps, Calendar and Photos, including predictive route suggestions and better Memories in Photos ([Apple’s Location Services & Privacy](https://www.apple.com/legal/privacy/data/en/location-services/); [Apple’s Personal Safety guide](https://support.apple.com/guide/personal-safety/manage-location-services-settings-ips9bf20ad2f/web)).
 
@@ -151,6 +151,8 @@ Encryption protects the data in sync and from Apple. It doesn’t protect it fro
 
 No. Apple’s guides for both features describe viewing, filtering, removing and clearing records. They don’t describe any way to download them, and neither feature offers a GPX, CSV or JSON file. Apps you share Visited Places with only get visits from after you start sharing, so that isn’t a route to your past history either.
 
+Want a GPX or CSV file anyway? See [how to export iPhone location history to GPX or CSV](https://whereday.com/blog/export-iphone-location-history/), source by source.
+
 Be careful with paid “recovery” or “extraction” tools that claim otherwise. We don’t recommend them, and Apple doesn’t document any export for them to use.
 
 What you can do:
@@ -224,6 +226,8 @@ No. Find My keeps no history: it shows only a current or last known location. Se
 
 No. Visited Places is a list of places in Apple Maps that syncs across your Apple devices. Google Maps Timeline is a separate history in Google Maps, and Google provides a JSON export for it. See the [iPhone location history guide](https://whereday.com/blog/view-location-history-iphone/) to find each one.
 
+A third-party app, “Significant Locations” by Yun Nuo Chi, shares the name but is not Apple’s setting; see [how it compares](https://whereday.com/compare/location-history-apps-iphone/#significant-locations-app).
+
 Choosing an app to keep your own history? [Compare location history apps for iPhone](https://whereday.com/compare/location-history-apps-iphone/).
 
 ## Keep a location history you can actually open and export.
@@ -238,9 +242,9 @@ Apple steps checked November 25, 2026 against Apple’s iOS 26 iPhone User Guide
 
 ## Read next
 
-- [See and clear Apple Maps history](https://whereday.com/blog/apple-maps-history/)
+- [Does Apple Maps have a timeline?](https://whereday.com/blog/apple-maps-history/)
 
-Recents, Visited Places and Significant Locations compared.
+What Maps keeps.
 
 - [Looking in Find My instead?](https://whereday.com/blog/find-my-location-history/)
 

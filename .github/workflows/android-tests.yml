@@ -1,8 +1,24 @@
 name: Android tests
 
+# Pull requests: no `paths:` filter on the trigger, because a required check that never reports blocks the merge
+# forever. The `changes` job decides whether the Android jobs run (skipped jobs count as passing), and the
+# always-running `Android tests gate` job is the check to require. The emulator suites (map-point-scale,
+# location-recovery and the full UI selection) run nightly in android-heavy-tests.yml.
 on:
   pull_request:
-    paths: ['android/**', 'worker/play-purchase-verifier/**', 'worker/onboarding-analytics/**', 'IsoMe/**', 'Shared/**', 'IsoMe.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved', '.github/workflows/android-tests.yml', '.github/workflows/android-release.yml', '.github/workflows/android-play-release.yml']
+  push:
+    branches: [main]
+    paths:
+      - 'android/**'
+      - 'worker/play-purchase-verifier/**'
+      - 'worker/onboarding-analytics/**'
+      - 'IsoMe/**'
+      - 'Shared/**'
+      - 'IsoMe.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved'
+      - '.github/workflows/android-tests.yml'
+      - '.github/workflows/android-release.yml'
+      - '.github/workflows/android-play-release.yml'
+      - '.github/scripts/flaky_tests.py'
   workflow_dispatch:
 
 permissions:
@@ -10,27 +26,70 @@ permissions:
 
 concurrency:
   group: android-tests-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      android: ${{ github.event_name != 'pull_request' || steps.filter.outputs.android == 'true' }}
+    steps:
+      - uses: dorny/paths-filter@0e4a8c6effa4802afeda77dc8d303f8176d7dfad # v3.0.4
+        id: filter
+        if: github.event_name == 'pull_request'
+        with:
+          filters: |
+            android:
+              - 'android/**'
+              - 'worker/play-purchase-verifier/**'
+              - 'worker/onboarding-analytics/**'
+              - 'IsoMe/**'
+              - 'Shared/**'
+              - 'IsoMe.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved'
+              - '.github/workflows/android-tests.yml'
+              - '.github/workflows/android-release.yml'
+              - '.github/workflows/android-play-release.yml'
+              - '.github/scripts/flaky_tests.py'
+
   build:
+    needs: changes
+    if: needs.changes.outputs.android == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     defaults:
       run:
         working-directory: android
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
         with:
           distribution: temurin
           java-version: '17.0.21+9'
+      # Gradle dependencies, plugins and wrapper come from the cache (written by main runs, read by pull requests)
+      # instead of the network: uncached runs failed when the plugin portal or Maven Central blipped (KSP plugin not
+      # found, 2026-12-06).
+      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4.4.3
+      # Robolectric downloads its android-all jars from Maven Central at test time, outside Gradle's cache; a failed
+      # download failed whole test classes (MavenArtifactFetcher, 2026-12-06).
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-${{ hashFiles('android/platform/build.gradle.kts') }}
+          restore-keys: robolectric-
       - name: Put the runner's Android command-line tools on PATH
         run: echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
       - name: Install compile SDK
         run: sdkmanager 'platforms;android-36' 'build-tools;35.0.0' "ndk;$(python3 scripts/verify_native_provenance.py --print-ndk-version)"
       - name: Verify domains, formats and Android build
         run: ./gradlew :domain:test :export:test :export:streamingImportBudgetTest :export:googleTimelineImportBudgetTest :export:streamingGpxBudgetTest :export:streamingKmlBudgetTest :export:streamingJsonLocationBudgetTest :export:streamingMarkdownBudgetTest :billing:test :platform:testDebugUnitTest :geography:test :geography-assets:test :app:testDebugUnitTest :app:lintDebug :app:assembleDebug --no-daemon
+      # CI retries a failed JVM test once (android/build.gradle.kts); list the ones that passed only on retry.
+      - name: Report tests that passed only on retry
+        if: always()
+        run: python3 ../.github/scripts/flaky_tests.py junit .
       - name: Verify localized Android resources
         run: |
           python3 scripts/generate_localized_resources.py --check
@@ -111,7 +170,7 @@ jobs:
           ./gradlew :app:writeDebugRuntimeNoticeInventory :app:writeReleaseRuntimeNoticeInventory --no-daemon
           python3 scripts/runtime_notices.py app/build/reports/runtime-notices/debug/resolved-inputs.json app/build/reports/runtime-notices/debug/collected
           python3 scripts/runtime_notices.py app/build/reports/runtime-notices/release/resolved-inputs.json app/build/reports/runtime-notices/release/collected
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:
           name: android-build-reports
@@ -136,7 +195,7 @@ jobs:
             android/geography-assets/build/reports/tests/
             android/platform/build/generated/geography-assets/timezones/provenance.json
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: android-place-provenance-inputs
           path: android/export/build/place-provenance/android-exports.json
@@ -148,8 +207,8 @@ jobs:
     runs-on: macos-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: android-place-provenance-inputs
           path: android/export/build/place-provenance
@@ -159,7 +218,7 @@ jobs:
         run: python3 android/scripts/generate_visit_map_focus_fixtures.py --check-source
       - name: Verify current SwiftData joint import admission
         run: python3 android/scripts/verify_timeline_admission.py --output android/build/reports/timeline-admission/swift.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:
           name: android-place-provenance-commit
@@ -168,31 +227,36 @@ jobs:
             android/build/reports/timeline-admission/swift.json
 
   purchase-verifier:
+    needs: changes
+    if: needs.changes.outputs.android == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     defaults:
       run:
         working-directory: worker/play-purchase-verifier
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '24'
           cache: npm
           cache-dependency-path: worker/play-purchase-verifier/package-lock.json
       - run: npm ci
       - run: npm run typecheck
-      - run: npm test
+      # One retry for a failed test on CI; vitest marks a test that passed on retry in its output.
+      - run: npm test -- --retry=1
 
   analytics-contract:
+    needs: changes
+    if: needs.changes.outputs.android == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     defaults:
       run:
         working-directory: worker/onboarding-analytics
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '24'
           cache: npm
@@ -201,74 +265,19 @@ jobs:
       - run: npm run typecheck
       - run: npm test
 
-  map-point-scale:
+  gate:
+    name: Android tests gate
+    # Always reports, so it can be the required check: fails when any Android job failed or was cancelled, passes when
+    # they passed or were skipped because the pull request touches no Android input.
+    if: always()
+    needs: [changes, build, place-provenance, purchase-verifier, analytics-contract]
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17.0.21+9'
-      - name: Enable KVM access
+      - name: Check the Android jobs
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+          FAILED: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
         run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules
-          sudo udevadm trigger --name-match=kvm
-      - name: Put the runner's Android command-line tools on PATH
-        run: echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
-      - name: Install compile SDK
-        run: sdkmanager 'platforms;android-36' 'build-tools;35.0.0'
-      - name: Sample viewport markers from one million synthetic disk records
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 35
-          target: google_apis
-          arch: x86_64
-          profile: pixel_6
-          disable-animations: true
-          working-directory: android
-          script: ./gradlew :data:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.bontecou.whereday.data.PointMarkerScalingTest --max-workers=1 --no-daemon
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: android-map-point-scale-reports
-          path: |
-            android/data/build/reports/androidTests/
-            android/data/build/outputs/androidTest-results/
-
-  location-recovery:
-    runs-on: ubuntu-latest
-    timeout-minutes: 25
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17.0.21+9'
-      - name: Enable KVM access
-        run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules
-          sudo udevadm trigger --name-match=kvm
-      - name: Put the runner's Android command-line tools on PATH
-        run: echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
-      - name: Install compile SDK
-        run: sdkmanager 'platforms;android-36' 'build-tools;35.0.0'
-      - name: Verify real location-service process and reboot recovery
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 35
-          target: google_apis
-          arch: x86_64
-          profile: pixel_6
-          disable-animations: true
-          working-directory: android
-          script: |
-            ./gradlew :app:assembleMapQa :app:assembleMapQaAndroidTest --no-daemon
-            ci_location_serial=$(adb get-serialno); ci_location_avd=$(adb -s "$ci_location_serial" emu avd name | sed -n '1p' | tr -d '\r'); for mode in route visits both; do for termination in kill force-stop reboot; do python3 scripts/verify_location_process_recovery.py --adb "$(command -v adb)" --aapt2 "$ANDROID_HOME/build-tools/35.0.0/aapt2" --serial "$ci_location_serial" --avd "$ci_location_avd" --apk app/build/outputs/apk/mapQa/app-mapQa.apk --test-apk app/build/outputs/apk/androidTest/mapQa/app-mapQa-androidTest.apk --mode "$mode" --termination "$termination" --output "build/reports/location-recovery/$mode-$termination" || exit; done; done
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: android-location-process-recovery
-          path: android/build/reports/location-recovery/
+          echo "Android job results: $RESULTS"
+          if [ "$FAILED" = true ]; then echo "::error::An Android job failed or was cancelled"; exit 1; fi

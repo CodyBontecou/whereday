@@ -87,7 +87,7 @@ This is a summary, not legal advice. If you may be short, talk to a licensed imm
 
 ## How to rebuild your trips
 
-- CBSA travel history. The Canada Border Services Agency’s [Traveller History Report](https://www.cbsa-asfc.gc.ca/agency-agence/reports-rapports/pia-efvp/atip-aiprp/thr-rav-eng.html) request lists entry records. The CBSA says exit information is limited and included only when specifically requested, so say whether you want entries, exits or both.
+- CBSA travel history. (How to request it: [Canada: CBSA Traveller History Report](https://whereday.com/blog/find-your-travel-history/#canada-cbsa).) The Canada Border Services Agency’s [Traveller History Report](https://www.cbsa-asfc.gc.ca/agency-agence/reports-rapports/pia-efvp/atip-aiprp/thr-rav-eng.html) request lists entry records. The CBSA says exit information is limited and included only when specifically requested, so say whether you want entries, exits or both.
 - Passport stamps. Check every passport you held. Land borders often leave no stamp.
 - Airline emails and booking confirmations. Search for “boarding pass”, “e-ticket” and “itinerary”. A booking shows a plan, not that you travelled, so confirm it against another source.
 - A day-by-day location record on your phone. Whereday records which country you were in each day on your iPhone; see [how it counts days](https://whereday.com/blog/track-days-in-country-iphone/).

@@ -47,7 +47,7 @@ import com.bontecou.whereday.billing.SubscriptionSummary
 /** Settings › Subscription: the plan, its status, and the only path to cancel, which goes through Before you go. */
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable internal fun SubscriptionScreen(summary:SubscriptionSummary,trialAvailable:Boolean,manageUri:String,back:()->Unit,seePlans:()->Unit,
-    openManagement:(()->Unit)?=null,restore:()->Unit={},restoreEnabled:Boolean=true) {
+    openManagement:(()->Unit)?=null,restore:()->Unit={},restoreEnabled:Boolean=true,switchToLifetime:(()->Unit)?=null) {
     val uriHandler=LocalUriHandler.current
     var leaving by rememberSaveable {mutableStateOf(false)}
     // Back on the page returns to Settings; the sheet handles its own dismissal first.
@@ -93,6 +93,12 @@ import com.bontecou.whereday.billing.SubscriptionSummary
         item {WdSectionHeader(stringResource(R.string.subscription_included))}
         item {Text(stringResource(R.string.subscription_included_body),Modifier.padding(horizontal=20.dp),style=MaterialTheme.typography.bodyLarge,color=wd.textPrimary)}
         if(summary.subscriptionAlsoRenewing) item {SettingsNotice(card.padding(top=20.dp),warning=true) {Text(stringResource(R.string.subscription_lifetime_also_renewing))}}
+        if(switchToLifetime!=null && SubscriptionText.offersSwitchToLifetime(summary)) item {
+            Column(card.padding(top=24.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+                WdButton(stringResource(R.string.subscription_switch_lifetime),switchToLifetime,Modifier.testTag("subscription-switch-lifetime"),emphasis=WdEmphasis.primary)
+                Text(stringResource(R.string.subscription_switch_lifetime_note),Modifier.padding(horizontal=4.dp),style=MaterialTheme.typography.bodySmall,color=wd.textMuted)
+            }
+        }
         if(summary.managesInPlay) item {Column(card.padding(top=24.dp),verticalArrangement=Arrangement.spacedBy(12.dp)) {
             if(summary.offersCancel) {
                 WdButton(stringResource(R.string.subscription_manage_or_cancel),{leaving=true},Modifier.testTag("subscription-manage-or-cancel"),emphasis=WdEmphasis.primary)

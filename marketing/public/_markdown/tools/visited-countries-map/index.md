@@ -22,7 +22,7 @@ On this page
 
 Drop in a GPX, KML, GeoJSON, Google Timeline JSON or Whereday Country Days CSV file, or several. The countries your points fall in are shaded on the map and listed with the first date, last date and number of distinct dates, so you can check each one. No account, upload or analytics.
 
-This is a record of where a phone was, not proof of where you lived or were present. GPS points can be wrong or missing, and this page is not legal or tax evidence. For day counts, use the [days-in-country calculator](https://whereday.com/tools/country-days-calculator/).
+This is a record of where a phone was, not proof of where you lived or were present. GPS points can be wrong or missing, and this page is not legal or tax evidence. For day counts, use the [days-in-country calculator](https://whereday.com/tools/country-days-calculator/). Want an app instead? [Countries visited apps compared](https://whereday.com/compare/countries-visited-apps/).
 
 JavaScript is needed to read files and draw the map in your browser. The explanations below work without it.
 

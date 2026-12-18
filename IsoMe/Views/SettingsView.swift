@@ -14,6 +14,7 @@ struct SettingsView: View {
     @ObservedObject private var storeManager = StoreManager.shared
     @ObservedObject private var webhookManager = WebhookManager.shared
     @ObservedObject private var recapScheduler = RecapReminderScheduler.shared
+    @ObservedObject private var milestones = AppMilestoneRecorder.shared
     @State private var showingMyselfClaim = false
     @State private var showingPaywall = false
     @State private var showingClearConfirmation = false
@@ -27,6 +28,9 @@ struct SettingsView: View {
     @State private var exportErrorMessage: String?
     @State private var selectedPane: SettingsPane = .plan
 
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.openURL) private var openURL
+    @AppStorage(LocationViewModel.showPhotoMarkersKey) private var showPhotoMarkers = false
     @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
     @AppStorage("discordPromoDismissed") private var discordPromoDismissed = false
     @AppStorage("appAppearance") private var appAppearance = AppAppearance.system.rawValue
@@ -236,6 +240,8 @@ struct SettingsView: View {
             Text(verbatim: storeManager.activePurchaseOption?.title ?? String(localized: "No plan"))
         case .recording:
             listeningSummary
+        case .photos:
+            Text(verbatim: viewModel.photoLibraryAccessState.statusLabel)
         case .look:
             Text(currentAppearance.shortTitle)
         case .importFile:
@@ -274,6 +280,8 @@ struct SettingsView: View {
                         sectionFooter(.plan)
                     case .recording:
                         recordingCard
+                    case .photos:
+                        photosCard
                     case .look:
                         lookCard
                     case .importFile:
@@ -356,6 +364,7 @@ struct SettingsView: View {
         switch section {
         case .plan: planCard
         case .recording: recordingCard
+        case .photos: photosCard
         case .look: lookCard
         case .data: dataCard
         case .help: helpCard
@@ -426,9 +435,7 @@ struct SettingsView: View {
         var parts: [String] = []
         if option.isSubscription, let expiration = storeManager.trackingExpiration {
             let date = expiration.formatted(date: .abbreviated, time: .omitted)
-            parts.append(storeManager.willAutoRenew == true
-                ? String(localized: "Renews \(date)")
-                : String(localized: "Through \(date)"))
+            parts.append(StoreManager.subscriptionDateLabel(date, willAutoRenew: storeManager.willAutoRenew))
         } else if !option.isSubscription {
             parts.append(String(localized: "Lifetime"))
         }
@@ -501,6 +508,61 @@ struct SettingsView: View {
                 subtitle: "Hidden by default; turn on to inspect raw data",
                 isOn: $showOutliers
             )
+        }
+    }
+
+    private var photoSyncBinding: Binding<Bool> {
+        Binding(
+            get: { showPhotoMarkers },
+            set: { isOn in
+                if isOn {
+                    Task {
+                        await viewModel.requestPhotoLibraryAccessAndStartAutomaticSync()
+                        viewModel.refreshPhotoLibraryAuthorizationState()
+                    }
+                } else {
+                    viewModel.setAutomaticPhotoSyncEnabled(false)
+                }
+            }
+        )
+    }
+
+    /// Photo access state, the automatic sync + map markers switch, and a way to fix access in iOS Settings.
+    private var photosCard: some View {
+        let access = viewModel.photoLibraryAccessState
+        return BackPageCard {
+            BackPageToggleRow(
+                title: "Show photos on the map",
+                subtitle: "Matches photos to your places and adds markers to the map",
+                isOn: photoSyncBinding
+            )
+            .accessibilityIdentifier("settings-photos-toggle")
+
+            BackPageDivider()
+            BackPageRowLabel(
+                title: Text("Photo access"),
+                subtitle: Text(verbatim: access.explanation),
+                value: Text(verbatim: access.statusLabel),
+                accessory: .none,
+                minHeight: 56
+            )
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("settings-photos-status")
+
+            if access == .denied || access == .limited {
+                BackPageDivider()
+                Button {
+                    if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+                } label: {
+                    BackPageRowLabel(title: Text("Open iOS Settings"))
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("settings-photos-open-settings")
+            }
+        }
+        .onAppear { viewModel.refreshPhotoLibraryAuthorizationState() }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { viewModel.refreshPhotoLibraryAuthorizationState() }
         }
     }
 
@@ -628,6 +690,15 @@ struct SettingsView: View {
                 BackPageRowLabel(title: Text("Diagnostics & logs"))
             }
             .buttonStyle(.plain)
+
+            BackPageDivider()
+            // Anonymous setup counts (docs/analytics/app-milestones.md). Off deletes the unsent queue.
+            BackPageToggleRow(
+                title: "Share anonymous setup counts",
+                subtitle: "Counts which setup steps are reached. No locations, personal data or identifiers.",
+                isOn: Binding(get: { milestones.isSharing }, set: { milestones.setSharing($0) })
+            )
+            .accessibilityIdentifier("settings-analytics-toggle")
 
             BackPageDivider()
             Button { sendFeedbackEmail() } label: {
@@ -965,13 +1036,14 @@ private struct BackPageWrapLayout: Layout {
 }
 
 private enum SettingsPane: String, CaseIterable, Identifiable {
-    case plan, recording, look, importFile, webhook, shortcuts, help
+    case plan, photos, recording, look, importFile, webhook, shortcuts, help
     var id: String { rawValue }
 
     var label: LocalizedStringKey {
         switch self {
         case .plan: "PLAN"
         case .recording: "RECORDING & PLACES"
+        case .photos: "PHOTOS"
         case .look: "LOOK"
         case .importFile, .webhook, .shortcuts: "YOUR DATA · ON-DEVICE ONLY"
         case .help: "HELP"
@@ -982,6 +1054,7 @@ private enum SettingsPane: String, CaseIterable, Identifiable {
         switch self {
         case .plan: "Plan"
         case .recording: "Recording & places"
+        case .photos: "Photos"
         case .look: "Look"
         case .importFile: "Import a file"
         case .webhook: "Webhook"
@@ -992,13 +1065,14 @@ private enum SettingsPane: String, CaseIterable, Identifiable {
 }
 
 private enum SettingsSection: String, CaseIterable, Identifiable {
-    case plan, recording, look, data, help
+    case plan, photos, recording, look, data, help
     var id: String { rawValue }
 
     var label: LocalizedStringKey {
         switch self {
         case .plan: "PLAN"
         case .recording: "RECORDING & PLACES"
+        case .photos: "PHOTOS"
         case .look: "LOOK"
         case .data: "YOUR DATA · ON-DEVICE ONLY"
         case .help: "HELP"
@@ -1009,6 +1083,7 @@ private enum SettingsSection: String, CaseIterable, Identifiable {
         switch self {
         case .plan: "Plan"
         case .recording: "Recording & places"
+        case .photos: "Photos"
         case .look: "Look"
         case .data: "Your data"
         case .help: "Help & diagnostics"

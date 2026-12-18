@@ -129,7 +129,7 @@ Request your data from account settings with the “Download my data” option (
 
 ## Can I combine a recorder and a journal?
 
-Yes: let Whereday record places and routes, and write the story elsewhere. Follow the [Markdown and Obsidian guide](https://whereday.com/blog/iphone-location-journal-obsidian/), see [how to record a route as GPX](https://whereday.com/blog/record-iphone-route-gpx/), and read the [travel journal apps comparison](https://whereday.com/compare/travel-journal-apps-iphone/). For visa and tax counts, see [tracking days in each country](https://whereday.com/blog/track-days-in-country-iphone/).
+Yes: let Whereday record places and routes, and write the story elsewhere. Follow the [Markdown and Obsidian guide](https://whereday.com/blog/iphone-location-journal-obsidian/), see [how to record a route as GPX](https://whereday.com/blog/record-iphone-route-gpx/), and read the [travel journal apps comparison](https://whereday.com/compare/travel-journal-apps-iphone/#short-answer). For visa and tax counts, see [tracking days in each country](https://whereday.com/blog/track-days-in-country-iphone/).
 
 ## FAQ
 

@@ -1,41 +1,41 @@
 - [Whereday](https://whereday.com/)
 - [Guides](https://whereday.com/blog/)
-- Android location history
+- Google Maps Timeline on Android
 
 Practical iPhone guides
 
-# Android location history: where Google Timeline lives now
+# Google Maps Timeline on Android: open it, fix an empty Timeline, back it up and export it
 
-Where Timeline lives on Android, why it looks empty or short, how to export it, and how to keep a history of your own.
+How to open Google Maps Timeline on Android, see a past day, fix an empty Timeline, back it up and export it.
 
-By [Cody Bontecou](https://isolated.tech), Whereday’s developer · Reviewed December 4, 2026
+By [Cody Bontecou](https://isolated.tech), Whereday’s developer · Reviewed December 17, 2026
 
-## Where Android keeps your location history now
+## How do I open Google Maps Timeline on Android?
 
-On Android, your location history is Google Maps Timeline, and it’s saved on the phone itself. Open Google Maps, tap your profile picture or initial, then tap Your Timeline. Google’s [account help](https://support.google.com/accounts/answer/14200149) says each eligible signed-in device keeps its own Timeline, and that Timeline is off by default.
+Open Google Maps, tap your profile picture or initial, then tap Your Timeline. Timeline is saved on each phone, is off by default, and starts only from when it was turned on ([Google Account help](https://support.google.com/accounts/answer/14200149)).
 
-That’s why it can look empty or shorter than you remember: it depends on this phone’s settings, an optional encrypted backup, and your auto-delete period. Nothing can bring back places from before Timeline, or another recorder, was turned on.
+- Open the Google Maps app and make sure you’re signed in.
+- Tap your profile picture or initial.
+- Tap Your Timeline.
+
+To see a past day: in Your Timeline, tap Today at the top, swipe left or right on the calendar and tap a day. Source: [Google Maps Help (Android)](https://support.google.com/maps/answer/6258979?co=GENIE.Platform%3DAndroid&hl=en).
+
+That’s why Timeline can look empty or shorter than you remember: it depends on this phone’s settings, an optional encrypted backup, and your auto-delete period. Nothing can bring back places from before Timeline, or another recorder, was turned on. On iPhone? See [Google Maps Timeline on iPhone](https://whereday.com/blog/google-maps-timeline-iphone/). Is Timeline still available at all? See [the cross-device status](https://whereday.com/blog/google-maps-timeline/).
 
 In this post
 - [Open your Timeline](https://whereday.com/blog/android-location-history/#open-timeline)
 - [What changed: Timeline lives on your phone](https://whereday.com/blog/android-location-history/#on-device-change)
+- [Back up Timeline before you switch or reset your phone](https://whereday.com/blog/android-location-history/#backup-timeline)
 - [Where each kind of history lives](https://whereday.com/blog/android-location-history/#where-history-lives)
-- [Timeline empty or not working](https://whereday.com/blog/android-location-history/#timeline-empty)
+- [Timeline empty, missing days or not working](https://whereday.com/blog/android-location-history/#timeline-empty)
 - [Export your Timeline data](https://whereday.com/blog/android-location-history/#export-timeline)
 - [Does Find My Device show history?](https://whereday.com/blog/android-location-history/#find-my-device)
 - [Keep your own history with Whereday](https://whereday.com/blog/android-location-history/#keep-your-own)
 - [Common questions](https://whereday.com/blog/android-location-history/#questions)
 
-## Open your Timeline in Google Maps on Android
+## Other ways to get around Your Timeline
 
-- Open the Google Maps app and make sure you’re signed in.
-- Tap your profile picture or initial, then tap Your Timeline.
-- To jump to a day, tap Today at the top, swipe left or right on the calendar and tap a day.
-- Use the tabs at the top, such as Places, Cities and World, to change the view.
-
-Google’s Android help says you need Google Maps version 11.106 or later, and that Timeline isn’t available on Android Go devices. Source: [Google Maps Help: Manage your Google Maps Timeline (Android)](https://support.google.com/maps/answer/6258979?co=GENIE.Platform%3DAndroid&hl=en). Labels may vary by device.
-
-On iPhone? See [Google Maps Timeline on iPhone](https://whereday.com/blog/google-maps-timeline-iphone/).
+Use the tabs at the top, such as Places, Cities and World, to change the view. Google’s Android help says you need Google Maps version 11.106 or later, and that Timeline isn’t available on Android Go devices. Source: [Google Maps Help: Manage your Google Maps Timeline (Android)](https://support.google.com/maps/answer/6258979?co=GENIE.Platform%3DAndroid&hl=en). Labels may vary by device.
 
 ## What changed: Timeline is stored on your phone
 
@@ -45,6 +45,14 @@ On iPhone? See [Google Maps Timeline on iPhone](https://whereday.com/blog/google
 - Auto-delete. Under More → Location & privacy settings → Auto-delete Timeline, Google’s Android help lists 3, 18 or 36 months. In its [December 12, 2023 announcement](https://blog.google/products/maps/updates-to-location-history-and-new-controls-coming-soon-to-maps/), Google said auto-delete would default to three months when you first turn Timeline on. Google’s [location data page](https://policies.google.com/technologies/location-data) also says turning Timeline off doesn’t erase past data; it’s kept until you delete it or your auto-delete period passes.
 
 Sources: [Google Maps Help (Android)](https://support.google.com/maps/answer/6258979?co=GENIE.Platform%3DAndroid&hl=en) and the pages linked above.
+
+## Back up Timeline before you switch or reset your phone
+
+- If auto-delete is on, turn it off first (More → Location & privacy settings → Auto-delete Timeline).
+- In Timeline, tap the cloud icon at the top right.
+- Turn on Backup.
+
+Google says a factory reset, or clearing Google Play services data, deletes Timeline data on that device. Backup is set per device, so turn it on for each phone. On a new phone, restore with Import as described in [the checks below](https://whereday.com/blog/android-location-history/#timeline-empty). Source: [Google Maps Help (Android)](https://support.google.com/maps/answer/6258979?co=GENIE.Platform%3DAndroid&hl=en); see also [Update Google Maps to use Timeline on your device](https://support.google.com/maps/answer/14169818). Google’s Android, iOS and Computer help pages state no deletion deadline date, so this guide gives none. For a file you control as well, [export your Timeline data](https://whereday.com/blog/android-location-history/#export-timeline).
 
 ## Where each kind of Android history lives
 
@@ -105,11 +113,12 @@ Whereday for Android (Android 10 and later, on Google Play) is a location journa
 - Import: a Google Timeline JSON export (“Import a Google Timeline or Whereday backup” in onboarding).
 - Export: GPX, CSV, JSON, Markdown and KML. See [what a GPX file is](https://whereday.com/blog/what-is-a-gpx-file/).
 - Storage: your journal stays on the device, and Android cloud backup is turned off for its data. The [privacy page](https://whereday.com/privacy#android) lists the few network requests it makes.
+- Comparing apps? See [Google Timeline alternatives](https://whereday.com/compare/google-timeline-alternatives-iphone/).
 - Price: on Android, Google Play offers Weekly $2.99 or Yearly $29.99 with a 7-day free trial, or Lifetime $49.99. Family plans are App Store only.
 
 The honest limit: Whereday records from the day you start tracking. It can import a Google Timeline export, but it can’t read Google’s on-device Timeline directly, and it can’t recover earlier places. To look up a past day on iPhone, see [where you were on a specific date](https://whereday.com/blog/iphone-location-history-by-date/).
 
-[Get it on Google Play](https://play.google.com/store/apps/details?id=com.bontecou.whereday)
+[Get it on Google Play](https://play.google.com/store/apps/details?id=com.bontecou.whereday) [Download free for iPhone](https://apps.apple.com/app/id6761960794)
 
 ![Whereday for Android’s map home, with an invented day’s route and range chips](https://whereday.com/screenshots/android-map-home-480.webp)
 
@@ -123,7 +132,19 @@ If Timeline was on then, yes. Open Your Timeline, tap Today and pick the day fro
 
 ### Can I see Timeline on a computer anymore?
 
-Google’s Android help describes opening Timeline in the Maps app, and says each device keeps its own. I can’t confirm a computer view from Google’s pages, so check [Google’s page](https://support.google.com/maps/answer/6258979?co=GENIE.Platform%3DAndroid&hl=en) for what’s offered now.
+No. The Computer version of [Google’s help page](https://support.google.com/maps/answer/6258979?hl=en&co=GENIE.Platform%3DDesktop) says “Timeline is not available for Maps on your computer”. Timeline data comes from your device, and you can turn off or delete all of it in My Google Activity. More in [Google Maps Timeline on a computer](https://whereday.com/blog/google-maps-timeline/#computer).
+
+### What happened to Google Maps Timeline?
+
+It moved from the web and your Google Account to each device. Google announced the change on [December 12, 2023](https://blog.google/products/maps/updates-to-location-history-and-new-controls-coming-soon-to-maps/). For the full status, see [Is Google Maps Timeline still available?](https://whereday.com/blog/google-maps-timeline/)
+
+### Can I see a history of my location?
+
+Yes, if Timeline was on then, and only from that date onward. Open Your Timeline and pick a day. See [Google Account help](https://support.google.com/accounts/answer/14200149).
+
+### Where is my Timeline stored?
+
+On your device, with an optional encrypted backup on Google’s servers ([Google Maps Help](https://support.google.com/maps/answer/14169818)).
 
 ### Does Google Takeout still include Timeline?
 
@@ -143,15 +164,19 @@ Not their Timeline. Google’s [location sharing help](https://support.google.co
 
 ## Start a location history you keep yourself.
 
-Whereday records your own visits and routes on your phone from the day you install it, and exports them whenever you want. It won’t bring back earlier days.
+Whereday records your own visits and routes on your phone from the day you install it, and exports them whenever you want. It won’t bring back earlier days. Whereday can import the Timeline export you just made.
 
 [Get it on Google Play](https://play.google.com/store/apps/details?id=com.bontecou.whereday)
 
 [Download free for iPhone](https://apps.apple.com/app/id6761960794)
 
-Google details checked December 4, 2026 against Google Maps Help (Manage your Google Maps Timeline, Android; Manage your Maps history, Android), Google Account Help (Manage your Timeline data), Google’s location data page, the Find Hub help page, and Google’s December 12, 2023 Timeline announcement. Menus can vary by device and Google can change them. Whereday features follow the Android app and the [privacy page](https://whereday.com/privacy). The screenshot shows Whereday with invented data.
+Google details checked December 4, 2026 (the absence of a deletion deadline on the Android, iOS and Computer help pages, December 17, 2026) against Google Maps Help (Manage your Google Maps Timeline, Android; Manage your Maps history, Android), Google Account Help (Manage your Timeline data), Google’s location data page, the Find Hub help page, and Google’s December 12, 2023 Timeline announcement. Menus can vary by device and Google can change them. Whereday features follow the Android app and the [privacy page](https://whereday.com/privacy). The screenshot shows Whereday with invented data.
 
 ## Read next
+
+- [Is Timeline still available?](https://whereday.com/blog/google-maps-timeline/)
+
+Where to find it on each device, and why it may be empty.
 
 - [On iPhone instead?](https://whereday.com/blog/google-maps-timeline-iphone/)
 

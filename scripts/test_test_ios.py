@@ -21,6 +21,7 @@ class IOSTestRunnerTests(unittest.TestCase):
         self.env = os.environ.copy()
         self.env.pop("CODE_SIGNING_ALLOWED", None)
         self.env.pop("XCODE_XCCONFIG_FILE", None)
+        self.env.pop("CI", None)
         self.env.update({
             "PATH": f"{self.folder}:{self.env['PATH']}",
             "CAPTURE": str(self.capture),
@@ -64,6 +65,17 @@ class IOSTestRunnerTests(unittest.TestCase):
         self.assertEqual(args[args.index("-configuration") + 1], "Debug")
         self.assertEqual(args[args.index("-destination") + 1], "platform=iOS Simulator,id=booted")
         self.assertEqual(args[args.index("-resultBundlePath") + 1], str(self.result))
+        self.assertEqual(args[-1], "CODE_SIGNING_ALLOWED=YES")
+
+    def test_retries_failed_tests_once_only_on_ci(self):
+        self.assertEqual(self.run_runner().returncode, 0)
+        self.assertNotIn("-retry-tests-on-failure", self.invocation()["args"])
+        self.env["CI"] = "true"
+        result = self.run_runner()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        args = self.invocation()["args"]
+        self.assertIn("-retry-tests-on-failure", args)
+        self.assertEqual(args[args.index("-test-iterations") + 1], "2")
         self.assertEqual(args[-1], "CODE_SIGNING_ALLOWED=YES")
 
     def test_falls_back_to_available_shutdown_iphone(self):

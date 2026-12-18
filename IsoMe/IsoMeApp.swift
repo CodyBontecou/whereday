@@ -14,6 +14,7 @@ struct IsoMeApp: App {
 
     init() {
         #if DEBUG
+        PhotoSyncFixture.resetStateIfRequested()
         OnboardingLaunchConfiguration.consumeOverride()
         AppReviewPromptCoordinator.applyDebugSeedIfRequested()
         #endif
@@ -59,6 +60,10 @@ struct IsoMeApp: App {
                     handleDeepLink(url)
                 }
                 .task {
+                    // Anonymous setup counts: region rule, then whatever the last session left queued.
+                    await AppMilestoneRecorder.shared.start()
+                }
+                .task {
                     // Never sync into the empty stand-in: the watch would drop data it thinks was saved.
                     guard AppModelStore.openFailure == nil else { return }
                     DailyExportScheduler.shared.attach(modelContainer: sharedModelContainer)
@@ -83,6 +88,7 @@ struct IsoMeApp: App {
                 NotificationCenter.default.post(name: .appDidEnterBackground, object: nil)
                 DailyExportScheduler.shared.scheduleNextBackgroundRun()
                 RecapReminderScheduler.shared.noteBackground()
+                Task { await AppMilestoneRecorder.shared.flush() }
             @unknown default:
                 break
             }
@@ -211,6 +217,8 @@ final class AppReviewPromptCoordinator {
     /// Call at the moment a success is shown (after a file is saved, a share completes, a sheet that
     /// showed the result has closed). Non-qualifying sources are ignored entirely.
     func recordSuccess(_ source: AppReviewPromptSuccess, on date: Date? = nil) {
+        // The same success moments count the install's first export/import (anonymous setup counts).
+        AppMilestoneRecorder.shared.recordSuccess(source)
         guard source.qualifies else { return }
         recordUseDay(on: date ?? now())
         scheduleReviewRequest()

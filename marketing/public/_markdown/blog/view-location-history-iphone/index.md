@@ -133,7 +133,7 @@ Photos, receipts, and calendar entries may help you remember a day, but they are
 
 ## Record your next day with Whereday
 
-Choosing an app to record from now on? [Compare the options](https://whereday.com/compare/location-history-apps-iphone/).
+Choosing an app to record from now on? [Compare the options](https://whereday.com/compare/location-history-apps-iphone/). Want an app that records places automatically? [Compare them](https://whereday.com/compare/location-history-apps-iphone/#automatic-or-manual).
 
 If you want a separate journal without a Whereday account, try a short recording before a longer trip:
 
@@ -180,6 +180,8 @@ Permission allows location requests; it does not establish what was saved. Check
 
 Whereday opens on a map of the day; swipe up the day card for the day so far. This illustrative screenshot uses an invented journal.
 
+Need a file? [Export iPhone location history to GPX or CSV](https://whereday.com/blog/export-iphone-location-history/) covers which sources allow it.
+
 ## Remember your next trip.
 Start recording before you go.
 
@@ -191,9 +193,13 @@ Reviewed November 24, 2026 against the linked Apple iOS 26 guides, Apple’s Loc
 
 ## Read next
 
-- [See and clear Apple Maps history](https://whereday.com/blog/apple-maps-history/)
+- [Is Timeline still available?](https://whereday.com/blog/google-maps-timeline/)
 
-Recents, Visited Places and Significant Locations compared.
+Where to find it on each device, and why it may be empty.
+
+- [Does Apple Maps have a timeline?](https://whereday.com/blog/apple-maps-history/)
+
+What Maps keeps.
 
 - [Check what an Apple Watch keeps](https://whereday.com/blog/apple-watch-location-history/)
 

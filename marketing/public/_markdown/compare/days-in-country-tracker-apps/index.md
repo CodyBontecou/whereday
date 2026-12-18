@@ -19,7 +19,7 @@ Disclosure: Whereday publishes this page and is one of the apps compared. Every 
 - Employer or adviser compliance with team dashboards: a compliance platform such as Monaeo or Flamingo, not a personal counter.
 - A personal location record you can export and recount later: this is where Whereday is strongest. See [keep the evidence](https://whereday.com/compare/days-in-country-tracker-apps/#keep-the-evidence).
 
-No app gives legal or tax advice. Confirm your status with the relevant tax or immigration authority or an adviser.
+No app gives legal or tax advice. Confirm your status with the relevant tax or immigration authority or an adviser. Want a map of countries rather than a day count? See [countries visited apps compared](https://whereday.com/compare/countries-visited-apps/).
 
 In this post
 - [How we compared](https://whereday.com/compare/days-in-country-tracker-apps/#how-we-compared)
@@ -112,6 +112,7 @@ A spreadsheet of entry and exit dates works for many visa and citizenship counts
 These tools run in your browser and work with dates from any app, or none.
 
 - [Days-in-country calculator](https://whereday.com/tools/country-days-calculator/) (Schengen 90/180, rolling and calendar-year views)
+- [Schengen calculator](https://whereday.com/tools/schengen-calculator/) (days left, last legal day, next entry and planned-trip check)
 - [Visited countries map](https://whereday.com/tools/visited-countries-map/)
 - [Substantial presence test calculator](https://whereday.com/tools/substantial-presence-test-calculator/)
 - [UK statutory residence test calculator](https://whereday.com/tools/statutory-residence-test-calculator/)
@@ -120,6 +121,7 @@ These tools run in your browser and work with dates from any app, or none.
 - [PR residency obligation calculator](https://whereday.com/tools/pr-residency-obligation-calculator/)
 - [UK ILR absence calculator](https://whereday.com/tools/uk-ilr-absence-calculator/)
 - [NZ citizenship presence calculator](https://whereday.com/tools/nz-citizenship-presence-calculator/)
+- [Australian citizenship calculator](https://whereday.com/tools/australian-citizenship-calculator/)
 
 ## FAQ
 
