@@ -28,6 +28,10 @@ Off by default (Listening → Fine-tune). When on:
 - Ships without battery or resume-delay measurements (decided 2026-12-18); the table below stays empty until someone measures.
 - Stays opt-in (off by default, `StationaryPolicy.defaultEnabled = false`) until it has been tested properly in the field.
 
+## Known limits (accepted by the owner)
+- With Always access the GPS is off at rest and the app may be suspended, so the "Stop after" auto-stop timer can fire late, when the app next wakes.
+- After a relaunch the detector starts fresh, so it takes about 5 minutes of fixes to detect resting again.
+
 ## Measuring (needs a real iPhone)
 Numbers have **not** been measured yet. To fill in the table: leave the phone idle for 4+ hours with the setting off, then on, comparing Settings → Battery usage (Whereday, background) or an Instruments Energy Log/Location trace; then walk away and note the time until points resume.
 
