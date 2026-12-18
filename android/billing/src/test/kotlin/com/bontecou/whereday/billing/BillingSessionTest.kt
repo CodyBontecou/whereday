@@ -273,7 +273,7 @@ class BillingSessionTest {
         val subscription=StorePurchase("subscription-token","individual",StorePurchaseState.purchased,autoRenewing=true)
         var verified:StorePurchase?=null
         val both=session(Cache(),{StoreSnapshot(emptyList(),listOf(subscription,purchase))},{verified=it;PurchaseVerification.Active(lease())})
-        assertEquals(BillingRefreshResult.verified,both.refresh());assertEquals(purchase,verified);assertEquals("lifetime",both.state.value.activeProductId)
+        assertEquals(BillingRefreshResult.verified,both.refresh());assertEquals(purchase.copy(renewingSubscriptionToken=subscription.token),verified);assertEquals("lifetime",both.state.value.activeProductId)
         val renewing=session(Cache(),{StoreSnapshot(emptyList(),listOf(subscription))},{PurchaseVerification.Active(lease(token=subscription.token,product="individual"))})
         assertEquals(BillingRefreshResult.verified,renewing.refresh());renewing.requireAccess(Capability.recording);assertEquals("individual",renewing.state.value.activeProductId)
         // A lease signed for another product cannot unlock this purchase.
