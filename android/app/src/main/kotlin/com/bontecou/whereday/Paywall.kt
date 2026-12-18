@@ -80,9 +80,9 @@ internal fun defaultPlan(available:List<StorePlan>,chosen:StorePlan?):StorePlan?
 
 /** The full-screen plan carousel opened from tracking and export entry points. */
 @Composable internal fun PaywallDialog(purchase:BillingState,checkout:Boolean,buy:(StorePlan)->Unit,restore:()->Unit,dismiss:()->Unit,
-    entry:PaywallEntry=PaywallEntry.tracking,reviews:List<PaywallReview> = paywallReviews) {
+    entry:PaywallEntry=PaywallEntry.tracking,reviews:List<PaywallReview> = paywallReviews,source:com.bontecou.whereday.platform.PurchaseSource?=null) {
     Dialog(dismiss,DialogProperties(usePlatformDefaultWidth=false,decorFitsSystemWindows=false)) {
-        Paywall(purchase,checkout,buy,restore,dismiss,entry=entry,reviews=reviews)
+        Paywall(purchase,checkout,buy,restore,dismiss,entry=entry,reviews=reviews,source=source)
     }
 }
 
@@ -90,7 +90,13 @@ internal fun defaultPlan(available:List<StorePlan>,chosen:StorePlan?):StorePlan?
 internal val LocalManageSubscriptionUri=staticCompositionLocalOf<String?> {null}
 
 @Composable internal fun Paywall(rawPurchase:BillingState,checkout:Boolean,buy:(StorePlan)->Unit,restore:()->Unit,dismiss:()->Unit,
-    modifier:Modifier=Modifier,entry:PaywallEntry=PaywallEntry.tracking,reviews:List<PaywallReview> = paywallReviews,initialPage:Int=0) {
+    modifier:Modifier=Modifier,entry:PaywallEntry=PaywallEntry.tracking,reviews:List<PaywallReview> = paywallReviews,initialPage:Int=0,
+    /** Counts `paywall_view` once per appearance (docs/analytics/app-milestones.md); null in component tests. */
+    source:com.bontecou.whereday.platform.PurchaseSource?=null) {
+    if(source!=null) {
+        val appContext=androidx.compose.ui.platform.LocalContext.current.applicationContext
+        LaunchedEffect(Unit) {com.bontecou.whereday.platform.AppGraph.from(appContext).milestones.recordPaywallView(source)}
+    }
     // Lifetime owners are never offered a subscription.
     val purchase=rawPurchase.copy(products=LifetimeCancelPrompt.offerable(rawPurchase))
     val active=purchase.access==AccessState.active

@@ -47,12 +47,11 @@ if [[ -z "$DESTINATION" ]]; then
     UDID="$(printf '%s' "$DEVICE_JSON" | python3 -c '
 import json, sys
 def version(value, separator):
-    # Leading numeric components only: runtime ids can carry a non-numeric suffix (e.g. "iOS-27-0-iPhone19").
-    parts = []
-    for part in value.split(separator):
-        if not part.isdigit(): break
-        parts.append(int(part))
-    parts = tuple(parts)
+    # Device-specific runtimes (e.g. iOS-27-2-iPhone19-4) are not plain versions: never a match.
+    try:
+        parts = tuple(int(part) for part in value.split(separator))
+    except ValueError:
+        return None
     return parts + (0,) * (3 - len(parts))
 sdk = version(sys.argv[1], ".")
 candidates = [device for runtime, devices in json.load(sys.stdin)["devices"].items()

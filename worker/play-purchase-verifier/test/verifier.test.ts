@@ -69,10 +69,11 @@ interface Play {
   subscription?: Record<string, unknown> | null;
   device?: string[];
   app?: string;
+  cancelStatus?: number;
 }
 
 /** Google's token, Integrity and Publisher endpoints, recording acknowledgements. */
-function google(play: Play, acknowledged: string[]) {
+function google(play: Play, acknowledged: string[], cancels: { url: string; body: string }[] = []) {
   let attestedHash = "";
   const fetcher = (async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = String(input);
@@ -85,6 +86,7 @@ function google(play: Play, acknowledged: string[]) {
         deviceIntegrity: { deviceRecognitionVerdict: play.device ?? ["MEETS_DEVICE_INTEGRITY"] },
       } });
     }
+    if (url.endsWith(":cancel")) { cancels.push({ url, body: String(init?.body) }); return new Response("", { status: play.cancelStatus ?? 200 }); }
     if (url.endsWith(":acknowledge")) { acknowledged.push(url); return new Response("", { status: 200 }); }
     if (url.includes("/purchases/products/")) return play.product ? Response.json(play.product) : new Response("", { status: 404 });
     if (url.includes("/purchases/subscriptionsv2/")) return play.subscription ? Response.json(play.subscription) : new Response("", { status: 404 });
@@ -96,21 +98,22 @@ function google(play: Play, acknowledged: string[]) {
 const post = (path: string, body: unknown) => new Request(`https://verifier.example${path}`, { method: "POST", body: JSON.stringify(body) });
 
 /** What RemotePurchaseVerifier does: ask for a challenge, sign the message, attest its hash (here the fake echoes it), then verify. */
-async function verify(play: Play, options: { productId?: string; token?: string; device?: CryptoKeyPair; tamper?: boolean; replay?: boolean } = {}) {
+async function verify(play: Play, options: { productId?: string; token?: string; device?: CryptoKeyPair; tamper?: boolean; replay?: boolean; subscriptionToken?: string } = {}) {
   const device = options.device ?? (await rsa());
   const publicKey = standardBase64(await crypto.subtle.exportKey("spki", device.publicKey));
   const acknowledged: string[] = [];
-  const deps = google(play, acknowledged);
+  const cancels: { url: string; body: string }[] = [];
+  const deps = google(play, acknowledged, cancels);
   const challenge = (await (await handle(post("/v1/challenges", { publicKey, packageName: PACKAGE }), env, deps)).json()) as { challengeId: string; nonce: string };
   const productId = options.productId ?? env.LIFETIME_PRODUCT_ID;
   const token = options.token ?? "purchase-token";
   const message = verificationMessage({ challengeId: challenge.challengeId, nonce: challenge.nonce, packageName: PACKAGE, productId,
     purchaseTokenHash: await sha256Hex(new TextEncoder().encode(token)), publicKeyHash: await sha256Hex(base64Decode(publicKey)) });
   const signature = base64UrlEncode(new Uint8Array(await crypto.subtle.sign("RSASSA-PKCS1-v1_5", device.privateKey, options.tamper ? new TextEncoder().encode("other") : message)));
-  const body = { challengeId: challenge.challengeId, publicKey, packageName: PACKAGE, productId, purchaseToken: token, signature, integrityToken: await requestHash(message) };
+  const body = { challengeId: challenge.challengeId, publicKey, packageName: PACKAGE, productId, purchaseToken: token, signature, integrityToken: await requestHash(message), ...(options.subscriptionToken ? { subscriptionPurchaseToken: options.subscriptionToken } : {}) };
   const response = await handle(post("/v1/verify", body), env, deps);
   const replay = options.replay ? await handle(post("/v1/verify", body), env, deps) : null;
-  return { response, json: (await response.json()) as { status?: string; lease?: string; error?: string }, acknowledged, replay, publicKey };
+  return { response, json: (await response.json()) as { status?: string; lease?: string; error?: string; subscriptionCancel?: string }, acknowledged, cancels, replay, publicKey };
 }
 
 async function claims(lease: string) {
@@ -161,6 +164,35 @@ describe("verify", () => {
     expect(result.acknowledged).toHaveLength(1);
     // A challenge cannot be used twice.
     expect(result.replay!.status).toBe(403);
+  });
+  describe("Lifetime bought while a subscription renews", () => {
+    const lifetime = { purchaseState: 0, acknowledgementState: 1 };
+    const renewing = (state = "SUBSCRIPTION_STATE_ACTIVE", product = "whereday_individual") =>
+      ({ subscriptionState: state, lineItems: [{ productId: product, expiryTime: new Date(NOW + 86400_000).toISOString() }] });
+    it("cancels the subscription (not revoke) and still signs the lease", async () => {
+      const result = await verify({ product: lifetime, subscription: renewing() }, { subscriptionToken: "sub-token" });
+      expect(result.json.status).toBe("active");
+      expect(result.json.subscriptionCancel).toBe("canceled");
+      expect(result.cancels).toHaveLength(1);
+      expect(result.cancels[0].url).toContain("/purchases/subscriptionsv2/tokens/sub-token:cancel");
+      expect(result.cancels[0].url).not.toContain(":revoke");
+    });
+    it("leaves a subscription that is not renewing, or not ours, alone", async () => {
+      for (const subscription of [renewing("SUBSCRIPTION_STATE_CANCELED"), renewing("SUBSCRIPTION_STATE_ACTIVE", "other_product")]) {
+        const result = await verify({ product: lifetime, subscription }, { subscriptionToken: "sub-token" });
+        expect([result.json.status, result.json.subscriptionCancel, result.cancels.length]).toEqual(["active", "none", 0]);
+      }
+    });
+    it("keeps the Lifetime lease and reports failure when Play refuses the cancel, so the app prompts instead", async () => {
+      const result = await verify({ product: lifetime, subscription: renewing(), cancelStatus: 500 }, { subscriptionToken: "sub-token" });
+      expect(result.json.status).toBe("active");
+      expect(result.json.subscriptionCancel).toBe("failed");
+      await claims(result.json.lease!);
+    });
+    it("does nothing without a subscription token", async () => {
+      const result = await verify({ product: lifetime, subscription: renewing() });
+      expect([result.json.subscriptionCancel, result.cancels.length]).toEqual([undefined, 0]);
+    });
   });
   it("limits a subscription lease to its paid-through time and acknowledges it once", async () => {
     const ends = NOW + 2 * 86400_000;

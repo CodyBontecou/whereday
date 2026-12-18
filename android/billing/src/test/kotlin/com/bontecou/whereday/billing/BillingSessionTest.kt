@@ -55,6 +55,18 @@ class BillingSessionTest {
         assertEquals(BillingState(AccessState.unavailable,enforced=false),disabled.state.value)
         assertNull(cache.value)
     }
+    @Test fun lifetimeVerificationCarriesTheRenewingSubscriptionTokenAndTrustsAServerSideCancel()=runBlocking {
+        val sub=StorePurchase("sub-token","individual",StorePurchaseState.purchased,autoRenewing=true)
+        val lifetime=StorePurchase(purchase.token,"lifetime",StorePurchaseState.purchased)
+        val snapshot=StoreSnapshot(emptyList(),listOf(sub,lifetime))
+        var sent:String?=null
+        val canceled=session(Cache(),{ snapshot },{ sent=it.renewingSubscriptionToken;PurchaseVerification.Active(lease(),subscriptionCanceled=true) })
+        assertEquals(BillingRefreshResult.verified,canceled.refresh())
+        assertEquals("sub-token",sent);assertFalse(canceled.state.value.subscriptionRenewing)
+        // The cancel failed: the in-app prompt stays the fallback.
+        val failed=session(Cache(),{ snapshot },{ PurchaseVerification.Active(lease()) })
+        assertEquals(BillingRefreshResult.verified,failed.refresh());assertTrue(failed.state.value.subscriptionRenewing)
+    }
     @Test fun unconfiguredBuildsOpenExportAndEveryOtherCapability()=runBlocking {
         val disabled=session(Cache(),{ fail("Unconfigured builds must not query Play");owned() },{ fail("Must not verify");PurchaseVerification.Revoked },false)
         // Open from the first frame, before any refresh, and after it.

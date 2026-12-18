@@ -12,7 +12,9 @@ import kotlinx.coroutines.flow.asStateFlow
 import java.time.Clock
 
 /** Application-owned billing connection. Activities are used only while opening Play's sheet. */
-class PurchaseController(private val context: Context,private val usage:()->UsageFunnel?={null},
+class PurchaseController(private val context: Context,
+    /** Setup counts (docs/analytics/app-milestones.md): purchase/paywall taps and verified grants, by source and plan only. */
+    private val milestones:()->com.bontecou.whereday.platform.milestones.AppMilestones?={null},
     /** A checkout that Play completed and the verifier confirmed; restores and refreshes never report here. */
     private val onPurchased:()->Unit={}) {
     private val scope=CoroutineScope(SupervisorJob()+Dispatchers.IO)
@@ -21,7 +23,9 @@ class PurchaseController(private val context: Context,private val usage:()->Usag
     private val refreshes=Channel<Unit>(Channel.CONFLATED)
     private val checkout=MutableStateFlow(false)
     val checkoutInFlight=checkout.asStateFlow()
-    private val purchaseUsage=java.util.concurrent.atomic.AtomicReference<UsageFunnel.PurchaseAttempt?>()
+    /** A checkout or restore the person started; [plan] is null for a restore. Only its source and plan are counted. */
+    private data class PurchaseAttempt(val source:PurchaseSource,val plan:StorePlan?)
+    private val pendingAttempt=java.util.concurrent.atomic.AtomicReference<PurchaseAttempt?>()
     private val restoring=java.util.concurrent.atomic.AtomicBoolean()
     /** The plan whose Play sheet is open, so a completed free-week checkout can schedule its reminder. */
     private val checkoutPlan=java.util.concurrent.atomic.AtomicReference<StoreProduct?>()
@@ -35,16 +39,14 @@ class PurchaseController(private val context: Context,private val usage:()->Usag
     val planHistory:StateFlow<PlanHistory> = history.asStateFlow()
     private val store=PlayPurchaseStore(context,configuration.productId,configuration.subscriptionId) { result ->
         val code=result.code
-        val attempt=purchaseUsage.getAndSet(null)
+        val attempt=pendingAttempt.getAndSet(null)
         val plan=checkoutPlan.getAndSet(null)
         checkout.value=false
         if(code==BillingClient.BillingResponseCode.OK && plan!=null) remember {PlanRetention.checkoutCompleted(it,plan.plan,result.purchaseTokenHash)}
         if(code==BillingClient.BillingResponseCode.OK && plan!=null && plan.freeTrialDays>0 && result.purchasedAt!=null)
             TrialReminder.schedule(context,result.purchasedAt.plus(java.time.Duration.ofDays(plan.freeTrialDays.toLong())),plan.formattedPrice,plan.plan==StorePlan.yearly)
-        if(code==BillingClient.BillingResponseCode.OK) scope.launch {if(refreshUsage(attempt)==BillingRefreshResult.verified && plan!=null) {runCatching {onPurchased()};promptCancelIfNeeded()}}
+        if(code==BillingClient.BillingResponseCode.OK) scope.launch {if(refreshAfter(attempt)==BillingRefreshResult.verified && plan!=null) {runCatching {onPurchased()};promptCancelIfNeeded()}}
         else {
-            usage()?.purchaseFinished(attempt,if(code==BillingClient.BillingResponseCode.USER_CANCELED) UsageOutcome.cancelled else UsageOutcome.failed,
-                if(code==BillingClient.BillingResponseCode.USER_CANCELED) UsageError.userCancelled else UsageError.unknown)
             if(code==BillingClient.BillingResponseCode.USER_CANCELED) session.notice(BillingNotice.canceled) else refresh()
         }
     }
@@ -88,52 +90,52 @@ class PurchaseController(private val context: Context,private val usage:()->Usag
     fun resumed() {refresh()}
 
     /** Called directly at the click boundary, before dispatching Play UI work. */
-    fun purchase(activity:Activity,plan:StorePlan,context:UsagePaywall=UsagePaywall.export):Job? {
+    fun purchase(activity:Activity,plan:StorePlan,source:PurchaseSource=PurchaseSource.export):Job? {
         val current=state.value
         val product=current.product(plan)
         if(!configuration.configured || current.busy || product==null || restoring.get() ||
             !LifetimeCancelPrompt.mayPurchase(current,plan,configuration.subscriptionId) || !checkout.compareAndSet(false,true)) return null
-        val attempt=usage()?.purchase(context,product.id)
-        purchaseUsage.set(attempt);checkoutPlan.set(product)
+        val attempt=PurchaseAttempt(source,plan)
+        milestones()?.recordPurchaseTap(source,plan)
+        pendingAttempt.set(attempt);checkoutPlan.set(product)
         return scope.launch(Dispatchers.Main.immediate) {
             try {
                 when(store.launch(activity,plan)) {
                     BillingClient.BillingResponseCode.OK -> Unit // Listener completes this exact captured attempt.
                     BillingClient.BillingResponseCode.ITEM_ALREADY_OWNED -> {
-                        purchaseUsage.compareAndSet(attempt,null);checkout.value=false;checkoutPlan.set(null)
-                        withContext(Dispatchers.IO) {refreshUsage(attempt)}
+                        pendingAttempt.compareAndSet(attempt,null);checkout.value=false;checkoutPlan.set(null)
+                        withContext(Dispatchers.IO) {refreshAfter(attempt)}
                     }
                     BillingClient.BillingResponseCode.USER_CANCELED -> {
-                        purchaseUsage.compareAndSet(attempt,null);checkout.value=false;checkoutPlan.set(null)
-                        usage()?.purchaseFinished(attempt,UsageOutcome.cancelled,UsageError.userCancelled);session.notice(BillingNotice.canceled)
+                        pendingAttempt.compareAndSet(attempt,null);checkout.value=false;checkoutPlan.set(null)
+                        session.notice(BillingNotice.canceled)
                     }
                     else -> {
-                        purchaseUsage.compareAndSet(attempt,null);checkout.value=false;checkoutPlan.set(null)
-                        usage()?.purchaseFinished(attempt,UsageOutcome.failed,UsageError.storeUnavailable)
+                        pendingAttempt.compareAndSet(attempt,null);checkout.value=false;checkoutPlan.set(null)
                         session.notice(BillingNotice.storeUnavailable)
                     }
                 }
             } catch(e:Exception) {
-                purchaseUsage.compareAndSet(attempt,null);checkout.value=false;checkoutPlan.set(null)
+                pendingAttempt.compareAndSet(attempt,null);checkout.value=false;checkoutPlan.set(null)
                 if(e is CancellationException) throw e
-                usage()?.purchaseFinished(attempt,UsageOutcome.failed,UsageError.unknown)
                 session.notice(BillingNotice.storeUnavailable)
             }
         }
     }
     /** Automatic refreshes never become user restore events. Capture consent before scheduling. */
-    fun restore(context:UsagePaywall):Job? {
+    fun restore(source:PurchaseSource):Job? {
         if(state.value.busy || checkout.value || !restoring.compareAndSet(false,true)) return null
-        val attempt=usage()?.purchase(context,configuration.productId,restore=true)
+        val attempt=PurchaseAttempt(source,null)
         return scope.launch {
-            try {if(refreshUsage(attempt,userRestore=true)==BillingRefreshResult.verified) promptCancelIfNeeded()}
+            try {if(refreshAfter(attempt,userRestore=true)==BillingRefreshResult.verified) promptCancelIfNeeded()}
             finally {restoring.set(false)}
         }
     }
 
-    private suspend fun refreshUsage(attempt:UsageFunnel.PurchaseAttempt?,userRestore:Boolean=false):BillingRefreshResult {
+    private suspend fun refreshAfter(attempt:PurchaseAttempt?,userRestore:Boolean=false):BillingRefreshResult {
         val result=session.refresh(userRestore)
-        usage()?.refreshFinished(attempt,result)
+        // Only a newly verified grant counts; an offline cached grant or a pending purchase does not.
+        if(attempt!=null && result==BillingRefreshResult.verified) milestones()?.recordPurchaseDone(attempt.source,attempt.plan)
         return result
     }
 

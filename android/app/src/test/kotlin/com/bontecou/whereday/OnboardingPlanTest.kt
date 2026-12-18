@@ -3,7 +3,6 @@ package com.bontecou.whereday
 import com.bontecou.whereday.data.AppSettings
 import com.bontecou.whereday.export.ExportFormat
 import com.bontecou.whereday.platform.EveningRecap
-import com.bontecou.whereday.platform.UsageStep
 import java.time.LocalDate
 import org.junit.Assert.*
 import org.junit.Test
@@ -13,16 +12,10 @@ class OnboardingPlanTest {
         assertEquals(listOf("cover","intent","scrub","pen","perm","stamp","backfill","glance","export","tonight"),OnboardingStep.entries.map {it.name})
         assertEquals(OnboardingStep.cover,OnboardingStep.at(-1));assertEquals(OnboardingStep.tonight,OnboardingStep.at(99))
     }
-    @Test fun analyticsKeepsTheReviewedFiveStepVocabulary() {
-        val mapped=OnboardingStep.entries.associateWith {it.usageStep}
-        assertEquals(UsageStep.welcome,mapped[OnboardingStep.cover])
-        assertEquals(UsageStep.permissions,mapped[OnboardingStep.perm])
-        assertEquals(UsageStep.notifications,mapped[OnboardingStep.glance])
-        assertEquals(UsageStep.ready,mapped[OnboardingStep.tonight])
-        listOf(OnboardingStep.intent,OnboardingStep.scrub,OnboardingStep.pen,OnboardingStep.stamp,OnboardingStep.backfill,OnboardingStep.export)
-            .forEach {assertEquals(it.name,UsageStep.features,mapped[it])}
-        // Every reviewed step is still reachable, so the existing funnel keeps its meaning.
-        assertEquals(UsageStep.entries.toSet(),mapped.values.toSet())
+    @Test fun stepMilestoneLabelsMatchTheContract() {
+        // docs/analytics/app-milestones.md `onboarding_step`; iOS calls the permission step `location` too.
+        assertEquals(listOf("cover","intent","scrub","pen","location","stamp","backfill","glance","export","tonight"),OnboardingStep.entries.map {it.milestone})
+        OnboardingStep.entries.forEach {assertTrue(it.name,com.bontecou.whereday.platform.milestones.MilestoneName.onboardingStep.allows(it.milestone))}
     }
     @Test fun intentsDefaultToDaysAndRoundTripStableKeys() {
         assertEquals(setOf(OnboardingIntent.days),OnboardingIntent.DEFAULT)

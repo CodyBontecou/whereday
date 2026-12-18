@@ -121,7 +121,7 @@ class RecordingAccessTest {
     }
     @Test fun onboardingNotificationStepSaysAccessIsOffOnlyAfterARefusal() {
         var access by mutableStateOf(RecordingAccessState(LocationPrecision.precise,false))
-        compose.setContent {MaterialTheme {Onboarding({},{},authorization=UsageAuthorization.foreground,access=access,initialStep=OnboardingStep.glance) {}}}
+        compose.setContent {MaterialTheme {Onboarding({},{},authorization=LocationAuthorization.foreground,access=access,initialStep=OnboardingStep.glance) {}}}
         compose.onNodeWithTag("onboarding-glance-notification").assertExists()
         compose.onNodeWithTag("recording-access-notice").assertDoesNotExist()
         compose.runOnIdle {access=RecordingAccessState(LocationPrecision.precise,false,notificationsRefused=true)}
@@ -129,7 +129,7 @@ class RecordingAccessTest {
     }
     @Test fun approximateOnboardingStartsRecordingByDefault() {
         var completed:OnboardingDecision?=null
-        compose.setContent {MaterialTheme {Onboarding({},{},authorization=UsageAuthorization.foreground,access=RecordingAccessState(LocationPrecision.approximate,false)) {completed=it}}}
+        compose.setContent {MaterialTheme {Onboarding({},{},authorization=LocationAuthorization.foreground,access=RecordingAccessState(LocationPrecision.approximate,false)) {completed=it}}}
         compose.walkOnboarding()
         compose.onNodeWithText(target.getString(R.string.permission_approximate_body)).performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("onboarding-start-now").performScrollTo().assertIsOn()
