@@ -1,6 +1,6 @@
 {
   "locale": "es",
-  "defaultSourceSha256": "41a7816cfeaa6dc5ea9f9f47154b1530d201fd0e582dcd7563a3c399b7f74684",
+  "defaultSourceSha256": "dede4ad9d7eece7529d867806df59cf4b099f009061c7decfb880749b648991f",
   "catalog": {
     "common_continue": "Continue",
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
@@ -620,6 +620,8 @@
     "map_a11y_location_hidden": "Tu ubicación actual no está visible.",
     "map_a11y_location_shown": "Tu ubicación actual está visible.",
     "map_a11y_path_hidden": "Ruta recorrida oculta.",
+    "map_a11y_movements_arcs": "Movimientos dibujados como arcos.",
+    "map_a11y_movements_routes": "Movimientos dibujados como rutas grabadas.",
     "map_a11y_path_shown": "Ruta recorrida visible.",
     "map_a11y_photos": {
       "one": "%d foto.",
@@ -698,6 +700,7 @@
     "map_home_layer_endpoints_help": "Dónde empieza el rango y el último punto",
     "map_home_layer_live": "Sesión en curso",
     "map_home_layer_live_help": "La ruta que se está grabando ahora",
+    "map_home_layer_full_routes": "Rutas completas",
     "map_home_layer_match_roads": "Ajustar a calles",
     "map_home_layer_online": "Mapa de calles",
     "map_home_layer_path": "Trayecto",

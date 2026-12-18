@@ -4,15 +4,15 @@
 
 iPhone location journals
 
-# Open a KML or KMZ file in your browser
+# View a KML or KMZ file on a world map
 
-See what is inside a KML or KMZ file without installing Google Earth or uploading it, including a plain list of what the viewer does not draw.
+See a KML or KMZ on a world map, in your browser, nothing uploaded: placemarks, paths and polygons over country borders, plus a plain list of what the viewer does not draw.
 
-By [Cody Bontecou](https://isolated.tech), Whereday’s developer · Reviewed November 23, 2026
+By [Cody Bontecou](https://isolated.tech), Whereday’s developer · Reviewed December 18, 2026
 
 ## Choose a KML or KMZ file. It is opened on this device.
 
-See the placemarks, lines, polygons and timed tracks inside, and a plain list of what this viewer does not draw. No account, upload or analytics. The file is read with your browser’s [File API](https://developer.mozilla.org/en-US/docs/Web/API/File_API) and never leaves the page.
+To view a KML file, choose it here and see its placemarks, paths, polygons and timed tracks over country borders on a world map, with a plain list of what this viewer does not draw. No account, upload or analytics. The file is read with your browser’s [File API](https://developer.mozilla.org/en-US/docs/Web/API/File_API) and never leaves the page.
 
 JavaScript is needed to open files in your browser. The explanations and sample downloads below work without it.
 
@@ -23,6 +23,8 @@ Try a synthetic exampleTry the synthetic KMZTry the stored-method KMZClear
 Choose a file, or try one of the synthetic examples first.
 
 ### File
+
+Zoom inZoom outFit to file
 
 ### Folders and placemarks
 
@@ -46,7 +48,7 @@ Elements found in the file that this viewer does not draw.
 
 On this page
 - [KML vs KMZ](https://whereday.com/tools/kml-viewer/#what-is-kml)
-- [Other ways to open one](https://whereday.com/tools/kml-viewer/#how-to-open-kml)
+- [How to open one](https://whereday.com/tools/kml-viewer/#how-to-open-kml)
 - [KMZ on iPhone](https://whereday.com/tools/kml-viewer/#open-kmz-iphone)
 - [What it shows](https://whereday.com/tools/kml-viewer/#what-it-shows)
 - [Synthetic examples](https://whereday.com/tools/kml-viewer/#example)
@@ -63,9 +65,21 @@ A KMZ is a KML file inside a ZIP archive, usually together with images or other 
 
 ## How to open a KML or KMZ file
 
-- This page. Choose the file above. Nothing is uploaded, and it shows what is inside, including what it skips. It draws shapes only, not a map.
-- Google Earth. Google Earth is the app KML and KMZ were made for. Check [Google Earth Help](https://support.google.com/earth/) for which versions can import them and the current steps; we have not listed them here.
-- Google My Maps. It can import some files into a map; its supported file types are listed in [Google’s import help](https://support.google.com/mymaps/answer/3024836). For a GPX file, see [how to open a GPX file in Google Maps](https://whereday.com/blog/gpx-to-google-maps/).
+### How can I view a KML file?
+
+Choose it in the tool above: it is drawn over country borders in your browser and nothing is uploaded. You can also open it in Google Earth (web or desktop); check [Google Earth Help](https://support.google.com/earth/) for the current import steps, which we have not listed here. Or import it into a map in [Google My Maps](https://support.google.com/mymaps/answer/3024836), whose import help lists KML and KMZ among the supported file types.
+
+### Can I open a KML file with Google Maps?
+
+Google’s [My Maps import help](https://support.google.com/mymaps/answer/3024836) covers importing KML and KMZ files into a My Maps map. It does not describe opening them in the regular Google Maps app, so we do not claim that works. For a GPX file, see [how to open a GPX file in Google Maps](https://whereday.com/blog/gpx-to-google-maps/).
+
+### Can I open a KML file in Excel?
+
+Not directly as a table: KML is XML for places and shapes. To get the placemarks into a spreadsheet, turn them into a CSV with the [KML to CSV converter](https://whereday.com/tools/kml-to-csv/), then open the CSV in Excel or another spreadsheet program.
+
+### What program opens a KML file?
+
+Google Earth is the app KML was made for (see [Google Earth Help](https://support.google.com/earth/)). GIS programs such as QGIS are another route: the [QGIS supported data formats page](https://docs.qgis.org/latest/en/docs/user_manual/managing_data_source/supported_data.html) says its vector support is provided by the GDAL vector drivers, so check that page and GDAL’s KML driver for your file. Browser viewers like this one also work, and this one needs no install.
 
 We have not compared the results with Google Earth, and this viewer does not claim to match it.
 
@@ -76,7 +90,7 @@ We have not tested this page in Safari on an iPhone, so we give no iPhone steps 
 ## What it shows, and what it skips
 
 | KML element | In this viewer
-| `Point` | Counted, listed and drawn as a dot
+| `Point` | Counted, listed and drawn as a dot over the country borders
 | `LineString`, stand-alone `LinearRing` | Counted, listed and drawn as a line or outline
 | `Polygon` (outer and inner rings) | Counted, listed and outlined; holes are dashed. Not filled
 | `MultiGeometry` | Counted; each part inside is read and drawn
@@ -84,6 +98,8 @@ We have not tested this page in Safari on an iPhone, so we give no iPhone steps 
 | `Folder`, `Document` | Shown as a tree with names and descriptions, as text
 | `NetworkLink`, `GroundOverlay`, `PhotoOverlay`, `ScreenOverlay`, `Model`, `Region` | Not drawn or followed; counted in the Skipped panel
 | `Style`, `StyleMap`, `Icon`, `TimeStamp`, `TimeSpan`, `ExtendedData`, `gx:Tour` | Ignored; counted in the Skipped panel
+
+Behind the file’s shapes it draws country borders from Natural Earth (1:50m Admin 0, version 5.1.2, [public domain](https://www.naturalearthdata.com/about/terms-of-use/)), simplified. That is a border outline, not a street map: there are no roads, terrain, place names or satellite imagery. Zoom in or out with the buttons, the mouse wheel, or drag to pan. The same border data draws the [visited countries map](https://whereday.com/tools/visited-countries-map/).
 
 For a KMZ, other files inside the archive are listed by name and size and are not drawn.
 
@@ -97,13 +113,14 @@ These files are invented, near 0° N 10° E, and are not anyone’s recording. [
 - KMZ: stored and deflate entries only. Encrypted, ZIP64, split and other-compression archives give an error. Only one KML is opened, `doc.kml` or else the first top-level `.kml`.
 - No styles or icons are rendered, and no overlays, 3D models or tours.
 - No network links are followed; this page makes no network requests.
-- No reprojection. KML is WGS84 longitude, latitude, and values outside ±180 and ±90 are skipped. The plot is a simple local projection with no map, and does not handle shapes that cross the 180° meridian.
+- Simple projection. KML is WGS84 longitude, latitude, and values outside ±180 and ±90 are skipped. The plot is equirectangular, with the east–west scale corrected by the cosine of the latitude at the centre of the view, so distances and shapes are only approximate, especially far from the centre or at world scale. Shapes that cross the 180° meridian are not handled.
+- Borders only, no street map. The backdrop is simplified country outlines: no roads, terrain, labels or satellite imagery, and borders are shown as Natural Earth draws them.
 - Altitude is shown as written; altitude modes are not interpreted.
 - Files with a DOCTYPE or entity declaration are refused.
 
 ## Privacy: your file stays in the browser
 
-Unzipping, parsing and plotting all happen in this page. Its content security policy blocks network connections, the page loads no analytics and no map tiles, and descriptions are inserted as text, not HTML. The web server sees an ordinary request for the page and its scripts, not your file. Following a link leaves this page. Clear removes the result from the page and never changes your original file.
+Unzipping, parsing and plotting all happen in this page. Its content security policy blocks network connections, the page loads no analytics, no map tiles and no map or font services, and descriptions are inserted as text, not HTML. The country borders are data in the page’s own scripts (loaded after you open a file), not fetched from a map server. The web server sees an ordinary request for the page and its scripts, not your file. Following a link leaves this page. Clear removes the result from the page and never changes your original file.
 
 ## Make your own KML of where you’ve been
 
@@ -122,6 +139,9 @@ Whereday keeps your location history on your iPhone and exports it in the format
 - [Google: KMZ files](https://developers.google.com/kml/documentation/kmzarchives) (doc.kml and the first root .kml)
 - [MDN: DecompressionStream](https://developer.mozilla.org/en-US/docs/Web/API/DecompressionStream) (deflate-raw)
 - [PKWARE ZIP APPNOTE](https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT) (local and central directory headers)
+- [Natural Earth terms of use](https://www.naturalearthdata.com/about/terms-of-use/) (public domain)
+- [QGIS: supported data formats](https://docs.qgis.org/latest/en/docs/user_manual/managing_data_source/supported_data.html)
+- [My Maps: import places](https://support.google.com/mymaps/answer/3024836)
 - [Google Earth Help](https://support.google.com/earth/) and [My Maps Help](https://support.google.com/mymaps/)
 
 ## Read next

@@ -1,6 +1,6 @@
 {
   "locale": "ru",
-  "defaultSourceSha256": "41a7816cfeaa6dc5ea9f9f47154b1530d201fd0e582dcd7563a3c399b7f74684",
+  "defaultSourceSha256": "dede4ad9d7eece7529d867806df59cf4b099f009061c7decfb880749b648991f",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -650,6 +650,8 @@
     "map_a11y_location_hidden": "Ваше текущее местоположение не показано.",
     "map_a11y_location_shown": "Ваше текущее местоположение показано.",
     "map_a11y_path_hidden": "Путь скрыт.",
+    "map_a11y_movements_arcs": "Перемещения показаны дугами.",
+    "map_a11y_movements_routes": "Перемещения показаны записанными маршрутами.",
     "map_a11y_path_shown": "Путь показан.",
     "map_a11y_photos": {
       "one": "%d фото.",
@@ -738,6 +740,7 @@
     "map_home_layer_endpoints_help": "Где начинается период и последняя точка",
     "map_home_layer_live": "Текущая сессия",
     "map_home_layer_live_help": "Маршрут, который записывается сейчас",
+    "map_home_layer_full_routes": "Полные маршруты",
     "map_home_layer_match_roads": "По дорогам",
     "map_home_layer_online": "Карта улиц",
     "map_home_layer_path": "Путь путешествия",

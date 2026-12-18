@@ -86,7 +86,7 @@ Google doesn’t document it. Google’s My Maps pages, such as [View your My Ma
 
 Google Earth does not import GPX directly. Google’s [Earth import docs](https://developers.google.com/maps/documentation/earth/import-data) say to convert GPX to KML, GeoJSON, CSV or Shapefile first. The [KML to GPX tool](https://whereday.com/tools/kml-to-gpx/) also converts GPX to KML, in your browser, without uploading the file.
 
-- Convert the GPX to KML with the [converter](https://whereday.com/tools/kml-to-gpx/).
+- Convert the GPX to KML with the [converter](https://whereday.com/tools/kml-to-gpx/). (To look at the KML on a map first, without uploading it, use the [KML and KMZ viewer](https://whereday.com/tools/kml-viewer/).)
 - Open Google Earth on the web and sign in.
 - For a new project, click New, then Import file. In an existing project, click File → Import file.
 - Choose Upload from device or Import from Drive, and select the KML.

@@ -603,6 +603,8 @@
     </plurals>
     <string name="map_a11y_location_hidden">আপনার বর্তমান অবস্থান দেখানো হচ্ছে না।</string>
     <string name="map_a11y_location_shown">আপনার বর্তমান অবস্থান দেখানো হচ্ছে।</string>
+    <string name="map_a11y_movements_arcs">চলাচল চাপ হিসেবে আঁকা হয়েছে।</string>
+    <string name="map_a11y_movements_routes">চলাচল রেকর্ড করা রুট হিসেবে আঁকা হয়েছে।</string>
     <string name="map_a11y_path_hidden">ভ্রমণ পথ লুকানো।</string>
     <string name="map_a11y_path_shown">ভ্রমণ পথ দেখানো হচ্ছে।</string>
     <plurals name="map_a11y_photos">
@@ -680,6 +682,7 @@
     <string name="map_home_last_stop">শেষ থামা · %s</string>
     <string name="map_home_layer_endpoints">শুরু ও শেষ</string>
     <string name="map_home_layer_endpoints_help">সময়সীমা কোথায় শুরু এবং সর্বশেষ পয়েন্ট</string>
+    <string name="map_home_layer_full_routes">পূর্ণ রুট</string>
     <string name="map_home_layer_live">লাইভ সেশন</string>
     <string name="map_home_layer_live_help">এখন যে পথ রেকর্ড হচ্ছে</string>
     <string name="map_home_layer_match_roads">রাস্তার সাথে মেলান</string>
