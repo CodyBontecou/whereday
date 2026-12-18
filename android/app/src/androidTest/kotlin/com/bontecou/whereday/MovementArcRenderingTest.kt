@@ -57,7 +57,9 @@ class MovementArcRenderingTest {
         val (map,view)=map()
         val arc=MovementArc.coordinates(home,work)
         // Default: the arc's midpoint carries a line and the recorded detour does not.
-        compose.waitUntil(10000) {lineAt(map,arc[12])>0}
+        compose.waitUntil(10000) {compose.runOnIdle {map.queryRenderedFeatures(android.graphics.RectF(0f,0f,view.width.toFloat(),view.height.toFloat()),"home-lines").isNotEmpty()}}
+        val p=compose.runOnIdle {map.projection.toScreenLocation(LatLng(arc[12].latitude,arc[12].longitude))}
+        assertTrue("arc midpoint at ${p.x},${p.y} in ${view.width}x${view.height}",lineAt(map,arc[12])>0)
         assertEquals(0,lineAt(map,detour))
         assertTrue(compose.runOnIdle {map.queryRenderedFeatures(android.graphics.RectF(0f,0f,view.width.toFloat(),view.height.toFloat()),"home-lines").isNotEmpty()})
         compose.runOnIdle {settings=settings.copy(fullRoutes=true)}
