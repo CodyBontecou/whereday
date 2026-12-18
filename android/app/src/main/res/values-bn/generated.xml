@@ -603,6 +603,8 @@
     </plurals>
     <string name="map_a11y_location_hidden">আপনার বর্তমান অবস্থান দেখানো হচ্ছে না।</string>
     <string name="map_a11y_location_shown">আপনার বর্তমান অবস্থান দেখানো হচ্ছে।</string>
+    <string name="map_a11y_movements_arcs">চলাচল চাপ হিসেবে আঁকা হয়েছে।</string>
+    <string name="map_a11y_movements_routes">চলাচল রেকর্ড করা রুট হিসেবে আঁকা হয়েছে।</string>
     <string name="map_a11y_path_hidden">ভ্রমণ পথ লুকানো।</string>
     <string name="map_a11y_path_shown">ভ্রমণ পথ দেখানো হচ্ছে।</string>
     <plurals name="map_a11y_photos">

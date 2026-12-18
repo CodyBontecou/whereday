@@ -603,6 +603,8 @@
     </plurals>
     <string name="map_a11y_location_hidden">Tu ubicación actual no está visible.</string>
     <string name="map_a11y_location_shown">Tu ubicación actual está visible.</string>
+    <string name="map_a11y_movements_arcs">Movimientos dibujados como arcos.</string>
+    <string name="map_a11y_movements_routes">Movimientos dibujados como rutas grabadas.</string>
     <string name="map_a11y_path_hidden">Ruta recorrida oculta.</string>
     <string name="map_a11y_path_shown">Ruta recorrida visible.</string>
     <plurals name="map_a11y_photos">

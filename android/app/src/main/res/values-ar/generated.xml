@@ -671,6 +671,8 @@
     </plurals>
     <string name="map_a11y_location_hidden">موقعك الحالي غير ظاهر.</string>
     <string name="map_a11y_location_shown">موقعك الحالي ظاهر.</string>
+    <string name="map_a11y_movements_arcs">الحركات مرسومة كأقواس.</string>
+    <string name="map_a11y_movements_routes">الحركات مرسومة كمسارات مسجّلة.</string>
     <string name="map_a11y_path_hidden">مسار السفر مخفي.</string>
     <string name="map_a11y_path_shown">مسار السفر ظاهر.</string>
     <plurals name="map_a11y_photos">

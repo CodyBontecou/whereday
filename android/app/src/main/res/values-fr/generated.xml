@@ -620,6 +620,8 @@
     </plurals>
     <string name="map_a11y_location_hidden">Votre position actuelle n’est pas affichée.</string>
     <string name="map_a11y_location_shown">Votre position actuelle est affichée.</string>
+    <string name="map_a11y_movements_arcs">Déplacements tracés en arcs.</string>
+    <string name="map_a11y_movements_routes">Déplacements tracés selon les itinéraires enregistrés.</string>
     <string name="map_a11y_path_hidden">Chemin de voyage masqué.</string>
     <string name="map_a11y_path_shown">Chemin de voyage affiché.</string>
     <plurals name="map_a11y_photos">

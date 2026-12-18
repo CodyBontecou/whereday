@@ -637,6 +637,8 @@
     </plurals>
     <string name="map_a11y_location_hidden">Bieżąca lokalizacja niewidoczna.</string>
     <string name="map_a11y_location_shown">Bieżąca lokalizacja widoczna.</string>
+    <string name="map_a11y_movements_arcs">Przemieszczenia narysowane jako łuki.</string>
+    <string name="map_a11y_movements_routes">Przemieszczenia narysowane jako nagrane trasy.</string>
     <string name="map_a11y_path_hidden">Ścieżka podróży ukryta.</string>
     <string name="map_a11y_path_shown">Ścieżka podróży widoczna.</string>
     <plurals name="map_a11y_photos">

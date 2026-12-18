@@ -637,6 +637,8 @@
     </plurals>
     <string name="map_a11y_location_hidden">Ваше текущее местоположение не показано.</string>
     <string name="map_a11y_location_shown">Ваше текущее местоположение показано.</string>
+    <string name="map_a11y_movements_arcs">Перемещения показаны дугами.</string>
+    <string name="map_a11y_movements_routes">Перемещения показаны записанными маршрутами.</string>
     <string name="map_a11y_path_hidden">Путь скрыт.</string>
     <string name="map_a11y_path_shown">Путь показан.</string>
     <plurals name="map_a11y_photos">
