@@ -60,6 +60,7 @@ import kotlinx.coroutines.launch
                     LayerRow(Icons.Outlined.Place,R.string.map_home_layer_visits,R.string.map_home_layer_visits_help,settings.visits,"map-layer-visits") {onSettings(settings.copy(visits=it))}
                     LayerRow(Icons.Outlined.Timeline,R.string.map_home_layer_path,R.string.map_home_layer_path_help,settings.path,"map-layer-path") {onSettings(settings.copy(path=it))}
                     Row(Modifier.padding(start=48.dp,bottom=10.dp),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+                        LayerSubChip(stringResource(R.string.map_home_layer_full_routes),settings.fullRoutes,"map-layer-full-routes") {onSettings(settings.copy(fullRoutes=!settings.fullRoutes))}
                         LayerSubChip(stringResource(R.string.map_home_layer_match_roads),app?.roadDisplayEnabled==true,"map-layer-roads") {roads=true}
                         LayerSubChip(stringResource(R.string.map_home_layer_straight),settings.straightGaps,"map-layer-straight") {onSettings(settings.copy(straightGaps=!settings.straightGaps))}
                     }

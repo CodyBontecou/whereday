@@ -56,6 +56,7 @@
     <string name="map_home_layer_visits_help">Stops longer than 5 min, coloured by place</string>
     <string name="map_home_layer_path">Travel path</string>
     <string name="map_home_layer_path_help">Your trail for the chosen days</string>
+    <string name="map_home_layer_full_routes">Full routes</string>
     <string name="map_home_layer_match_roads">Match roads</string>
     <string name="map_home_layer_straight">Show straight gaps</string>
     <string name="map_home_layer_points">GPS points</string>

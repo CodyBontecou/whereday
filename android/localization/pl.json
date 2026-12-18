@@ -1,6 +1,6 @@
 {
   "locale": "pl",
-  "defaultSourceSha256": "41a7816cfeaa6dc5ea9f9f47154b1530d201fd0e582dcd7563a3c399b7f74684",
+  "defaultSourceSha256": "dede4ad9d7eece7529d867806df59cf4b099f009061c7decfb880749b648991f",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -650,6 +650,8 @@
     "map_a11y_location_hidden": "Bieżąca lokalizacja niewidoczna.",
     "map_a11y_location_shown": "Bieżąca lokalizacja widoczna.",
     "map_a11y_path_hidden": "Ścieżka podróży ukryta.",
+    "map_a11y_movements_arcs": "Przemieszczenia narysowane jako łuki.",
+    "map_a11y_movements_routes": "Przemieszczenia narysowane jako nagrane trasy.",
     "map_a11y_path_shown": "Ścieżka podróży widoczna.",
     "map_a11y_photos": {
       "one": "%d zdjęcie.",
@@ -738,6 +740,7 @@
     "map_home_layer_endpoints_help": "Gdzie zaczyna się zakres i ostatni punkt",
     "map_home_layer_live": "Bieżąca sesja",
     "map_home_layer_live_help": "Trasa nagrywana teraz",
+    "map_home_layer_full_routes": "Pełne trasy",
     "map_home_layer_match_roads": "Dopasuj do dróg",
     "map_home_layer_online": "Mapa ulic",
     "map_home_layer_path": "Ścieżka podróży",
