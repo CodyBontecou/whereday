@@ -145,4 +145,8 @@ Side by side.
 
 Up to 90 days per visa-free entry.
 
+- [Heading to Vietnam?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-vietnam/)
+
+Up to 90 days per e-visa entry; Phu Quoc 30 days.
+
 Source: https://whereday.com/blog/how-long-can-us-citizen-stay-in-india/
