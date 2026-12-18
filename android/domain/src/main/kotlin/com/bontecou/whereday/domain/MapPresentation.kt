@@ -19,7 +19,9 @@ class RouteEndpointBuilder {
     fun build()=RouteEndpoints(first,last,firstGood,lastGood)
 }
 data class MapLayers(val path:Boolean=true,val points:Boolean=true,val visits:Boolean=true,val endpoints:Boolean=true,val outliers:Boolean=false)
-data class MapPresentation(val segments:List<List<TrackPoint>>,val points:List<TrackPoint>,val visits:List<Visit>,val start:TrackPoint?,val end:TrackPoint?) {
+data class MapPresentation(val segments:List<List<TrackPoint>>,val points:List<TrackPoint>,val visits:List<Visit>,val start:TrackPoint?,val end:TrackPoint?,
+    /** Every fix the path covers, gaps included; empty when the path layer is off. */
+    val pathPoints:List<TrackPoint> = emptyList()) {
     companion object {
         fun build(source:List<TrackPoint>,visits:List<Visit>,ends:RouteEndpoints,layers:MapLayers,replay:ReplayFrame?=null,fallback:Boolean=false):MapPresentation {
             val included=if(replay!=null) replay.visiblePoints else source.filter {layers.outliers || !it.outlier}.ifEmpty {if(fallback) source else emptyList()}.sortedWith(compareBy({it.time},{it.id}))
@@ -31,7 +33,7 @@ data class MapPresentation(val segments:List<List<TrackPoint>>,val points:List<T
             if(current.size>1) segments.add(current)
             val (first,last)=ends.selected(layers.outliers,fallback)
             return MapPresentation(segments,if(layers.points) included else emptyList(),if(layers.visits) visits else emptyList(),
-                first.takeIf {layers.endpoints},last.takeIf {layers.endpoints && it?.id!=first?.id})
+                first.takeIf {layers.endpoints},last.takeIf {layers.endpoints && it?.id!=first?.id},if(layers.path) included else emptyList())
         }
     }
 }

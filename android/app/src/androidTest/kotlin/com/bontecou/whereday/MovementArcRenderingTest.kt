@@ -29,9 +29,11 @@ class MovementArcRenderingTest {
     private val visits=listOf(
         Visit("home",home,at(7),at(9),name="Home"),
         Visit("work",work,at(10),null,name="Work"))
+    /** Fixes under ten minutes apart, so the recorded route is one continuous line. */
     private val points=listOf(
-        TrackPoint("p0",home,at(8,55),5.0),TrackPoint("p1",Coordinate(48.867,2.280),at(9,10),5.0),TrackPoint("p2",detour,at(9,30),5.0),
-        TrackPoint("p3",Coordinate(48.870,2.300),at(9,45),5.0),TrackPoint("p4",work,at(10,0),5.0))
+        TrackPoint("p0",home,at(8,55),5.0),TrackPoint("p1",Coordinate(48.867,2.280),at(9,3),5.0),TrackPoint("p2",detour,at(9,11),5.0),
+        TrackPoint("p3",Coordinate(48.880,2.290),at(9,19),5.0),TrackPoint("p4",Coordinate(48.870,2.300),at(9,27),5.0),
+        TrackPoint("p5",Coordinate(48.864,2.310),at(9,35),5.0),TrackPoint("p6",work,at(10,0),5.0))
     @Before fun guard() {check(InstrumentationRegistry.getInstrumentation().targetContext.packageName=="com.bontecou.whereday.mapqa")}
     private fun View.mapView():MapView?=if(this is MapView) this else if(this is ViewGroup) (0 until childCount).firstNotNullOfOrNull {getChildAt(it).mapView()} else null
     private fun map():Pair<MapLibreMap,MapView> {

@@ -116,8 +116,8 @@ internal fun buildMapHomeRender(options:MapHomeOptions,contents:MapPresentation,
             val arcs=!options.layers.fullRoutes && !replaying
             val roadLines=if(arcs) emptyList() else road.roads.mapIndexed {index,line->MapHomeLine(line,inkFor(road.roadStarts.getOrNull(index)?.let {RouteLegs.inkAt(it,sorted)}))}
             // The straight legs under matched roads read as fallback gaps: thinner, without a halo.
-            // A gap in the recording must not split one movement into two arcs, so the day's fixes are read as one run.
-            val shown=if(arcs && legs.isNotEmpty()) RouteLegs.movements(listOf(contents.segments.flatten()),sorted) else legs
+            // A gap in the recording must not split a movement or hide its arc, so the day's fixes are read as one run.
+            val shown=if(arcs) RouteLegs.movements(listOf(contents.pathPoints),sorted) else legs
             val straight=shown.map {leg->
                 if(arcs) MapHomeLine(MovementArc.coordinates(leg.points.first().coordinate,leg.points.last().coordinate),inkFor(leg.ink),5f,halo=true)
                 else MapHomeLine(leg.points.map {it.coordinate},inkFor(leg.ink),if(roadLines.isEmpty()) 4f else 2.5f,halo=roadLines.isEmpty())
