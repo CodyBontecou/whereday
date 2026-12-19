@@ -51,7 +51,7 @@ dependencies {
     implementation(libs.documentfile)
     api(project(":geography"))
     api(project(":billing"))
-    implementation("com.android.billingclient:billing:9.2.1")
+    implementation("com.android.billingclient:billing:9.1.0")
     implementation("com.google.android.play:integrity:1.6.0")
     implementation("com.google.android.play:review:2.0.2")
     implementation(libs.gson)
@@ -66,5 +66,5 @@ dependencies {
     testImplementation("com.squareup.okhttp3:mockwebserver:4.12.0")
     androidTestImplementation(libs.junit)
     androidTestImplementation(libs.kotlinx.coroutines.test)
-    androidTestImplementation("androidx.work:work-testing:2.12.0")
+    androidTestImplementation("androidx.work:work-testing:2.10.0")
 }
