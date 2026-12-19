@@ -204,8 +204,13 @@ jobs:
   place-provenance:
     name: Android backup to SwiftData commit
     needs: build
-    runs-on: macos-latest
+    # Mac mini self-hosted runner (ci-runner account): hosted macOS queues for hours at
+    # times. Public repo, so PRs from forks stay on hosted macOS.
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON('["self-hosted","whereday-mini"]') || 'macos-latest' }}
     timeout-minutes: 10
+    # The fixtures expect UTC, which hosted runners use; the mini runs in local time.
+    env:
+      TZ: UTC
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
