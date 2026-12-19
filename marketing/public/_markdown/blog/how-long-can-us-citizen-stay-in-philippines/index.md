@@ -158,4 +158,8 @@ Side by side.
 
 30 days since Sept 2026, one 30-day extension.
 
+- [Heading to Vietnam?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-vietnam/)
+
+Up to 90 days per e-visa entry; Phu Quoc 30 days.
+
 Source: https://whereday.com/blog/how-long-can-us-citizen-stay-in-philippines/

@@ -620,6 +620,8 @@
     </plurals>
     <string name="map_a11y_location_hidden">Sua localização atual não é exibida.</string>
     <string name="map_a11y_location_shown">Sua localização atual é exibida.</string>
+    <string name="map_a11y_movements_arcs">Deslocamentos desenhados como arcos.</string>
+    <string name="map_a11y_movements_routes">Deslocamentos desenhados como rotas gravadas.</string>
     <string name="map_a11y_path_hidden">Caminho de viagem oculto.</string>
     <string name="map_a11y_path_shown">Caminho de viagem exibido.</string>
     <plurals name="map_a11y_photos">
@@ -702,6 +704,7 @@
     <string name="map_home_last_stop">Última parada · %s</string>
     <string name="map_home_layer_endpoints">Início e fim</string>
     <string name="map_home_layer_endpoints_help">Onde o período começa e o ponto mais recente</string>
+    <string name="map_home_layer_full_routes">Rotas completas</string>
     <string name="map_home_layer_live">Sessão ao vivo</string>
     <string name="map_home_layer_live_help">O trajeto sendo gravado agora</string>
     <string name="map_home_layer_match_roads">Ajustar às ruas</string>
@@ -848,6 +851,12 @@
     <string name="map_visits">Visitas no mapa</string>
     <string name="map_visits_close">Fechar visitas do mapa</string>
     <string name="map_visits_empty">Nenhuma visita visível. Ative Marcadores de visita em Camadas do mapa para escolher uma visita.</string>
+    <string name="milestones_allow">Permitir</string>
+    <string name="milestones_decline">Não, obrigado</string>
+    <string name="milestones_notice">Contagens anônimas de configuração ajudam a melhorar o Whereday. Desative em Configurações.</string>
+    <string name="milestones_prompt">Compartilhar contagens anônimas de configuração para ajudar a melhorar o Whereday?</string>
+    <string name="milestones_settings_body">Conta quais etapas da configuração foram alcançadas. Sem localizações, dados pessoais ou identificadores.</string>
+    <string name="milestones_settings_title">Compartilhar contagens anônimas de configuração</string>
     <string name="nearby_attribution">Com tecnologia Geoapify</string>
     <string name="nearby_close">Fechar busca de proximidade</string>
     <string name="nearby_disabled">Permita a geocodificação pela rede nas Configurações para buscar empresas próximas.</string>
@@ -1900,25 +1909,6 @@
     <string name="travel_transit">Trem</string>
     <string name="travel_walk">Caminhada</string>
     <string name="travel_walking">Caminhando</string>
-    <string name="usage_allow">Concordar e compartilhar</string>
-    <string name="usage_back">Voltar</string>
-    <string name="usage_cancel">Manter compartilhamento desativado</string>
-    <string name="usage_collected">O que você compartilharia</string>
-    <string name="usage_consent_body">Permitir que o Whereday colete e envie, a partir de agora, os eventos de uso descritos nesta tela? Você pode desativar isso a qualquer momento em Configurações → Análise de uso.</string>
-    <string name="usage_consent_title">Compartilhar análise de uso opcional?</string>
-    <string name="usage_disabled">O compartilhamento está desativado. Os eventos na fila e o identificador local foram removidos.</string>
-    <string name="usage_excluded">Histórico de localização, coordenadas, textos do diário, registros de suporte, modelo do dispositivo e identificadores de publicidade são excluídos. Ações anteriores nunca são reenviadas depois que você concorda.</string>
-    <string name="usage_onboarding">Análise de uso opcional</string>
-    <string name="usage_optional">Opcional e desativado por padrão. Você pode usar todos os recursos sem compartilhar análise de uso.</string>
-    <string name="usage_payload">Etapas gerais da introdução, escolhas de permissão e resultados de compras ou restaurações; versão do app, número da build e plataforma Android; e um identificador aleatório criado quando você concorda.</string>
-    <string name="usage_provider">O Whereday recebe esses eventos pela Cloudflare. Como em outras conexões de internet, o serviço que processa uma solicitação pode ver metadados da conexão, como seu endereço IP.</string>
-    <string name="usage_reset">Redefinir compartilhamento para desativado</string>
-    <string name="usage_revoke">Desativar o compartilhamento cancela o envio e remove os eventos na fila e o identificador local. Não é possível recuperar eventos já recebidos. Concordar de novo cria um novo identificador.</string>
-    <string name="usage_scheduling_error">Não foi possível atualizar o envio em segundo plano. Abra o Whereday novamente para tentar de novo.</string>
-    <string name="usage_share">Compartilhar análise de uso</string>
-    <string name="usage_storage_error">Não foi possível ler ou salvar sua preferência de compartilhamento. O compartilhamento está interrompido nesta sessão. Redefina o compartilhamento antes de tentar novamente; uma preferência salva anteriormente pode permanecer até a redefinição dar certo.</string>
-    <string name="usage_title">Análise de uso</string>
-    <string name="usage_unavailable">O compartilhamento não está disponível nesta versão. Nenhuma análise de uso será enviada.</string>
     <string name="visit_address">Endereço</string>
     <string name="visit_apply_date">Aplicar data</string>
     <string name="visit_apply_time">Aplicar horário</string>

@@ -415,6 +415,8 @@ private class JournalMapRenderer {
         stringResource(R.string.map_a11y_title),
         if(roadGeometry.roads.isNotEmpty()) stringResource(R.string.map_road_estimate_description) else null,
         stringResource(if(showPath) R.string.map_a11y_path_shown else R.string.map_a11y_path_hidden),
+        // How the home map's movements are drawn: arcs by default, the recorded GPS route with Full routes (as iOS says).
+        if(home!=null && showPath && replay==null) stringResource(if(home.layers.fullRoutes) R.string.map_a11y_movements_routes else R.string.map_a11y_movements_arcs) else null,
         countLabel(R.plurals.map_a11y_points,displayPoints.size.toLong()),countLabel(R.plurals.map_a11y_visits,contents.visits.size.toLong()),
         stringResource(if(showEnds) R.string.map_a11y_endpoints_shown else R.string.map_a11y_endpoints_hidden),
         countLabel(R.plurals.map_a11y_groups,photoClusters.size.toLong()),countLabel(R.plurals.map_a11y_photos,photoClusters.sumOf {it.photoCount}),
@@ -443,7 +445,7 @@ private class JournalMapRenderer {
         val art=remember(context,dark) {MapMarkerArt(context,dark)}
         val homeInks=wd
         val strings=mapHomeStrings()
-        renderer.home=remember(home.mode,home.replayAhead,home.focusCandidates,contents,roadGeometry,visits,visitFocus,homeInks,art,strings,layers,replay!=null) {
+        renderer.home=remember(home.mode,home.layers.fullRoutes,home.replayAhead,home.focusCandidates,contents,roadGeometry,visits,visitFocus,homeInks,art,strings,layers,replay!=null) {
             buildMapHomeRender(home,contents,roadGeometry,visits,visitFocus,homeInks,art,strings,layers,replay!=null)
         }
         val density=LocalDensity.current

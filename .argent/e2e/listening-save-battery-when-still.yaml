@@ -1,0 +1,143 @@
+# "Save battery when still" (#182) appears under Listening > Fine-tune with identifier
+# listening-adaptive-tracking, is off on a fresh install, and keeps its state after relaunch.
+# Expected: toggle present and reading 0; after switching it on it reads 1, and still reads 1
+# after the app is terminated and launched again; the test switches it back off at the end.
+#
+# Prerequisites: an iOS pool simulator (portrait, English) with a Debug install of Whereday.
+# A fresh install asks for notification permission at launch; the test answers it with a tap.
+# Coordinate exception: tapping archive-listening-link by id fails in Argent's iOS tree even while
+# the element is visible, so that tap uses its point (0.5, 0.63), followed by a header check. The toggle taps likewise
+# use its point (0.5, 0.72) after that swipe; each is followed by a value check on the id.
+# Side effects (synthetic data only): --seed-screenshot-data replaces app data with synthetic
+# screenshot days and marks onboarding complete; the setting ends off.
+version: 1
+requires:
+  platform: ios
+steps:
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --seed-screenshot-data
+          - -recapReminder.frequency
+          - "off"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - echo: A fresh install shows the system notification prompt over the map tab. Tap Don't Allow by point
+      (0.316, 0.593); with no prompt that point is harmless.
+  - await: { idle: true, timeout: 20000 }
+  - tap: { x: 0.316, y: 0.593 }
+  - await: { idle: true }
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --seed-screenshot-data
+          - --default-tab=2
+          - -recapReminder.frequency
+          - "off"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: archive-listening-link
+      timeoutMs: 20000
+  - await: { idle: true }
+  - tap: { x: 0.5, y: 0.63 }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: RECORDING · WHAT STAYS ON THIS IPHONE
+      timeoutMs: 10000
+  - echo: Scroll Fine-tune into view with one slow swipe (a slow drag settles to within a few points).
+  - tool: gesture-swipe
+    args:
+      fromX: 0.5
+      fromY: 0.8
+      toX: 0.5
+      toY: 0.35
+      momentum: false
+      durationMs: 1200
+  - await: { idle: true }
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: listening-adaptive-tracking
+      expectedText: "moving wakes it again 0"
+      timeoutMs: 10000
+  - echo: Default is off. Switch it on and expect value 1.
+  - tap: { x: 0.5, y: 0.72 }
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: listening-adaptive-tracking
+      expectedText: "moving wakes it again 1"
+      timeoutMs: 10000
+  - echo: Relaunch (terminate first) and check the state persisted.
+  - tool: terminate-app
+    args:
+      bundleId: com.bontecou.isome
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --seed-screenshot-data
+          - --default-tab=2
+          - -recapReminder.frequency
+          - "off"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: archive-listening-link
+      timeoutMs: 20000
+  - await: { idle: true }
+  - tap: { x: 0.5, y: 0.63 }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: RECORDING · WHAT STAYS ON THIS IPHONE
+      timeoutMs: 10000
+  - echo: Scroll Fine-tune into view with one slow swipe (a slow drag settles to within a few points).
+  - tool: gesture-swipe
+    args:
+      fromX: 0.5
+      fromY: 0.8
+      toX: 0.5
+      toY: 0.35
+      momentum: false
+      durationMs: 1200
+  - await: { idle: true }
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: listening-adaptive-tracking
+      expectedText: "moving wakes it again 1"
+      timeoutMs: 10000
+  - echo: Clean up, switch it back off.
+  - tap: { x: 0.5, y: 0.72 }
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: listening-adaptive-tracking
+      expectedText: "moving wakes it again 0"
+      timeoutMs: 10000

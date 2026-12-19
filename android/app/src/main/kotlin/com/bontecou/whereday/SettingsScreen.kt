@@ -22,7 +22,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.ui.res.stringResource
 import com.bontecou.whereday.billing.StorePlan
-import com.bontecou.whereday.platform.UsagePaywall
+import com.bontecou.whereday.platform.PurchaseSource
 import androidx.compose.material.icons.filled.UnfoldMore
 import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.material.icons.outlined.Info
@@ -50,7 +50,7 @@ import com.bontecou.whereday.data.*
 import com.bontecou.whereday.domain.*
 import com.bontecou.whereday.platform.*
 
-internal enum class SettingsDestination {whatsNew,listening,usage,support,countries,licenses,software,exports,automation,webhooks,photos,places,addPlace,roads,visitsOnly,subscription,backup,reminders}
+internal enum class SettingsDestination {whatsNew,listening,support,countries,licenses,software,exports,automation,webhooks,photos,places,addPlace,roads,visitsOnly,subscription,backup,reminders}
 
 @Composable fun SettingsScreen(graph:AppGraph,settings:AppSettings,places:List<SavedPlace>,count:Long,onClose:(()->Unit)?=null) {
     val context=LocalContext.current
@@ -82,7 +82,6 @@ internal enum class SettingsDestination {whatsNew,listening,usage,support,countr
                 {preset->graph.settingsActions.update {it.applying(preset)}})
             return
         }
-        SettingsDestination.usage->{UsageAnalyticsScreen(graph.usageAnalytics,back);return}
         SettingsDestination.reminders->{RemindersScreen(graph,settings.recap,settings.metric,back);return}
         SettingsDestination.roads->{RoadSettingsScreen(graph,back);return}
         SettingsDestination.visitsOnly->{VisitMonitoringScreen(graph,back);return}
@@ -103,12 +102,12 @@ internal enum class SettingsDestination {whatsNew,listening,usage,support,countr
             if(SubscriptionText.pageCloses(summary,purchase.enforced) && !plans) {LaunchedEffect(Unit) {destination=null};return}
             SubscriptionScreen(summary,purchase.trialProduct!=null,graph.purchases.manageUri(),back,seePlans={plans=true},
                 openManagement={presentation.storeAction {runCatching {managementUriHandler.openUri(graph.purchases.manageUri())}}},
-                restore={presentation.storeAction {graph.purchases.restore(UsagePaywall.settings)}},restoreEnabled=!purchase.busy && !checkout,
+                restore={presentation.storeAction {graph.purchases.restore(PurchaseSource.settings)}},restoreEnabled=!purchase.busy && !checkout,
                 switchToLifetime=if(purchase.product(StorePlan.lifetime)!=null && !purchase.busy && !checkout) {
-                    {presentation.storeAction {if(activity!=null) graph.purchases.purchase(activity,StorePlan.lifetime,UsagePaywall.settings)}}
+                    {presentation.storeAction {if(activity!=null) graph.purchases.purchase(activity,StorePlan.lifetime,PurchaseSource.settings)}}
                 } else null)
-            if(plans) PaywallDialog(purchase,checkout,{plan->presentation.storeAction {if(activity!=null) graph.purchases.purchase(activity,plan,UsagePaywall.settings)}},
-                {presentation.storeAction {graph.purchases.restore(UsagePaywall.settings)}},{plans=false})
+            if(plans) PaywallDialog(purchase,checkout,{plan->presentation.storeAction {if(activity!=null) graph.purchases.purchase(activity,plan,PurchaseSource.settings)}},
+                {presentation.storeAction {graph.purchases.restore(PurchaseSource.settings)}},{plans=false},source=PurchaseSource.settings)
             return
         }
         SettingsDestination.backup->{BackupScreen(graph,backupBeforeClear,back) {destination=null;reopenClear=true};return}
@@ -126,14 +125,16 @@ internal enum class SettingsDestination {whatsNew,listening,usage,support,countr
     if(onClose!=null) androidx.activity.compose.BackHandler(onBack=onClose)
     val checkout by graph.purchases.checkoutInFlight.collectAsStateWithLifecycle()
     val activity=androidx.activity.compose.LocalActivity.current
-    SettingsContent(settings,places.size,count,commands,clear,actions,scroll,onBack=onClose,reopenClear=reopenClear,reopenedClear={reopenClear=false},planCard=if(!purchase.enforced) null else {{
+    val setupCounts by graph.milestones.consent.collectAsStateWithLifecycle()
+    SettingsContent(settings,places.size,count,commands,clear,actions,scroll,onBack=onClose,reopenClear=reopenClear,reopenedClear={reopenClear=false},
+        setupCounts=setupCounts.sharing,onSetupCounts={graph.milestones.setSharing(it)},planCard=if(!purchase.enforced) null else {{
         // A known plan or a lapse opens Settings › Subscription, where cancel goes through Before you go; otherwise the plans.
         SettingsPlanCard(SubscriptionText.card(summary,purchase.trialProduct!=null)) {
             if(SubscriptionText.cardOpensSubscription(summary)) destination=SettingsDestination.subscription else plans=true
         }
     }})
-    if(plans) PaywallDialog(purchase,checkout,{plan->presentation.storeAction {if(activity!=null) graph.purchases.purchase(activity,plan,UsagePaywall.settings)}},
-        {presentation.storeAction {graph.purchases.restore(UsagePaywall.settings)}},{plans=false})
+    if(plans) PaywallDialog(purchase,checkout,{plan->presentation.storeAction {if(activity!=null) graph.purchases.purchase(activity,plan,PurchaseSource.settings)}},
+        {presentation.storeAction {graph.purchases.restore(PurchaseSource.settings)}},{plans=false},source=PurchaseSource.settings)
     if(addingPlace) PlaceEditor(null,{addingPlace=false},{graph.savedPlaces.save(it,null)},null)
 }
 

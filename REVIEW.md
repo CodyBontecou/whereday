@@ -5,7 +5,9 @@ bad change here leaks where someone was, loses their history or miscounts days t
 
 - **Sends location data off the device.** No analytics, telemetry or new network call carries user data
   (CONTRIBUTING.md "Privacy by default"; custom analytics are gone, see `RetiredAnalyticsCleanup.swift`). The
-  allowed paths are Apple geocoding and place search, which respect the `allowNetworkGeocoding` opt-out
+  only analytics are anonymous setup counts (`docs/analytics/app-milestones.md`): a milestone label is a fixed word
+  from that contract, never a location, place name, date or count of days, and nothing is recorded before consent in
+  opt-in regions. The other allowed paths are Apple geocoding and place search, which respect the `allowNetworkGeocoding` opt-out
   (`CountryDayResolver.swift`, `PlaceSelectionView.swift`, `VisitDetailView.swift`), and destinations the user
   configures (exports, `WebhookManager.swift`). The workers under `worker/` store routing, schedule timing or hashed
   purchase data only, never locations, files, folder paths or filename templates (their READMEs). Android activity

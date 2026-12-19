@@ -1,21 +1,14 @@
 package com.bontecou.whereday
 
 import com.bontecou.whereday.export.ExportFormat
-import com.bontecou.whereday.platform.UsageStep
 import java.time.LocalDate
 
 /** The ten Page One steps in order. Their names are stable test and analytics identities, not copy. */
 internal enum class OnboardingStep {
     cover,intent,scrub,pen,perm,stamp,backfill,glance,export,tonight;
 
-    /** The reviewed analytics vocabulary stays at five steps: the new teaching pages report as features. */
-    val usageStep:UsageStep get()=when(this) {
-        cover->UsageStep.welcome
-        perm->UsageStep.permissions
-        glance->UsageStep.notifications
-        tonight->UsageStep.ready
-        intent,scrub,pen,stamp,backfill,export->UsageStep.features
-    }
+    /** The `onboarding_step` label (docs/analytics/app-milestones.md); identical to iOS, where this step is `location`. */
+    val milestone:String get()=if(this==perm) "location" else name
     companion object {
         fun at(index:Int)=entries[index.coerceIn(0,entries.lastIndex)]
     }

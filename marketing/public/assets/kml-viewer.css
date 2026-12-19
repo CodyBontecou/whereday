@@ -21,3 +21,7 @@
 .kv-counts dd { font-weight:600; }
 .kv-coords { max-height:240px; overflow:auto; font-size:13px; white-space:pre; padding:12px; background:var(--paper-warm, #F7F4EC); border:1px solid var(--rule, #D8D2C3); border-radius:6px; }
 #kv-skipped li, #kv-entries li, #kv-notes li { margin-bottom:8px; overflow-wrap:anywhere; }
+#kv-plot { touch-action:none; cursor:grab; }
+#kv-plot.grabbing { cursor:grabbing; }
+.kv-country { fill:var(--paper-deep, #ECE6D8); stroke:var(--rule, #C9C2B0); stroke-width:.8; stroke-linejoin:round; }
+.kv-zoom { margin:8px 0 0; }

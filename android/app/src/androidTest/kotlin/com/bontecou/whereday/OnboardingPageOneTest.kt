@@ -62,7 +62,7 @@ class OnboardingPageOneTest {
     @Test fun stampSavesTheChosenNameAtTheFixAndRenamesTheSameRecord() {
         val saves=mutableListOf<Pair<SavedPlace,SavedPlace?>>()
         val services=OnboardingServices(locate={OnboardingFix(37.0,-122.0,12.0)},savePlace={place,expected->saves+=place to expected})
-        compose.setContent {MaterialTheme {Onboarding({},{},authorization=UsageAuthorization.foreground,services=services) {}}}
+        compose.setContent {MaterialTheme {Onboarding({},{},authorization=LocationAuthorization.foreground,services=services) {}}}
         compose.walkOnboarding(OnboardingStep.stamp.ordinal);at(OnboardingStep.stamp)
         compose.waitUntil {compose.onAllNodesWithTag("onboarding-place-home").fetchSemanticsNodes().isNotEmpty()}
         compose.onNodeWithTag("onboarding-place-home").performScrollTo().performClick()
@@ -138,7 +138,7 @@ class OnboardingPageOneTest {
     @Test fun eveningRecapNeedsNotificationsAndIsPartOfTheDecision() {
         val decisions=mutableListOf<OnboardingDecision>()
         var access by androidx.compose.runtime.mutableStateOf(RecordingAccessState(LocationPrecision.precise,false))
-        compose.setContent {MaterialTheme {Onboarding({},{},authorization=UsageAuthorization.foreground,access=access) {decisions+=it}}}
+        compose.setContent {MaterialTheme {Onboarding({},{},authorization=LocationAuthorization.foreground,access=access) {decisions+=it}}}
         compose.walkOnboarding();at(OnboardingStep.tonight)
         compose.onNodeWithTag("onboarding-recap-toggle").performScrollTo().assertIsOff().assertIsNotEnabled()
         compose.runOnIdle {access=RecordingAccessState(LocationPrecision.precise,true)}

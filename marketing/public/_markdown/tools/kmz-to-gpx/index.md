@@ -12,7 +12,7 @@ By [Cody Bontecou](https://isolated.tech), Whereday’s developer · Reviewed No
 
 ## Drop a KMZ, KML or GPX file. It stays on this device.
 
-A KMZ becomes a GPX 1.1 file. A GPX becomes a KMZ, with a plain KML as a second download. The direction comes from the file’s content, not its name: a zip signature means KMZ, and a `<gpx>` root means GPX. A plain `.kml` is converted to GPX too. Before you download, a report lists which file inside the KMZ was read, what was converted and what was left out. No account, upload or analytics. The file is read with your browser’s [File API](https://developer.mozilla.org/en-US/docs/Web/API/File_API), and a KMZ is unzipped with the browser’s built-in [DecompressionStream](https://developer.mozilla.org/en-US/docs/Web/API/DecompressionStream).
+Want to see the file on a map first? [View the KMZ on a world map](https://whereday.com/tools/kml-viewer/), nothing uploaded. A KMZ becomes a GPX 1.1 file. A GPX becomes a KMZ, with a plain KML as a second download. The direction comes from the file’s content, not its name: a zip signature means KMZ, and a `<gpx>` root means GPX. A plain `.kml` is converted to GPX too. Before you download, a report lists which file inside the KMZ was read, what was converted and what was left out. No account, upload or analytics. The file is read with your browser’s [File API](https://developer.mozilla.org/en-US/docs/Web/API/File_API), and a KMZ is unzipped with the browser’s built-in [DecompressionStream](https://developer.mozilla.org/en-US/docs/Web/API/DecompressionStream).
 
 JavaScript is needed to convert files in your browser. The explanations and sample downloads below work without it.
 
