@@ -118,6 +118,10 @@ Whereday keeps a dated record of every day you spend in each country, on your ph
 
 ## Read next
 
+- [Heading to Australia?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-australia/)
+
+Up to 3 months per entry on an ETA.
+
 - [Heading to Mexico instead?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-mexico/)
 
 Up to 180 days per entry, the officer’s date and the FMM.
@@ -157,5 +161,9 @@ Side by side.
 - [Heading to Thailand?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-thailand/)
 
 30 days since Sept 2026, one 30-day extension.
+
+- [Heading to Vietnam?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-vietnam/)
+
+Up to 90 days per e-visa entry; Phu Quoc 30 days.
 
 Source: https://whereday.com/blog/how-long-can-us-citizen-stay-in-philippines/

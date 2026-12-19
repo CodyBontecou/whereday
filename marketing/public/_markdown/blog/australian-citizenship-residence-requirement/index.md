@@ -131,6 +131,10 @@ Whereday records the countries you’re in on your iPhone, so your next count st
 
 ## Read next
 
+- [Visiting Australia first?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-australia/)
+
+Up to 3 months per entry on an ETA.
+
 - [Check your dates with the calculator](https://whereday.com/tools/australian-citizenship-calculator/)
 
 Three checks, the earliest lodgement day and both travel-day conventions.

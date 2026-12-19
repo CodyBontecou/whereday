@@ -176,6 +176,10 @@ Or [check dates from any app with the free calculator](https://whereday.com/tool
 
 ## Read next
 
+- [Not sure which kind of app?](https://whereday.com/compare/travel-tracker-apps/)
+
+Travel trackers sorted by job: routes, tick-offs, day counts or always-on history.
+
 - [Check your dates](https://whereday.com/tools/country-days-calculator/)
 
 Count days from any app’s dates, with Schengen 90/180 and rolling windows.

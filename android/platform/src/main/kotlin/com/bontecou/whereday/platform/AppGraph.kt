@@ -6,6 +6,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
 import com.bontecou.whereday.domain.PlaceLookupService
 import com.bontecou.whereday.export.ExportSelectionCodec
 
@@ -15,17 +16,20 @@ class AppGraph internal constructor(private val context: Context, roadDirections
     init {require(roadDisclosure==null || roadDirections!=null)}
     val activityLog=ActivityLog.process
     val reviewMilestones=ReviewMilestoneController(AndroidReviewMilestoneStore(context.applicationContext),appVersion(context),unavailable={activityLog.record(AppEvent.reviewUnavailable)})
-    val usageAnalytics by lazy {
-        val core=UsageAnalyticsCore(AndroidUsageAnalyticsStore(context.applicationContext),UsageAnalyticsHttpTransport.configured()) {
-            @Suppress("DEPRECATION") val info=context.packageManager.getPackageInfo(context.packageName,0)
-            UsageMetadata(requireNotNull(info.versionName).substringBefore('-'),androidx.core.content.pm.PackageInfoCompat.getLongVersionCode(info).toString())
-        }
-        UsageAnalyticsController(core,UsageAnalyticsWorkScheduler(androidx.work.WorkManager.getInstance(context.applicationContext),core))
+    /** Anonymous setup counts (docs/analytics/app-milestones.md). Debug, mapQa and scrawl builds only log; only release posts. */
+    val milestones:com.bontecou.whereday.platform.milestones.AppMilestones by lazy {
+        val release=!BuildConfig.DEBUG
+        com.bontecou.whereday.platform.milestones.AppMilestones(
+            com.bontecou.whereday.platform.milestones.SharedPreferencesMilestoneStore(context.applicationContext),
+            if(release) com.bontecou.whereday.platform.milestones.HttpRegionSource() else null,
+            if(release) com.bontecou.whereday.platform.milestones.HttpMilestoneTransport() else com.bontecou.whereday.platform.milestones.LoggingMilestoneTransport(),
+            rawVersionName(context))
     }
-    val usageFunnel by lazy {UsageFunnel(usageAnalytics)}
+    /** A success the review prompt sees; exports and imports the person chose also count once as setup milestones. */
+    fun succeeded(source:com.bontecou.whereday.domain.ReviewSuccess) {reviewMilestones.succeeded(source);milestones.recordSuccess(source)}
     val history = HistoryRepository(database)
     val historyImports=HistoryImportController(DatabaseHistoryImportTarget(database),DiskHistoryImportWorkspaceFactory(java.io.File(context.cacheDir,"history-import-review")),
-        onCommitted={reviewMilestones.succeeded(com.bontecou.whereday.domain.ReviewSuccess.historyImport)})
+        onCommitted={succeeded(com.bontecou.whereday.domain.ReviewSuccess.historyImport)})
     // A Whereday backup chosen in the import flow is restored here; any other file goes to historyImports.
     val backupRestore:BackupRestoreController by lazy {BackupRestoreController(DatabaseBackupRestoreTarget(JournalBackupStore(database)),java.io.File(context.cacheDir,"backup-restore")) {!journalClear.state.value.blocked}}
     val journalCommands=JournalCommands(history)
@@ -61,11 +65,11 @@ class AppGraph internal constructor(private val context: Context, roadDirections
     val photoLibrary=PhotoLibraryController(context.applicationContext,database,photos,photoSource,preferences)
     val automaticPhotos=AutomaticPhotoSync(context.applicationContext,preferences,photos,photoLibrary)
     val placeLookup=PlaceLookupService(GeoapifyPlaceLookup.configured(SystemPlaceLookup(context)),preferences.settings.map {it.networkGeocoding},{java.util.Locale.getDefault().toLanguageTag()},elapsedMillis={android.os.SystemClock.elapsedRealtime()})
-    val purchases = PurchaseController(context.applicationContext,{usageFunnel}) {reviewMilestones.succeeded(com.bontecou.whereday.domain.ReviewSuccess.purchase)}
+    val purchases = PurchaseController(context.applicationContext,{milestones}) {reviewMilestones.succeeded(com.bontecou.whereday.domain.ReviewSuccess.purchase)}
     val webhooks=WebhookCoordinator(context.applicationContext,database,purchases::requireAccess)
     val webhookWork=WebhookWorkScheduler(androidx.work.WorkManager.getInstance(context.applicationContext),webhooks)
     val webhookController=WebhookController(webhooks,webhookWork,WebhookQueueRepository(database).observe().map {Unit},preferences.settings.map {it.showOutliers})
-    val exports = ExportFiles(context.applicationContext,database,purchases::requireAccess,reviewMilestones::succeeded)
+    val exports = ExportFiles(context.applicationContext,database,purchases::requireAccess,::succeeded)
     val exportSettings = ExportSettingsController(preferences)
     val exportPicker = ExportPickerController(exports)
     val automaticExports=ScheduledExportCoordinator(context.applicationContext,exports,{
@@ -80,7 +84,6 @@ class AppGraph internal constructor(private val context: Context, roadDirections
         backupRestore.clearAll {historyImports.clearAll {
             roadDisplay.clearAndJoin()
             reviewMilestones.clearJournalMilestones()
-            usageAnalytics.clearAll()
             automationController.clearAll()
             countryAnalysis.stopAndJoin()
             placeLookup.clearCache()
@@ -95,6 +98,13 @@ class AppGraph internal constructor(private val context: Context, roadDirections
             activityLog.clear()
         }}
     },{activityLog.record(AppEvent.journalClearFailed)})}
+    /** Upgrade cleanup for the retired opt-in usage analytics, off the main thread; never sends anything. */
+    internal fun retireUsageAnalytics() {
+        kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO).launch {
+            val work=androidx.work.WorkManager.getInstance(context.applicationContext)
+            com.bontecou.whereday.platform.milestones.RetiredUsageAnalytics.run(context.filesDir,{work.cancelAllWorkByTag(it)},{work.cancelUniqueWork(it)})
+        }
+    }
     internal val locationRecovery by lazy {LocationRecoveryController({
         journalClear.awaitReady()
         reconcileAbandonedLocationServices()
@@ -127,7 +137,7 @@ class AppGraph internal constructor(private val context: Context, roadDirections
         fun from(context: Context): AppGraph = from(context) {HistoryDatabase.open(context)}
         internal fun from(context:Context,openDatabase:()->HistoryDatabase):AppGraph = instance ?: synchronized(this) { instance ?: run {
             val routing=GeoapifyRoadDirections.configured()
-            AppGraph(context.applicationContext,routing?.directions,routing?.disclosure,openDatabase()).also {instance=it;it.locationRecovery.start()}
+            AppGraph(context.applicationContext,routing?.directions,routing?.disclosure,openDatabase()).also {instance=it;it.locationRecovery.start();it.retireUsageAnalytics()}
         } }
     }
 }
@@ -142,6 +152,11 @@ object RecordingRuntime {
 internal suspend fun recoverOrReport(onFailure:()->Unit,block:suspend ()->Unit):Boolean=try {block();true}
     catch(error:kotlinx.coroutines.CancellationException) {throw error}
     catch(_:Exception) {runCatching(onFailure);false}
+
+/** The installed versionName as is; [com.bontecou.whereday.platform.milestones.MilestoneLabels.sendableVersion] rejects suffixed ones. */
+private fun rawVersionName(context:Context):String?=runCatching {
+    @Suppress("DEPRECATION") context.packageManager.getPackageInfo(context.packageName,0).versionName
+}.getOrNull()
 
 /** Marketing version, the unit of "at most once per version" for review requests. */
 private fun appVersion(context:Context):String=runCatching {

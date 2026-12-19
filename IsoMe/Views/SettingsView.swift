@@ -14,6 +14,7 @@ struct SettingsView: View {
     @ObservedObject private var storeManager = StoreManager.shared
     @ObservedObject private var webhookManager = WebhookManager.shared
     @ObservedObject private var recapScheduler = RecapReminderScheduler.shared
+    @ObservedObject private var milestones = AppMilestoneRecorder.shared
     @State private var showingMyselfClaim = false
     @State private var showingPaywall = false
     @State private var showingClearConfirmation = false
@@ -434,9 +435,7 @@ struct SettingsView: View {
         var parts: [String] = []
         if option.isSubscription, let expiration = storeManager.trackingExpiration {
             let date = expiration.formatted(date: .abbreviated, time: .omitted)
-            parts.append(storeManager.willAutoRenew == true
-                ? String(localized: "Renews \(date)")
-                : String(localized: "Through \(date)"))
+            parts.append(StoreManager.subscriptionDateLabel(date, willAutoRenew: storeManager.willAutoRenew))
         } else if !option.isSubscription {
             parts.append(String(localized: "Lifetime"))
         }
@@ -691,6 +690,15 @@ struct SettingsView: View {
                 BackPageRowLabel(title: Text("Diagnostics & logs"))
             }
             .buttonStyle(.plain)
+
+            BackPageDivider()
+            // Anonymous setup counts (docs/analytics/app-milestones.md). Off deletes the unsent queue.
+            BackPageToggleRow(
+                title: "Share anonymous setup counts",
+                subtitle: "Counts which setup steps are reached. No locations, personal data or identifiers.",
+                isOn: Binding(get: { milestones.isSharing }, set: { milestones.setSharing($0) })
+            )
+            .accessibilityIdentifier("settings-analytics-toggle")
 
             BackPageDivider()
             Button { sendFeedbackEmail() } label: {

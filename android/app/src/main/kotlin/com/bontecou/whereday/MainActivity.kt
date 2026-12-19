@@ -31,7 +31,7 @@ class MainActivity : ComponentActivity() {
         override fun <T: ViewModel> create(modelClass: Class<T>): T = JournalViewModel(graph) as T
     })[JournalViewModel::class.java] }
     private val reviewWindowFocused=MutableStateFlow(false)
-    private var locationAccess by mutableStateOf(UsageAuthorization.unknown)
+    private var locationAccess by mutableStateOf(LocationAuthorization.unknown)
     private var launcherAction by mutableStateOf<LauncherAction?>(null)
     private var visitLink by mutableStateOf<VisitLinkRequest?>(null)
     private var access by mutableStateOf<RecordingAccessState?>(null)
@@ -49,14 +49,10 @@ class MainActivity : ComponentActivity() {
     private var notificationsDeclined=false
     private val permissionLog by lazy {PermissionRequestLog(this)}
     private var accessFailure:PermissionAccessFailure?=null
-    private var locationAttempt:UsageFunnel.PermissionAttempt?=null
-    private var notificationAttempt:UsageFunnel.PermissionAttempt?=null
     private val locationPermission = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { _ ->
         val pending=pendingLocation;pendingLocation=null
         refreshAccess()
         val allowed=access?.location?.let {it!=LocationPrecision.none}==true
-        graph.usageFunnel.permissionFinished(locationAttempt,if(allowed) locationAuthorization() else UsageAuthorization.denied)
-        locationAttempt=null
         if(pending!=null && permissionResultCurrent(pending)) {
             locationDeclined=!allowed
             if(pending.precise) preciseDeclined=access?.location!=LocationPrecision.precise
@@ -67,8 +63,6 @@ class MainActivity : ComponentActivity() {
     private val notificationPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { _ ->
         val pending=pendingNotifications;pendingNotifications=null
         refreshAccess()
-        graph.usageFunnel.permissionFinished(notificationAttempt,if(access?.notifications==true) UsageAuthorization.authorized else UsageAuthorization.denied)
-        notificationAttempt=null
         if(pending!=null && permissionResultCurrent(pending)) notificationsDeclined=access?.notifications!=true
     }
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -76,6 +70,8 @@ class MainActivity : ComponentActivity() {
         // Home-screen widgets follow recording state while the journal is open.
         lifecycleScope.launch {RecordingRuntime.active.collect {WheredayWidgets.refresh(this@MainActivity)}}
         enableEdgeToEdge()
+        // Anonymous setup counts: region (release only) and anything an earlier session left queued.
+        graph.milestones.start(application)
         refreshAccess()
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.RESUMED) {
@@ -94,8 +90,8 @@ class MainActivity : ComponentActivity() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.RESUMED) {
                 graph.journalClear.state.map {!it.blocked}.distinctUntilChanged().collectLatest {ready->
-                    if(!ready) {if(graph.journalClear.state.value.phase!=JournalClearPhase.checking) visitLink=null;pendingFocusStart?.cancel();permissionHandoff?.cancel();pendingLocation=null;pendingNotifications=null;permissionReview=null;locationAttempt=null;notificationAttempt=null;graph.automaticPhotos.background();return@collectLatest}
-                    graph.purchases.resumed();graph.automationController.reload();graph.usageAnalytics.foreground();graph.webhookController.foreground();graph.automaticExportController.foreground();graph.automaticPhotos.foreground()
+                    if(!ready) {if(graph.journalClear.state.value.phase!=JournalClearPhase.checking) visitLink=null;pendingFocusStart?.cancel();permissionHandoff?.cancel();pendingLocation=null;pendingNotifications=null;permissionReview=null;graph.automaticPhotos.background();return@collectLatest}
+                    graph.purchases.resumed();graph.automationController.reload();graph.webhookController.foreground();graph.automaticExportController.foreground();graph.automaticPhotos.foreground()
                 }
             }
         }
@@ -168,6 +164,8 @@ class MainActivity : ComponentActivity() {
     private fun handleIntent(intent: Intent?) {
         // Debug builds only: What's new QA overrides (see WhatsNewDebug).
         if(WhatsNewDebug.handle(this,intent)) return
+        // Debug/mapQa only: QA forces the setup-counts region rule and starts from a fresh install state.
+        if(BuildConfig.DEBUG) intent?.getStringExtra(MILESTONES_REGION_EXTRA)?.let(com.bontecou.whereday.platform.milestones.RegionRule::fromWire)?.let {graph.milestones.applyTestRegion(it)}
         LauncherAction.fromAction(intent?.action)?.let {
             launcherAction=it
             // Recreation restores only pending UI; keep the original Intent identity.
@@ -185,10 +183,10 @@ class MainActivity : ComponentActivity() {
             stopRecording()
         }
     }
-    private fun locationAuthorization():UsageAuthorization=when {
-        ContextCompat.checkSelfPermission(this,Manifest.permission.ACCESS_BACKGROUND_LOCATION)==PackageManager.PERMISSION_GRANTED->UsageAuthorization.always
-        ContextCompat.checkSelfPermission(this,Manifest.permission.ACCESS_COARSE_LOCATION)==PackageManager.PERMISSION_GRANTED->UsageAuthorization.foreground
-        else->UsageAuthorization.unknown // Android does not distinguish a first request from every prior denial here.
+    private fun locationAuthorization():LocationAuthorization=when {
+        ContextCompat.checkSelfPermission(this,Manifest.permission.ACCESS_BACKGROUND_LOCATION)==PackageManager.PERMISSION_GRANTED->LocationAuthorization.always
+        ContextCompat.checkSelfPermission(this,Manifest.permission.ACCESS_COARSE_LOCATION)==PackageManager.PERMISSION_GRANTED->LocationAuthorization.foreground
+        else->LocationAuthorization.unknown // Android does not distinguish a first request from every prior denial here.
     }
     private fun refreshAccess() {
         locationAccess=locationAuthorization()
@@ -220,10 +218,9 @@ class MainActivity : ComponentActivity() {
         refreshAccess();accessFailure=null
         if(access?.location==LocationPrecision.precise || (!precise && access?.location!=LocationPrecision.none)) {if(start) beginRecording();return}
         pendingLocation=PendingPermission(graph.journalClear.state.value.generation,foregroundEpoch,start,precise)
-        locationAttempt=if(onboarding) graph.usageFunnel.permission(UsageRequestKind.foreground,locationAuthorization()) else null
         permissionLog.record(PermissionAccessKind.location)
         try {locationPermission.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION,Manifest.permission.ACCESS_COARSE_LOCATION))}
-        catch(_:Exception) {pendingLocation=null;locationAttempt=null;accessFailure=PermissionAccessFailure.request;refreshAccess()}
+        catch(_:Exception) {pendingLocation=null;accessFailure=PermissionAccessFailure.request;refreshAccess()}
     }
     private fun openAccessOptions(kind:PermissionAccessKind) {
         if(!interactive() || pendingPermission()) return
@@ -306,9 +303,11 @@ class MainActivity : ComponentActivity() {
         refreshAccess();accessFailure=null
         if(access?.notifications==true) return
         pendingNotifications=PendingPermission(graph.journalClear.state.value.generation,foregroundEpoch)
-        notificationAttempt=if(onboarding) graph.usageFunnel.permission(UsageRequestKind.notifications,UsageAuthorization.unknown) else null
         permissionLog.record(PermissionAccessKind.notifications)
         try {notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)}
-        catch(_:Exception) {pendingNotifications=null;notificationAttempt=null;accessFailure=PermissionAccessFailure.request;refreshAccess()}
+        catch(_:Exception) {pendingNotifications=null;accessFailure=PermissionAccessFailure.request;refreshAccess()}
     }
 }
+
+/** Debug/mapQa launch extra: `--es UITEST_MILESTONES_REGION opt-in|opt-out` (docs/analytics/app-milestones.md). */
+internal const val MILESTONES_REGION_EXTRA="UITEST_MILESTONES_REGION"

@@ -1,7 +1,6 @@
 package com.bontecou.whereday
 
 import com.bontecou.whereday.billing.*
-import com.bontecou.whereday.platform.UsageAuthorization
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.ZonedDateTime
@@ -101,7 +100,7 @@ class OnboardingOfferTest {
     }
     @Test fun eveningRecapIsTurnedOnOnlyAfterThePurchase() {
         fun decide(finale:OnboardingFinale,start:Boolean=false,canStart:Boolean=true,recap:Boolean=true,allowed:Boolean=true)=
-            OnboardingFinish.decide(finale,start,canStart,recap,allowed,UsageAuthorization.foreground,null)
+            OnboardingFinish.decide(finale,start,canStart,recap,allowed)
         // Before a verified checkout the free-week step cannot finish, so nothing is scheduled or started.
         assertNull(decide(OnboardingFinale.freeWeek))
         val done=decide(OnboardingFinale.done)!!
@@ -117,12 +116,12 @@ class OnboardingOfferTest {
         assertFalse(decide(OnboardingFinale.tonight,allowed=false)!!.recap)
     }
     @Test fun theSwitchMapsToEveryEveningOrOff() {
-        val on=OnboardingFinish.decide(OnboardingFinale.tonight,false,true,true,true,UsageAuthorization.foreground,null)!!
+        val on=OnboardingFinish.decide(OnboardingFinale.tonight,false,true,true,true)!!
         assertEquals(com.bontecou.whereday.domain.RecapFrequency.daily,OnboardingRecap.frequency(on))
-        val off=OnboardingFinish.decide(OnboardingFinale.tonight,false,true,false,true,UsageAuthorization.foreground,null)!!
+        val off=OnboardingFinish.decide(OnboardingFinale.tonight,false,true,false,true)!!
         assertEquals(com.bontecou.whereday.domain.RecapFrequency.off,OnboardingRecap.frequency(off))
         // Shown off while notifications aren't allowed, so it is saved as Off.
-        val blocked=OnboardingFinish.decide(OnboardingFinale.done,false,true,true,false,UsageAuthorization.foreground,null)!!
+        val blocked=OnboardingFinish.decide(OnboardingFinale.done,false,true,true,false)!!
         assertEquals(com.bontecou.whereday.domain.RecapFrequency.off,OnboardingRecap.frequency(blocked))
     }
 }
