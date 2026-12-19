@@ -1,4 +1,4 @@
-plugins { alias(libs.plugins.android.library); alias(libs.plugins.kotlin.android) }
+plugins { alias(libs.plugins.android.library) }
 fun configString(value:String):String {
     require(value.none { it<' ' }) { "Purchase configuration must not contain control characters" }
     return "\""+value.replace("\\","\\\\").replace("\"","\\\"")+"\""
@@ -8,7 +8,7 @@ android {
     compileSdk = 36
     defaultConfig { minSdk = 29; testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner" }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
-    sourceSets.getByName("main").assets.srcDir(layout.buildDirectory.dir("generated/geography-assets"))
+    sourceSets.getByName("main").assets.srcDir(layout.buildDirectory.dir("generated/geography-assets").get().asFile)
     // Run the same provider-free transport regressions on the JVM and Android runtime.
     sourceSets.getByName("test").java.srcDir("src/sharedTest/kotlin")
     sourceSets.getByName("androidTest").java.srcDir("src/sharedTest/kotlin")
