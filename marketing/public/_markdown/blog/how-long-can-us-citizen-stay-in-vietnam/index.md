@@ -113,6 +113,10 @@ Whereday logs which country you were in each day on your iPhone and exports a CS
 
 ## Read next
 
+- [Heading to Australia?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-australia/)
+
+Up to 3 months per entry on an ETA.
+
 - [Count your days](https://whereday.com/tools/country-days-calculator/)
 
 Check rolling windows and calendar-year totals.
