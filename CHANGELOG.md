@@ -30,10 +30,12 @@ to the IsoMe target's resources; English is the fallback.
 - A new optional battery saver lets Whereday ease off location tracking while you're staying in one place; it's off unless you turn it on.
 - On Android, trips on your day map now show as clean arcs from where you started to where you arrived.
 - On Android, turn on Full routes in Layers to see the exact path you travelled instead.
+- Whereday can now look at your geotagged photos and suggest past visits, so you can fill in gaps in your history.
 
 ### Changed
 - The photos step in onboarding now explains more clearly that your geotagged photos show up as pins on your map and in outings, and never leave your library.
 - Your plan details now clearly show whether your subscription renews or ends, and on what date.
+- Suggested visits now use the names of places you've already saved when they match.
 
 ## [2.0.4] - 2026-12-10
 
