@@ -57,6 +57,7 @@ const pages = {
   "/compare/location-history-apps-iphone/": "/_markdown/compare/location-history-apps-iphone/index.md",
   "/compare/polarsteps-alternatives/": "/_markdown/compare/polarsteps-alternatives/index.md",
   "/compare/travel-journal-apps-iphone/": "/_markdown/compare/travel-journal-apps-iphone/index.md",
+  "/compare/travel-tracker-apps/": "/_markdown/compare/travel-tracker-apps/index.md",
   "/contact": "/_markdown/contact.md",
   "/docs/apple-watch/": "/_markdown/docs/apple-watch/index.md",
   "/docs/automatic-exports/": "/_markdown/docs/automatic-exports/index.md",
