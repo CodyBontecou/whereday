@@ -48,7 +48,7 @@ PAGES = [
         "headline": "Choose how you keep your location history.",
         "description": "Compare Whereday with Google Timeline on iPhone: accounts, recording, backups, exports, and the limits of moving an existing archive.",
         "lede": "Understand the account, recording, backup, and export choices before changing the way you keep your own visits and routes.",
-        "content": '<section class="card"><h2><a href="/compare/gps-logger-apps-iphone/">GPS logger apps for iPhone</a></h2><p>myTracks, Open GPX Tracker, Geo Tracker, GPS Logger Plus, Simple Logger, WayLog, SensorLog, Arc Timeline 4 and Whereday, compared on background recording, Apple Watch, GPX export and free tiers.</p><a href="/compare/gps-logger-apps-iphone/">Compare GPS logger apps</a></section><section class="card"><h2><a href="/compare/location-history-apps-iphone/">Location history apps for iPhone</a></h2><p>Apple’s built-in features, Whereday, Arc Timeline 4, Google Maps Timeline, self-hosted Dawarich and family sharing apps, compared on routes, storage, exports and what you can see if you stop paying.</p><a href="/compare/location-history-apps-iphone/">Compare location history apps</a></section><section class="card"><h2><a href="/compare/google-timeline-alternatives-iphone/">Google Maps Timeline alternatives for iPhone</a></h2><p>Whereday, Arc Timeline 4, Dawarich and newer iPhone diary apps, compared on which Google export each can read, visits and routes, day view and storage.</p><a href="/compare/google-timeline-alternatives-iphone/">Compare Timeline alternatives</a></section><section class="card"><h2><a href="/compare/days-in-country-tracker-apps/">Apps that track days in each country</a></h2><p>Whereday, Country Days Tracker apps, TaxBird, Domicile365, Monaeo, Flamingo and TrackingDays, compared by job: travel and visa counts, US state residency, team compliance, and exportable dates.</p><a href="/compare/days-in-country-tracker-apps/">Compare day-counting apps</a></section><section class="card"><h2><a href="/compare/travel-journal-apps-iphone/">Travel journal apps for iPhone</a></h2><p>Polarsteps, FindPenguins, Journi, Day One, Apple Journal and Whereday, compared on automatic recording, where the journal lives, export formats and price.</p><a href="/compare/travel-journal-apps-iphone/">Compare travel journal apps</a></section><section class="card"><h2><a href="/compare/countries-visited-apps/">Countries visited apps compared</a></h2><p>Visited, been, Countries Been, Skratch, visitedplaces.com, Polarsteps and Whereday, sorted by how the list is made: ticked off by hand or recorded with dates.</p><a href="/compare/countries-visited-apps/">Compare countries visited apps</a></section><section class="card"><h2><a href="/compare/arc-timeline-alternatives/">Arc Timeline alternatives for iPhone</a></h2><p>Whereday, Dawarich, Google Timeline and GPS loggers, sorted by why you are leaving Arc Timeline: exports, Google import, Apple Watch, your own server or price.</p><a href="/compare/arc-timeline-alternatives/">Compare Arc Timeline alternatives</a></section><section class="card"><h2><a href="/compare/polarsteps-alternatives/">Polarsteps alternatives for iPhone</a></h2><p>FindPenguins, Journi, Day One, Apple Journal, Visited, Wanderlog and Whereday, sorted by why you are leaving Polarsteps: privacy, file export, writing, a country map or planning.</p><a href="/compare/polarsteps-alternatives/">Compare Polarsteps alternatives</a></section><section class="card"><h2><a href="/compare/google-maps-timeline/">Whereday and Google Timeline</a></h2><p>A comparison of recording controls, device storage, backup, export formats, and payment. Learn where each fits and why your existing Google archive needs to be kept separately.</p><a href="/compare/google-maps-timeline/">Read the Google Timeline comparison</a></section><section><h2>Moving an existing Google archive?</h2><p>Choose the <a href="/blog/import-google-timeline-iphone/">Google Timeline import walkthrough</a> if you already have a supported JSON file and want its visits and timed points in Whereday. Version 1.8 previews new records, approximate duplicates, and skipped entries before saving. Keep your original archive: importing selected records does not reproduce every Google activity or replace Google’s device-transfer backup.</p><p>For records already in Whereday, use the <a href="/blog/back-up-iphone-location-history/">backup and restore guide</a>. A GPX route for a viewer and a restorable journal copy are different outputs.</p></section><section><h2>New to recording your own history?</h2><p>Start with <a href="/blog/private-location-journal-iphone/">the private location journal guide</a>, or check <a href="/docs/export-import/">which files Whereday can export and restore</a>.</p></section>',
+        "content": '<section class="card"><h2><a href="/compare/travel-tracker-apps/">Travel tracker apps for iPhone</a></h2><p>Polarsteps, FindPenguins, Visited, been, Countries Been, Skratch, Arc Timeline 4 and Whereday, sorted by job: trip routes, tick-off maps, day counts or always-on history.</p><a href="/compare/travel-tracker-apps/">Compare travel tracker apps</a></section><section class="card"><h2><a href="/compare/gps-logger-apps-iphone/">GPS logger apps for iPhone</a></h2><p>myTracks, Open GPX Tracker, Geo Tracker, GPS Logger Plus, Simple Logger, WayLog, SensorLog, Arc Timeline 4 and Whereday, compared on background recording, Apple Watch, GPX export and free tiers.</p><a href="/compare/gps-logger-apps-iphone/">Compare GPS logger apps</a></section><section class="card"><h2><a href="/compare/location-history-apps-iphone/">Location history apps for iPhone</a></h2><p>Apple’s built-in features, Whereday, Arc Timeline 4, Google Maps Timeline, self-hosted Dawarich and family sharing apps, compared on routes, storage, exports and what you can see if you stop paying.</p><a href="/compare/location-history-apps-iphone/">Compare location history apps</a></section><section class="card"><h2><a href="/compare/google-timeline-alternatives-iphone/">Google Maps Timeline alternatives for iPhone</a></h2><p>Whereday, Arc Timeline 4, Dawarich and newer iPhone diary apps, compared on which Google export each can read, visits and routes, day view and storage.</p><a href="/compare/google-timeline-alternatives-iphone/">Compare Timeline alternatives</a></section><section class="card"><h2><a href="/compare/days-in-country-tracker-apps/">Apps that track days in each country</a></h2><p>Whereday, Country Days Tracker apps, TaxBird, Domicile365, Monaeo, Flamingo and TrackingDays, compared by job: travel and visa counts, US state residency, team compliance, and exportable dates.</p><a href="/compare/days-in-country-tracker-apps/">Compare day-counting apps</a></section><section class="card"><h2><a href="/compare/travel-journal-apps-iphone/">Travel journal apps for iPhone</a></h2><p>Polarsteps, FindPenguins, Journi, Day One, Apple Journal and Whereday, compared on automatic recording, where the journal lives, export formats and price.</p><a href="/compare/travel-journal-apps-iphone/">Compare travel journal apps</a></section><section class="card"><h2><a href="/compare/countries-visited-apps/">Countries visited apps compared</a></h2><p>Visited, been, Countries Been, Skratch, visitedplaces.com, Polarsteps and Whereday, sorted by how the list is made: ticked off by hand or recorded with dates.</p><a href="/compare/countries-visited-apps/">Compare countries visited apps</a></section><section class="card"><h2><a href="/compare/arc-timeline-alternatives/">Arc Timeline alternatives for iPhone</a></h2><p>Whereday, Dawarich, Google Timeline and GPS loggers, sorted by why you are leaving Arc Timeline: exports, Google import, Apple Watch, your own server or price.</p><a href="/compare/arc-timeline-alternatives/">Compare Arc Timeline alternatives</a></section><section class="card"><h2><a href="/compare/polarsteps-alternatives/">Polarsteps alternatives for iPhone</a></h2><p>FindPenguins, Journi, Day One, Apple Journal, Visited, Wanderlog and Whereday, sorted by why you are leaving Polarsteps: privacy, file export, writing, a country map or planning.</p><a href="/compare/polarsteps-alternatives/">Compare Polarsteps alternatives</a></section><section class="card"><h2><a href="/compare/google-maps-timeline/">Whereday and Google Timeline</a></h2><p>A comparison of recording controls, device storage, backup, export formats, and payment. Learn where each fits and why your existing Google archive needs to be kept separately.</p><a href="/compare/google-maps-timeline/">Read the Google Timeline comparison</a></section><section><h2>Moving an existing Google archive?</h2><p>Choose the <a href="/blog/import-google-timeline-iphone/">Google Timeline import walkthrough</a> if you already have a supported JSON file and want its visits and timed points in Whereday. Version 1.8 previews new records, approximate duplicates, and skipped entries before saving. Keep your original archive: importing selected records does not reproduce every Google activity or replace Google’s device-transfer backup.</p><p>For records already in Whereday, use the <a href="/blog/back-up-iphone-location-history/">backup and restore guide</a>. A GPX route for a viewer and a restorable journal copy are different outputs.</p></section><section><h2>New to recording your own history?</h2><p>Start with <a href="/blog/private-location-journal-iphone/">the private location journal guide</a>, or check <a href="/docs/export-import/">which files Whereday can export and restore</a>.</p></section>',
     },
     {
         "path": "/compare/google-maps-timeline/",
@@ -266,6 +266,18 @@ PAGES.append({
     "source": "countries-visited-apps.html",
     "image": "/screenshots/country-days.webp",
     "image_alt": "Country Days on iPhone, with period filters and Add stay controls",
+})
+PAGES.append({
+    "path": "/compare/travel-tracker-apps/", "section": "Compare", "section_path": "/compare/",
+    "breadcrumb": "Travel tracker apps", "type": "BlogPosting",
+    "title": "Travel Tracker Apps for iPhone, by What You Want to Track — Whereday",
+    "headline": "Travel tracker apps for iPhone, by what you want to track",
+    "description": "Travel tracker apps for iPhone sorted by job: route trackers, tick-off country maps, day counters and always-on location history, compared on recording, exports and data location.",
+    "lede": "Route apps like Polarsteps and FindPenguins, tick-off maps like Visited and Skratch, day counters, and always-on recorders like Whereday and Arc Timeline 4 do different jobs. Whereday publishes this page and is one of the apps compared.",
+    "published": "2026-12-19", "modified": "2026-12-19",
+    "source": "travel-tracker-apps.html",
+    "image": "/screenshots/map-home.png",
+    "image_alt": "Whereday’s map home with today’s route coloured by place, using an invented journal",
 })
 DRAFTS = []
 
@@ -525,6 +537,29 @@ PAGES.append({
     "lede": "The 180-day calendar-year cap, which visa gives what, an invented three-trip count, what you can't do on a tourist visa and when a long stay becomes a tax question.",
     "published": "2026-12-18", "modified": "2026-12-18",
     "source": "how-long-can-us-citizen-stay-in-india.html",
+})
+
+PAGES.append({
+    "path": "/blog/how-long-can-us-citizen-stay-in-vietnam/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "US citizens in Vietnam",
+    "type": "BlogPosting",
+    "title": "How Long Can a US Citizen Stay in Vietnam? (90-Day E-Visa) — Whereday",
+    "headline": "How long can a US citizen stay in Vietnam? (90-day e-visa, Phu Quoc 30 days, 183-day tax rule)",
+    "description": "Up to 90 days per e-visa entry; US citizens need a visa, with a 30-day Phu Quoc exception. Why sites say 30 days, how days are counted, longer stays and the 183-day tax rule.",
+    "lede": "The 90-day e-visa, why some pages still say 30 days, the Phu Quoc exception, how your days are counted, longer-stay options and when a long stay becomes a tax question.",
+    "published": "2026-12-18", "modified": "2026-12-18",
+    "source": "how-long-can-us-citizen-stay-in-vietnam.html",
+})
+
+PAGES.append({
+    "path": "/blog/how-long-can-us-citizen-stay-in-ireland/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "US citizen stay in Ireland",
+    "type": "BlogPosting",
+    "title": "How Long Can a US Citizen Stay in Ireland? 90 Days, Explained — Whereday",
+    "headline": "How long can a US citizen stay in Ireland? (90 days, the officer\u2019s stamp, not Schengen)",
+    "description": "Up to 90 days visa-free, but the officer\u2019s stamp sets your date. Ireland isn\u2019t in Schengen, and UK time is a separate clock. How to count and extend.",
+    "lede": "Up to 90 days, set by the officer\u2019s stamp; why Ireland is a separate clock from Schengen and the UK, how extensions work and how to keep your own record.",
+    "published": "2026-12-19", "modified": "2026-12-19",
+    "image": "/screenshots/map-home.png", "image_alt": "Whereday map screen with invented sample data",
+    "source": "how-long-can-us-citizen-stay-in-ireland.html",
 })
 
 PAGES.append({
@@ -999,6 +1034,7 @@ RELATED = {
      ('/blog/new-zealand-citizenship-presence-requirement/', 'Applying in New Zealand instead?', 'Count 1,350 days and 240 a year.'),
      ('/tools/irish-citizenship-calculator/', 'Check your dates with the calculator', 'Full days abroad against 70, reckonable days against 1,460 and the earliest date.')],
  '/blog/how-long-can-us-citizen-stay-in-uk/': [
+     ('/blog/how-long-can-us-citizen-stay-in-ireland/', 'Heading to Ireland too?', '90 days at most, set by the stamp; a separate clock from Schengen and the UK.'),
      ('/tools/country-days-calculator/', 'Count your days', 'Check rolling windows and calendar-year totals.'),
      ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.'),
      ('/blog/183-day-rule/', 'Which 183-day rule do you mean?', 'Why 183 days is a tax concept, not an immigration one.'),
@@ -1013,7 +1049,8 @@ RELATED = {
      ('/blog/183-day-rule/', 'Which 183-day rule do you mean?', 'Why 183 days is a tax concept, not an immigration one.'),
      ('/blog/find-your-travel-history/', 'Find the dates for your trips', 'Check past trips against official and personal records.'),
      ('/compare/days-in-country-tracker-apps/', 'Compare days-in-country tracker apps', 'Side by side.'),
-     ('/blog/how-long-can-us-citizen-stay-in-thailand/', 'Heading to Thailand?', '30 days since Sept 2026, one 30-day extension.')],
+     ('/blog/how-long-can-us-citizen-stay-in-thailand/', 'Heading to Thailand?', '30 days since Sept 2026, one 30-day extension.'),
+     ('/blog/how-long-can-us-citizen-stay-in-vietnam/', 'Heading to Vietnam?', 'Up to 90 days per e-visa entry; Phu Quoc 30 days.')],
   '/blog/how-long-can-us-citizen-stay-in-thailand/': [
      ('/tools/country-days-calculator/', 'Count your days', 'Check rolling windows and calendar-year totals.'),
      ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.'),
@@ -1021,7 +1058,8 @@ RELATED = {
      ('/compare/days-in-country-tracker-apps/', 'Compare days-in-country tracker apps', 'Side by side.'),
      ('/blog/how-long-can-us-citizen-stay-in-philippines/', 'Heading to the Philippines?', 'Thirty days, extensions at BI and the ECC after six months.'),
      ('/blog/how-long-can-us-citizen-stay-in-japan/', 'Heading to Japan?', 'Up to 90 days per visa-free entry.'),
-     ('/blog/how-long-can-us-citizen-stay-in-india/', 'Heading to India?', '180 days a calendar year on tourist visas.')],
+     ('/blog/how-long-can-us-citizen-stay-in-india/', 'Heading to India?', '180 days a calendar year on tourist visas.'),
+     ('/blog/how-long-can-us-citizen-stay-in-vietnam/', 'Heading to Vietnam?', 'Up to 90 days per e-visa entry; Phu Quoc 30 days.')],
   '/blog/how-long-can-us-citizen-stay-in-japan/': [
      ('/tools/country-days-calculator/', 'Count your days', 'Check rolling windows and calendar-year totals.'),
      ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.'),
@@ -1034,8 +1072,23 @@ RELATED = {
      ('/blog/183-day-rule/', 'Which 183-day rule do you mean?', 'Why 183 days is a tax concept, not an immigration one.'),
      ('/compare/days-in-country-tracker-apps/', 'Compare days-in-country tracker apps', 'Side by side.'),
      ('/blog/how-long-can-us-citizen-stay-in-thailand/', 'Heading to Thailand?', '30 days since Sept 2026, one 30-day extension.'),
-     ('/blog/how-long-can-us-citizen-stay-in-japan/', 'Heading to Japan?', 'Up to 90 days per visa-free entry.')],
+     ('/blog/how-long-can-us-citizen-stay-in-japan/', 'Heading to Japan?', 'Up to 90 days per visa-free entry.'),
+     ('/blog/how-long-can-us-citizen-stay-in-vietnam/', 'Heading to Vietnam?', 'Up to 90 days per e-visa entry; Phu Quoc 30 days.')],
+  '/blog/how-long-can-us-citizen-stay-in-ireland/': [
+     ('/blog/how-long-can-us-citizen-stay-in-europe/', 'Heading to Europe too?', 'Ninety days in 180 across Schengen; Ireland is outside it.'),
+     ('/blog/how-long-can-us-citizen-stay-in-uk/', 'Heading to the UK too?', 'Six months per visit, the ETA and repeat visits.'),
+     ('/tools/country-days-calculator/', 'Count your days', 'Check rolling windows and calendar-year totals.'),
+     ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.'),
+     ('/blog/183-day-rule/', 'Which 183-day rule do you mean?', 'Why 183 days is a tax concept, not an immigration one.')],
+ '/blog/how-long-can-us-citizen-stay-in-vietnam/': [
+     ('/tools/country-days-calculator/', 'Count your days', 'Check rolling windows and calendar-year totals.'),
+     ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.'),
+     ('/blog/183-day-rule/', 'Which 183-day rule do you mean?', 'Why 183 days is a tax concept, not an immigration one.'),
+     ('/compare/days-in-country-tracker-apps/', 'Compare days-in-country tracker apps', 'Side by side.'),
+     ('/blog/how-long-can-us-citizen-stay-in-thailand/', 'Heading to Thailand?', '30 days since Sept 2026, one 30-day extension.'),
+     ('/blog/how-long-can-us-citizen-stay-in-india/', 'Heading to India?', '180 days a calendar year on tourist visas.')],
   '/blog/how-long-can-us-citizen-stay-in-europe/': [
+     ('/blog/how-long-can-us-citizen-stay-in-ireland/', 'Heading to Ireland too?', '90 days at most, set by the stamp; a separate clock from Schengen and the UK.'),
      ('/tools/schengen-calculator/', 'Count your Schengen days', 'Days used, days left and your last legal day.'),
      ('/blog/how-long-can-us-citizen-stay-in-uk/', 'Heading to the UK instead?', 'Six months per visit, the ETA and repeat visits.'),
      ('/tools/country-days-calculator/', 'Count days from a CSV', 'Check rolling windows and calendar-year totals.'),
@@ -1209,6 +1262,7 @@ RELATED = {
       'A country-date CSV is a summary, not a backup of your visits and points.'),
      ('/blog/how-long-can-us-citizen-stay-in-canada/', 'Going the other way? US citizens in Canada', 'Six months per entry, Entry/Exit records and the 183-day tax test.')],
  '/blog/track-days-in-country-iphone/': [
+     ('/compare/travel-tracker-apps/', 'Not sure which kind of app?', 'Travel trackers sorted by job: routes, tick-offs, day counts or always-on history.'),
      ('/blog/irish-citizenship-reckonable-residence/', 'Applying for Irish citizenship?', 'Count 1,826 days and the 70-day limit.'),
      ('/blog/canadian-citizenship-physical-presence/', 'Applying for Canadian citizenship?', 'Count 1,095 days and list your absences.'),
      ('/tools/uk-ilr-absence-calculator/', 'Counting UK absences for ILR?',
@@ -1302,17 +1356,22 @@ RELATED = {
      ('/tools/gpx-viewer/', 'Check a GPX file', 'Open a track in your browser without uploading it.'),
      ('/blog/android-location-history/', 'On Android?', 'Where Android keeps location history.')],
  '/compare/countries-visited-apps/': [
+     ('/compare/travel-tracker-apps/', 'Not sure which kind of app?', 'Travel trackers sorted by job: routes, tick-offs, day counts or always-on history.'),
      ('/tools/visited-countries-map/', 'Make a map from your files', 'Shade the countries in a Timeline, GPX, KML, GeoJSON or Country Days file.'),
      ('/compare/days-in-country-tracker-apps/', 'Count days, not just countries', 'Compare apps that count days in each country.'),
      ('/blog/find-your-travel-history/', 'Rebuild past trips', 'Fill gaps from official and personal records.')],
  '/compare/days-in-country-tracker-apps/': [
+     ('/compare/travel-tracker-apps/', 'Not sure which kind of app?', 'Travel trackers sorted by job: routes, tick-offs, day counts or always-on history.'),
      ('/tools/country-days-calculator/', 'Check your dates', 'Count days from any app’s dates, with Schengen 90/180 and rolling windows.'),
      ('/blog/183-day-rule/', 'Understand what counts as a day', 'See how the IRS, UK and other tests count days differently.')],
+ '/compare/polarsteps-alternatives/': [
+     ('/compare/travel-tracker-apps/', 'Not sure which kind of app?', 'Travel trackers sorted by job: routes, tick-offs, day counts or always-on history.')],
  '/compare/arc-timeline-alternatives/': [
      ('/compare/google-timeline-alternatives-iphone/', 'Bringing a Google Timeline?', 'See which apps read which Google export.'),
      ('/compare/gps-logger-apps-iphone/', 'Just need a GPS track?', 'Compare iPhone GPS loggers.'),
      ('/tools/visited-countries-map/', 'Map your Arc GPX', 'Shade countries from a GPX file locally.')],
  '/compare/travel-journal-apps-iphone/': [
+     ('/compare/travel-tracker-apps/', 'Not sure which kind of app?', 'Travel trackers sorted by job: routes, tick-offs, day counts or always-on history.'),
      ('/compare/polarsteps-alternatives/', 'Leaving Polarsteps?', 'See alternatives sorted by why you are leaving.'),
      ('/blog/iphone-location-journal-obsidian/', 'Turn your visits into journal notes', 'Export Markdown and copy it into a vault you control.'),
      ('/blog/record-iphone-route-gpx/', 'Record a route as GPX', 'Check recording access and preview the route before you export.')],
