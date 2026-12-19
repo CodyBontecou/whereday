@@ -243,6 +243,14 @@ Step by step · 3 of 3
 
 Make a restorable copy or turn your visits into a readable note.
 
+Guide
+
+### [Export iPhone location history to GPX or CSV](https://whereday.com/blog/export-iphone-location-history/)
+
+Which sources can be exported, which cannot, and how to get a GPX or CSV file from Google Timeline or from Whereday.
+
+[See what you can export](https://whereday.com/blog/export-iphone-location-history/)
+
 Backup and restore guide
 
 ### [Back up and restore your location history](https://whereday.com/blog/back-up-iphone-location-history/)
@@ -290,6 +298,30 @@ Guide
 Up to 6 months per visit, what the ETA changes, why repeat visits matter, and why UK tax residence is a different test.
 
 [Read the guide](https://whereday.com/blog/how-long-can-us-citizen-stay-in-uk/)
+
+Guide
+
+### [How long can a US citizen stay in Ireland?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-ireland/)
+
+Up to 90 days, set by the officer’s stamp. Why Ireland is not Schengen, why the UK is a separate clock, and what extensions cover.
+
+[Read the guide](https://whereday.com/blog/how-long-can-us-citizen-stay-in-ireland/)
+
+Guide
+
+### [How long can a US citizen stay in Vietnam?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-vietnam/)
+
+Up to 90 days per e-visa entry, the 30-day Phu Quoc exception, why some sites say 30 days, longer-stay options and the 183-day tax rule.
+
+[Read the guide](https://whereday.com/blog/how-long-can-us-citizen-stay-in-vietnam/)
+
+Guide
+
+### [How long can a US citizen stay in India?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-india/)
+
+180 days in a calendar year on e-Tourist and paper tourist visas, the 30-day e-visa, a visa table, an invented three-trip count and longer-stay options.
+
+[Read the guide](https://whereday.com/blog/how-long-can-us-citizen-stay-in-india/)
 
 Guide
 

@@ -112,13 +112,21 @@ internal fun buildMapHomeRender(options:MapHomeOptions,contents:MapPresentation,
             val sorted=visits.sortedWith(compareBy({it.arrivedAt},{it.id}))
             val placeInks=PlaceInks.index(sorted)
             val legs=if(road.raw.isEmpty()) emptyList() else RouteLegs.build(contents.segments,sorted)
-            val roadLines=road.roads.mapIndexed {index,line->MapHomeLine(line,inkFor(road.roadStarts.getOrNull(index)?.let {RouteLegs.inkAt(it,sorted)}))}
+            // Movements are origin-to-destination arcs unless Full routes is on; replay still follows the recorded route.
+            val arcs=!options.layers.fullRoutes && !replaying
+            val roadLines=if(arcs) emptyList() else road.roads.mapIndexed {index,line->MapHomeLine(line,inkFor(road.roadStarts.getOrNull(index)?.let {RouteLegs.inkAt(it,sorted)}))}
             // The straight legs under matched roads read as fallback gaps: thinner, without a halo.
-            val straight=legs.map {leg->MapHomeLine(leg.points.map {it.coordinate},inkFor(leg.ink),if(roadLines.isEmpty()) 4f else 2.5f,halo=roadLines.isEmpty())}
+            // A gap in the recording must not split a movement or hide its arc, so the day's fixes are read as one run.
+            val shown=if(arcs) RouteLegs.movements(listOf(contents.pathPoints),sorted) else legs
+            val straight=shown.map {leg->
+                if(arcs) MapHomeLine(MovementArc.coordinates(leg.points.first().coordinate,leg.points.last().coordinate),inkFor(leg.ink),5f,halo=true)
+                else MapHomeLine(leg.points.map {it.coordinate},inkFor(leg.ink),if(roadLines.isEmpty()) 4f else 2.5f,halo=roadLines.isEmpty())
+            }
             val ahead=options.replayAhead?.takeIf {layers.path}?.let {all->
                 RouteLegs.build(splitAtGaps(all.filter {layers.outliers || !it.outlier}),sorted).map {leg->MapHomeLine(leg.points.map {it.coordinate},inkFor(leg.ink),4f,0.35f,halo=false)}
             }.orEmpty()
-            val chips=if(replaying) emptyList() else RouteLegs.chipLegs(legs,minimumMeters=400.0,limit=3).map {leg->leg.points[leg.points.size*2/5].coordinate to art.chip(clock.format(leg.start.atZone(zone)),images)}
+            val chips=if(replaying) emptyList() else RouteLegs.chipLegs(shown,minimumMeters=400.0,limit=3).map {leg->
+                (if(arcs) MovementArc.coordinates(leg.points.first().coordinate,leg.points.last().coordinate)[MovementArc.POINT_COUNT*2/5] else leg.points[leg.points.size*2/5].coordinate) to art.chip(clock.format(leg.start.atZone(zone)),images)}
             val current=sorted.lastOrNull {it.departedAt==null}?.takeIf {mode.today}
             val focused=focus?.id
             val opacity=when {replaying->0.45f;focused!=null->0.5f;else->1f}

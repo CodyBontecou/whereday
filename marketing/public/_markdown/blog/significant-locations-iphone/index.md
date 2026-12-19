@@ -151,6 +151,8 @@ Encryption protects the data in sync and from Apple. It doesn’t protect it fro
 
 No. Apple’s guides for both features describe viewing, filtering, removing and clearing records. They don’t describe any way to download them, and neither feature offers a GPX, CSV or JSON file. Apps you share Visited Places with only get visits from after you start sharing, so that isn’t a route to your past history either.
 
+Want a GPX or CSV file anyway? See [how to export iPhone location history to GPX or CSV](https://whereday.com/blog/export-iphone-location-history/), source by source.
+
 Be careful with paid “recovery” or “extraction” tools that claim otherwise. We don’t recommend them, and Apple doesn’t document any export for them to use.
 
 What you can do:

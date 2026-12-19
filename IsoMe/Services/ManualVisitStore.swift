@@ -188,6 +188,7 @@ final class ManualVisitStore {
         departedAt: Date?,
         placeSource: VisitPlaceSource = .userEntered,
         allowOverlap: Bool = false,
+        source: VisitSource = .manual,
         id: UUID = UUID(), beforeSave: ((Visit) -> Void)? = nil
     ) -> Visit? {
         visitMutationError = nil
@@ -215,7 +216,7 @@ final class ManualVisitStore {
             locationName: trimmedName,
             address: address?.trimmingCharacters(in: .whitespacesAndNewlines).nilIfEmpty,
             geocodingCompleted: true,
-            source: .manual,
+            source: source,
             confirmationStatus: .confirmed,
             confirmedAt: now,
             updatedAt: now,

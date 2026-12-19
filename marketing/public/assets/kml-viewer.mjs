@@ -1,4 +1,4 @@
-import { parseKML, plotShapes, formatBounds, formatCoordinate, MAX_BYTES } from './kml-viewer-core.mjs';
+import { parseKML, fitView, viewShapes, outlinePaths, panView, zoomView, VIEW_BOX, formatBounds, formatCoordinate, MAX_BYTES } from './kml-viewer-core.mjs';
 import { isZip, readKmz } from './kmz-zip.mjs';
 import { KML_VIEWER_SAMPLES } from './kml-viewer-demo.mjs';
 
@@ -7,7 +7,15 @@ const number = new Intl.NumberFormat('en-US');
 const el = (tag, text, className) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (className) e.className = className; return e; };
 const SVG = 'http://www.w3.org/2000/svg';
 const COUNT_LABELS = [['placemarks', 'Placemarks'], ['points', 'Points'], ['lineStrings', 'LineStrings'], ['polygons', 'Polygons'], ['innerRings', 'Inner rings (holes)'], ['linearRings', 'Stand-alone LinearRings'], ['multiGeometries', 'MultiGeometry'], ['gxTracks', 'gx:Tracks'], ['gxMultiTracks', 'gx:MultiTracks'], ['withTimes', 'gx:Track times'], ['folders', 'Folders'], ['documents', 'Documents']];
-let model = null, generation = 0, selected = null;
+let model = null, generation = 0, selected = null, view = null, home = null, world = null, worldPromise = null;
+
+// The country outlines ship as a script on this site; load them only after a file opens. No fetch.
+function loadWorld() {
+  worldPromise ||= Promise.all([import('./visited-countries-data.mjs'), import('./visited-countries-core.mjs')])
+    .then(([data, core]) => { world = core.boundaries(data.BOUNDARY_DATA, data.BOUNDARY_SCALE); })
+    .catch(() => { world = null; });
+  return worldPromise;
+}
 
 function size(bytes) { return bytes < 1024 ? `${bytes} B` : bytes < 1048576 ? `${(bytes / 1024).toFixed(1)} KiB` : `${(bytes / 1048576).toFixed(1)} MiB`; }
 
@@ -49,28 +57,66 @@ function renderTree(node, list) {
   }
 }
 
+function draw() {
+  const svg = $('kv-plot');
+  svg.replaceChildren();
+  if (!model || !view) return;
+  if (world) {
+    const g = document.createElementNS(SVG, 'g'); g.setAttribute('class', 'kv-outlines'); g.setAttribute('aria-hidden', 'true');
+    for (const o of outlinePaths(world, view)) { const p = document.createElementNS(SVG, 'path'); p.setAttribute('d', o.d); p.setAttribute('class', 'kv-country'); g.append(p); }
+    svg.append(g);
+  }
+  for (const s of viewShapes(model, view)) {
+    const path = s.points.map(p => p.map(n => n.toFixed(2)).join(',')).join(' ');
+    let node;
+    if (s.kind === 'point') { node = document.createElementNS(SVG, 'circle'); node.setAttribute('cx', s.points[0][0].toFixed(2)); node.setAttribute('cy', s.points[0][1].toFixed(2)); node.setAttribute('r', '5'); node.setAttribute('class', 'kv-dot'); }
+    else { node = document.createElementNS(SVG, s.kind === 'polygon' ? 'polygon' : 'polyline'); node.setAttribute('points', path); node.setAttribute('class', s.kind === 'polygon' ? (s.inner ? 'kv-poly inner' : 'kv-poly') : 'kv-line'); }
+    node.dataset.id = s.id;
+    node.classList.toggle('active', s.id === selected); node.classList.toggle('dim', selected !== null && s.id !== selected);
+    node.addEventListener('click', () => { if (!dragMoved) select(s.id); });
+    svg.append(node);
+  }
+}
+
+let dragMoved = false;
+function setView(next) { view = next; draw(); }
+function plotScale() { const r = $('kv-plot').getBoundingClientRect(); return r.width ? VIEW_BOX.width / r.width : 1; }
+function wireView() {
+  $('kv-zoom-in').addEventListener('click', () => model && setView(zoomView(view, 1.5)));
+  $('kv-zoom-out').addEventListener('click', () => model && setView(zoomView(view, 1 / 1.5)));
+  $('kv-zoom-fit').addEventListener('click', () => model && setView(home));
+  const svg = $('kv-plot');
+  svg.addEventListener('wheel', event => { if (!model) return; event.preventDefault(); setView(zoomView(view, event.deltaY < 0 ? 1.25 : 0.8)); }, { passive: false });
+  let drag = null;
+  svg.addEventListener('pointerdown', event => { if (!model || event.button > 0) return; drag = { x: event.clientX, y: event.clientY, moved: false }; dragMoved = false; });
+  svg.addEventListener('pointermove', event => {
+    if (!drag) return;
+    const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
+    if (!drag.moved && Math.hypot(dx, dy) < 4) return;
+    if (!drag.moved) { drag.moved = true; dragMoved = true; svg.setPointerCapture?.(event.pointerId); svg.classList.add('grabbing'); }
+    const k = plotScale(); drag.x = event.clientX; drag.y = event.clientY;
+    setView(panView(view, dx * k, dy * k));
+  });
+  const end = () => { drag = null; svg.classList.remove('grabbing'); setTimeout(() => { dragMoved = false; }, 0); };
+  svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
+}
+
 function render(info) {
   $('kv-results').hidden = !model;
   $('kv-clear').disabled = !model;
-  $('kv-plot').replaceChildren(); $('kv-rows').replaceChildren(); $('kv-tree').replaceChildren();
+  $('kv-plot').replaceChildren(); view = null; home = null; $('kv-zoom').hidden = true; $('kv-rows').replaceChildren(); $('kv-tree').replaceChildren();
   selected = null; $('kv-detail').hidden = true;
   if (!model) return;
   $('kv-name').textContent = model.name || info.name;
   $('kv-source').textContent = info.source;
   const counts = $('kv-counts'); counts.replaceChildren();
   for (const [key, label] of COUNT_LABELS) { if (!model.counts[key] && !['placemarks', 'points', 'lineStrings', 'polygons', 'gxTracks', 'folders'].includes(key)) continue; const row = el('div'); row.append(el('dt', label), el('dd', number.format(model.counts[key]))); counts.append(row); }
-  const svg = $('kv-plot');
-  const shapes = plotShapes(model);
-  for (const s of shapes) {
-    const path = s.points.map(p => p.map(n => n.toFixed(2)).join(',')).join(' ');
-    let node;
-    if (s.kind === 'point') { node = document.createElementNS(SVG, 'circle'); node.setAttribute('cx', s.points[0][0].toFixed(2)); node.setAttribute('cy', s.points[0][1].toFixed(2)); node.setAttribute('r', '5'); node.setAttribute('class', 'kv-dot'); }
-    else { node = document.createElementNS(SVG, s.kind === 'polygon' ? 'polygon' : 'polyline'); node.setAttribute('points', path); node.setAttribute('class', s.kind === 'polygon' ? (s.inner ? 'kv-poly inner' : 'kv-poly') : 'kv-line'); }
-    node.dataset.id = s.id;
-    node.addEventListener('click', () => select(s.id));
-    svg.append(node);
-  }
-  $('kv-plot-note').textContent = shapes.length ? 'North is up. Points are dots, lines are polylines, polygons are outlined and holes are dashed. No map tiles or streets; click a shape or a name to highlight it.' : 'Nothing in this file could be drawn.';
+  home = fitView(model.bounds); view = home;
+  const hasShapes = viewShapes(model, view).length > 0;
+  draw();
+  $('kv-zoom').hidden = !hasShapes;
+  $('kv-plot-note').textContent = hasShapes ? 'North is up. The grey lines are country borders, not a street map: there are no roads, terrain or satellite imagery. Points are dots, lines are polylines, polygons are outlined and holes are dashed. Click a shape or a name to highlight it. Use the zoom buttons, the mouse wheel or drag to move around.' : 'Nothing in this file could be drawn.';
+  if (hasShapes && !world) { const token = generation; loadWorld().then(() => { if (token === generation && model && world) draw(); }); }
   renderTree(model.tree, $('kv-tree'));
   for (const p of model.placemarks) {
     const row = el('tr'); row.dataset.id = p.id;
@@ -136,5 +182,6 @@ for (const [id, key] of [['kv-demo-kml', 'kml'], ['kv-demo-kmz', 'kmz'], ['kv-de
   });
 }
 $('kv-clear').addEventListener('click', () => { generation++; model = null; render({}); $('kv-status').textContent = 'Cleared from this page. Your original file has not changed.'; });
+wireView();
 $('kv-tool').hidden = false;
 render({});

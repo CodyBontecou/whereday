@@ -72,7 +72,7 @@ struct ListeningView: View {
                 privacyCard
                     .padding(.horizontal, 16)
 
-                BackPageFootnote("Names you enter stay in your journal unless you export them or send them through a webhook. Place lookups send coordinates or search queries to Apple. Custom app analytics are removed for all users; updating clears the old local identifier and unsent queue, but does not delete previously received server records.")
+                BackPageFootnote("Names you enter stay in your journal unless you export them or send them through a webhook. Place lookups send coordinates or search queries to Apple. Anonymous setup counts (which setup steps were reached, never locations) can be turned off in Settings.")
 
                 deviceCard
                     .padding(.horizontal, 16)
@@ -254,6 +254,16 @@ struct ListeningView: View {
                 }
                 .labelsHidden()
             }
+            BackPageDivider()
+            BackPageToggleRow(
+                title: "Save battery when still",
+                subtitle: "Rests the GPS after 5 min in one place; moving wakes it again",
+                isOn: Binding(
+                    get: { locationManager.saveBatteryWhenStill },
+                    set: { locationManager.setSaveBatteryWhenStill($0) }
+                )
+            )
+            .accessibilityIdentifier("listening-adaptive-tracking")
             BackPageDivider()
             BackPageToggleRow(
                 title: "Live Activity",

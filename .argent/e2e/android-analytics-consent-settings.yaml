@@ -1,0 +1,40 @@
+# android-analytics-consent-settings (anonymous setup counts, docs/analytics/app-milestones.md): Settings ›
+# Data and privacy has the "Share anonymous setup counts" switch with its fixed subtitle. Turning it on records the
+# person's explicit consent; turning it off again deletes any unsent queue.
+#
+# Prerequisites: the disposable QA package com.bontecou.whereday.mapqa (never the owner's com.bontecou.whereday)
+# on an English Android pool emulator, already onboarded and with no forced region and no earlier choice, e.g.
+# straight after onboarding-page-one-android on a cleared install (the switch then starts off: debug builds look
+# up no region). The emulator needs guest Vulkan for the MapLibre map (argent boot-device guestVulkan: true).
+# Side effects (QA package only): turns the switch on, then off again, leaving the "declined" choice stored.
+# Nothing is posted; with nothing recorded while undecided, `adb logcat -s AppMilestones` stays empty.
+# The switch's checked state is not expressible as an Argent selector: during recording `describe` showed it
+# go from checkable to [checked] and back. The fixed id and subtitle are what this test asserts.
+# No coordinate exceptions: the recorded swipes became scroll-to, and the taps target the switch's id.
+version: 2
+requires:
+  platform: android
+steps:
+  - echo: Restart the onboarded mapQa app. Expect the map home
+  - launch: com.bontecou.whereday.mapqa
+  - await: { visible: { id: map-header-title }, timeout: 15000 }
+  - await: { idle: true }
+
+  - echo: Archive, then Settings
+  - tap: { id: navigation-archive }
+  - await: { visible: { id: archive-settings } }
+  - await: { idle: true }
+  - tap: { id: archive-settings }
+  - await: { visible: { id: settings-screen } }
+  - await: { idle: true }
+
+  - echo: Scroll to Data and privacy. Expect the setup-counts switch with its subtitle
+  - scroll-to: { target: { id: settings-analytics-toggle } }
+  - await: { text: { in: { id: settings-analytics-toggle }, contains: Share anonymous setup counts } }
+  - await: { text: { in: { id: settings-analytics-toggle }, contains: 'Counts which setup steps are reached. No locations, personal data or identifiers.' } }
+
+  - echo: Turn the switch on, then off again (off deletes the unsent queue)
+  - tap: { id: settings-analytics-toggle }
+  - await: { visible: { id: settings-analytics-toggle } }
+  - tap: { id: settings-analytics-toggle }
+  - await: { visible: { id: settings-analytics-toggle } }

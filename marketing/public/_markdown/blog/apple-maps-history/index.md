@@ -104,7 +104,7 @@ Clearing can’t be undone. Apple’s Clear location history page covers Signifi
 
 ## Can you export Apple Maps history?
 
-Apple documents no export for Recents, Visited Places or Significant Locations. You can share a single place with Share. A screenshot is a picture, not data you can import anywhere.
+Apple documents no export for Recents, Visited Places or Significant Locations. You can share a single place with Share. A screenshot is a picture, not data you can import anywhere. For every source that can be exported, see [export iPhone location history to GPX or CSV](https://whereday.com/blog/export-iphone-location-history/).
 
 ## Keep a history you can open and export, with Whereday
 
