@@ -539,6 +539,18 @@ PAGES.append({
 })
 
 PAGES.append({
+    "path": "/blog/how-long-can-us-citizen-stay-in-ireland/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "US citizen stay in Ireland",
+    "type": "BlogPosting",
+    "title": "How Long Can a US Citizen Stay in Ireland? 90 Days, Explained — Whereday",
+    "headline": "How long can a US citizen stay in Ireland? (90 days, the officer\u2019s stamp, not Schengen)",
+    "description": "Up to 90 days visa-free, but the officer\u2019s stamp sets your date. Ireland isn\u2019t in Schengen, and UK time is a separate clock. How to count and extend.",
+    "lede": "Up to 90 days, set by the officer\u2019s stamp; why Ireland is a separate clock from Schengen and the UK, how extensions work and how to keep your own record.",
+    "published": "2026-12-19", "modified": "2026-12-19",
+    "image": "/screenshots/map-home.png", "image_alt": "Whereday map screen with invented sample data",
+    "source": "how-long-can-us-citizen-stay-in-ireland.html",
+})
+
+PAGES.append({
     "path": "/blog/irish-citizenship-reckonable-residence/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Irish citizenship days",
     "type": "BlogPosting",
     "title": "Irish Citizenship: Count 1,826 Days and the 70-Day Rule — Whereday",
@@ -1010,6 +1022,7 @@ RELATED = {
      ('/blog/new-zealand-citizenship-presence-requirement/', 'Applying in New Zealand instead?', 'Count 1,350 days and 240 a year.'),
      ('/tools/irish-citizenship-calculator/', 'Check your dates with the calculator', 'Full days abroad against 70, reckonable days against 1,460 and the earliest date.')],
  '/blog/how-long-can-us-citizen-stay-in-uk/': [
+     ('/blog/how-long-can-us-citizen-stay-in-ireland/', 'Heading to Ireland too?', '90 days at most, set by the stamp; a separate clock from Schengen and the UK.'),
      ('/tools/country-days-calculator/', 'Count your days', 'Check rolling windows and calendar-year totals.'),
      ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.'),
      ('/blog/183-day-rule/', 'Which 183-day rule do you mean?', 'Why 183 days is a tax concept, not an immigration one.'),
@@ -1049,7 +1062,13 @@ RELATED = {
      ('/blog/how-long-can-us-citizen-stay-in-thailand/', 'Heading to Thailand?', '30 days since Sept 2026, one 30-day extension.'),
      ('/blog/how-long-can-us-citizen-stay-in-japan/', 'Heading to Japan?', 'Up to 90 days per visa-free entry.'),
      ('/blog/how-long-can-us-citizen-stay-in-vietnam/', 'Heading to Vietnam?', 'Up to 90 days per e-visa entry; Phu Quoc 30 days.')],
-  '/blog/how-long-can-us-citizen-stay-in-vietnam/': [
+  '/blog/how-long-can-us-citizen-stay-in-ireland/': [
+     ('/blog/how-long-can-us-citizen-stay-in-europe/', 'Heading to Europe too?', 'Ninety days in 180 across Schengen; Ireland is outside it.'),
+     ('/blog/how-long-can-us-citizen-stay-in-uk/', 'Heading to the UK too?', 'Six months per visit, the ETA and repeat visits.'),
+     ('/tools/country-days-calculator/', 'Count your days', 'Check rolling windows and calendar-year totals.'),
+     ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.'),
+     ('/blog/183-day-rule/', 'Which 183-day rule do you mean?', 'Why 183 days is a tax concept, not an immigration one.')],
+ '/blog/how-long-can-us-citizen-stay-in-vietnam/': [
      ('/tools/country-days-calculator/', 'Count your days', 'Check rolling windows and calendar-year totals.'),
      ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.'),
      ('/blog/183-day-rule/', 'Which 183-day rule do you mean?', 'Why 183 days is a tax concept, not an immigration one.'),
@@ -1057,6 +1076,7 @@ RELATED = {
      ('/blog/how-long-can-us-citizen-stay-in-thailand/', 'Heading to Thailand?', '30 days since Sept 2026, one 30-day extension.'),
      ('/blog/how-long-can-us-citizen-stay-in-india/', 'Heading to India?', '180 days a calendar year on tourist visas.')],
   '/blog/how-long-can-us-citizen-stay-in-europe/': [
+     ('/blog/how-long-can-us-citizen-stay-in-ireland/', 'Heading to Ireland too?', '90 days at most, set by the stamp; a separate clock from Schengen and the UK.'),
      ('/tools/schengen-calculator/', 'Count your Schengen days', 'Days used, days left and your last legal day.'),
      ('/blog/how-long-can-us-citizen-stay-in-uk/', 'Heading to the UK instead?', 'Six months per visit, the ETA and repeat visits.'),
      ('/tools/country-days-calculator/', 'Count days from a CSV', 'Check rolling windows and calendar-year totals.'),

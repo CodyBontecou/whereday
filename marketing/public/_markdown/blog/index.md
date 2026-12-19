@@ -301,6 +301,14 @@ Up to 6 months per visit, what the ETA changes, why repeat visits matter, and wh
 
 Guide
 
+### [How long can a US citizen stay in Ireland?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-ireland/)
+
+Up to 90 days, set by the officer’s stamp. Why Ireland is not Schengen, why the UK is a separate clock, and what extensions cover.
+
+[Read the guide](https://whereday.com/blog/how-long-can-us-citizen-stay-in-ireland/)
+
+Guide
+
 ### [How long can a US citizen stay in Vietnam?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-vietnam/)
 
 Up to 90 days per e-visa entry, the 30-day Phu Quoc exception, why some sites say 30 days, longer-stay options and the 183-day tax rule.
