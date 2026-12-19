@@ -480,6 +480,18 @@ final class StoreManager: ObservableObject {
     }
     /// The launch notice about a renewing subscription appears once.
     nonisolated static func shouldShowLifetimeNotice(renewing: Bool, alreadyShown: Bool) -> Bool { renewing && !alreadyShown }
+    /// The launch notice's presentation state: it opens at most once per install, closing it never reopens it, and
+    /// re-evaluating (the view's `onChange(initial:)`, a refresh) after that is a no-op.
+    struct LifetimeLaunchNotice: Equatable {
+        private(set) var isPresented = false
+        /// `shown` is the persisted flag; it is set the moment the notice opens.
+        mutating func evaluate(renewing: Bool, shown: inout Bool) {
+            guard StoreManager.shouldShowLifetimeNotice(renewing: renewing, alreadyShown: shown) else { return }
+            shown = true
+            isPresented = true
+        }
+        mutating func dismiss() { isPresented = false }
+    }
     /// The "shown" flag the launch notice reads once the paywall's purchase or restore finishes. While the work runs the
     /// paywall holds it true so the notice stays quiet. It keeps that only when the paywall itself sends the person to the
     /// cancel page (success with a renewing subscription); otherwise the earlier value returns and the notice may still appear.

@@ -11,7 +11,15 @@ version: 1
 requires:
   platform: android
 steps:
-  - echo: Make sure the notice is unseen (the first start may already show it; either way "forget" resets the flag).
+  - echo: An unseen notice (first run on a fresh install) is a dialog window that covers demo-title. Start, then press Back, which dismisses it (or leaves an already-quiet screen); the notice is "shown" from here on.
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+      activity: com.bontecou.whereday.LifetimeCancelDemoActivity
+  - await: { idle: true }
+  - tool: button
+    args:
+      button: back
   - tool: restart-app
     args:
       bundleId: com.bontecou.whereday.mapqa

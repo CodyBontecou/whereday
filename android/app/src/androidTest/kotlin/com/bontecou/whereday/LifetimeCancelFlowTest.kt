@@ -1,7 +1,7 @@
 package com.bontecou.whereday
 
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.*
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.test.platform.app.InstrumentationRegistry
@@ -64,5 +64,30 @@ class LifetimeCancelFlowTest {
         compose.onNodeWithTag("lifetime-cancel-notice-manage").performClick()
         compose.onNodeWithTag("lifetime-cancel-notice-dismiss").performClick()
         assertEquals(1,managed);assertEquals(1,dismissed)
+    }
+
+    @Test fun launchNoticeHostShowsOnceDismissesAndOpensPlay() {
+        val store=LifetimeCancelNoticeStore(InstrumentationRegistry.getInstrumentation().targetContext).also {it.shown=false}
+        val state=checkNotNull(SubscriptionPreview.fixture("lifetime-renewing")).billing
+        val requests=kotlinx.coroutines.flow.MutableSharedFlow<Unit>(extraBufferCapacity=1)
+        var opened=0
+        var launches by mutableStateOf(0)
+        compose.setContent {MaterialTheme {
+            // Recomposing the host (a new launch of the same screen) must not show the notice a second time.
+            key(launches) {LifetimeCancelNoticeHost(state,"whereday_individual",store,requests) {opened++}}
+        }}
+        compose.onNodeWithTag("lifetime-cancel-notice").assertIsDisplayed()
+        compose.onNodeWithTag("lifetime-cancel-notice-dismiss").performClick()
+        compose.onNodeWithTag("lifetime-cancel-notice").assertDoesNotExist()
+        assertEquals(0,opened)
+        launches++
+        compose.waitForIdle()
+        compose.onNodeWithTag("lifetime-cancel-notice").assertDoesNotExist()
+        // "Manage in Google Play" opens Play's page (the app wires openPlay to PurchaseController.manageUri()).
+        store.shown=false
+        launches++
+        compose.onNodeWithTag("lifetime-cancel-notice-manage").performClick()
+        assertEquals(1,opened)
+        compose.onNodeWithTag("lifetime-cancel-notice").assertDoesNotExist()
     }
 }

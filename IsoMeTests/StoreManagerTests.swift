@@ -136,6 +136,23 @@ final class StoreManagerTests: XCTestCase {
         XCTAssertFalse(StoreManager.isLifetimeWithRenewingSubscription(active: [yearly, life.productID], renewing: []))
     }
 
+    func testLaunchNoticeIsGoneAfterDismissalAndNeverReopens() {
+        var shown = false
+        var notice = StoreManager.LifetimeLaunchNotice()
+        notice.evaluate(renewing: true, shown: &shown)
+        XCTAssertTrue(notice.isPresented)
+        XCTAssertTrue(shown, "opening it records that it was shown")
+        notice.evaluate(renewing: true, shown: &shown)
+        XCTAssertTrue(notice.isPresented, "re-evaluating while open changes nothing")
+        notice.dismiss()
+        XCTAssertFalse(notice.isPresented)
+        // onChange(initial:), a refresh or a purchase flipping the flag again must not bring it back.
+        notice.evaluate(renewing: true, shown: &shown)
+        notice.evaluate(renewing: false, shown: &shown)
+        notice.evaluate(renewing: true, shown: &shown)
+        XCTAssertFalse(notice.isPresented)
+    }
+
     func testLaunchNoticeAppearsOnce() {
         XCTAssertTrue(StoreManager.shouldShowLifetimeNotice(renewing: true, alreadyShown: false))
         XCTAssertFalse(StoreManager.shouldShowLifetimeNotice(renewing: true, alreadyShown: true))
