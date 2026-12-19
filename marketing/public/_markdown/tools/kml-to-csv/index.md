@@ -12,7 +12,7 @@ By [Cody Bontecou](https://isolated.tech), Whereday’s developer · Reviewed No
 
 ## Drop a KML, KMZ or CSV file. It stays on this device.
 
-Drop a KML or KMZ to get a CSV for Excel or Google Sheets, or drop a CSV to get a KML. The file stays in your browser. The type is detected from the file’s content, not its name. You see a report of what was read, written and skipped before you download anything. No account, no upload and no analytics. Files are read with your browser’s [File API](https://developer.mozilla.org/en-US/docs/Web/API/File_API), and a KMZ is unzipped with the browser’s built-in [DecompressionStream](https://developer.mozilla.org/en-US/docs/Web/API/DecompressionStream).
+Drop a KML or KMZ to get a CSV for Excel or Google Sheets, or drop a CSV to get a KML. The file stays in your browser. The type is detected from the file’s content, not its name. You see a report of what was read, written and skipped before you download anything. Want to see the file on a map first? [View it on a world map](https://whereday.com/tools/kml-viewer/). No account, no upload and no analytics. Files are read with your browser’s [File API](https://developer.mozilla.org/en-US/docs/Web/API/File_API), and a KMZ is unzipped with the browser’s built-in [DecompressionStream](https://developer.mozilla.org/en-US/docs/Web/API/DecompressionStream).
 
 JavaScript is needed to read and convert files in your browser. The explanations and the sample downloads below work without it.
 

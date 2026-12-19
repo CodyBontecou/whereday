@@ -586,6 +586,8 @@
     </plurals>
     <string name="map_a11y_location_hidden">未显示你的当前位置。</string>
     <string name="map_a11y_location_shown">已显示你的当前位置。</string>
+    <string name="map_a11y_movements_arcs">移动以弧线显示。</string>
+    <string name="map_a11y_movements_routes">移动以记录的路线显示。</string>
     <string name="map_a11y_path_hidden">行进路线已隐藏。</string>
     <string name="map_a11y_path_shown">行进路线已显示。</string>
     <plurals name="map_a11y_photos">
@@ -658,6 +660,7 @@
     <string name="map_home_last_stop">上一个停留 · %s</string>
     <string name="map_home_layer_endpoints">起点和终点</string>
     <string name="map_home_layer_endpoints_help">范围的起点和最新的点</string>
+    <string name="map_home_layer_full_routes">完整路线</string>
     <string name="map_home_layer_live">实时记录</string>
     <string name="map_home_layer_live_help">正在记录的路线</string>
     <string name="map_home_layer_match_roads">匹配道路</string>

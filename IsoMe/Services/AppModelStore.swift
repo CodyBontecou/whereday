@@ -67,6 +67,13 @@ enum AppModelStore {
             // A new, empty store each launch, like a fresh install.
             return ModelConfiguration(schema: schema, isStoredInMemoryOnly: true, allowsSave: true)
         }
+        if PhotoVisitFixture.isEnabled {
+            // A store on disk so it survives a relaunch; the reset launch starts it empty.
+            let directory = PhotoVisitFixture.storeDirectory
+            if PhotoVisitFixture.resetRequested { try? FileManager.default.removeItem(at: directory) }
+            try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+            return ModelConfiguration(schema: schema, url: directory.appendingPathComponent("phone.store"))
+        }
         if ProcessInfo.processInfo.arguments.contains("--watch-sync-replay") {
             let directory = URL.documentsDirectory.appendingPathComponent("WatchSyncReplay")
             try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)

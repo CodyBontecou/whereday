@@ -25,8 +25,15 @@ to the IsoMe target's resources; English is the fallback.
 
 ## [2.0.5] - 2026-12-17
 
+### Added
+- Subscribers can now switch to a Lifetime plan directly from the subscription screen on iPhone and Android.
+- A new optional battery saver lets Whereday ease off location tracking while you're staying in one place; it's off unless you turn it on.
+- On Android, trips on your day map now show as clean arcs from where you started to where you arrived.
+- On Android, turn on Full routes in Layers to see the exact path you travelled instead.
+
 ### Changed
 - The photos step in onboarding now explains more clearly that your geotagged photos show up as pins on your map and in outings, and never leave your library.
+- Your plan details now clearly show whether your subscription renews or ends, and on what date.
 
 ## [2.0.4] - 2026-12-10
 

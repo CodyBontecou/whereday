@@ -637,6 +637,8 @@
     </plurals>
     <string name="map_a11y_location_hidden">Bieżąca lokalizacja niewidoczna.</string>
     <string name="map_a11y_location_shown">Bieżąca lokalizacja widoczna.</string>
+    <string name="map_a11y_movements_arcs">Przemieszczenia narysowane jako łuki.</string>
+    <string name="map_a11y_movements_routes">Przemieszczenia narysowane jako nagrane trasy.</string>
     <string name="map_a11y_path_hidden">Ścieżka podróży ukryta.</string>
     <string name="map_a11y_path_shown">Ścieżka podróży widoczna.</string>
     <plurals name="map_a11y_photos">
@@ -724,6 +726,7 @@
     <string name="map_home_last_stop">Ostatni postój · %s</string>
     <string name="map_home_layer_endpoints">Początek i koniec</string>
     <string name="map_home_layer_endpoints_help">Gdzie zaczyna się zakres i ostatni punkt</string>
+    <string name="map_home_layer_full_routes">Pełne trasy</string>
     <string name="map_home_layer_live">Bieżąca sesja</string>
     <string name="map_home_layer_live_help">Trasa nagrywana teraz</string>
     <string name="map_home_layer_match_roads">Dopasuj do dróg</string>

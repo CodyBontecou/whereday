@@ -1,6 +1,6 @@
 {
   "locale": "ja",
-  "defaultSourceSha256": "745ef18a8db98be7ee42bcd7e84fe58584c84f166da1ce2b6ef92a6e1aba3495",
+  "defaultSourceSha256": "dede4ad9d7eece7529d867806df59cf4b099f009061c7decfb880749b648991f",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -599,6 +599,8 @@
     "map_a11y_location_hidden": "現在地は表示されていません。",
     "map_a11y_location_shown": "現在地を表示しています。",
     "map_a11y_path_hidden": "移動経路は非表示です。",
+    "map_a11y_movements_arcs": "移動は弧で表示されています。",
+    "map_a11y_movements_routes": "移動は記録されたルートで表示されています。",
     "map_a11y_path_shown": "移動経路を表示しています。",
     "map_a11y_photos": {
       "other": "%d 枚の写真。"
@@ -672,6 +674,7 @@
     "map_home_layer_endpoints_help": "期間の始まりと最新の点",
     "map_home_layer_live": "記録中のセッション",
     "map_home_layer_live_help": "今記録中のルート",
+    "map_home_layer_full_routes": "完全なルート",
     "map_home_layer_match_roads": "道路に合わせる",
     "map_home_layer_online": "道路地図",
     "map_home_layer_path": "移動経路",
@@ -2179,6 +2182,8 @@
     "milestones_notice": "匿名のセットアップ集計はWheredayの改善に役立ちます。設定でオフにできます。",
     "milestones_prompt": "Wheredayの改善のため、匿名のセットアップ集計を共有しますか？",
     "milestones_settings_body": "どのセットアップ手順まで進んだかを数えます。位置情報、個人データ、識別子は含みません。",
-    "milestones_settings_title": "匿名のセットアップ集計を共有"
+    "milestones_settings_title": "匿名のセットアップ集計を共有",
+    "subscription_switch_lifetime": "買い切りに切り替える",
+    "subscription_switch_lifetime_note": "1回のお支払いです。その後、再度請求されないよう Google Play でサブスクリプションを解約してください。"
   }
 }
