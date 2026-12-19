@@ -6,6 +6,8 @@ compatibility_date = "2026-05-30"
 PACKAGE_NAME = "com.bontecou.whereday"
 LIFETIME_PRODUCT_ID = "whereday_export_lifetime"
 SUBSCRIPTION_PRODUCT_ID = "whereday_individual"
+# Owner opt-in: "true" cancels a renewing subscription after a Lifetime purchase (see README step 6). Off by default.
+CANCEL_SUBSCRIPTION_AFTER_LIFETIME = "false"
 
 # Create once with `wrangler d1 create whereday-play-purchases`, put its id here, then apply migrations.
 [[d1_databases]]

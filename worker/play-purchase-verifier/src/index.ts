@@ -12,6 +12,8 @@ export interface Env {
   GOOGLE_SERVICE_ACCOUNT: string;
   /** PKCS#8 PEM; its public half is the app's whereday.purchaseVerifierPublicKey. */
   LEASE_PRIVATE_KEY: string;
+  /** Off unless "true": cancelling a renewing subscription after a Lifetime purchase changes the verify contract and needs the owner's yes. */
+  CANCEL_SUBSCRIPTION_AFTER_LIFETIME?: string;
 }
 
 const CHALLENGE_SECONDS = 300;
@@ -112,7 +114,7 @@ async function verify(body: Record<string, unknown>, env: Env, deps: Dependencie
   const lease = await signLease(claims, await importPrivateKey(env.LEASE_PRIVATE_KEY, "sign"));
   // Lifetime bought while a subscription renews: stop the renewals (cancel, not revoke). The app falls back to its own prompt unless this says "canceled".
   const subscriptionToken = body.subscriptionPurchaseToken;
-  if (productId === env.LIFETIME_PRODUCT_ID && typeof subscriptionToken === "string" && subscriptionToken.length > 0 && subscriptionToken.length <= 4096)
+  if (env.CANCEL_SUBSCRIPTION_AFTER_LIFETIME === "true" && productId === env.LIFETIME_PRODUCT_ID && typeof subscriptionToken === "string" && subscriptionToken.length > 0 && subscriptionToken.length <= 4096)
     return json(200, { status: "active", lease, subscriptionCancel: await cancelRenewingSubscription(google, packageName, env.SUBSCRIPTION_PRODUCT_ID, subscriptionToken, deps.fetcher) });
   return json(200, { status: "active", lease });
 }

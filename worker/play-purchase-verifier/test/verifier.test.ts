@@ -61,6 +61,7 @@ beforeAll(async () => {
     SUBSCRIPTION_PRODUCT_ID: "whereday_individual",
     GOOGLE_SERVICE_ACCOUNT: JSON.stringify({ client_email: "verifier@example.iam.gserviceaccount.com", private_key: await pem(account.privateKey) }),
     LEASE_PRIVATE_KEY: await pem(leaseKeys.privateKey),
+    CANCEL_SUBSCRIPTION_AFTER_LIFETIME: "true",
   };
 });
 
@@ -188,6 +189,13 @@ describe("verify", () => {
       expect(result.json.status).toBe("active");
       expect(result.json.subscriptionCancel).toBe("failed");
       await claims(result.json.lease!);
+    });
+    it("is off unless the owner enables it", async () => {
+      env.CANCEL_SUBSCRIPTION_AFTER_LIFETIME = undefined;
+      try {
+        const result = await verify({ product: lifetime, subscription: renewing() }, { subscriptionToken: "sub-token", token: "gated-off-token" });
+        expect(result.json).toMatchObject({ status: "active" }); expect([result.json.subscriptionCancel, result.cancels.length]).toEqual([undefined, 0]);
+      } finally { env.CANCEL_SUBSCRIPTION_AFTER_LIFETIME = "true"; }
     });
     it("does nothing without a subscription token", async () => {
       const result = await verify({ product: lifetime, subscription: renewing() });
