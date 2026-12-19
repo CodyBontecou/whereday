@@ -18,6 +18,9 @@ struct PaywallView: View {
     @State private var showSubscriptionManagement = false
     @State private var confirmLifetimeOption: IsoMePurchaseOption?
     @State private var dismissAfterManagement = false
+    /// ContentView's launch notice shares this flag: the paywall's own cancel page replaces the notice, so the
+    /// two never present at once and the notice doesn't repeat at the next launch.
+    @AppStorage("lifetimeSubscriptionNoticeShown") private var lifetimeNoticeShown = false
     @State private var page: PaywallPage = .promise
     @Environment(\.modelContext) private var modelContext
     /// Ink index per day for the promise page's grid: recorded days when there are any, else nil.
@@ -31,7 +34,7 @@ struct PaywallView: View {
     /// Only plans the App Store actually returned are offered.
     private var offeredOptions: [IsoMePurchaseOption] {
         StoreManager.offerableOptions(options, unlockedProductID: storeManager.unlockedProductID)
-            .filter { storeManager.product(for: $0) != nil }
+            .filter { storeManager.isOffered($0) }
     }
     private var yearlyOption: IsoMePurchaseOption { family ? .familyYearly : .individualYearly }
     /// The free-week page only appears while the yearly plan really offers a trial.
@@ -59,7 +62,7 @@ struct PaywallView: View {
         }
         .alert("Cancel your subscription too", isPresented: Binding(
             get: { confirmLifetimeOption != nil }, set: { if !$0 { confirmLifetimeOption = nil } })) {
-            Button("Buy Lifetime") {
+            Button("Buy Lifetime and cancel") {
                 if let option = confirmLifetimeOption { buy(option) }
                 confirmLifetimeOption = nil
             }
@@ -500,7 +503,7 @@ struct PaywallView: View {
 
     private func purchaseButton(_ option: IsoMePurchaseOption, switchingFromSubscription: Bool = false) -> some View {
         Button {
-            if !option.isSubscription && storeManager.subscriptionWillRenew {
+            if storeManager.shouldWarnBeforeBuying(option) {
                 confirmLifetimeOption = option
             } else {
                 buy(option)
@@ -515,15 +518,15 @@ struct PaywallView: View {
         }
         .buttonStyle(BackPagePillButtonStyle(kind: .filled, font: .body.weight(.semibold), minHeight: 56))
         .accessibilityIdentifier("paywall-purchase")
-        .disabled(storeManager.product(for: option) == nil || storeManager.isLoading)
+        .disabled(!storeManager.isOffered(option) || storeManager.isLoading)
     }
 
     private func buy(_ option: IsoMePurchaseOption) {
         Task {
             let milestones = AppMilestoneRecorder.shared
             milestones.record(.paywallTap, AppMilestoneLabels.plan(option))
-            let result = await storeManager.purchase(option)
-            guard result == .succeeded else { return }
+            let result = await keepingLaunchNoticeQuiet { await storeManager.purchase(option) == .succeeded }
+            guard result else { return }
             milestones.record(.paywallDone, AppMilestoneLabels.plan(option))
             Task { await milestones.flush() }
             finishAcquiring()
@@ -547,13 +550,26 @@ struct PaywallView: View {
 
     private func restore() {
         Task {
-            let result = await storeManager.restorePurchases()
-            if result == .restored {
+            let restored = await keepingLaunchNoticeQuiet { await storeManager.restorePurchases() == .restored }
+            if restored {
                 AppMilestoneRecorder.shared.record(.paywallDone, "restored")
                 Task { await AppMilestoneRecorder.shared.flush() }
                 finishAcquiring()
             }
         }
+    }
+
+    /// Entitlements refresh inside `work`, before this view opens the cancel page. Mark the launch notice as shown for
+    /// that window so ContentView doesn't present an alert on top of it; undo that unless the paywall opens the page.
+    private func keepingLaunchNoticeQuiet(_ work: () async -> Bool) async -> Bool {
+        // The required launch paywall never opens the cancel page itself; ContentView's notice is the one presentation.
+        if isRequired { return await work() }
+        let previous = lifetimeNoticeShown
+        lifetimeNoticeShown = true
+        let succeeded = await work()
+        lifetimeNoticeShown = StoreManager.launchNoticeFlagAfterPaywall(
+            previous: previous, succeeded: succeeded, renewingAfter: storeManager.lifetimeWithRenewingSubscription)
+        return succeeded
     }
 }
 

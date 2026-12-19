@@ -126,17 +126,41 @@ final class StoreManagerTests: XCTestCase {
     }
 
     func testSubscriberBuyingLifetimeIsPromptedToCancel() {
-        // The paywall asks before buying Lifetime only while the active subscription still renews.
         let yearly = IsoMePurchaseOption.individualYearly.productID
-        let life = IsoMePurchaseOption.individual.productID
-        XCTAssertTrue(StoreManager.isLifetimeWithRenewingSubscription(active: [yearly, life], renewing: [yearly]))
-        XCTAssertFalse(StoreManager.isLifetimeWithRenewingSubscription(active: [yearly, life], renewing: []))
+        let life = IsoMePurchaseOption.individual
+        XCTAssertTrue(StoreManager.shouldWarnBeforeBuying(life, unlockedProductID: yearly, willAutoRenew: true))
+        XCTAssertFalse(StoreManager.shouldWarnBeforeBuying(life, unlockedProductID: yearly, willAutoRenew: false), "ending subscription")
+        XCTAssertFalse(StoreManager.shouldWarnBeforeBuying(life, unlockedProductID: nil, willAutoRenew: nil))
+        XCTAssertFalse(StoreManager.shouldWarnBeforeBuying(.individualYearly, unlockedProductID: yearly, willAutoRenew: true), "subscriptions aren't warned")
+        XCTAssertTrue(StoreManager.isLifetimeWithRenewingSubscription(active: [yearly, life.productID], renewing: [yearly]))
+        XCTAssertFalse(StoreManager.isLifetimeWithRenewingSubscription(active: [yearly, life.productID], renewing: []))
     }
 
     func testLaunchNoticeAppearsOnce() {
         XCTAssertTrue(StoreManager.shouldShowLifetimeNotice(renewing: true, alreadyShown: false))
         XCTAssertFalse(StoreManager.shouldShowLifetimeNotice(renewing: true, alreadyShown: true))
         XCTAssertFalse(StoreManager.shouldShowLifetimeNotice(renewing: false, alreadyShown: false))
+    }
+
+    /// The paywall and ContentView share one "shown" flag; walk the purchase through both and count presentations.
+    func testPaywallCancelPageAndLaunchNoticeNeverBothPresent() {
+        func notices(previous: Bool, succeeded: Bool, renewingAfter: Bool) -> (duringPurchase: Bool, afterwards: Bool) {
+            // While the purchase runs the paywall holds the flag true: entitlements refreshing mid-purchase can't raise the notice.
+            let during = StoreManager.shouldShowLifetimeNotice(renewing: renewingAfter, alreadyShown: true)
+            let flag = StoreManager.launchNoticeFlagAfterPaywall(previous: previous, succeeded: succeeded, renewingAfter: renewingAfter)
+            return (during, StoreManager.shouldShowLifetimeNotice(renewing: renewingAfter, alreadyShown: flag))
+        }
+        // Subscriber buys Lifetime, subscription still renews: the paywall opens the cancel page; no notice now or at the next launch.
+        let bought = notices(previous: false, succeeded: true, renewingAfter: true)
+        XCTAssertFalse(bought.duringPurchase)
+        XCTAssertFalse(bought.afterwards)
+        // Purchase cancelled or failed while a Lifetime + renewing state exists: the notice is not lost.
+        let failed = notices(previous: false, succeeded: false, renewingAfter: true)
+        XCTAssertFalse(failed.duringPurchase)
+        XCTAssertTrue(failed.afterwards)
+        // Restore finds Lifetime with no renewing subscription: nothing to show, and the earlier flag is untouched.
+        XCTAssertFalse(notices(previous: false, succeeded: true, renewingAfter: false).afterwards)
+        XCTAssertTrue(StoreManager.launchNoticeFlagAfterPaywall(previous: true, succeeded: false, renewingAfter: true), "a notice already shown stays shown")
     }
 
     func testLifetimeOwnerIsNeverOfferedSubscriptions() {

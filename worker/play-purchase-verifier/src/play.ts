@@ -128,3 +128,23 @@ export async function subscriptionPurchase(token: string, packageName: string, p
     await google(token, `${app}/subscriptions/${encodeURIComponent(productId)}/tokens/${encodeURIComponent(purchaseToken)}:acknowledge`, fetcher, { method: "POST", body: "{}" });
   return status;
 }
+
+export type SubscriptionCancel = "canceled" | "none" | "failed";
+
+/**
+ * Stops a subscription from renewing after a Lifetime purchase. This is Play's "cancel", not "revoke": the buyer keeps
+ * access until the end of the period already paid for. Never throws: a failure is reported so the app can fall back to
+ * sending the person to Play's subscription page.
+ */
+export async function cancelRenewingSubscription(token: string, packageName: string, productId: string, purchaseToken: string, fetcher: typeof fetch = fetch): Promise<SubscriptionCancel> {
+  try {
+    const url = `https://androidpublisher.googleapis.com/androidpublisher/v3/applications/${encodeURIComponent(packageName)}/purchases/subscriptionsv2/tokens/${encodeURIComponent(purchaseToken)}`;
+    const { body } = await google<SubscriptionPurchaseV2>(token, url, fetcher);
+    // Only this app's own subscription that is still set to renew; anything else is left alone.
+    if (!body || body.subscriptionState !== "SUBSCRIPTION_STATE_ACTIVE" || !body.lineItems?.some((line) => line.productId === productId)) return "none";
+    await google(token, `${url}:cancel`, fetcher, { method: "POST", body: JSON.stringify({ cancellationContext: { cancellationType: "USER_REQUESTED_STOP_RENEWALS" } }) });
+    return "canceled";
+  } catch {
+    return "failed";
+  }
+}

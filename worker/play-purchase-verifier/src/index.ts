@@ -1,6 +1,6 @@
 // Whereday Play purchase verifier: turns a Google Play purchase into a short, device-bound signed lease.
 
-import { accessToken, decodeIntegrityToken, integrityProblem, lifetimeStatus, subscriptionPurchase, type PurchaseStatus, type ServiceAccount } from "./play";
+import { accessToken, cancelRenewingSubscription, decodeIntegrityToken, integrityProblem, lifetimeStatus, subscriptionPurchase, type PurchaseStatus, type ServiceAccount } from "./play";
 import { base64UrlEncode, importPrivateKey, leaseClaims, ProtocolError, requestHash, sha256Hex, signLease, verificationMessage, verifyDeviceSignature } from "./protocol";
 
 export interface Env {
@@ -109,7 +109,12 @@ async function verify(body: Record<string, unknown>, env: Env, deps: Dependencie
 
   const claims = leaseClaims({ packageName, deviceKeyHash: publicKeyHash, productId, purchaseTokenHash, now, accessEnds: status.accessEnds, id: crypto.randomUUID() });
   if (!claims) return json(200, { status: "revoked" });
-  return json(200, { status: "active", lease: await signLease(claims, await importPrivateKey(env.LEASE_PRIVATE_KEY, "sign")) });
+  const lease = await signLease(claims, await importPrivateKey(env.LEASE_PRIVATE_KEY, "sign"));
+  // Lifetime bought while a subscription renews: stop the renewals (cancel, not revoke). The app falls back to its own prompt unless this says "canceled".
+  const subscriptionToken = body.subscriptionPurchaseToken;
+  if (productId === env.LIFETIME_PRODUCT_ID && typeof subscriptionToken === "string" && subscriptionToken.length > 0 && subscriptionToken.length <= 4096)
+    return json(200, { status: "active", lease, subscriptionCancel: await cancelRenewingSubscription(google, packageName, env.SUBSCRIPTION_PRODUCT_ID, subscriptionToken, deps.fetcher) });
+  return json(200, { status: "active", lease });
 }
 
 export async function handle(request: Request, env: Env, deps: Dependencies = { fetcher: fetch, now: Date.now }): Promise<Response> {

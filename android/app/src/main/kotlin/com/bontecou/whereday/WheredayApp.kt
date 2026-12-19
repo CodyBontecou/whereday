@@ -59,7 +59,7 @@ internal fun WheredayApp(graph: AppGraph, journal: JournalViewModel, onRecord: (
     val presentations=remember {VisitLinkPresentations()}
     // While What's new is up, the app behind it is hidden from TalkBack and UI automation, as behind a dialog.
     val sheetShown=WhatsNewPresenter.current.value!=null && !clear.blocked
-    CompositionLocalProvider(LocalVisitLinkPresentations provides presentations) { WheredayTheme(dark) { Box(Modifier.fillMaxSize()) {
+    CompositionLocalProvider(LocalVisitLinkPresentations provides presentations,LocalManageSubscriptionUri provides remember(graph) {graph.purchases.manageUri()}) { WheredayTheme(dark) { Box(Modifier.fillMaxSize()) {
       Box(Modifier.fillMaxSize().then(if(sheetShown) Modifier.clearAndSetSemantics {} else Modifier)) {
         if(clear.blocked) JournalWorkspaceFrame(false,primary={JournalClearBarrier(clear,graph.journalClear::clear)},companion={})
         JournalReadyState(clear) {

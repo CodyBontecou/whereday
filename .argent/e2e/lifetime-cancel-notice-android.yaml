@@ -1,0 +1,44 @@
+# Android: a Lifetime owner whose Play subscription still renews gets a one-time notice with "Manage in Google Play" and
+# "Not now"; after dismissing it and restarting it does not come back; a simulated verified Lifetime purchase opens Play's
+# subscription page directly (#387). Real Play billing can't run here, so this drives the mapQa-only
+# LifetimeCancelDemoActivity: the real LifetimeCancelNoticeHost fed the synthetic `lifetime-renewing` billing state, with
+# a button that emits the request a verified purchase would. "Play opened" counts the openPlay calls instead of leaving the app.
+# Prerequisites: the disposable QA package com.bontecou.whereday.mapqa (never com.bontecou.whereday) freshly installed from this
+# branch (`./gradlew :app:assembleMapQa`, `adb install -r`: an older install lacks the demo activities) on an English pool emulator.
+# Side effects (QA package only): the lifetime_cancel_notice "shown" preference. No journal, Play or billing writes.
+# No coordinate exceptions.
+version: 1
+requires:
+  platform: android
+steps:
+  - echo: Make sure the notice is unseen (the first start may already show it; either way "forget" resets the flag).
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+      activity: com.bontecou.whereday.LifetimeCancelDemoActivity
+  - await: { visible: { id: demo-title }, timeout: 15000 }
+  - tap: { id: demo-forget-notice }
+  - echo: Start again (notice unseen); expect the notice with its manage and dismiss buttons.
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+      activity: com.bontecou.whereday.LifetimeCancelDemoActivity
+  - await: { visible: { id: lifetime-cancel-notice }, timeout: 15000 }
+  - assert: { visible: { id: lifetime-cancel-notice-manage } }
+  - assert: { visible: { id: lifetime-cancel-notice-dismiss } }
+  - echo: Dismiss with Not now; expect the notice gone and Play not opened.
+  - tap: { id: lifetime-cancel-notice-dismiss }
+  - await: { hidden: { id: lifetime-cancel-notice } }
+  - assert: { text: { in: { id: demo-play-opened }, equals: "Play opened: 0" } }
+  - echo: Restart; the notice must not come back (one-time).
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+      activity: com.bontecou.whereday.LifetimeCancelDemoActivity
+  - await: { visible: { id: demo-title }, timeout: 15000 }
+  - await: { idle: true }
+  - assert: { hidden: { id: lifetime-cancel-notice } }
+  - echo: A verified Lifetime purchase opens Play's page straight away, without the notice.
+  - tap: { id: demo-simulate-purchase }
+  - await: { text: { in: { id: demo-play-opened }, equals: "Play opened: 1" } }
+  - assert: { hidden: { id: lifetime-cancel-notice } }

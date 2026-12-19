@@ -1,6 +1,7 @@
 package com.bontecou.whereday.billing
 
 import org.junit.Assert.*
+import kotlinx.coroutines.*
 import org.junit.Test
 
 class PlanRetentionTest {
@@ -115,6 +116,42 @@ class PlanRetentionTest {
         assertFalse("a subscriber is managed on the Subscription page",LifetimeCancelPrompt.needed(active(sub,alsoRenewing=true),sub))
         assertFalse(LifetimeCancelPrompt.needed(BillingState(AccessState.free),sub))
         assertFalse(LifetimeCancelPrompt.needed(active(lifetime,alsoRenewing=true).copy(renewalKnown=false),sub))
+    }
+
+    private fun product(id:String,plan:StorePlan)=StoreProduct(id,plan,"$1")
+
+    @Test fun subscriberBuyingLifetimeIsWarnedFirst() {
+        val subscriber=active(sub,renewing=true).copy(products=listOf(product(sub,StorePlan.yearly),product(lifetime,StorePlan.lifetime)))
+        assertTrue(LifetimeCancelPrompt.warnBeforeLifetime(subscriber))
+        assertFalse("an ending subscription needs no cancelling",LifetimeCancelPrompt.warnBeforeLifetime(active(sub,renewing=false)))
+        assertFalse(LifetimeCancelPrompt.warnBeforeLifetime(BillingState(AccessState.free)))
+    }
+
+    @Test fun lifetimeOwnerIsOfferedNoSubscription() {
+        val products=listOf(product(sub,StorePlan.yearly),product(sub,StorePlan.weekly),product(lifetime,StorePlan.lifetime))
+        val owner=active(lifetime,alsoRenewing=true).copy(products=products)
+        assertTrue(LifetimeCancelPrompt.ownsLifetime(owner))
+        assertEquals(listOf(StorePlan.lifetime),LifetimeCancelPrompt.offerable(owner).map {it.plan})
+        assertFalse("a Lifetime owner is not warned before buying",LifetimeCancelPrompt.warnBeforeLifetime(owner))
+        val subscriber=active(sub,renewing=true).copy(products=products)
+        assertEquals(3,LifetimeCancelPrompt.offerable(subscriber).size)
+    }
+
+    @Test fun verifiedLifetimeAcquisitionWithARenewingSubscriptionEmitsOneCancelRequest() {
+        fun emitted(state:BillingState):Int {
+            val requests=LifetimeCancelRequests({state},sub)
+            var count=0
+            runBlocking {
+                val collector=launch(start=CoroutineStart.UNDISPATCHED) {requests.requests.collect {count++}}
+                requests.afterVerifiedAcquisition()
+                yield()
+                collector.cancel()
+            }
+            return count
+        }
+        assertEquals(1,emitted(active(lifetime,renewing=false,alsoRenewing=true)))
+        assertEquals("no renewing subscription",0,emitted(active(lifetime)))
+        assertEquals("a subscriber buying a subscription",0,emitted(active(sub,alsoRenewing=true)))
     }
 
     @Test fun anActiveSubscriberMayBuyOnlyLifetimeTrialOrPaid() {
