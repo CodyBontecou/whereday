@@ -563,6 +563,18 @@ PAGES.append({
 })
 
 PAGES.append({
+    "path": "/blog/how-long-can-us-citizen-stay-in-australia/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "US citizen stay in Australia",
+    "type": "BlogPosting",
+    "title": "How Long Can a US Citizen Stay in Australia? 3 Months per Entry — Whereday",
+    "headline": "How long can a US citizen stay in Australia? (3 months per entry, ETA, 12 months)",
+    "description": "Up to 3 months each time you enter on an ETA valid for 12 months. How the clock restarts, repeat visits, staying longer and how to keep count.",
+    "lede": "Up to 3 months per entry on an ETA valid for 12 months; how repeat visits work, how to stay longer, why tax residency is a separate clock and how to keep your own record.",
+    "published": "2026-12-19", "modified": "2026-12-19",
+    "image": "/screenshots/map-home.png", "image_alt": "Whereday map screen with invented sample data",
+    "source": "how-long-can-us-citizen-stay-in-australia.html",
+})
+
+PAGES.append({
     "path": "/blog/irish-citizenship-reckonable-residence/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Irish citizenship days",
     "type": "BlogPosting",
     "title": "Irish Citizenship: Count 1,826 Days and the 70-Day Rule — Whereday",
@@ -1019,6 +1031,7 @@ RELATED = {
      ('/tools/canadian-citizenship-calculator/', 'Check your dates with our calculator', 'Count 1,095 days and find the earliest date you could sign.'),
      ('/tools/pr-residency-obligation-calculator/', 'Keeping PR status? Count your 730 days', 'Check days in Canada and how long you can still be away.')],
  '/blog/australian-citizenship-residence-requirement/': [
+     ('/blog/how-long-can-us-citizen-stay-in-australia/', 'Visiting Australia first?', 'Up to 3 months per entry on an ETA.'),
      ('/tools/australian-citizenship-calculator/', 'Check your dates with the calculator', 'Three checks, the earliest lodgement day and both travel-day conventions.'),
      ('/blog/canadian-citizenship-physical-presence/', 'Applying in Canada instead?', 'Count 1,095 days and list your absences.'),
      ('/blog/irish-citizenship-reckonable-residence/', 'Applying in Ireland instead?', 'Count 1,826 days and the 70-day limit.'),
@@ -1040,6 +1053,7 @@ RELATED = {
      ('/blog/183-day-rule/', 'Which 183-day rule do you mean?', 'Why 183 days is a tax concept, not an immigration one.'),
      ('/blog/how-long-can-us-citizen-stay-in-philippines/', 'Heading to the Philippines?', 'Thirty days, extensions at BI and the ECC after six months.')],
  '/blog/how-long-can-us-citizen-stay-in-philippines/': [
+     ('/blog/how-long-can-us-citizen-stay-in-australia/', 'Heading to Australia?', 'Up to 3 months per entry on an ETA.'),
      ('/blog/how-long-can-us-citizen-stay-in-mexico/', 'Heading to Mexico instead?', 'Up to 180 days per entry, the officer’s date and the FMM.'),
      ('/blog/how-long-can-us-citizen-stay-in-canada/', 'Heading to Canada instead?', 'Six months per entry, Entry/Exit records and the 183-day tax test.'),
      ('/blog/how-long-can-us-citizen-stay-in-uk/', 'Heading to the UK instead?', 'Six months per visit, the ETA and repeat visits.'),
@@ -1052,6 +1066,7 @@ RELATED = {
      ('/blog/how-long-can-us-citizen-stay-in-thailand/', 'Heading to Thailand?', '30 days since Sept 2026, one 30-day extension.'),
      ('/blog/how-long-can-us-citizen-stay-in-vietnam/', 'Heading to Vietnam?', 'Up to 90 days per e-visa entry; Phu Quoc 30 days.')],
   '/blog/how-long-can-us-citizen-stay-in-thailand/': [
+     ('/blog/how-long-can-us-citizen-stay-in-australia/', 'Heading to Australia?', 'Up to 3 months per entry on an ETA.'),
      ('/tools/country-days-calculator/', 'Count your days', 'Check rolling windows and calendar-year totals.'),
      ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.'),
      ('/blog/183-day-rule/', 'Which 183-day rule do you mean?', 'Why 183 days is a tax concept, not an immigration one.'),
@@ -1061,12 +1076,14 @@ RELATED = {
      ('/blog/how-long-can-us-citizen-stay-in-india/', 'Heading to India?', '180 days a calendar year on tourist visas.'),
      ('/blog/how-long-can-us-citizen-stay-in-vietnam/', 'Heading to Vietnam?', 'Up to 90 days per e-visa entry; Phu Quoc 30 days.')],
   '/blog/how-long-can-us-citizen-stay-in-japan/': [
+     ('/blog/how-long-can-us-citizen-stay-in-australia/', 'Heading to Australia?', 'Up to 3 months per entry on an ETA.'),
      ('/tools/country-days-calculator/', 'Count your days', 'Check rolling windows and calendar-year totals.'),
      ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.'),
      ('/compare/days-in-country-tracker-apps/', 'Compare days-in-country tracker apps', 'Side by side.'),
      ('/blog/how-long-can-us-citizen-stay-in-thailand/', 'Heading to Thailand?', '30 days since Sept 2026, one 30-day extension.'),
      ('/blog/how-long-can-us-citizen-stay-in-india/', 'Heading to India?', '180 days a calendar year on tourist visas.')],
   '/blog/how-long-can-us-citizen-stay-in-india/': [
+     ('/blog/how-long-can-us-citizen-stay-in-australia/', 'Heading to Australia?', 'Up to 3 months per entry on an ETA.'),
      ('/tools/country-days-calculator/', 'Count your days', 'Check rolling windows and calendar-year totals.'),
      ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.'),
      ('/blog/183-day-rule/', 'Which 183-day rule do you mean?', 'Why 183 days is a tax concept, not an immigration one.'),
@@ -1074,6 +1091,15 @@ RELATED = {
      ('/blog/how-long-can-us-citizen-stay-in-thailand/', 'Heading to Thailand?', '30 days since Sept 2026, one 30-day extension.'),
      ('/blog/how-long-can-us-citizen-stay-in-japan/', 'Heading to Japan?', 'Up to 90 days per visa-free entry.'),
      ('/blog/how-long-can-us-citizen-stay-in-vietnam/', 'Heading to Vietnam?', 'Up to 90 days per e-visa entry; Phu Quoc 30 days.')],
+  '/blog/how-long-can-us-citizen-stay-in-australia/': [
+     ('/blog/australian-citizenship-residence-requirement/', 'Applying for Australian citizenship?', 'The three counts, the 90-day wording and an invented example.'),
+     ('/tools/australian-citizenship-calculator/', 'Check your dates with the calculator', 'Three checks, the earliest lodgement day and both travel-day conventions.'),
+     ('/tools/country-days-calculator/', 'Count your days', 'Check rolling windows and calendar-year totals.'),
+     ('/blog/183-day-rule/', 'Which 183-day rule do you mean?', 'Why 183 days is a tax concept, not an immigration one.'),
+     ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.'),
+     ('/compare/days-in-country-tracker-apps/', 'Compare days-in-country tracker apps', 'Side by side.'),
+     ('/blog/how-long-can-us-citizen-stay-in-japan/', 'Heading to Japan?', 'Up to 90 days per visa-free entry.'),
+     ('/blog/how-long-can-us-citizen-stay-in-thailand/', 'Heading to Thailand?', '30 days since Sept 2026, one 30-day extension.')],
   '/blog/how-long-can-us-citizen-stay-in-ireland/': [
      ('/blog/how-long-can-us-citizen-stay-in-europe/', 'Heading to Europe too?', 'Ninety days in 180 across Schengen; Ireland is outside it.'),
      ('/blog/how-long-can-us-citizen-stay-in-uk/', 'Heading to the UK too?', 'Six months per visit, the ETA and repeat visits.'),
@@ -1081,6 +1107,7 @@ RELATED = {
      ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.'),
      ('/blog/183-day-rule/', 'Which 183-day rule do you mean?', 'Why 183 days is a tax concept, not an immigration one.')],
  '/blog/how-long-can-us-citizen-stay-in-vietnam/': [
+     ('/blog/how-long-can-us-citizen-stay-in-australia/', 'Heading to Australia?', 'Up to 3 months per entry on an ETA.'),
      ('/tools/country-days-calculator/', 'Count your days', 'Check rolling windows and calendar-year totals.'),
      ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.'),
      ('/blog/183-day-rule/', 'Which 183-day rule do you mean?', 'Why 183 days is a tax concept, not an immigration one.'),

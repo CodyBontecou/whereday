@@ -301,6 +301,14 @@ Up to 6 months per visit, what the ETA changes, why repeat visits matter, and wh
 
 Guide
 
+### [How long can a US citizen stay in Australia?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-australia/)
+
+Up to 3 months each time you enter on an ETA valid for 12 months. How the clock restarts, what Home Affairs says about repeat visits, and how to stay longer.
+
+[Read the guide](https://whereday.com/blog/how-long-can-us-citizen-stay-in-australia/)
+
+Guide
+
 ### [How long can a US citizen stay in Ireland?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-ireland/)
 
 Up to 90 days, set by the officer’s stamp. Why Ireland is not Schengen, why the UK is a separate clock, and what extensions cover.
