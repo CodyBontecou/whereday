@@ -69,12 +69,12 @@ PAGES = [
         "section_path": "/blog/",
         "breadcrumb": "View location history",
         "type": "BlogPosting",
-        "title": "iPhone Location History: See Where You’ve Been — Whereday",
-        "headline": "iPhone location history: how to see where you’ve been",
-        "description": "See iPhone location history: open Maps → Places → Visited Places on iOS 26, or Google Timeline. Learn what each source shows and how to download it.",
+        "title": "How to Check Location History on iPhone (iOS 26) — Whereday",
+        "headline": "How to check your location history on iPhone: every place to look",
+        "description": "Maps → Places → Visited Places shows your iPhone location history on iOS 26. Also Significant Locations, Google Timeline, Photos and Find My.",
         "published": "2026-10-26",
-        "modified": "2026-11-24",
-        "lede": "Find the app and date that hold your saved visits, distinguish iPhone location settings from recorded history, and check existing copies before changing your setup.",
+        "modified": "2026-12-20",
+        "lede": "Yes, if Visited Places or Significant Locations & Routes was on, and only from then. Every place iPhone history can live, with steps for each.",
         "source": "view-location-history-iphone.html",
     },
     {
@@ -367,6 +367,19 @@ PAGES.append({
 })
 
 PAGES.append({
+    "path": "/blog/google-maps-visited-places/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Google Maps visited places",
+    "type": "BlogPosting",
+    "title": "Google Maps Visited Places: See Everywhere You’ve Been — Whereday",
+    "headline": "Google Maps visited places: see everywhere you’ve been",
+    "description": "Open Google Maps, tap your profile picture, Your Timeline, then Places. See one place's visits and why your list may be empty. Not on a computer.",
+    "lede": "How to see the places you’ve been in Google Maps on Android and iPhone, every visit to one place, why the list is empty, and what a computer can’t do.",
+    "published": "2026-12-20", "modified": "2026-12-20",
+    "source": "google-maps-visited-places.html",
+    "image": "/screenshots/map-home.png",
+    "image_alt": "Whereday map of a day’s route; the data is invented",
+})
+
+PAGES.append({
     "path": "/blog/android-location-history/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Google Maps Timeline on Android",
     "type": "BlogPosting",
     "title": "Google Maps Timeline on Android: Open, Fix, Export — Whereday",
@@ -474,6 +487,19 @@ PAGES.append({
 })
 
 PAGES.append({
+    "path": "/blog/how-long-can-us-citizen-stay-in-costa-rica/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "US citizen stay in Costa Rica",
+    "type": "BlogPosting",
+    "title": "How Long Can a US Citizen Stay in Costa Rica? — Whereday",
+    "headline": "How long can a US citizen stay in Costa Rica? (up to 180 days, the officer’s stamp)",
+    "description": "No visa for tourism and up to 180 days per entry, but the officer sets the number and stamps it. Onward ticket, extensions, re-entry and counting your days.",
+    "lede": "Up to 180 days is a maximum, not a default: what the officer looks at, who can extend, what the rules do not say about leaving and returning, and an invented count.",
+    "published": "2026-12-20", "modified": "2026-12-20",
+    "source": "how-long-can-us-citizen-stay-in-costa-rica.html",
+    "image": "/screenshots/map-home.png",
+    "image_alt": "Whereday’s map home with a route coloured by place, using invented data",
+})
+
+PAGES.append({
     "path": "/blog/how-long-can-us-citizen-stay-in-uk/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "US citizen stay in the UK",
     "type": "BlogPosting",
     "title": "How Long Can a US Citizen Stay in the UK? — Whereday",
@@ -560,6 +586,18 @@ PAGES.append({
     "published": "2026-12-19", "modified": "2026-12-19",
     "image": "/screenshots/map-home.png", "image_alt": "Whereday map screen with invented sample data",
     "source": "how-long-can-us-citizen-stay-in-ireland.html",
+})
+
+PAGES.append({
+    "path": "/blog/how-long-can-us-citizen-stay-in-australia/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "US citizen stay in Australia",
+    "type": "BlogPosting",
+    "title": "How Long Can a US Citizen Stay in Australia? 3 Months per Entry — Whereday",
+    "headline": "How long can a US citizen stay in Australia? (3 months per entry, ETA, 12 months)",
+    "description": "Up to 3 months each time you enter on an ETA valid for 12 months. How the clock restarts, repeat visits, staying longer and how to keep count.",
+    "lede": "Up to 3 months per entry on an ETA valid for 12 months; how repeat visits work, how to stay longer, why tax residency is a separate clock and how to keep your own record.",
+    "published": "2026-12-19", "modified": "2026-12-19",
+    "image": "/screenshots/map-home.png", "image_alt": "Whereday map screen with invented sample data",
+    "source": "how-long-can-us-citizen-stay-in-australia.html",
 })
 
 PAGES.append({
@@ -803,6 +841,7 @@ PAGES.append({
 
 RELATED = {
  '/blog/apple-maps-history/': [
+     ('/blog/google-maps-visited-places/', 'Meant Google Maps instead?', 'See visited places in Google Maps Timeline.'),
      ('/compare/location-history-apps-iphone/', 'Which apps record places automatically?', 'Compare Apple, Google and third-party loggers on export and privacy.')],
  '/tools/geojson-viewer/': [
      ('/tools/gpx-viewer/', 'Check the GPX you saved',
@@ -871,11 +910,13 @@ RELATED = {
       'See what each format keeps, with the same invented trip.'),
      ('/blog/gpx-to-google-maps/', 'Put it on Google Maps or Earth', 'Import the GPX into My Maps on a computer, then view it on iPhone.')],
  '/blog/google-maps-timeline/': [
+     ('/blog/google-maps-visited-places/', 'See every place you’ve been', 'Places tab, one place’s visits, and why the list is empty.'),
      ('/blog/google-maps-timeline-iphone/', 'Timeline on iPhone', 'Find, back up and export it on iPhone.'),
      ('/blog/android-location-history/', 'Timeline on Android', 'Open it, fix gaps and export it.'),
      ('/blog/import-google-timeline-iphone/', 'Import a Google Timeline export', 'Preview visits and points before saving anything.'),
      ('/compare/google-maps-timeline/', 'Compare Whereday and Google Timeline', 'Recording, storage, backup and export side by side.')],
  '/blog/android-location-history/': [
+     ('/blog/google-maps-visited-places/', 'See every place you’ve been', 'Places tab, one place’s visits, and why the list is empty.'),
      ('/blog/google-maps-timeline/', 'Is Timeline still available?', 'Where to find it on each device, and why it may be empty.'),
      ('/blog/google-maps-timeline-iphone/', 'On iPhone instead?', 'Find Timeline, back it up and export it on iPhone.'),
      ('/blog/import-google-timeline-iphone/', 'Import a Google Timeline export', 'Preview visits and points before saving anything.'),
@@ -1019,6 +1060,7 @@ RELATED = {
      ('/tools/canadian-citizenship-calculator/', 'Check your dates with our calculator', 'Count 1,095 days and find the earliest date you could sign.'),
      ('/tools/pr-residency-obligation-calculator/', 'Keeping PR status? Count your 730 days', 'Check days in Canada and how long you can still be away.')],
  '/blog/australian-citizenship-residence-requirement/': [
+     ('/blog/how-long-can-us-citizen-stay-in-australia/', 'Visiting Australia first?', 'Up to 3 months per entry on an ETA.'),
      ('/tools/australian-citizenship-calculator/', 'Check your dates with the calculator', 'Three checks, the earliest lodgement day and both travel-day conventions.'),
      ('/blog/canadian-citizenship-physical-presence/', 'Applying in Canada instead?', 'Count 1,095 days and list your absences.'),
      ('/blog/irish-citizenship-reckonable-residence/', 'Applying in Ireland instead?', 'Count 1,826 days and the 70-day limit.'),
@@ -1040,6 +1082,7 @@ RELATED = {
      ('/blog/183-day-rule/', 'Which 183-day rule do you mean?', 'Why 183 days is a tax concept, not an immigration one.'),
      ('/blog/how-long-can-us-citizen-stay-in-philippines/', 'Heading to the Philippines?', 'Thirty days, extensions at BI and the ECC after six months.')],
  '/blog/how-long-can-us-citizen-stay-in-philippines/': [
+     ('/blog/how-long-can-us-citizen-stay-in-australia/', 'Heading to Australia?', 'Up to 3 months per entry on an ETA.'),
      ('/blog/how-long-can-us-citizen-stay-in-mexico/', 'Heading to Mexico instead?', 'Up to 180 days per entry, the officer’s date and the FMM.'),
      ('/blog/how-long-can-us-citizen-stay-in-canada/', 'Heading to Canada instead?', 'Six months per entry, Entry/Exit records and the 183-day tax test.'),
      ('/blog/how-long-can-us-citizen-stay-in-uk/', 'Heading to the UK instead?', 'Six months per visit, the ETA and repeat visits.'),
@@ -1052,6 +1095,7 @@ RELATED = {
      ('/blog/how-long-can-us-citizen-stay-in-thailand/', 'Heading to Thailand?', '30 days since Sept 2026, one 30-day extension.'),
      ('/blog/how-long-can-us-citizen-stay-in-vietnam/', 'Heading to Vietnam?', 'Up to 90 days per e-visa entry; Phu Quoc 30 days.')],
   '/blog/how-long-can-us-citizen-stay-in-thailand/': [
+     ('/blog/how-long-can-us-citizen-stay-in-australia/', 'Heading to Australia?', 'Up to 3 months per entry on an ETA.'),
      ('/tools/country-days-calculator/', 'Count your days', 'Check rolling windows and calendar-year totals.'),
      ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.'),
      ('/blog/183-day-rule/', 'Which 183-day rule do you mean?', 'Why 183 days is a tax concept, not an immigration one.'),
@@ -1061,12 +1105,14 @@ RELATED = {
      ('/blog/how-long-can-us-citizen-stay-in-india/', 'Heading to India?', '180 days a calendar year on tourist visas.'),
      ('/blog/how-long-can-us-citizen-stay-in-vietnam/', 'Heading to Vietnam?', 'Up to 90 days per e-visa entry; Phu Quoc 30 days.')],
   '/blog/how-long-can-us-citizen-stay-in-japan/': [
+     ('/blog/how-long-can-us-citizen-stay-in-australia/', 'Heading to Australia?', 'Up to 3 months per entry on an ETA.'),
      ('/tools/country-days-calculator/', 'Count your days', 'Check rolling windows and calendar-year totals.'),
      ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.'),
      ('/compare/days-in-country-tracker-apps/', 'Compare days-in-country tracker apps', 'Side by side.'),
      ('/blog/how-long-can-us-citizen-stay-in-thailand/', 'Heading to Thailand?', '30 days since Sept 2026, one 30-day extension.'),
      ('/blog/how-long-can-us-citizen-stay-in-india/', 'Heading to India?', '180 days a calendar year on tourist visas.')],
   '/blog/how-long-can-us-citizen-stay-in-india/': [
+     ('/blog/how-long-can-us-citizen-stay-in-australia/', 'Heading to Australia?', 'Up to 3 months per entry on an ETA.'),
      ('/tools/country-days-calculator/', 'Count your days', 'Check rolling windows and calendar-year totals.'),
      ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.'),
      ('/blog/183-day-rule/', 'Which 183-day rule do you mean?', 'Why 183 days is a tax concept, not an immigration one.'),
@@ -1074,6 +1120,15 @@ RELATED = {
      ('/blog/how-long-can-us-citizen-stay-in-thailand/', 'Heading to Thailand?', '30 days since Sept 2026, one 30-day extension.'),
      ('/blog/how-long-can-us-citizen-stay-in-japan/', 'Heading to Japan?', 'Up to 90 days per visa-free entry.'),
      ('/blog/how-long-can-us-citizen-stay-in-vietnam/', 'Heading to Vietnam?', 'Up to 90 days per e-visa entry; Phu Quoc 30 days.')],
+  '/blog/how-long-can-us-citizen-stay-in-australia/': [
+     ('/blog/australian-citizenship-residence-requirement/', 'Applying for Australian citizenship?', 'The three counts, the 90-day wording and an invented example.'),
+     ('/tools/australian-citizenship-calculator/', 'Check your dates with the calculator', 'Three checks, the earliest lodgement day and both travel-day conventions.'),
+     ('/tools/country-days-calculator/', 'Count your days', 'Check rolling windows and calendar-year totals.'),
+     ('/blog/183-day-rule/', 'Which 183-day rule do you mean?', 'Why 183 days is a tax concept, not an immigration one.'),
+     ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.'),
+     ('/compare/days-in-country-tracker-apps/', 'Compare days-in-country tracker apps', 'Side by side.'),
+     ('/blog/how-long-can-us-citizen-stay-in-japan/', 'Heading to Japan?', 'Up to 90 days per visa-free entry.'),
+     ('/blog/how-long-can-us-citizen-stay-in-thailand/', 'Heading to Thailand?', '30 days since Sept 2026, one 30-day extension.')],
   '/blog/how-long-can-us-citizen-stay-in-ireland/': [
      ('/blog/how-long-can-us-citizen-stay-in-europe/', 'Heading to Europe too?', 'Ninety days in 180 across Schengen; Ireland is outside it.'),
      ('/blog/how-long-can-us-citizen-stay-in-uk/', 'Heading to the UK too?', 'Six months per visit, the ETA and repeat visits.'),
@@ -1081,6 +1136,7 @@ RELATED = {
      ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.'),
      ('/blog/183-day-rule/', 'Which 183-day rule do you mean?', 'Why 183 days is a tax concept, not an immigration one.')],
  '/blog/how-long-can-us-citizen-stay-in-vietnam/': [
+     ('/blog/how-long-can-us-citizen-stay-in-australia/', 'Heading to Australia?', 'Up to 3 months per entry on an ETA.'),
      ('/tools/country-days-calculator/', 'Count your days', 'Check rolling windows and calendar-year totals.'),
      ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.'),
      ('/blog/183-day-rule/', 'Which 183-day rule do you mean?', 'Why 183 days is a tax concept, not an immigration one.'),
@@ -1095,7 +1151,16 @@ RELATED = {
      ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.'),
      ('/blog/183-day-rule/', 'Which 183-day rule do you mean?', 'Why 183 days is a tax concept, not an immigration one.'),
      ('/blog/how-long-can-us-citizen-stay-in-philippines/', 'Heading to the Philippines?', 'Thirty days, extensions at BI and the ECC after six months.')],
+  '/blog/how-long-can-us-citizen-stay-in-costa-rica/': [
+     ('/blog/how-long-can-us-citizen-stay-in-mexico/', 'Sister guide: Mexico', 'Up to 180 days per entry, the officer’s date and the FMM.'),
+     ('/blog/how-long-can-us-citizen-stay-in-canada/', 'Heading to Canada instead?', 'Six months per entry, Entry/Exit records and the 183-day tax test.'),
+     ('/tools/country-days-calculator/', 'Count your days', 'Check rolling windows and calendar-year totals.'),
+     ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.'),
+     ('/blog/183-day-rule/', 'Which 183-day rule do you mean?', 'Why 183 days is a tax concept, not an immigration one.'),
+     ('/blog/find-your-travel-history/', 'Find the dates for your trips', 'Check past entries and exits against official and personal records.'),
+     ('/compare/days-in-country-tracker-apps/', 'Compare days-in-country tracker apps', 'Side by side.')],
   '/blog/how-long-can-us-citizen-stay-in-mexico/': [
+     ('/blog/how-long-can-us-citizen-stay-in-costa-rica/', 'Heading to Costa Rica instead?', 'Up to 180 days per entry, set by the officer’s stamp.'),
      ('/blog/how-long-can-us-citizen-stay-in-canada/', 'Sister guide: US citizens in Canada', 'Six months per entry, Entry/Exit records and the 183-day tax test.'),
      ('/tools/country-days-calculator/', 'Count your days', 'Check rolling windows and calendar-year totals.'),
      ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.'),
@@ -1105,6 +1170,7 @@ RELATED = {
      ('/blog/how-long-can-us-citizen-stay-in-uk/', 'Heading to the UK instead?', 'Six months per visit, the ETA and repeat visits.'),
      ('/blog/how-long-can-us-citizen-stay-in-philippines/', 'Heading to the Philippines?', 'Thirty days, extensions at BI and the ECC after six months.')],
   '/blog/how-long-can-us-citizen-stay-in-canada/': [
+     ('/blog/how-long-can-us-citizen-stay-in-costa-rica/', 'Heading to Costa Rica instead?', 'Up to 180 days per entry, set by the officer’s stamp.'),
      ('/blog/canadian-snowbird-days-in-us/', 'The mirror case', 'Canadians counting US days: admission, registration, tax and health coverage.'),
      ('/blog/183-day-rule/', 'Which 183-day rule do you mean?', 'The US, UK and treaty tests compared.'),
      ('/tools/country-days-calculator/', 'Count days from a CSV', 'Check rolling windows and calendar-year totals.'),
@@ -1474,7 +1540,7 @@ def render(page):
     {'</article>' if is_article else ''}
     {related_navigation(path)}
   </main>
-  <footer class="site-footer"><a class="brand" href="/">Whereday · isolated.tech</a><div class="footer-links"><a href="/blog/">Guides</a><a href="/compare/">Compare</a><a href="/docs/">Docs</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><!--email_off--><a href="mailto:cody.bontecou@gmail.com">Support</a><!--/email_off--></div></footer>
+  <footer class="site-footer"><a class="brand" href="/">Whereday · isolated.tech</a><div class="footer-links"><a href="/blog/">Guides</a><a href="/compare/">Compare</a><a href="/docs/">Docs</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><!--email_off--><a href="mailto:cody.bontecou@gmail.com">Support</a><!--/email_off--><a href="{APP}">App Store</a><a href="https://play.google.com/store/apps/details?id=com.bontecou.whereday">Google Play</a></div></footer>
   {analytics}
 </body>
 </html>

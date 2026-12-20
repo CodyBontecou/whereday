@@ -24,6 +24,9 @@
     <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
     <string>Whereday needs always-on location access to automatically record the places you visit throughout the day, even when the app is in the background. This enables visit detection and travel tracking.</string>
 
+    <key>NSMotionUsageDescription</key>
+    <string>Whereday uses Motion &amp; Fitness activity only if you turn on Smart Start, to tell when you start driving, walking, running or cycling so it can begin recording your route.</string>
+
     <key>NSLocationWhenInUseUsageDescription</key>
     <string>Whereday needs location access to show your current location and record visits when the app is open.</string>
 
