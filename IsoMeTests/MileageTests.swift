@@ -66,6 +66,35 @@ final class MileageTests: XCTestCase {
         XCTAssertNil(LocationPoint(latitude: 0, longitude: 0, timestamp: t0, horizontalAccuracy: 5).tripID)
     }
 
+    @MainActor
+    func testStoreWrittenBeforeTripAndVehicleOpensWithDataIntact() throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let url = directory.appendingPathComponent("legacy.store")
+        let pointID = UUID()
+        // The app's schema as it was before Trip and Vehicle.
+        let old = Schema([Visit.self, LocationPoint.self, RecordingSession.self, PhotoMoment.self,
+                          SavedPlace.self, WatchVisitCommandReceipt.self, CountryStay.self])
+        try autoreleasepool {
+            let container = try ModelContainer(for: old, configurations: ModelConfiguration(schema: old, url: url))
+            let context = ModelContext(container)
+            context.insert(LocationPoint(id: pointID, latitude: 12.5, longitude: 34.5, timestamp: t0, horizontalAccuracy: 7))
+            try context.save()
+        }
+        let container = try ModelContainer(for: AppModelStore.schema, configurations: ModelConfiguration(schema: AppModelStore.schema, url: url))
+        let context = ModelContext(container)
+        let points = try context.fetch(FetchDescriptor<LocationPoint>())
+        XCTAssertEqual(points.count, 1)
+        XCTAssertEqual(points.first?.id, pointID)
+        XCTAssertEqual(points.first?.latitude, 12.5)
+        XCTAssertNil(points.first?.tripID)
+        XCTAssertTrue(try context.fetch(FetchDescriptor<Trip>()).isEmpty)
+        context.insert(Trip(startedAt: t0))
+        try context.save()
+        XCTAssertEqual(try context.fetch(FetchDescriptor<Trip>()).count, 1)
+    }
+
     // MARK: Distance
 
     private func sample(_ lonOffsetDegrees: Double, _ seconds: TimeInterval, accuracy: Double = 5) -> MileageDistanceCalculator.Sample {

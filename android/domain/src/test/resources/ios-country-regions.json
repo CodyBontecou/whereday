@@ -4073,7 +4073,7 @@
   "provenance": {
     "IsoMe/Models/CountryStay.swift": "37d3ac74ed574206c519813013eb12ea00f218d8e8da8fb5be8870cf2f4d927d",
     "IsoMe/Models/Visit.swift": "5fd5a3aa0af0882ebccc8d64850efd0b2167426b7cbb43529e0526f18e4f86c1",
-    "IsoMe/Models/LocationPoint.swift": "71f362cfe8811c9b57665a446e5bab19e4e587435f3b5233a75347e0d68cdcc8",
+    "IsoMe/Models/LocationPoint.swift": "f6a1a3a6074c33d0a83e812b88bb7a8662b2da9616f385c7e7fe090e0c426d7a",
     "android/scripts/fixtures/CountryRegions.swift": "c859cdbb863dea200bdbf6a6036a115a96ae263f11d264e2ca7b262909241dac",
     "android/scripts/generate_country_regions.py": "250fd55427d11975916a4e95bed1381fbf98902870a9d853aeb0139e4ca10431",
     "IsoMe/Views/CountryDaysView.swift#CountryStayEditor.countries": "600bfa3d82cff5d6a732bb00b3509e9584cd9c73f94f4f6ddb16921458c32ed5",
