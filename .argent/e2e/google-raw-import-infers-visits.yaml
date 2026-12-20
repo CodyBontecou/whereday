@@ -28,6 +28,10 @@ steps:
           - (en)
           - -AppleLocale
           - en_US
+  - echo: On a fresh install iOS may ask for notification permission over the map; the tap at
+      (0.316, 0.593) answers Don't Allow, and lands on empty map when no prompt shows.
+  - await: { idle: true }
+  - tap: { x: 0.316, y: 0.593 }
   - tool: await-ui-element
     args:
       condition: visible
