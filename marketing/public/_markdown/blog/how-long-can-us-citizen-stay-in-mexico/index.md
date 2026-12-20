@@ -61,7 +61,7 @@ No source cited here says it does. Each entry is a new decision by an officer, a
 - The consulate says immigration may refuse entry in some circumstances ([Mexican consulate](https://consulmex.sre.gob.mx/vancouver/index.php/es/country-no-visa)).
 - If your plan depends on repeated exits and returns, ask the Mexican consulate or an immigration lawyer. This guide does not state an annual cap, because the sources do not.
 
-For the same question in Canada, see [how long a US citizen can stay in Canada](https://whereday.com/blog/how-long-can-us-citizen-stay-in-canada/) or [Europe](https://whereday.com/blog/how-long-can-us-citizen-stay-in-europe/).
+For the same question in Canada, see [how long a US citizen can stay in Canada](https://whereday.com/blog/how-long-can-us-citizen-stay-in-canada/) or [Europe](https://whereday.com/blog/how-long-can-us-citizen-stay-in-europe/). Wintering in Central America instead? See [Costa Rica](https://whereday.com/blog/how-long-can-us-citizen-stay-in-costa-rica/), also up to 180 days set by the officer’s stamp.
 
 ## What happens if you overstay?
 
@@ -116,6 +116,10 @@ Whereday records which country you were in each day on your iPhone, and you can 
 [Download free for iPhone](https://apps.apple.com/app/id6761960794)
 
 ## Read next
+
+- [Heading to Costa Rica instead?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-costa-rica/)
+
+Up to 180 days per entry, set by the officer’s stamp.
 
 - [Sister guide: US citizens in Canada](https://whereday.com/blog/how-long-can-us-citizen-stay-in-canada/)
 

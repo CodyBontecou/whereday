@@ -123,6 +123,10 @@ Whereday records which country you were in each day on your iPhone, and you can 
 
 ## Read next
 
+- [Heading to Costa Rica instead?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-costa-rica/)
+
+Up to 180 days per entry, set by the officer’s stamp.
+
 - [The mirror case](https://whereday.com/blog/canadian-snowbird-days-in-us/)
 
 Canadians counting US days: admission, registration, tax and health coverage.
