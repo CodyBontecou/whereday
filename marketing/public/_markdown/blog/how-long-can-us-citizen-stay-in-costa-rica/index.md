@@ -63,11 +63,11 @@ Staying longer means applying for residency or another status, not collecting to
 
 This is an invented example, not a real traveller’s record. Each entry is counted from its own stamp, not from the first arrival.
 
-| Entry | Entered | Stamp says | Left | Days used (entry day counted as day 1)
+| Entry | In | Stamp | Out | Days used
 | 1 | 3 January 2027 | 1 July 2027 | 15 April 2027 | 103
-| 2 | 1 May 2027 | New stamp, read it | still in country | counts from 1 May
+| 2 | 1 May 2027 | new stamp | — | from 1 May
 
-Entry 1: 29 days in January, 28 in February, 31 in March and 15 in April make 103. Leaving on 15 April ended that stay even though the stamp ran to 1 July. The stamp for entry 2 is a new decision, so the 1 July date does not carry over; whatever the second stamp says is the deadline.
+Entry 1: 29 days in January, 28 in February, 31 in March and 15 in April make 103, counting the entry day as day 1. Leaving on 15 April ended that stay even though the stamp ran to 1 July. The stamp for entry 2 is a new decision, so the 1 July date does not carry over; whatever the second stamp says is the deadline.
 
 Whereday’s country-days CSV lists the dates you were in each country, so you can check them against each stamp. Load it into the [country days calculator](https://whereday.com/tools/country-days-calculator/) to count any window.
 
