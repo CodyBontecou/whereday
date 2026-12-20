@@ -57,16 +57,16 @@ for (variant in listOf("debug", "release")) {
         outputs.dir(assets)
         outputs.upToDateWhen { false }
         doLast {
-            exec {
-                commandLine("python3", rootProject.file("scripts/runtime_notices.py"),
-                    reports.get().file("resolved-inputs.json").asFile,
-                    reports.get().dir("collected").asFile)
+            fun run(vararg args: Any) {
+                val code = ProcessBuilder(listOf("python3") + args.map { it.toString() }).inheritIO().start().waitFor()
+                check(code == 0) { "${args.first()} failed with exit code $code" }
             }
-            exec {
-                commandLine("python3", rootProject.file("scripts/package_runtime_notices.py"),
-                    reports.get().file("collected/inventory.json").asFile,
-                    rootProject.file("notices"), assets.get().asFile)
-            }
+            run(rootProject.file("scripts/runtime_notices.py"),
+                reports.get().file("resolved-inputs.json").asFile,
+                reports.get().dir("collected").asFile)
+            run(rootProject.file("scripts/package_runtime_notices.py"),
+                reports.get().file("collected/inventory.json").asFile,
+                rootProject.file("notices"), assets.get().asFile)
         }
     }
 }
