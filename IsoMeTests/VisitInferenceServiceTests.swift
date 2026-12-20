@@ -26,11 +26,17 @@ final class VisitInferenceServiceTests: XCTestCase {
         XCTAssertTrue(VisitInferenceService.infer(from: [point(0), point(3), point(6)]).isEmpty)
     }
 
-    func testAdjacentClustersMerge() {
-        var points = (0...3).map { point(Double($0) * 5) }
-        points += (0...3).map { point(25 + Double($0) * 5, 37.7005) } // ~55 m away, 10 min later
-        XCTAssertEqual(VisitInferenceService.infer(from: points, options: .init(radius: 30, maximumGap: 3600)).count, 2)
-        XCTAssertEqual(VisitInferenceService.infer(from: points).count, 1)
+    func testClustersSplitByLongGapMergeWhenWithinMergeGap() {
+        // Two stays at the same place with a 20 min gap: split by maximumGap (10 min), rejoined by mergeGap (30 min).
+        let points = (0...3).map { point(Double($0) * 5) } + (0...3).map { point(35 + Double($0) * 5) }
+        let options = VisitInferenceService.Options(maximumGap: 10 * 60, mergeGap: 30 * 60)
+        let visits = VisitInferenceService.infer(from: points, options: options)
+        XCTAssertEqual(visits.count, 1)
+        XCTAssertEqual(visits[0].arrivedAt, start)
+        XCTAssertEqual(visits[0].departedAt, start.addingTimeInterval(50 * 60))
+        // Without the merge allowance they stay two visits (each 15 min).
+        let separate = VisitInferenceService.infer(from: points, options: .init(maximumGap: 10 * 60, mergeGap: 5 * 60))
+        XCTAssertEqual(separate.count, 2)
     }
 
     func testTeleportSpikeDoesNotSplitVisit() {

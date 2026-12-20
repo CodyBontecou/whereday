@@ -1,0 +1,77 @@
+# Importing a raw Google Location History file (`locations` with E7 coordinates) shows visits
+# inferred from the stationary points in the review sheet (#59), and turning the visits toggle off
+# imports points only.
+# --debug-import-google-raw (Debug builds only) opens Settings' import review on a synthetic file
+# of 12 points, 5 minutes apart at one San Francisco spot (written to the app's temp directory),
+# so no system file picker is involved. --seed-screenshot-data skips onboarding.
+#
+# Prerequisites: an iOS simulator with a Debug install, portrait, English.
+# Side effects (synthetic data only): --seed-screenshot-data replaces all data with the synthetic
+# screenshot days; the test then imports the 12 synthetic points (no visit).
+version: 1
+requires:
+  platform: ios
+steps:
+  - echo: Launch with synthetic data, open Archive, then Settings; the import review opens by itself.
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --seed-screenshot-data
+          - --debug-import-google-raw
+          - -Notelet.LatestSeenAppVersion
+          - "2.0"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: main-tab-archive
+      timeoutMs: 20000
+  - tap: { x: 0.838, y: 0.922 }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: archive-listening-link
+      timeoutMs: 10000
+  - tap: { x: 0.885, y: 0.117 }
+  - echo: The review shows the raw file with one inferred visit and 12 points.
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: import-review-screen
+      timeoutMs: 20000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Raw location history has no visits. Visits shown here were inferred from places where points stayed within about 120 m for 15+ minutes. Turn visits off to import points only.
+      timeoutMs: 10000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: 1 visit
+      timeoutMs: 10000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: 12 points
+      timeoutMs: 10000
+  - echo: Turn visits off and import; expect points only.
+  - tap: { id: import-include-visits }
+  - tap: { id: confirm-import }
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: import-completion-summary
+      expectedText: 12 points added
+      timeoutMs: 20000

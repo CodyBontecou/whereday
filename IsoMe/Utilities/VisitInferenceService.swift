@@ -1,5 +1,5 @@
 import Foundation
-import CoreLocation
+
 
 /// Conservative, deterministic dwell detection for raw Google points. Only uses data in the file.
 enum VisitInferenceService {
@@ -17,13 +17,19 @@ enum VisitInferenceService {
 
     private struct Cluster {
         var samples: [Sample] = []
+        private var sumWeight = 0.0, sumLatitude = 0.0, sumLongitude = 0.0
         var start: Date { samples.first!.time }
         var end: Date { samples.last!.time }
-        var centroid: (Double, Double) {
-            let total = samples.reduce(0) { $0 + $1.weight }
-            return (samples.reduce(0) { $0 + $1.latitude * $1.weight } / total,
-                    samples.reduce(0) { $0 + $1.longitude * $1.weight } / total)
+        var centroid: (Double, Double) { (sumLatitude / sumWeight, sumLongitude / sumWeight) }
+
+        mutating func add(_ sample: Sample) {
+            samples.append(sample)
+            sumWeight += sample.weight
+            sumLatitude += sample.latitude * sample.weight
+            sumLongitude += sample.longitude * sample.weight
         }
+
+        mutating func absorb(_ other: Cluster) { other.samples.forEach { add($0) } }
     }
 
     static func infer(from points: [ImportedLocationPoint], options: Options = Options()) -> [ImportedVisit] {
@@ -46,7 +52,7 @@ enum VisitInferenceService {
                     current = Cluster()
                 }
             }
-            current.samples.append(sample)
+            current.add(sample)
         }
         if !current.samples.isEmpty { clusters.append(current) }
         clusters = clusters.filter { $0.samples.count >= options.minimumPoints }
@@ -57,7 +63,7 @@ enum VisitInferenceService {
                 let a = previous.centroid, b = cluster.centroid
                 if cluster.start.timeIntervalSince(previous.end) <= options.mergeGap,
                    meters(a.0, a.1, b.0, b.1) <= options.radius {
-                    previous.samples += cluster.samples
+                    previous.absorb(cluster)
                     merged[merged.count - 1] = previous
                     continue
                 }
@@ -90,7 +96,11 @@ enum VisitInferenceService {
         return meters(a.latitude, a.longitude, b.latitude, b.longitude) / seconds
     }
 
+    /// Equirectangular approximation: accurate to well under a metre at dwell scale.
     private static func meters(_ lat1: Double, _ lon1: Double, _ lat2: Double, _ lon2: Double) -> Double {
-        CLLocation(latitude: lat1, longitude: lon1).distance(from: CLLocation(latitude: lat2, longitude: lon2))
+        let radians = Double.pi / 180
+        let x = (lon2 - lon1) * radians * cos((lat1 + lat2) / 2 * radians)
+        let y = (lat2 - lat1) * radians
+        return 6_371_000 * (x * x + y * y).squareRoot()
     }
 }
