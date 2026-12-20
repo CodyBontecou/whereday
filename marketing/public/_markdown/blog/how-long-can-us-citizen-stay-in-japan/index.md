@@ -140,6 +140,10 @@ Whereday records the days you spend in each country on your iPhone, privately on
 
 ## Read next
 
+- [Heading to Australia?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-australia/)
+
+Up to 3 months per entry on an ETA.
+
 - [Count your days](https://whereday.com/tools/country-days-calculator/)
 
 Check rolling windows and calendar-year totals.
@@ -155,5 +159,9 @@ Side by side.
 - [Heading to Thailand?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-thailand/)
 
 30 days since Sept 2026, one 30-day extension.
+
+- [Heading to India?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-india/)
+
+180 days a calendar year on tourist visas.
 
 Source: https://whereday.com/blog/how-long-can-us-citizen-stay-in-japan/

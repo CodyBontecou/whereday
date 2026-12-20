@@ -1,6 +1,6 @@
 {
   "locale": "bn",
-  "defaultSourceSha256": "745ef18a8db98be7ee42bcd7e84fe58584c84f166da1ce2b6ef92a6e1aba3495",
+  "defaultSourceSha256": "dede4ad9d7eece7529d867806df59cf4b099f009061c7decfb880749b648991f",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -616,6 +616,8 @@
     "map_a11y_location_hidden": "আপনার বর্তমান অবস্থান দেখানো হচ্ছে না।",
     "map_a11y_location_shown": "আপনার বর্তমান অবস্থান দেখানো হচ্ছে।",
     "map_a11y_path_hidden": "ভ্রমণ পথ লুকানো।",
+    "map_a11y_movements_arcs": "চলাচল চাপ হিসেবে আঁকা হয়েছে।",
+    "map_a11y_movements_routes": "চলাচল রেকর্ড করা রুট হিসেবে আঁকা হয়েছে।",
     "map_a11y_path_shown": "ভ্রমণ পথ দেখানো হচ্ছে।",
     "map_a11y_photos": {
       "one": "%d টি ফটো।",
@@ -694,6 +696,7 @@
     "map_home_layer_endpoints_help": "সময়সীমা কোথায় শুরু এবং সর্বশেষ পয়েন্ট",
     "map_home_layer_live": "লাইভ সেশন",
     "map_home_layer_live_help": "এখন যে পথ রেকর্ড হচ্ছে",
+    "map_home_layer_full_routes": "পূর্ণ রুট",
     "map_home_layer_match_roads": "রাস্তার সাথে মেলান",
     "map_home_layer_online": "রাস্তার মানচিত্র",
     "map_home_layer_path": "ভ্রমণ পথ",
@@ -2239,6 +2242,8 @@
     "milestones_notice": "বেনামী সেটআপ গণনা Whereday উন্নত করতে সাহায্য করে। সেটিংসে বন্ধ করুন।",
     "milestones_prompt": "Whereday উন্নত করতে বেনামী সেটআপ গণনা শেয়ার করবেন?",
     "milestones_settings_body": "কোন সেটআপ ধাপে পৌঁছানো হয়েছে তা গণনা করে। কোনো অবস্থান, ব্যক্তিগত ডেটা বা শনাক্তকারী নয়।",
-    "milestones_settings_title": "বেনামী সেটআপ গণনা শেয়ার করুন"
+    "milestones_settings_title": "বেনামী সেটআপ গণনা শেয়ার করুন",
+    "subscription_switch_lifetime": "লাইফটাইমে বদলান",
+    "subscription_switch_lifetime_note": "এককালীন ক্রয়। এরপর Google Play-তে আপনার সাবস্ক্রিপশন বাতিল করুন, যাতে আবার চার্জ না হয়।"
   }
 }

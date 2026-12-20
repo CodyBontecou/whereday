@@ -586,6 +586,8 @@
     </plurals>
     <string name="map_a11y_location_hidden">現在地は表示されていません。</string>
     <string name="map_a11y_location_shown">現在地を表示しています。</string>
+    <string name="map_a11y_movements_arcs">移動は弧で表示されています。</string>
+    <string name="map_a11y_movements_routes">移動は記録されたルートで表示されています。</string>
     <string name="map_a11y_path_hidden">移動経路は非表示です。</string>
     <string name="map_a11y_path_shown">移動経路を表示しています。</string>
     <plurals name="map_a11y_photos">
@@ -658,6 +660,7 @@
     <string name="map_home_last_stop">最後の立ち寄り · %s</string>
     <string name="map_home_layer_endpoints">開始と終了</string>
     <string name="map_home_layer_endpoints_help">期間の始まりと最新の点</string>
+    <string name="map_home_layer_full_routes">完全なルート</string>
     <string name="map_home_layer_live">記録中のセッション</string>
     <string name="map_home_layer_live_help">今記録中のルート</string>
     <string name="map_home_layer_match_roads">道路に合わせる</string>
