@@ -191,7 +191,7 @@ export function parseKML(text, { Parser = globalThis.DOMParser } = {}) {
 export function formatCoordinate(c) { return c.join(','); }
 export function formatBounds(b) { return b ? `${b.west},${b.south} to ${b.east},${b.north}` : ''; }
 
-// Project to a local plane (equirectangular scaled by cos of the middle latitude). North is up.
+// Initial fit as a plain list of shapes (same projection as fitView and viewShapes).
 export function plotShapes(model, width = 800, height = 360, pad = 24, maxVertices = 2000) {
   const b = model.bounds;
   if (!b) return [];
@@ -200,6 +200,84 @@ export function plotShapes(model, width = 800, height = 360, pad = 24, maxVertic
   const k = Math.min((width - 2 * pad) / w, (height - 2 * pad) / h);
   const ox = (width - w * k) / 2, oy = (height - h * k) / 2;
   const project = ([lon, lat]) => [ox + (lon - b.west) * scale * k, oy + (b.north - lat) * k];
+  const thin = coords => { if (coords.length <= maxVertices) return coords; const step = (coords.length - 1) / (maxVertices - 1); return Array.from({ length: maxVertices }, (_, i) => coords[Math.round(i * step)]); };
+  const shapes = [];
+  for (const p of model.placemarks) for (const part of p.parts) shapes.push({ id: p.id, kind: part.kind === 'ring' ? 'polygon' : part.kind === 'point' ? 'point' : 'line', inner: Boolean(part.inner), points: thin(part.coords).map(project) });
+  return shapes;
+}
+
+// ---------- view: fit, zoom, pan and the country-outline backdrop ----------
+// Equirectangular projection with the x axis scaled by cos(latitude of the view centre). North is up.
+export const VIEW_BOX = { width: 800, height: 360 };
+export const MIN_SPAN = 0.0005, MAX_SPAN = 360;
+
+/** A view is {lon, lat} of the centre, plus k: pixels per degree of latitude. */
+export function fitView(b, width = VIEW_BOX.width, height = VIEW_BOX.height, pad = 24) {
+  if (!b) return { lon: 0, lat: 0, k: height / 180 };
+  const mid = (b.north + b.south) / 2, scale = Math.cos(mid * Math.PI / 180) || 1;
+  const w = Math.max((b.east - b.west) * scale, 1e-9), h = Math.max(b.north - b.south, 1e-9);
+  let k = Math.min((width - 2 * pad) / w, (height - 2 * pad) / h);
+  // A single point or tiny file would zoom in without limit; keep at least MIN_SPAN degrees across.
+  k = Math.min(k, height / (MIN_SPAN * 100));
+  return { lon: (b.east + b.west) / 2, lat: mid, k };
+}
+
+const viewScale = v => Math.cos(v.lat * Math.PI / 180) || 1;
+
+export function projector(view, width = VIEW_BOX.width, height = VIEW_BOX.height) {
+  const s = viewScale(view);
+  return ([lon, lat]) => [width / 2 + (lon - view.lon) * s * view.k, height / 2 + (view.lat - lat) * view.k];
+}
+
+export function viewBounds(view, width = VIEW_BOX.width, height = VIEW_BOX.height) {
+  const s = viewScale(view), dx = width / 2 / (s * view.k), dy = height / 2 / view.k;
+  return { west: view.lon - dx, east: view.lon + dx, south: view.lat - dy, north: view.lat + dy };
+}
+
+export function zoomView(view, factor, height = VIEW_BOX.height) {
+  const k = Math.min(Math.max(view.k * factor, height / MAX_SPAN * 1.0), height / (MIN_SPAN * 100));
+  return { ...view, k };
+}
+
+/** Move the view by a pixel offset in plot units (dragging right moves the map right). */
+export function panView(view, dx, dy) {
+  const s = viewScale(view);
+  const lat = Math.max(-89, Math.min(89, view.lat + dy / view.k));
+  return { ...view, lon: view.lon - dx / (s * view.k), lat };
+}
+
+const intersects = (a, v) => a[0] <= v.east && a[2] >= v.west && a[1] <= v.north && a[3] >= v.south;
+
+/**
+ * SVG path data for country outlines inside the view. `world` is the result of boundaries() from
+ * visited-countries-core.mjs: {list:[{code, bbox, polys:[[Float64Array ring, ...]]}]}.
+ * Countries and rings outside the view are skipped; vertices closer than `minStep` pixels are dropped.
+ */
+export function outlinePaths(world, view, width = VIEW_BOX.width, height = VIEW_BOX.height, minStep = 0.6) {
+  const vb = viewBounds(view, width, height), project = projector(view, width, height), out = [];
+  for (const c of world.list) {
+    if (!intersects(c.bbox, vb)) continue;
+    let d = '';
+    for (const rings of c.polys) for (const ring of rings) {
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      for (let i = 0; i < ring.length; i += 2) { if (ring[i] < minX) minX = ring[i]; if (ring[i] > maxX) maxX = ring[i]; if (ring[i + 1] < minY) minY = ring[i + 1]; if (ring[i + 1] > maxY) maxY = ring[i + 1]; }
+      if (!intersects([minX, minY, maxX, maxY], vb)) continue;
+      let lastX = NaN, lastY = NaN, seg = '';
+      for (let i = 0; i < ring.length; i += 2) {
+        const [x, y] = project([ring[i], ring[i + 1]]);
+        if (Math.abs(x - lastX) < minStep && Math.abs(y - lastY) < minStep) continue;
+        seg += `${seg ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`; lastX = x; lastY = y;
+      }
+      if (seg) d += seg + 'Z';
+    }
+    if (d) out.push({ code: c.code, d });
+  }
+  return out;
+}
+
+/** Shapes projected through a view, so zoom and pan keep the same code path as the first fit. */
+export function viewShapes(model, view, width = VIEW_BOX.width, height = VIEW_BOX.height, maxVertices = 2000) {
+  const project = projector(view, width, height);
   const thin = coords => { if (coords.length <= maxVertices) return coords; const step = (coords.length - 1) / (maxVertices - 1); return Array.from({ length: maxVertices }, (_, i) => coords[Math.round(i * step)]); };
   const shapes = [];
   for (const p of model.placemarks) for (const part of p.parts) shapes.push({ id: p.id, kind: part.kind === 'ring' ? 'polygon' : part.kind === 'point' ? 'point' : 'line', inner: Boolean(part.inner), points: thin(part.coords).map(project) });

@@ -1,6 +1,6 @@
 {
   "locale": "hi",
-  "defaultSourceSha256": "745ef18a8db98be7ee42bcd7e84fe58584c84f166da1ce2b6ef92a6e1aba3495",
+  "defaultSourceSha256": "dede4ad9d7eece7529d867806df59cf4b099f009061c7decfb880749b648991f",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -616,6 +616,8 @@
     "map_a11y_location_hidden": "आपका वर्तमान स्थान नहीं दिखाया गया।",
     "map_a11y_location_shown": "आपका वर्तमान स्थान दिखाया गया।",
     "map_a11y_path_hidden": "यात्रा पथ छिपा है।",
+    "map_a11y_movements_arcs": "आवाजाही चापों के रूप में दिखाई गई है।",
+    "map_a11y_movements_routes": "आवाजाही रिकॉर्ड किए गए रूट के रूप में दिखाई गई है।",
     "map_a11y_path_shown": "यात्रा पथ दिख रहा है।",
     "map_a11y_photos": {
       "one": "%d फ़ोटो।",
@@ -694,6 +696,7 @@
     "map_home_layer_endpoints_help": "अवधि कहाँ शुरू होती है और सबसे नया पॉइंट",
     "map_home_layer_live": "लाइव सत्र",
     "map_home_layer_live_help": "अभी रिकॉर्ड हो रहा रास्ता",
+    "map_home_layer_full_routes": "पूरे रूट",
     "map_home_layer_match_roads": "सड़कों से मिलाएँ",
     "map_home_layer_online": "स्ट्रीट मैप",
     "map_home_layer_path": "यात्रा पथ",
@@ -2239,6 +2242,8 @@
     "milestones_notice": "गुमनाम सेटअप गिनती Whereday को बेहतर बनाने में मदद करती है। सेटिंग्स में बंद करें।",
     "milestones_prompt": "Whereday को बेहतर बनाने में मदद के लिए गुमनाम सेटअप गिनती साझा करें?",
     "milestones_settings_body": "गिनती करता है कि सेटअप के कौन-से चरण पूरे हुए। कोई स्थान, निजी डेटा या पहचानकर्ता नहीं।",
-    "milestones_settings_title": "गुमनाम सेटअप गिनती साझा करें"
+    "milestones_settings_title": "गुमनाम सेटअप गिनती साझा करें",
+    "subscription_switch_lifetime": "लाइफ़टाइम पर जाएँ",
+    "subscription_switch_lifetime_note": "एक बार का भुगतान। इसके बाद Google Play में अपनी सदस्यता रद्द करें ताकि दोबारा शुल्क न लगे।"
   }
 }

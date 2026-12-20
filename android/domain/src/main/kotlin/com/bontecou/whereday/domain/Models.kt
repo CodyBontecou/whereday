@@ -18,7 +18,7 @@ data class TrackPoint(
     val countryResolutionAttemptedAt: Instant? = null,
 )
 
-enum class VisitSource { automatic, manual, imported }
+enum class VisitSource { automatic, manual, imported, photos }
 enum class Confirmation { unconfirmed, confirmed, corrected }
 data class Visit(
     val id: String = UUID.randomUUID().toString(), val coordinate: Coordinate,

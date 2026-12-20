@@ -260,6 +260,7 @@ struct VisitDetailView: View {
         case .automatic: String(localized: "Detected")
         case .manual: String(localized: "Added by you")
         case .imported: String(localized: "Imported")
+        case .photos: String(localized: "From photos")
         }
         let status: String = switch visit.confirmationStatus {
         case .unconfirmed: String(localized: "Not confirmed")

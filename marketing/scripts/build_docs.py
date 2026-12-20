@@ -248,6 +248,10 @@ BODIES["photos"] = """
 </ul>
 <p>If a photo disappears from your library (with full access), Whereday cleans up its record automatically.</p>
 
+<h2>Suggested visits from photos</h2>
+<p>To backfill days you didn't record, open the Timeline and tap the photos button (<em>Suggested from photos</em>). Whereday groups geotagged photos taken within about 150 m of each other into suggested visits: arrival is the first photo and departure the last, plus a few minutes. They start at the last 12 weeks, the same window as the onboarding heatmap, and <em>Look further back</em> extends it.</p>
+<p>Suggestions are never mixed into your recorded history. Tap <em>Add to Timeline</em> to save one as a visit marked <em>From photos</em> (it is kept in exports and backups), or <em>Dismiss</em> to hide it. Recorded and imported visits always win: a suggestion that overlaps one is not shown. Places are named with reverse geocoding. Everything is computed on your device.</p>
+
 <p>See also: <a href="/blog/iphone-photos-map/">See your photos on a map on iPhone</a>, including why photos go missing from Apple's Photos map.</p>
 """
 

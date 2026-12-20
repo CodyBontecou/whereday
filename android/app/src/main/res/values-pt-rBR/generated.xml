@@ -620,6 +620,8 @@
     </plurals>
     <string name="map_a11y_location_hidden">Sua localização atual não é exibida.</string>
     <string name="map_a11y_location_shown">Sua localização atual é exibida.</string>
+    <string name="map_a11y_movements_arcs">Deslocamentos desenhados como arcos.</string>
+    <string name="map_a11y_movements_routes">Deslocamentos desenhados como rotas gravadas.</string>
     <string name="map_a11y_path_hidden">Caminho de viagem oculto.</string>
     <string name="map_a11y_path_shown">Caminho de viagem exibido.</string>
     <plurals name="map_a11y_photos">
@@ -702,6 +704,7 @@
     <string name="map_home_last_stop">Última parada · %s</string>
     <string name="map_home_layer_endpoints">Início e fim</string>
     <string name="map_home_layer_endpoints_help">Onde o período começa e o ponto mais recente</string>
+    <string name="map_home_layer_full_routes">Rotas completas</string>
     <string name="map_home_layer_live">Sessão ao vivo</string>
     <string name="map_home_layer_live_help">O trajeto sendo gravado agora</string>
     <string name="map_home_layer_match_roads">Ajustar às ruas</string>

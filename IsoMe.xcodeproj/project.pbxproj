@@ -38,6 +38,7 @@
 		D4F646027F3544B28CA1C8ED /* TimelineImportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EF988D99D664DF8A3F3B0B4 /* TimelineImportService.swift */; };
 		A30F32016A3C45B08E910CC2 /* GoogleTimelineImportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16C93238ACDE4723BBB542B6 /* GoogleTimelineImportService.swift */; };
 		C0DE05010000000000000002 /* Fixtures in Resources */ = {isa = PBXBuildFile; fileRef = C0DE05010000000000000001 /* Fixtures */; };
+		A0660313000100000000A003 /* PhotoVisitClustererTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0660313000000000000A003 /* PhotoVisitClustererTests.swift */; };
 		A0660001212F000100000001 /* PhotoMomentMembershipTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0660001212F000000000001 /* PhotoMomentMembershipTests.swift */; };
 		A0660002212F000100000001 /* AutomaticPhotoSyncRangeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0660002212F000000000001 /* AutomaticPhotoSyncRangeTests.swift */; };
 		A06500000000000000000002 /* PhotoMapMarkerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A06500000000000000000001 /* PhotoMapMarkerTests.swift */; };
@@ -45,6 +46,8 @@
 		C0DE0001212F000100000001 /* RecordingSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DE0001212F000000000001 /* RecordingSession.swift */; };
 		C0DE0101212F000100000101 /* PhotoMoment.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DE0101212F000000000101 /* PhotoMoment.swift */; };
 		C0DE0102212F000100000102 /* PhotoLibraryManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DE0102212F000000000102 /* PhotoLibraryManager.swift */; };
+		C0DE0313000100000000A001 /* PhotoVisitClusterer.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DE0313000000000000A001 /* PhotoVisitClusterer.swift */; };
+		C0DE0313000100000000A002 /* PhotoVisitSuggestionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DE0313000000000000A002 /* PhotoVisitSuggestionsView.swift */; };
 		C0DE0103212F000100000103 /* PhotoMomentViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DE0103212F000000000103 /* PhotoMomentViews.swift */; };
 		C0DE0002212F000100000002 /* OutingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DE0002212F000000000002 /* OutingsView.swift */; };
 		E9A100000000000000000002 /* IsoMeExportKitAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9A100000000000000000001 /* IsoMeExportKitAdapter.swift */; };
@@ -347,6 +350,7 @@
 		4EF988D99D664DF8A3F3B0B4 /* TimelineImportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimelineImportService.swift; sourceTree = "<group>"; };
 		16C93238ACDE4723BBB542B6 /* GoogleTimelineImportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoogleTimelineImportService.swift; sourceTree = "<group>"; };
 		C0DE05010000000000000001 /* Fixtures */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Fixtures; sourceTree = "<group>"; };
+		A0660313000000000000A003 /* PhotoVisitClustererTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoVisitClustererTests.swift; sourceTree = "<group>"; };
 		A0660001212F000000000001 /* PhotoMomentMembershipTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoMomentMembershipTests.swift; sourceTree = "<group>"; };
 		A0660002212F000000000001 /* AutomaticPhotoSyncRangeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutomaticPhotoSyncRangeTests.swift; sourceTree = "<group>"; };
 		A06500000000000000000001 /* PhotoMapMarkerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoMapMarkerTests.swift; sourceTree = "<group>"; };
@@ -354,6 +358,8 @@
 		C0DE0001212F000000000001 /* RecordingSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingSession.swift; sourceTree = "<group>"; };
 		C0DE0101212F000000000101 /* PhotoMoment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoMoment.swift; sourceTree = "<group>"; };
 		C0DE0102212F000000000102 /* PhotoLibraryManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoLibraryManager.swift; sourceTree = "<group>"; };
+		C0DE0313000000000000A001 /* PhotoVisitClusterer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoVisitClusterer.swift; sourceTree = "<group>"; };
+		C0DE0313000000000000A002 /* PhotoVisitSuggestionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoVisitSuggestionsView.swift; sourceTree = "<group>"; };
 		C0DE0103212F000000000103 /* PhotoMomentViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoMomentViews.swift; sourceTree = "<group>"; };
 		C0DE0002212F000000000002 /* OutingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutingsView.swift; sourceTree = "<group>"; };
 		E9A100000000000000000001 /* IsoMeExportKitAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IsoMeExportKitAdapter.swift; sourceTree = "<group>"; };
@@ -705,6 +711,7 @@
 				A1000006212F000000000006 /* GeocodingService.swift */,
 				D2A10001212F000000000001 /* PlaceSearchService.swift */,
 				C0DE0102212F000000000102 /* PhotoLibraryManager.swift */,
+				C0DE0313000000000000A001 /* PhotoVisitClusterer.swift */,
 				A100001B212F00000000001B /* LiveActivityManager.swift */,
 				7A2C2BFF043232B2FF2E0BED /* StoreManager.swift */,
 				CA1029A00000000000000001 /* RetiredAnalyticsCleanup.swift */,
@@ -761,6 +768,7 @@
 				ADCB13E3846D7A105DC51D15 /* MainTab.swift */,
 				D2A10002212F000000000002 /* PlaceSelectionView.swift */,
 				C0DE0103212F000000000103 /* PhotoMomentViews.swift */,
+				C0DE0313000000000000A002 /* PhotoVisitSuggestionsView.swift */,
 				C0DE0002212F000000000002 /* OutingsView.swift */,
 				A100000C212F00000000000C /* SettingsView.swift */,
 				2BF3AA76C3AB454B8655127B /* ImportPreviewView.swift */,
@@ -922,6 +930,7 @@
 				A1B2C3D4E5F60718293A4B5D /* TravelModeTests.swift */,
 				F8AA00000000000000000002 /* MonthRecapTests.swift */,
 				A0660001212F000000000001 /* PhotoMomentMembershipTests.swift */,
+				A0660313000000000000A003 /* PhotoVisitClustererTests.swift */,
 				A0660002212F000000000001 /* AutomaticPhotoSyncRangeTests.swift */,
 				5F000007212F000000000001 /* IntervalScheduledExportTests.swift */,
 				5F000008212F000000000001 /* IntervalPickerCrashReproTests.swift */,
@@ -1260,6 +1269,8 @@
 				AE13E3846D7A105DC51D1589 /* MainTab.swift in Sources */,
 				D2A10002212F000100000002 /* PlaceSelectionView.swift in Sources */,
 				C0DE0103212F000100000103 /* PhotoMomentViews.swift in Sources */,
+				C0DE0313000100000000A002 /* PhotoVisitSuggestionsView.swift in Sources */,
+				C0DE0313000100000000A001 /* PhotoVisitClusterer.swift in Sources */,
 				C0DE0002212F000100000002 /* OutingsView.swift in Sources */,
 				A100000C212F00010000000C /* SettingsView.swift in Sources */,
 				2CC3A28B9A3146D59DF28C11 /* ImportPreviewView.swift in Sources */,
@@ -1419,6 +1430,7 @@
 				A1B2C3D4E5F60718293A4B5C /* TravelModeTests.swift in Sources */,
 				F8AA00000000000000000001 /* MonthRecapTests.swift in Sources */,
 				A0660001212F000100000001 /* PhotoMomentMembershipTests.swift in Sources */,
+				A0660313000100000000A003 /* PhotoVisitClustererTests.swift in Sources */,
 				A0660002212F000100000001 /* AutomaticPhotoSyncRangeTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

@@ -45,9 +45,9 @@ Drop a KMZ to get a GPX 1.1 file, or a GPX to get a KMZ or KML. A report lists t
 
 Then [look inside the KMZ](https://whereday.com/tools/kml-viewer/) or [check the GPX](https://whereday.com/tools/gpx-viewer/).
 
-## [KML and KMZ viewer](https://whereday.com/tools/kml-viewer/)
+## [KML & KMZ viewer (on a map)](https://whereday.com/tools/kml-viewer/)
 
-Open a KML or KMZ file and see its placemarks, lines, polygons and timed gx:Track points, plus a list of what the viewer skips. Your file stays in your browser.
+Open a KML or KMZ file and see its placemarks, lines, polygons and timed gx:Track points over country borders on an offline world map, plus a list of what the viewer skips. Your file stays in your browser.
 
 Then [convert it to GPX](https://whereday.com/tools/kml-to-gpx/) or [check a GPX file](https://whereday.com/tools/gpx-viewer/).
 

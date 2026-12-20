@@ -1,7 +1,7 @@
 {
   "locale": "pt-rBR",
   "catalogLocale": "pt-BR",
-  "defaultSourceSha256": "745ef18a8db98be7ee42bcd7e84fe58584c84f166da1ce2b6ef92a6e1aba3495",
+  "defaultSourceSha256": "dede4ad9d7eece7529d867806df59cf4b099f009061c7decfb880749b648991f",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -634,6 +634,8 @@
     "map_a11y_location_hidden": "Sua localização atual não é exibida.",
     "map_a11y_location_shown": "Sua localização atual é exibida.",
     "map_a11y_path_hidden": "Caminho de viagem oculto.",
+    "map_a11y_movements_arcs": "Deslocamentos desenhados como arcos.",
+    "map_a11y_movements_routes": "Deslocamentos desenhados como rotas gravadas.",
     "map_a11y_path_shown": "Caminho de viagem exibido.",
     "map_a11y_photos": {
       "one": "%d foto.",
@@ -717,6 +719,7 @@
     "map_home_layer_endpoints_help": "Onde o período começa e o ponto mais recente",
     "map_home_layer_live": "Sessão ao vivo",
     "map_home_layer_live_help": "O trajeto sendo gravado agora",
+    "map_home_layer_full_routes": "Rotas completas",
     "map_home_layer_match_roads": "Ajustar às ruas",
     "map_home_layer_online": "Mapa de ruas",
     "map_home_layer_path": "Caminho de viagem",
@@ -2300,6 +2303,8 @@
     "milestones_notice": "Contagens anônimas de configuração ajudam a melhorar o Whereday. Desative em Configurações.",
     "milestones_prompt": "Compartilhar contagens anônimas de configuração para ajudar a melhorar o Whereday?",
     "milestones_settings_body": "Conta quais etapas da configuração foram alcançadas. Sem localizações, dados pessoais ou identificadores.",
-    "milestones_settings_title": "Compartilhar contagens anônimas de configuração"
+    "milestones_settings_title": "Compartilhar contagens anônimas de configuração",
+    "subscription_switch_lifetime": "Mudar para Vitalício",
+    "subscription_switch_lifetime_note": "Compra única. Depois, cancele sua assinatura no Google Play para não ser cobrado de novo."
   }
 }

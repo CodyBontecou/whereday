@@ -1,7 +1,7 @@
 {
   "provenance": {
-    "IsoMe/Services/LocationManager.swift": "c937eacc2f7d347873f4f14bfefe9fb13a0b774b4f916f4947348086df84ba11",
-    "IsoMe/Models/Visit.swift": "a4507729c57c31ef20e78b61f90979a6bc95b278a9627d715d4535b42212cb6b",
+    "IsoMe/Services/LocationManager.swift": "90bb57e12dc615102f8f371654769d519d589d284e0ffe16bd5b635dac8136e3",
+    "IsoMe/Models/Visit.swift": "5fd5a3aa0af0882ebccc8d64850efd0b2167426b7cbb43529e0526f18e4f86c1",
     "android/scripts/fixtures/VisitReconciliationFixtures.swift": "1758fc5a146f364117b9710c7eb379c1408d18d2556d44b2983633a124e94bd7",
     "android/scripts/generate_visit_reconciliation_fixtures.py": "3ba1b3183250b2ee620008d22367c2f54cc22cb583ab1dda10b9d2b8ac931069"
   },

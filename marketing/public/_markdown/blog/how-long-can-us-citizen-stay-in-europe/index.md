@@ -34,7 +34,7 @@ In this guide
 
 The European Commission’s [Schengen area page](https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en) says the Schengen area has 29 countries: 25 EU member states plus Iceland, Norway, Switzerland and Liechtenstein. It names Bulgaria and Romania as the most recent joiners, on 1 January 2025. Read the page for the current list, because it can change. Countries people often get wrong:
 
-- Ireland is in the EU but not in Schengen: the Commission says it is exempt from applying the Schengen rules and keeps its own visa and border policies.
+- Ireland is in the EU but not in Schengen: the Commission says it is exempt from applying the Schengen rules and keeps its own visa and border policies. See [how long a US citizen can stay in Ireland](https://whereday.com/blog/how-long-can-us-citizen-stay-in-ireland/).
 - The UK is not in Schengen. See [how long a US citizen can stay in the UK](https://whereday.com/blog/how-long-can-us-citizen-stay-in-uk/).
 - Cyprus is in the EU but not yet a full Schengen member: the Commission says the Council has not yet abolished its internal border controls.
 - Switzerland, Norway and Iceland are not in the EU, but they are Schengen members, so their days count toward the 90.
@@ -110,6 +110,10 @@ Whereday records which country you were in each day on your iPhone, and you can 
 [Download free for iPhone](https://apps.apple.com/app/id6761960794)
 
 ## Read next
+
+- [Heading to Ireland too?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-ireland/)
+
+90 days at most, set by the stamp; a separate clock from Schengen and the UK.
 
 - [Count your Schengen days](https://whereday.com/tools/schengen-calculator/)
 
