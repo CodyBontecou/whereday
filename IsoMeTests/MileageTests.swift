@@ -214,6 +214,16 @@ final class MileageTests: XCTestCase {
         XCTAssertTrue(csv.contains("'=HYPERLINK"))
     }
 
+    func testCSVNeutralisesLeadingTabAndCarriageReturn() {
+        let tab = Trip(startedAt: t0, timezoneIdentifier: "UTC")
+        tab.notes = "\t=1+1"
+        let cr = Trip(startedAt: t0.addingTimeInterval(1), timezoneIdentifier: "UTC")
+        cr.notes = "\r=1+1"
+        let csv = MileageReportService.csv(for: [tab, cr], options: MileageReportOptions())
+        XCTAssertTrue(csv.contains("'\t=1+1"))
+        XCTAssertTrue(csv.contains("\"'\r=1+1\""))
+    }
+
     func testJSONContainsDisclaimerAndSummary() throws {
         var o = MileageReportOptions.taxYear(2025, calendar: utcCalendar)
         o.format = .json

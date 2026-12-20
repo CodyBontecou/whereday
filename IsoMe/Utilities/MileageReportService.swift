@@ -245,9 +245,9 @@ enum MileageReportService {
     private static func number(_ v: Double) -> String { String(format: "%.2f", v) }
 
     private static func escape(_ field: String) -> String {
-        // Leading =,+,-,@ would run as a formula in spreadsheets; prefix a quote to keep user text inert.
+        // Leading =,+,-,@, tab or CR would run as a formula in spreadsheets; prefix a quote to keep user text inert.
         var value = field
-        if let first = value.first, "=+-@".contains(first), Double(value) == nil {
+        if let first = value.first, "=+-@\t\r".contains(first), Double(value) == nil {
             value = "'" + value
         }
         guard value.contains(where: { $0 == "," || $0 == "\"" || $0 == "\n" || $0 == "\r" }) else { return value }
