@@ -349,6 +349,14 @@ Guide
 
 Guide
 
+### [How long can a US citizen stay in Costa Rica?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-costa-rica/)
+
+No visa and up to 180 days per entry, but the officer’s stamp sets the number: onward ticket, extensions, re-entry and an invented count.
+
+[Read the guide](https://whereday.com/blog/how-long-can-us-citizen-stay-in-costa-rica/)
+
+Guide
+
 ### [How long can a US citizen stay in Japan?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-japan/)
 
 Up to 90 days per visa-free entry, what is officer discretion versus a published rule, extensions, long-stay and digital nomad options, JESTA, and an invented three-trip count.
