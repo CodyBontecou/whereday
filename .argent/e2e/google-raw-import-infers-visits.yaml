@@ -5,6 +5,8 @@
 # of 12 points, 5 minutes apart at one San Francisco spot (written to the app's temp directory),
 # so no system file picker is involved. --seed-screenshot-data skips onboarding.
 #
+# Coordinate taps: the iOS tree exposes the import controls only by combined labels, so the visits switch (0.86, 0.39) and the import button (0.5, 0.862) use recorded points.
+#
 # Prerequisites: an iOS simulator with a Debug install, portrait, English.
 # Side effects (synthetic data only): --seed-screenshot-data replaces all data with the synthetic
 # screenshot days; the test then imports the 12 synthetic points (no visit).
@@ -30,7 +32,7 @@ steps:
     args:
       condition: visible
       selector:
-        identifier: main-tab-archive
+        identifier: map-peek-card
       timeoutMs: 20000
   - tap: { x: 0.838, y: 0.922 }
   - tool: await-ui-element
@@ -55,19 +57,21 @@ steps:
       timeoutMs: 10000
   - tool: await-ui-element
     args:
-      condition: visible
+      condition: text
       selector:
-        text: 1 visit
+        identifier: import-include-visits
+      expectedText: 1, visit, NEW · 0 DUPLICATES SKIPPED
       timeoutMs: 10000
   - tool: await-ui-element
     args:
-      condition: visible
+      condition: text
       selector:
-        text: 12 points
+        identifier: import-include-points
+      expectedText: 12, points, NEW · 0 DUPLICATES SKIPPED
       timeoutMs: 10000
   - echo: Turn visits off and import; expect points only.
-  - tap: { id: import-include-visits }
-  - tap: { id: confirm-import }
+  - tap: { x: 0.86, y: 0.39 }
+  - tap: { x: 0.5, y: 0.862 }
   - tool: await-ui-element
     args:
       condition: text
