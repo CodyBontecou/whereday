@@ -1,0 +1,40 @@
+# android-agp9-visit-persists-restart: Room's KSP-generated DAOs work at runtime. A manually logged past stop is saved,
+# the app is restarted, and the visit is still shown.
+# Prerequisites: the disposable QA package com.bontecou.whereday.mapqa (never com.bontecou.whereday) installed on an
+# English Android emulator booted with guest Vulkan. Any onboarding state: DemoJournalActivity (mapQa-only) marks the
+# install onboarded and seeds a synthetic San Francisco week, so a fresh install needs no manual steps.
+# Side effects (QA package only): replaces the QA package's history with the synthetic week plus one visit named
+# "E2E Test Cafe".
+version: 1
+requires:
+  platform: android
+steps:
+  - echo: Seed the synthetic journal (onboarding is skipped) and expect the map home.
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+      activity: com.bontecou.whereday.DemoJournalActivity
+  - await: { visible: { id: map-header-title }, timeout: 30000 }
+  - await: { idle: true }
+
+  - echo: Log a past stop named "E2E Test Cafe".
+  - tap: { id: map-add }
+  - await: { visible: { id: map-add-past } }
+  - tap: { id: map-add-past }
+  - await: { visible: { id: visit-editor-fields } }
+  - await: { idle: true }
+  - tap: { text: Name }
+  - tool: keyboard
+    args: { text: E2E Test Cafe }
+  - tap: { id: visit-save }
+  - await: { visible: { id: map-header-title }, timeout: 15000 }
+  - await: { idle: true }
+
+  - echo: Restart the app on its normal entry point (no reseeding). Expect the saved visit from the database.
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+  - await: { visible: { id: map-header-title }, timeout: 30000 }
+  - await: { idle: true }
+  - tap: { id: map-day-peek }
+  - await: { visible: { text: E2E Test Cafe }, timeout: 15000 }
