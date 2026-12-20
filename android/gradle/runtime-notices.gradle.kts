@@ -59,7 +59,7 @@ for (variant in listOf("debug", "release")) {
         doLast {
             fun run(vararg args: Any) {
                 val code = ProcessBuilder(listOf("python3") + args.map { it.toString() }).inheritIO().start().waitFor()
-                check(code == 0) { "python3 ${args.first()} exited with $code" }
+                check(code == 0) { "${args.first()} failed with exit code $code" }
             }
             run(rootProject.file("scripts/runtime_notices.py"),
                 reports.get().file("resolved-inputs.json").asFile,

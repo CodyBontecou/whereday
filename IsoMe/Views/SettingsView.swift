@@ -88,6 +88,14 @@ struct SettingsView: View {
         ) { result in
             handleImportResult(result)
         }
+        #if DEBUG
+        .task {
+            // QA only: opens the import review on a synthetic raw Google file, bypassing the system picker.
+            if ProcessInfo.processInfo.arguments.contains("--debug-import-google-raw"), importFileSelection == nil {
+                importFileSelection = Self.debugGoogleRawImport()
+            }
+        }
+        #endif
         .onChange(of: usesMetricDistanceUnits) { _, _ in
             locationManager.refreshDistanceUnitPreference()
         }
@@ -1619,3 +1627,20 @@ struct FolderPicker: UIViewControllerRepresentable {
         }
     }
 }
+
+#if DEBUG
+extension SettingsView {
+    /// 12 stationary points over an hour (one inferable visit), written under the app's temp directory.
+    static func debugGoogleRawImport() -> ImportFileSelection? {
+        let base = 1_577_836_800_000
+        let rows = (0..<12).map { i -> [String: Any] in
+            ["latitudeE7": 377_000_000, "longitudeE7": -1_224_000_000,
+             "timestampMs": String(base + i * 5 * 60_000), "accuracy": 10]
+        }
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("debug-google-raw.json")
+        guard let data = try? JSONSerialization.data(withJSONObject: ["locations": rows]),
+              (try? data.write(to: url)) != nil else { return nil }
+        return ImportFileSelection(urls: [url])
+    }
+}
+#endif
