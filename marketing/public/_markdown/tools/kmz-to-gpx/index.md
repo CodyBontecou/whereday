@@ -165,7 +165,7 @@ No. Whereday exports GPX, KML and other formats; it does not import GPX or KMZ.
 
 Record routes on your iPhone and export them as GPX, KML, GeoJSON, CSV, JSON or Markdown for any date range.
 
-[Download free for iPhone](https://apps.apple.com/app/id6761960794)
+[Download free for iPhone](https://apps.apple.com/app/id6761960794) [Get it on Google Play](https://play.google.com/store/apps/details?id=com.bontecou.whereday)
 
 ## Read next
 
