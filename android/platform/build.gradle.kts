@@ -12,7 +12,8 @@ android {
     // Run the same provider-free transport regressions on the JVM and Android runtime.
     sourceSets.getByName("test").java.srcDir("src/sharedTest/kotlin")
     sourceSets.getByName("androidTest").java.srcDir("src/sharedTest/kotlin")
-    testOptions { unitTests.isIncludeAndroidResources = true }
+    // AGP 9 runs library unit tests at compileSdk (36), which Robolectric only supports on Java 21; the other tests here pin SDK 35.
+    testOptions { targetSdk = 35; unitTests.isIncludeAndroidResources = true }
     buildFeatures { buildConfig=true }
     // Play's in-app review is on in release and off in debug (mapQa and scrawl fall back to debug).
     // -Pwhereday.playReviewEnabled=true|false overrides both; release unit tests fail if a release build has it off.
