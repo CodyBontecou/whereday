@@ -224,6 +224,53 @@ final class MileageTests: XCTestCase {
         XCTAssertEqual((obj["summary"] as? [String: Any])?["business_miles"] as? Double, 11.0)
     }
 
+    func testBadDistancesAreClampedAndJSONStillEncodes() throws {
+        let trip = Trip(startedAt: t0, timezoneIdentifier: "UTC", distanceMeters: .nan)
+        XCTAssertEqual(trip.effectiveDistanceMeters, 0)
+        trip.manualDistanceMeters = -500
+        XCTAssertEqual(trip.effectiveDistanceMeters, 0)
+        trip.manualDistanceMeters = .infinity
+        XCTAssertEqual(trip.effectiveDistanceMeters, 0)
+        var o = MileageReportOptions()
+        o.format = .json
+        XCTAssertNoThrow(try MileageReportService.export(trips: [trip], options: o))
+    }
+
+    func testBusinessTripWithoutAnyRateHasNoDeduction() {
+        // 2010 predates the built-in table and no custom rate is set.
+        let old = Trip(startedAt: Date(timeIntervalSince1970: 1_275_000_000), timezoneIdentifier: "UTC", distanceMeters: 16_093.44)
+        old.classify(as: .business)
+        old.businessPurpose = "Site visit"
+        let report = MileageReportService.report(for: [old], options: MileageReportOptions())
+        XCTAssertEqual(report.summary.businessMiles, 10.0)
+        XCTAssertEqual(report.summary.estimatedDeductionUSD, 0)
+        XCTAssertNil(report.rows.first?.deductionUSD)
+        XCTAssertTrue(MileageReportService.csv(for: report).contains(",10.00,,,reviewed,"))
+        var custom = MileageReportOptions()
+        custom.customRatePerMileUSD = 0.5
+        XCTAssertEqual(MileageReportService.report(for: [old], options: custom).summary.estimatedDeductionUSD, 5.0)
+    }
+
+    func testTaxYearBoundariesAreStartInclusiveEndExclusive() {
+        let opts = MileageReportOptions.taxYear(2025, calendar: utcCalendar)
+        let start = try! XCTUnwrap(opts.startDate), end = try! XCTUnwrap(opts.endDate)
+        let first = Trip(startedAt: start, timezoneIdentifier: "UTC")
+        let justBefore = Trip(startedAt: start.addingTimeInterval(-1), timezoneIdentifier: "UTC")
+        let atEnd = Trip(startedAt: end, timezoneIdentifier: "UTC")
+        let rows = MileageReportService.report(for: [first, justBefore, atEnd], options: opts).rows
+        XCTAssertEqual(rows.map(\.tripID), [first.id.uuidString])
+    }
+
+    func testEmptyReportStillHasHeaderDisclaimerAndValidJSON() throws {
+        let csv = MileageReportService.csv(for: [], options: MileageReportOptions())
+        XCTAssertTrue(csv.hasPrefix("trip_id,"))
+        XCTAssertTrue(csv.contains("# Disclaimer:"))
+        var o = MileageReportOptions()
+        o.format = .json
+        let obj = try XCTUnwrap(JSONSerialization.jsonObject(with: MileageReportService.export(trips: [], options: o)) as? [String: Any])
+        XCTAssertEqual((obj["trips"] as? [Any])?.count, 0)
+    }
+
     private var utcCalendar: Calendar {
         var c = Calendar(identifier: .gregorian)
         c.timeZone = TimeZone(identifier: "UTC")!

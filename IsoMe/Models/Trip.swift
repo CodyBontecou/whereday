@@ -119,7 +119,11 @@ final class Trip {
     }
 
     /// The distance reports use: the manual override when set, otherwise the filtered GPS distance.
-    var effectiveDistanceMeters: Double { manualDistanceMeters ?? distanceMeters }
+    /// Never negative or non-finite, so a bad stored value can't corrupt totals or break JSON output.
+    var effectiveDistanceMeters: Double {
+        let value = manualDistanceMeters ?? distanceMeters
+        return value.isFinite ? max(0, value) : 0
+    }
 
     var trimmedBusinessPurpose: String? {
         let trimmed = businessPurpose?.trimmingCharacters(in: .whitespacesAndNewlines)
