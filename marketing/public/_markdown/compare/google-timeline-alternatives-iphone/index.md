@@ -63,6 +63,8 @@ Access rules. From version 1.8, new users need an eligible trial, subscription o
 
 This is Arc Timeline from Big Paua, not the Arc browser. The [Arc Timeline 4 listing](https://apps.apple.com/us/app/arc-timeline-4/id6740688708) says “All data stored on your device”, “No accounts, no sign-ups”, and “A free trial is included. An active subscription or lifetime purchase is required after the trial period.” [Big Paua’s Arc page](https://www.bigpaua.com/arcapp/) says your timeline is stored on your iPhone, backups to your own iCloud account are optional, and you can export “as JSON or GPX”.
 
+Leaving Arc? See [Arc Timeline alternatives, sorted by why you’re leaving](https://whereday.com/compare/arc-timeline-alternatives/).
+
 Google Timeline import: not documented in the sources checked. The original [Arc Timeline listing](https://apps.apple.com/us/app/arc-timeline-trips-places/id1063151918) stays in place for existing subscribers, while new subscriptions and Lifetime purchases happen in Arc Timeline 4.
 
 ## Self-hosted with Dawarich: when does it make sense?
@@ -103,13 +105,17 @@ Google Help describes Timeline on iPhone as available and stored on your device.
 
 Apple documents no import for Visited Places or Significant Locations ([Apple](https://support.apple.com/en-us/HT207056)).
 
+### Does Apple Maps have a timeline?
+
+Not one Apple documents. [Does Apple Maps have a timeline?](https://whereday.com/blog/apple-maps-history/#timeline) compares Visited Places with Google Timeline.
+
 ### Which alternative keeps data off the cloud?
 
 Whereday (formerly iso.me) stores records on your iPhone with no Whereday account. Arc Timeline 4’s listing says “All data stored on your device”, with optional iCloud backup. Dawarich keeps data on a server you run.
 
 ### Can I move my history from Arc to Whereday?
 
-No. Whereday does not import Arc, Apple, GPX, KML or GeoJSON data. You can inspect GPX files in the [GPX viewer](https://whereday.com/tools/gpx-viewer/).
+No. Whereday does not import Arc, Apple, GPX, KML or GeoJSON data. You can inspect GPX files in the [GPX viewer](https://whereday.com/tools/gpx-viewer/). See [Arc Timeline alternatives](https://whereday.com/compare/arc-timeline-alternatives/) for what to do with the files.
 
 ### Is there a free option?
 
@@ -132,6 +138,10 @@ Export from Google first, then record a short outing in the new app.
 Access rules for new and existing users are on the [homepage](https://whereday.com/#export-access).
 
 ## Read next
+
+- [Is Timeline still available?](https://whereday.com/blog/google-maps-timeline/)
+
+Where to find it on each device, and why it may be empty.
 
 - [Import a Google Timeline export](https://whereday.com/blog/import-google-timeline-iphone/)
 

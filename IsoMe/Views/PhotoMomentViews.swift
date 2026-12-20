@@ -400,6 +400,7 @@ struct PhotoMomentMapMarker: View {
         .zIndex(100)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(photo.accessibilityLabel)
+        .accessibilityIdentifier("photo-map-marker")
         .accessibilityValue(photo.accessibilityValue)
         .accessibilityHint("Opens the photo.")
     }
@@ -518,6 +519,7 @@ struct PhotoMomentClusterMapMarker: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(cluster.accessibilityLabel)
         .accessibilityValue(cluster.accessibilityValue)
+        .accessibilityIdentifier("photo-map-marker")
         .accessibilityHint(cluster.isArea ? "Opens the places and all photos in this area." : "Opens all photos taken at this place.")
     }
 

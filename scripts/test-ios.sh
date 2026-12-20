@@ -47,7 +47,11 @@ if [[ -z "$DESTINATION" ]]; then
     UDID="$(printf '%s' "$DEVICE_JSON" | python3 -c '
 import json, sys
 def version(value, separator):
-    parts = tuple(int(part) for part in value.split(separator))
+    # Device-specific runtimes (e.g. iOS-27-2-iPhone19-4) are not plain versions: never a match.
+    try:
+        parts = tuple(int(part) for part in value.split(separator))
+    except ValueError:
+        return None
     return parts + (0,) * (3 - len(parts))
 sdk = version(sys.argv[1], ".")
 candidates = [device for runtime, devices in json.load(sys.stdin)["devices"].items()
@@ -63,6 +67,11 @@ fi
 [[ "$DESTINATION" == "platform=iOS Simulator,"* ]] || fail "--destination must target platform=iOS Simulator"
 [[ ! -e "$RESULT_BUNDLE" ]] || fail "Result bundle already exists: $RESULT_BUNDLE (choose a new path)"
 mkdir -p "$(dirname "$RESULT_BUNDLE")"
+# On CI a failed test gets one retry; a test that passes on the retry does not fail the run and is listed as flaky
+# in the job summary (.github/scripts/flaky_tests.py). Locally tests run once.
+if [[ "${CI:-}" == true ]]; then
+    XCODE_ARGS+=(-retry-tests-on-failure -test-iterations 2)
+fi
 # Optional: reuse one DerivedData folder across runs (CI on the Mac mini does).
 [[ -z "$DERIVED_DATA" ]] || XCODE_ARGS+=(-derivedDataPath "$DERIVED_DATA")
 echo "Testing IsoMe (Debug) on $DESTINATION with simulator signing enabled."

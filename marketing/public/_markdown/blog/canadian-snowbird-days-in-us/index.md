@@ -37,7 +37,7 @@ In this guide
 A USCIS reference guide says a Canadian citizen admitted as a visitor without an I-94 has an authorized stay of up to six months ([USCIS](https://www.uscis.gov/sites/default/files/document/foia/Nonimmigrant_Services.pdf)). Canadian citizens admitted as visitors are not generally required to be issued an I-94 ([8 CFR 235.1](https://www.ecfr.gov/current/title-8/chapter-I/subchapter-B/part-235/section-235.1)). The limit is applied at each entry by the officer, so it is not a rolling-12-month rule written into law.
 
 - Admission is per entry, at an officer’s discretion. Nothing here promises you six months every time. Officers can look at how much time you have spent in the US overall. Many snowbirds therefore stay under about six months in any 12 as a cautious habit. That is common practice, not a legal limit; this guide does not state a “182 days in 12 months” immigration rule.
-- Check your I-94. You can look up your record at [i94.cbp.dhs.gov](https://i94.cbp.dhs.gov/). CBP says land border travelers are now issued I-94s electronically ([CBP](https://www.cbp.gov/travel/international-visitors/i-94)), but USCIS notes that some Canadian visitors entering by land are not issued one ([USCIS](https://www.uscis.gov/alienregistration)), so your own log matters.
+- Check your I-94. You can look up your record at [i94.cbp.dhs.gov](https://i94.cbp.dhs.gov/). CBP says land border travelers are now issued I-94s electronically ([CBP](https://www.cbp.gov/travel/international-visitors/i-94)), but USCIS notes that some Canadian visitors entering by land are not issued one ([USCIS](https://www.uscis.gov/alienregistration)), so your own log matters. See the [I-94 travel history guide](https://whereday.com/blog/i94-travel-history/).
 - Leaving by land may not be recorded. CBP warns that departures by land may not be recorded accurately in some cases. Keep your own evidence of when you left.
 
 Pending bills. Proposals often called the “Canadian Snowbird Visa Act” or “Canadian Snowbirds Act” would let some Canadians aged 50 and over stay up to 240 days in any 365-day period. At the time of writing, congress.gov shows the current versions, [H.R. 3070](https://www.congress.gov/bill/119th-congress/house-bill/3070) and [S. 2406](https://www.congress.gov/bill/119th-congress/senate-bill/2406), as introduced and referred to committee. Earlier versions in earlier Congresses did not become law. Until a bill is enacted, it changes nothing about your stay.
@@ -51,6 +51,8 @@ USCIS says aliens aged 14 and over who were not registered and fingerprinted whe
 - Carry proof: anyone 18 or older must carry evidence of registration, on a device or printed. USCIS says failing to do so is a misdemeanor.
 
 USCIS must be told of an address change within 10 days. Read the [USCIS page](https://www.uscis.gov/alienregistration) for the current details before you travel.
+
+Going the other way? See [how long a US citizen can stay in Canada](https://whereday.com/blog/how-long-can-us-citizen-stay-in-canada/). Wintering in Mexico instead? See [how long a US citizen can stay in Mexico](https://whereday.com/blog/how-long-can-us-citizen-stay-in-mexico/).
 
 ## US tax days: the substantial presence test
 
@@ -138,5 +140,13 @@ Count 730 days in 5 years.
 - [Compare the US green card rule](https://whereday.com/blog/green-card-time-outside-us/)
 
 Time outside the US for permanent residents.
+
+- [Going the other way? US citizens in Canada](https://whereday.com/blog/how-long-can-us-citizen-stay-in-canada/)
+
+Six months per entry, Entry/Exit records and the 183-day tax test.
+
+- [Heading to Mexico instead?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-mexico/)
+
+Up to 180 days per entry, the officer’s date and the FMM.
 
 Source: https://whereday.com/blog/canadian-snowbird-days-in-us/

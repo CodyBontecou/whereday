@@ -52,7 +52,7 @@ Earlier years. This page gives no absence rule for the 4 years in the 8-year per
 
 ## The official residency calculator
 
-The Irish Immigration Service has a [residency calculator](https://irishimmigration.ie/residency-calculator). Use it to check your reckonable residence from your permissions. This page complements it: it covers how the final-year absence limit works and how to build an accurate list of trips to check against it.
+The Irish Immigration Service has a [residency calculator](https://irishimmigration.ie/residency-calculator). Use it to check your reckonable residence from your permissions. To see the final-year count and the 4-in-8 count side by side from a trip list, with the earliest date both pass, use the [Irish citizenship calculator](https://whereday.com/tools/irish-citizenship-calculator/). This page complements both: it covers how the final-year absence limit works and how to build an accurate list of trips to check against it.
 
 ## Build your absences list
 
@@ -90,7 +90,7 @@ This uses one convention for travel days and ignores special cases. The official
 
 Whereday records which countries you are in on your iPhone and shows the dates behind each total. Its Country Days export is a CSV of country codes and local dates, not departure and return pairs, so you still read your trips from those dates. Whereday’s record starts when you install it and knows nothing about earlier years.
 
-The [days-in-country calculator](https://whereday.com/tools/country-days-calculator/) can check rolling windows. Its 365-day window shows your days in other countries, which helps you build the list. Counting for another country? See the [Canadian citizenship guide](https://whereday.com/blog/canadian-citizenship-physical-presence/) or the [UK absence calculator](https://whereday.com/tools/uk-ilr-absence-calculator/). See also the [Australian citizenship residence guide](https://whereday.com/blog/australian-citizenship-residence-requirement/).
+Paste its CSV into the [Irish citizenship calculator](https://whereday.com/tools/irish-citizenship-calculator/) to turn consecutive days abroad into trips and count them against 70 and 1,460. The [days-in-country calculator](https://whereday.com/tools/country-days-calculator/) can check rolling windows. Its 365-day window shows your days in other countries, which helps you build the list. Counting for another country? See the [Canadian citizenship guide](https://whereday.com/blog/canadian-citizenship-physical-presence/) or the [UK absence calculator](https://whereday.com/tools/uk-ilr-absence-calculator/). See also the [Australian citizenship residence guide](https://whereday.com/blog/australian-citizenship-residence-requirement/).
 
 ## FAQ
 
@@ -112,7 +112,7 @@ Time on a permission granted for a course of education or study is not reckonabl
 
 ### What if I’m a few days short?
 
-Check the dates in the [official calculator](https://irishimmigration.ie/residency-calculator) and apply when you are comfortably over the figure, not at it.
+Enter your trips in the [Irish citizenship calculator](https://whereday.com/tools/irish-citizenship-calculator/) to find the earliest date both counts pass, check it in the [official calculator](https://irishimmigration.ie/residency-calculator) and apply when you are comfortably over the figure, not at it.
 
 ## Keep a day-by-day record of where you were
 
@@ -145,5 +145,9 @@ Check ILR absences and the British citizenship limits.
 - [Applying in New Zealand instead?](https://whereday.com/blog/new-zealand-citizenship-presence-requirement/)
 
 Count 1,350 days and 240 a year.
+
+- [Check your dates with the calculator](https://whereday.com/tools/irish-citizenship-calculator/)
+
+Full days abroad against 70, reckonable days against 1,460 and the earliest date.
 
 Source: https://whereday.com/blog/irish-citizenship-reckonable-residence/

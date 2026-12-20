@@ -27,7 +27,7 @@ class OnboardingReadyTest {
     @Test fun permissionStartsRecordingByDefaultAndAnOffChoiceSurvivesBackNavigation() {
         val finished=mutableListOf<Boolean>()
         val restoration=StateRestorationTester(compose)
-        restoration.setContent {MaterialTheme {Onboarding({},{},authorization=UsageAuthorization.foreground) {finished+=it.start}}}
+        restoration.setContent {MaterialTheme {Onboarding({},{},authorization=LocationAuthorization.foreground) {finished+=it.start}}}
         // On by default, as iOS's last step starts recording: the primary reads "Start my day".
         ready();compose.onNodeWithTag("onboarding-start-now").performScrollTo().assertIsOn()
         compose.onNodeWithTag("onboarding-continue").performScrollTo().assertTextEquals("Start my day")
@@ -41,18 +41,18 @@ class OnboardingReadyTest {
         compose.waitUntil {finished.isNotEmpty()};assertEquals(listOf(false),finished)
     }
     @Test fun revokingPermissionBeforeFinishCannotUseAnEarlierStartChoice() {
-        var authorization by mutableStateOf(UsageAuthorization.foreground)
+        var authorization by mutableStateOf(LocationAuthorization.foreground)
         val finished=mutableListOf<Boolean>()
         compose.setContent {MaterialTheme {Onboarding({},{},authorization=authorization) {finished+=it.start}}}
         ready();compose.onNodeWithTag("onboarding-start-now").performScrollTo().assertIsOn()
-        compose.runOnIdle {authorization=UsageAuthorization.unknown}
+        compose.runOnIdle {authorization=LocationAuthorization.unknown}
         compose.onNodeWithTag("onboarding-start-now").assertDoesNotExist()
         compose.onNodeWithText("Open Whereday").performScrollTo().performClick()
         compose.waitUntil {finished.isNotEmpty()};assertEquals(listOf(false),finished)
     }
     @Test fun busyStartCannotBeSubmittedTwiceAndFailureCanBeFinishedWithRecordingOff() {
         val entered=mutableListOf<Boolean>();val acknowledgment=CompletableDeferred<Unit>()
-        compose.setContent {MaterialTheme {Onboarding({},{},authorization=UsageAuthorization.foreground) {
+        compose.setContent {MaterialTheme {Onboarding({},{},authorization=LocationAuthorization.foreground) {
             entered+=it.start;if(it.start) {acknowledgment.await();throw OnboardingStartFailed()}
         }}}
         ready();compose.onNodeWithText("Start my day").performScrollTo().performClick()
@@ -68,7 +68,7 @@ class OnboardingReadyTest {
     @Test fun darkLargeTextKeepsReadyChoiceAndFinishReachable() {
         var started=false
         compose.setContent {val density=LocalDensity.current;CompositionLocalProvider(LocalDensity provides Density(density.density,1.6f)) {
-            MaterialTheme(colorScheme=darkColorScheme()) {Onboarding({},{},authorization=UsageAuthorization.always) {started=it.start}}
+            MaterialTheme(colorScheme=darkColorScheme()) {Onboarding({},{},authorization=LocationAuthorization.always) {started=it.start}}
         }}
         ready();compose.onNodeWithTag("onboarding-start-now").performScrollTo().assertIsOn()
         compose.onNodeWithText("Start my day").performScrollTo().performClick()

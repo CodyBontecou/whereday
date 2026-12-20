@@ -1,6 +1,6 @@
 # Whereday Feature Baseline
 
-> Candidate update: custom in-app analytics, collectors, queues and install identifiers have been removed. ANL-1 and analytics keys below are historical inventory only; the upgrade removes those keys. Essential location recording, scheduling and purchases remain.
+> Candidate update: custom in-app analytics, collectors, queues and install identifiers have been removed. Anonymous setup counts (no identifier, fixed labels) replaced them on iOS and Android in December 2026; see `docs/analytics/app-milestones.md`. ANL-1 and analytics keys below are historical inventory only; the upgrade removes those keys. Essential location recording, scheduling and purchases remain.
 
 > **Status: canonical feature inventory — generated from a full source audit (all Swift/TS sources, 4 app targets + worker), Aug 2026.**
 > **Purpose:** single source of truth for every feature the app supports, used to structure and manage documentation. Every entry cites implementation files so docs can be traced back to code.

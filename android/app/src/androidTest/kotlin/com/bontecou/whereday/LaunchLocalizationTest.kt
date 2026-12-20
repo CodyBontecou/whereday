@@ -18,7 +18,7 @@ import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.*
 import androidx.test.platform.app.InstrumentationRegistry
 import com.bontecou.whereday.domain.PointSummary
-import com.bontecou.whereday.platform.UsageAuthorization
+import com.bontecou.whereday.platform.LocationAuthorization
 import org.junit.*
 import org.junit.Assert.*
 import java.util.Locale
@@ -82,7 +82,7 @@ class LaunchLocalizationTest {
         val completed=mutableListOf<OnboardingDecision>()
         var locations=0;var notifications=0
         val tester=StateRestorationTester(compose)
-        tester.setContent {Localized(context) {Onboarding({locations++},{notifications++},authorization=UsageAuthorization.foreground) {completed+=it}}}
+        tester.setContent {Localized(context) {Onboarding({locations++},{notifications++},authorization=LocationAuthorization.foreground) {completed+=it}}}
         val titles=listOf(R.string.onboarding_cover_title,R.string.onboarding_intent_title,R.string.onboarding_scrub_title,R.string.onboarding_pen_title,R.string.onboarding_perm_title,
             R.string.onboarding_stamp_title,R.string.onboarding_backfill_title,R.string.onboarding_glance_title,R.string.onboarding_export_title,R.string.onboarding_tonight_title)
         assertEquals(OnboardingStep.entries.size,titles.size)

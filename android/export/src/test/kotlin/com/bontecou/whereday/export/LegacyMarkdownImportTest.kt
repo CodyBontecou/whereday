@@ -32,6 +32,16 @@ class LegacyMarkdownImportTest {
         assertEquals(VisitSource.imported,first.source);assertEquals(Confirmation.unconfirmed,first.confirmation)
         assertEquals(Instant.parse("2026-10-28T00:00:00Z"),result.visits.last().arrivedAt);assertNull(result.visits.last().departedAt)
     }
+    @Test fun visitsExportedFromPhotoSuggestionsKeepTheirPhotosSource() {
+        val result=parse("""
+            ## Monday, October 26, 2026
+            | Arrived | Departed | Lat | Lon | Location | Notes | Source | Status |
+            | --- | --- | --- | --- | --- | --- | --- | --- |
+            | 9:00 AM | 10:00 AM | 18 | -66 | Cafe | - | photos | confirmed |
+        """)
+        assertTrue(result.errors.toString(),result.errors.isEmpty())
+        assertEquals(VisitSource.photos,result.visits.single().source)
+    }
     @Test fun historicalVisitAndPointTablesReadClockTimesUnitsAndMissingValues() {
         val result=parse("""
             ## Monday, October 26, 2026

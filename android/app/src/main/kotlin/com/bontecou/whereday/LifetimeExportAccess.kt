@@ -45,7 +45,7 @@ import com.bontecou.whereday.billing.*
     // A refresh that takes the sheet away also forgets it, so it can't reappear later without a tap.
     LaunchedEffect(sheetAllowed) {if(!sheetAllowed) leaving=false}
     if(leaving && sheetAllowed) BeforeYouGoSheet({leaving=false}) {leaving=false;manage?.invoke()}
-    if(paywall) PaywallDialog(purchase,checkout,buy,restore,dismiss={paywall=false},entry=PaywallEntry.export)
+    if(paywall) PaywallDialog(purchase,checkout,buy,restore,dismiss={paywall=false},entry=PaywallEntry.export,source=com.bontecou.whereday.platform.PurchaseSource.export)
     WdCard(Modifier.testTag("export-access")) {
         Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)) {
             Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)) {

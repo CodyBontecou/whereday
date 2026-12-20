@@ -76,7 +76,7 @@ Worked example. The dates are invented, not a real person. You left the US on 3 
 - Counting both the departure and return days would give 214, and counting neither would give 212. Every version is well over 180 and over 6 months.
 - Thresholds crossed: more than 180 days (you may be treated as seeking admission on return) and more than 6 months (the naturalization presumption applies). It is under 1 year, so the 1-year rows do not apply.
 
-USCIS and CBP rely on their own records, such as your I-94 travel history, and they may count days differently from the convention above. See [how to find your travel history](https://whereday.com/blog/find-your-travel-history/) to get your records, and the CBP site at [i94.cbp.dhs.gov](https://i94.cbp.dhs.gov/). Compare them against your own list before you rely on a count.
+USCIS and CBP rely on their own records, such as your I-94 travel history, and they may count days differently from the convention above. See [how to find your travel history](https://whereday.com/blog/find-your-travel-history/) to get your records, and the CBP site at [i94.cbp.dhs.gov](https://i94.cbp.dhs.gov/). Compare them against your own list before you rely on a count. See also the [I-94 travel history guide](https://whereday.com/blog/i94-travel-history/).
 
 ## Keep a record as you travel
 
@@ -98,6 +98,10 @@ Whereday records the countries you are in each day on your iPhone, and you can e
 [Download free for iPhone](https://apps.apple.com/app/id6761960794)
 
 ## Read next
+
+- [Read your I-94 history](https://whereday.com/blog/i94-travel-history/)
+
+What the CBP list shows, what it misses and how to fix gaps.
 
 - [Counting for US citizenship?](https://whereday.com/tools/naturalization-physical-presence-calculator/)
 

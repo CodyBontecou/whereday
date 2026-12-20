@@ -66,6 +66,13 @@ class WheredayBackupTest {
         assertEquals(BackupCollection.visits,records.first().collection)
     }
 
+    @Test fun photoSuggestionVisitsKeepTheirSourceThroughBackupMapping() {
+        val visit=Visit(id="8e0c7c1d-3e1b-4c33-9a41-6d3c1b2a0099",coordinate=Coordinate(37.8,-122.5),arrivedAt=time,departedAt=time.plusSeconds(600),
+            name="Photo stop",source=VisitSource.photos,confirmation=Confirmation.confirmed)
+        val record=WheredayBackupMapping.record(visit)
+        assertEquals("photos",record.sourceRaw)
+        assertEquals(VisitSource.photos,WheredayBackupMapping.visit(record).source)
+    }
     @Test fun iosRecordsMapToAndroidModelsWithDocumentedChoices() {
         val (_,records)=collect(listOf(opener(iosSingle)))
         val visit=WheredayBackupMapping.visit(records.filterIsInstance<BackupVisitRecord>().single {it.customName!=null})

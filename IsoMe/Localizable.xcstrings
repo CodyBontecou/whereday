@@ -1911,6 +1911,77 @@
         }
       }
     },
+    "Anonymous setup counts help improve Whereday. Turn off in Settings." : {
+      "comment" : "Anonymous setup counts (docs/analytics/app-milestones.md). Non-English values are machine drafts from 2026-12-12; review before release.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تساعد إحصاءات الإعداد المجهولة على تحسين Whereday. يمكنك إيقافها من الإعدادات."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "বেনামী সেটআপ গণনা Whereday উন্নত করতে সাহায্য করে। সেটিংসে বন্ধ করুন।"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anonymous setup counts help improve Whereday. Turn off in Settings."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los recuentos anónimos de configuración ayudan a mejorar Whereday. Desactívalos en Ajustes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Des statistiques de configuration anonymes aident à améliorer Whereday. Désactivez-les dans Paramètres."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "गुमनाम सेटअप गिनती Whereday को बेहतर बनाने में मदद करती है। सेटिंग्स में बंद करें।"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "匿名のセットアップ集計はWheredayの改善に役立ちます。設定でオフにできます。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anonimowe statystyki konfiguracji pomagają ulepszać Whereday. Wyłącz w Ustawieniach."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contagens anônimas de configuração ajudam a melhorar o Whereday. Desative em Configurações."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Анонимная статистика настройки помогает улучшать Whereday. Отключите её в Настройках."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "匿名设置统计有助于改进 Whereday。可在设置中关闭。"
+          }
+        }
+      }
+    },
     "Because you picked “Count days in countries”" : {
       "localizations" : {
         "en" : {
@@ -2611,6 +2682,77 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "乡村日从录音中补充；将日期导出为 CSV。"
+          }
+        }
+      }
+    },
+    "Counts which setup steps are reached. No locations, personal data or identifiers." : {
+      "comment" : "Anonymous setup counts (docs/analytics/app-milestones.md). Non-English values are machine drafts from 2026-12-12; review before release.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تحسب خطوات الإعداد التي تم الوصول إليها. بلا مواقع أو بيانات شخصية أو معرّفات."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "কোন সেটআপ ধাপে পৌঁছানো হয়েছে তা গণনা করে। কোনো অবস্থান, ব্যক্তিগত ডেটা বা শনাক্তকারী নয়।"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Counts which setup steps are reached. No locations, personal data or identifiers."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuenta qué pasos de configuración se alcanzan. Sin ubicaciones, datos personales ni identificadores."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compte les étapes de configuration atteintes. Aucune position, donnée personnelle ni identifiant."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "गिनती करता है कि सेटअप के कौन-से चरण पूरे हुए। कोई स्थान, निजी डेटा या पहचानकर्ता नहीं।"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "どのセットアップ手順まで進んだかを数えます。位置情報、個人データ、識別子は含みません。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liczy, które kroki konfiguracji zostały osiągnięte. Bez lokalizacji, danych osobowych i identyfikatorów."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conta quais etapas da configuração foram alcançadas. Sem localizações, dados pessoais ou identificadores."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Считает, какие шаги настройки пройдены. Без местоположений, личных данных и идентификаторов."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "统计完成了哪些设置步骤。不含位置、个人数据或标识符。"
           }
         }
       }
@@ -4950,6 +5092,149 @@
         }
       }
     },
+    "Names you enter stay in your journal unless you export them or send them through a webhook. Place lookups send coordinates or search queries to Apple. Anonymous setup counts (which setup steps were reached, never locations) can be turned off in Settings." : {
+      "comment" : "Anonymous setup counts (docs/analytics/app-milestones.md). Non-English values are machine drafts from 2026-12-12; review before release.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تظل الأسماء التي تدخلها في دفتر يومياتك ما لم تقم بتصديرها أو إرسالها عبر خطاف على الويب. ترسل عمليات البحث عن الأماكن إحداثيات أو استعلامات بحث إلى Apple. يمكن إيقاف إحصاءات الإعداد المجهولة (خطوات الإعداد التي تم الوصول إليها، وليس المواقع أبدًا) من الإعدادات."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "আপনি যে নামগুলি লিখেছেন সেগুলি আপনার জার্নালেই থাকবে যদি না আপনি সেগুলিকে এক্সপোর্ট করেন বা ওয়েবহুকের মাধ্যমে পাঠান৷ প্লেস লুকআপগুলি অ্যাপলকে স্থানাঙ্ক বা অনুসন্ধান প্রশ্ন পাঠায়। বেনামী সেটআপ গণনা (কোন সেটআপ ধাপে পৌঁছানো হয়েছে, কখনো অবস্থান নয়) সেটিংসে বন্ধ করা যায়।"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Names you enter stay in your journal unless you export them or send them through a webhook. Place lookups send coordinates or search queries to Apple. Anonymous setup counts (which setup steps were reached, never locations) can be turned off in Settings."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los nombres que ingresa permanecen en su diario a menos que los exporte o los envíe a través de un webhook. Las búsquedas de lugares envían coordenadas o consultas de búsqueda a Apple. Los recuentos anónimos de configuración (qué pasos se alcanzaron, nunca ubicaciones) se pueden desactivar en Ajustes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les noms que vous saisissez restent dans votre journal, sauf si vous les exportez ou les envoyez via un webhook. Les recherches de lieux envoient des coordonnées ou des requêtes de recherche à Apple. Les statistiques de configuration anonymes (étapes atteintes, jamais de positions) peuvent être désactivées dans Paramètres."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपके द्वारा दर्ज किए गए नाम आपके जर्नल में तब तक बने रहते हैं जब तक आप उन्हें निर्यात नहीं करते या वेबहुक के माध्यम से नहीं भेजते। स्थान लुकअप Apple को निर्देशांक या खोज क्वेरी भेजते हैं। गुमनाम सेटअप गिनती (कौन-से सेटअप चरण पूरे हुए, कभी स्थान नहीं) सेटिंग्स में बंद की जा सकती है।"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "入力した名前は、エクスポートするか Webhook 経由で送信しない限り、ジャーナルに残ります。場所の検索では、座標または検索クエリが Apple に送信されます。匿名のセットアップ集計（どの手順まで進んだかのみ。位置情報は含みません）は設定でオフにできます。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wpisane nazwy pozostaną w Twoim dzienniku, chyba że je wyeksportujesz lub wyślesz za pośrednictwem webhooka. Wyszukiwanie miejsc wysyła współrzędne lub zapytania do firmy Apple. Anonimowe statystyki konfiguracji (które kroki osiągnięto, nigdy lokalizacje) można wyłączyć w Ustawieniach."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os nomes inseridos permanecem em seu diário, a menos que você os exporte ou envie por meio de um webhook. As pesquisas de locais enviam coordenadas ou consultas de pesquisa para a Apple. As contagens anônimas de configuração (quais etapas foram alcançadas, nunca localizações) podem ser desativadas em Configurações."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Имена, которые вы вводите, остаются в вашем журнале, пока вы их не экспортируете или не отправите через веб-перехватчик. Поиски мест отправляют координаты или поисковые запросы в Apple. Анонимную статистику настройки (какие шаги пройдены, без местоположений) можно отключить в Настройках."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "您输入的姓名会保留在日记中，除非您将其导出或通过 Webhook 发送。地点查找将坐标或搜索查询发送给 Apple。匿名设置统计（仅统计完成了哪些设置步骤，从不包含位置）可在设置中关闭。"
+          }
+        }
+      }
+    },
+    "No thanks" : {
+      "comment" : "Anonymous setup counts (docs/analytics/app-milestones.md). Non-English values are machine drafts from 2026-12-12; review before release.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا، شكرًا"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "না, ধন্যবাদ"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No thanks"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No, gracias"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non merci"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नहीं, धन्यवाद"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "共有しない"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie, dziękuję"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não, obrigado"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет, спасибо"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不用了"
+          }
+        }
+      }
+    },
     "Not recording" : {
       "localizations" : {
         "ar" : {
@@ -7064,6 +7349,148 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "续订直至您在 Apple 设置中取消。"
+          }
+        }
+      }
+    },
+    "Share anonymous setup counts" : {
+      "comment" : "Anonymous setup counts (docs/analytics/app-milestones.md). Non-English values are machine drafts from 2026-12-12; review before release.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مشاركة إحصاءات الإعداد المجهولة"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "বেনামী সেটআপ গণনা শেয়ার করুন"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share anonymous setup counts"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartir recuentos anónimos de configuración"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partager des statistiques de configuration anonymes"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "गुमनाम सेटअप गिनती साझा करें"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "匿名のセットアップ集計を共有"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Udostępniaj anonimowe statystyki konfiguracji"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartilhar contagens anônimas de configuração"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Делиться анонимной статистикой настройки"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "共享匿名设置统计"
+          }
+        }
+      }
+    },
+    "Share anonymous setup counts to help improve Whereday?" : {
+      "comment" : "Anonymous setup counts (docs/analytics/app-milestones.md). Non-English values are machine drafts from 2026-12-12; review before release.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هل تريد مشاركة إحصاءات الإعداد المجهولة للمساعدة في تحسين Whereday؟"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whereday উন্নত করতে বেনামী সেটআপ গণনা শেয়ার করবেন?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share anonymous setup counts to help improve Whereday?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Compartir recuentos anónimos de configuración para ayudar a mejorar Whereday?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partager des statistiques de configuration anonymes pour aider à améliorer Whereday ?"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whereday को बेहतर बनाने में मदद के लिए गुमनाम सेटअप गिनती साझा करें?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wheredayの改善のため、匿名のセットアップ集計を共有しますか？"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Udostępniać anonimowe statystyki konfiguracji, aby pomóc ulepszać Whereday?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartilhar contagens anônimas de configuração para ajudar a melhorar o Whereday?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Делиться анонимной статистикой настройки, чтобы помочь улучшить Whereday?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "共享匿名设置统计以帮助改进 Whereday？"
           }
         }
       }
@@ -97536,77 +97963,6 @@
         }
       }
     },
-    "Names you enter stay in your journal unless you export them or send them through a webhook. Place lookups send coordinates or search queries to Apple. Custom app analytics are removed for all users; updating clears the old local identifier and unsent queue, but does not delete previously received server records." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "تظل الأسماء التي تدخلها في دفتر يومياتك ما لم تقم بتصديرها أو إرسالها عبر خطاف على الويب. ترسل عمليات البحث عن الأماكن إحداثيات أو استعلامات بحث إلى Apple. تتم إزالة تحليلات التطبيق المخصصة لجميع المستخدمين؛ يؤدي التحديث إلى مسح المعرف المحلي القديم وقائمة الانتظار غير المرسلة، ولكنه لا يحذف سجلات الخادم المستلمة مسبقًا."
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "আপনি যে নামগুলি লিখেছেন সেগুলি আপনার জার্নালেই থাকবে যদি না আপনি সেগুলিকে এক্সপোর্ট করেন বা ওয়েবহুকের মাধ্যমে পাঠান৷ প্লেস লুকআপগুলি অ্যাপলকে স্থানাঙ্ক বা অনুসন্ধান প্রশ্ন পাঠায়। সমস্ত ব্যবহারকারীদের জন্য কাস্টম অ্যাপ বিশ্লেষণ সরানো হয়; আপডেট করা পুরানো স্থানীয় শনাক্তকারী এবং অপ্রেরিত সারি সাফ করে, কিন্তু পূর্বে প্রাপ্ত সার্ভার রেকর্ড মুছে দেয় না।"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Names you enter stay in your journal unless you export them or send them through a webhook. Place lookups send coordinates or search queries to Apple. Custom app analytics are removed for all users; updating clears the old local identifier and unsent queue, but does not delete previously received server records."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Los nombres que ingresa permanecen en su diario a menos que los exporte o los envíe a través de un webhook. Las búsquedas de lugares envían coordenadas o consultas de búsqueda a Apple. Los análisis de aplicaciones personalizados se eliminan para todos los usuarios; La actualización borra el antiguo identificador local y la cola no enviada, pero no elimina los registros del servidor recibidos anteriormente."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Les noms que vous saisissez restent dans votre journal, sauf si vous les exportez ou les envoyez via un webhook. Les recherches de lieux envoient des coordonnées ou des requêtes de recherche à Apple. Les analyses d'application personnalisées sont supprimées pour tous les utilisateurs ; la mise à jour efface l'ancien identifiant local et la file d'attente non envoyée, mais ne supprime pas les enregistrements du serveur précédemment reçus."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "आपके द्वारा दर्ज किए गए नाम आपके जर्नल में तब तक बने रहते हैं जब तक आप उन्हें निर्यात नहीं करते या वेबहुक के माध्यम से नहीं भेजते। स्थान लुकअप Apple को निर्देशांक या खोज क्वेरी भेजते हैं। सभी उपयोगकर्ताओं के लिए कस्टम ऐप एनालिटिक्स हटा दिए गए हैं; अद्यतन करने से पुराना स्थानीय पहचानकर्ता और न भेजी गई कतार साफ़ हो जाती है, लेकिन पहले प्राप्त सर्वर रिकॉर्ड नहीं हटते।"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "入力した名前は、エクスポートするか Webhook 経由で送信しない限り、ジャーナルに残ります。場所の検索では、座標または検索クエリが Apple に送信されます。カスタム アプリ分析はすべてのユーザーに対して削除されます。更新すると、古いローカル識別子と未送信のキューがクリアされますが、以前に受信したサーバー レコードは削除されません。"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wpisane nazwy pozostaną w Twoim dzienniku, chyba że je wyeksportujesz lub wyślesz za pośrednictwem webhooka. Wyszukiwanie miejsc wysyła współrzędne lub zapytania do firmy Apple. Niestandardowe analizy aplikacji są usuwane dla wszystkich użytkowników; aktualizacja usuwa stary identyfikator lokalny i niewysłaną kolejkę, ale nie usuwa wcześniej otrzymanych rekordów serwera."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Os nomes inseridos permanecem em seu diário, a menos que você os exporte ou envie por meio de um webhook. As pesquisas de locais enviam coordenadas ou consultas de pesquisa para a Apple. As análises personalizadas de aplicativos são removidas para todos os usuários; a atualização limpa o antigo identificador local e a fila não enviada, mas não exclui os registros do servidor recebidos anteriormente."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Имена, которые вы вводите, остаются в вашем журнале, пока вы их не экспортируете или не отправите через веб-перехватчик. Поиски мест отправляют координаты или поисковые запросы в Apple. Пользовательская аналитика приложений удаляется для всех пользователей; обновление очищает старый локальный идентификатор и неотправленную очередь, но не удаляет ранее полученные записи сервера."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "您输入的姓名会保留在日记中，除非您将其导出或通过 Webhook 发送。地点查找将坐标或搜索查询发送给 Apple。为所有用户删除自定义应用程序分析；更新会清除旧的本地标识符和未发送的队列，但不会删除以前收到的服务器记录。"
-          }
-        }
-      }
-    },
     "Nearby businesses" : {
       "localizations" : {
         "ar" : {
@@ -109731,6 +110087,216 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "“在地图中打开”会在支持时使用你的默认导航应用，否则使用 Apple 地图。"
+          }
+        }
+      }
+    },
+    "Show photos on the map" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عرض الصور على الخريطة"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "মানচিত্রে ছবি দেখান"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show photos on the map"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar fotos en el mapa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher les photos sur la carte"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मानचित्र पर फ़ोटो दिखाएँ"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "地図に写真を表示"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pokaż zdjęcia na mapie"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar fotos no mapa"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показывать фото на карте"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在地图上显示照片"
+          }
+        }
+      }
+    },
+    "Matches photos to your places and adds markers to the map" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يطابق الصور مع أماكنك ويضيف علامات على الخريطة"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ছবিগুলোকে আপনার স্থানের সাথে মেলায় এবং মানচিত্রে মার্কার যোগ করে"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Matches photos to your places and adds markers to the map"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Asocia fotos con tus lugares y añade marcadores al mapa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Associe les photos à vos lieux et ajoute des repères sur la carte"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़ोटो को आपके स्थानों से मिलाता है और मानचित्र पर मार्कर जोड़ता है"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "写真を場所に関連付け、地図にマーカーを追加します"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dopasowuje zdjęcia do Twoich miejsc i dodaje znaczniki na mapie"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Associa fotos aos seus lugares e adiciona marcadores ao mapa"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сопоставляет фото с вашими местами и добавляет метки на карте"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将照片与你的地点匹配,并在地图上添加标记"
+          }
+        }
+      }
+    },
+    "Photo access" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الوصول إلى الصور"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ছবিতে অ্যাক্সেস"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photo access"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acceso a Fotos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accès aux photos"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़ोटो एक्सेस"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "写真へのアクセス"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dostęp do zdjęć"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acesso às Fotos"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Доступ к фото"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "照片访问权限"
           }
         }
       }
@@ -180977,76 +181543,6 @@
         }
       }
     },
-    "DON’T START ON A BLANK PAGE" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DON’T START ON A BLANK PAGE"
-          }
-        },
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "لا تبدأ على صفحة فارغة"
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "একটি ফাঁকা পৃষ্ঠায় শুরু করবেন না"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "NO EMPIECES EN UNA PÁGINA EN BLANCO"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "NE COMMENCEZ PAS SUR UNE PAGE BLANCHE"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "किसी खाली पृष्ठ से प्रारंभ न करें"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "空白のページから始めないでください"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "NIE ZACZYNAJ OD PUSTEJ STRONY"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "NÃO COMECE EM UMA PÁGINA EM BRANCO"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "НЕ НАЧИНАЙТЕ С ПУСТОЙ СТРАНИЦЫ"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "不要从空白页开始"
-          }
-        }
-      }
-    },
     "DRAFTING" : {
       "comment" : "Badge on an unfinished day page.",
       "localizations" : {
@@ -181675,76 +182171,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "导出格式"
-          }
-        }
-      }
-    },
-    "Fill earlier pages." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fill earlier pages."
-          }
-        },
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ملء الصفحات السابقة."
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "আগের পৃষ্ঠাগুলি পূরণ করুন।"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Llene páginas anteriores."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Remplissez les pages précédentes."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "पहले के पन्ने भरें."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "前のページを埋めてください。"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wypełnij wcześniejsze strony."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Preencha as páginas anteriores."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Заполните предыдущие страницы."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "填写前面的页面。"
           }
         }
       }
@@ -187221,76 +187647,6 @@
         }
       }
     },
-    "Your photos already know where you’ve been. Whereday pins them to days and places. They never leave your library." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your photos already know where you’ve been. Whereday pins them to days and places. They never leave your library."
-          }
-        },
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "صورك تعرف بالفعل أين كنت. Whereday يعلقهم على الأيام والأماكن. إنهم لا يغادرون مكتبتك أبدًا."
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "আপনি কোথায় ছিলেন তা আপনার ফটোগুলি ইতিমধ্যেই জানে৷ Whereday দিন দিন এবং স্থান তাদের পিন. তারা কখনই আপনার লাইব্রেরি ছেড়ে যায় না।"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tus fotos ya saben dónde has estado. Whereday los fija en días y lugares. Nunca salen de tu biblioteca."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vos photos savent déjà où vous étiez. Whereday les épingle à des jours et des lieux. Ils ne quittent jamais votre bibliothèque."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "आपकी तस्वीरें पहले से ही जानती हैं कि आप कहां हैं। Whereday उन्हें दिनों और स्थानों पर पिन करता है। वे आपकी लाइब्रेरी कभी नहीं छोड़ते."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "あなたの写真はあなたがどこに行ったかをすでに知っています。 Wheredayそれらを日付と場所にピン留めします。彼らは決してあなたの図書館から離れることはありません。"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Twoje zdjęcia już wiedzą, gdzie byłeś. Whereday przypina je do dni i miejsc. Nigdy nie opuszczają Twojej biblioteki."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Suas fotos já sabem onde você esteve. Whereday os fixa em dias e lugares. Eles nunca saem da sua biblioteca."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ваши фотографии уже знают, где вы были. Whereday привязывает их к дням и местам. Они никогда не покидают вашу библиотеку."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "你的照片已经知道你去过哪里。 Whereday将它们固定在日子和地点。他们永远不会离开你的图书馆。"
-          }
-        }
-      }
-    },
     "Your Watch records the run and hands the points to your iPhone when they’re back together." : {
       "localizations" : {
         "en" : {
@@ -188058,6 +188414,426 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "这次出行是根据你的推断出行设置，从 GPS 历史记录中自动推断的。通过快捷指令开始/停止的新记录会被准确保存并可命名。选择出行方式会保存这次出行，使其保留该方式。"
+          }
+        }
+      }
+    },
+    "Ends %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ينتهي %@"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "শেষ %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ends %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Termina el %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se termine le %@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ को समाप्त"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@に終了"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kończy się %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Termina em %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Заканчивается %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 结束"
+          }
+        }
+      }
+    },
+    "Switch to Lifetime" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التبديل إلى مدى الحياة"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "লাইফটাইমে বদলান"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Switch to Lifetime"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambiar a De por vida"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passer à À vie"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "लाइफ़टाइम पर जाएँ"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "買い切りに切り替える"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przejdź na Dożywotni"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mudar para Vitalício"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перейти на «Навсегда»"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "切换到终身版"
+          }
+        }
+      }
+    },
+    "One-time purchase. Then cancel your subscription so you aren't billed again." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دفعة واحدة. بعدها ألغِ اشتراكك حتى لا يُحاسَب عليه مجددًا."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "এককালীন ক্রয়। এরপর আপনার সাবস্ক্রিপশন বাতিল করুন, যাতে আবার চার্জ না হয়।"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One-time purchase. Then cancel your subscription so you aren't billed again."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pago único. Después, cancela tu suscripción para que no se te cobre de nuevo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Achat unique. Résiliez ensuite votre abonnement pour ne plus être facturé."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "एक बार का भुगतान। इसके बाद अपनी सदस्यता रद्द करें ताकि दोबारा शुल्क न लगे।"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1回のお支払いです。その後、再度請求されないようサブスクリプションを解約してください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jednorazowy zakup. Potem anuluj subskrypcję, aby nie była już naliczana opłata."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compra única. Depois, cancele sua assinatura para não ser cobrado de novo."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разовая покупка. Затем отмените подписку, чтобы с вас больше не списывали деньги."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一次性购买。之后请取消订阅，以免再次扣费。"
+          }
+        }
+      }
+    },
+    "PHOTOS ON YOUR MAP" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PHOTOS ON YOUR MAP"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صورك على الخريطة"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "আপনার মানচিত্রে ফটো"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FOTOS EN TU MAPA"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VOS PHOTOS SUR LA CARTE"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपके नक्शे पर फ़ोटो"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "地図の上の写真"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ZDJĘCIA NA TWOJEJ MAPIE"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FOTOS NO SEU MAPA"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ФОТО НА ВАШЕЙ КАРТЕ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "地图上的照片"
+          }
+        }
+      }
+    },
+    "See your photos on the map." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See your photos on the map."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شاهد صورك على الخريطة."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "আপনার ফটো মানচিত্রে দেখুন।"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mira tus fotos en el mapa."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voyez vos photos sur la carte."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अपनी फ़ोटो नक्शे पर देखें।"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "写真を地図で見よう。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zobacz swoje zdjęcia na mapie."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veja suas fotos no mapa."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Смотрите свои фото на карте."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在地图上查看你的照片。"
+          }
+        }
+      }
+    },
+    "Geotagged photos show up as pins on your map and in outings, next to what Whereday records. They never leave your library." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geotagged photos show up as pins on your map and in outings, next to what Whereday records. They never leave your library."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تظهر الصور الموسومة جغرافيًا كدبابيس على خريطتك وفي الخرجات، بجانب ما يسجله Whereday. ولا تغادر مكتبتك أبدًا."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "জিওট্যাগ করা ফটো আপনার মানচিত্রে পিন হিসেবে এবং আউটিংয়ে দেখা যায়, Whereday যা রেকর্ড করে তার পাশে। এগুলো কখনও আপনার লাইব্রেরি ছেড়ে যায় না।"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las fotos con ubicación aparecen como marcadores en tu mapa y en las salidas, junto a lo que Whereday registra. Nunca salen de tu biblioteca."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les photos géolocalisées apparaissent comme repères sur votre carte et dans les sorties, à côté de ce que Whereday enregistre. Elles ne quittent jamais votre photothèque."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जियोटैग की गई फ़ोटो आपके नक्शे पर पिन के रूप में और आउटिंग में, Whereday जो रिकॉर्ड करता है उसके साथ दिखती हैं। वे आपकी लाइब्रेरी कभी नहीं छोड़तीं।"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "位置情報付きの写真は、Wheredayの記録と並んで、地図上のピンや外出に表示されます。写真がライブラリの外に出ることはありません。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zdjęcia z lokalizacją pojawiają się jako pinezki na mapie i w wyjściach, obok tego, co zapisuje Whereday. Nigdy nie opuszczają Twojej biblioteki."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotos com localização aparecem como marcadores no seu mapa e nos passeios, ao lado do que o Whereday registra. Elas nunca saem da sua biblioteca."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фото с геометками появляются как отметки на карте и в прогулках, рядом с тем, что записывает Whereday. Они никогда не покидают вашу библиотеку."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "带地理标记的照片会作为图钉显示在你的地图和外出记录中，与 Whereday 记录的内容并列。它们绝不会离开你的照片库。"
           }
         }
       }

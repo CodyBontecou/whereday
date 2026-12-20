@@ -130,6 +130,10 @@ New-user tracking access and native file-writing access depend on your plan and 
 
 Use the [GPX 1.1 schema documentation](https://www.topografix.com/GPX/1/1/) for point and segment structure, the [KML track reference](https://developers.google.com/kml/documentation/kmlreference#gxtrack) for timed tracks and interpolation, and [GeoJSON RFC 7946](https://www.rfc-editor.org/rfc/rfc7946) for positions, geometry and properties. App support must be checked separately from the format’s capabilities.
 
+## Where does your history live?
+
+Not sure whether your iPhone history can be exported at all? See [export iPhone location history to GPX or CSV](https://whereday.com/blog/export-iphone-location-history/).
+
 ## Open a GeoJSON file locally
 
 To see what is inside a GeoJSON file, or save its points and lines as GPX or KML, use the [local GeoJSON viewer](https://whereday.com/tools/geojson-viewer/). Nothing is uploaded.

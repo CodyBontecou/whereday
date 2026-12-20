@@ -38,6 +38,38 @@ object RouteLegs {
         return legs
     }
 
+    /** Each movement as one two-point leg, origin then destination: the last fix at the stay it left (or the first fix outside any
+     *  stay) to the first fix at the stay it reached (or the last fix outside any stay). Drawn as an arc by default. */
+    fun movements(segments:List<List<TrackPoint>>,visits:List<Visit>):List<RouteLeg> {
+        val inks=PlaceInks.index(visits)
+        val sorted=visits.sortedWith(compareBy({it.arrivedAt},{it.id}))
+        fun stay(time:Instant)=sorted.lastOrNull {it.arrivedAt<=time && (it.departedAt==null || time<=it.departedAt)}
+        val legs=mutableListOf<RouteLeg>()
+        fun emit(origin:TrackPoint,end:TrackPoint,target:Visit?) {
+            if(origin.id==end.id) return
+            val key=target?.let(::placeKey)
+            legs+=RouteLeg(key,key?.let(inks::get),listOf(origin,end))
+        }
+        segments.forEach {segment->
+            var origin:TrackPoint?=null;var originStay:String?=null;var moving=false;var firstOutside:TrackPoint?=null;var last:TrackPoint?=null
+            segment.forEach {point->
+                val at=stay(point.time)
+                if(at!=null) {
+                    val from=origin
+                    if(from!=null && (moving || (originStay!=null && originStay!=at.id))) emit(from,point,at)
+                    origin=point;originStay=at.id;moving=false;firstOutside=null
+                } else if(!moving) {
+                    moving=true;firstOutside=point
+                    if(origin==null) origin=point
+                }
+                last=point
+            }
+            val from=origin;val end=last
+            if(moving && from!=null && end!=null) emit(from,end,firstOutside?.let {destination(it.time,sorted)})
+        }
+        return legs
+    }
+
     /** Ink for a line that starts at [time]: road-matched lines carry no fixes of their own. */
     fun inkAt(time:Instant,visits:List<Visit>):Int? = destination(time,visits)?.let {PlaceInks.index(visits)[placeKey(it)]}
 

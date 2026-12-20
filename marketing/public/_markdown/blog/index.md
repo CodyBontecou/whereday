@@ -81,6 +81,14 @@ Find existing Apple or Google records, check why a day is empty, and understand 
 
 Guide
 
+### [Google Maps Timeline: is it still available, and where is it now?](https://whereday.com/blog/google-maps-timeline/)
+
+Where to find Timeline on Android, iPhone and computer, why it is empty, and how to keep a copy.
+
+[Read the Timeline guide](https://whereday.com/blog/google-maps-timeline/)
+
+Guide
+
 ### [Android location history: where Google Timeline lives now](https://whereday.com/blog/android-location-history/)
 
 Open Timeline on Android, see why it is empty, export it and keep your own history.
@@ -118,6 +126,14 @@ Guide
 Combine CBP records, passports, email and phone history into one checked list of trips and dates.
 
 [Read the travel history guide](https://whereday.com/blog/find-your-travel-history/)
+
+Guide
+
+### [I-94 Travel History: What It Shows, What It Misses](https://whereday.com/blog/i94-travel-history/)
+
+Where to see it, why a trip can be missing, which CBP office handles which error.
+
+[Read the I-94 travel history guide](https://whereday.com/blog/i94-travel-history/)
 
 Guide
 
@@ -227,6 +243,14 @@ Step by step · 3 of 3
 
 Make a restorable copy or turn your visits into a readable note.
 
+Guide
+
+### [Export iPhone location history to GPX or CSV](https://whereday.com/blog/export-iphone-location-history/)
+
+Which sources can be exported, which cannot, and how to get a GPX or CSV file from Google Timeline or from Whereday.
+
+[See what you can export](https://whereday.com/blog/export-iphone-location-history/)
+
 Backup and restore guide
 
 ### [Back up and restore your location history](https://whereday.com/blog/back-up-iphone-location-history/)
@@ -250,6 +274,94 @@ Permanent residence guide
 Which 5-year window applies, what counts as a day, and how many days you can still spend abroad, with an invented example.
 
 [Count your days](https://whereday.com/blog/canada-pr-residency-obligation/)
+
+Guide
+
+### [How long can a US citizen stay in Canada?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-canada/)
+
+Six months per entry, what leaving and returning does, how Canada records exits, and why the 183-day tax rule is a different count.
+
+[Read the guide](https://whereday.com/blog/how-long-can-us-citizen-stay-in-canada/)
+
+Guide
+
+### [How long can a US citizen stay in Mexico?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-mexico/)
+
+Up to 180 days per entry, why the officer’s date and your FMM count, what leaving and returning does, and why tax residence is a different test.
+
+[Read the guide](https://whereday.com/blog/how-long-can-us-citizen-stay-in-mexico/)
+
+Guide
+
+### [How long can a US citizen stay in the UK?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-uk/)
+
+Up to 6 months per visit, what the ETA changes, why repeat visits matter, and why UK tax residence is a different test.
+
+[Read the guide](https://whereday.com/blog/how-long-can-us-citizen-stay-in-uk/)
+
+Guide
+
+### [How long can a US citizen stay in Australia?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-australia/)
+
+Up to 3 months each time you enter on an ETA valid for 12 months. How the clock restarts, what Home Affairs says about repeat visits, and how to stay longer.
+
+[Read the guide](https://whereday.com/blog/how-long-can-us-citizen-stay-in-australia/)
+
+Guide
+
+### [How long can a US citizen stay in Ireland?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-ireland/)
+
+Up to 90 days, set by the officer’s stamp. Why Ireland is not Schengen, why the UK is a separate clock, and what extensions cover.
+
+[Read the guide](https://whereday.com/blog/how-long-can-us-citizen-stay-in-ireland/)
+
+Guide
+
+### [How long can a US citizen stay in Vietnam?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-vietnam/)
+
+Up to 90 days per e-visa entry, the 30-day Phu Quoc exception, why some sites say 30 days, longer-stay options and the 183-day tax rule.
+
+[Read the guide](https://whereday.com/blog/how-long-can-us-citizen-stay-in-vietnam/)
+
+Guide
+
+### [How long can a US citizen stay in India?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-india/)
+
+180 days in a calendar year on e-Tourist and paper tourist visas, the 30-day e-visa, a visa table, an invented three-trip count and longer-stay options.
+
+[Read the guide](https://whereday.com/blog/how-long-can-us-citizen-stay-in-india/)
+
+Guide
+
+### [How long can a US citizen stay in Thailand?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-thailand/)
+
+30 days visa-exempt per entry since 15 September 2026, one 30-day extension, why some sites still say 60, longer-stay visas and the 180-day tax test.
+
+[Read the guide](https://whereday.com/blog/how-long-can-us-citizen-stay-in-thailand/)
+
+Guide
+
+### [How long can a US citizen stay in Japan?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-japan/)
+
+Up to 90 days per visa-free entry, what is officer discretion versus a published rule, extensions, long-stay and digital nomad options, JESTA, and an invented three-trip count.
+
+[Read the guide](https://whereday.com/blog/how-long-can-us-citizen-stay-in-japan/)
+
+Guide
+
+### [How long can a US citizen stay in the Philippines?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-philippines/)
+
+30 days visa-free, how extensions work at the Bureau of Immigration, the ECC after six months, the Balikbayan one-year privilege, and an invented day-by-day count.
+
+[Read the guide](https://whereday.com/blog/how-long-can-us-citizen-stay-in-philippines/)
+
+Guide
+
+### [How long can a US citizen stay in Europe?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-europe/)
+
+Up to 90 days in any 180 across all Schengen countries, why country-hopping does not reset it, a worked example, and what EES and ETIAS change.
+
+[Read the guide](https://whereday.com/blog/how-long-can-us-citizen-stay-in-europe/)
 
 Guide
 

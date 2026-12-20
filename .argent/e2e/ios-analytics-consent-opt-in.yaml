@@ -1,0 +1,76 @@
+# Setup counts consent, opt-in region: the first onboarding screen asks before anything is
+# recorded, and Allow removes the prompt (docs/analytics/app-milestones.md).
+# iOS pool simulator (iPhone 18 Pro, 402x874 pt, portrait, English, default text size).
+#
+# Prerequisites: Whereday Debug build installed. Debug builds never POST and look up no
+# region; `-UITEST_ANALYTICS_REGION opt-in` forces the opt-in rule with fresh in-memory
+# consent state on every launch, so the run is repeatable without reinstalling.
+# Side effects: none persisted (consent lives in memory under the override). Allow logs
+# `onboarding_step|cover` under the AppMilestones logger category; nothing is sent.
+#
+# Coordinate exception: the Allow button carries accessibilityIdentifier
+# onboarding-analytics-allow, but Argent's iOS runner tree exposes SwiftUI buttons only as
+# anonymous AXButton nodes (same as onboarding-page-one.yaml), so the recorder derived a
+# role-only selector. The tap keeps the point it was recorded at (the accessibility frame
+# centre of onboarding-analytics-allow), and raw await-ui-element checks on the ids, which
+# read the accessibility tree that carries them, prove the result.
+version: 2
+requires:
+  platform: ios
+steps:
+  - echo: Launch onboarding with an opt-in region forced; expect the cover with the
+      Allow / No thanks prompt
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - -hasCompletedOnboarding
+          - NO
+          - --onboarding-page=0
+          - -UITEST_ANALYTICS_REGION
+          - opt-in
+          - -Notelet.LatestSeenAppVersion
+          - "2.0"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+          - -webhook.enabled
+          - NO
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: onboarding-step-0
+      timeoutMs: 20000
+  - await: { idle: true }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: onboarding-analytics-decline
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: onboarding-analytics-allow
+  - echo: Cover shows the consent prompt; tap Allow; expect the prompt to go away
+      and the cover to stay
+  - tool: gesture-tap
+    args: { x: 0.835, y: 0.787 }
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: onboarding-analytics-allow
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: onboarding-analytics-decline
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: onboarding-step-0

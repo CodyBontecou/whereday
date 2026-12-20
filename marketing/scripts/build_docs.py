@@ -242,11 +242,15 @@ BODIES["photos"] = """
 <h2>Controls</h2>
 <ul>
 <li><strong>Automatic syncing</strong> (off by default) re-scans your library in the background, at most every 10 minutes, and re-syncs whenever your library changes.</li>
-<li><strong>Map markers</strong> (off by default) — enable with <strong>Photos</strong> in the map's Layers sheet or in Settings; nearby photos group into stacked clusters with a count badge.</li>
+<li><strong>Map markers</strong> (off by default) — enable with <strong>Photos</strong> in the map's Layers sheet or in <strong>Settings → Photos</strong> (Show photos on the map); nearby photos group into stacked clusters with a count badge.</li>
 <li><strong>Images, Pins, or Dots</strong> — the Photos row in Layers chooses thumbnails, plain pins, or small dots for the markers.</li>
 <li>Tap any marker for a quick view, or open it full-screen to swipe through the day's photos.</li>
 </ul>
 <p>If a photo disappears from your library (with full access), Whereday cleans up its record automatically.</p>
+
+<h2>Suggested visits from photos</h2>
+<p>To backfill days you didn't record, open the Timeline and tap the photos button (<em>Suggested from photos</em>). Whereday groups geotagged photos taken within about 150 m of each other into suggested visits: arrival is the first photo and departure the last, plus a few minutes. They start at the last 12 weeks, the same window as the onboarding heatmap, and <em>Look further back</em> extends it.</p>
+<p>Suggestions are never mixed into your recorded history. Tap <em>Add to Timeline</em> to save one as a visit marked <em>From photos</em> (it is kept in exports and backups), or <em>Dismiss</em> to hide it. Recorded and imported visits always win: a suggestion that overlaps one is not shown. Places are named with reverse geocoding. Everything is computed on your device.</p>
 
 <p>See also: <a href="/blog/iphone-photos-map/">See your photos on a map on iPhone</a>, including why photos go missing from Apple's Photos map.</p>
 """
@@ -595,6 +599,7 @@ BODIES["privacy-data"] = """
 <tr><td><strong>Apple geocoding</strong></td><td>Coordinates of a visit (to fetch its name/address)</td><td>When naming visits</td><td>Settings → Location names</td></tr>
 <tr><td><strong>Apple Maps</strong></td><td>Search terms / route segment endpoints (place search, suggestions, road-matched lines, lock-screen map images)</td><td>When you use those features</td><td>Features are opt-in per use; road-matching toggle in map filters</td></tr>
 <tr><td><strong>Earlier-version Whereday analytics</strong></td><td>Onboarding steps, permission choices, purchase outcomes, app version, and an installation-linked random ID — <strong>never</strong> coordinates, visits, routes, or anything you type</td><td>On by default in earlier versions; disabled in production version 1.8</td><td>Updating to 1.8 stops sending and discards unsent events; it does not erase received records</td></tr>
+<tr><td><strong>Anonymous setup counts (newer versions)</strong></td><td>Fixed onboarding step names and labels (for example "location step appeared"), consent type, platform and app version: no identifier, location, place name, date or anything you type</td><td>On by default outside the EEA, UK and Switzerland; there only after you tap Allow</td><td>Settings → Share anonymous setup counts (iPhone: under Help &amp; diagnostics; also deletes unsent counts)</td></tr>
 <tr><td><strong>Export scheduler</strong></td><td>Time zone, schedule times, push token, separate installation ID — <strong>timing/routing metadata only</strong>, no location or file contents</td><td>Only if you enable Auto Export</td><td>Turn Auto Export off to remove the active schedule after a successful sync; device registrations may remain</td></tr>
 <tr><td><strong>Earlier-version myself.md purchase claims</strong></td><td>Signed purchase proof for eligibility; retained purchase reference and account linkage after redemption</td><td>Only after choosing to verify an eligible purchase; disabled in version 1.8</td><td>Do not initiate a claim; account deletion and limited retained purchase-protection records follow the <a href="/privacy">Privacy Policy</a></td></tr>
 <tr><td><strong>Your webhook</strong></td><td>Location points and visits, in your chosen format</td><td>Only after you configure an endpoint</td><td>Disable webhooks (off by default)</td></tr>

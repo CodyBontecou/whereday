@@ -196,12 +196,16 @@ See how Whereday records country days and exports the CSV.
 
 Check past trips against official and personal records.
 
-- [Applying in Australia instead?](https://whereday.com/blog/australian-citizenship-residence-requirement/)
+- [Applying in Australia instead?](https://whereday.com/tools/australian-citizenship-calculator/)
 
-Count days in and outside Australia.
+Check the 4-year, 12-month and 90-day limits.
 
 - [Keeping Canadian PR status?](https://whereday.com/tools/pr-residency-obligation-calculator/)
 
 Count 730 days in 5 years.
+
+- [Counting for Irish citizenship?](https://whereday.com/tools/irish-citizenship-calculator/)
+
+Check 70 days in the final year and 1,825 days.
 
 Source: https://whereday.com/tools/nz-citizenship-presence-calculator/
