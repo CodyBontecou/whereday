@@ -487,6 +487,19 @@ PAGES.append({
 })
 
 PAGES.append({
+    "path": "/blog/how-long-can-us-citizen-stay-in-costa-rica/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "US citizen stay in Costa Rica",
+    "type": "BlogPosting",
+    "title": "How Long Can a US Citizen Stay in Costa Rica? — Whereday",
+    "headline": "How long can a US citizen stay in Costa Rica? (up to 180 days, the officer’s stamp)",
+    "description": "No visa for tourism and up to 180 days per entry, but the officer sets the number and stamps it. Onward ticket, extensions, re-entry and counting your days.",
+    "lede": "Up to 180 days is a maximum, not a default: what the officer looks at, who can extend, what the rules do not say about leaving and returning, and an invented count.",
+    "published": "2026-12-20", "modified": "2026-12-20",
+    "source": "how-long-can-us-citizen-stay-in-costa-rica.html",
+    "image": "/screenshots/map-home.png",
+    "image_alt": "Whereday’s map home with a route coloured by place, using invented data",
+})
+
+PAGES.append({
     "path": "/blog/how-long-can-us-citizen-stay-in-uk/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "US citizen stay in the UK",
     "type": "BlogPosting",
     "title": "How Long Can a US Citizen Stay in the UK? — Whereday",
@@ -1138,7 +1151,16 @@ RELATED = {
      ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.'),
      ('/blog/183-day-rule/', 'Which 183-day rule do you mean?', 'Why 183 days is a tax concept, not an immigration one.'),
      ('/blog/how-long-can-us-citizen-stay-in-philippines/', 'Heading to the Philippines?', 'Thirty days, extensions at BI and the ECC after six months.')],
+  '/blog/how-long-can-us-citizen-stay-in-costa-rica/': [
+     ('/blog/how-long-can-us-citizen-stay-in-mexico/', 'Sister guide: Mexico', 'Up to 180 days per entry, the officer’s date and the FMM.'),
+     ('/blog/how-long-can-us-citizen-stay-in-canada/', 'Heading to Canada instead?', 'Six months per entry, Entry/Exit records and the 183-day tax test.'),
+     ('/tools/country-days-calculator/', 'Count your days', 'Check rolling windows and calendar-year totals.'),
+     ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.'),
+     ('/blog/183-day-rule/', 'Which 183-day rule do you mean?', 'Why 183 days is a tax concept, not an immigration one.'),
+     ('/blog/find-your-travel-history/', 'Find the dates for your trips', 'Check past entries and exits against official and personal records.'),
+     ('/compare/days-in-country-tracker-apps/', 'Compare days-in-country tracker apps', 'Side by side.')],
   '/blog/how-long-can-us-citizen-stay-in-mexico/': [
+     ('/blog/how-long-can-us-citizen-stay-in-costa-rica/', 'Heading to Costa Rica instead?', 'Up to 180 days per entry, set by the officer’s stamp.'),
      ('/blog/how-long-can-us-citizen-stay-in-canada/', 'Sister guide: US citizens in Canada', 'Six months per entry, Entry/Exit records and the 183-day tax test.'),
      ('/tools/country-days-calculator/', 'Count your days', 'Check rolling windows and calendar-year totals.'),
      ('/blog/track-days-in-country-iphone/', 'Record the dates automatically', 'See how Whereday records country days and exports the CSV.'),
@@ -1148,6 +1170,7 @@ RELATED = {
      ('/blog/how-long-can-us-citizen-stay-in-uk/', 'Heading to the UK instead?', 'Six months per visit, the ETA and repeat visits.'),
      ('/blog/how-long-can-us-citizen-stay-in-philippines/', 'Heading to the Philippines?', 'Thirty days, extensions at BI and the ECC after six months.')],
   '/blog/how-long-can-us-citizen-stay-in-canada/': [
+     ('/blog/how-long-can-us-citizen-stay-in-costa-rica/', 'Heading to Costa Rica instead?', 'Up to 180 days per entry, set by the officer’s stamp.'),
      ('/blog/canadian-snowbird-days-in-us/', 'The mirror case', 'Canadians counting US days: admission, registration, tax and health coverage.'),
      ('/blog/183-day-rule/', 'Which 183-day rule do you mean?', 'The US, UK and treaty tests compared.'),
      ('/tools/country-days-calculator/', 'Count days from a CSV', 'Check rolling windows and calendar-year totals.'),
