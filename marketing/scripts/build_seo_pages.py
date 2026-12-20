@@ -367,6 +367,19 @@ PAGES.append({
 })
 
 PAGES.append({
+    "path": "/blog/google-maps-visited-places/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Google Maps visited places",
+    "type": "BlogPosting",
+    "title": "Google Maps Visited Places: See Everywhere You’ve Been — Whereday",
+    "headline": "Google Maps visited places: see everywhere you’ve been",
+    "description": "Open Google Maps, tap your profile picture, Your Timeline, then Places. See one place's visits and why your list may be empty. Not on a computer.",
+    "lede": "How to see the places you’ve been in Google Maps on Android and iPhone, every visit to one place, why the list is empty, and what a computer can’t do.",
+    "published": "2026-12-20", "modified": "2026-12-20",
+    "source": "google-maps-visited-places.html",
+    "image": "/screenshots/map-home.png",
+    "image_alt": "Whereday map of a day’s route; the data is invented",
+})
+
+PAGES.append({
     "path": "/blog/android-location-history/", "section": "Guides", "section_path": "/blog/", "breadcrumb": "Google Maps Timeline on Android",
     "type": "BlogPosting",
     "title": "Google Maps Timeline on Android: Open, Fix, Export — Whereday",
@@ -815,6 +828,7 @@ PAGES.append({
 
 RELATED = {
  '/blog/apple-maps-history/': [
+     ('/blog/google-maps-visited-places/', 'Meant Google Maps instead?', 'See visited places in Google Maps Timeline.'),
      ('/compare/location-history-apps-iphone/', 'Which apps record places automatically?', 'Compare Apple, Google and third-party loggers on export and privacy.')],
  '/tools/geojson-viewer/': [
      ('/tools/gpx-viewer/', 'Check the GPX you saved',
@@ -883,11 +897,13 @@ RELATED = {
       'See what each format keeps, with the same invented trip.'),
      ('/blog/gpx-to-google-maps/', 'Put it on Google Maps or Earth', 'Import the GPX into My Maps on a computer, then view it on iPhone.')],
  '/blog/google-maps-timeline/': [
+     ('/blog/google-maps-visited-places/', 'See every place you’ve been', 'Places tab, one place’s visits, and why the list is empty.'),
      ('/blog/google-maps-timeline-iphone/', 'Timeline on iPhone', 'Find, back up and export it on iPhone.'),
      ('/blog/android-location-history/', 'Timeline on Android', 'Open it, fix gaps and export it.'),
      ('/blog/import-google-timeline-iphone/', 'Import a Google Timeline export', 'Preview visits and points before saving anything.'),
      ('/compare/google-maps-timeline/', 'Compare Whereday and Google Timeline', 'Recording, storage, backup and export side by side.')],
  '/blog/android-location-history/': [
+     ('/blog/google-maps-visited-places/', 'See every place you’ve been', 'Places tab, one place’s visits, and why the list is empty.'),
      ('/blog/google-maps-timeline/', 'Is Timeline still available?', 'Where to find it on each device, and why it may be empty.'),
      ('/blog/google-maps-timeline-iphone/', 'On iPhone instead?', 'Find Timeline, back it up and export it on iPhone.'),
      ('/blog/import-google-timeline-iphone/', 'Import a Google Timeline export', 'Preview visits and points before saving anything.'),
