@@ -88,6 +88,9 @@ figcaption { max-width: 320px; color: var(--muted); font-size: 14px; line-height
 .closing a:not(.button) { color: #F08A6B; }
 .closing .button { background: var(--paper); border-color: var(--paper); color: var(--ink); }
 .closing .button:hover { background: #ECE6D8; border-color: #ECE6D8; }
+.closing .button + .button { margin: 8px 0 0 8px; }
+.closing .button-outline { background: transparent; color: var(--paper); }
+.closing .button-outline:hover { background: transparent; border-color: #ECE6D8; color: #ECE6D8; }
 .card { padding: 24px; border: 1px solid var(--rule); border-radius: 18px; background: var(--card); }
 .site-footer { border-top: 1px solid var(--rule); }
 .article-toc { padding: 24px; border: 1px solid var(--rule); border-radius: 18px; background: var(--card); margin-top: 24px; }
@@ -348,12 +351,12 @@ nav.top.shared-navigation { background: rgba(243, 239, 230, 0.9); border-bottom-
 
 <section aria-labelledby="own-journal">
   <h2 id="own-journal">Keep a history that isn’t tied to one app’s settings</h2>
-  <p>Whereday is a separate journal for recording from now on. It records future visits and GPS routes on iPhone and Apple Watch, keeps them on the device, and shows a map of each day with a <a href="/docs/timeline-outings/">day-by-day timeline</a>. It exports GPX, KML, GeoJSON, CSV, JSON and Markdown (<a href="/docs/export-import/">export and import</a>), and needs no Whereday account. See <a href="/docs/tracking/">tracking</a> for how recording works.</p>
+  <p>Whereday is a separate journal for recording from now on. It records future visits and GPS routes on iPhone, Apple Watch and Android, keeps them on the device, and shows a map of each day with a <a href="/docs/timeline-outings/">day-by-day timeline</a>. It exports GPX, KML, GeoJSON, CSV, JSON and Markdown (<a href="/docs/export-import/">export and import</a>), and needs no Whereday account. See <a href="/docs/tracking/">tracking</a> for how recording works.</p>
   <figure class="product-example"><img src="/screenshots/map-home.png" alt="Whereday map of a day’s route" loading="lazy" decoding="async"></figure>
   <p>If you saved a supported Google JSON file, Whereday can import it with a preview. Import single files, keep the original, and expect that not every Google activity carries over: see the <a href="/blog/import-google-timeline-iphone/">import guide</a>.</p>
   <p><strong>Access.</strong> New users need an eligible trial, subscription or Lifetime purchase to track. Existing users keep their prior rights. Import and Export Preview are free. The App Store sheet is authoritative for prices. Installing Whereday cannot reconstruct days that were never recorded.</p>
   <p>Compare options in <a href="/compare/google-maps-timeline/">Whereday and Google Timeline</a> and <a href="/compare/location-history-apps-iphone/">location history apps for iPhone</a>, or see <a href="/blog/view-location-history-iphone/">how to view your iPhone location history</a> and <a href="/blog/back-up-iphone-location-history/">back up what you record</a>.</p>
-  <p><a class="button" href="https://apps.apple.com/app/id6761960794">Download free for iPhone</a></p>
+  <p><a class="button" href="https://apps.apple.com/app/id6761960794">Download free for iPhone</a> <a class="button button-outline" href="https://play.google.com/store/apps/details?id=com.bontecou.whereday">Get it on Google Play</a></p>
 </section>
 
 <section aria-labelledby="faq">
@@ -369,7 +372,7 @@ nav.top.shared-navigation { background: rgba(243, 239, 230, 0.9); border-bottom-
 <section class="closing" aria-labelledby="start-journal">
   <h2 id="start-journal">Record the days you want to keep.</h2>
   <p>Whereday records from now on and can’t fill in days nobody recorded.</p>
-  <a class="button" href="https://apps.apple.com/app/id6761960794">Download free for iPhone</a>
+  <a class="button" href="https://apps.apple.com/app/id6761960794">Download free for iPhone</a> <a class="button button-outline" href="https://play.google.com/store/apps/details?id=com.bontecou.whereday">Get it on Google Play</a>
 </section>
 
 <p class="source-note">Google steps follow Google Maps Help, Manage your Timeline (iOS), checked November 21, 2026; menu labels can change during rollouts. The 2023 changes are as stated in Google’s Keyword post of December 12, 2023. Whereday claims follow its export and import, tracking and timeline docs.</p>
@@ -377,7 +380,7 @@ nav.top.shared-navigation { background: rgba(243, 239, 230, 0.9); border-bottom-
     </article>
     <nav class="article-toc" aria-labelledby="read-next-title"><h2 id="read-next-title">Read next</h2><ul><li><a href="/blog/google-maps-timeline/">Is Timeline still available?</a><p>Where to find it on each device, and why it may be empty.</p></li><li><a href="/blog/import-google-timeline-iphone/">Import a saved Google JSON</a><p>Preview visits and points before saving anything.</p></li><li><a href="/tools/google-timeline-inspector/">Check what is inside your export</a><p>Inspect a Timeline JSON locally in your browser.</p></li><li><a href="/compare/google-maps-timeline/">Compare Whereday and Google Timeline</a><p>Recording, storage, backup and export side by side.</p></li><li><a href="/compare/google-timeline-alternatives-iphone/">Leaving Timeline?</a><p>Compare apps that can replace it, by Google export format.</p></li></ul></nav>
   </main>
-  <footer class="site-footer"><a class="brand" href="/">Whereday · isolated.tech</a><div class="footer-links"><a href="/blog/">Guides</a><a href="/compare/">Compare</a><a href="/docs/">Docs</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><!--email_off--><a href="mailto:cody.bontecou@gmail.com">Support</a><!--/email_off--></div></footer>
+  <footer class="site-footer"><a class="brand" href="/">Whereday · isolated.tech</a><div class="footer-links"><a href="/blog/">Guides</a><a href="/compare/">Compare</a><a href="/docs/">Docs</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><!--email_off--><a href="mailto:cody.bontecou@gmail.com">Support</a><!--/email_off--><a href="https://apps.apple.com/app/id6761960794">App Store</a><a href="https://play.google.com/store/apps/details?id=com.bontecou.whereday">Google Play</a></div></footer>
   <!-- Cloudflare Web Analytics -->
 <script>
 (function () {

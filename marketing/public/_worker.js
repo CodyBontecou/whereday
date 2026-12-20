@@ -16,6 +16,7 @@ const pages = {
   "/blog/find-your-travel-history/": "/_markdown/blog/find-your-travel-history/index.md",
   "/blog/google-maps-timeline/": "/_markdown/blog/google-maps-timeline/index.md",
   "/blog/google-maps-timeline-iphone/": "/_markdown/blog/google-maps-timeline-iphone/index.md",
+  "/blog/google-maps-visited-places/": "/_markdown/blog/google-maps-visited-places/index.md",
   "/blog/google-timeline-json-formats/": "/_markdown/blog/google-timeline-json-formats/index.md",
   "/blog/gpx-kml-geojson-location-history/": "/_markdown/blog/gpx-kml-geojson-location-history/index.md",
   "/blog/gpx-to-google-maps/": "/_markdown/blog/gpx-to-google-maps/index.md",

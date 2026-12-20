@@ -89,6 +89,14 @@ Where to find Timeline on Android, iPhone and computer, why it is empty, and how
 
 Guide
 
+### [Google Maps visited places: see everywhere you’ve been](https://whereday.com/blog/google-maps-visited-places/)
+
+Places tab, one place’s visits, why the list is empty, and why a computer can’t show it.
+
+[Read the visited places guide](https://whereday.com/blog/google-maps-visited-places/)
+
+Guide
+
 ### [Android location history: where Google Timeline lives now](https://whereday.com/blog/android-location-history/)
 
 Open Timeline on Android, see why it is empty, export it and keep your own history.

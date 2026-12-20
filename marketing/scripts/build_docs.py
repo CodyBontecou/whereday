@@ -682,6 +682,8 @@ __BODY__
         <a href="/docs/">Docs</a>
         <a href="/privacy">Privacy</a>
         <a href="/terms">Terms</a>
+        <a href="https://apps.apple.com/app/id6761960794">App Store</a>
+        <a href="https://play.google.com/store/apps/details?id=com.bontecou.whereday">Google Play</a>
       </div>
     </div>
   </footer>
