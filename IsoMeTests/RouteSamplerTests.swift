@@ -310,4 +310,45 @@ final class LocationManagerRouteSamplingTests: XCTestCase {
         )
         XCTAssertEqual(timed.routeSamplingPolicy, RouteSamplingPolicy(mode: .time, distanceFilter: 25, interval: 120))
     }
+
+    // MARK: - Save battery when still
+
+    private func fix(_ meters: Double, at seconds: TimeInterval, accuracy: Double = 10) -> CLLocation {
+        CLLocation(coordinate: CLLocationCoordinate2D(latitude: 40 + meters / 111_000, longitude: -74),
+                   altitude: 0, horizontalAccuracy: accuracy, verticalAccuracy: 5,
+                   timestamp: Date(timeIntervalSince1970: 1_000_000 + seconds))
+    }
+
+    func testSaveBatteryWhenStillIsOffByDefault() {
+        XCTAssertFalse(StationaryPolicy.defaultEnabled)
+        let defaults = makeIsolatedDefaults()
+        XCTAssertFalse(makeIsolatedLocationManager(defaults: defaults).saveBatteryWhenStill)
+    }
+
+    func testDetectorRestsAfterDwellWithinRadius() {
+        var detector = StationaryDetector()
+        XCTAssertEqual(detector.process([fix(0, at: 0), fix(10, at: 120)]), .none)
+        XCTAssertEqual(detector.process([fix(5, at: 301)]), .didRest)
+        XCTAssertTrue(detector.isResting)
+    }
+
+    func testDetectorWakesWhenMovingAwayAndRestartsDwell() {
+        var detector = StationaryDetector()
+        _ = detector.process([fix(0, at: 0), fix(0, at: 400)])
+        XCTAssertTrue(detector.isResting)
+        XCTAssertEqual(detector.process([fix(200, at: 500)]), .didMove)
+        XCTAssertFalse(detector.isResting)
+        XCTAssertEqual(detector.process([fix(200, at: 600)]), .none, "Dwell restarts at the new spot")
+    }
+
+    func testDetectorIgnoresDriftingBeyondRadiusBeforeResting() {
+        var detector = StationaryDetector()
+        XCTAssertEqual(detector.process([fix(0, at: 0), fix(80, at: 200), fix(80, at: 400)]), .none)
+    }
+
+    func testDetectorIgnoresInaccurateFixes() {
+        var detector = StationaryDetector()
+        _ = detector.process([fix(0, at: 0)])
+        XCTAssertEqual(detector.process([fix(500, at: 400, accuracy: 1000), fix(0, at: 401)]), .didRest)
+    }
 }

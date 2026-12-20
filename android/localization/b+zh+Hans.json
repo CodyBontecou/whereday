@@ -1,7 +1,7 @@
 {
   "locale": "b+zh+Hans",
   "catalogLocale": "zh-Hans",
-  "defaultSourceSha256": "745ef18a8db98be7ee42bcd7e84fe58584c84f166da1ce2b6ef92a6e1aba3495",
+  "defaultSourceSha256": "dede4ad9d7eece7529d867806df59cf4b099f009061c7decfb880749b648991f",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -600,6 +600,8 @@
     "map_a11y_location_hidden": "未显示你的当前位置。",
     "map_a11y_location_shown": "已显示你的当前位置。",
     "map_a11y_path_hidden": "行进路线已隐藏。",
+    "map_a11y_movements_arcs": "移动以弧线显示。",
+    "map_a11y_movements_routes": "移动以记录的路线显示。",
     "map_a11y_path_shown": "行进路线已显示。",
     "map_a11y_photos": {
       "other": "%d 张照片。"
@@ -673,6 +675,7 @@
     "map_home_layer_endpoints_help": "范围的起点和最新的点",
     "map_home_layer_live": "实时记录",
     "map_home_layer_live_help": "正在记录的路线",
+    "map_home_layer_full_routes": "完整路线",
     "map_home_layer_match_roads": "匹配道路",
     "map_home_layer_online": "街道地图",
     "map_home_layer_path": "行进路线",
@@ -2180,6 +2183,8 @@
     "milestones_notice": "匿名设置统计有助于改进 Whereday。可在设置中关闭。",
     "milestones_prompt": "共享匿名设置统计以帮助改进 Whereday？",
     "milestones_settings_body": "统计完成了哪些设置步骤。不含位置、个人数据或标识符。",
-    "milestones_settings_title": "共享匿名设置统计"
+    "milestones_settings_title": "共享匿名设置统计",
+    "subscription_switch_lifetime": "切换到终身版",
+    "subscription_switch_lifetime_note": "一次性购买。之后请在 Google Play 中取消订阅，以免再次扣费。"
   }
 }

@@ -1,6 +1,6 @@
 {
   "locale": "fr",
-  "defaultSourceSha256": "745ef18a8db98be7ee42bcd7e84fe58584c84f166da1ce2b6ef92a6e1aba3495",
+  "defaultSourceSha256": "dede4ad9d7eece7529d867806df59cf4b099f009061c7decfb880749b648991f",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -633,6 +633,8 @@
     "map_a11y_location_hidden": "Votre position actuelle n’est pas affichée.",
     "map_a11y_location_shown": "Votre position actuelle est affichée.",
     "map_a11y_path_hidden": "Chemin de voyage masqué.",
+    "map_a11y_movements_arcs": "Déplacements tracés en arcs.",
+    "map_a11y_movements_routes": "Déplacements tracés selon les itinéraires enregistrés.",
     "map_a11y_path_shown": "Chemin de voyage affiché.",
     "map_a11y_photos": {
       "one": "%d photo.",
@@ -716,6 +718,7 @@
     "map_home_layer_endpoints_help": "Où commence la période et le dernier point",
     "map_home_layer_live": "Session en cours",
     "map_home_layer_live_help": "Le trajet enregistré en ce moment",
+    "map_home_layer_full_routes": "Itinéraires complets",
     "map_home_layer_match_roads": "Suivre les routes",
     "map_home_layer_online": "Plan des rues",
     "map_home_layer_path": "Chemin de voyage",
@@ -2299,6 +2302,8 @@
     "milestones_notice": "Des statistiques de configuration anonymes aident à améliorer Whereday. Désactivez-les dans Paramètres.",
     "milestones_prompt": "Partager des statistiques de configuration anonymes pour aider à améliorer Whereday ?",
     "milestones_settings_body": "Compte les étapes de configuration atteintes. Aucune position, donnée personnelle ni identifiant.",
-    "milestones_settings_title": "Partager des statistiques de configuration anonymes"
+    "milestones_settings_title": "Partager des statistiques de configuration anonymes",
+    "subscription_switch_lifetime": "Passer à À vie",
+    "subscription_switch_lifetime_note": "Achat unique. Résiliez ensuite votre abonnement dans Google Play pour ne plus être facturé."
   }
 }

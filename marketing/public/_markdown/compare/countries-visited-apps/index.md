@@ -156,6 +156,10 @@ Only want a map now? [Use the free visited countries map](https://whereday.com/t
 
 ## Read next
 
+- [Not sure which kind of app?](https://whereday.com/compare/travel-tracker-apps/)
+
+Travel trackers sorted by job: routes, tick-offs, day counts or always-on history.
+
 - [Make a map from your files](https://whereday.com/tools/visited-countries-map/)
 
 Shade the countries in a Timeline, GPX, KML, GeoJSON or Country Days file.

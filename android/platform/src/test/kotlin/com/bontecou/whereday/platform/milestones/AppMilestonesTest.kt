@@ -90,6 +90,43 @@ class AppMilestonesTest {
         assertEquals(2,asks)
     }
 
+    @Test fun aFailedLookupKeepsMilestonesWaitingAndTheForegroundRetryCountsThemInOptOutRegions() {
+        for((rule,expected) in listOf(RegionRule.optOut to listOf("onboarding_step" to "cover","onboarding_step" to "intent"),RegionRule.optIn to emptyList())) {
+            var answer:RegionRule?=null
+            var asks=0
+            val transport=FakeTransport()
+            val store=InMemoryMilestoneStore()
+            val milestones=recorder(store=store,region={asks++;answer},transport=transport)
+            milestones.retryRegion() // before start(): nothing to retry yet
+            assertEquals(0,asks)
+            milestones.start()
+            assertEquals(WelcomeConsent.prompt,milestones.consent.value.welcome)
+            milestones.record(MilestoneName.onboardingStep,"cover")
+            milestones.retryRegion() // still no answer
+            milestones.record(MilestoneName.onboardingStep,"intent")
+            assertTrue(store.queue.isEmpty());assertTrue(transport.bodies.isEmpty())
+            assertEquals(2,asks)
+            answer=rule
+            milestones.retryRegion()
+            assertEquals(rule,store.regionRule)
+            assertEquals("$rule",expected,transport.pairs())
+            milestones.retryRegion() // known now: not asked again
+            assertEquals(3,asks)
+        }
+    }
+
+    @Test fun aDecisionDropsWhatWaitedForAFailedLookup() {
+        var answer:RegionRule?=null
+        val store=InMemoryMilestoneStore()
+        val milestones=recorder(store=store,region={answer},transport=FakeTransport(status=503))
+        milestones.start()
+        milestones.record(MilestoneName.onboardingStep,"cover")
+        milestones.allow()
+        answer=RegionRule.optOut
+        milestones.retryRegion()
+        assertTrue(store.queue.isEmpty())
+    }
+
     @Test fun milestonesBeforeTheRegionAnswerWaitAndCountOnlyInOptOutRegions() = runBlocking {
         for((rule,expected) in listOf(RegionRule.optOut to 1,RegionRule.optIn to 0)) {
             val answer=CompletableDeferred<RegionRule?>()

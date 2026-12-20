@@ -113,6 +113,7 @@ final class PhotoLibraryManager: NSObject, PHPhotoLibraryChangeObserver {
         startObservingChangesIfNeeded()
         #if DEBUG
         if PhotoSyncFixture.isEnabled { return PhotoSyncFixture.metadata(in: range) }
+        if PhotoVisitFixture.isEnabled { return PhotoVisitFixture.metadata(in: range) }
         #endif
 
         let fetchOptions = PHFetchOptions()

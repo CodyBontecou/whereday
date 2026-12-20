@@ -106,6 +106,10 @@ Whereday records which country you were in, day by day, on your iPhone, and expo
 
 ## Read next
 
+- [Heading to Australia?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-australia/)
+
+Up to 3 months per entry on an ETA.
+
 - [Count your days](https://whereday.com/tools/country-days-calculator/)
 
 Check rolling windows and calendar-year totals.
@@ -129,5 +133,13 @@ Thirty days, extensions at BI and the ECC after six months.
 - [Heading to Japan?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-japan/)
 
 Up to 90 days per visa-free entry.
+
+- [Heading to India?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-india/)
+
+180 days a calendar year on tourist visas.
+
+- [Heading to Vietnam?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-vietnam/)
+
+Up to 90 days per e-visa entry; Phu Quoc 30 days.
 
 Source: https://whereday.com/blog/how-long-can-us-citizen-stay-in-thailand/

@@ -620,6 +620,8 @@
     </plurals>
     <string name="map_a11y_location_hidden">Votre position actuelle n’est pas affichée.</string>
     <string name="map_a11y_location_shown">Votre position actuelle est affichée.</string>
+    <string name="map_a11y_movements_arcs">Déplacements tracés en arcs.</string>
+    <string name="map_a11y_movements_routes">Déplacements tracés selon les itinéraires enregistrés.</string>
     <string name="map_a11y_path_hidden">Chemin de voyage masqué.</string>
     <string name="map_a11y_path_shown">Chemin de voyage affiché.</string>
     <plurals name="map_a11y_photos">
@@ -702,6 +704,7 @@
     <string name="map_home_last_stop">Dernier arrêt · %s</string>
     <string name="map_home_layer_endpoints">Début et fin</string>
     <string name="map_home_layer_endpoints_help">Où commence la période et le dernier point</string>
+    <string name="map_home_layer_full_routes">Itinéraires complets</string>
     <string name="map_home_layer_live">Session en cours</string>
     <string name="map_home_layer_live_help">Le trajet enregistré en ce moment</string>
     <string name="map_home_layer_match_roads">Suivre les routes</string>

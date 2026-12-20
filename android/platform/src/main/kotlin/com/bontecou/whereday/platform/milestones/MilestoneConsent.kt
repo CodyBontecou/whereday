@@ -47,6 +47,9 @@ data class MilestoneConsent(val rule:RegionRule?,val choice:SharingChoice,val re
         rule==RegionRule.optOut->WelcomeConsent.notice
         else->WelcomeConsent.prompt
     }
-    /** Before the region is known an undecided install can't tell yet: milestones wait in memory. */
-    val waiting:Boolean get()=!resolved && choice==SharingChoice.undecided
+    /**
+     * Before the region is known an undecided install can't tell yet: milestones wait in memory, also after a
+     * failed lookup (it counts as opt-in for the prompt) until a retry answers.
+     */
+    val waiting:Boolean get()=rule==null && choice==SharingChoice.undecided
 }
