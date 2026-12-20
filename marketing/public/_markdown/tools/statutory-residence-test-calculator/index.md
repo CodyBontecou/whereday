@@ -283,4 +283,8 @@ What counts as a day under the US, UK and treaty tests, with a worked count.
 
 The IRS substantial presence test counts any part of a day and weights three years.
 
+- [Visiting the UK as a US citizen?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-uk/)
+
+Six months per visit and the ETA: a different clock from tax residence.
+
 Source: https://whereday.com/tools/statutory-residence-test-calculator/

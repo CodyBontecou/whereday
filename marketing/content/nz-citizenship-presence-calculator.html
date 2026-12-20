@@ -1,0 +1,147 @@
+<link rel="stylesheet" href="/assets/gpx-viewer.css">
+<link rel="stylesheet" href="/assets/country-days.css">
+<nav class="article-toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#calculator">The calculator</a></li><li><a href="#the-rule">The rule in brief</a></li><li><a href="#which-years">Which 12-month periods</a></li><li><a href="#what-counts">What counts as a day</a></li><li><a href="#worked-examples">Worked examples</a></li><li><a href="#not-covered">What the tool does not do</a></li><li><a href="#where-your-dates-come-from">Where your dates come from</a></li><li><a href="#faq">Questions</a></li></ol></nav>
+
+<section class="gpx-tool cdc-tool" aria-labelledby="calculator">
+  <h2 id="calculator">Count your 1,350 days and 240 a year</h2>
+  <p class="cdc-limits"><strong>A count, not legal advice.</strong> Enter the date you will apply and the date your resident visa started, then list your trips outside New Zealand, load a Whereday Country Days CSV, or both. The page shows your days in New Zealand in each of the 5 years before the application date, the total against 1,350, the earliest date you could apply, and the working. Missing or wrong dates change every result, and the Department of Internal Affairs decides. <a href="#the-rule">Read the rule</a>. Described from the <a href="https://www.govt.nz/browse/passports-citizenship-and-identity/nz-citizenship/requirements-for-nz-citizenship/presence-requirements">govt.nz presence requirements</a> and a DIA reply, checked on 4 December 2026.</p>
+  <p>Nothing is uploaded or stored, there is no analytics and the page makes no network requests after it loads.</p>
+  <noscript><p>JavaScript is needed to count dates in your browser. The explanations and worked examples below work without it.</p></noscript>
+  <div id="nz-tool" hidden>
+    <fieldset>
+      <legend>Your dates</legend>
+      <div class="cdc-row">
+        <div><label for="nz-application">Application date <span class="gpx-small">(defaults to today)</span></label><input id="nz-application" type="date" min="1900-01-01" max="2100-12-31" required></div>
+        <div><label for="nz-residence">Resident visa start <span class="gpx-small">(optional)</span></label><input id="nz-residence" type="date" min="1900-01-01" max="2100-12-31"></div>
+      </div>
+      <p class="gpx-small">The residence start is the date you first became entitled to stay in New Zealand indefinitely. Days before it never count, and your 5 years must start on or after it. Leave it empty to count every day. <a href="#what-counts">Why it matters</a>.</p>
+      <label for="nz-mode">How the day you leave and the day you arrive back count</label>
+      <select id="nz-mode" aria-describedby="nz-mode-help"></select>
+      <p id="nz-mode-help" class="gpx-small">The official pages do not say how these two days count, so the tool lets you choose. The first option is the default because it gives the lowest count. The results show what each choice changes. <a href="#what-counts">More</a>.</p>
+    </fieldset>
+    <fieldset>
+      <legend>Add a trip outside New Zealand</legend>
+      <form id="nz-trip-form" novalidate>
+        <div class="cdc-row">
+          <div><label for="nz-dep">Departure date <span class="gpx-small">(leaving NZ)</span></label><input id="nz-dep" type="date" min="1900-01-01" max="2100-12-31" required></div>
+          <div><label for="nz-ret">Return date <span class="gpx-small">(empty: still away)</span></label><input id="nz-ret" type="date" min="1900-01-01" max="2100-12-31"></div>
+          <div><label for="nz-note">Note <span class="gpx-small">(optional)</span></label><input id="nz-note" type="text" maxlength="200"></div>
+        </div>
+        <p><label><input id="nz-crown" type="checkbox"> Crown service for the NZ Government (counts as in NZ)</label></p>
+        <div class="gpx-actions"><button type="submit">Add trip</button></div>
+        <p id="nz-trip-error" class="cdc-error" role="alert"></p>
+      </form>
+      <h3 id="nz-trips-title">Your trips</h3>
+      <p id="nz-trips-empty" class="gpx-small">None yet. Without any trips or CSV, every day since your residence start counts as a day in New Zealand. Days between the departure and return dates are away; the two travel days follow the choice above.</p>
+      <ul id="nz-trips" aria-labelledby="nz-trips-title"></ul>
+    </fieldset>
+    <fieldset>
+      <legend>Or load a Whereday Country Days CSV</legend>
+      <label for="nz-file">Choose a CSV <span class="gpx-small">(columns <code>country_code</code> and <code>local_date</code>; up to 10 MiB)</span></label>
+      <input id="nz-file" type="file" accept=".csv,text/csv" aria-describedby="nz-status">
+      <p class="gpx-small">The file is read with the <a href="/tools/country-days-calculator/#csv-format">same rules and row checks as the days-in-country calculator</a>. A date with an <code>NZ</code> row is a day in New Zealand. A date with only other countries is away. A date with both <code>NZ</code> and another country is a travel day and follows the choice above. A date with no row is a gap: it is listed and not counted, never filled in. From today on, a date with no row is assumed to be in New Zealand so the earliest-date search can look ahead. Typed trips take priority over the file where they overlap.</p>
+    </fieldset>
+    <div class="gpx-actions"><button id="nz-example-pass" type="button">Try the invented example: passes</button><button id="nz-example-fail" type="button">Try the invented example: one year short</button><button id="nz-clear" type="button" disabled>Clear everything</button></div>
+    <p>Invented sample CSVs: <a href="/samples/synthetic-nz-citizenship-pass.csv" download>synthetic-nz-citizenship-pass.csv</a> and <a href="/samples/synthetic-nz-citizenship-one-year-short.csv" download>synthetic-nz-citizenship-one-year-short.csv</a>. Load a CSV with the file box, and set the application date and residence start from <a href="#worked-examples">the worked examples</a>.</p>
+    <p id="nz-status" role="status" aria-live="polite">Enter your dates, add trips or load a CSV. The examples and sample files contain invented dates, not anyone’s real trips.</p>
+    <div id="nz-rejected" hidden>
+      <h3 id="nz-rejected-title">CSV rows that were not used</h3>
+      <div class="table-scroll" role="region" aria-labelledby="nz-rejected-title" tabindex="0"><table><thead><tr><th scope="col">File line</th><th scope="col">Problem</th><th scope="col">Row text</th></tr></thead><tbody id="nz-rejected-rows"></tbody></table></div>
+    </div>
+    <h3>Result</h3>
+    <div id="nz-result" aria-live="polite"></div>
+  </div>
+</section>
+
+<section aria-labelledby="the-rule">
+  <h2 id="the-rule">The rule in brief</h2>
+  <p>For citizenship by grant, <a href="https://www.govt.nz/browse/passports-citizenship-and-identity/nz-citizenship/requirements-for-nz-citizenship/presence-requirements">govt.nz</a> says you need at least <strong>1,350 days</strong> in New Zealand across the 5 years, and at least <strong>240 days in each 12-month period</strong>. In plain English, govt.nz says you might not meet it if you have been out of New Zealand for longer than 4 months in any 12-month period, or for more than 15 months in total in the 5 years before you apply. It also says time overseas on Crown service for the New Zealand Government counts as time in New Zealand. The 5 years are the 5 years before the application date.</p>
+  <p>The <a href="/blog/new-zealand-citizenship-presence-requirement/">NZ citizenship presence guide</a> explains the rule and why the 240-day test usually binds first. This tool does the arithmetic. govt.nz also has a <a href="https://www.govt.nz/browse/passports-citizenship-and-identity/nz-citizenship/requirements-for-nz-citizenship/check-you-meet-the-requirements-for-nz-citizenship/">self-check tool</a> for a yes or no answer.</p>
+</section>
+
+<section aria-labelledby="which-years">
+  <h2 id="which-years">Which 12-month periods</h2>
+  <p>The main result uses <strong>5 fixed years counted back from the application date</strong>. That reading comes from a Department of Internal Affairs reply to an official information request, <a href="https://fyi.org.nz/request/18902-what-the-term-each-12-month-period-in-the-presence-requirement-having-been-in-new-zealand-for-at-least-240-days-in-each-12-month-period-in-the-last-5-years-means-exactly-for-citizenship-by-grant">published on FYI.org.nz on 18 March 2022</a>. The reply says the period is the five years immediately before you apply, and that “the 12 month periods referred to are each of the years in that five years.” Its example for an application on 17 March 2022 gives blocks from 17 Mar 2017 – 16 Mar 2018 to 17 Mar 2021 – 16 Mar 2022. That is a reply to one person, not a published rule; the legal source is section 8 of the <a href="https://www.legislation.govt.nz/act/public/1977/61/en/latest/">Citizenship Act 1977</a>, so read its wording there.</p>
+  <p>The tool also shows <strong>the lowest number of days in New Zealand in any rolling 365-day window</strong> inside your 5 years. It is labelled “stricter check, not the DIA reading”. It is there so a person with a long trip can see their margin: a window that straddles two fixed years can be lower than either. The earliest-date search reports both: the first date that passes on the fixed years and the total, and the first date that also passes the rolling check.</p>
+  <p>If you are choosing a date to apply, ask the Citizenship Office which reading they use. See <a href="https://www.dia.govt.nz/Regulatory-Stewardship---Citizenship">DIA citizenship regulatory information</a>.</p>
+</section>
+
+<section aria-labelledby="what-counts">
+  <h2 id="what-counts">What counts as a day</h2>
+  <ul>
+    <li><strong>The day you leave and the day you arrive back.</strong> Neither govt.nz nor the DIA reply says how these count. The selector offers three readings: both away (the default, because it gives the lowest count), both in New Zealand, or departure day away and arrival day in New Zealand. The results show how many days each choice moves in each year. These are the tool’s options, not DIA positions. A same-day trip out and back is away only under the first reading.</li>
+    <li><strong>Crown service.</strong> govt.nz says time overseas on Crown service for the New Zealand Government counts as time in New Zealand. Tick the box on a trip and every day from departure to return, including the travel days, counts as in New Zealand. Only tick it if it applies.</li>
+    <li><strong>Days before residence.</strong> The DIA reply quotes the statutory wording about days on which you were entitled under the Immigration Act 2009 to be in New Zealand indefinitely. Enter the date you first became entitled (your resident visa start) and the tool counts nothing before it. If your 5 years start before that date, it shows “not yet 5 years as a resident” and the date they are complete.</li>
+    <li><strong>The Minister can reduce the requirement in some cases.</strong> The tool does not apply that. Ask the Citizenship Office, using the <a href="https://www.govt.nz/browse/passports-citizenship-and-identity/nz-citizenship/requirements-for-nz-citizenship/presence-requirements">govt.nz presence requirements</a> page as the starting point.</li>
+    <li><strong>Each date counts at most once.</strong> Overlapping trips cannot count a day twice.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="worked-examples">
+  <h2 id="worked-examples">Worked examples</h2>
+  <p><strong>Both examples are invented, not anyone’s real travel.</strong> Each has a sample CSV and an example button in the calculator that reproduce these numbers. In the CSVs, days away are recorded as <code>AU</code> and the departure and arrival days have a row for both countries. To use a CSV, load it and enter the application date and residence start shown below.</p>
+
+  <h3>Example 1: passes</h3>
+  <p>Resident visa start 10 March 2020, application date 1 December 2026, so the 5 years run from 1 December 2021 to 30 November 2026 (1,826 days). Download <a href="/samples/synthetic-nz-citizenship-pass.csv" download>synthetic-nz-citizenship-pass.csv</a>. Trips:</p>
+  <div class="table-scroll" role="region" aria-label="Invented trips, example 1" tabindex="0"><table><thead><tr><th scope="col">Left</th><th scope="col">Returned</th></tr></thead><tbody>
+    <tr><td>2022-01-10</td><td>2022-02-05</td></tr>
+    <tr><td>2023-06-01</td><td>2023-06-20</td></tr>
+    <tr><td>2024-04-02</td><td>2024-05-10</td></tr>
+    <tr><td>2025-08-15</td><td>2025-09-30</td></tr>
+    <tr><td>2026-03-01</td><td>2026-03-14</td></tr>
+  </tbody></table></div>
+  <p>With both travel days counted as away (the default), days in New Zealand in the 5 fixed years, newest first, are 351, 318, 327, 345 and 338: <strong>1,679 in total</strong>, 329 above 1,350, and every year is above 240. Days away total 147. The lowest rolling 365-day count is 304 (15 March 2025 to 14 March 2026). With both travel days in New Zealand the years are 353, 320, 329, 347 and 340 (1,689); with departure away and arrival in New Zealand they are 352, 319, 328, 346 and 339 (1,684). The year from 1 December 2023 has 366 days because it contains 29 February 2024. The earliest passing date is the date entered, 1 December 2026.</p>
+
+  <h3>Example 2: one year short</h3>
+  <p>Resident visa start 1 June 2020, application date 1 March 2027, so the 5 years run from 1 March 2022 to 28 February 2027 (1,826 days, including 29 February 2024). This uses the same invented trips as the <a href="/blog/new-zealand-citizenship-presence-requirement/#example">NZ guide’s worked example</a>. Download <a href="/samples/synthetic-nz-citizenship-one-year-short.csv" download>synthetic-nz-citizenship-one-year-short.csv</a>. Trips:</p>
+  <div class="table-scroll" role="region" aria-label="Invented trips, example 2" tabindex="0"><table><thead><tr><th scope="col">Left</th><th scope="col">Returned</th><th scope="col">Note</th></tr></thead><tbody>
+    <tr><td>2022-07-10</td><td>2022-08-03</td><td></td></tr>
+    <tr><td>2023-12-20</td><td>2024-01-08</td><td></td></tr>
+    <tr><td>2024-08-14</td><td>2024-12-22</td><td>130 days between the travel days</td></tr>
+    <tr><td>2025-06-02</td><td>2025-06-20</td><td></td></tr>
+    <tr><td>2026-11-04</td><td>2026-11-25</td><td></td></tr>
+  </tbody></table></div>
+  <div class="table-scroll" role="region" aria-label="Example 2, days in NZ by reading" tabindex="0"><table><thead><tr><th scope="col">Reading</th><th scope="col">Year 1</th><th scope="col">Year 2</th><th scope="col">Year 3</th><th scope="col">Year 4</th><th scope="col">Year 5</th><th scope="col">Total</th></tr></thead><tbody>
+    <tr><th scope="row">Both away (default)</th><td>343</td><td>346</td><td><strong>234</strong></td><td>346</td><td>340</td><td>1,609</td></tr>
+    <tr><th scope="row">Both in NZ</th><td>345</td><td>348</td><td><strong>236</strong></td><td>348</td><td>342</td><td>1,619</td></tr>
+    <tr><th scope="row">Leave away, arrive in NZ (the guide’s)</th><td>344</td><td>347</td><td><strong>235</strong></td><td>347</td><td>341</td><td>1,614</td></tr>
+  </tbody></table></div>
+  <p>Year 1 is 1 March 2026 to 28 February 2027, and year 3 is 1 March 2024 to 28 February 2025, which holds the 130-day trip. Under every reading year 3 is under 240 while the total is far above 1,350, so the 240-day test fails and the total does not matter. The lowest rolling 365-day count is 215 (21 June 2024 to 20 June 2025) under the default reading, and the worst 12 months have 150 days away, more than 4 months. The earliest passing application dates are 8 September 2027 (default), 5 September 2027 (both in NZ) and 6 September 2027 (the guide’s reading), assuming no further trips. Also passing the stricter check: 8 September 2029, 5 September 2029 and 6 September 2029. Entering the earliest date as the application date passes, and the day before fails.</p>
+</section>
+
+<section aria-labelledby="not-covered">
+  <h2 id="not-covered">What the tool does not do</h2>
+  <ul>
+    <li><strong>No legal advice, and no decision.</strong> It counts days. The Department of Internal Affairs decides.</li>
+    <li><strong>No other requirements.</strong> It does not check resident visa conditions, character, language or the intention to stay in New Zealand. See the <a href="https://www.govt.nz/browse/passports-citizenship-and-identity/nz-citizenship/requirements-for-nz-citizenship/check-you-meet-the-requirements-for-nz-citizenship/">govt.nz self-check</a>.</li>
+    <li><strong>No ministerial discretion.</strong> It never reduces the requirement.</li>
+    <li><strong>No guess for dates you did not give.</strong> A date with no record is left out and flagged, not assumed.</li>
+  </ul>
+  <p>Counting for another country? See the <a href="/blog/australian-citizenship-residence-requirement/">Australian</a> or <a href="/blog/canadian-citizenship-physical-presence/">Canadian</a> citizenship guides, or the <a href="/tools/pr-residency-obligation-calculator/">Canada PR residency calculator</a>.</p>
+</section>
+
+<section aria-labelledby="where-your-dates-come-from">
+  <h2 id="where-your-dates-come-from">Where your dates come from</h2>
+  <p>New Zealand Customs lets you request your own travel movements with form NZCS 150 (<a href="https://www.customs.govt.nz/about-us/travel-movements-request">travel movements request</a>). Check them against passport stamps and booking emails. <a href="/blog/find-your-travel-history/">Find your travel history</a> covers more sources.</p>
+  <p>With Whereday, open <strong>Timeline → Country Days</strong>, choose <strong>All time</strong> and tap <strong>Export</strong>. The CSV has <code>country_code</code> and <code>local_date</code> columns, which this tool reads. Recorded days only cover the time the app was recording, so earlier periods need another source. <a href="/blog/track-days-in-country-iphone/">How Whereday records country days</a> explains travel days and adding a missing stay. To count days in other countries or any rolling window, use the <a href="/tools/country-days-calculator/">days-in-country calculator</a>.</p>
+  <p><strong>Don’t have your dates?</strong> Whereday logs the country you’re in each day on your iPhone and exports Country Days as CSV.</p>
+  <p><a class="button" href="https://apps.apple.com/app/id6761960794">Download free for iPhone</a></p>
+</section>
+
+<section aria-labelledby="faq">
+  <h2 id="faq">Questions</h2>
+  <h3>Does the day I leave count?</h3>
+  <p>The official pages do not say. Neither <a href="https://www.govt.nz/browse/passports-citizenship-and-identity/nz-citizenship/requirements-for-nz-citizenship/presence-requirements">govt.nz</a> nor the <a href="https://fyi.org.nz/request/18902-what-the-term-each-12-month-period-in-the-presence-requirement-having-been-in-new-zealand-for-at-least-240-days-in-each-12-month-period-in-the-last-5-years-means-exactly-for-citizenship-by-grant">DIA reply</a> addresses departure or arrival days. The tool defaults to counting both as away because that gives the lowest count, and shows what the other readings change.</p>
+  <h3>Is it any 12 months or 5 fixed years?</h3>
+  <p>The DIA reply says the 12-month periods are each of the years in the five years before you apply, which is 5 fixed blocks counted back from the application date. The tool uses that, and shows the lowest rolling 365-day count separately as a stricter check. See <a href="#which-years">which 12-month periods</a>.</p>
+  <h3>Does time before my resident visa count?</h3>
+  <p>The tool does not count it. Enter the date you first became entitled to stay indefinitely. If your 5 years start before it, the tool says you are not yet 5 years as a resident.</p>
+  <h3>What if my CSV has gaps?</h3>
+  <p>Dates with no row are listed and not counted as days in New Zealand, and not counted as days away either. The result shows the range the total could fall in. Gaps make the count uncertain, not zero.</p>
+  <h3>When is the earliest I can apply?</h3>
+  <p>The tool steps the application date forward a day at a time, up to 6 years, and reports the first date where the total and every fixed year pass with your chosen reading. It assumes no future trips unless you enter them. Whether to apply that day is for you to confirm with the Citizenship Office.</p>
+  <p>Sources: <a href="https://www.govt.nz/browse/passports-citizenship-and-identity/nz-citizenship/requirements-for-nz-citizenship/presence-requirements">govt.nz presence requirements</a>; <a href="https://www.govt.nz/browse/passports-citizenship-and-identity/nz-citizenship/requirements-for-nz-citizenship/check-you-meet-the-requirements-for-nz-citizenship/">govt.nz self-check</a>; <a href="https://fyi.org.nz/request/18902-what-the-term-each-12-month-period-in-the-presence-requirement-having-been-in-new-zealand-for-at-least-240-days-in-each-12-month-period-in-the-last-5-years-means-exactly-for-citizenship-by-grant">DIA reply on FYI.org.nz, 18 March 2022</a>; <a href="https://www.legislation.govt.nz/act/public/1977/61/en/latest/">Citizenship Act 1977</a>; <a href="https://www.dia.govt.nz/Regulatory-Stewardship---Citizenship">DIA citizenship regulatory information</a>; <a href="https://www.customs.govt.nz/about-us/travel-movements-request">NZ Customs travel movements request</a>.</p>
+</section>
+
+<section class="closing" aria-labelledby="record-next"><h2 id="record-next">Keep the dates behind your 1,350-day count</h2><p>Whereday logs the country you’re in each day on your iPhone and exports Country Days as CSV, so you do not have to rebuild trips from memory.</p><a class="button" href="https://apps.apple.com/app/id6761960794">Download free for iPhone</a></section>
+<script type="module" src="/assets/nz.mjs?v=20261204"></script>

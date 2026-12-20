@@ -34,7 +34,7 @@ Four things people mean by “183 days”, with the source for each
 | UK Statutory Residence Test | A UK tax year (6 April to 5 April). | A day counts if you are in the UK at midnight at the end of the day, subject to HMRC’s transit and exceptional-circumstances rules. | The SRT has several tests that work together, including ties to the UK and days in the UK. 183 days is one of them, not the whole test. | [HMRC RDR3, Statutory Residence Test](https://www.gov.uk/government/publications/rdr3-statutory-residence-test-srt)
 | Treaty employment-income rule | Any 12-month period commencing or ending in the fiscal year concerned. | Days of presence in the other country. The treaty you rely on and the tax authority’s guidance say how a day is counted. | The OECD Model also requires that the employer is not resident in the other country and that a permanent establishment there does not bear the pay. Each treaty can differ from the Model. | [OECD Model Tax Convention, Article 15(2)](https://www.oecd-ilibrary.org/taxation/model-tax-convention-on-income-and-on-capital-2017-full-version_ee524f5e-en)
 
-Citizenship counts are a different test again: for US naturalization, use the [physical presence calculator](https://whereday.com/tools/naturalization-physical-presence-calculator/). For UK immigration (ILR and naturalisation), absences are counted in whole days, not midnights: use the [UK ILR absence calculator](https://whereday.com/tools/uk-ilr-absence-calculator/). Other countries have their own rules, and this guide only covers those it can source: the US, the UK and the OECD Model.
+Citizenship counts are a different test again: for US naturalization, use the [physical presence calculator](https://whereday.com/tools/naturalization-physical-presence-calculator/). For UK immigration (ILR and naturalisation), absences are counted in whole days, not midnights: use the [UK ILR absence calculator](https://whereday.com/tools/uk-ilr-absence-calculator/). Other countries have their own rules, and this guide only covers those it can source: the US, the UK and the OECD Model. For visa day limits, see the guides for [India’s 180-day calendar-year cap](https://whereday.com/blog/how-long-can-us-citizen-stay-in-india/), [Thailand](https://whereday.com/blog/how-long-can-us-citizen-stay-in-thailand/) and [Japan](https://whereday.com/blog/how-long-can-us-citizen-stay-in-japan/).
 
 ## What counts as a day
 
@@ -126,6 +126,8 @@ Under the US test, days in the US for less than 24 hours while in transit betwee
 
 It depends on the test. The US formula uses calendar years, weighted over three years. The UK uses a tax year. The OECD Model’s employment rule uses any 12-month period commencing or ending in the fiscal year concerned ([OECD Model Tax Convention](https://www.oecd-ilibrary.org/taxation/model-tax-convention-on-income-and-on-capital-2017-full-version_ee524f5e-en)). The [days-in-country calculator](https://whereday.com/tools/country-days-calculator/#183-days) shows both a calendar-year and a rolling-window count.
 
+Choosing an app to count days? See [apps that track days in each country, compared](https://whereday.com/compare/days-in-country-tracker-apps/).
+
 ## Keep a dated record of the countries you’re in.
 
 Record your days as you travel, then check an exported CSV with the [substantial presence test calculator](https://whereday.com/tools/substantial-presence-test-calculator/) or the [days-in-country calculator](https://whereday.com/tools/country-days-calculator/).
@@ -135,6 +137,14 @@ Record your days as you travel, then check an exported CSV with the [substantial
 Written November 28, 2026 from the IRS, HMRC and OECD pages linked above, and from Whereday’s published [Country Days guide](https://whereday.com/blog/track-days-in-country-iphone/). The worked example is invented. Its US figure and the rolling-window figure were checked against the calculators on this site. This is a count, not tax or legal advice; rules change, so check the linked sources for your tax year.
 
 ## Read next
+
+- [Counting for NZ citizenship?](https://whereday.com/tools/nz-citizenship-presence-calculator/)
+
+Check 1,350 days and 240 a year.
+
+- [Counting for Australian citizenship?](https://whereday.com/tools/australian-citizenship-calculator/)
+
+Check the 4-year, 12-month and 90-day limits.
 
 - [Applying for Irish citizenship?](https://whereday.com/blog/irish-citizenship-reckonable-residence/)
 
@@ -159,5 +169,25 @@ Travel days, time zones, manual stays and the CSV.
 - [Rebuild past trips](https://whereday.com/blog/find-your-travel-history/)
 
 Find dates from official and personal records.
+
+- [Canadian snowbird?](https://whereday.com/blog/canadian-snowbird-days-in-us/)
+
+Four clocks for US winters: admission, registration, tax and health coverage.
+
+- [Going the other way? US citizens in Canada](https://whereday.com/blog/how-long-can-us-citizen-stay-in-canada/)
+
+Six months per entry, Entry/Exit records and the 183-day tax test.
+
+- [Heading to Mexico instead?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-mexico/)
+
+Up to 180 days per entry, the officer’s date and the FMM.
+
+- [Heading to the UK instead?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-uk/)
+
+Six months per visit, the ETA and repeat visits.
+
+- [Heading to the Philippines?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-philippines/)
+
+Thirty days, extensions at BI and the ECC after six months.
 
 Source: https://whereday.com/blog/183-day-rule/

@@ -14,6 +14,10 @@ By [Cody Bontecou](https://isolated.tech), Whereday’s developer · Reviewed No
 
 Open Google Maps, tap your profile picture or initial, then tap Your Timeline. That screen shows what Google Maps on this iPhone saved while Timeline was on. If Timeline was off, or the data was auto-deleted, deleted by you, or lives on another device, those days will be empty here.
 
+Wondering about Apple’s equivalent? Read whether there is an [Apple Maps timeline](https://whereday.com/blog/apple-maps-history/).
+
+Thinking of leaving Timeline? See [Google Timeline alternatives for iPhone, compared](https://whereday.com/compare/google-timeline-alternatives-iphone/).
+
 The rest of this guide covers why Timeline often looks different from what you remember, how to turn it on, what to check when days are missing, how to back it up and move it to a new iPhone, and how to export a copy you control.
 
 In this guide
@@ -45,6 +49,8 @@ Google said the changes would roll out gradually on Android and iOS. So what you
 - Under Location settings, tap Timeline is off, then Turn on, then Turn on again.
 
 Turning Timeline on now does not fill in past days. It saves from this point forward.
+
+On Android instead? See [Google Maps Timeline on Android](https://whereday.com/blog/android-location-history/).
 
 Steps follow [Google Maps Help: Manage your Timeline (iOS)](https://support.google.com/maps/answer/6258979?hl=en&co=GENIE.Platform%3DiOS), checked November 21, 2026. Google can change labels during rollouts; if yours differ, follow the current help page.
 
@@ -131,6 +137,10 @@ Google steps follow Google Maps Help, Manage your Timeline (iOS), checked Novemb
 
 ## Read next
 
+- [Is Timeline still available?](https://whereday.com/blog/google-maps-timeline/)
+
+Where to find it on each device, and why it may be empty.
+
 - [Import a saved Google JSON](https://whereday.com/blog/import-google-timeline-iphone/)
 
 Preview visits and points before saving anything.
@@ -142,5 +152,9 @@ Inspect a Timeline JSON locally in your browser.
 - [Compare Whereday and Google Timeline](https://whereday.com/compare/google-maps-timeline/)
 
 Recording, storage, backup and export side by side.
+
+- [Leaving Timeline?](https://whereday.com/compare/google-timeline-alternatives-iphone/)
+
+Compare apps that can replace it, by Google export format.
 
 Source: https://whereday.com/blog/google-maps-timeline-iphone/

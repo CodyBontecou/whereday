@@ -52,7 +52,7 @@ To see a route at all, route tracking has to be allowed. Apple’s guide says to
 
 Per Apple’s [Find My & Privacy](https://www.apple.com/legal/privacy/data/en/find-my/), turning on Find My on your iPhone turns it on for a paired Apple Watch, and Find My locates the device on a map. If you turn on Send Last Location, the device’s last known location is sent to Apple when its battery reaches a critically low level.
 
-That’s one point per device, not a trail. See [Does Find My show location history?](https://whereday.com/blog/find-my-location-history/) for the details. If you want to see where family members are, use Find My or Check In instead.
+That’s one point per device, not a trail. See [Does Find My show location history?](https://whereday.com/blog/find-my-location-history/) for the details. If you want to see where family members are, use Find My or [Check In](https://whereday.com/blog/find-my-location-history/#check-in-route) instead.
 
 ## What your iPhone keeps
 

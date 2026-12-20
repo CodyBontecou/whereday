@@ -17,6 +17,12 @@ class SubscriptionTextTest {
         assertEquals(R.string.paywall_plan_lifetime,SubscriptionText.card(summary(SubscriptionStatus.lifetime,StorePlan.lifetime),false).title)
     }
 
+    @Test fun onlyActiveSubscribersCanSwitchToLifetime() {
+        val offered=SubscriptionStatus.entries.filter {SubscriptionText.offersSwitchToLifetime(summary(it,StorePlan.yearly))}.toSet()
+        assertEquals(setOf(SubscriptionStatus.renewing,SubscriptionStatus.ending,SubscriptionStatus.active),offered)
+        assertFalse(SubscriptionText.offersSwitchToLifetime(summary(SubscriptionStatus.lifetime,StorePlan.lifetime)))
+    }
+
     @Test fun lapsedCardSaysTheSubscriptionEndedWithoutAFreeWeek() {
         for(trial in listOf(true,false)) {
             val card=SubscriptionText.card(summary(SubscriptionStatus.lapsed),trial)

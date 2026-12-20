@@ -213,11 +213,11 @@ Obsidian, Dawarich and more.
 
 ## Free to download. Pay once, if you like.
 
-Subscribe weekly or yearly, or buy Lifetime once. Existing users keep the access they already have.
+Subscribe weekly or yearly, or buy Lifetime once. iPhone users from before 1.8 keep the access they already have.
 
 SUBSCRIPTION Weekly or yearly
 
-Individual or Family. 7-day free trial when eligible; renews until canceled.
+Individual, or Family on the App Store. 7-day free trial when eligible; renews until canceled.
 
 [Start free trial](https://apps.apple.com/app/apple-store/id6761960794?pt=126424970&ct=seo-home&mt=8)
 
@@ -227,15 +227,17 @@ One payment, yours for good. No renewals to remember.
 
 [Get Lifetime](https://apps.apple.com/app/apple-store/id6761960794?pt=126424970&ct=seo-home&mt=8)
 
-LIFETIME · FAMILY $99.99
+LIFETIME · FAMILY · APP STORE ONLY $99.99
 
-For your Family Sharing group. Individual owners can upgrade for $49.99.
+For your Family Sharing group on iPhone. Individual owners can upgrade for $49.99 on the App Store.
 
 [Get Family](https://apps.apple.com/app/apple-store/id6761960794?pt=126424970&ct=seo-home&mt=8)
 
-Existing users keep their access. Used Whereday before 1.8? You keep free tracking, your earlier export terms and any lifetime purchase. U.S. prices shown. [Terms](https://whereday.com/terms).
+On Android: Weekly $2.99 or Yearly $29.99 with a 7-day free trial, or Lifetime $49.99, through Google Play. Family plans and the upgrade are App Store only.
 
-Your exports stay yours. New users keep file export after a subscription ends. Existing free users keep their earlier export-unlock requirement. [Back up your history](https://whereday.com/blog/back-up-iphone-location-history/).
+Existing iPhone users keep their access. Used Whereday on iPhone before 1.8? You keep free tracking, your earlier export terms and any lifetime purchase. U.S. prices shown. [Terms](https://whereday.com/terms).
+
+Your exports stay yours. New users keep file export after a subscription ends. Existing free iPhone users keep their earlier export-unlock requirement. [Back up your history](https://whereday.com/blog/back-up-iphone-location-history/).
 
 § 10 — Who makes it
 
@@ -277,7 +279,7 @@ Yes. Webhooks POST GPS points in OwnTracks or Overland format to a receiver you 
 
 What does it cost?
 
-Free to download, and import is free. New users since version 1.8 choose a subscription, with a 7-day trial when eligible, or Lifetime: $49.99 Individual or $99.99 Family. Existing users keep the access they already had. See the [purchase terms](https://whereday.com/terms).
+Free to download, and import is free. New users since version 1.8 choose a subscription, with a 7-day trial when eligible, or Lifetime: $49.99 Individual, or $99.99 Family on the App Store only. On Android, Google Play offers Weekly $2.99 or Yearly $29.99 with a 7-day free trial, or Lifetime $49.99. iPhone users from before 1.8 keep the access they already had. See the [purchase terms](https://whereday.com/terms).
 
 ## Start keeping your days.
 

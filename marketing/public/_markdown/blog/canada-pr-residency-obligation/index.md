@@ -37,7 +37,7 @@ Searchers often mix up two different tests. The 730-day residency obligation is 
 | Days required | 730 days in a 5-year period ([IRPA s.28](https://laws-lois.justice.gc.ca/eng/acts/I-2.5/section-28.html)) | 1,095 days in the 5 years before you sign the application, and at least 730 of them as a PR ([IRCC eligibility](https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-citizenship/become-canadian-citizen/eligibility.html))
 | Window | Depends on how long you have been a PR ([see below](https://whereday.com/blog/canada-pr-residency-obligation/#which-window)) | 5 years before you sign
 
-Meeting 730 days does not make you eligible for citizenship, and a citizenship count does not replace the residency obligation. For the citizenship test, see [Canadian citizenship physical presence: counting 1,095 days](https://whereday.com/blog/canadian-citizenship-physical-presence/). Tax residence is a third, separate test; see the [183-day rule guide](https://whereday.com/blog/183-day-rule/).
+Meeting 730 days does not make you eligible for citizenship, and a citizenship count does not replace the residency obligation. Applying for citizenship next? [Count your 1,095 days](https://whereday.com/tools/canadian-citizenship-calculator/). For the citizenship test, see [Canadian citizenship physical presence: counting 1,095 days](https://whereday.com/blog/canadian-citizenship-physical-presence/). Tax residence is a third, separate test; see the [183-day rule guide](https://whereday.com/blog/183-day-rule/).
 
 ## Which 5-year window applies to you
 
@@ -87,12 +87,12 @@ This is a summary, not legal advice. If you may be short, talk to a licensed imm
 
 ## How to rebuild your trips
 
-- CBSA travel history. The Canada Border Services Agency’s [Traveller History Report](https://www.cbsa-asfc.gc.ca/agency-agence/reports-rapports/pia-efvp/atip-aiprp/thr-rav-eng.html) request lists entry records. The CBSA says exit information is limited and included only when specifically requested, so say whether you want entries, exits or both.
+- CBSA travel history. (How to request it: [Canada: CBSA Traveller History Report](https://whereday.com/blog/find-your-travel-history/#canada-cbsa).) The Canada Border Services Agency’s [Traveller History Report](https://www.cbsa-asfc.gc.ca/agency-agence/reports-rapports/pia-efvp/atip-aiprp/thr-rav-eng.html) request lists entry records. The CBSA says exit information is limited and included only when specifically requested, so say whether you want entries, exits or both.
 - Passport stamps. Check every passport you held. Land borders often leave no stamp.
 - Airline emails and booking confirmations. Search for “boarding pass”, “e-ticket” and “itinerary”. A booking shows a plan, not that you travelled, so confirm it against another source.
 - A day-by-day location record on your phone. Whereday records which country you were in each day on your iPhone; see [how it counts days](https://whereday.com/blog/track-days-in-country-iphone/).
 
-Put the trips in one table and check that every departure has a return. See [how to find your travel history](https://whereday.com/blog/find-your-travel-history/) for more sources. To total days from a CSV, use the [country days calculator](https://whereday.com/tools/country-days-calculator/).
+Put the trips in one table and check that every departure has a return. See [how to find your travel history](https://whereday.com/blog/find-your-travel-history/) for more sources. Then enter them, or a Whereday Country Days CSV, in the [Canada PR residency obligation calculator](https://whereday.com/tools/pr-residency-obligation-calculator/). It works out your days in Canada for the right window, the shortfall or margin, and how long you can still be away.
 
 ## Worked example (invented data)
 
@@ -115,7 +115,7 @@ This assumes none of the days abroad fall under the exceptions above and ignores
 
 ## Keep a running count with Whereday
 
-Whereday logs which country you’re in each day on your iPhone, so your 730-day count is ready when you renew your PR card. The official record is the CBSA’s and IRCC’s. Whereday does not submit anything to IRCC and does not replace the official record. It is your own day-by-day log to check against. Its record starts when you install it, so earlier years still need the sources above.
+Whereday logs which country you’re in each day on your iPhone, so your 730-day count is ready when you renew your PR card. The official record is the CBSA’s and IRCC’s. Whereday does not submit anything to IRCC and does not replace the official record. It is your own day-by-day log to check against. Export Country Days as CSV and load it into the [PR residency obligation calculator](https://whereday.com/tools/pr-residency-obligation-calculator/). Its record starts when you install it, so earlier years still need the sources above.
 
 ## FAQ
 
@@ -146,6 +146,10 @@ Whereday logs which country you’re in each day on your iPhone, so your 730-day
 [Download free for iPhone](https://apps.apple.com/app/id6761960794) [Get it on Google Play](https://play.google.com/store/apps/details?id=com.bontecou.whereday)
 
 ## Read next
+
+- [Count your 730 days](https://whereday.com/tools/pr-residency-obligation-calculator/)
+
+Enter your trips or a Country Days CSV and see how long you can still be away.
 
 - [Applying for citizenship?](https://whereday.com/blog/canadian-citizenship-physical-presence/)
 

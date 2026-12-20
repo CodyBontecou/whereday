@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Export iPhone location history to GPX or CSV — Whereday</title>
+  <meta name="description" content="Can you export iPhone location history to GPX or CSV? Apple has no export; Google Timeline does. Steps for each source, plus GPX or CSV going forward.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://whereday.com/blog/export-iphone-location-history/">
+  <meta name="theme-color" content="#F3EFE6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F1626" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="Export iPhone location history to GPX or CSV — Whereday">
+  <meta property="og:description" content="Can you export iPhone location history to GPX or CSV? Apple has no export; Google Timeline does. Steps for each source, plus GPX or CSV going forward.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://whereday.com/blog/export-iphone-location-history/">
+  <meta property="og:image" content="https://whereday.com/screenshots/map-home.png">
+  <meta property="og:image:alt" content="Whereday’s map home, with today’s route coloured by place">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Export iPhone location history to GPX or CSV — Whereday">
+  <meta name="twitter:description" content="Can you export iPhone location history to GPX or CSV? Apple has no export; Google Timeline does. Steps for each source, plus GPX or CSV going forward.">
+  <meta name="twitter:image" content="https://whereday.com/screenshots/map-home.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <style>:root {
+  color-scheme: light dark;
+  --paper: #F3EFE6;
+  --card: #FBF9F4;
+  --ink: #1E2B45;
+  --muted: #66645D;
+  --rule: #D8D2C3;
+  --rule-soft: #E4DED0;
+  --accent: #A8381F;
+  --rust: #C2462A;
+  --serif: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); font-size: 17px; line-height: 1.6; }
+a { color: var(--accent); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--rust); outline-offset: 4px; }
+.skip-link { position: absolute; left: 16px; top: -80px; padding: 12px; background: var(--card); z-index: 10; }
+.skip-link:focus { top: 16px; }
+.site-nav, .site-footer { max-width: 1120px; margin: auto; padding: 24px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.brand { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); font-family: var(--serif); font-size: 1.3rem; font-weight: 500; text-decoration: none; }
+.brand img { border-radius: 7px; }
+.nav-links, .footer-links { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+.nav-links a, .footer-links a { font-size: 14px; line-height: 20px; }
+.footer-links a { color: var(--ink); }
+.button { display: inline-flex; justify-content: center; align-items: center; min-height: 44px; padding: 10px 20px; border: 1px solid var(--ink); border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 15px; line-height: 22px; font-weight: 600; text-decoration: none; }
+.button:hover { background: #8E2E19; border-color: #8E2E19; text-decoration: none; }
+.button:active { transform: translateY(1px); }
+main { max-width: 960px; margin: auto; padding: 32px 24px 72px; }
+.breadcrumbs { font-family: var(--mono); font-size: 12px; line-height: 20px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 32px; }
+.breadcrumbs a { color: var(--muted); }
+.breadcrumbs ol { padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.breadcrumbs li { margin: 0; }
+.breadcrumbs li + li::before { content: "·"; margin-right: 8px; }
+.eyebrow, .byline, .source-note { color: var(--muted); font-size: 14px; line-height: 20px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; }
+h1, h2, h3 { font-family: var(--serif); text-wrap: balance; letter-spacing: -0.01em; color: var(--ink); }
+h1 { max-width: 760px; font-size: 52px; line-height: 1.05; margin: 16px 0 24px; font-weight: 400; }
+h2 { font-size: 32px; line-height: 1.15; font-weight: 400; margin: 0 0 16px; }
+h3 { font-size: 22px; line-height: 1.25; font-weight: 500; margin: 0 0 12px; }
+p { text-wrap: pretty; margin: 0 0 16px; }
+.lede { max-width: 680px; font-size: 20px; line-height: 1.55; color: var(--ink-soft, #3A465F); }
+header { padding-bottom: 40px; border-bottom: 1px solid var(--rule); }
+section { margin-top: 56px; }
+li { margin-bottom: 12px; }
+ul, ol { padding-left: 24px; }
+li::marker { color: var(--rust); }
+.table-scroll { overflow-x: auto; border: 1px solid var(--rule); border-radius: 18px; margin-bottom: 16px; background: var(--card); }
+table { width: 100%; border-collapse: collapse; background: var(--card); }
+caption { text-align: left; font-family: var(--serif); font-size: 19px; font-weight: 500; padding: 16px; }
+th, td { text-align: left; vertical-align: top; padding: 16px; border-bottom: 1px solid var(--rule-soft); min-width: 160px; }
+th + th, td + td { border-left: 1px solid var(--rule-soft); }
+thead { background: var(--paper-deep, #ECE6D8); }
+thead th { font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.product-example { margin: 48px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
+.product-example img { width: 240px; max-width: 100%; height: auto; border-radius: 28px; border: 6px solid var(--ink); }
+.route-example { margin: 48px 0; }
+.route-example img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--rule); }
+.route-example figcaption { max-width: none; margin-top: 12px; }
+figcaption { max-width: 320px; color: var(--muted); font-size: 14px; line-height: 20px; }
+.closing { padding: 36px; border-radius: 22px; background: var(--ink); color: var(--paper); }
+.closing h2, .closing h3 { color: var(--paper); font-size: 36px; line-height: 1.1; }
+.closing a:not(.button) { color: #F08A6B; }
+.closing .button { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+.closing .button:hover { background: #ECE6D8; border-color: #ECE6D8; }
+.closing .button + .button { margin: 8px 0 0 8px; }
+.closing .button-outline { background: transparent; color: var(--paper); }
+.closing .button-outline:hover { background: transparent; border-color: #ECE6D8; color: #ECE6D8; }
+.card { padding: 24px; border: 1px solid var(--rule); border-radius: 18px; background: var(--card); }
+.site-footer { border-top: 1px solid var(--rule); }
+.article-toc { padding: 24px; border: 1px solid var(--rule); border-radius: 18px; background: var(--card); margin-top: 24px; }
+.article-toc ol { margin-bottom: 0; }
+pre { padding: 16px; border: 1px solid var(--rule); border-radius: 14px; background: var(--card); overflow-x: auto; font-size: 14px; line-height: 20px; }
+code, pre { font-family: var(--mono); }
+code { overflow-wrap: anywhere; font-size: 0.92em; }
+pre code { overflow-wrap: normal; }
+@media (max-width: 640px) {
+  .site-nav, .site-footer { padding: 16px; gap: 16px; }
+  .nav-links { gap: 12px; }
+  .nav-links a:not(.button) { display: none; }
+  main { padding: 24px 16px 48px; }
+  h1 { font-size: 38px; line-height: 1.08; }
+  h2 { font-size: 26px; line-height: 1.2; }
+  .lede { font-size: 18px; line-height: 28px; }
+  .closing { padding: 24px; }
+  .closing h2 { font-size: 30px; line-height: 36px; }
+  .product-example { flex-direction: column; align-items: flex-start; }
+}
+</style>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://whereday.com/blog/export-iphone-location-history/",
+      "url": "https://whereday.com/blog/export-iphone-location-history/",
+      "name": "Export iPhone location history to GPX or CSV — Whereday",
+      "description": "Can you export iPhone location history to GPX or CSV? Apple has no export; Google Timeline does. Steps for each source, plus GPX or CSV going forward.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-16",
+      "author": {
+        "@type": "Person",
+        "name": "Cody Bontecou",
+        "url": "https://isolated.tech"
+      },
+      "headline": "Export iPhone location history to GPX or CSV",
+      "datePublished": "2026-12-16",
+      "mainEntityOfPage": "https://whereday.com/blog/export-iphone-location-history/",
+      "image": "https://whereday.com/screenshots/map-home.png",
+      "publisher": {
+        "@type": "Organization",
+        "name": "isolated.tech",
+        "url": "https://isolated.tech"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Whereday",
+          "item": "https://whereday.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://whereday.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Export iPhone location history",
+          "item": "https://whereday.com/blog/export-iphone-location-history/"
+        }
+      ]
+    }
+  ]
+}</script>
+<style id="shared-navigation-styles">/* Whereday "Reimagined" theme — shared fonts, tokens and base type. Inlined on every page by build_navigation.py, after each page's own styles, so these tokens win. */
+@font-face { font-family: "Inter"; src: url("/assets/fonts/inter-latin-var.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Geist"; src: url("/assets/fonts/geist-var.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("/assets/fonts/ibm-plex-mono-latin-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "IBM Plex Mono"; src: url("/assets/fonts/ibm-plex-mono-latin-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+:root {
+  color-scheme: light dark;
+  --paper: #F3EFE6; --paper-deep: #ECE6D8; --paper-warm: #F7F4EC; --card: #FBF9F4;
+  --ink: #1E2B45; --ink-soft: #3A465F; --mute: #66645D; --muted: #66645D;
+  --rule: #D8D2C3; --rule-soft: #E4DED0;
+  --accent: #A8381F; --accent-deep: #8E2E19; --accent-soft: rgba(194, 70, 42, 0.10); --rust: #C2462A;
+  --ochre: #B7862B; --sage: #5E7F5A; --slate: #7A86A8;
+  --lcd: #3F5C3C; --lcd-bright: #5E7F5A; --lcd-bg: #DFE6D6;
+  --danger: #A8381F; --warning: #8A6420;
+  --serif: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --display: var(--serif);
+  --radius: 14px; --radius-lg: 22px;
+  --shadow: 0 18px 50px -30px rgba(30, 43, 69, 0.45);
+}
+html { background: var(--paper); }
+body { font-family: var(--sans); color: var(--ink); background: var(--paper); }
+::selection { background: rgba(194, 70, 42, 0.18); }
+:where(h1, h2, h3) { font-family: var(--serif); letter-spacing: -0.02em; }
+:where(h1, h2, h3) em { font-style: normal; }
+:where(a):focus-visible { outline: 2px solid var(--rust); outline-offset: 3px; border-radius: 4px; }
+/* Shared components across hand-built pages */
+.btn { border-radius: 999px; font-family: var(--sans); text-transform: none; letter-spacing: 0; font-weight: 600; }
+.btn-primary, .btn.btn-primary { background: var(--ink); border-color: var(--ink); color: var(--paper) !important; }
+.btn-primary:hover { background: var(--accent-deep); border-color: var(--accent-deep); }
+.btn-ghost { border-color: var(--ink); }
+.eyebrow::before { background: var(--rust); }
+.ticker { background: var(--ink); border-color: var(--ink); }
+.ticker-track { color: var(--paper); }
+.ticker-track span::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #F08A6B; }
+/* Navigation */
+.shared-navigation .brand { font-family: var(--serif); font-size: 1.3rem; font-weight: 500; letter-spacing: -0.01em; text-transform: none; color: var(--ink); }
+.shared-navigation .brand img { border-radius: 7px; border: 0; }
+.shared-navigation .brand-dot { display: none; }
+nav.top.shared-navigation { background: rgba(243, 239, 230, 0.9); border-bottom-color: var(--rule); }
+.shared-navigation .nav-links > .btn, .shared-navigation .nav-links > .button { border-radius: 999px; padding-inline: 18px; background: var(--ink); border-color: var(--ink); color: var(--paper) !important; font-family: var(--sans); text-transform: none; letter-spacing: 0; font-weight: 600; }
+.shared-navigation .nav-links > .btn:hover, .shared-navigation .nav-links > .button:hover { background: var(--accent-deep); border-color: var(--accent-deep); transform: none; }
+.shared-navigation .nav-links { display:flex; align-items:center; gap:16px; margin-left:auto; position:relative; }
+.shared-navigation .desktop-navigation { display:flex; align-items:center; gap:16px; }
+.shared-navigation .desktop-navigation a { display:inline-block; font:inherit; font-size:14px; line-height:20px; letter-spacing:normal; text-transform:none; color:var(--ink, #1E2B45); text-decoration:none; }
+.shared-navigation .desktop-navigation a:hover { text-decoration:underline; }
+.shared-navigation a[aria-current] { text-decoration:underline; text-underline-offset:4px; }
+.shared-navigation .mobile-navigation { display:none; }
+.shared-navigation summary { cursor:pointer; padding:8px 12px; min-height:44px; border:1px solid var(--rule, #D8D2C3); border-radius:999px; background:var(--paper, #F3EFE6); color:var(--ink, #1E2B45); font:inherit; font-size:14px; line-height:24px; font-weight:600; }
+.shared-navigation summary:active { transform:translateY(1px); }
+.shared-navigation summary:focus-visible, .shared-navigation a:focus-visible { outline:2px solid var(--rust, #C2462A); outline-offset:4px; }
+.shared-navigation .nav-links > .btn, .shared-navigation .nav-links > .button { min-height:44px; font-size:14px; line-height:20px; }
+.shared-navigation .mobile-navigation-links { position:absolute; right:0; top:calc(100% + 8px); width:min(320px, calc(100vw - 32px)); max-height:70vh; max-height:calc(100dvh - 160px); overflow-y:auto; background:var(--paper, #F3EFE6); border:1px solid var(--rule, #D8D2C3); border-radius:8px; padding:8px; z-index:100; }
+.shared-navigation .mobile-navigation-links a { display:block; font:inherit; font-size:16px; line-height:24px; letter-spacing:normal; text-transform:none; color:var(--ink, #1E2B45); padding:12px 16px; min-height:44px; text-decoration:none; border-radius:4px; }
+.shared-navigation .mobile-navigation-links a[aria-current] { text-decoration:underline; }
+.shared-navigation .mobile-navigation-links a:active { background:#ECE6D8; }
+@media (hover:hover) and (pointer:fine) { .shared-navigation summary:hover, .shared-navigation .mobile-navigation-links a:hover { background:#ECE6D8; } }
+@media (max-width:960px) {
+  .shared-navigation .desktop-navigation { display:none; }
+  .shared-navigation .mobile-navigation { display:block; }
+  .shared-navigation .nav-inner { flex-wrap:wrap; gap:12px; padding:16px; }
+  nav.site-nav.shared-navigation { padding:16px; gap:12px; }
+  .shared-navigation .nav-links { gap:8px; flex-wrap:nowrap; }
+}
+/* Night ink: dark appearance follows the system setting */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #0F1626; --paper-deep: #141C30; --paper-warm: #121A2C; --card: #18213A;
+    --ink: #ECE6D8; --ink-soft: #C9CEDA; --mute: #9AA3B8; --muted: #9AA3B8;
+    --rule: #2C3754; --rule-soft: #222C46;
+    --accent: #F0805F; --accent-deep: #F4A088; --accent-soft: rgba(240, 128, 95, 0.14); --rust: #F0805F;
+    --ochre: #E0B565; --sage: #9DC097; --slate: #8E9BC2;
+    --lcd: #9DC097; --lcd-bright: #9DC097; --lcd-bg: #1F2D24;
+    --danger: #F0805F; --warning: #E0B565; --warn-bg: #2A2416;
+    --shadow: 0 18px 50px -30px rgba(0, 0, 0, 0.8);
+  }
+  /* Panels that are ink-on-paper inverted in light mode stay dark here, one step above the page */
+  .privacy-strip, .trust-card, footer, .ticker, .closing, .cta-panel {
+    --paper: #ECE6D8; --ink: #1B2540; --card: #1B2540; --rule: #2C3754;
+    border: 1px solid #2C3754;
+  }
+  .privacy-readout { background: #141C30 !important; }
+  nav.top, nav.top.shared-navigation { background: rgba(15, 22, 38, 0.9); }
+  .hero-stats { background: var(--card); }
+  .phone { box-shadow: 0 40px 80px -36px rgba(0, 0, 0, 0.9); outline: 1px solid #2C3754; }
+  img[src*="app-store-qr"] { background: #FBF9F4; padding: 8px; border-radius: 10px; }
+  .shared-navigation .nav-links > .btn, .shared-navigation .nav-links > .button { color: #0F1626 !important; }
+  .btn-primary, .btn.btn-primary { color: #0F1626 !important; }
+  .pricing-side .anti-features li::before, .checklist li::before { background-color: #3F5C3C; }
+}
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="site-nav shared-navigation" aria-label="Primary navigation"><a class="brand" href="/"><img src="/app-icon-28.webp" srcset="/app-icon-28.webp 1x, /app-icon-84.webp 3x" width="28" height="28" alt="">Whereday</a><div class="nav-links"><div class="desktop-navigation"><a href="/blog/" aria-current="true">Guides</a><a href="/tools/">Tools</a><a href="/compare/">Compare</a><a href="/docs/">Docs</a><a href="/#pricing">Pricing</a></div><details class="mobile-navigation"><summary>Explore</summary><div class="mobile-navigation-links"><a href="/blog/" aria-current="true">Guides</a><a href="/tools/">Tools</a><a href="/compare/">Compare</a><a href="/docs/">Docs</a><a href="/#pricing">Pricing</a></div></details><a class="button" href="https://apps.apple.com/app/id6761960794">Download free</a></div></nav>
+  <main id="main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Whereday</a></li><li><a href="/blog/">Guides</a></li><li>Export iPhone location history</li></ol></nav>
+    <article aria-labelledby="article-title">
+    <header><p class="eyebrow">Practical iPhone guides</p><h1 id="article-title">Export iPhone location history to GPX or CSV</h1><p class="lede">Whether your iPhone location history can be a GPX or CSV file depends on where it lives. Here is each source, and the shortest route to a file.</p><p class="byline">By <a href="https://isolated.tech">Cody Bontecou</a>, Whereday’s developer · Reviewed <time datetime="2026-12-16">December 16, 2026</time></p></header>
+    <section aria-labelledby="short-answer">
+  <h2 id="short-answer">Short answer: can you export iPhone location history to GPX or CSV?</h2>
+  <p><strong>It depends on where the history lives. Apple documents no export for Significant Locations or Visited Places, so there is nothing to convert to GPX or CSV. Google Maps Timeline does export a JSON file, which you can convert to GPX locally.</strong> To have GPX or CSV from now on, record with an app that writes those formats, such as Whereday (formerly iso.me), an iPhone location journal that exports GPX, CSV and six other formats.</p>
+  <p>Nothing can rebuild history that was never recorded, or that Apple keeps without an export. The table below shows each source and the shortest route to a file.</p>
+  <nav class="article-toc" aria-label="In this guide"><strong>In this guide</strong><ol><li><a href="#sources-table">What can you export, by source?</a></li><li><a href="#apple-built-in">Can you export Significant Locations or Visited Places?</a></li><li><a href="#google-timeline">Export Google Maps Timeline on iPhone and turn it into GPX</a></li><li><a href="#record-and-export">Export from now on: GPX or CSV from Whereday</a></li><li><a href="#gpx-or-csv">GPX or CSV: which should you pick?</a></li><li><a href="#converting">Already have a file in another format?</a></li><li><a href="#faq">Common questions</a></li><li><a href="#start">Keep tomorrow’s history</a></li></ol></nav>
+</section>
+
+<section aria-labelledby="sources-table">
+  <h2 id="sources-table">What can you export, by source?</h2>
+  <div class="table-scroll" role="region" aria-label="Export options by location history source" tabindex="0"><table>
+    <thead><tr><th scope="col">Source</th><th scope="col">Export exists?</th><th scope="col">File you get</th><th scope="col">To GPX</th><th scope="col">To CSV</th><th scope="col">Our guide</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Significant Locations / Visited Places</th><td>Not documented by Apple (<a href="https://support.apple.com/guide/iphone/view-and-manage-visited-places-iph0c2597c4f/26/ios/26">Apple’s Visited Places guide</a>)</td><td>None</td><td>No route</td><td>No route</td><td><a href="/blog/significant-locations-iphone/">Significant Locations</a></td></tr>
+      <tr><th scope="row">Apple Maps history (Recents, Visited Places)</th><td>Not documented by Apple</td><td>None</td><td>No route</td><td>No route</td><td><a href="/blog/apple-maps-history/">Apple Maps history</a></td></tr>
+      <tr><th scope="row">Google Maps Timeline on iPhone</th><td>Yes, <strong>Export Timeline data</strong> (<a href="https://support.google.com/maps/answer/6258979?co=GENIE.Platform%3DiOS&amp;hl=en">Google’s iPhone help</a>)</td><td><code>location-history.json</code></td><td>Convert locally with the <a href="/tools/google-timeline-inspector/">Timeline JSON inspector</a></td><td>Open the GPX in the <a href="/tools/gpx-viewer/">GPX viewer</a>, then download points as CSV</td><td><a href="/blog/google-maps-timeline-iphone/">Timeline on iPhone</a></td></tr>
+      <tr><th scope="row">Find My</th><td>No history is kept, so nothing to export</td><td>None</td><td>No route</td><td>No route</td><td><a href="/blog/find-my-location-history/">Find My</a></td></tr>
+      <tr><th scope="row">Life360</th><td>No in-app export documented in the pages we checked</td><td>None</td><td>No route</td><td>No route</td><td><a href="/blog/life360-location-history/">Life360</a></td></tr>
+      <tr><th scope="row">Apple Watch workout routes</th><td>Apple documents <a href="https://support.apple.com/guide/watch/apd91635a9e6/watchos">viewing a route</a>, not exporting one</td><td>None documented</td><td>No route</td><td>No route</td><td><a href="/blog/apple-watch-location-history/">Apple Watch</a></td></tr>
+      <tr><th scope="row">Whereday (formerly iso.me)</th><td>Yes, eight formats (<a href="/docs/export-import/">export docs</a>)</td><td>GPX, CSV, JSON, Markdown, KML, GeoJSON, OwnTracks, Overland</td><td>Choose GPX</td><td>Choose CSV</td><td><a href="/blog/record-iphone-route-gpx/">Record a route as GPX</a></td></tr>
+    </tbody>
+  </table></div>
+  <p>“No route” means we found no documented way, and we won’t invent one. Be careful with paid “recovery” tools that claim to extract Apple’s history: Apple documents no export for them to use.</p>
+  <p><a class="button" href="https://apps.apple.com/app/id6761960794">Download free for iPhone</a> and keep tomorrow’s history as GPX or CSV you own.</p>
+</section>
+
+<section aria-labelledby="apple-built-in">
+  <h2 id="apple-built-in">Can you export Significant Locations or Visited Places?</h2>
+  <p><strong>No.</strong> Apple’s <a href="https://support.apple.com/guide/iphone/view-and-manage-visited-places-iph0c2597c4f/26/ios/26">Visited Places guide</a> and its <a href="https://support.apple.com/en-us/102515">Location Services and privacy article</a> describe viewing, filtering, removing and clearing these records. Neither describes a download, GPX or CSV file.</p>
+  <p>What you can do instead:</p>
+  <ul>
+    <li><strong>For one day you need to remember:</strong> open Visited Places, filter by the date and write down the places by hand. A screenshot is a picture, not data.</li>
+    <li><strong>For the future:</strong> start recording now with an app that exports files (see <a href="#record-and-export">below</a>).</li>
+  </ul>
+  <p>Details are in <a href="/blog/significant-locations-iphone/">Significant Locations and Visited Places</a> and <a href="/blog/apple-maps-history/">Apple Maps history</a>.</p>
+</section>
+
+<section aria-labelledby="google-timeline">
+  <h2 id="google-timeline">Export Google Maps Timeline on iPhone and turn it into GPX</h2>
+  <p>If you used Google Maps Timeline, you can export it. Google’s <a href="https://support.google.com/maps/answer/6258979?co=GENIE.Platform%3DiOS&amp;hl=en">iPhone and iPad help</a> covers the steps; menus can change by version and region.</p>
+  <ol>
+    <li>In Google Maps on iPhone, open your profile picture or initial, then <strong>Settings → Location &amp; Privacy → Export Timeline data</strong>.</li>
+    <li>In the share sheet, choose <strong>Save to Files</strong> and save <code>location-history.json</code>. Keep an unchanged copy.</li>
+    <li>Open the <a href="/tools/google-timeline-inspector/">Timeline JSON inspector</a> on the device or a computer, choose the file and review what it found.</li>
+    <li>Choose <strong>Download supported records as GPX</strong>. Visit and activity endpoints become waypoints and paths become tracks. The file is processed in your browser, with no upload.</li>
+    <li>For CSV, open that GPX in the <a href="/tools/gpx-viewer/">GPX viewer</a> and choose <strong>Download points as CSV</strong>: one row per point with usable coordinates.</li>
+  </ol>
+  <p>The converter does not reconstruct missing travel or guarantee another app’s import. See <a href="/blog/google-timeline-json-formats/">which Timeline JSON file you have</a>.</p>
+  <p>If you would rather keep the history in an app, Whereday imports this JSON from version 1.8, free, with a preview first. Follow the <a href="/blog/import-google-timeline-iphone/">Google Timeline import walkthrough</a>.</p>
+</section>
+
+<section aria-labelledby="record-and-export">
+  <h2 id="record-and-export">Export from now on: GPX or CSV from Whereday</h2>
+  <p>Whereday (formerly iso.me) records visits and routes on your iPhone and exports them as files. Per the <a href="/docs/export-import/">export and import docs</a>:</p>
+  <ol>
+    <li>Choose the data: visits, route points, outings or all of it.</li>
+    <li>Choose the date range: all time, today, yesterday, last 7 or 30 days, this month or a custom range.</li>
+    <li>Choose one or more formats: JSON, CSV, Markdown, GPX, KML, GeoJSON, OwnTracks or Overland. Each becomes its own file.</li>
+    <li>Use Preview to check the result, then export to a folder you control or the share sheet.</li>
+  </ol>
+  <p>In GPX, visits become waypoints and routes become tracks (<a href="https://www.topografix.com/GPX/1/1/">GPX 1.1 schema</a>). You can also save one file per day, set up <a href="/docs/automatic-exports/">automatic exports to a folder</a>, or run an export from the <a href="/docs/siri-shortcuts/">Shortcuts action</a>. Records stay on your iPhone; see the <a href="/docs/privacy-data/">privacy and data reference</a>.</p>
+  <p><strong>Access:</strong> from version 1.8, new users need an eligible trial, subscription or Lifetime purchase to track. Existing users keep free tracking and prior purchase rights. Import and Export Preview are free. New users from 1.8 keep exports after tracking access ends; existing free users keep their previous export-unlock requirement.</p>
+  <p>Whereday records from the day you start. It can’t read or import Apple’s Significant Locations or Visited Places. Compare other options in <a href="/compare/location-history-apps-iphone/">location history apps for iPhone</a> and <a href="/compare/gps-logger-apps-iphone/">GPS logger apps for iPhone</a>.</p>
+</section>
+
+<section aria-labelledby="gpx-or-csv">
+  <h2 id="gpx-or-csv">GPX or CSV: which should you pick?</h2>
+  <p>Pick GPX for maps and GPS tools: visits become waypoints and routes become tracks, with segments kept apart. Pick CSV for spreadsheets: one row per point, easy to sort and filter, but without the route structure. See the <a href="/blog/gpx-kml-geojson-location-history/">GPX, KML, GeoJSON and CSV comparison</a>, and check any GPX with the <a href="/blog/check-gpx-file/">GPX check tutorial</a>, which uses an invented five-point example.</p>
+</section>
+
+<section aria-labelledby="converting">
+  <h2 id="converting">Already have a file in another format?</h2>
+  <ul>
+    <li><a href="/tools/kml-to-gpx/">KML to GPX converter</a> for Google Earth style files.</li>
+    <li><a href="/tools/csv-to-gpx/">CSV to GPX converter</a> for a spreadsheet of coordinates (and GPX back to CSV).</li>
+    <li><a href="/tools/geojson-viewer/">GeoJSON viewer</a>, which can save points and lines as GPX or KML.</li>
+    <li><a href="/tools/merge-gpx/">Merge GPX files</a> to join one-file-per-day exports into a trip.</li>
+  </ul>
+  <p>All of these run in your browser; your file is not uploaded.</p>
+</section>
+
+<section aria-labelledby="faq">
+  <h2 id="faq">Common questions</h2>
+  <h3>Does iCloud back up my location history so I can download it?</h3>
+  <p>Apple says Visited Places are “end-to-end encrypted, can’t be read by Apple, and appear on all your synced devices” (<a href="https://support.apple.com/guide/iphone/view-and-manage-visited-places-iph0c2597c4f/26/ios/26">Apple’s guide</a>). That describes sync between your devices. It documents no download.</p>
+  <h3>Can I get past years if I never recorded them?</h3>
+  <p>No. An app can only save what it was recording. Check <a href="/blog/view-location-history-iphone/">where existing history lives</a>, including Google Timeline if you used it.</p>
+  <h3>Is there a free way?</h3>
+  <p>Yes for Google Timeline: export the JSON from Google Maps and use the free local inspector and GPX viewer. Whereday import and Export Preview are free; see the access note above for tracking and exports.</p>
+  <h3>Will Google Maps or Strava open the GPX?</h3>
+  <p>For Google Maps, import the GPX into My Maps on a computer, as described in <a href="/blog/gpx-to-google-maps/">open a GPX file in Google Maps</a>. We don’t make claims about Strava’s import; check Strava’s own help.</p>
+</section>
+
+<section class="closing" aria-labelledby="start">
+  <h2 id="start">Keep tomorrow’s history as GPX or CSV you own.</h2>
+  <p>Record visits and routes on your iPhone and export them when you need a file.</p>
+  <a class="button" href="https://apps.apple.com/app/id6761960794">Download free for iPhone</a>
+</section>
+
+<p class="source-note">Reviewed December 16, 2026 against the linked Apple and Google help pages and the Whereday export and tool pages. Apple and Google menus can vary by version and region. Nothing here claims that another product has or lacks an export beyond what its linked documentation says.</p>
+
+    </article>
+    <nav class="article-toc" aria-labelledby="read-next-title"><h2 id="read-next-title">Read next</h2><ul><li><a href="/blog/significant-locations-iphone/">Understand Significant Locations</a><p>What Apple keeps and why it has no export.</p></li><li><a href="/tools/google-timeline-inspector/">Convert Google Timeline JSON to GPX</a><p>Check the file and download GPX, locally.</p></li><li><a href="/blog/record-iphone-route-gpx/">Record a route as GPX</a><p>Record in Whereday and export points as GPX.</p></li><li><a href="/blog/gpx-kml-geojson-location-history/">Compare GPX, CSV and other formats</a><p>Pick a format using the same invented trip.</p></li><li><a href="/blog/gpx-to-google-maps/">Put the export on Google Maps</a><p>Import the GPX into My Maps on a computer, then view it on iPhone.</p></li></ul></nav>
+  </main>
+  <footer class="site-footer"><a class="brand" href="/">Whereday · isolated.tech</a><div class="footer-links"><a href="/blog/">Guides</a><a href="/compare/">Compare</a><a href="/docs/">Docs</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><!--email_off--><a href="mailto:cody.bontecou@gmail.com">Support</a><!--/email_off--><a href="https://apps.apple.com/app/id6761960794">App Store</a><a href="https://play.google.com/store/apps/details?id=com.bontecou.whereday">Google Play</a></div></footer>
+  <!-- Cloudflare Web Analytics -->
+<script>
+(function () {
+  var productionHosts = {
+    'instareply.isolated.tech': true,
+    'voxboard.isolated.tech': true,
+    'healthmd.isolated.tech': true,
+    'whereday.com': true,
+    'gitsyncmd.isolated.tech': true,
+    'timemd.isolated.tech': true,
+    'imghost.isolated.tech': true
+  };
+
+  if (!productionHosts[window.location.hostname]) {
+    return;
+  }
+
+  function loadCloudflareBeacon() {
+    if (document.querySelector('script[src="https://static.cloudflareinsights.com/beacon.min.js"]')) {
+      return;
+    }
+
+    var script = document.createElement('script');
+    script.defer = true;
+    script.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    script.setAttribute('data-cf-beacon', '{"token":"090f363070334cddad5c5cc1509b8807"}');
+    document.head.appendChild(script);
+  }
+
+  fetch('https://img-host.costream.workers.dev/analytics-gate', {
+    cache: 'no-store',
+    mode: 'cors',
+    credentials: 'omit'
+  })
+    .then(function (response) {
+      return response.ok ? response.json() : { track: false };
+    })
+    .then(function (gate) {
+      if (gate && gate.track) {
+        loadCloudflareBeacon();
+      }
+    })
+    .catch(function () {
+      // Fail closed so excluded IPs are not accidentally tracked.
+    });
+})();
+</script>
+<!-- End Cloudflare Web Analytics -->
+<script id="shared-navigation-script" type="module" src="/assets/navigation.mjs?v=20261030"></script>
+<script defer src="/assets/acquisition.js"></script>
+</body>
+</html>

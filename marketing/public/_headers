@@ -1,3 +1,9 @@
+# Sample data files are downloads for the tools and guides, not pages.
+# Keep them out of search results (Search Console "Duplicate without
+# user-selected canonical"); check_site.py fails without this rule.
+/samples/*
+  X-Robots-Tag: noindex
+
 /samples/synthetic-app-export.gpx
   Access-Control-Allow-Origin: https://gpx.studio
 

@@ -4,6 +4,12 @@
     "CFBundleDisplayName": {
       "comment": "Bundle display name",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday Widget"
+          }
+        },
         "ar": {
           "stringUnit": {
             "state": "translated",
@@ -16,7 +22,13 @@
             "value": "Whereday উইজেট"
           }
         },
-        "en": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday-widget"
+          }
+        },
+        "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Whereday Widget"
@@ -28,10 +40,22 @@
             "value": "Widget de Whereday"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday-widget"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Widget Whereday"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הווידג'ט של Whereday"
           }
         },
         "hi": {
@@ -40,10 +64,52 @@
             "value": "Whereday विजेट"
           }
         },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday widget"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Widget Whereday"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Widget Whereday"
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "Wheredayウィジェット"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday 위젯"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday-widget"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday-widget"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Widżet Whereday"
           }
         },
         "pt-BR": {
@@ -58,16 +124,58 @@
             "value": "Виджет Whereday"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday-widget"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday விட்ஜெட்"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "วิดเจ็ต Whereday"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday Widget'ı"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Віджет Whereday"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday ویجیٹ"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiện ích Whereday"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "Whereday小部件"
           }
         },
-        "pl": {
+        "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Widżet Whereday"
+            "value": "Whereday 小工具"
           }
         }
       }
@@ -75,6 +183,12 @@
     "CFBundleName": {
       "comment": "Bundle name",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IsoMeWidgetExtension"
+          }
+        },
         "ar": {
           "stringUnit": {
             "state": "translated",
@@ -87,7 +201,13 @@
             "value": "IsoMeWidgetExtension"
           }
         },
-        "en": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IsoMeWidgetExtension"
+          }
+        },
+        "de": {
           "stringUnit": {
             "state": "translated",
             "value": "IsoMeWidgetExtension"
@@ -99,7 +219,19 @@
             "value": "IsoMeWidgetExtension"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IsoMeWidgetExtension"
+          }
+        },
         "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IsoMeWidgetExtension"
+          }
+        },
+        "he": {
           "stringUnit": {
             "state": "translated",
             "value": "IsoMeWidgetExtension"
@@ -111,7 +243,49 @@
             "value": "IsoMeWidgetExtension"
           }
         },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IsoMeWidgetExtension"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IsoMeWidgetExtension"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IsoMeWidgetExtension"
+          }
+        },
         "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IsoMeWidgetExtension"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IsoMeWidgetExtension"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IsoMeWidgetExtension"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IsoMeWidgetExtension"
+          }
+        },
+        "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "IsoMeWidgetExtension"
@@ -129,13 +303,55 @@
             "value": "IsoMeWidgetExtension"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IsoMeWidgetExtension"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IsoMeWidgetExtension"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IsoMeWidgetExtension"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IsoMeWidgetExtension"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IsoMeWidgetExtension"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IsoMeWidgetExtension"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IsoMeWidgetExtension"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "IsoMeWidgetExtension"
           }
         },
-        "pl": {
+        "zh-Hant": {
           "stringUnit": {
             "state": "translated",
             "value": "IsoMeWidgetExtension"

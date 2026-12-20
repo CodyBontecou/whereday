@@ -21,6 +21,7 @@ class IOSTestRunnerTests(unittest.TestCase):
         self.env = os.environ.copy()
         self.env.pop("CODE_SIGNING_ALLOWED", None)
         self.env.pop("XCODE_XCCONFIG_FILE", None)
+        self.env.pop("CI", None)
         self.env.update({
             "PATH": f"{self.folder}:{self.env['PATH']}",
             "CAPTURE": str(self.capture),
@@ -66,12 +67,32 @@ class IOSTestRunnerTests(unittest.TestCase):
         self.assertEqual(args[args.index("-resultBundlePath") + 1], str(self.result))
         self.assertEqual(args[-1], "CODE_SIGNING_ALLOWED=YES")
 
+    def test_retries_failed_tests_once_only_on_ci(self):
+        self.assertEqual(self.run_runner().returncode, 0)
+        self.assertNotIn("-retry-tests-on-failure", self.invocation()["args"])
+        self.env["CI"] = "true"
+        result = self.run_runner()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        args = self.invocation()["args"]
+        self.assertIn("-retry-tests-on-failure", args)
+        self.assertEqual(args[args.index("-test-iterations") + 1], "2")
+        self.assertEqual(args[-1], "CODE_SIGNING_ALLOWED=YES")
+
     def test_falls_back_to_available_shutdown_iphone(self):
         devices = json.loads(self.env["DEVICES"])
         devices["devices"]["com.apple.CoreSimulator.SimRuntime.iOS-26-5"].pop()
         self.env["DEVICES"] = json.dumps(devices)
         self.assertEqual(self.run_runner().returncode, 0)
         self.assertIn("platform=iOS Simulator,id=shutdown", self.invocation()["args"])
+
+    def test_skips_device_specific_runtime_names(self):
+        devices = json.loads(self.env["DEVICES"])
+        devices["devices"]["com.apple.CoreSimulator.SimRuntime.iOS-26-5-iPhone19-4"] = [
+            {"name": "iPhone device runtime", "udid": "device-runtime", "isAvailable": True, "state": "Booted"}]
+        self.env["DEVICES"] = json.dumps(devices)
+        result = self.run_runner()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("platform=iOS Simulator,id=booted", self.invocation()["args"])
 
     def test_older_booted_runtime_does_not_override_sdk_match(self):
         devices = json.loads(self.env["DEVICES"])
@@ -96,6 +117,15 @@ class IOSTestRunnerTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         for value in ["platform=iOS Simulator,name=iPhone Test", *filters]:
             self.assertIn(value, self.invocation()["args"])
+
+    def test_derived_data_path_is_passed_only_when_given(self):
+        self.assertEqual(self.run_runner().returncode, 0)
+        self.assertNotIn("-derivedDataPath", self.invocation()["args"])
+        derived = str(self.folder / "derived data")
+        result = self.run_runner("--derived-data-path", derived)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        args = self.invocation()["args"]
+        self.assertEqual(args[args.index("-derivedDataPath") + 1], derived)
 
     def test_rejects_signing_override_before_building(self):
         result = self.run_runner("CODE_SIGNING_ALLOWED=NO")
@@ -153,7 +183,7 @@ class IOSTestRunnerTests(unittest.TestCase):
         self.assertEqual(self.run_runner().returncode, 65)
 
     def test_rejects_unsupported_and_incomplete_arguments(self):
-        for args in [("--destination",), ("--result-bundle-path",), ("-xcconfig", "unsigned.xcconfig")]:
+        for args in [("--destination",), ("--result-bundle-path",), ("--derived-data-path",), ("-xcconfig", "unsigned.xcconfig")]:
             with self.subTest(args=args):
                 self.assertNotEqual(self.run_runner(*args).returncode, 0)
                 self.assertFalse(self.capture.exists())

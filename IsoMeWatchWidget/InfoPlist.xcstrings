@@ -4,6 +4,12 @@
     "CFBundleDisplayName": {
       "comment": "Bundle display name",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday"
+          }
+        },
         "ar": {
           "stringUnit": {
             "state": "translated",
@@ -16,7 +22,13 @@
             "value": "Whereday"
           }
         },
-        "en": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday"
+          }
+        },
+        "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Whereday"
@@ -28,7 +40,19 @@
             "value": "Whereday"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday"
+          }
+        },
         "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday"
+          }
+        },
+        "he": {
           "stringUnit": {
             "state": "translated",
             "value": "Whereday"
@@ -40,7 +64,49 @@
             "value": "Whereday"
           }
         },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday"
+          }
+        },
         "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday"
+          }
+        },
+        "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "Whereday"
@@ -58,13 +124,55 @@
             "value": "Whereday"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whereday"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "Whereday"
           }
         },
-        "pl": {
+        "zh-Hant": {
           "stringUnit": {
             "state": "translated",
             "value": "Whereday"
@@ -75,6 +183,12 @@
     "CFBundleName": {
       "comment": "Bundle name",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IsoMeWatchWidgetExtension"
+          }
+        },
         "ar": {
           "stringUnit": {
             "state": "translated",
@@ -87,7 +201,13 @@
             "value": "IsoMeWatchWidgetExtension"
           }
         },
-        "en": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IsoMeWatchWidgetExtension"
+          }
+        },
+        "de": {
           "stringUnit": {
             "state": "translated",
             "value": "IsoMeWatchWidgetExtension"
@@ -99,7 +219,19 @@
             "value": "IsoMeWatchWidgetExtension"
           }
         },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IsoMeWatchWidgetExtension"
+          }
+        },
         "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IsoMeWatchWidgetExtension"
+          }
+        },
+        "he": {
           "stringUnit": {
             "state": "translated",
             "value": "IsoMeWatchWidgetExtension"
@@ -111,7 +243,49 @@
             "value": "IsoMeWatchWidgetExtension"
           }
         },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IsoMeWatchWidgetExtension"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IsoMeWatchWidgetExtension"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IsoMeWatchWidgetExtension"
+          }
+        },
         "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IsoMeWatchWidgetExtension"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IsoMeWatchWidgetExtension"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IsoMeWatchWidgetExtension"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IsoMeWatchWidgetExtension"
+          }
+        },
+        "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "IsoMeWatchWidgetExtension"
@@ -129,13 +303,55 @@
             "value": "IsoMeWatchWidgetExtension"
           }
         },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IsoMeWatchWidgetExtension"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IsoMeWatchWidgetExtension"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IsoMeWatchWidgetExtension"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IsoMeWatchWidgetExtension"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IsoMeWatchWidgetExtension"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IsoMeWatchWidgetExtension"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IsoMeWatchWidgetExtension"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "IsoMeWatchWidgetExtension"
           }
         },
-        "pl": {
+        "zh-Hant": {
           "stringUnit": {
             "state": "translated",
             "value": "IsoMeWatchWidgetExtension"

@@ -16,6 +16,8 @@ In Whereday, open Timeline → Country Days to count local dates represented by 
 
 This guide covers Country Days in Whereday 1.7.16. It is a personal travel journal: its rules do not determine tax residency, immigration status, or how a visa counts a day. To apply the IRS 183-day weighted formula to an exported Country Days CSV, use the [substantial presence test calculator](https://whereday.com/tools/substantial-presence-test-calculator/); [the 183-day rule explained](https://whereday.com/blog/183-day-rule/) covers what counts as a day under each test. For a US citizenship application, the [citizenship physical presence calculator](https://whereday.com/tools/naturalization-physical-presence-calculator/) counts days present and long absences from trip dates.
 
+Comparing apps? See [apps that track days in each country, compared](https://whereday.com/compare/days-in-country-tracker-apps/).
+
 Build your country record
 - [Open your country totals](https://whereday.com/blog/track-days-in-country-iphone/#start)
 - [Understand travel days and timezones](https://whereday.com/blog/track-days-in-country-iphone/#rules)
@@ -91,7 +93,7 @@ Analysis can identify a country for an existing coordinate. It cannot recover lo
 
 Use the export control in Country Days and save the CSV to a destination you choose. The file includes country codes, local dates, and recorded/manual source information. Viewing and editing your counts are free; writing the CSV follows the export access rules above. See [current pricing](https://whereday.com/#pricing).
 
-The CSV uses `country_code`, `local_date`, and `source`. Source is `recorded`, `manual`, or `recorded+manual`; the last value still represents one country/date. Compare your file with the [checked four-row example](https://whereday.com/blog/track-days-in-country-iphone/#checked-example) and inspect a known date and a travel day. A country-date CSV is a summary, not a backup of every visit, route point, or manual stay. Keep your underlying records using the [backup checklist](https://whereday.com/blog/back-up-iphone-location-history/). [Check your exported CSV with the days-in-country calculator](https://whereday.com/tools/country-days-calculator/): it counts the same dates in your browser and adds Schengen 90/180, rolling-window and calendar-year views.
+The CSV uses `country_code`, `local_date`, and `source`. Source is `recorded`, `manual`, or `recorded+manual`; the last value still represents one country/date. Compare your file with the [checked four-row example](https://whereday.com/blog/track-days-in-country-iphone/#checked-example) and inspect a known date and a travel day. A country-date CSV is a summary, not a backup of every visit, route point, or manual stay. Keep your underlying records using the [backup checklist](https://whereday.com/blog/back-up-iphone-location-history/). [Check your exported CSV with the days-in-country calculator](https://whereday.com/tools/country-days-calculator/): it counts the same dates in your browser and adds Schengen 90/180, rolling-window and calendar-year views. Only need Schengen? Use the [Schengen calculator](https://whereday.com/tools/schengen-calculator/) for days left, your last legal day and when days come back.
 
 ## Remember the country.
 Keep the dates behind the count.
@@ -103,6 +105,10 @@ Check your tracking access and review Country Days on your iPhone. Then [check y
 Reviewed October 26, 2026 against the source used for App Store 1.7.16 build 46, including CountryDaysView, CountryDayCalculator, and CountryDayResolver. The checked CSV is generated from invented inputs using the released calculator. It does not represent a physical travel test or verification of the geocoding service.
 
 ## Read next
+
+- [Not sure which kind of app?](https://whereday.com/compare/travel-tracker-apps/)
+
+Travel trackers sorted by job: routes, tick-offs, day counts or always-on history.
 
 - [Applying for Irish citizenship?](https://whereday.com/blog/irish-citizenship-reckonable-residence/)
 
@@ -127,5 +133,13 @@ Start a local journal before you leave.
 - [Keep the underlying records](https://whereday.com/blog/back-up-iphone-location-history/)
 
 A country-date summary is not a complete backup.
+
+- [Canadian snowbird?](https://whereday.com/blog/canadian-snowbird-days-in-us/)
+
+Four clocks for US winters: admission, registration, tax and health coverage.
+
+- [Heading to the Philippines?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-philippines/)
+
+Thirty days, extensions at BI and the ECC after six months.
 
 Source: https://whereday.com/blog/track-days-in-country-iphone/

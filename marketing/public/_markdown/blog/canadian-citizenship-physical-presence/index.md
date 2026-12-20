@@ -12,7 +12,7 @@ By [Cody Bontecou](https://isolated.tech), Whereday’s developer · Reviewed No
 
 ## The rule in one paragraph
 
-To apply for Canadian citizenship as an adult you need at least 1,095 days (3 years) of physical presence in Canada during the 5 years before the date you sign your application, and at least 730 of those days must be as a permanent resident. (Keeping PR status is a different test: see [the 730-day residency obligation](https://whereday.com/blog/canada-pr-residency-obligation/).) IRCC suggests applying with more than 1,095 days in case of calculation problems ([IRCC eligibility](https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-citizenship/become-canadian-citizen/eligibility.html)).
+To apply for Canadian citizenship as an adult you need at least 1,095 days (3 years) of physical presence in Canada during the 5 years before the date you sign your application, and at least 730 of those days must be as a permanent resident. (Keeping PR status is a different test: see [the 730-day residency obligation](https://whereday.com/blog/canada-pr-residency-obligation/).) You can [check your dates with our citizenship calculator](https://whereday.com/tools/canadian-citizenship-calculator/). IRCC suggests applying with more than 1,095 days in case of calculation problems ([IRCC eligibility](https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-citizenship/become-canadian-citizen/eligibility.html)).
 
 The hard part is not the rule. It is listing every day you were outside Canada. This guide puts the rules on one page, shows how to rebuild your absences from the records you have, and works one invented example.
 
@@ -50,11 +50,13 @@ What to do: enter exact departure and return dates in IRCC’s calculator and le
 
 On [IRCC’s physical presence page](https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-citizenship/adult-minor/how/physical-presence.html), the [Physical Presence Calculator](https://eservices.cic.gc.ca/rescalc/) is available in your IRCC online account, and if you apply online you must use it there. If you apply on paper, you can use the online calculator and include the printout, or fill in form CIT 0407 and include it. IRCC also offers an optional travel journal for recording trips; you don’t need to include it in your application.
 
+Check your dates with [our calculator](https://whereday.com/tools/canadian-citizenship-calculator/) before you use IRCC’s: it counts the 1,095 and 730 days and shows the earliest date you could sign. IRCC’s calculator stays authoritative.
+
 ## Build your absences list
 
 Collect every trip out of Canada in the last five years: departure date, return date and where you went. Work through these sources, most reliable first.
 
-- CBSA Traveller History Report. The Canada Border Services Agency’s [Traveller History Report](https://www.cbsa-asfc.gc.ca/agency-agence/reports-rapports/pia-efvp/atip-aiprp/thr-rav-eng.html) lists entry records, with the date and port of entry. The CBSA says exit information is limited and included only when specifically requested, so say on your request whether you want entries, exits or both. It says a request may take up to 30 days. It also says that if you are applying for citizenship, you may not need to request the report yourself, because the application can let IRCC collect it. Read the application instructions for the current option.
+- CBSA Traveller History Report. (How to request it: [Canada: CBSA Traveller History Report](https://whereday.com/blog/find-your-travel-history/#canada-cbsa).) The Canada Border Services Agency’s [Traveller History Report](https://www.cbsa-asfc.gc.ca/agency-agence/reports-rapports/pia-efvp/atip-aiprp/thr-rav-eng.html) lists entry records, with the date and port of entry. The CBSA says exit information is limited and included only when specifically requested, so say on your request whether you want entries, exits or both. It says a request may take up to 30 days. It also says that if you are applying for citizenship, you may not need to request the report yourself, because the application can let IRCC collect it. Read the application instructions for the current option.
 - US travel history for land trips. If you drove to the US, the US CBP I-94 history may show entries. See [how to find your travel history](https://whereday.com/blog/find-your-travel-history/) for what it leaves out.
 - Airline and booking emails. Search for “boarding pass”, “e-ticket” and “itinerary”. A booking shows a plan, not that you travelled, so confirm the dates against another source.
 - Passport stamps. Check every passport you held. Land borders often leave no stamp.
@@ -124,5 +126,13 @@ Count 1,350 days and 240 a year.
 - [Keeping PR status?](https://whereday.com/blog/canada-pr-residency-obligation/)
 
 The 730-day residency obligation.
+
+- [Check your dates with our calculator](https://whereday.com/tools/canadian-citizenship-calculator/)
+
+Count 1,095 days and find the earliest date you could sign.
+
+- [Keeping PR status? Count your 730 days](https://whereday.com/tools/pr-residency-obligation-calculator/)
+
+Check days in Canada and how long you can still be away.
 
 Source: https://whereday.com/blog/canadian-citizenship-physical-presence/

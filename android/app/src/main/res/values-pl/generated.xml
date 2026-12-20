@@ -637,6 +637,8 @@
     </plurals>
     <string name="map_a11y_location_hidden">Bieżąca lokalizacja niewidoczna.</string>
     <string name="map_a11y_location_shown">Bieżąca lokalizacja widoczna.</string>
+    <string name="map_a11y_movements_arcs">Przemieszczenia narysowane jako łuki.</string>
+    <string name="map_a11y_movements_routes">Przemieszczenia narysowane jako nagrane trasy.</string>
     <string name="map_a11y_path_hidden">Ścieżka podróży ukryta.</string>
     <string name="map_a11y_path_shown">Ścieżka podróży widoczna.</string>
     <plurals name="map_a11y_photos">
@@ -724,6 +726,7 @@
     <string name="map_home_last_stop">Ostatni postój · %s</string>
     <string name="map_home_layer_endpoints">Początek i koniec</string>
     <string name="map_home_layer_endpoints_help">Gdzie zaczyna się zakres i ostatni punkt</string>
+    <string name="map_home_layer_full_routes">Pełne trasy</string>
     <string name="map_home_layer_live">Bieżąca sesja</string>
     <string name="map_home_layer_live_help">Trasa nagrywana teraz</string>
     <string name="map_home_layer_match_roads">Dopasuj do dróg</string>
@@ -874,6 +877,12 @@
     <string name="map_visits">Wizyty na mapie</string>
     <string name="map_visits_close">Zamknij wizyty na mapie</string>
     <string name="map_visits_empty">Brak widocznych wizyt. Włącz Znaczniki wizyt w Warstwach mapy, aby wybrać wizytę.</string>
+    <string name="milestones_allow">Zezwól</string>
+    <string name="milestones_decline">Nie, dziękuję</string>
+    <string name="milestones_notice">Anonimowe statystyki konfiguracji pomagają ulepszać Whereday. Wyłącz w Ustawieniach.</string>
+    <string name="milestones_prompt">Udostępniać anonimowe statystyki konfiguracji, aby pomóc ulepszać Whereday?</string>
+    <string name="milestones_settings_body">Liczy, które kroki konfiguracji zostały osiągnięte. Bez lokalizacji, danych osobowych i identyfikatorów.</string>
+    <string name="milestones_settings_title">Udostępniaj anonimowe statystyki konfiguracji</string>
     <string name="nearby_attribution">Dostawca: Geoapify</string>
     <string name="nearby_close">Zamknij wyszukiwanie w pobliżu</string>
     <string name="nearby_disabled">Zezwól na geokodowanie sieciowe w Ustawieniach, aby wyszukiwać firmy w pobliżu.</string>
@@ -1820,6 +1829,8 @@
     <string name="subscription_status_ending">Kończy się wraz z tym okresem</string>
     <string name="subscription_status_lifetime">Płatność jednorazowa</string>
     <string name="subscription_status_renewing">Odnawia się automatycznie</string>
+    <string name="subscription_switch_lifetime">Przejdź na Dożywotni</string>
+    <string name="subscription_switch_lifetime_note">Jednorazowy zakup. Potem anuluj subskrypcję w Google Play, aby nie była już naliczana opłata.</string>
     <string name="subscription_title">Subskrypcja</string>
     <string name="subscription_title_weekly">Subskrypcja tygodniowa</string>
     <string name="subscription_title_yearly">Subskrypcja roczna</string>
@@ -1947,25 +1958,6 @@
     <string name="travel_transit">Pociąg</string>
     <string name="travel_walk">Spacer</string>
     <string name="travel_walking">Pieszo</string>
-    <string name="usage_allow">Zgadzam się i udostępniam</string>
-    <string name="usage_back">Wstecz</string>
-    <string name="usage_cancel">Nie udostępniaj</string>
-    <string name="usage_collected">Co udostępnisz</string>
-    <string name="usage_consent_body">Zezwolić Whereday od teraz na zbieranie i wysyłanie zdarzeń użycia opisanych na tym ekranie? Możesz to wyłączyć w dowolnej chwili w Ustawienia → Analityka użycia.</string>
-    <string name="usage_consent_title">Udostępniać opcjonalną analitykę użycia?</string>
-    <string name="usage_disabled">Udostępnianie jest wyłączone. Zdarzenia w kolejce i lokalny identyfikator zostały usunięte.</string>
-    <string name="usage_excluded">Historia lokalizacji, współrzędne, tekst dziennika, logi pomocy, model urządzenia i identyfikatory reklamowe są wykluczone. Wcześniejsze działania nigdy nie są wysyłane wstecz po wyrażeniu zgody.</string>
-    <string name="usage_onboarding">Opcjonalna analityka użycia</string>
-    <string name="usage_optional">Opcjonalna i domyślnie wyłączona. Możesz korzystać ze wszystkich funkcji bez udostępniania analityki użycia.</string>
-    <string name="usage_payload">Ogólne etapy wprowadzenia, wybory dotyczące uprawnień oraz wyniki zakupu lub przywrócenia; wersja aplikacji, numer kompilacji i platforma Android; a także losowy identyfikator tworzony po wyrażeniu zgody.</string>
-    <string name="usage_provider">Whereday otrzymuje te zdarzenia za pośrednictwem Cloudflare. Jak w przypadku innych połączeń internetowych usługa obsługująca żądanie może widzieć metadane połączenia, takie jak Twój adres IP.</string>
-    <string name="usage_reset">Przywróć wyłączone udostępnianie</string>
-    <string name="usage_revoke">Wyłączenie udostępniania anuluje wysyłanie i usuwa zdarzenia z kolejki oraz lokalny identyfikator. Nie można wycofać zdarzeń już odebranych. Ponowna zgoda tworzy nowy identyfikator.</string>
-    <string name="usage_scheduling_error">Nie udało się zaktualizować wysyłania w tle. Otwórz Whereday ponownie, aby ponowić.</string>
-    <string name="usage_share">Udostępniaj analitykę użycia</string>
-    <string name="usage_storage_error">Nie udało się odczytać ani zapisać preferencji udostępniania. Udostępnianie jest zatrzymane na tę sesję. Zresetuj udostępnianie przed ponowną próbą; wcześniej zapisana preferencja może pozostać do czasu udanego resetu.</string>
-    <string name="usage_title">Analityka użycia</string>
-    <string name="usage_unavailable">Udostępnianie jest niedostępne w tej wersji. Żadna analityka użycia nie będzie wysyłana.</string>
     <string name="visit_address">Adres</string>
     <string name="visit_apply_date">Zastosuj datę</string>
     <string name="visit_apply_time">Zastosuj godzinę</string>

@@ -30,6 +30,22 @@ class MapFirstHomeTest {
         assertEquals(listOf("b","c","d"),legs[1].points.map {it.id})
     }
 
+    @Test fun eachMovementIsOneLegFromItsOriginToItsDestination() {
+        val path=listOf(point("a",at(7),0.0),point("b",at(8),0.0),point("c",at(8,12),0.0),point("d",at(8,20),0.01),point("e",at(8,30),0.015),
+            point("f",at(8,40),0.02),point("g",at(9),0.02),point("h",at(9,30),0.025),point("i",at(9,50),0.03))
+        val moves=RouteLegs.movements(listOf(path),listOf(home,ferry,office))
+        assertEquals(listOf(listOf("c","f"),listOf("g","i")),moves.map {leg->leg.points.map {it.id}})
+        assertEquals(listOf("Ferry Building","Mission Office"),moves.map {it.destination})
+        assertEquals(listOf(1,2),moves.map {it.ink})
+    }
+
+    @Test fun aMovementWithNoStayAfterItEndsAtItsLastFix() {
+        val done=visit("v","Cafe",at(10),at(11))
+        val moves=RouteLegs.movements(listOf(listOf(point("a",at(11),0.0),point("b",at(11,20),0.01),point("c",at(11,40),0.02))),listOf(done))
+        assertEquals(listOf(listOf("a","c")),moves.map {leg->leg.points.map {it.id}})
+        assertNull(moves.single().ink)
+    }
+
     @Test fun pathAfterTheLastStayHasNoDestinationInk() {
         val done=visit("v","Cafe",at(10),at(11))
         val legs=RouteLegs.build(listOf(listOf(point("a",at(11,30),0.0),point("b",at(11,40),0.01))),listOf(done))

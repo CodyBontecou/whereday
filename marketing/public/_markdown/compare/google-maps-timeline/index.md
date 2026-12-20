@@ -18,7 +18,7 @@ Google Timeline already keeps history on your device and offers encrypted backup
 
 ## Start with the history you need to keep
 
-- Find or move your existing Google history: keep its archive and check [Timeline export and backup](https://whereday.com/compare/google-maps-timeline/#preserve) first. Whereday 1.8 supports selected Google JSON formats; follow the [import walkthrough](https://whereday.com/blog/import-google-timeline-iphone/).
+- Find or move your existing Google history: keep its archive and check [Timeline export and backup](https://whereday.com/compare/google-maps-timeline/#preserve) first. Whereday 1.8 supports selected Google JSON formats; follow the [import walkthrough](https://whereday.com/blog/import-google-timeline-iphone/), which also covers restoring the backup in Google Maps on a new iPhone.
 - Record future visits and routes without another account: [check Whereday’s recording access](https://whereday.com/compare/google-maps-timeline/#choose), then inspect the saved points before relying on it.
 - Use new records in a map, notes, or your own server: review the [checked export examples](https://whereday.com/compare/google-maps-timeline/#examples) before paying for exports. File compatibility and restoration are separate questions.
 
@@ -88,7 +88,7 @@ Read the [privacy policy](https://whereday.com/privacy), [recording controls](ht
 
 Whereday opens on a map of the day. The screenshot is illustrative and uses an invented journal.
 
-Comparing more than two apps? See [location history apps for iPhone compared](https://whereday.com/compare/location-history-apps-iphone/).
+Comparing more than Google? See [all Timeline alternatives for iPhone](https://whereday.com/compare/google-timeline-alternatives-iphone/). Comparing more than two apps? See [location history apps for iPhone compared](https://whereday.com/compare/location-history-apps-iphone/).
 
 ## Record your next route.
 Keep a copy you can use.
@@ -98,6 +98,10 @@ Check your tracking and export access, then record a short session before relyin
 [Download free for iPhone](https://apps.apple.com/app/apple-store/id6761960794?pt=126424970&ct=seo-google-timeline&mt=8)
 
 ## Read next
+
+- [Is Timeline still available?](https://whereday.com/blog/google-maps-timeline/)
+
+Where to find it on each device, and why it may be empty.
 
 - [Find your existing records](https://whereday.com/blog/view-location-history-iphone/)
 

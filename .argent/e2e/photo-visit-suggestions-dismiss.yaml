@@ -1,0 +1,184 @@
+# Timeline "Suggested from photos": dismissing a suggestion removes it and keeps it hidden after
+# the sheet is reopened and after the app is relaunched, and "Look further back" extends the range
+# (#313).
+#
+# --photo-visit-fixture stands in for the Photos library reads with synthetic geotagged photos
+# (two photos at each of three places yesterday, two more 100 days ago, outside the default 12
+# weeks). --photo-visit-fixture-reset starts from an empty store and cleared preferences, so every
+# run begins like a fresh install; the relaunch in the middle omits it so the dismissal has to
+# survive on disk. -hasCompletedOnboarding YES skips onboarding and --default-tab=3 opens the
+# Timeline (the first launch stays on the map so the notification prompt a fresh install shows
+# can be answered). The test grants Photos access itself, so no system dialog shows. Place names come from
+# reverse geocoding, so the checks count suggestions rather than read names.
+#
+# Prerequisites: an iOS pool simulator with a Debug install of com.bontecou.isome.
+# Side effects: the app keeps Photos access and one dismissed suggestion in its preferences.
+# No photos are added to the library.
+version: 1
+requires:
+  platform: ios
+steps:
+  - echo: Launch on a clean fixture store, grant Photos access, then relaunch so no system dialog shows.
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --photo-visit-fixture
+          - --photo-visit-fixture-reset
+          - -hasCompletedOnboarding
+          - "YES"
+          - -Notelet.LatestSeenAppVersion
+          - "2.0"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - echo: A fresh install shows the system notification prompt over the app. Tap its Don't Allow
+      button by point (0.16, 0.59); with no prompt that point is harmless empty map.
+  - await: { idle: true, timeout: 20000 }
+  - tap: { x: 0.16, y: 0.59 }
+  - await: { idle: true }
+  - tool: settings-permissions
+    args:
+      action: grant
+      permission: photos
+      bundleId: com.bontecou.isome
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --photo-visit-fixture
+          - --photo-visit-fixture-reset
+          - -hasCompletedOnboarding
+          - "YES"
+          - --default-tab=3
+          - -Notelet.LatestSeenAppVersion
+          - "2.0"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: timeline-photo-suggestions
+      timeoutMs: 40000
+      bundleId: com.bontecou.isome
+  - await: { idle: true }
+  - echo: "Timeline: tap the Suggested from photos button; expect the sheet with three suggestions from yesterday."
+  - tap: { x: 0.756, y: 0.131 }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Suggested from photos
+      timeoutMs: 20000
+      bundleId: com.bontecou.isome
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: photo-visit-suggestion-2
+      timeoutMs: 20000
+      bundleId: com.bontecou.isome
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: photo-visit-suggestion-3
+      timeoutMs: 20000
+      bundleId: com.bontecou.isome
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: photo-visit-range
+      expectedText: 12 weeks
+      timeoutMs: 20000
+      bundleId: com.bontecou.isome
+  - await: { idle: true }
+  - echo: "Sheet: tap Dismiss on the first suggestion; expect two left."
+  - tap: { x: 0.568, y: 0.363 }
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: photo-visit-suggestion-2
+      timeoutMs: 20000
+      bundleId: com.bontecou.isome
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: photo-visit-suggestion-1
+      timeoutMs: 20000
+      bundleId: com.bontecou.isome
+  - await: { idle: true }
+  - echo: "Sheet: tap Look further back (it moved up with the shorter list); expect 24 weeks and the older place as a third suggestion."
+  - tap: { x: 0.5, y: 0.58 }
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: photo-visit-range
+      expectedText: 24 weeks
+      timeoutMs: 20000
+      bundleId: com.bontecou.isome
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: photo-visit-suggestion-2
+      timeoutMs: 20000
+      bundleId: com.bontecou.isome
+  - echo: Relaunch without the reset flag; the dismissal must survive.
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --photo-visit-fixture
+          - -hasCompletedOnboarding
+          - "YES"
+          - --default-tab=3
+          - -Notelet.LatestSeenAppVersion
+          - "2.0"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: timeline-photo-suggestions
+      timeoutMs: 40000
+      bundleId: com.bontecou.isome
+  - await: { idle: true }
+  - echo: "Timeline: reopen the sheet; expect only the two undismissed suggestions in the 12-week range."
+  - tap: { x: 0.756, y: 0.131 }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: photo-visit-suggestion-1
+      timeoutMs: 20000
+      bundleId: com.bontecou.isome
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: photo-visit-suggestion-2
+      timeoutMs: 20000
+      bundleId: com.bontecou.isome
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: photo-visit-range
+      expectedText: 12 weeks
+      timeoutMs: 20000
+      bundleId: com.bontecou.isome

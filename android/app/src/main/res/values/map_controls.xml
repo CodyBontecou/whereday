@@ -68,6 +68,8 @@
     <string name="map_a11y_title">Journal map.</string>
     <string name="map_a11y_path_shown">Travel path shown.</string>
     <string name="map_a11y_path_hidden">Travel path hidden.</string>
+    <string name="map_a11y_movements_arcs">Movements drawn as arcs.</string>
+    <string name="map_a11y_movements_routes">Movements drawn as recorded routes.</string>
     <string name="map_a11y_endpoints_shown">Start and end flags shown.</string>
     <string name="map_a11y_endpoints_hidden">Start and end flags hidden.</string>
     <string name="map_a11y_location_shown">Your current location shown.</string>

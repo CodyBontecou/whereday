@@ -671,6 +671,8 @@
     </plurals>
     <string name="map_a11y_location_hidden">موقعك الحالي غير ظاهر.</string>
     <string name="map_a11y_location_shown">موقعك الحالي ظاهر.</string>
+    <string name="map_a11y_movements_arcs">الحركات مرسومة كأقواس.</string>
+    <string name="map_a11y_movements_routes">الحركات مرسومة كمسارات مسجّلة.</string>
     <string name="map_a11y_path_hidden">مسار السفر مخفي.</string>
     <string name="map_a11y_path_shown">مسار السفر ظاهر.</string>
     <plurals name="map_a11y_photos">
@@ -768,6 +770,7 @@
     <string name="map_home_last_stop">آخر توقف · %s</string>
     <string name="map_home_layer_endpoints">البداية والنهاية</string>
     <string name="map_home_layer_endpoints_help">حيث يبدأ النطاق وآخر نقطة</string>
+    <string name="map_home_layer_full_routes">المسارات الكاملة</string>
     <string name="map_home_layer_live">الجلسة المباشرة</string>
     <string name="map_home_layer_live_help">المسار الذي يُسجَّل الآن</string>
     <string name="map_home_layer_match_roads">طابق الطرق</string>
@@ -926,6 +929,12 @@
     <string name="map_visits">الزيارات على الخريطة</string>
     <string name="map_visits_close">إغلاق زيارات الخريطة</string>
     <string name="map_visits_empty">لا توجد زيارات ظاهرة. فعّل علامات الزيارات في طبقات الخريطة لاختيار زيارة.</string>
+    <string name="milestones_allow">السماح</string>
+    <string name="milestones_decline">لا، شكرًا</string>
+    <string name="milestones_notice">تساعد إحصاءات الإعداد المجهولة على تحسين Whereday. يمكنك إيقافها من الإعدادات.</string>
+    <string name="milestones_prompt">هل تريد مشاركة إحصاءات الإعداد المجهولة للمساعدة في تحسين Whereday؟</string>
+    <string name="milestones_settings_body">تحسب خطوات الإعداد التي تم الوصول إليها. بلا مواقع أو بيانات شخصية أو معرّفات.</string>
+    <string name="milestones_settings_title">مشاركة إحصاءات الإعداد المجهولة</string>
     <string name="nearby_attribution">بدعم من Geoapify</string>
     <string name="nearby_close">إغلاق البحث القريب</string>
     <string name="nearby_disabled">اسمح بالترميز الجغرافي عبر الشبكة في الإعدادات للبحث عن الشركات القريبة.</string>
@@ -1912,6 +1921,8 @@
     <string name="subscription_status_ending">ينتهي مع هذه الفترة</string>
     <string name="subscription_status_lifetime">دفعة واحدة</string>
     <string name="subscription_status_renewing">يتجدد تلقائيًا</string>
+    <string name="subscription_switch_lifetime">التبديل إلى مدى الحياة</string>
+    <string name="subscription_switch_lifetime_note">دفعة واحدة. بعدها ألغِ اشتراكك في Google Play حتى لا يُحاسَب عليه مجددًا.</string>
     <string name="subscription_title">الاشتراك</string>
     <string name="subscription_title_weekly">اشتراك أسبوعي</string>
     <string name="subscription_title_yearly">اشتراك سنوي</string>
@@ -2045,25 +2056,6 @@
     <string name="travel_transit">قطار</string>
     <string name="travel_walk">مشي</string>
     <string name="travel_walking">مشيًا</string>
-    <string name="usage_allow">موافقة ومشاركة</string>
-    <string name="usage_back">رجوع</string>
-    <string name="usage_cancel">إبقاء المشاركة متوقفة</string>
-    <string name="usage_collected">ما ستشاركه</string>
-    <string name="usage_consent_body">هل تسمح لـ Whereday بجمع أحداث الاستخدام الموضحة في هذه الشاشة وإرسالها من الآن فصاعدًا؟ يمكنك إيقاف ذلك في أي وقت من الإعدادات ← تحليلات الاستخدام.</string>
-    <string name="usage_consent_title">مشاركة تحليلات الاستخدام الاختيارية؟</string>
-    <string name="usage_disabled">المشاركة متوقفة. أُزيلت الأحداث في قائمة الانتظار والمعرّف المحلي.</string>
-    <string name="usage_excluded">يُستبعد سجل المواقع والإحداثيات ونص اليوميات وسجلات الدعم وطراز الجهاز ومعرّفات الإعلانات. لا تُعاد أبدًا الإجراءات السابقة بعد موافقتك.</string>
-    <string name="usage_onboarding">تحليلات الاستخدام الاختيارية</string>
-    <string name="usage_optional">اختيارية ومتوقفة افتراضيًا. يمكنك استخدام كل الميزات دون مشاركة تحليلات الاستخدام.</string>
-    <string name="usage_payload">خطوات الإعداد الأولي العامة، واختيارات الأذونات، ونتائج الشراء أو الاستعادة؛ وإصدار التطبيق ورقم البناء ومنصة Android؛ ومعرّف عشوائي يُنشأ عند موافقتك.</string>
-    <string name="usage_provider">يتلقى Whereday هذه الأحداث عبر Cloudflare. وكما في اتصالات الإنترنت الأخرى، يمكن للخدمة التي تعالج الطلب رؤية البيانات الوصفية للاتصال مثل عنوان IP الخاص بك.</string>
-    <string name="usage_reset">إعادة ضبط المشاركة إلى متوقفة</string>
-    <string name="usage_revoke">يؤدي إيقاف المشاركة إلى إلغاء التسليم وإزالة الأحداث في قائمة الانتظار والمعرّف المحلي. ولا يمكنه استرجاع الأحداث التي تم تلقيها بالفعل. الموافقة مجددًا تُنشئ معرّفًا جديدًا.</string>
-    <string name="usage_scheduling_error">تعذّر تحديث التسليم في الخلفية. افتح Whereday مجددًا لإعادة المحاولة.</string>
-    <string name="usage_share">مشاركة تحليلات الاستخدام</string>
-    <string name="usage_storage_error">تعذّرت قراءة تفضيل المشاركة أو حفظه. المشاركة متوقفة في هذه الجلسة. أعد ضبط المشاركة قبل المحاولة مجددًا؛ قد يبقى تفضيل محفوظ سابقًا إلى أن تنجح إعادة الضبط.</string>
-    <string name="usage_title">تحليلات الاستخدام</string>
-    <string name="usage_unavailable">المشاركة غير متاحة في هذا الإصدار. لن تُرسَل أي تحليلات استخدام.</string>
     <string name="visit_address">العنوان</string>
     <string name="visit_apply_date">تطبيق التاريخ</string>
     <string name="visit_apply_time">تطبيق الوقت</string>

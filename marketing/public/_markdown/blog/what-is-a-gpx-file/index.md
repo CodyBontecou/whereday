@@ -105,7 +105,7 @@ To choose between GPX, KML, GeoJSON and CSV, read the [format comparison](https:
 
 ## Make a GPX of your own trips
 
-Record a trip in Whereday, then export Points as GPX; the [route guide](https://whereday.com/blog/record-iphone-route-gpx/) has the steps. Whereday exports GPX but does not import GPX into its journal. Its supported imports are Google Timeline JSON and Whereday JSON; see [Export and import](https://whereday.com/docs/export-import/).
+Choosing an app to record with? See [GPS logger apps for iPhone, compared](https://whereday.com/compare/gps-logger-apps-iphone/). Record a trip in Whereday, then export Points as GPX; the [route guide](https://whereday.com/blog/record-iphone-route-gpx/) has the steps. Whereday exports GPX but does not import GPX into its journal. Its supported imports are Google Timeline JSON and Whereday JSON; see [Export and import](https://whereday.com/docs/export-import/).
 
 From version 1.8, new users need an eligible trial, subscription or Lifetime purchase to track. Existing users keep free tracking and prior purchase rights.
 

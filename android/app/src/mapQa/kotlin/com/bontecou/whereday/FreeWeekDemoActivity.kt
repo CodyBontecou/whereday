@@ -17,7 +17,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.app.NotificationManagerCompat
 import androidx.lifecycle.lifecycleScope
 import com.bontecou.whereday.billing.*
-import com.bontecou.whereday.platform.UsageAuthorization
+import com.bontecou.whereday.platform.LocationAuthorization
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -54,7 +54,7 @@ class FreeWeekDemoActivity:androidx.activity.ComponentActivity() {
                 if(finished!=null) Surface(Modifier.fillMaxSize().semantics {testTagsAsResourceId=true}) {
                     Text(finished,Modifier.safeDrawingPadding().padding(24.dp).testTag("qa-onboarding-result"))
                 } else Onboarding({},{if(Build.VERSION.SDK_INT>=33) notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)},
-                    authorization=if(location) UsageAuthorization.foreground else UsageAuthorization.unknown,
+                    authorization=if(location) LocationAuthorization.foreground else LocationAuthorization.unknown,
                     access=RecordingAccessState(if(location) LocationPrecision.precise else LocationPrecision.none,notifications),
                     initialIntents=intents,offer=OnboardingOffer(purchase,checkout,billing::buy,billing::restore,billing::load),initialStep=OnboardingStep.tonight) {decision->
                     val preferences=com.bontecou.whereday.platform.AppGraph.from(this@FreeWeekDemoActivity).preferences

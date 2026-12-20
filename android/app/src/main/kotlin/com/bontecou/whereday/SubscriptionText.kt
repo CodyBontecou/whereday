@@ -37,6 +37,9 @@ internal object SubscriptionText {
     fun cardOpensSubscription(summary:SubscriptionSummary)=summary.status in setOf(SubscriptionStatus.renewing,SubscriptionStatus.ending,
         SubscriptionStatus.lifetime,SubscriptionStatus.lapsed,SubscriptionStatus.active)
 
+    /** An active subscriber (trial or paid, renewing or ending) can buy Lifetime; Lifetime owners and lapsed users cannot (they see plans). */
+    fun offersSwitchToLifetime(summary:SubscriptionSummary)=summary.status in setOf(SubscriptionStatus.renewing,SubscriptionStatus.ending,SubscriptionStatus.active)
+
     /** The open Subscription page closes only when there is definitely nothing to describe: no plan, or no Play billing. */
     fun pageCloses(summary:SubscriptionSummary,enforced:Boolean)=!enforced || summary.status==SubscriptionStatus.none
 

@@ -111,6 +111,10 @@ final class PhotoLibraryManager: NSObject, PHPhotoLibraryChangeObserver {
     func fetchPhotoMetadata(in range: ClosedRange<Date>) -> [PhotoAssetLibraryMetadata] {
         guard authorizationState.canRead else { return [] }
         startObservingChangesIfNeeded()
+        #if DEBUG
+        if PhotoSyncFixture.isEnabled { return PhotoSyncFixture.metadata(in: range) }
+        if PhotoVisitFixture.isEnabled { return PhotoVisitFixture.metadata(in: range) }
+        #endif
 
         let fetchOptions = PHFetchOptions()
         fetchOptions.sortDescriptors = [NSSortDescriptor(key: "creationDate", ascending: true)]
@@ -147,6 +151,9 @@ final class PhotoLibraryManager: NSObject, PHPhotoLibraryChangeObserver {
     func accessibleAssetIdentifiers(in identifiers: [String]) -> Set<String> {
         guard authorizationState.canRead else { return [] }
         startObservingChangesIfNeeded()
+        #if DEBUG
+        if PhotoSyncFixture.isEnabled { return Set(identifiers) }
+        #endif
         var accessible = Set<String>()
         let batchSize = 250
         for start in stride(from: 0, to: identifiers.count, by: batchSize) {

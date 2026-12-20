@@ -1,0 +1,148 @@
+<link rel="stylesheet" href="/assets/gpx-viewer.css">
+<link rel="stylesheet" href="/assets/country-days.css">
+<nav class="article-toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#calculator">The calculator</a></li><li><a href="#how-the-checks-work">How do the three checks work?</a></li><li><a href="#worked-examples">Worked examples</a></li><li><a href="#before-you-first-arrived">What if I arrived less than 4 years ago?</a></li><li><a href="#official-calculator">How do I check it in the official calculator?</a></li><li><a href="#not-covered">What the tool does not do</a></li><li><a href="#faq">Questions</a></li></ol></nav>
+
+<p>This free calculator checks the three limits in the general residence requirement for Australian citizenship by conferral: lawful presence across the 4 years before you apply, no more than 12 months away in those 4 years, and 12 months as a permanent resident with no more than 90 days away in that final year. It shows each check with its margin and finds the earliest day you could lodge, and it runs on your device: nothing is uploaded.</p>
+<p>It is a guide only. The <a href="https://immi.homeaffairs.gov.au/help-support/tools/residence-calculator">official Home Affairs Residence Calculator</a> and the <a href="https://www.legislation.gov.au/C2007A00020/latest/text">Australian Citizenship Act 2007, s.22</a> are the authority. Use this page to check your dates first, then confirm them in the official calculator. It is not legal advice.</p>
+
+<section class="gpx-tool cdc-tool" aria-labelledby="calculator">
+  <h2 id="calculator">Can I apply for Australian citizenship yet?</h2>
+  <p class="cdc-limits"><strong>A guide, not legal advice.</strong> Enter the day you plan to lodge, the date your lawful residence started (your first arrival on a visa) and your permanent residence grant date. Then list your trips outside Australia, load a Whereday Country Days CSV, or both. The tool checks s.22(1), s.22(1A) and s.22(1B) of the <a href="https://www.legislation.gov.au/C2007A00020/latest/text">Act</a>. Home Affairs decides, and its <a href="https://immi.homeaffairs.gov.au/help-support/tools/residence-calculator">Residence Calculator</a> is the one to confirm in.</p>
+  <p>Nothing is uploaded or stored, there is no analytics and the page makes no network requests after it loads, including when you calculate or load a CSV. It works offline once loaded.</p>
+  <noscript><p>JavaScript is needed to count dates in your browser. The explanations and worked examples below work without it.</p></noscript>
+  <div id="au-tool" hidden>
+    <fieldset>
+      <legend>Your dates</legend>
+      <div class="cdc-row">
+        <div><label for="au-application">Application (lodgement) date <span class="gpx-small">(defaults to today)</span></label><input id="au-application" type="date" min="1900-01-01" max="2100-12-31" required></div>
+        <div><label for="au-lawful">Lawful residence start <span class="gpx-small">(first arrival on a visa)</span></label><input id="au-lawful" type="date" min="1900-01-01" max="2100-12-31" required></div>
+        <div><label for="au-pr">Permanent residence grant date</label><input id="au-pr" type="date" min="1900-01-01" max="2100-12-31" required></div>
+      </div>
+      <p class="gpx-small">If your lawful residence started less than 4 years before the application date, the tool warns you and leaves check 1 unresolved. <a href="#before-you-first-arrived">Why</a>.</p>
+      <label for="au-mode">How the day you leave and the day you return count</label>
+      <select id="au-mode" aria-describedby="au-mode-help"></select>
+      <p id="au-mode-help" class="gpx-small">The Act does not define this, so the tool shows both and tells you when they disagree. The choice sets the headline result. <a href="#how-the-checks-work">More</a>.</p>
+    </fieldset>
+    <fieldset>
+      <legend>Add a trip outside Australia</legend>
+      <form id="au-trip-form" novalidate>
+        <div class="cdc-row">
+          <div><label for="au-dep">Departure date <span class="gpx-small">(leaving Australia)</span></label><input id="au-dep" type="date" min="1900-01-01" max="2100-12-31" required></div>
+          <div><label for="au-ret">Return date <span class="gpx-small">(empty: still away)</span></label><input id="au-ret" type="date" min="1900-01-01" max="2100-12-31"></div>
+          <div><label for="au-note">Note <span class="gpx-small">(optional)</span></label><input id="au-note" type="text" maxlength="200"></div>
+        </div>
+        <div class="gpx-actions"><button type="submit">Add trip</button></div>
+        <p id="au-trip-error" class="cdc-error" role="alert"></p>
+      </form>
+      <h3 id="au-trips-title">Your trips</h3>
+      <p id="au-trips-empty" class="gpx-small">None yet. Without any trips or CSV, every day since your lawful residence start counts as a day in Australia.</p>
+      <ul id="au-trips" aria-labelledby="au-trips-title"></ul>
+    </fieldset>
+    <fieldset>
+      <legend>Or load a Whereday Country Days CSV</legend>
+      <label for="au-file">Choose a CSV <span class="gpx-small">(columns <code>country_code</code> and <code>local_date</code>; up to 10 MiB)</span></label>
+      <input id="au-file" type="file" accept=".csv,text/csv" aria-describedby="au-status">
+      <p class="gpx-small">The file is read with the <a href="/tools/country-days-calculator/#csv-format">same rules and row checks as the days-in-country calculator</a>. A date with an <code>AU</code> row is a day in Australia. A date with only other countries is away. A date with both <code>AU</code> and another country is a travel day and follows the choice above. A date with no row is a gap: it is listed and not counted, never filled in, and a result close to a limit is marked unresolved. From the application day on, a date with no row is assumed to be in Australia so the earliest-date search can look ahead. Typed trips take priority over the file where they overlap.</p>
+    </fieldset>
+    <div class="gpx-actions"><button id="au-example-pass" type="button">Try the invented example: passes</button><button id="au-example-fail" type="button">Try the invented example: fails the 90-day check</button><button id="au-clear" type="button" disabled>Clear everything</button></div>
+    <p>Invented sample CSVs: <a href="/samples/synthetic-au-citizenship-pass.csv" download>synthetic-au-citizenship-pass.csv</a> and <a href="/samples/synthetic-au-citizenship-90-day-fail.csv" download>synthetic-au-citizenship-90-day-fail.csv</a>. Load a CSV with the file box, and set the dates from <a href="#worked-examples">the worked examples</a>.</p>
+    <p id="au-status" role="status" aria-live="polite">Enter your dates, add trips or load a CSV. The examples and sample files contain invented dates, not anyone’s real trips.</p>
+    <div id="au-rejected" hidden>
+      <h3 id="au-rejected-title">CSV rows that were not used</h3>
+      <div class="table-scroll" role="region" aria-labelledby="au-rejected-title" tabindex="0"><table><thead><tr><th scope="col">File line</th><th scope="col">Problem</th><th scope="col">Row text</th></tr></thead><tbody id="au-rejected-rows"></tbody></table></div>
+    </div>
+    <h3>Result</h3>
+    <div id="au-result" aria-live="polite"></div>
+  </div>
+</section>
+
+<section aria-labelledby="how-the-checks-work">
+  <h2 id="how-the-checks-work">How do the three checks work?</h2>
+  <div class="table-scroll" role="region" aria-label="The three residence checks" tabindex="0"><table>
+    <thead><tr><th scope="col">Check</th><th scope="col">Window</th><th scope="col">Limit</th><th scope="col">Act</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">1. Lawful presence</th><td>The 4 years immediately before the application day</td><td>Never an unlawful non-citizen in that period</td><td>s.22(1)</td></tr>
+      <tr><th scope="row">2. Absences across the 4 years</th><td>The same 4 years</td><td>Absences count as presence if they total not more than 12 months. The tool uses 365 days.</td><td>s.22(1A)</td></tr>
+      <tr><th scope="row">3. Permanent resident for 12 months, and absences in that year</th><td>The 12 months immediately before the application day</td><td>Present as a permanent resident throughout; absences count as presence if they total not more than 90 days and you were a permanent resident during each absence</td><td>s.22(1), s.22(1B)</td></tr>
+    </tbody>
+  </table></div>
+  <p>Each window ends on the day before the application day, because the Act counts the period “immediately before” the day the application is made. Lodge a day later and every window slides forward by a day: the oldest day drops out and a new one comes in. That is how the tool finds the earliest date: it moves the application day forward from the date you entered, for up to 5 years, and reports the first day all three checks pass. <strong>It assumes you take no further trips</strong> beyond those you enter.</p>
+  <p><strong>The 12-month assumption.</strong> The Act says “12 months” in s.22(1A). The tool counts 365 days, and 366 days away fails. Check the margin if you are close.</p>
+  <p><strong>90 days.</strong> The wording of s.22(1B) is “not more than 90 days”, so exactly 90 passes and 91 fails. Only absences taken while you were a permanent resident count toward the 90. An absence before your grant date counts toward the 12-month check, not the 90-day one, as the <a href="/blog/australian-citizenship-residence-requirement/#ninety-days">guide explains</a>.</p>
+  <p><strong>Travel days.</strong> The Act does not say how the day you leave and the day you return count. The tool shows two conventions and the result under each: <em>full days between the dates</em> (return date minus departure date, so a trip from 15 December to 12 January is 28 days) and <em>both end dates counted</em> (one more day per trip, 29). It flags when they give different verdicts or a different earliest date. This page does not say how the official calculator counts them.</p>
+  <p>Sources: <a href="https://www.legislation.gov.au/C2007A00020/latest/text">Australian Citizenship Act 2007, s.22</a>; <a href="https://immi.homeaffairs.gov.au/citizenship/become-a-citizen/permanent-resident">Home Affairs, become a citizen (permanent residents)</a>. The <a href="/blog/australian-citizenship-residence-requirement/">Australian citizenship residence guide</a> covers the rule in more detail.</p>
+</section>
+
+<section aria-labelledby="worked-examples">
+  <h2 id="worked-examples">Worked examples (synthetic data)</h2>
+  <p><strong>Both examples are invented, not anyone’s real travel.</strong> Each has a sample CSV and an example button in the calculator that reproduce these numbers. In the CSVs, days away are recorded as <code>NZ</code> and the departure and return days have a row for both countries. To use a CSV, load it and enter the dates shown below.</p>
+
+  <h3>Example 1: passes all three checks</h3>
+  <p>Lawful residence from 1 June 2022, permanent residence granted 15 January 2026, application day 1 March 2027. The 4-year window is 1 March 2023 to 28 February 2027 (1,461 days) and the final 12 months are 1 March 2026 to 28 February 2027 (365 days). Download <a href="/samples/synthetic-au-citizenship-pass.csv" download>synthetic-au-citizenship-pass.csv</a>. This is the example in the <a href="/blog/australian-citizenship-residence-requirement/#example">guide</a>. Trips:</p>
+  <div class="table-scroll" role="region" aria-label="Invented trips, example 1" tabindex="0"><table><thead><tr><th scope="col">Left</th><th scope="col">Returned</th></tr></thead><tbody>
+    <tr><td>2023-12-15</td><td>2024-01-12</td></tr>
+    <tr><td>2024-04-01</td><td>2024-05-06</td></tr>
+    <tr><td>2025-08-05</td><td>2025-09-02</td></tr>
+    <tr><td>2026-04-12</td><td>2026-04-30</td></tr>
+    <tr><td>2026-10-03</td><td>2026-10-24</td></tr>
+  </tbody></table></div>
+  <div class="table-scroll" role="region" aria-label="Example 1 results by convention" tabindex="0"><table><thead><tr><th scope="col">Convention</th><th scope="col">Days away, 4 years (limit 365)</th><th scope="col">Days away as PR, final 12 months (limit 90)</th><th scope="col">Result</th></tr></thead><tbody>
+    <tr><th scope="row">Full days between the dates</th><td>130 (235 to spare)</td><td>39 (51 to spare)</td><td>Pass</td></tr>
+    <tr><th scope="row">Both end dates counted</th><td>135 (230 to spare)</td><td>41 (49 to spare)</td><td>Pass</td></tr>
+  </tbody></table></div>
+  <p>Trips D and E fall in the final 12 months and both were after the grant, so both count toward the 90. The grant is 45 days before the final window begins, so check 3’s 12 months as a permanent resident pass. Lawful residence began 273 days before the 4-year window, so check 1 passes. Entering 1 March 2027 gives it as the earliest date under both conventions.</p>
+
+  <h3>Example 2: fails the 90-day check</h3>
+  <p>Lawful residence from 1 February 2021, permanent residence granted 10 January 2023, application day 1 March 2027 (same windows as example 1). Download <a href="/samples/synthetic-au-citizenship-90-day-fail.csv" download>synthetic-au-citizenship-90-day-fail.csv</a>. Trips:</p>
+  <div class="table-scroll" role="region" aria-label="Invented trips, example 2" tabindex="0"><table><thead><tr><th scope="col">Left</th><th scope="col">Returned</th><th scope="col">In the final 12 months?</th></tr></thead><tbody>
+    <tr><td>2023-07-10</td><td>2023-08-02</td><td>No</td></tr>
+    <tr><td>2024-12-15</td><td>2025-01-10</td><td>No</td></tr>
+    <tr><td>2026-04-01</td><td>2026-06-20</td><td>Yes</td></tr>
+    <tr><td>2026-11-01</td><td>2026-11-21</td><td>Yes</td></tr>
+  </tbody></table></div>
+  <div class="table-scroll" role="region" aria-label="Example 2 results by convention" tabindex="0"><table><thead><tr><th scope="col">Convention</th><th scope="col">Days away, 4 years (limit 365)</th><th scope="col">Days away as PR, final 12 months (limit 90)</th><th scope="col">Result</th><th scope="col">Earliest date</th></tr></thead><tbody>
+    <tr><th scope="row">Full days between the dates</th><td>149 (pass)</td><td>100 (10 over)</td><td>Fails the 90-day check</td><td>11 April 2027</td></tr>
+    <tr><th scope="row">Both end dates counted</th><td>153 (pass)</td><td>102 (12 over)</td><td>Fails the 90-day check</td><td>13 April 2027</td></tr>
+  </tbody></table></div>
+  <p>Checks 1 and 2 and the 12 months as a permanent resident pass; only the 90 days fail. The April trip is the long one, so the window has to slide past its first days before the final-year total drops to 90: the final window must start on 11 April 2026 (10 days into the trip) under the first convention, or 13 April 2026 under the second. These earliest dates assume no further trips. The two conventions give the same verdict but different earliest dates, and the tool flags that.</p>
+</section>
+
+<section aria-labelledby="before-you-first-arrived">
+  <h2 id="before-you-first-arrived">What if I arrived less than 4 years ago?</h2>
+  <p><strong>Your lawful residence starts inside the 4-year window; check how the official calculator treats this.</strong> The Act asks for presence for the 4 years immediately before you apply, and the tool does not invent a rule for the days before your first arrival. When your lawful residence starts after the window begins, the tool shows this warning, marks check 1 as unresolved and does not count the earlier days as absences or as presence. Its earliest-date search then waits until the window starts on or after your lawful start. Enter your dates in the <a href="https://immi.homeaffairs.gov.au/help-support/tools/residence-calculator">official calculator</a> to see how it handles that. The guide’s <a href="/blog/australian-citizenship-residence-requirement/#first-arrival">Before you first arrived</a> section has more.</p>
+</section>
+
+<section aria-labelledby="official-calculator">
+  <h2 id="official-calculator">How do I check it in the official calculator?</h2>
+  <p>Open the <a href="https://immi.homeaffairs.gov.au/help-support/tools/residence-calculator">Home Affairs Residence Calculator</a>. It asks for the exact dates of your permanent residence and lawful residence, your intended lodgement date, and each trip out of and into Australia in the last 4 years. Enter the same dates you used here, in the same order, and compare its totals with these. If the two differ, trust the official calculator and the Act, and look for the cause: a date typed differently, a missing trip, or the travel-day convention.</p>
+  <p>Need the dates? <a href="/blog/find-your-travel-history/">Find your travel history</a> covers where to get them, including your Australian movement records. With Whereday, open <strong>Timeline → Country Days</strong>, choose <strong>All time</strong> and tap <strong>Export</strong>. The CSV has the <code>country_code</code> and <code>local_date</code> columns this tool reads. Recorded days only cover the time the app was recording, so earlier periods need another source. <a href="/blog/track-days-in-country-iphone/">How Whereday records country days</a> explains travel days. To count days in other countries or any rolling window, use the <a href="/tools/country-days-calculator/">days-in-country calculator</a>.</p>
+</section>
+
+<section aria-labelledby="not-covered">
+  <h2 id="not-covered">What the tool does not do</h2>
+  <ul>
+    <li><strong>No legal advice, and no decision.</strong> It counts days. Home Affairs decides.</li>
+    <li><strong>Special residence requirements (ss.22A–22C).</strong> Not covered. Read <a href="https://www.legislation.gov.au/C2007A00020/latest/text">the sections</a> if they may apply to you.</li>
+    <li><strong>The s.22(1C) exclusion.</strong> Time confined in prison, or in a psychiatric institution by court order connected with an offence, is not handled.</li>
+    <li><strong>Other requirements.</strong> It does not check identity, character, English, knowledge of Australia or the intention to live in Australia. See <a href="https://immi.homeaffairs.gov.au/citizenship/become-a-citizen/permanent-resident">Home Affairs</a>.</li>
+    <li><strong>Unlawful periods.</strong> It cannot see whether you were an unlawful non-citizen.</li>
+  </ul>
+  <p>Counting for another country? See the <a href="/tools/nz-citizenship-presence-calculator/">NZ citizenship presence calculator</a> or the <a href="/tools/canadian-citizenship-calculator/">Canadian citizenship calculator</a>.</p>
+</section>
+
+<section aria-labelledby="faq">
+  <h2 id="faq">Questions</h2>
+  <h3>Does exactly 90 days pass?</h3>
+  <p>Yes. <a href="https://www.legislation.gov.au/C2007A00020/latest/text">s.22(1B)</a> says “not more than 90 days”, so 90 passes and 91 fails. Under the “both end dates counted” convention a trip has one more day, so check both conventions.</p>
+  <h3>Do absences before I became a permanent resident count against the 90 days?</h3>
+  <p>No. s.22(1B) applies to absences while you were a permanent resident. Earlier absences count toward the 12 months in s.22(1A) across the 4 years, which the tool also checks.</p>
+  <h3>Does the day I leave count?</h3>
+  <p>The Act does not say, and this page does not say how the official calculator counts it. The tool shows the result with full days between the dates and with both end dates counted, and flags a disagreement.</p>
+  <h3>Can I lodge early?</h3>
+  <p>The windows slide with the application day, so the date you lodge decides whether you pass. The tool finds the first day all three checks pass and assumes no further trips. Confirm that day in the <a href="https://immi.homeaffairs.gov.au/help-support/tools/residence-calculator">official calculator</a> before you lodge.</p>
+  <h3>Is my data sent anywhere?</h3>
+  <p>No. Dates and CSV files are processed in your browser, and the page has no analytics.</p>
+</section>
+
+<section class="closing" aria-labelledby="record-next"><h2 id="record-next">Keep a day-by-day record of where you were</h2><p>Whereday records the countries you’re in on your iPhone, so your next count starts from dated records instead of a reconstruction, and exports the Country Days CSV this tool reads.</p><a class="button" href="https://apps.apple.com/app/id6761960794">Download free for iPhone</a></section>
+<script type="module" src="/assets/au.mjs?v=20261210"></script>

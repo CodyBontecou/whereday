@@ -161,7 +161,7 @@ Combine GPX files into one, without uploading them.
 
 See what each format keeps, with the same invented trip.
 
-- [Put it on Google Maps](https://whereday.com/blog/gpx-to-google-maps/)
+- [Put it on Google Maps or Earth](https://whereday.com/blog/gpx-to-google-maps/)
 
 Import the GPX into My Maps on a computer, then view it on iPhone.
 

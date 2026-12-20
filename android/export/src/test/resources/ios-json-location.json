@@ -1,7 +1,7 @@
 {
   "provenance": {
     "IsoMe/Utilities/ExportService.swift": "089aeb77c20814ece311271b75adce2d7d59ddf48755443e3fcca6a82a4e8d4f",
-    "IsoMe/Models/Visit.swift": "a4507729c57c31ef20e78b61f90979a6bc95b278a9627d715d4535b42212cb6b",
+    "IsoMe/Models/Visit.swift": "5fd5a3aa0af0882ebccc8d64850efd0b2167426b7cbb43529e0526f18e4f86c1",
     "android/scripts/fixtures/JsonLocationFixtures.swift": "ad79d17f4c563bbc69dd7db5864a32f49d564c04a11c956d809cf3ebee6155bd",
     "android/scripts/fixtures/json-location-inputs.json": "eb3ccda422169220fae0a94b0227b4ba4bbe77eda8ca20ff93b160a2c6d1167b",
     "android/scripts/generate_json_location_fixtures.py": "05ab86c266ea0aabb85d40fdcb690a44facb347622a9e9e9a982613720400119"

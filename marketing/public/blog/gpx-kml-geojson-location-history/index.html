@@ -354,13 +354,14 @@ CSV:     latitude=0, longitude=10</code></pre>
   <h2 id="sources">Specifications behind the examples</h2>
   <p>Use the <a href="https://www.topografix.com/GPX/1/1/">GPX 1.1 schema documentation</a> for point and segment structure, the <a href="https://developers.google.com/kml/documentation/kmlreference#gxtrack">KML track reference</a> for timed tracks and interpolation, and <a href="https://www.rfc-editor.org/rfc/rfc7946">GeoJSON RFC 7946</a> for positions, geometry and properties. App support must be checked separately from the format’s capabilities.</p>
 </section>
+<section><h2>Where does your history live?</h2><p>Not sure whether your iPhone history can be exported at all? See <a href="/blog/export-iphone-location-history/">export iPhone location history to GPX or CSV</a>.</p></section>
 <section><h2>Open a GeoJSON file locally</h2><p>To see what is inside a GeoJSON file, or save its points and lines as GPX or KML, use the <a href="/tools/geojson-viewer/">local GeoJSON viewer</a>. Nothing is uploaded.</p></section>
 <section><h2>Convert an existing GPX locally</h2><p>The <a href="/tools/gpx-viewer/#geojson-output">GPX viewer now offers GeoJSON download</a>. Its custom properties differ from this article’s controlled comparison file: use the <a href="/blog/check-gpx-file/#geojson">worked converter tutorial</a> and exact generated example to check its field mapping. The converter keeps parts disconnected at invalid coordinates and dateline jumps, and preserves elevation in a property array rather than assuming a height reference for geometry.</p></section>
 
     </article>
     
   </main>
-  <footer class="site-footer"><a class="brand" href="/">Whereday · isolated.tech</a><div class="footer-links"><a href="/blog/">Guides</a><a href="/compare/">Compare</a><a href="/docs/">Docs</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:cody.bontecou@gmail.com">Support</a><a href="https://apps.apple.com/app/id6761960794">App Store</a><a href="https://play.google.com/store/apps/details?id=com.bontecou.whereday">Google Play</a></div></footer>
+  <footer class="site-footer"><a class="brand" href="/">Whereday · isolated.tech</a><div class="footer-links"><a href="/blog/">Guides</a><a href="/compare/">Compare</a><a href="/docs/">Docs</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><!--email_off--><a href="mailto:cody.bontecou@gmail.com">Support</a><!--/email_off--><a href="https://apps.apple.com/app/id6761960794">App Store</a><a href="https://play.google.com/store/apps/details?id=com.bontecou.whereday">Google Play</a></div></footer>
   <!-- Cloudflare Web Analytics -->
 <script>
 (function () {
