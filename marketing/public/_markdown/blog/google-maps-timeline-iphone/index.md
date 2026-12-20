@@ -101,7 +101,7 @@ Deletion is permanent. Neither Google nor Whereday can bring deleted days back. 
 
 ## Keep a history that isn’t tied to one app’s settings
 
-Whereday is a separate journal for recording from now on. It records future visits and GPS routes on iPhone and Apple Watch, keeps them on the device, and shows a map of each day with a [day-by-day timeline](https://whereday.com/docs/timeline-outings/). It exports GPX, KML, GeoJSON, CSV, JSON and Markdown ([export and import](https://whereday.com/docs/export-import/)), and needs no Whereday account. See [tracking](https://whereday.com/docs/tracking/) for how recording works.
+Whereday is a separate journal for recording from now on. It records future visits and GPS routes on iPhone, Apple Watch and Android, keeps them on the device, and shows a map of each day with a [day-by-day timeline](https://whereday.com/docs/timeline-outings/). It exports GPX, KML, GeoJSON, CSV, JSON and Markdown ([export and import](https://whereday.com/docs/export-import/)), and needs no Whereday account. See [tracking](https://whereday.com/docs/tracking/) for how recording works.
 
 ![Whereday map of a day’s route](https://whereday.com/screenshots/map-home.png)
 
@@ -111,7 +111,7 @@ Access. New users need an eligible trial, subscription or Lifetime purchase to t
 
 Compare options in [Whereday and Google Timeline](https://whereday.com/compare/google-maps-timeline/) and [location history apps for iPhone](https://whereday.com/compare/location-history-apps-iphone/), or see [how to view your iPhone location history](https://whereday.com/blog/view-location-history-iphone/) and [back up what you record](https://whereday.com/blog/back-up-iphone-location-history/).
 
-[Download free for iPhone](https://apps.apple.com/app/id6761960794)
+[Download free for iPhone](https://apps.apple.com/app/id6761960794) [Get it on Google Play](https://play.google.com/store/apps/details?id=com.bontecou.whereday)
 
 ## FAQ
 
@@ -131,7 +131,7 @@ No. Timeline is Google Maps’ feature; Significant Locations is an Apple settin
 
 Whereday records from now on and can’t fill in days nobody recorded.
 
-[Download free for iPhone](https://apps.apple.com/app/id6761960794)
+[Download free for iPhone](https://apps.apple.com/app/id6761960794) [Get it on Google Play](https://play.google.com/store/apps/details?id=com.bontecou.whereday)
 
 Google steps follow Google Maps Help, Manage your Timeline (iOS), checked November 21, 2026; menu labels can change during rollouts. The 2023 changes are as stated in Google’s Keyword post of December 12, 2023. Whereday claims follow its export and import, tracking and timeline docs.
 
