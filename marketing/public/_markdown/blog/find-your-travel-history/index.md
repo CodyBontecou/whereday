@@ -141,7 +141,7 @@ Whereday records which countries you are in on your iPhone. Keep a dated record 
 
 Want to keep a journal of future trips? See [travel journal apps for iPhone compared](https://whereday.com/compare/travel-journal-apps-iphone/). Want a map of the countries instead? See [countries visited apps compared](https://whereday.com/compare/countries-visited-apps/).
 
-[Download free for iPhone](https://apps.apple.com/app/id6761960794)
+[Download free for iPhone](https://apps.apple.com/app/id6761960794) [Get it on Google Play](https://play.google.com/store/apps/details?id=com.bontecou.whereday)
 
 ## Read next
 

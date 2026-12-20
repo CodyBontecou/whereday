@@ -236,7 +236,7 @@ Lines and tracks are written one row per vertex. See [why there are more rows th
 
 Whereday records visits and routes on your iPhone and exports KML, CSV, GPX, GeoJSON and more. Exporting to a file requires export access, and existing users keep the access they already have; see [current pricing](https://whereday.com/#pricing).
 
-[Download free for iPhone](https://apps.apple.com/app/id6761960794)
+[Download free for iPhone](https://apps.apple.com/app/id6761960794) [Get it on Google Play](https://play.google.com/store/apps/details?id=com.bontecou.whereday)
 
 ## Read next
 
