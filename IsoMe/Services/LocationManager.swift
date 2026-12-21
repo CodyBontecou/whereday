@@ -16,6 +16,7 @@ final class LocationManager: NSObject, ObservableObject {
 
     private let locationManager = CLLocationManager()
     private var modelContext: ModelContext?
+    private var atlasWidgetPublishedAt: Date?
 
     // Published state
     @Published var authorizationStatus: CLAuthorizationStatus = .notDetermined
@@ -1405,7 +1406,27 @@ final class LocationManager: NSObject, ObservableObject {
             recordedDayCount: recordedDayNumber()
         )
 
+        publishAtlasWidgetSnapshotIfDue()
+
         WidgetCenter.shared.reloadAllTimelines()
+    }
+
+    /// Refreshes the Atlas widget's country days, at most every 10 minutes: it needs every
+    /// country-tagged visit and point, which is too much to fetch on each GPS update.
+    private func publishAtlasWidgetSnapshotIfDue(now: Date = Date()) {
+        guard let context = modelContext else { return }
+        if let last = atlasWidgetPublishedAt, now.timeIntervalSince(last) < 600, last <= now,
+           Calendar.current.isDate(last, inSameDayAs: now) { return }
+        atlasWidgetPublishedAt = now
+        let visits = (try? context.fetch(FetchDescriptor<Visit>(predicate: #Predicate { $0.countryCode != nil }))) ?? []
+        let points = (try? context.fetch(FetchDescriptor<LocationPoint>(predicate: #Predicate { $0.countryCode != nil && !$0.isOutlier }))) ?? []
+        let stays = (try? context.fetch(FetchDescriptor<CountryStay>())) ?? []
+        let homes = (try? context.fetch(FetchDescriptor<SavedPlace>(predicate: #Predicate { $0.kindRaw == "home" }))) ?? []
+        let allTime = CountryDayCalculator.summaries(visits: visits, points: points, stays: stays)
+        let home = CountryAtlas.homeCountryCode(homePlaces: homes, visits: visits, points: points)
+        LiveActivityManager.publishAtlasWidgetSnapshot(
+            LiveActivityManager.atlasWidgetSnapshot(allTime: allTime, homeCountryCode: home, now: now)
+        )
     }
 
     func refreshDistanceUnitPreference() {

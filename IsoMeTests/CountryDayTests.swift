@@ -23,6 +23,38 @@ final class CountryDayTests: XCTestCase {
         return visit
     }
 
+    func testAtlasWidgetSnapshotCountsThisYearAndInksLast30Days() throws {
+        let utc = TimeZone(secondsFromGMT: 0)!
+        func days(_ code: String, _ ids: [String]) -> CountryDaySummary {
+            CountryDaySummary(countryCode: code, days: ids.map { CountryPresence(countryCode: code, day: $0, recorded: true, manual: false) })
+        }
+        // Last year's day counts for the inks and the squares, not for this year's totals.
+        let allTime = [
+            days("PT", ["2026-10-12", "2026-10-11", "2026-10-01", "2026-03-01", "2025-12-31"]),
+            days("ES", ["2026-10-12", "2026-10-10"]),
+            days("FR", ["2025-06-01"])
+        ]
+        let snapshot = LiveActivityManager.atlasWidgetSnapshot(allTime: allTime, homeCountryCode: nil, now: now, timeZone: utc)
+        XCTAssertEqual(snapshot.year, 2026)
+        XCTAssertEqual(snapshot.countryCount, 2)
+        XCTAssertEqual(snapshot.recordedDayCount, 5)
+        // PT is the all-time first (home) ink; the day shared with ES shows the most-visited country.
+        XCTAssertEqual(snapshot.days.map(\.day), ["2026-10-01", "2026-10-10", "2026-10-11", "2026-10-12"])
+        XCTAssertEqual(snapshot.days.map(\.inkIndex), [0, 1, 0, 0])
+        let squares = snapshot.squares(now: now, timeZone: utc)
+        XCTAssertEqual(squares.count, 30)
+        XCTAssertEqual(squares.last, 0)
+        XCTAssertEqual(squares[squares.count - 3], 1)
+        XCTAssertNil(squares[squares.count - 5])
+        let data = try JSONEncoder().encode(snapshot)
+        XCTAssertEqual(try JSONDecoder().decode(AtlasWidgetSnapshot.self, from: data), snapshot)
+    }
+
+    func testWidgetLinkOpensAtlasTab() {
+        XCTAssertEqual(MainTabOpenRequest.tab(forHost: "atlas"), .atlas)
+        XCTAssertNil(MainTabOpenRequest.tab(forHost: "stop"))
+    }
+
     func testDuplicatePointsVisitsAndOverlappingManualStaysCountOnce() {
         let summaries = CountryDayCalculator.summaries(
             visits: [visit("2026-10-01T12:00:00Z", "2026-10-03T10:00:00Z")],

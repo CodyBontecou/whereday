@@ -727,9 +727,12 @@ struct CountryAtlas {
         TE.adaptive(0x4B4F8F, 0xA2A6E2)  // indigo
     ]
 
+    func inkIndex(for countryCode: String) -> Int {
+        (rank[countryCode] ?? 0) % Self.inks.count
+    }
+
     func ink(for countryCode: String) -> Color {
-        let index = rank[countryCode] ?? 0
-        return Self.inks[index % Self.inks.count]
+        Self.inks[inkIndex(for: countryCode)]
     }
 
     /// For each of the country's days, the other countries present that day.

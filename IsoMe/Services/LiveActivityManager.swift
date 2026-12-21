@@ -305,3 +305,44 @@ extension LiveActivityManager {
         )
     }
 }
+
+// MARK: - Atlas widget snapshot
+
+extension LiveActivityManager {
+    /// The Atlas widget's snapshot for the year of `now`, built from the same all-time summaries
+    /// and inks the Atlas tab uses, so a country keeps its colour.
+    static func atlasWidgetSnapshot(
+        allTime: [CountryDaySummary],
+        homeCountryCode: String?,
+        now: Date = Date(),
+        timeZone: TimeZone = .current
+    ) -> AtlasWidgetSnapshot {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = timeZone
+        let year = calendar.component(.year, from: now)
+        // Inks follow the all-time order, like the Atlas tab, so a country keeps its colour.
+        let allAtlas = CountryAtlas(summaries: allTime, homeCountryCode: homeCountryCode)
+        let yearAtlas = CountryAtlas(summaries: allTime, year: year, homeCountryCode: homeCountryCode)
+        var recent: [AtlasWidgetSnapshot.Day] = []
+        for offset in (0..<AtlasWidgetSnapshot.squareCount).reversed() {
+            guard let date = calendar.date(byAdding: .day, value: -offset, to: now) else { continue }
+            let id = CountryDayCalculator.dayIdentifier(date, timeZone: timeZone)
+            if let code = allAtlas.countriesByDay[id]?.first?.countryCode {
+                recent.append(.init(day: id, inkIndex: allAtlas.inkIndex(for: code)))
+            }
+        }
+        return AtlasWidgetSnapshot(
+            year: year,
+            days: recent,
+            countryCount: yearAtlas.summaries.count,
+            recordedDayCount: yearAtlas.countriesByDay.count
+        )
+    }
+
+    /// Saves the Atlas snapshot and reloads the widget when it changed.
+    static func publishAtlasWidgetSnapshot(_ snapshot: AtlasWidgetSnapshot) {
+        guard snapshot != AtlasWidgetSnapshot.load() else { return }
+        snapshot.save()
+        WidgetCenter.shared.reloadTimelines(ofKind: AtlasWidgetSnapshot.widgetKind)
+    }
+}

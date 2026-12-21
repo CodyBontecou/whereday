@@ -112,6 +112,8 @@ struct IsoMeApp: App {
             manualVisitRouter.open(url)
         case "stop":
             NotificationCenter.default.post(name: .stopTracking, object: nil)
+        case "atlas":
+            if let tab = MainTabOpenRequest.tab(forHost: url.host) { MainTabOpenRequest.shared.open(tab) }
         default:
             break
         }
