@@ -1,0 +1,21 @@
+# android-google-import: A Google file with a real visit shows its visit and no inferred-visits line in the import review.
+# Prerequisites: the disposable QA package com.bontecou.whereday.mapqa (never com.bontecou.whereday) installed from the
+# mapQa build on an English Android emulator. DemoGoogleSemanticActivity (mapQa-only) clears this package's journal, skips onboarding and
+# reads a synthetic Google file written to the app cache, so no system picker is involved. Every run starts the same.
+# Side effects (QA package only): empties its journal and leaves the import review open (nothing is imported).
+version: 1
+requires:
+  platform: android
+steps:
+  - echo: Start the QA activity; it opens the Google import review for the synthetic file.
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+      activity: com.bontecou.whereday.DemoGoogleSemanticActivity
+  - await: { visible: { id: navigation-archive }, timeout: 30000 }
+  - tap: { id: navigation-archive }
+  - await: { visible: { id: history-import-summary }, timeout: 30000 }
+  - await: { idle: true }
+  - echo: The file's own visit is listed; nothing was inferred.
+  - await: { visible: { id: history-import-select-visits } }
+  - await: { hidden: { id: history-import-inferred } }
