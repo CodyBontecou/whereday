@@ -1,6 +1,6 @@
 {
   "locale": "hi",
-  "defaultSourceSha256": "aaf4454749bef892af00854af17102bacfa0cab4faa9adfc29064ba051ca0e0c",
+  "defaultSourceSha256": "f404dcf3c4d788a4dfe5e9de732ac97ad9ccaf8b2f6e266263d3e272ddb12513",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -2244,6 +2244,10 @@
     "milestones_settings_body": "गिनती करता है कि सेटअप के कौन-से चरण पूरे हुए। कोई स्थान, निजी डेटा या पहचानकर्ता नहीं।",
     "milestones_settings_title": "गुमनाम सेटअप गिनती साझा करें",
     "subscription_switch_lifetime": "लाइफ़टाइम पर जाएँ",
-    "subscription_switch_lifetime_note": "एक बार का भुगतान। इसके बाद Google Play में अपनी सदस्यता रद्द करें ताकि दोबारा शुल्क न लगे।"
+    "subscription_switch_lifetime_note": "एक बार का भुगतान। इसके बाद Google Play में अपनी सदस्यता रद्द करें ताकि दोबारा शुल्क न लगे।",
+    "history_import_inferred": {
+      "one": "कच्चे स्थान बिंदुओं से %d विज़िट का अनुमान लगाया गया, जो 15+ मिनट तक लगभग 120 मी के भीतर रहे। केवल बिंदु आयात करने के लिए विज़िट बंद करें।",
+      "other": "कच्चे स्थान बिंदुओं से %d विज़िट का अनुमान लगाया गया, जो 15+ मिनट तक लगभग 120 मी के भीतर रहे। केवल बिंदु आयात करने के लिए विज़िट बंद करें।"
+    }
   }
 }

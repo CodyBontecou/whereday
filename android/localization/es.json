@@ -1,6 +1,6 @@
 {
   "locale": "es",
-  "defaultSourceSha256": "aaf4454749bef892af00854af17102bacfa0cab4faa9adfc29064ba051ca0e0c",
+  "defaultSourceSha256": "f404dcf3c4d788a4dfe5e9de732ac97ad9ccaf8b2f6e266263d3e272ddb12513",
   "catalog": {
     "common_continue": "Continue",
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
@@ -2244,6 +2244,10 @@
     "milestones_settings_body": "Cuenta qué pasos de configuración se alcanzan. Sin ubicaciones, datos personales ni identificadores.",
     "milestones_settings_title": "Compartir recuentos anónimos de configuración",
     "subscription_switch_lifetime": "Cambiar a De por vida",
-    "subscription_switch_lifetime_note": "Pago único. Después, cancela tu suscripción en Google Play para que no se te cobre de nuevo."
+    "subscription_switch_lifetime_note": "Pago único. Después, cancela tu suscripción en Google Play para que no se te cobre de nuevo.",
+    "history_import_inferred": {
+      "one": "Se dedujo %d visita a partir de puntos de ubicación sin procesar que permanecieron a unos 120 m durante 15+ minutos. Desactiva las visitas para importar solo puntos.",
+      "other": "Se dedujeron %d visitas a partir de puntos de ubicación sin procesar que permanecieron a unos 120 m durante 15+ minutos. Desactiva las visitas para importar solo puntos."
+    }
   }
 }
