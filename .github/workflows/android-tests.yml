@@ -210,6 +210,10 @@ jobs:
     runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON('["self-hosted","whereday-mini"]') || 'macos-latest' }}
     # On the mini the job may first wait for a CI slot; each step keeps its own 10-minute limit.
     timeout-minutes: 45
+    # Hosted runners use UTC, as does the ubuntu build job that writes the Android exports; the mini is local time,
+    # which shifted Markdown times by the UTC offset (manual-list-markdown arrivedAt 17:00 vs 13:00).
+    env:
+      TZ: UTC
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       # Mini only: pin Xcode 27.3 (no sudo; exports DEVELOPER_DIR). Hosted runs use the image's default Xcode.
