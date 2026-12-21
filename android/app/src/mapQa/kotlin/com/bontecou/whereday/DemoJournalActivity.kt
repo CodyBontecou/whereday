@@ -16,20 +16,54 @@ import kotlin.math.sin
 
 /** QA-only (mapQa) demo journal, like iOS's ScreenshotFeatureDemoSeeder: replaces this disposable package's history with a
  *  synthetic San Francisco week, then opens the app. `adb shell am start -n com.bontecou.whereday.mapqa/com.bontecou.whereday.DemoJournalActivity`
- *  Extras: `online` (boolean, street tiles, default true), `suggestions` (boolean), `clear` (boolean, only clear). */
-class DemoJournalActivity:androidx.activity.ComponentActivity() {
+ *  Extras: `google_import` (raw-dwell|raw-sparse|raw-large|semantic, opens the Google import review on a synthetic file without the system picker; use with `clear`), `online` (boolean, street tiles, default true), `suggestions` (boolean), `clear` (boolean, only clear). */
+open class DemoJournalActivity:androidx.activity.ComponentActivity() {
+    /** Subclasses fix the Google import variant (argent e2e tests cannot pass extras). */
+    protected open val googleImport:String? get()=intent.getStringExtra("google_import")
     override fun onCreate(state:android.os.Bundle?) {
         super.onCreate(state)
         check(packageName.endsWith(".mapqa")) {"Demo data is for the disposable QA package only"}
         val graph=AppGraph.from(this)
         lifecycleScope.launch {
             graph.journalClear.clear().join()
-            if(!intent.getBooleanExtra("clear",false)) withContext(Dispatchers.IO) {seed(graph)}
+            if(!(intent.getBooleanExtra("clear",false) || googleImport!=null)) withContext(Dispatchers.IO) {seed(graph)}
             graph.preferences.update {it.copy(onboarded=true,accessGateCleared=true,networkGeocoding=false,inferredEnabled=false,
                 map=MapLayerSettings(online=intent.getBooleanExtra("online",true),visitSuggestions=intent.getBooleanExtra("suggestions",false)))}
+            googleImport?.let {startGoogleImport(graph,it)}
             startActivity(android.content.Intent(this@DemoJournalActivity,MainActivity::class.java).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK or android.content.Intent.FLAG_ACTIVITY_CLEAR_TASK))
             finish()
         }
+    }
+
+    /** Synthetic Google files, written to the cache so no system picker is involved. */
+    private fun startGoogleImport(graph:AppGraph,kind:String) {
+        val start=1577836800000L // 2020-01-01T00:00:00Z
+        fun raw(points:List<Triple<Long,Double,Double>>)="{\"locations\":["+points.joinToString(",") {(t,lat,lon)->"{\"latitudeE7\":${Math.round(lat*1e7)},\"longitudeE7\":${Math.round(lon*1e7)},\"timestampMs\":\"${start+t}\",\"accuracy\":10}"}+"]}"
+        if(kind=="raw-large") {
+            // 240,000 fixes (just under the 250,000-record cap), a minute apart, in one-hour blocks at places 1 km apart.
+            val file=java.io.File(cacheDir,"google-$kind.json")
+            file.bufferedWriter().use {out->
+                out.write("{\"locations\":[")
+                for(i in 0 until 240_000) {
+                    if(i>0) out.write(",")
+                    val lat=Math.round((37.7+(i/60%50)*0.01)*1e7);val lon=Math.round((-122.4+(i/60/50%10)*0.01)*1e7)
+                    out.write("{\"latitudeE7\":$lat,\"longitudeE7\":$lon,\"timestampMs\":\"${start+i*60_000L}\",\"accuracy\":10}")
+                }
+                out.write("]}")
+            }
+            graph.historyImports.select(com.bontecou.whereday.platform.AndroidHistoryImportInput(this,android.net.Uri.fromFile(file)),locale=java.util.Locale.US,zone=ZoneId.of("UTC"))
+            return
+        }
+        val text=when(kind) {
+            // 30 minutes at one spot, a fix every 5 minutes.
+            "raw-dwell"->raw((0..6).map {Triple(it*300_000L,37.7749,-122.4194)})
+            // Fixes 5 minutes apart but about 1 km from each other: nothing dwells.
+            "raw-sparse"->raw((0..6).map {Triple(it*300_000L,37.7749+it*0.01,-122.4194)})
+            "semantic"->"{\"timelineObjects\":[{\"placeVisit\":{\"location\":{\"latitudeE7\":377749000,\"longitudeE7\":-1224194000,\"name\":\"Cafe\"},\"duration\":{\"startTimestampMs\":\"$start\",\"endTimestampMs\":\"${start+1_800_000}\"}}}]}"
+            else->error("Unknown google_import $kind")
+        }
+        val file=java.io.File(cacheDir,"google-$kind.json").apply {writeText(text)}
+        graph.historyImports.select(com.bontecou.whereday.platform.AndroidHistoryImportInput(this,android.net.Uri.fromFile(file)),locale=java.util.Locale.US,zone=ZoneId.of("UTC"))
     }
 
     private data class Stop(val name:String,val coordinate:Coordinate)
@@ -95,3 +129,12 @@ class DemoJournalActivity:androidx.activity.ComponentActivity() {
     private fun lerp(a:Coordinate,b:Coordinate,f:Double)=Coordinate(a.latitude+(b.latitude-a.latitude)*f,a.longitude+(b.longitude-a.longitude)*f)
     private fun jitter(c:Coordinate,i:Int,size:Double)=Coordinate(c.latitude+sin(i*1.7)*size,c.longitude+cos(i*2.3)*size)
 }
+
+/** QA-only: empty journal, then the Google import review on a synthetic raw file with a 30-minute stationary cluster. */
+class DemoGoogleRawDwellActivity:DemoJournalActivity() {override val googleImport:String get()="raw-dwell"}
+/** QA-only: empty journal, then the Google import review on a synthetic raw file with no dwell. */
+class DemoGoogleRawSparseActivity:DemoJournalActivity() {override val googleImport:String get()="raw-sparse"}
+/** QA-only: empty journal, then the Google import review on a synthetic semantic file with a real visit. */
+class DemoGoogleSemanticActivity:DemoJournalActivity() {override val googleImport:String get()="semantic"}
+/** QA-only: empty journal, then the Google import review on a synthetic raw file of 240,000 fixes. */
+class DemoGoogleRawLargeActivity:DemoJournalActivity() {override val googleImport:String get()="raw-large"}

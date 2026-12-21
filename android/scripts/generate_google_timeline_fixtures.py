@@ -3,14 +3,14 @@
 import argparse,hashlib,json,subprocess,tempfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
-SOURCES=[ROOT/'IsoMe/Utilities'/name for name in ('GoogleTimelineImportService.swift','TimelineImportService.swift','ImportService.swift')]
+SOURCES=[ROOT/'IsoMe/Utilities'/name for name in ('GoogleTimelineImportService.swift','TimelineImportService.swift','ImportService.swift','VisitInferenceService.swift')]
 OUTPUT=ROOT/'android/export/src/test/resources/ios-google-timeline.json'
 def extracted():
-    google,timeline,imports=[p.read_text() for p in SOURCES]
+    google,timeline,imports,inference=[p.read_text() for p in SOURCES]
     models=imports[imports.index('struct ImportedVisit:'):imports.index('extension ImportedVisit')]+imports[imports.index('struct ImportedLocationPoint:'):imports.index('struct ImportResult')]
     prelude=timeline[timeline.index('enum ImportSourceFormat:'):timeline.index('struct ImportOptions:')]
     parse=timeline[timeline.index('    static func parse(data:'):timeline.index('    func commit(')]
-    return models+prelude+google+'\nenum TimelineParser {\n'+parse+'}\n'
+    return models+prelude+google+inference.replace('import Foundation\n','',1)+'\nenum TimelineParser {\n'+parse+'}\n'
 def cases():
     out=[]
     def add(name,root):out.append({'id':name,'json':json.dumps(root,ensure_ascii=False,separators=(',',':'))})
@@ -19,6 +19,18 @@ def cases():
     add('raw-basic',{'locations':[good,{'latitudeE7':0,'longitudeE7':0,'timestamp':'2020-01-01T01:00:00.123Z','altitude':12,'velocity':4.5}]})
     for key,value in [('latitudeE7',True),('latitudeE7',910000000),('longitudeE7',1810000000),('timestampMs','NaN'),('accuracy',-5),('accuracy',None),('accuracy',True),('altitude','NaN'),('velocity',-1),('latitudeE7','0x10'),('latitudeE7','1d')]:
         row=dict(good);row[key]=value;add('raw-'+key+'-'+str(value),{'locations':[good,row]})
+    def dwell(minutes,lat=37.7,lon=-122.4,start=1577836800000,step=5,**extra):
+        return [dict(latitudeE7=round(lat*1e7),longitudeE7=round(lon*1e7),timestampMs=str(start+i*step*60000),accuracy=extra.get('accuracy',10)) for i in range(minutes//step+1)]
+    add('infer-dwell',{'locations':dwell(30)})
+    add('infer-too-short',{'locations':dwell(10)})
+    add('infer-too-few-points',{'locations':dwell(30,step=15)[:2]})
+    add('infer-gap-splits',{'locations':dwell(20)+dwell(20,start=1577836800000+3*3600000)})
+    add('infer-merge-nearby',{'locations':dwell(20)+dwell(20,lat=37.7005,start=1577836800000+30*60000)})
+    add('infer-two-places',{'locations':dwell(20)+dwell(20,lat=37.8,start=1577836800000+3600000)})
+    spike=dwell(30);spike.insert(3,dict(spike[3],latitudeE7=380000000,timestampMs=str(1577836800000+11*60000)))
+    add('infer-spike',{'locations':spike})
+    add('infer-poor-accuracy',{'locations':dwell(30,accuracy=500)})
+    add('infer-unknown-accuracy',{'locations':[{k:v for k,v in r.items() if k!='accuracy'} for r in dwell(30)]})
     add('raw-aliases-and-fallback',{'locations':[{'latE7':'377000000','lngE7':'-1224000000','timestampMs':'bad','timestamp':'2020-01-01T01:00:00Z'},{'latitudeE7':None,'latE7':377000000,'longitudeE7':-1224000000,'latLng':'geo:18,-66','timestampMs':'0'}]})
     add('raw-unknown-and-nonobject',{'locations':[good,{},None,3,'text',[]]})
     location={'latitudeE7':377000000,'longitudeE7':-1224000000,'name':'Cafe 日本語','address':'1 Test Street'}
@@ -71,7 +83,7 @@ for item in cases {
         let payload=try TimelineParser.parse(data:(item["json"] as! String).data(using:.utf8)!,fileName:"history.json")
         let visits=payload.visits.map {v -> [String:Any] in ["latitude":v.latitude,"longitude":v.longitude,"arrival":millis(v.arrivedAt),"departure":nullable(v.departedAt.map(millis)),"name":nullable(v.locationName),"address":nullable(v.address),"source":nullable(v.sourceRaw),"placeSource":nullable(v.placeSourceRaw)]}
         let points=payload.points.map {p -> [String:Any] in ["latitude":p.latitude,"longitude":p.longitude,"time":millis(p.timestamp),"accuracy":p.horizontalAccuracy,"altitude":nullable(p.altitude),"speed":nullable(p.speed)]}
-        results.append(["source":payload.format.rawValue,"visits":visits,"points":points,"invalid":payload.invalidRecordCount,"unsupported":payload.unsupportedRecordCount])
+        results.append(["source":payload.format.rawValue,"visits":visits,"points":points,"invalid":payload.invalidRecordCount,"unsupported":payload.unsupportedRecordCount,"inferred":payload.inferredVisitCount])
     } catch {results.append(["error":true])}
 }
 FileHandle.standardOutput.write(try JSONSerialization.data(withJSONObject:results,options:[.sortedKeys]))

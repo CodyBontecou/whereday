@@ -18,7 +18,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCES = [
     "IsoMe/Models/Visit.swift", "IsoMe/Models/LocationPoint.swift",
     "IsoMe/Utilities/ImportService.swift", "IsoMe/Utilities/GoogleTimelineImportService.swift",
-    "IsoMe/Utilities/TimelineImportService.swift", "IsoMe/Utilities/WheredayBackupService.swift",
+    "IsoMe/Utilities/TimelineImportService.swift", "IsoMe/Utilities/VisitInferenceService.swift",
+    "IsoMe/Utilities/WheredayBackupService.swift",
     "IsoMe/Models/RecordingSession.swift", "IsoMe/Models/PhotoMoment.swift",
     "IsoMe/Models/CountryStay.swift", "Shared/DistanceFormatter.swift",
 ]

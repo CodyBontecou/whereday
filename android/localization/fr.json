@@ -1,6 +1,6 @@
 {
   "locale": "fr",
-  "defaultSourceSha256": "aaf4454749bef892af00854af17102bacfa0cab4faa9adfc29064ba051ca0e0c",
+  "defaultSourceSha256": "f404dcf3c4d788a4dfe5e9de732ac97ad9ccaf8b2f6e266263d3e272ddb12513",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -2304,6 +2304,11 @@
     "milestones_settings_body": "Compte les étapes de configuration atteintes. Aucune position, donnée personnelle ni identifiant.",
     "milestones_settings_title": "Partager des statistiques de configuration anonymes",
     "subscription_switch_lifetime": "Passer à À vie",
-    "subscription_switch_lifetime_note": "Achat unique. Résiliez ensuite votre abonnement dans Google Play pour ne plus être facturé."
+    "subscription_switch_lifetime_note": "Achat unique. Résiliez ensuite votre abonnement dans Google Play pour ne plus être facturé.",
+    "history_import_inferred": {
+      "one": "%d visite a été déduite de points de localisation bruts restés à environ 120 m pendant 15+ minutes. Désactivez les visites pour importer uniquement les points.",
+      "many": "%d visites ont été déduites de points de localisation bruts restés à environ 120 m pendant 15+ minutes. Désactivez les visites pour importer uniquement les points.",
+      "other": "%d visites ont été déduites de points de localisation bruts restés à environ 120 m pendant 15+ minutes. Désactivez les visites pour importer uniquement les points."
+    }
   }
 }

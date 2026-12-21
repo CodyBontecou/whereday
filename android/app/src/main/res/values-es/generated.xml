@@ -512,6 +512,10 @@
     <string name="history_import_google_existing">Coincidencias del diario que se conservarán: %1$d. Registros repetidos combinados: %2$d. Las importaciones de Google comparan ubicaciones y horas.</string>
     <string name="history_import_google_raw">Historial de ubicaciones de Google</string>
     <string name="history_import_google_semantic">Cronología semántica de Google</string>
+    <plurals name="history_import_inferred">
+        <item quantity="one">Se dedujo %d visita a partir de puntos de ubicación sin procesar que permanecieron a unos 120 m durante 15+ minutos. Desactiva las visitas para importar solo puntos.</item>
+        <item quantity="other">Se dedujeron %d visitas a partir de puntos de ubicación sin procesar que permanecieron a unos 120 m durante 15+ minutos. Desactiva las visitas para importar solo puntos.</item>
+    </plurals>
     <string name="history_import_issue">%1$s: %2$s</string>
     <string name="history_import_keep">Conservar los registros existentes</string>
     <plurals name="history_import_kept_count">
