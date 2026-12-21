@@ -1,4 +1,4 @@
-Whereday keeps a private record of the places you visit and the routes you travel, and opens straight onto a map of your day.
+Whereday keeps a private location history of the places you visit and the routes you travel, and opens straight onto a timeline map of your day. Use it as a GPS tracker, a travel log and a location journal, with everything kept on your phone.
 
 YOUR DAY ON A MAP
 • Open straight onto today on a full-screen map, with every stop and route
@@ -12,6 +12,14 @@ YOUR LOCATION JOURNAL
 • Name your places and see how often you return
 • Add manual visits and correct saved visit times
 • Follow your day from home-screen widgets
+
+COUNTRY DAYS
+• See how many days you spent in each country this year, over the last 365 days, or all time
+• Add manual stays for dates you didn't record
+• Export your country days as CSV
+
+IMPORT AND EXPORT
+• Bring in your Google Timeline export, or Whereday JSON, CSV and Markdown files, and review them before anything is saved
 • Build an export as a sentence, save it as a recipe, and repeat it every night
 • Export as JSON, CSV, Markdown, GPX, KML, GeoJSON, OwnTracks or Overland
 

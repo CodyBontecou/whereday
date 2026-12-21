@@ -76,7 +76,7 @@ final class WatchVisitCommandProcessor {
                 try context.save()
                 return response
             }
-            guard command.version == 1 else { return try failure(String(localized: "Update iso.me on both devices to use manual visits.")) }
+            guard command.version == 1 else { return try failure(String(localized: "Update Whereday on both devices to use manual visits.")) }
             guard command.occurredAt.timeIntervalSinceReferenceDate.isFinite, command.occurredAt <= Date() else {
                 return try failure(String(localized: "The visit time is invalid. Check the time on both devices."))
             }
