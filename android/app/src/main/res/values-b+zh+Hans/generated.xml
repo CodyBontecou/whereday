@@ -1234,6 +1234,26 @@
     <string name="photo_source_route">从路线推断</string>
     <string name="photo_source_visit">根据访问推断</string>
     <string name="photo_stop_sync">停止照片同步</string>
+    <string name="photo_suggestions_add">添加到时间线</string>
+    <string name="photo_suggestions_add_failed">无法添加此停留点。请重试。</string>
+    <string name="photo_suggestions_allow">允许访问照片</string>
+    <string name="photo_suggestions_detail">%1$s – %2$s · %3$s</string>
+    <string name="photo_suggestions_dismiss">忽略</string>
+    <string name="photo_suggestions_done">完成</string>
+    <string name="photo_suggestions_empty">最近 %1$d 周没有建议。</string>
+    <string name="photo_suggestions_entry_body">添加从带位置信息的照片中找到的到访</string>
+    <string name="photo_suggestions_entry_title">来自照片的建议</string>
+    <string name="photo_suggestions_failed">无法读取你的照片。请重试。</string>
+    <string name="photo_suggestions_further_back">向前追溯更早</string>
+    <string name="photo_suggestions_loading">正在查看你的照片…</string>
+    <string name="photo_suggestions_no_access">请允许访问照片及照片位置信息，以便根据带位置信息的照片建议到访。</string>
+    <string name="photo_suggestions_overlap">此停留点与时间线上已有的到访重叠。</string>
+    <plurals name="photo_suggestions_photos">
+        <item quantity="other">%d 张照片</item>
+    </plurals>
+    <string name="photo_suggestions_range">显示最近 %1$d 周</string>
+    <string name="photo_suggestions_stop">照片停留点</string>
+    <string name="photo_suggestions_title">来自照片的建议</string>
     <string name="photo_sync_accessible">同步可访问的照片库</string>
     <string name="photo_sync_description">照片库同步会读取 Android 允许访问的照片的拍摄时间和可用的位置元数据。原始照片保留在其照片库中。选择“同步可访问的照片库”进行手动检查，或启用“自动照片同步”。</string>
     <string name="photo_sync_processed">正在检查照片 · %1$d</string>

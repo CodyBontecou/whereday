@@ -1,6 +1,6 @@
 {
   "locale": "hi",
-  "defaultSourceSha256": "f404dcf3c4d788a4dfe5e9de732ac97ad9ccaf8b2f6e266263d3e272ddb12513",
+  "defaultSourceSha256": "7a1ee76d61c72ff39db35d5fbc4eb6a979f26b4dc69d39ea1501221a8abe0822",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -2248,6 +2248,27 @@
     "history_import_inferred": {
       "one": "कच्चे स्थान बिंदुओं से %d विज़िट का अनुमान लगाया गया, जो 15+ मिनट तक लगभग 120 मी के भीतर रहे। केवल बिंदु आयात करने के लिए विज़िट बंद करें।",
       "other": "कच्चे स्थान बिंदुओं से %d विज़िट का अनुमान लगाया गया, जो 15+ मिनट तक लगभग 120 मी के भीतर रहे। केवल बिंदु आयात करने के लिए विज़िट बंद करें।"
+    },
+    "photo_suggestions_entry_title": "तस्वीरों से सुझाव",
+    "photo_suggestions_entry_body": "लोकेशन वाली तस्वीरों में मिली विज़िट जोड़ें",
+    "photo_suggestions_title": "तस्वीरों से सुझाव",
+    "photo_suggestions_done": "हो गया",
+    "photo_suggestions_no_access": "लोकेशन वाली तस्वीरों से विज़िट सुझाने के लिए फ़ोटो और फ़ोटो की लोकेशन का एक्सेस दें।",
+    "photo_suggestions_allow": "फ़ोटो एक्सेस दें",
+    "photo_suggestions_range": "पिछले %1$d सप्ताह दिखाए जा रहे हैं",
+    "photo_suggestions_empty": "पिछले %1$d सप्ताह में कोई सुझाव नहीं है।",
+    "photo_suggestions_loading": "आपकी तस्वीरें देखी जा रही हैं…",
+    "photo_suggestions_failed": "आपकी तस्वीरें पढ़ी नहीं जा सकीं। फिर कोशिश करें।",
+    "photo_suggestions_further_back": "और पीछे देखें",
+    "photo_suggestions_add": "टाइमलाइन में जोड़ें",
+    "photo_suggestions_dismiss": "हटाएँ",
+    "photo_suggestions_stop": "फ़ोटो वाला पड़ाव",
+    "photo_suggestions_overlap": "यह पड़ाव आपकी टाइमलाइन में पहले से मौजूद विज़िट से मेल खाता है।",
+    "photo_suggestions_add_failed": "यह पड़ाव जोड़ा नहीं जा सका। फिर कोशिश करें।",
+    "photo_suggestions_detail": "%1$s – %2$s · %3$s",
+    "photo_suggestions_photos": {
+      "one": "%d तस्वीर",
+      "other": "%d तस्वीरें"
     }
   }
 }

@@ -1234,6 +1234,26 @@
     <string name="photo_source_route">ルートから推測</string>
     <string name="photo_source_visit">訪問からの推定</string>
     <string name="photo_stop_sync">写真の同期を停止</string>
+    <string name="photo_suggestions_add">タイムラインに追加</string>
+    <string name="photo_suggestions_add_failed">この立ち寄りを追加できませんでした。もう一度お試しください。</string>
+    <string name="photo_suggestions_allow">写真へのアクセスを許可</string>
+    <string name="photo_suggestions_detail">%1$s – %2$s · %3$s</string>
+    <string name="photo_suggestions_dismiss">非表示</string>
+    <string name="photo_suggestions_done">完了</string>
+    <string name="photo_suggestions_empty">直近%1$d週間に候補はありません。</string>
+    <string name="photo_suggestions_entry_body">位置情報付きの写真から見つかった訪問を追加します</string>
+    <string name="photo_suggestions_entry_title">写真からの候補</string>
+    <string name="photo_suggestions_failed">写真を読み取れませんでした。もう一度お試しください。</string>
+    <string name="photo_suggestions_further_back">さらに過去をさかのぼる</string>
+    <string name="photo_suggestions_loading">写真を確認しています…</string>
+    <string name="photo_suggestions_no_access">位置情報付きの写真から訪問を提案するには、写真と写真の位置情報へのアクセスを許可してください。</string>
+    <string name="photo_suggestions_overlap">この立ち寄りは、タイムラインにある訪問と重なっています。</string>
+    <plurals name="photo_suggestions_photos">
+        <item quantity="other">写真%d枚</item>
+    </plurals>
+    <string name="photo_suggestions_range">直近%1$d週間を表示中</string>
+    <string name="photo_suggestions_stop">写真からの立ち寄り</string>
+    <string name="photo_suggestions_title">写真からの候補</string>
     <string name="photo_sync_accessible">アクセス可能なライブラリを同期</string>
     <string name="photo_sync_description">ライブラリの同期では、Android が許可した写真の撮影日時と利用可能な位置のメタデータを読み取ります。元の写真はライブラリに残ります。手動で確認するには「アクセス可能なライブラリを同期」を選択するか、写真の自動同期を有効にしてください。</string>
     <string name="photo_sync_processed">写真を確認中 · %1$d</string>

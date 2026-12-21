@@ -1269,6 +1269,27 @@
     <string name="photo_source_route">Inferida de la ruta</string>
     <string name="photo_source_visit">Inferida de la visita</string>
     <string name="photo_stop_sync">Detener sincronización de fotos</string>
+    <string name="photo_suggestions_add">Añadir a la cronología</string>
+    <string name="photo_suggestions_add_failed">No se pudo añadir esta parada. Inténtalo de nuevo.</string>
+    <string name="photo_suggestions_allow">Permitir acceso a fotos</string>
+    <string name="photo_suggestions_detail">%1$s – %2$s · %3$s</string>
+    <string name="photo_suggestions_dismiss">Descartar</string>
+    <string name="photo_suggestions_done">Listo</string>
+    <string name="photo_suggestions_empty">No hay sugerencias en las últimas %1$d semanas.</string>
+    <string name="photo_suggestions_entry_body">Añade visitas encontradas en tus fotos con ubicación</string>
+    <string name="photo_suggestions_entry_title">Sugerencias a partir de fotos</string>
+    <string name="photo_suggestions_failed">No se pudieron leer tus fotos. Inténtalo de nuevo.</string>
+    <string name="photo_suggestions_further_back">Buscar más atrás</string>
+    <string name="photo_suggestions_loading">Revisando tus fotos…</string>
+    <string name="photo_suggestions_no_access">Permite el acceso a Fotos y a las ubicaciones de las fotos para sugerir visitas a partir de tus fotos con ubicación.</string>
+    <string name="photo_suggestions_overlap">Esta parada se superpone con una visita que ya está en tu cronología.</string>
+    <plurals name="photo_suggestions_photos">
+        <item quantity="one">%d foto</item>
+        <item quantity="other">%d fotos</item>
+    </plurals>
+    <string name="photo_suggestions_range">Mostrando las últimas %1$d semanas</string>
+    <string name="photo_suggestions_stop">Parada de fotos</string>
+    <string name="photo_suggestions_title">Sugerencias a partir de fotos</string>
     <string name="photo_sync_accessible">Sincronizar biblioteca accesible</string>
     <string name="photo_sync_description">La sincronización lee las fechas de captura y los metadatos de ubicación disponibles de las fotos permitidas por Android. Las fotos originales permanecen en su biblioteca. Elige Sincronizar biblioteca accesible para una comprobación manual o activa Sincronización automática de fotos.</string>
     <string name="photo_sync_processed">Comprobando fotos · %1$d</string>
