@@ -14,6 +14,11 @@ on:
         description: 'Git tag to deploy, for example v1.4.4. Defaults to the current ref.'
         required: false
         type: string
+      hosted:
+        description: 'Run on GitHub-hosted macOS instead of the Mac mini (only if the mini runner is down)'
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -32,8 +37,13 @@ env:
 jobs:
   deploy:
     name: Archive and upload to App Store Connect
-    runs-on: macos-latest
-    timeout-minutes: 60
+    # The Mac mini's whereday runner (ci-runner account, Xcode 27.3): hosted macOS arm64 ran out of
+    # capacity on 2026-12-21 and cancelled jobs it never started. This workflow only runs on a
+    # published release or a manual dispatch (never on pull requests, so fork code never reaches the
+    # mini). A manual run can still pick hosted macOS with `hosted: true`.
+    runs-on: ${{ (github.event_name == 'workflow_dispatch' && inputs.hosted) && 'macos-latest' || fromJSON('["self-hosted","whereday-mini"]') }}
+    # On the mini the job may first wait for a shared CI slot; archive and upload have their own limits.
+    timeout-minutes: 150
     # App Store Connect API key lives on this environment (deployment refs: main and v* tags).
     environment: app-store
 
@@ -44,6 +54,14 @@ jobs:
           ref: ${{ github.event.release.tag_name || inputs.tag_name || github.ref_name }}
           persist-credentials: false
 
+      # Mini only: pin Xcode 27.3 (no sudo; exports DEVELOPER_DIR), the same Xcode isobot's TestFlight
+      # train archives with, and keep DerivedData in one reused folder outside the checkout.
+      - name: Select Xcode 27.3 (mini)
+        if: runner.environment == 'self-hosted'
+        run: |
+          "$HOME/ci-hooks/select-xcode.sh" 27.3
+          echo "WHEREDAY_RELEASE_DERIVED=$HOME/ci-derived/whereday-deploy-asc" >> "$GITHUB_ENV"
+
       - name: Show Xcode version
         run: xcodebuild -version
 
@@ -51,9 +69,21 @@ jobs:
         run: |
           set -euo pipefail
           if ! command -v asc >/dev/null 2>&1; then
+            # The mini's runner account can't (and shouldn't) brew install: asc comes from the host.
+            if [[ "$RUNNER_ENVIRONMENT" == "self-hosted" ]]; then
+              echo "::error::asc is not installed on this self-hosted runner (expected /opt/homebrew/bin/asc)"
+              exit 1
+            fi
             brew install asc
           fi
           asc version
+
+      # Xcode's automatic signing (-allowProvisioningUpdates with the API key) creates a development
+      # certificate and stores its private key in the default keychain, and downloads profiles. Keep
+      # both inside this run: a keychain under $RUNNER_TEMP that the cleanup step deletes, together
+      # with the profiles this run downloaded (.github/scripts/release-keychain.sh).
+      - name: Create temporary signing keychain
+        run: .github/scripts/release-keychain.sh setup
 
       - name: Configure App Store Connect API key
         env:
@@ -138,6 +168,7 @@ jobs:
           echo "Using build number $BUILD_NUMBER for version $VERSION"
 
       - name: Archive release build
+        timeout-minutes: 45
         env:
           VERSION: ${{ steps.version.outputs.version }}
           BUILD_NUMBER: ${{ steps.build.outputs.build_number }}
@@ -170,11 +201,12 @@ jobs:
             --xcodebuild-flag="MARKETING_VERSION=$VERSION" \
             --xcodebuild-flag="CURRENT_PROJECT_VERSION=$BUILD_NUMBER" \
             --xcodebuild-flag=-derivedDataPath \
-            --xcodebuild-flag=.asc/artifacts/DerivedData \
+            --xcodebuild-flag="${WHEREDAY_RELEASE_DERIVED:-.asc/artifacts/DerivedData}" \
             --output json \
             --pretty | tee .asc/artifacts/archive-result.json
 
       - name: Upload archive to App Store Connect
+        timeout-minutes: 60
         env:
           VERSION: ${{ steps.version.outputs.version }}
           BUILD_NUMBER: ${{ steps.build.outputs.build_number }}
@@ -208,6 +240,17 @@ jobs:
             .asc/artifacts/archive-result.json
             .asc/artifacts/export-result.json
           if-no-files-found: ignore
+
+      # Always, also after a failure or cancel: nothing signing-related may stay in the runner account.
+      - name: Remove signing keychain, API key and build output
+        if: always()
+        run: |
+          status=0
+          .github/scripts/release-keychain.sh cleanup || status=1
+          rm -rf "$RUNNER_TEMP/.asc-keys"
+          # The archive and .ipa are uploaded by now; the logs went up as an artifact above.
+          rm -rf .asc/artifacts/*.xcarchive .asc/artifacts/*.ipa .asc/artifacts/DerivedData
+          exit $status
 
       - name: Summary
         if: always()
