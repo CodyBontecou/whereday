@@ -204,19 +204,30 @@ jobs:
   place-provenance:
     name: Android backup to SwiftData commit
     needs: build
-    runs-on: macos-latest
-    timeout-minutes: 10
+    # Same-repo PRs, pushes and manual runs use the Mac mini runner: hosted macOS arm64 runners hit GitHub's
+    # capacity limits on 2026-12-21 and this job was cancelled twice with "not acquired by Runner of type hosted".
+    # This repo is public, so PRs from forks stay on hosted macOS and never run code on the mini. No simulator needed.
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON('["self-hosted","whereday-mini"]') || 'macos-latest' }}
+    # On the mini the job may first wait for a CI slot; each step keeps its own 10-minute limit.
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      # Mini only: pin Xcode 27.3 (no sudo; exports DEVELOPER_DIR). Hosted runs use the image's default Xcode.
+      - name: Select Xcode 27.3 (mini)
+        if: runner.environment == 'self-hosted'
+        run: '"$HOME/ci-hooks/select-xcode.sh" 27.3'
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: android-place-provenance-inputs
           path: android/export/build/place-provenance
       - name: Verify actual Swift importer and model commits
+        timeout-minutes: 10
         run: python3 android/scripts/verify_place_provenance.py
       - name: Verify current Swift visit map focus references
+        timeout-minutes: 10
         run: python3 android/scripts/generate_visit_map_focus_fixtures.py --check-source
       - name: Verify current SwiftData joint import admission
+        timeout-minutes: 10
         run: python3 android/scripts/verify_timeline_admission.py --output android/build/reports/timeline-admission/swift.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
