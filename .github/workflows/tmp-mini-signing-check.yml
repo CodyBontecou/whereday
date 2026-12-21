@@ -28,7 +28,7 @@ jobs:
           xcodebuild -version
           command -v asc jq python3; asc version
           ls -la "$HOME/Library/Keychains" 2>&1 || true
-          for d in user dynamic; do
+          for d in user; do
             echo "-- $d list:"; security list-keychains -d "$d" 2>&1 || true
             echo "-- $d default:"; security default-keychain -d "$d" 2>&1 || true
           done
@@ -61,7 +61,6 @@ jobs:
           set -euo pipefail
           echo "-- default keychain (user / dynamic):"
           security default-keychain -d user 2>&1 || true
-          security default-keychain -d dynamic 2>&1 || true
           echo "-- search list:"; security list-keychains
           # Xcode stores a newly created signing key in the *default* keychain; importing without -k
           # lands in the same place, so this shows where Xcode's key would go.
@@ -82,7 +81,7 @@ jobs:
       - name: State after
         if: always()
         run: |
-          for d in user dynamic; do
+          for d in user; do
             echo "-- $d list:"; security list-keychains -d "$d" 2>&1 || true
             echo "-- $d default:"; security default-keychain -d "$d" 2>&1 || true
           done

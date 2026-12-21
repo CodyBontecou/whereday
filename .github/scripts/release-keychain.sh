@@ -13,14 +13,14 @@
 # by every repo's runner and keeps its files, so the key would stay behind. This puts it in a keychain
 # that is deleted at the end of the job.
 #
-# The default keychain and search list are set in the "dynamic" preference domain, which belongs to
-# this runner's own security session (each runner LaunchDaemon has SessionCreate), so other runners in
-# the same account never see the temp keychain. RELEASE_KEYCHAIN_DOMAIN=user switches to the account-
-# wide domain if ever needed.
+# The default keychain and search list are ci-runner's user-domain settings (the "dynamic" domain,
+# which would be per runner session, is not available to the LaunchDaemon runners: checked on the
+# mini 2026-12-21). They change only for the length of the job and are put back by `cleanup`; no
+# other job on the mini writes to the default keychain.
 set -euo pipefail
 cmd=${1:?usage: release-keychain.sh setup|cleanup}
 : "${RUNNER_TEMP:?RUNNER_TEMP is not set}"
-D=${RELEASE_KEYCHAIN_DOMAIN:-dynamic}
+D=user
 STATE="$RUNNER_TEMP/release-keychain-state"
 KC="$RUNNER_TEMP/release-signing.keychain-db"
 PROFILE_DIRS=("$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles" "$HOME/Library/MobileDevice/Provisioning Profiles")
@@ -51,17 +51,16 @@ case "$cmd" in
     security set-keychain-settings -lut 21600 "$KC"
     security unlock-keychain -p "$PW" "$KC"
 
-    # Search list: the temp keychain first, then whatever the account already searches (user domain),
-    # so system roots and intermediates still resolve.
+    # Search list: the temp keychain first, then what the account already searches (login keychain).
     others=()
-    while IFS= read -r k; do [ -n "$k" ] && [ "$k" != "$KC" ] && others+=("$k"); done < <(keychains_in user)
+    while IFS= read -r k; do [ -n "$k" ] && [ "$k" != "$KC" ] && others+=("$k"); done < "$STATE/list"
     security list-keychains -d "$D" -s "$KC" ${others[@]+"${others[@]}"}
     security default-keychain -d "$D" -s "$KC"
     {
       echo "RELEASE_KEYCHAIN=$KC"
       echo "RELEASE_KEYCHAIN_PASSWORD=$PW"
     } >> "${GITHUB_ENV:-/dev/null}"
-    echo "Temp signing keychain ready ($D domain): $KC"
+    echo "Temp signing keychain ready: $KC"
     ;;
 
   cleanup)
@@ -71,7 +70,12 @@ case "$cmd" in
       while IFS= read -r k; do [ -n "$k" ] && [ "$k" != "$KC" ] && [ -e "$k" ] && prev+=("$k"); done < "$STATE/list"
       security list-keychains -d "$D" -s ${prev[@]+"${prev[@]}"} || status=1
       prev_default=$(cat "$STATE/default" 2>/dev/null || true)
-      if [ -n "$prev_default" ] && [ "$prev_default" != "$KC" ] && [ -e "$prev_default" ]; then
+      # A run killed before its cleanup leaves the default on its (deleted) temp keychain: fall back
+      # to the account's login keychain then.
+      if [ -z "$prev_default" ] || [ "$prev_default" = "$KC" ] || [ ! -e "$prev_default" ]; then
+        prev_default="$HOME/Library/Keychains/login.keychain-db"
+      fi
+      if [ -e "$prev_default" ]; then
         security default-keychain -d "$D" -s "$prev_default" || status=1
       fi
     fi
