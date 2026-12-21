@@ -523,6 +523,11 @@
     <string name="history_import_google_existing">Correspondances du journal à conserver : %1$d. Enregistrements répétés du fichier combinés : %2$d. Les imports Google comparent les positions et les heures.</string>
     <string name="history_import_google_raw">Google Location History</string>
     <string name="history_import_google_semantic">Google Semantic Timeline</string>
+    <plurals name="history_import_inferred">
+        <item quantity="one">%d visite a été déduite de points de localisation bruts restés à environ 120 m pendant 15+ minutes. Désactivez les visites pour importer uniquement les points.</item>
+        <item quantity="many">%d visites ont été déduites de points de localisation bruts restés à environ 120 m pendant 15+ minutes. Désactivez les visites pour importer uniquement les points.</item>
+        <item quantity="other">%d visites ont été déduites de points de localisation bruts restés à environ 120 m pendant 15+ minutes. Désactivez les visites pour importer uniquement les points.</item>
+    </plurals>
     <string name="history_import_issue">%1$s : %2$s</string>
     <string name="history_import_keep">Conserver les enregistrements existants</string>
     <plurals name="history_import_kept_count">

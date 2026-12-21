@@ -1,0 +1,22 @@
+# android-google-import: A raw-only Google file with no dwell infers nothing, so the review has no inferred-visits line.
+# Prerequisites: the disposable QA package com.bontecou.whereday.mapqa (never com.bontecou.whereday) installed from the
+# mapQa build on an English Android emulator. DemoGoogleRawSparseActivity (mapQa-only) clears this package's journal, skips onboarding and
+# reads a synthetic Google file written to the app cache, so no system picker is involved. Every run starts the same.
+# Side effects (QA package only): empties its journal and leaves the import review open (nothing is imported).
+version: 1
+requires:
+  platform: android
+steps:
+  - echo: Start the QA activity; it opens the Google import review for the synthetic file.
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+      activity: com.bontecou.whereday.DemoGoogleRawSparseActivity
+  - await: { visible: { id: navigation-archive }, timeout: 30000 }
+  - tap: { id: navigation-archive }
+  - await: { visible: { id: history-import-summary }, timeout: 30000 }
+  - await: { idle: true }
+  - echo: Points only; no inferred visits line and no visits switch.
+  - await: { hidden: { id: history-import-inferred } }
+  - await: { hidden: { id: history-import-select-visits } }
+  - await: { visible: { id: history-import-select-points } }

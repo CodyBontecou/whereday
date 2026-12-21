@@ -501,6 +501,9 @@
     <string name="history_import_google_existing">要保留的日志匹配项：%1$d。已合并的文件重复记录：%2$d。Google 导入会比较位置和时间。</string>
     <string name="history_import_google_raw">Google Location History</string>
     <string name="history_import_google_semantic">Google Semantic Timeline</string>
+    <plurals name="history_import_inferred">
+        <item quantity="other">根据在约 120 米范围内停留 15 分钟以上的原始位置点，推断出 %d 次访问。关闭访问即可仅导入位置点。</item>
+    </plurals>
     <string name="history_import_issue">%1$s：%2$s</string>
     <string name="history_import_keep">保留现有记录</string>
     <plurals name="history_import_kept_count">

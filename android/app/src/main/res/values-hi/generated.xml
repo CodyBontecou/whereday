@@ -512,6 +512,10 @@
     <string name="history_import_google_existing">रखे जाने वाले जर्नल मेल: %1$d। मिलाए गए दोहराए फ़ाइल रिकॉर्ड: %2$d। Google आयात स्थानों और समय की तुलना करते हैं।</string>
     <string name="history_import_google_raw">Google Location History</string>
     <string name="history_import_google_semantic">Google Semantic Timeline</string>
+    <plurals name="history_import_inferred">
+        <item quantity="one">कच्चे स्थान बिंदुओं से %d विज़िट का अनुमान लगाया गया, जो 15+ मिनट तक लगभग 120 मी के भीतर रहे। केवल बिंदु आयात करने के लिए विज़िट बंद करें।</item>
+        <item quantity="other">कच्चे स्थान बिंदुओं से %d विज़िट का अनुमान लगाया गया, जो 15+ मिनट तक लगभग 120 मी के भीतर रहे। केवल बिंदु आयात करने के लिए विज़िट बंद करें।</item>
+    </plurals>
     <string name="history_import_issue">%1$s: %2$s</string>
     <string name="history_import_keep">मौजूदा रिकॉर्ड रखें</string>
     <plurals name="history_import_kept_count">
