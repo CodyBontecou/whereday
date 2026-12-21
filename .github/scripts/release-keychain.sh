@@ -18,6 +18,7 @@
 # mini 2026-12-21). They change only for the length of the job and are put back by `cleanup`; no
 # other job on the mini writes to the default keychain.
 set -euo pipefail
+trap 'echo "::error::release-keychain.sh failed at line $LINENO"' ERR
 cmd=${1:?usage: release-keychain.sh setup|cleanup}
 : "${RUNNER_TEMP:?RUNNER_TEMP is not set}"
 D=user
@@ -28,9 +29,10 @@ PROFILE_DIRS=("$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles" "$H
 list_profiles() {
   local dir
   for dir in "${PROFILE_DIRS[@]}"; do
-    [ -d "$dir" ] && find "$dir" -maxdepth 1 -type f \( -name '*.mobileprovision' -o -name '*.provisionprofile' \)
+    if [ -d "$dir" ]; then
+      find "$dir" -maxdepth 1 -type f \( -name '*.mobileprovision' -o -name '*.provisionprofile' \)
+    fi
   done | sort
-  return 0
 }
 
 keychains_in() {  # keychain paths of the search list in domain $1, one per line
