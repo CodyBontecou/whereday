@@ -57,6 +57,8 @@ Recents is the list of what you looked up and where you asked for directions. It
 
 Apple’s page says nothing about whether Recents syncs between devices, so this guide makes no claim either way.
 
+Looking for Google Maps’ visited places instead? See [Google Maps visited places](https://whereday.com/blog/google-maps-visited-places/).
+
 ## See where you’ve been in Apple Maps (Visited Places)
 
 Visited Places records only from the point it is switched on, so turning it on now doesn’t fill in earlier dates. Per [Apple’s iOS 26 guide](https://support.apple.com/guide/iphone/view-and-manage-visited-places-iph0c2597c4f/26/ios/26):
@@ -156,6 +158,10 @@ Record visits and routes on your iPhone, review them by day, and export a GPX fi
 Reviewed against the linked Apple iOS 26 guides; menus may vary by version and region.
 
 ## Read next
+
+- [Meant Google Maps instead?](https://whereday.com/blog/google-maps-visited-places/)
+
+See visited places in Google Maps Timeline.
 
 - [Which apps record places automatically?](https://whereday.com/compare/location-history-apps-iphone/)
 

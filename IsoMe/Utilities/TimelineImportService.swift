@@ -41,6 +41,8 @@ struct ImportPayload: Sendable {
     var points: [ImportedLocationPoint] = []
     var invalidRecordCount = 0
     var unsupportedRecordCount = 0
+    /// Visits inferred from raw points; already included in `visits`.
+    var inferredVisitCount = 0
 
     var dateRange: ClosedRange<Date>? {
         var first: Date?, last: Date?
@@ -230,6 +232,12 @@ actor TimelineImportService {
         }
         payload.invalidRecordCount += payload.points.count - points.count
         payload.points = points.sorted { $0.timestamp < $1.timestamp }
+        if payload.format == .googleRaw, payload.visits.isEmpty {
+            // Raw-only imports get conservative dwell visits; files with real visits are never inferred over.
+            let inferred = VisitInferenceService.infer(from: payload.points)
+            payload.visits = inferred
+            payload.inferredVisitCount = inferred.count
+        }
         guard !payload.visits.isEmpty || !payload.points.isEmpty else { throw TimelineImportError.noRecords }
         return payload
     }
