@@ -561,6 +561,7 @@ enum WheredayBackupService {
             for record in plan.countryStays { try insert(record.makeModel()) }
             try Task.checkCancellation()
             try context.save()
+            AtlasWidgetPublisher.requestRefresh()
             ImportProgress.post(completed: completed, total: plan.recordCount)
         } catch {
             context.rollback()

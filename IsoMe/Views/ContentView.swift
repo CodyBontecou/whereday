@@ -151,6 +151,7 @@ struct ContentView: View {
                 #if DEBUG
                 if ScreenshotFeatureDemoSeeder.isEnabled {
                     ScreenshotFeatureDemoSeeder.seed(in: modelContext)
+                    AtlasWidgetPublisher.requestRefresh()
                     hasCompletedOnboarding = true
                     viewModel?.loadData()
                     return

@@ -34,7 +34,7 @@ final class CountryDayTests: XCTestCase {
             days("ES", ["2026-10-12", "2026-10-10"]),
             days("FR", ["2025-06-01"])
         ]
-        let snapshot = LiveActivityManager.atlasWidgetSnapshot(allTime: allTime, homeCountryCode: nil, now: now, timeZone: utc)
+        let snapshot = LiveActivityManager.atlasWidgetSnapshot(summaries: allTime, homeCountryCode: nil, now: now, timeZone: utc)
         XCTAssertEqual(snapshot.year, 2026)
         XCTAssertEqual(snapshot.countryCount, 2)
         XCTAssertEqual(snapshot.recordedDayCount, 5)
@@ -48,6 +48,29 @@ final class CountryDayTests: XCTestCase {
         XCTAssertNil(squares[squares.count - 5])
         let data = try JSONEncoder().encode(snapshot)
         XCTAssertEqual(try JSONDecoder().decode(AtlasWidgetSnapshot.self, from: data), snapshot)
+    }
+
+    func testAtlasWidgetSnapshotEmptyStateAndWindowEdges() {
+        let utc = TimeZone(secondsFromGMT: 0)!
+        let empty = LiveActivityManager.atlasWidgetSnapshot(summaries: [], homeCountryCode: nil, now: now, timeZone: utc)
+        XCTAssertEqual(empty.countryCount, 0)
+        XCTAssertEqual(empty.recordedDayCount, 0)
+        XCTAssertTrue(empty.days.isEmpty)
+        XCTAssertEqual(empty.squares(now: now, timeZone: utc), Array(repeating: nil, count: 30))
+
+        // Today and the 30th day back (2026-09-13) are inside the window; 2026-09-12 is not.
+        func summary(_ code: String, _ ids: [String]) -> CountryDaySummary {
+            CountryDaySummary(countryCode: code, days: ids.map { CountryPresence(countryCode: code, day: $0, recorded: true, manual: false) })
+        }
+        let edges = LiveActivityManager.atlasWidgetSnapshot(
+            summaries: [summary("PT", ["2026-10-12", "2026-09-13", "2026-09-12"]), summary("ES", ["2026-09-13"]), summary("DE", ["2025-12-31"])],
+            homeCountryCode: nil, now: now, timeZone: utc)
+        XCTAssertEqual(edges.days.map(\.day), ["2026-09-13", "2026-10-12"])
+        XCTAssertEqual(edges.countryCount, 2, "a country seen only last year is not counted for this year")
+        XCTAssertEqual(edges.recordedDayCount, 3)
+        let squares = edges.squares(now: now, timeZone: utc)
+        XCTAssertNotNil(squares.first!)
+        XCTAssertNotNil(squares.last!)
     }
 
     func testWidgetLinkOpensAtlasTab() {

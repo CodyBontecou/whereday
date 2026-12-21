@@ -61,6 +61,10 @@ struct IsoMeApp: App {
                     handleDeepLink(url)
                 }
                 .task {
+                    // Country days change without a location update; keep the Atlas widget current.
+                    await AtlasWidgetPublisher.shared.startObserving()
+                }
+                .task {
                     // Anonymous setup counts: region rule, then whatever the last session left queued.
                     await AppMilestoneRecorder.shared.start()
                 }
