@@ -341,7 +341,7 @@ extension LiveActivityManager {
     }
 
     /// Saves the Atlas snapshot and reloads the widget when it changed.
-    static func publishAtlasWidgetSnapshot(_ snapshot: AtlasWidgetSnapshot) {
+    nonisolated static func publishAtlasWidgetSnapshot(_ snapshot: AtlasWidgetSnapshot) {
         guard snapshot != AtlasWidgetSnapshot.load() else { return }
         snapshot.save()
         WidgetCenter.shared.reloadTimelines(ofKind: AtlasWidgetSnapshot.widgetKind)
