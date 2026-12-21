@@ -13,6 +13,7 @@
         <activity android:name=".DemoJournalActivity" android:exported="true" />
         <activity android:name=".DemoGoogleRawDwellActivity" android:exported="true" />
         <activity android:name=".DemoGoogleRawSparseActivity" android:exported="true" />
+        <activity android:name=".DemoGoogleRawLargeActivity" android:exported="true" />
         <activity android:name=".DemoGoogleSemanticActivity" android:exported="true" />
         <activity android:name=".SwitchLifetimeDemoActivity" android:exported="true" />
         <activity android:name=".SwitchLifetimeEndingDemoActivity" android:exported="true" />

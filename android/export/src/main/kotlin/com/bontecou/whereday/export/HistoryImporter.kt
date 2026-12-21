@@ -59,7 +59,7 @@ object HistoryImporter {
         val source=open().use {GoogleTimelineReader.source(it,checkpoint)};onSource(source)
         if(source==HistoryImportSource.whereday) return open().use {scanRecords(it,format,locale,zone,checkpoint,onVisit,onPoint,onIdentity)}
         // Raw-only files get conservative dwell visits; files with real visits are never inferred over.
-        val raw=if(source==HistoryImportSource.googleRaw) mutableListOf<TrackPoint>() else null
+        val raw=if(source==HistoryImportSource.googleRaw) VisitInference.Fixes() else null
         val output=ImportScanCollector({onIdentity(false);onVisit(it)},{onIdentity(false);raw?.add(it);onPoint(it)})
         open().use {GoogleTimelineReader.scan(it,source,output,checkpoint,scratch)}
         checkpoint()

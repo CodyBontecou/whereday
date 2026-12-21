@@ -18,7 +18,7 @@ internal object VisitInference {
     private const val minimumPoints=3
     private const val maximumSpeed=40.0
 
-    private class Sample(val latitude:Double,val longitude:Double,val weight:Double,val time:Instant,val seconds:Double)
+    internal class Sample(val latitude:Double,val longitude:Double,val weight:Double,val time:Instant,val seconds:Double)
     private class Cluster {
         val samples=ArrayList<Sample>()
         private var sumWeight=0.0;private var sumLatitude=0.0;private var sumLongitude=0.0
@@ -28,11 +28,28 @@ internal object VisitInference {
         fun absorb(other:Cluster) {other.samples.forEach(::add)}
     }
 
-    fun infer(points:List<TrackPoint>):List<Visit> {
-        val sorted=points.filter {!it.outlier && (it.accuracy<0 || it.accuracy<=maximumAccuracy)}.sortedBy {it.time}.map {
-            // Unknown accuracy counts as mediocre, so measured fixes dominate the centroid.
-            Sample(it.coordinate.latitude,it.coordinate.longitude,1/max(if(it.accuracy<0) maximumAccuracy else it.accuracy,5.0),it.time,it.time.epochSecond+it.time.nano/1e9)
+    /** Compact primitive copy of the raw fixes (the reader caps a file at 250,000 records), so inference never retains TrackPoints. */
+    class Fixes {
+        private var size=0
+        private var latitude=DoubleArray(1024);private var longitude=DoubleArray(1024);private var accuracy=DoubleArray(1024)
+        private var epoch=LongArray(1024);private var nano=IntArray(1024)
+        fun add(point:TrackPoint) {
+            if(point.outlier || !(point.accuracy<0 || point.accuracy<=maximumAccuracy)) return
+            if(size==latitude.size) {val n=size*2;latitude=latitude.copyOf(n);longitude=longitude.copyOf(n);accuracy=accuracy.copyOf(n);epoch=epoch.copyOf(n);nano=nano.copyOf(n)}
+            latitude[size]=point.coordinate.latitude;longitude[size]=point.coordinate.longitude;accuracy[size]=point.accuracy
+            epoch[size]=point.time.epochSecond;nano[size]=point.time.nano;size++
         }
+        internal fun samples():List<Sample> {
+            val order=(0 until size).sortedWith {x,y->if(epoch[x]!=epoch[y]) epoch[x].compareTo(epoch[y]) else nano[x].compareTo(nano[y])}
+            return order.map {
+                // Unknown accuracy counts as mediocre, so measured fixes dominate the centroid.
+                Sample(latitude[it],longitude[it],1/max(if(accuracy[it]<0) maximumAccuracy else accuracy[it],5.0),Instant.ofEpochSecond(epoch[it],nano[it].toLong()),epoch[it]+nano[it]/1e9)
+            }
+        }
+    }
+
+    fun infer(fixes:Fixes):List<Visit> {
+        val sorted=fixes.samples()
         val samples=removeSpikes(sorted)
         val clusters=ArrayList<Cluster>();var current=Cluster()
         for(sample in samples) {

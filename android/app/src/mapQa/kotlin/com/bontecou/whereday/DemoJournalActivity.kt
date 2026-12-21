@@ -16,7 +16,7 @@ import kotlin.math.sin
 
 /** QA-only (mapQa) demo journal, like iOS's ScreenshotFeatureDemoSeeder: replaces this disposable package's history with a
  *  synthetic San Francisco week, then opens the app. `adb shell am start -n com.bontecou.whereday.mapqa/com.bontecou.whereday.DemoJournalActivity`
- *  Extras: `google_import` (raw-dwell|raw-sparse|semantic, opens the Google import review on a synthetic file without the system picker; use with `clear`), `online` (boolean, street tiles, default true), `suggestions` (boolean), `clear` (boolean, only clear). */
+ *  Extras: `google_import` (raw-dwell|raw-sparse|raw-large|semantic, opens the Google import review on a synthetic file without the system picker; use with `clear`), `online` (boolean, street tiles, default true), `suggestions` (boolean), `clear` (boolean, only clear). */
 open class DemoJournalActivity:androidx.activity.ComponentActivity() {
     /** Subclasses fix the Google import variant (argent e2e tests cannot pass extras). */
     protected open val googleImport:String? get()=intent.getStringExtra("google_import")
@@ -39,6 +39,21 @@ open class DemoJournalActivity:androidx.activity.ComponentActivity() {
     private fun startGoogleImport(graph:AppGraph,kind:String) {
         val start=1577836800000L // 2020-01-01T00:00:00Z
         fun raw(points:List<Triple<Long,Double,Double>>)="{\"locations\":["+points.joinToString(",") {(t,lat,lon)->"{\"latitudeE7\":${Math.round(lat*1e7)},\"longitudeE7\":${Math.round(lon*1e7)},\"timestampMs\":\"${start+t}\",\"accuracy\":10}"}+"]}"
+        if(kind=="raw-large") {
+            // 240,000 fixes (just under the 250,000-record cap), a minute apart, in one-hour blocks at places 1 km apart.
+            val file=java.io.File(cacheDir,"google-$kind.json")
+            file.bufferedWriter().use {out->
+                out.write("{\"locations\":[")
+                for(i in 0 until 240_000) {
+                    if(i>0) out.write(",")
+                    val lat=Math.round((37.7+(i/60%50)*0.01)*1e7);val lon=Math.round((-122.4+(i/60/50%10)*0.01)*1e7)
+                    out.write("{\"latitudeE7\":$lat,\"longitudeE7\":$lon,\"timestampMs\":\"${start+i*60_000L}\",\"accuracy\":10}")
+                }
+                out.write("]}")
+            }
+            graph.historyImports.select(com.bontecou.whereday.platform.AndroidHistoryImportInput(this,android.net.Uri.fromFile(file)),locale=java.util.Locale.US,zone=ZoneId.of("UTC"))
+            return
+        }
         val text=when(kind) {
             // 30 minutes at one spot, a fix every 5 minutes.
             "raw-dwell"->raw((0..6).map {Triple(it*300_000L,37.7749,-122.4194)})
@@ -121,3 +136,5 @@ class DemoGoogleRawDwellActivity:DemoJournalActivity() {override val googleImpor
 class DemoGoogleRawSparseActivity:DemoJournalActivity() {override val googleImport:String get()="raw-sparse"}
 /** QA-only: empty journal, then the Google import review on a synthetic semantic file with a real visit. */
 class DemoGoogleSemanticActivity:DemoJournalActivity() {override val googleImport:String get()="semantic"}
+/** QA-only: empty journal, then the Google import review on a synthetic raw file of 240,000 fixes. */
+class DemoGoogleRawLargeActivity:DemoJournalActivity() {override val googleImport:String get()="raw-large"}

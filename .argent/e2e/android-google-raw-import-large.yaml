@@ -1,0 +1,22 @@
+# android-google-import: a large raw-only Google Records.json (240,000 fixes, just under the 250,000-record cap)
+# reaches the import review with inferred visits, without crashing or running out of memory.
+# Prerequisites: the disposable QA package com.bontecou.whereday.mapqa (never com.bontecou.whereday) installed from the
+# mapQa build on an English Android emulator. DemoGoogleRawLargeActivity (mapQa-only) clears this package's journal,
+# skips onboarding and writes the synthetic file (about 26 MB) to the app cache, so no system picker is involved.
+# Files over the cap are rejected by design, so "millions of points" cannot be imported at all.
+# Side effects (QA package only): empties its journal, leaves a cache file and the import review open (nothing imported).
+version: 1
+requires:
+  platform: android
+steps:
+  - echo: Start the QA activity; it writes the large file and reads it for review.
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+      activity: com.bontecou.whereday.DemoGoogleRawLargeActivity
+  - await: { visible: { id: navigation-archive }, timeout: 60000 }
+  - tap: { id: navigation-archive }
+  - echo: The review appears (no crash) and states the inferred visits.
+  - await: { visible: { id: history-import-summary }, timeout: 240000 }
+  - await: { visible: { id: history-import-inferred } }
+  - await: { visible: { id: history-import-select-visits } }
