@@ -7,6 +7,13 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		E1A1E000000000000000000E /* MileageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1A1E000000000000000000D /* MileageTests.swift */; };
+		E1A1E000000000000000000C /* MileageReportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1A1E000000000000000000B /* MileageReportService.swift */; };
+		E1A1E000000000000000000A /* MileageReportOptions.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1A1E0000000000000000009 /* MileageReportOptions.swift */; };
+		E1A1E0000000000000000008 /* MileageRateProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1A1E0000000000000000007 /* MileageRateProvider.swift */; };
+		E1A1E0000000000000000006 /* MileageDistanceCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1A1E0000000000000000005 /* MileageDistanceCalculator.swift */; };
+		E1A1E0000000000000000004 /* Vehicle.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1A1E0000000000000000003 /* Vehicle.swift */; };
+		E1A1E0000000000000000002 /* Trip.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1A1E0000000000000000001 /* Trip.swift */; };
 		B7E10A0100000000000000C4 /* AutoStartPolicyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7E10A0100000000000000C3 /* AutoStartPolicyTests.swift */; };
 		B7E10A0100000000000000C2 /* AutoStartPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7E10A0100000000000000C1 /* AutoStartPolicy.swift */; };
 		C4A9E1000000000000000002 /* Changelog.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4A9E1000000000000000001 /* Changelog.swift */; };
@@ -325,6 +332,13 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		E1A1E000000000000000000D /* MileageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MileageTests.swift; sourceTree = "<group>"; };
+		E1A1E000000000000000000B /* MileageReportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MileageReportService.swift; sourceTree = "<group>"; };
+		E1A1E0000000000000000009 /* MileageReportOptions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MileageReportOptions.swift; sourceTree = "<group>"; };
+		E1A1E0000000000000000007 /* MileageRateProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MileageRateProvider.swift; sourceTree = "<group>"; };
+		E1A1E0000000000000000005 /* MileageDistanceCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MileageDistanceCalculator.swift; sourceTree = "<group>"; };
+		E1A1E0000000000000000003 /* Vehicle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Vehicle.swift; sourceTree = "<group>"; };
+		E1A1E0000000000000000001 /* Trip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Trip.swift; sourceTree = "<group>"; };
 		B7E10A0100000000000000C3 /* AutoStartPolicyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutoStartPolicyTests.swift; sourceTree = "<group>"; };
 		B7E10A0100000000000000C1 /* AutoStartPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutoStartPolicy.swift; sourceTree = "<group>"; };
 		C4A9E1000000000000000001 /* Changelog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Changelog.swift; sourceTree = "<group>"; };
@@ -699,6 +713,8 @@
 				C0DE0301212F000000000301 /* CountryStay.swift */,
 				A1000003212F000000000003 /* Visit.swift */,
 				A1000004212F000000000004 /* LocationPoint.swift */,
+				E1A1E0000000000000000003 /* Vehicle.swift */,
+				E1A1E0000000000000000001 /* Trip.swift */,
 				0D1D00000000000000000001 /* DayDistance.swift */,
 				C0DE0001212F000000000001 /* RecordingSession.swift */,
 				C0DE0101212F000000000101 /* PhotoMoment.swift */,
@@ -716,6 +732,8 @@
 				AF000001212F000000000001 /* DailyDistanceTracker.swift */,
 				A1000005212F000000000005 /* LocationManager.swift */,
 				B7E10A0100000000000000A1 /* RouteSampling.swift */,
+				E1A1E0000000000000000007 /* MileageRateProvider.swift */,
+				E1A1E0000000000000000005 /* MileageDistanceCalculator.swift */,
 				B7E10A0100000000000000C1 /* AutoStartPolicy.swift */,
 				A1000006212F000000000006 /* GeocodingService.swift */,
 				D2A10001212F000000000001 /* PlaceSearchService.swift */,
@@ -817,6 +835,8 @@
 				85C2471135BE43B5B4736D41 /* SavedPlaceImportService.swift */,
 				1C057B2D2A02472C821730A8 /* SavedPlaceManagement.swift */,
 				A1000007212F000000000007 /* ExportService.swift */,
+				E1A1E000000000000000000B /* MileageReportService.swift */,
+				E1A1E0000000000000000009 /* MileageReportOptions.swift */,
 				E9A100000000000000000001 /* IsoMeExportKitAdapter.swift */,
 				A1000020212F000000000020 /* ImportService.swift */,
 				393B7133DA6C49FA9333C111 /* WheredayBackupService.swift */,
@@ -919,6 +939,7 @@
 				76A0A8C8D0C96D0243E02089 /* LocationManagerTrackingTests.swift */,
 				A7D1C0DE0000000000000005 /* LaunchRecoveryTests.swift */,
 				B7E10A0100000000000000A3 /* RouteSamplerTests.swift */,
+				E1A1E000000000000000000D /* MileageTests.swift */,
 				B7E10A0100000000000000C3 /* AutoStartPolicyTests.swift */,
 				E6120001212F000000000012 /* ExportServiceRoundTripTests.swift */,
 				F1FE2A7AF0F63FFD8AE276F3 /* SharedLocationDataTests.swift */,
@@ -1246,16 +1267,22 @@
 				BEE50001212F000100000001 /* ReleaseNotes.swift in Sources */,
 				A1000003212F000100000003 /* Visit.swift in Sources */,
 				A1000004212F000100000004 /* LocationPoint.swift in Sources */,
+				E1A1E0000000000000000004 /* Vehicle.swift in Sources */,
+				E1A1E0000000000000000002 /* Trip.swift in Sources */,
 				0D1D00000000000000000101 /* DayDistance.swift in Sources */,
 				C0DE0001212F000100000001 /* RecordingSession.swift in Sources */,
 				C0DE0101212F000100000101 /* PhotoMoment.swift in Sources */,
 				A1000005212F000100000005 /* LocationManager.swift in Sources */,
 				B7E10A0100000000000000A2 /* RouteSampling.swift in Sources */,
+				E1A1E0000000000000000008 /* MileageRateProvider.swift in Sources */,
+				E1A1E0000000000000000006 /* MileageDistanceCalculator.swift in Sources */,
 				B7E10A0100000000000000C2 /* AutoStartPolicy.swift in Sources */,
 				A1000006212F000100000006 /* GeocodingService.swift in Sources */,
 				D2A10001212F000100000001 /* PlaceSearchService.swift in Sources */,
 				C0DE0102212F000100000102 /* PhotoLibraryManager.swift in Sources */,
 				A1000007212F000100000007 /* ExportService.swift in Sources */,
+				E1A1E000000000000000000C /* MileageReportService.swift in Sources */,
+				E1A1E000000000000000000A /* MileageReportOptions.swift in Sources */,
 				E9A100000000000000000002 /* IsoMeExportKitAdapter.swift in Sources */,
 				A1000030212F000100000030 /* ExportOptions.swift in Sources */,
 				A1000031212F000100000031 /* ExportView.swift in Sources */,
@@ -1422,6 +1449,7 @@
 				CB0AF0C284FF821E6D718E7E /* LocationManagerTrackingTests.swift in Sources */,
 				A7D1C0DE0000000000000006 /* LaunchRecoveryTests.swift in Sources */,
 				B7E10A0100000000000000A4 /* RouteSamplerTests.swift in Sources */,
+				E1A1E000000000000000000E /* MileageTests.swift in Sources */,
 				B7E10A0100000000000000C4 /* AutoStartPolicyTests.swift in Sources */,
 				E6120001212F000100000012 /* ExportServiceRoundTripTests.swift in Sources */,
 				F3601C83F23A13A26444AD47 /* SharedLocationDataTests.swift in Sources */,

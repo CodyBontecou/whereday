@@ -12,6 +12,8 @@ final class LocationPoint {
     var speed: Double?
     var horizontalAccuracy: Double
     var isOutlier: Bool = false
+    /// The mileage `Trip` this point was recorded for. nil for ordinary location history.
+    var tripID: UUID? = nil
 
     var countryCode: String?
     var countryTimeZoneIdentifier: String?
