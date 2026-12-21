@@ -1,6 +1,6 @@
 {
   "locale": "pl",
-  "defaultSourceSha256": "f404dcf3c4d788a4dfe5e9de732ac97ad9ccaf8b2f6e266263d3e272ddb12513",
+  "defaultSourceSha256": "7a1ee76d61c72ff39db35d5fbc4eb6a979f26b4dc69d39ea1501221a8abe0822",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -2370,6 +2370,29 @@
       "few": "Z surowych punktów lokalizacji, które przez 15+ minut pozostawały w promieniu ok. 120 m, wywnioskowano wizyty: %d. Wyłącz wizyty, aby zaimportować tylko punkty.",
       "many": "Z surowych punktów lokalizacji, które przez 15+ minut pozostawały w promieniu ok. 120 m, wywnioskowano wizyty: %d. Wyłącz wizyty, aby zaimportować tylko punkty.",
       "other": "Z surowych punktów lokalizacji, które przez 15+ minut pozostawały w promieniu ok. 120 m, wywnioskowano wizyty: %d. Wyłącz wizyty, aby zaimportować tylko punkty."
+    },
+    "photo_suggestions_entry_title": "Sugestie ze zdjęć",
+    "photo_suggestions_entry_body": "Dodaj wizyty znalezione w zdjęciach z lokalizacją",
+    "photo_suggestions_title": "Sugestie ze zdjęć",
+    "photo_suggestions_done": "Gotowe",
+    "photo_suggestions_no_access": "Zezwól na dostęp do Zdjęć i ich lokalizacji, aby podpowiadać wizyty na podstawie zdjęć z lokalizacją.",
+    "photo_suggestions_allow": "Zezwól na dostęp do zdjęć",
+    "photo_suggestions_range": "Pokazano ostatnie tygodnie: %1$d",
+    "photo_suggestions_empty": "Brak sugestii z ostatnich tygodni: %1$d.",
+    "photo_suggestions_loading": "Przeglądanie zdjęć…",
+    "photo_suggestions_failed": "Nie można odczytać zdjęć. Spróbuj ponownie.",
+    "photo_suggestions_further_back": "Szukaj dalej wstecz",
+    "photo_suggestions_add": "Dodaj do osi czasu",
+    "photo_suggestions_dismiss": "Odrzuć",
+    "photo_suggestions_stop": "Przystanek ze zdjęć",
+    "photo_suggestions_overlap": "Ten przystanek nakłada się na wizytę, która jest już na osi czasu.",
+    "photo_suggestions_add_failed": "Nie można dodać przystanku. Spróbuj ponownie.",
+    "photo_suggestions_detail": "%1$s – %2$s · %3$s",
+    "photo_suggestions_photos": {
+      "one": "%d zdjęcie",
+      "few": "%d zdjęcia",
+      "many": "%d zdjęć",
+      "other": "%d zdjęcia"
     }
   }
 }
