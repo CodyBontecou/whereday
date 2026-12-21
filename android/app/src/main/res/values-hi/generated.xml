@@ -1269,6 +1269,27 @@
     <string name="photo_source_route">मार्ग से अनुमान लगाया गया</string>
     <string name="photo_source_visit">दौरे से अनुमान लगाया गया</string>
     <string name="photo_stop_sync">फ़ोटो सिंक रोकें</string>
+    <string name="photo_suggestions_add">टाइमलाइन में जोड़ें</string>
+    <string name="photo_suggestions_add_failed">यह पड़ाव जोड़ा नहीं जा सका। फिर कोशिश करें।</string>
+    <string name="photo_suggestions_allow">फ़ोटो एक्सेस दें</string>
+    <string name="photo_suggestions_detail">%1$s – %2$s · %3$s</string>
+    <string name="photo_suggestions_dismiss">हटाएँ</string>
+    <string name="photo_suggestions_done">हो गया</string>
+    <string name="photo_suggestions_empty">पिछले %1$d सप्ताह में कोई सुझाव नहीं है।</string>
+    <string name="photo_suggestions_entry_body">लोकेशन वाली तस्वीरों में मिली विज़िट जोड़ें</string>
+    <string name="photo_suggestions_entry_title">तस्वीरों से सुझाव</string>
+    <string name="photo_suggestions_failed">आपकी तस्वीरें पढ़ी नहीं जा सकीं। फिर कोशिश करें।</string>
+    <string name="photo_suggestions_further_back">और पीछे देखें</string>
+    <string name="photo_suggestions_loading">आपकी तस्वीरें देखी जा रही हैं…</string>
+    <string name="photo_suggestions_no_access">लोकेशन वाली तस्वीरों से विज़िट सुझाने के लिए फ़ोटो और फ़ोटो की लोकेशन का एक्सेस दें।</string>
+    <string name="photo_suggestions_overlap">यह पड़ाव आपकी टाइमलाइन में पहले से मौजूद विज़िट से मेल खाता है।</string>
+    <plurals name="photo_suggestions_photos">
+        <item quantity="one">%d तस्वीर</item>
+        <item quantity="other">%d तस्वीरें</item>
+    </plurals>
+    <string name="photo_suggestions_range">पिछले %1$d सप्ताह दिखाए जा रहे हैं</string>
+    <string name="photo_suggestions_stop">फ़ोटो वाला पड़ाव</string>
+    <string name="photo_suggestions_title">तस्वीरों से सुझाव</string>
     <string name="photo_sync_accessible">पहुँच योग्य लाइब्रेरी सिंक करें</string>
     <string name="photo_sync_description">लाइब्रेरी सिंक उन फ़ोटो के खींचने का समय और उपलब्ध स्थान मेटाडेटा पढ़ता है जिनकी Android अनुमति देता है। मूल फ़ोटो अपनी लाइब्रेरी में रहती हैं। मैन्युअल जाँच के लिए पहुँच योग्य लाइब्रेरी सिंक करें चुनें, या स्वचालित फ़ोटो सिंक चालू करें।</string>
     <string name="photo_sync_processed">फ़ोटो जाँची जा रही हैं · %1$d</string>
