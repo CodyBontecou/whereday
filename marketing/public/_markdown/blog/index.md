@@ -89,6 +89,14 @@ Where to find Timeline on Android, iPhone and computer, why it is empty, and how
 
 Guide
 
+### [Google Maps visited places: see everywhere you’ve been](https://whereday.com/blog/google-maps-visited-places/)
+
+Places tab, one place’s visits, why the list is empty, and why a computer can’t show it.
+
+[Read the visited places guide](https://whereday.com/blog/google-maps-visited-places/)
+
+Guide
+
 ### [Android location history: where Google Timeline lives now](https://whereday.com/blog/android-location-history/)
 
 Open Timeline on Android, see why it is empty, export it and keep your own history.
@@ -338,6 +346,14 @@ Guide
 30 days visa-exempt per entry since 15 September 2026, one 30-day extension, why some sites still say 60, longer-stay visas and the 180-day tax test.
 
 [Read the guide](https://whereday.com/blog/how-long-can-us-citizen-stay-in-thailand/)
+
+Guide
+
+### [How long can a US citizen stay in Costa Rica?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-costa-rica/)
+
+No visa and up to 180 days per entry, but the officer’s stamp sets the number: onward ticket, extensions, re-entry and an invented count.
+
+[Read the guide](https://whereday.com/blog/how-long-can-us-citizen-stay-in-costa-rica/)
 
 Guide
 

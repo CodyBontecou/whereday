@@ -79,7 +79,7 @@ Whereday’s map. Illustrative screenshot with invented data, not real locations
 
 ### How do I see the timeline of Google Maps?
 
-Open Google Maps on your phone, tap your profile picture, then Your Timeline. See [the table above](https://whereday.com/blog/google-maps-timeline/#where).
+Open Google Maps on your phone, tap your profile picture, then Your Timeline. See [the table above](https://whereday.com/blog/google-maps-timeline/#where). To list the places you’ve been, see [Google Maps visited places](https://whereday.com/blog/google-maps-visited-places/).
 
 ### Is the Google Maps timeline still available?
 
@@ -110,6 +110,10 @@ Whereday records your visits and routes on your iPhone, exports them whenever yo
 Google details checked December 9, 2026 against Google Maps Help (answers 6258979 and 14169818), Google Account Help (answer 14200149) and Google’s Timeline announcement. Google can change labels and settings. Whereday details follow its [docs](https://whereday.com/docs/export-import/). The screenshot uses invented data.
 
 ## Read next
+
+- [See every place you’ve been](https://whereday.com/blog/google-maps-visited-places/)
+
+Places tab, one place’s visits, and why the list is empty.
 
 - [Timeline on iPhone](https://whereday.com/blog/google-maps-timeline-iphone/)
 

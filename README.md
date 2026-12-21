@@ -43,6 +43,13 @@ Automatic background detection of places you arrive at and depart from, powered 
 ### Continuous Tracking
 High-accuracy GPS tracking that records your exact path. Configurable distance filter (5m-200m) and auto-off timer (30 min to never). Tracked points include altitude, speed, and accuracy metadata.
 
+### Smart Start (opt-in, in development)
+Smart Start is off by default. Its policy and session-source types are in `IsoMe/Services/AutoStartPolicy.swift`; Settings, CoreMotion wiring and the background-launch coordinator are still to come. The copy shown to users:
+
+> iso.me can try to start tracking when iOS reports meaningful movement, but iOS may delay or suppress background triggers. Force-quitting the app prevents automatic relaunch until you open it again. Shortcuts automations are the most reliable way to start from CarPlay, workouts, Focus modes, Bluetooth, or NFC.
+
+Native CarPlay and HealthKit workout background execution are future research, not part of the MVP. Use the Start Tracking Shortcuts action from a CarPlay, Workout, Driving Focus, Bluetooth or NFC automation instead. See [docs/smart-start.md](docs/smart-start.md).
+
 ### Save Battery When Still
 Optional (off by default) under Listening → Fine-tune. After 5 minutes within 50 m the continuous GPS rests: with Always access it stops and a 100 m geofence plus visit and significant-change monitoring wake it; with While Using access it drops to coarse updates every 100 m. Leaving the area resumes the normal sampling settings. The stay is still recorded as a visit. It needs no new permissions. See [docs/battery-and-adaptive-tracking.md](docs/battery-and-adaptive-tracking.md).
 

@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		B7E10A0100000000000000C4 /* AutoStartPolicyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7E10A0100000000000000C3 /* AutoStartPolicyTests.swift */; };
+		B7E10A0100000000000000C2 /* AutoStartPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7E10A0100000000000000C1 /* AutoStartPolicy.swift */; };
 		C4A9E1000000000000000002 /* Changelog.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4A9E1000000000000000001 /* Changelog.swift */; };
 		C4A9E1000000000000000004 /* CHANGELOG.md in Resources */ = {isa = PBXBuildFile; fileRef = C4A9E1000000000000000003 /* CHANGELOG.md */; };
 		C4A9E1000000000000000006 /* ChangelogParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4A9E1000000000000000005 /* ChangelogParserTests.swift */; };
@@ -33,9 +35,11 @@
 		B05100000000000000000003 /* PaidTrackingMigration.swift in Sources */ = {isa = PBXBuildFile; fileRef = B05100000000000000000001 /* PaidTrackingMigration.swift */; };
 		FA110004212F000100000004 /* IsoMe.storekit in Resources */ = {isa = PBXBuildFile; fileRef = FA110003212F000000000003 /* IsoMe.storekit */; };
 		75CA00000000000000009902 /* WatchManualVisitTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75CA00000000000000009901 /* WatchManualVisitTests.swift */; };
+		F3DCEC8ADF4641F4AFEBB1BB /* VisitInferenceServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E371E5863464D0AB0D58072 /* VisitInferenceServiceTests.swift */; };
 		F2DCEC8ADF4641F4AFEBB1BA /* TimelineImportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E371E5863464D0AB0D58071 /* TimelineImportTests.swift */; };
 		2CC3A28B9A3146D59DF28C11 /* ImportPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BF3AA76C3AB454B8655127B /* ImportPreviewView.swift */; };
 		D4F646027F3544B28CA1C8ED /* TimelineImportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EF988D99D664DF8A3F3B0B4 /* TimelineImportService.swift */; };
+		B30F32016A3C45B08E910CC3 /* VisitInferenceService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26C93238ACDE4723BBB542B7 /* VisitInferenceService.swift */; };
 		A30F32016A3C45B08E910CC2 /* GoogleTimelineImportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16C93238ACDE4723BBB542B6 /* GoogleTimelineImportService.swift */; };
 		C0DE05010000000000000002 /* Fixtures in Resources */ = {isa = PBXBuildFile; fileRef = C0DE05010000000000000001 /* Fixtures */; };
 		A0660313000100000000A003 /* PhotoVisitClustererTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0660313000000000000A003 /* PhotoVisitClustererTests.swift */; };
@@ -321,6 +325,8 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		B7E10A0100000000000000C3 /* AutoStartPolicyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutoStartPolicyTests.swift; sourceTree = "<group>"; };
+		B7E10A0100000000000000C1 /* AutoStartPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutoStartPolicy.swift; sourceTree = "<group>"; };
 		C4A9E1000000000000000001 /* Changelog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Changelog.swift; sourceTree = "<group>"; };
 		C4A9E1000000000000000003 /* CHANGELOG.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = CHANGELOG.md; sourceTree = "<group>"; };
 		C4A9E1000000000000000005 /* ChangelogParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChangelogParserTests.swift; sourceTree = "<group>"; };
@@ -345,9 +351,11 @@
 		CA1E00870000000000000002 /* TEActionContrastTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TEActionContrastTests.swift; sourceTree = "<group>"; };
 		B05100000000000000000001 /* PaidTrackingMigration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaidTrackingMigration.swift; sourceTree = "<group>"; };
 		75CA00000000000000009901 /* WatchManualVisitTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchManualVisitTests.swift; sourceTree = "<group>"; };
+		9E371E5863464D0AB0D58072 /* VisitInferenceServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisitInferenceServiceTests.swift; sourceTree = "<group>"; };
 		8E371E5863464D0AB0D58071 /* TimelineImportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimelineImportTests.swift; sourceTree = "<group>"; };
 		2BF3AA76C3AB454B8655127B /* ImportPreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportPreviewView.swift; sourceTree = "<group>"; };
 		4EF988D99D664DF8A3F3B0B4 /* TimelineImportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimelineImportService.swift; sourceTree = "<group>"; };
+		26C93238ACDE4723BBB542B7 /* VisitInferenceService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisitInferenceService.swift; sourceTree = "<group>"; };
 		16C93238ACDE4723BBB542B6 /* GoogleTimelineImportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoogleTimelineImportService.swift; sourceTree = "<group>"; };
 		C0DE05010000000000000001 /* Fixtures */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Fixtures; sourceTree = "<group>"; };
 		A0660313000000000000A003 /* PhotoVisitClustererTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoVisitClustererTests.swift; sourceTree = "<group>"; };
@@ -708,6 +716,7 @@
 				AF000001212F000000000001 /* DailyDistanceTracker.swift */,
 				A1000005212F000000000005 /* LocationManager.swift */,
 				B7E10A0100000000000000A1 /* RouteSampling.swift */,
+				B7E10A0100000000000000C1 /* AutoStartPolicy.swift */,
 				A1000006212F000000000006 /* GeocodingService.swift */,
 				D2A10001212F000000000001 /* PlaceSearchService.swift */,
 				C0DE0102212F000000000102 /* PhotoLibraryManager.swift */,
@@ -813,6 +822,7 @@
 				393B7133DA6C49FA9333C111 /* WheredayBackupService.swift */,
 				4EF988D99D664DF8A3F3B0B4 /* TimelineImportService.swift */,
 				16C93238ACDE4723BBB542B6 /* GoogleTimelineImportService.swift */,
+				26C93238ACDE4723BBB542B7 /* VisitInferenceService.swift */,
 				5F000001212F000000000001 /* ExportFolderManager.swift */,
 				5F000006212F000000000001 /* ScheduledExportMergeStrategies.swift */,
 				E1000001212F000000000001 /* AppInfo.swift */,
@@ -909,6 +919,7 @@
 				76A0A8C8D0C96D0243E02089 /* LocationManagerTrackingTests.swift */,
 				A7D1C0DE0000000000000005 /* LaunchRecoveryTests.swift */,
 				B7E10A0100000000000000A3 /* RouteSamplerTests.swift */,
+				B7E10A0100000000000000C3 /* AutoStartPolicyTests.swift */,
 				E6120001212F000000000012 /* ExportServiceRoundTripTests.swift */,
 				F1FE2A7AF0F63FFD8AE276F3 /* SharedLocationDataTests.swift */,
 				8F7F078A773745EF8CE42F37 /* WebhookManagerTests.swift */,
@@ -926,6 +937,7 @@
 				D2A10003212F000000000003 /* RemotePastVisitTests.swift */,
 				5B11700000000000000000A1 /* SplitVisitTests.swift */,
 				8E371E5863464D0AB0D58071 /* TimelineImportTests.swift */,
+				9E371E5863464D0AB0D58072 /* VisitInferenceServiceTests.swift */,
 				644670CB99144980BD7FC378 /* WheredayBackupTests.swift */,
 				A1B2C3D4E5F60718293A4B5D /* TravelModeTests.swift */,
 				F8AA00000000000000000002 /* MonthRecapTests.swift */,
@@ -1239,6 +1251,7 @@
 				C0DE0101212F000100000101 /* PhotoMoment.swift in Sources */,
 				A1000005212F000100000005 /* LocationManager.swift in Sources */,
 				B7E10A0100000000000000A2 /* RouteSampling.swift in Sources */,
+				B7E10A0100000000000000C2 /* AutoStartPolicy.swift in Sources */,
 				A1000006212F000100000006 /* GeocodingService.swift in Sources */,
 				D2A10001212F000100000001 /* PlaceSearchService.swift in Sources */,
 				C0DE0102212F000100000102 /* PhotoLibraryManager.swift in Sources */,
@@ -1250,6 +1263,7 @@
 				D362A9E546FD488DA87D3E03 /* WheredayBackupService.swift in Sources */,
 				D4F646027F3544B28CA1C8ED /* TimelineImportService.swift in Sources */,
 				A30F32016A3C45B08E910CC2 /* GoogleTimelineImportService.swift in Sources */,
+				B30F32016A3C45B08E910CC3 /* VisitInferenceService.swift in Sources */,
 				A1000008212F000100000008 /* LocationViewModel.swift in Sources */,
 				A100000B212F00010000000B /* MapView.swift in Sources */,
 				AE33209E6CDFA1F75C5AE053 /* MapVisitSheet.swift in Sources */,
@@ -1408,6 +1422,7 @@
 				CB0AF0C284FF821E6D718E7E /* LocationManagerTrackingTests.swift in Sources */,
 				A7D1C0DE0000000000000006 /* LaunchRecoveryTests.swift in Sources */,
 				B7E10A0100000000000000A4 /* RouteSamplerTests.swift in Sources */,
+				B7E10A0100000000000000C4 /* AutoStartPolicyTests.swift in Sources */,
 				E6120001212F000100000012 /* ExportServiceRoundTripTests.swift in Sources */,
 				F3601C83F23A13A26444AD47 /* SharedLocationDataTests.swift in Sources */,
 				A1178698C9FA49F18135BC6B /* WebhookManagerTests.swift in Sources */,
@@ -1426,6 +1441,7 @@
 				D2A10003212F000100000003 /* RemotePastVisitTests.swift in Sources */,
 				5B11700000000000000000A2 /* SplitVisitTests.swift in Sources */,
 				F2DCEC8ADF4641F4AFEBB1BA /* TimelineImportTests.swift in Sources */,
+				F3DCEC8ADF4641F4AFEBB1BB /* VisitInferenceServiceTests.swift in Sources */,
 				FDFB1C9B057842D2AEAF9F09 /* WheredayBackupTests.swift in Sources */,
 				A1B2C3D4E5F60718293A4B5C /* TravelModeTests.swift in Sources */,
 				F8AA00000000000000000001 /* MonthRecapTests.swift in Sources */,
