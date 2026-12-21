@@ -556,6 +556,14 @@
     <string name="history_import_google_existing">تطابقات اليوميات التي سيُحتفظ بها: %1$d. سجلات الملف المكررة التي دُمجت: %2$d. تقارن عمليات استيراد Google المواقع والأوقات.</string>
     <string name="history_import_google_raw">Google Location History</string>
     <string name="history_import_google_semantic">Google Semantic Timeline</string>
+    <plurals name="history_import_inferred">
+        <item quantity="zero">تم استنتاج %d زيارة من نقاط موقع خام بقيت ضمن نحو 120 م لمدة 15+ دقيقة. أوقف الزيارات لاستيراد النقاط فقط.</item>
+        <item quantity="one">تم استنتاج %d زيارة من نقاط موقع خام بقيت ضمن نحو 120 م لمدة 15+ دقيقة. أوقف الزيارات لاستيراد النقاط فقط.</item>
+        <item quantity="two">تم استنتاج %d زيارة من نقاط موقع خام بقيت ضمن نحو 120 م لمدة 15+ دقيقة. أوقف الزيارات لاستيراد النقاط فقط.</item>
+        <item quantity="few">تم استنتاج %d زيارة من نقاط موقع خام بقيت ضمن نحو 120 م لمدة 15+ دقيقة. أوقف الزيارات لاستيراد النقاط فقط.</item>
+        <item quantity="many">تم استنتاج %d زيارة من نقاط موقع خام بقيت ضمن نحو 120 م لمدة 15+ دقيقة. أوقف الزيارات لاستيراد النقاط فقط.</item>
+        <item quantity="other">تم استنتاج %d زيارة من نقاط موقع خام بقيت ضمن نحو 120 م لمدة 15+ دقيقة. أوقف الزيارات لاستيراد النقاط فقط.</item>
+    </plurals>
     <string name="history_import_issue">%1$s: %2$s</string>
     <string name="history_import_keep">الاحتفاظ بالسجلات الموجودة</string>
     <plurals name="history_import_kept_count">

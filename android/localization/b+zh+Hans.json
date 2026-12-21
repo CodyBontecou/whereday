@@ -1,7 +1,7 @@
 {
   "locale": "b+zh+Hans",
   "catalogLocale": "zh-Hans",
-  "defaultSourceSha256": "aaf4454749bef892af00854af17102bacfa0cab4faa9adfc29064ba051ca0e0c",
+  "defaultSourceSha256": "f404dcf3c4d788a4dfe5e9de732ac97ad9ccaf8b2f6e266263d3e272ddb12513",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -2185,6 +2185,9 @@
     "milestones_settings_body": "统计完成了哪些设置步骤。不含位置、个人数据或标识符。",
     "milestones_settings_title": "共享匿名设置统计",
     "subscription_switch_lifetime": "切换到终身版",
-    "subscription_switch_lifetime_note": "一次性购买。之后请在 Google Play 中取消订阅，以免再次扣费。"
+    "subscription_switch_lifetime_note": "一次性购买。之后请在 Google Play 中取消订阅，以免再次扣费。",
+    "history_import_inferred": {
+      "other": "根据在约 120 米范围内停留 15 分钟以上的原始位置点，推断出 %d 次访问。关闭访问即可仅导入位置点。"
+    }
   }
 }
