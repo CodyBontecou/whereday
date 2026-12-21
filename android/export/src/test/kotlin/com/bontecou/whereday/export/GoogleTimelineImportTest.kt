@@ -20,6 +20,7 @@ class GoogleTimelineImportTest {
             assertEquals(label,expected["source"].asString,result.source.name)
             assertEquals(label,expected["invalid"].asInt,result.rejected)
             assertEquals(label,expected["unsupported"].asInt,result.unsupported)
+            if(expected.has("inferred")) assertEquals(label,expected["inferred"].asInt,result.inferredVisits)
             val visits=JsonArray();result.visits.forEach {v->visits.add(JsonObject().apply {
                 addProperty("latitude",v.coordinate.latitude);addProperty("longitude",v.coordinate.longitude)
                 addProperty("arrival",millis(v.arrivedAt));add("departure",v.departedAt?.let {JsonPrimitive(millis(it))} ?: JsonNull.INSTANCE)
@@ -30,6 +31,9 @@ class GoogleTimelineImportTest {
                 addProperty("latitude",p.coordinate.latitude);addProperty("longitude",p.coordinate.longitude);addProperty("time",millis(p.time));addProperty("accuracy",p.accuracy)
                 add("altitude",p.altitude?.let(::JsonPrimitive) ?: JsonNull.INSTANCE);add("speed",p.speed?.let(::JsonPrimitive) ?: JsonNull.INSTANCE)
             })}
+            // Inferred Swift visits leave source and placeSource unset; the commit defaults them to imported/import.
+            expected.getAsJsonArray("visits").forEach {v->v.asJsonObject.let {o->
+                if(o["source"].isJsonNull) o.addProperty("source","imported");if(o["placeSource"].isJsonNull) o.addProperty("placeSource","import")}}
             assertEquals(label,expected["visits"],visits);assertEquals(label,expected["points"],points)
         }
     }

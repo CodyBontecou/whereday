@@ -534,6 +534,12 @@
     <string name="history_import_google_existing">Совпадений в журнале, которые сохранятся: %1$d. Объединено повторов в файле: %2$d. При импорте из Google сравниваются места и время.</string>
     <string name="history_import_google_raw">Google Location History</string>
     <string name="history_import_google_semantic">Google Semantic Timeline</string>
+    <plurals name="history_import_inferred">
+        <item quantity="one">По необработанным точкам, которые оставались в радиусе около 120 м 15+ минут, определено посещений: %d. Отключите посещения, чтобы импортировать только точки.</item>
+        <item quantity="few">По необработанным точкам, которые оставались в радиусе около 120 м 15+ минут, определено посещений: %d. Отключите посещения, чтобы импортировать только точки.</item>
+        <item quantity="many">По необработанным точкам, которые оставались в радиусе около 120 м 15+ минут, определено посещений: %d. Отключите посещения, чтобы импортировать только точки.</item>
+        <item quantity="other">По необработанным точкам, которые оставались в радиусе около 120 м 15+ минут, определено посещений: %d. Отключите посещения, чтобы импортировать только точки.</item>
+    </plurals>
     <string name="history_import_issue">%1$s: %2$s</string>
     <string name="history_import_keep">Сохранить существующие записи</string>
     <plurals name="history_import_kept_count">
