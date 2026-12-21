@@ -1,160 +1,130 @@
 <section aria-labelledby="quick-answer">
-  <h2 id="quick-answer">Quick answer: see where you’ve been on iPhone</h2>
-  <p>On iOS 26, your saved visits are in Apple Maps, not in the Settings screen most guides point to:</p>
+  <h2 id="quick-answer">Quick answer: how do I check my location history on iPhone?</h2>
+  <p>Yes, if Visited Places or Significant Locations &amp; Routes was on, and only from the day it was switched on. On iOS 26, open <strong>Maps → Places → Visited Places</strong>, then filter by date, category or city and use <strong>All Visits</strong> to browse (<a href="https://support.apple.com/guide/iphone/view-and-manage-visited-places-iph0c2597c4f/26/ios/26">Apple’s iOS 26 guide</a>).</p>
+  <p><strong>Google Maps:</strong> profile picture → <strong>Your Timeline</strong>. <strong>Whereday:</strong> Map → choose a date range or <strong>Pick a day</strong>.</p>
+  <nav class="article-toc" aria-label="In this guide"><strong>In this guide</strong><ol><li><a href="#quick-answer">Quick answer</a></li><li><a href="#where-to-look">Every place to look</a></li><li><a href="#turn-on">Turn it on first</a></li><li><a href="#apple">Apple Maps Visited Places</a></li><li><a href="#significant">Significant Locations &amp; Routes</a></li><li><a href="#google">Google Maps Timeline</a></li><li><a href="#photos">Photos</a></li><li><a href="#find-my">Find My</a></li><li><a href="#by-date">One specific day</a></li><li><a href="#someone-else">Someone else’s or a child’s</a></li><li><a href="#missing">Why it’s empty</a></li><li><a href="#download">Download a copy</a></li><li><a href="#future">Start a history you keep</a></li><li><a href="#history-questions">Common questions</a></li></ol></nav>
+</section>
+
+<section aria-labelledby="where-to-look">
+  <h2 id="where-to-look">Every place your iPhone can keep location history</h2>
+  <div class="table-scroll" role="region" aria-label="Every place iPhone location history can live" tabindex="0"><table>
+    <caption>Your own history: where to look and what each source shows</caption>
+    <thead><tr><th scope="col">Source</th><th scope="col">Where to open it</th><th scope="col">What it shows</th><th scope="col">Can you export it?</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Apple Maps Visited Places</th><td><a href="#apple">Maps → Places → Visited Places</a></td><td>Places you visited, searchable by place, category or city, filtered by date</td><td>No (not in Apple’s guide)</td></tr>
+      <tr><th scope="row">Significant Locations &amp; Routes</th><td><a href="#significant">Settings → Privacy &amp; Security → Location Services → System Services</a></td><td>A switch and Clear History; Apple describes it as tracking places visited, how often and when, and routes taken</td><td>No (not in Apple’s guide)</td></tr>
+      <tr><th scope="row">Google Maps Timeline</th><td><a href="#google">Google Maps → profile picture → Your Timeline</a></td><td>Places and routes by calendar day, if Timeline was on</td><td>Yes, <code>location-history.json</code></td></tr>
+      <tr><th scope="row">Photos (Places/map)</th><td><a href="#photos">Photos app</a></td><td>Where pictures with location data were taken</td><td>Not a location history; see the guide</td></tr>
+      <tr><th scope="row">Find My</th><td><a href="#find-my">Find My app</a></td><td><strong>No history.</strong> Current or last known location only</td><td>No</td></tr>
+      <tr><th scope="row">Whereday</th><td>Map → date range or Pick a day</td><td>Visits and, optionally, GPS routes recorded on your phone from install</td><td>Yes, Whereday JSON, GPX, CSV</td></tr>
+    </tbody>
+  </table></div>
+  <p>Sources: <a href="https://support.apple.com/guide/iphone/view-and-manage-visited-places-iph0c2597c4f/26/ios/26">Apple Visited Places</a>, <a href="https://www.apple.com/legal/privacy/data/en/location-services/">Apple Location Services &amp; Privacy</a>, <a href="https://support.google.com/maps/answer/6258979?co=GENIE.Platform%3DiOS&amp;hl=en">Google Timeline help</a> and Whereday’s documentation. Where Apple’s guide does not state something, such as arrival and departure times in Visited Places, this page does not claim it.</p>
+</section>
+
+<section aria-labelledby="turn-on">
+  <h2 id="turn-on">What do I turn on first?</h2>
+  <p>Per <a href="https://support.apple.com/guide/iphone/view-and-manage-visited-places-iph0c2597c4f/26/ios/26">Apple’s iOS 26 guide</a>:</p>
+  <ul>
+    <li><strong>Settings → Apps → Maps → Location</strong>: turn on <strong>Precise Location</strong> and <strong>Visited Places</strong>.</li>
+    <li><strong>Settings → Privacy &amp; Security → Location Services</strong>: on. Then <strong>System Services → Significant Locations &amp; Routes</strong>: on.</li>
+  </ul>
+  <p>Turning these on does not reveal earlier days; the list starts from then.</p>
+</section>
+
+<section aria-labelledby="apple">
+  <h2 id="apple">How do I use Apple Maps Visited Places?</h2>
   <ol>
     <li>Open <strong>Maps</strong> and tap the search bar to find <strong>Places</strong>.</li>
     <li>Choose <strong>Visited Places</strong>.</li>
     <li>Search, or filter by date, category or city.</li>
     <li>Use <strong>All Visits</strong> to browse every visit Apple Maps kept.</li>
   </ol>
-  <p>Visited Places only has data if it was switched on earlier; see <a href="#turn-on">what to turn on</a>. Apple notes that availability depends on region and version (<a href="https://support.apple.com/guide/iphone/view-and-manage-visited-places-iph0c2597c4f/26/ios/26">Apple’s iOS 26 guide</a>).</p>
-  <p><strong>Google Maps:</strong> profile picture → <strong>Your Timeline</strong>, then select a date. <strong>Whereday:</strong> open the <strong>Map</strong> and choose a date range, or tap <strong>Pick a day</strong> in the day sheet. These histories are separate, so start with the app that recorded the day.</p>
-  <p>This guide covers your own visits and routes. Installing a new recorder cannot reconstruct earlier movement.</p>
-  <nav class="article-toc" aria-label="In this guide"><strong>In this guide</strong><ol><li><a href="#quick-answer">Quick answer</a></li><li><a href="#turn-on">Turn it on first</a></li><li><a href="#significant">Why Settings → Significant Locations looks empty</a></li><li><a href="#which-history">What each source can show</a></li><li><a href="#apple">Apple Maps details</a></li><li><a href="#google">Google Maps Timeline</a></li><li><a href="#download">Download your history</a></li><li><a href="#preserve">Keep existing records</a></li><li><a href="#missing">Why a day can be empty</a></li><li><a href="#history-questions">Common questions</a></li><li><a href="#future">Record your next day</a></li></ol></nav>
-</section>
-
-<section aria-labelledby="turn-on">
-  <h2 id="turn-on">Turn it on first</h2>
-  <p>Visited Places records only from the point it is on. Per <a href="https://support.apple.com/guide/iphone/view-and-manage-visited-places-iph0c2597c4f/26/ios/26">Apple’s iOS 26 guide</a>, check:</p>
-  <ul>
-    <li><strong>Settings → Apps → Maps → Location</strong>: turn on <strong>Precise Location</strong> and <strong>Visited Places</strong>.</li>
-    <li><strong>Settings → Privacy &amp; Security → Location Services</strong>: turn it on. Then <strong>System Services → Significant Locations &amp; Routes</strong>: turn it on.</li>
-  </ul>
-  <p>Turning these on does not reveal earlier days. If you only just enabled them, the list starts today.</p>
+  <p>For older entries, review <strong>Keep Visits</strong> at the bottom of Visited Places: a retention choice can explain a missing date. To delete, choose <strong>Clear History</strong>, or <strong>More → Remove</strong> on one place; clearing can’t be undone. Availability depends on region and version. More in <a href="/blog/apple-maps-history/">Apple Maps history</a>.</p>
 </section>
 
 <section aria-labelledby="significant">
-  <h2 id="significant">Why Settings → Significant Locations looks empty</h2>
-  <p>Most answers say to open <strong>Settings → Privacy &amp; Security → Location Services → System Services → Significant Locations</strong>. Older iOS versions use that label (once called <a href="/blog/significant-locations-iphone/#frequent-locations">Frequent Locations</a>); newer ones say <strong>Significant Locations &amp; Routes</strong>. That screen is a switch and a <strong>Clear History</strong> button. It is not a list you scroll through by date.</p>
-  <p>Apple’s <a href="https://www.apple.com/legal/privacy/data/en/location-services/">Location Services &amp; Privacy</a> page describes it as tracking places you recently visited, how often and when, and the routes you took, and says it syncs with end-to-end encryption. The browsable list is in <strong>Maps → Places → Visited Places</strong>. The <a href="/blog/significant-locations-iphone/">full guide to Significant Locations and Visited Places</a> covers clearing it, turning it off and why neither feature exports.</p>
-  <p>Looking in Find My instead? <a href="/blog/find-my-location-history/">Find My keeps no location history</a>, only a current or last known location. Want photos on a map? See <a href="/blog/iphone-photos-map/">how to see your photos on a map on iPhone</a>.</p>
-</section>
-
-<section aria-labelledby="which-history">
-  <h2 id="which-history">What each source can show</h2>
-  <p>Looking for one specific day? See <a href="/blog/iphone-location-history-by-date/">how to see where you were on a specific date on iPhone</a>. “Not documented” means the linked source does not say; it does not mean the feature is missing.</p>
-  <div class="table-scroll" role="region" aria-label="What each iPhone location history source can show" tabindex="0"><table>
-    <caption>Your own history: what each source documents</caption>
-    <thead><tr><th scope="col">Source</th><th scope="col">Places</th><th scope="col">Dates</th><th scope="col">Times of day</th><th scope="col">Route lines</th><th scope="col">Export file</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Apple Maps Visited Places</th><td>Yes, searchable by place, category or city</td><td>Filter by date</td><td>Not documented</td><td>Not documented</td><td>Not documented</td></tr>
-      <tr><th scope="row">Significant Locations &amp; Routes</th><td>Described as tracking places recently visited</td><td>Described as tracking how often and when</td><td>Not documented</td><td>Described as tracking routes taken</td><td>Not documented</td></tr>
-      <tr><th scope="row">Google Maps Timeline</th><td>Yes</td><td>Calendar day select</td><td>Not documented in the linked help</td><td>Yes</td><td><code>location-history.json</code></td></tr>
-      <tr><th scope="row">Find My</th><td colspan="5">Current or last known location only; no history. See <a href="/blog/find-my-location-history/">Find My location history</a>.</td></tr>
-      <tr><th scope="row">Whereday</th><td>Yes, visits</td><td>Date range or Pick a day</td><td>Yes, check the outing’s times</td><td>Yes, Points and Path</td><td>Whereday JSON, GPX</td></tr>
-    </tbody>
-  </table></div>
-  <p>Sources: <a href="https://support.apple.com/guide/iphone/view-and-manage-visited-places-iph0c2597c4f/26/ios/26">Apple Visited Places</a>, <a href="https://www.apple.com/legal/privacy/data/en/location-services/">Apple Location Services &amp; Privacy</a>, <a href="https://support.google.com/maps/answer/6258979?co=GENIE.Platform%3DiOS&amp;hl=en">Google Timeline help</a> and Whereday’s own documentation. Directions you requested, places you searched for and a recorded visit are different kinds of information. A search for a restaurant does not establish when you arrived.</p>
-</section>
-
-<section aria-labelledby="apple">
-  <h2 id="apple">Apple Maps Visited Places in detail</h2>
-  <ol>
-    <li>Open Maps, then open <strong>Places</strong>.</li>
-    <li>Choose <strong>Visited Places</strong>.</li>
-    <li>Search for a place or filter by date, category, or city. Use <strong>All Visits</strong> to browse.</li>
-  </ol>
-  <p>For older entries, review <strong>Keep Visits</strong> at the bottom of Visited Places. A retention choice may explain a missing date; changing it does not establish that an older visit still exists. For filters and why the list can look empty, read the <a href="/blog/significant-locations-iphone/#visited-places">full guide</a>. Follow <a href="https://support.apple.com/guide/iphone/view-and-manage-visited-places-iph0c2597c4f/26/ios/26">Apple’s versioned instructions</a> when labels differ. For Recents and deleting Maps history, see <a href="/blog/apple-maps-history/">Apple Maps history</a>.</p>
+  <h2 id="significant">Where is Significant Locations &amp; Routes, and why isn’t it a dated list?</h2>
+  <p>Open <strong>Settings → Privacy &amp; Security → Location Services → System Services → Significant Locations &amp; Routes</strong> (it asks for Face ID or your passcode). Older iOS called it Frequent Locations. Apple’s <a href="https://www.apple.com/legal/privacy/data/en/location-services/">Location Services &amp; Privacy</a> page describes it as tracking places you recently visited, how often and when, and the routes you took, synced with end-to-end encryption.</p>
+  <p>On iOS 26 the screen is a switch and a <strong>Clear History</strong> button, not a list you scroll by date; the browsable list is Visited Places in Maps. See <a href="/blog/significant-locations-iphone/">Significant Locations and Visited Places</a> for the details.</p>
 </section>
 
 <section aria-labelledby="google">
-  <h2 id="google">Open Google Maps Timeline</h2>
+  <h2 id="google">How do I open Google Maps Timeline on iPhone?</h2>
   <ol>
     <li>Open Google Maps → profile picture or initial → <strong>Your Timeline</strong>.</li>
-    <li>Use the calendar to select the day. Confirm the account and device whose history you need.</li>
+    <li>Use the calendar to select the day, and confirm the account and device.</li>
   </ol>
-  <p>Google’s iPhone guide describes optional encrypted backup and a device selector under Timeline’s cloud icon. A backup can be imported into Google Maps on another device; inspect that device’s date range afterwards. Recent changes can take days to reach a backup.</p>
-  <p>Timeline empty or moving to a new phone? See the <a href="/blog/google-maps-timeline-iphone/">Google Maps Timeline on iPhone guide</a>.</p>
-  <p>For an independent file, use <strong>Settings → Location &amp; Privacy → Export Timeline data → Save to Files</strong>. Google names the export <code>location-history.json</code>. Follow <a href="https://support.google.com/maps/answer/6258979?co=GENIE.Platform%3DiOS&amp;hl=en">Google’s current iPhone instructions</a> if menus differ.</p>
-  <p>Keep the archive separately. Whereday 1.8 can preview supported Google Timeline JSON; use the <a href="/blog/import-google-timeline-iphone/">import walkthrough</a> to check formats, duplicates, and a synthetic example before saving.</p>
+  <p>For a file, use <strong>Settings → Location &amp; Privacy → Export Timeline data → Save to Files</strong>; Google names it <code>location-history.json</code> (<a href="https://support.google.com/maps/answer/6258979?co=GENIE.Platform%3DiOS&amp;hl=en">Google’s iPhone help</a>). See <a href="/blog/google-maps-timeline-iphone/">Google Maps Timeline on iPhone</a>, and <a href="/blog/import-google-timeline-iphone/">import it into Whereday</a>.</p>
 </section>
 
-<section aria-labelledby="download">
-  <h2 id="download">How to download your iPhone location history</h2>
-  <p>There is no single download that combines every recorder on your iPhone. First identify the app holding the dates you need, then choose a copy for your next task. A route for a map viewer and a file for restoring a journal can contain different records.</p>
-  <div class="table-scroll" role="region" aria-label="Location history download choices" tabindex="0"><table>
-    <caption>Choose the source and destination before saving</caption>
-    <thead><tr><th scope="col">History source</th><th scope="col">Copy to keep</th><th scope="col">Next check</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Google Maps Timeline</th><td>Export Timeline data to Files as <code>location-history.json</code>, using the steps above.</td><td><a href="/blog/google-timeline-json-formats/">Identify the JSON structure</a> and inspect supported records. Keep the original even if you convert a copy to GPX.</td></tr>
-      <tr><th scope="row">Whereday visits and points</th><td>Export Visits and Points separately as Whereday JSON for a journal copy.</td><td>Follow the <a href="/blog/back-up-iphone-location-history/#export">export checklist</a>, then compare both record types and the selected dates.</td></tr>
-      <tr><th scope="row">Whereday route for another viewer</th><td>Select Points and GPX in Export, then save through the share sheet.</td><td><a href="/blog/check-gpx-file/">Check the GPX points, times and segments</a>. GPX is not a Whereday journal restore file.</td></tr>
-      <tr><th scope="row">Apple Maps Visited Places</th><td>The linked Apple iOS 26 guide documents browsing and managing visits; it does not provide a bulk GPX or JSON export procedure.</td><td>Keep access to the original history. Do not assume a screenshot or shared place contains a timestamped route.</td></tr>
-    </tbody>
-  </table></div>
-  <h3 id="download-check">Check the saved file, not just the download message</h3>
-  <ol>
-    <li><strong>Locate it in Files.</strong> Open the destination folder you chose. Note the filename and export date, and keep an untouched copy before converting or editing.</li>
-    <li><strong>Compare its scope.</strong> Check the earliest and latest expected dates and both visits and points where relevant. A filename or nonzero file size does not establish that the full period was saved.</li>
-    <li><strong>Inspect a known example first.</strong> Open the <a href="/tools/gpx-viewer/">local GPX viewer</a> and choose <strong>Try a synthetic example</strong>. The invented file has five points in two segments, from 12:00 to 12:14 UTC on January 1, 2000. The eleven-minute gap remains a break; it is not filled in by downloading or converting the file.</li>
-    <li><strong>Check the destination.</strong> After importing a supported copy, inspect several actual records and dates there before removing the source. A successful format check does not prove that every field transferred.</li>
-  </ol>
-  <p>The <a href="/blog/gpx-kml-geojson-location-history/">format comparison</a> explains when GPX, KML, GeoJSON or CSV fits a downstream tool. Our browser inspectors process selected files locally without uploading them; normal links leave that tool page. Keep personal location archives out of public support posts.</p>
+<section aria-labelledby="photos">
+  <h2 id="photos">Photos: where were my pictures taken?</h2>
+  <p>The Photos app can show where pictures with location data were taken. That is evidence of a place and a time, not a route. See <a href="/blog/iphone-photos-map/">how to see your photos on a map on iPhone</a>.</p>
 </section>
 
-<section class="card" aria-labelledby="preserve">
-  <h2 id="preserve">Keep the records before changing the setup</h2>
-  <ul>
-    <li>Check the old device and the date you need before moving to a different phone or account.</li>
-    <li>Review retention and backup settings before clearing history. Google warns that deleting Maps or factory-resetting the phone removes device Timeline data; verify an available backup or export first.</li>
-    <li>Keep the original archive until you have checked the destination’s actual records. A backup switch or a successful file download is not proof of a complete copy.</li>
-  </ul>
-  <p>For Whereday records, follow the <a href="/blog/back-up-iphone-location-history/">backup and restore checklist</a>. Each app’s backup belongs to that app’s workflow; similarly named files are not automatically interchangeable.</p>
+<section aria-labelledby="find-my">
+  <h2 id="find-my">Does Find My keep location history?</h2>
+  <p>No. Find My shows a current or last known location, not past ones. See <a href="/blog/find-my-location-history/">what Find My does and doesn’t keep</a>.</p>
+</section>
+
+<section aria-labelledby="by-date">
+  <h2 id="by-date">Looking for one specific day?</h2>
+  <p>Only Apple Maps Visited Places and Google Maps Timeline can jump to a date, and only if they were on at the time.</p>
+  <p><strong><a href="/blog/iphone-location-history-by-date/">See where you were on a specific date on iPhone</a></strong>.</p>
+</section>
+
+<section aria-labelledby="someone-else">
+  <h2 id="someone-else">Can I see someone else’s or my child’s location history?</h2>
+  <p>Not as a history. With their consent, Find My and Family Sharing show a person’s current location, and nothing once they stop sharing (<a href="https://support.apple.com/guide/personal-safety/find-my-and-location-sharing-ips05ede4573/web">Apple: Find My and location sharing</a>). This page does not cover tracking anyone without their knowledge.</p>
+  <p>Worried someone is tracking you? Use Apple’s <a href="https://support.apple.com/guide/personal-safety/safety-check-iphone-ios-16-ips2aad835e1/web">Safety Check</a> in <strong>Settings → Privacy &amp; Security → Safety Check</strong> to review who can see your location.</p>
 </section>
 
 <section aria-labelledby="missing">
-  <h2 id="missing">Why a day can be empty</h2>
-  <p>First check the date, account, and app rather than assuming the history is gone. A map showing today may simply be the wrong view for last month’s trip. In Whereday, change the Map’s date range or use Pick a day in the day sheet.</p>
+  <h2 id="missing">Why is my location history empty?</h2>
   <ul>
-    <li><strong>Recording was off.</strong> A location permission lets an app request locations; it is not proof that the app recorded that day.</li>
-    <li><strong>The record was removed.</strong> Look for retained files or supported backups before clearing more data or replacing a device.</li>
-    <li><strong>The device missed part of the trip.</strong> Permission changes, a stopped session, GPS conditions, or a flat battery can leave gaps.</li>
-    <li><strong>A visit has not appeared.</strong> Detected arrivals and departures are not an immediate check-in at every stop. A route can contain points even when a visit is missing.</li>
+    <li><strong>It was off.</strong> Visited Places and Timeline record only from when they were switched on.</li>
+    <li><strong>It was removed.</strong> Clear History, Keep Visits retention or Google’s auto-delete may have removed it.</li>
+    <li><strong>Wrong app, account or device.</strong> These histories are separate.</li>
+    <li><strong>The phone missed part of the trip.</strong> Permission changes or a flat battery leave gaps.</li>
   </ul>
-  <p>For an incomplete Whereday day, use the <a href="/blog/missing-location-history-iphone/">missing visits and route points checklist</a> to distinguish recording, display, Watch sync, and export issues.</p>
-  <p>Photos, receipts, and calendar entries may help you remember a day, but they are not a recovered GPS trace. A newly installed recorder cannot recreate coordinates it never captured.</p>
+  <p>For a Whereday journal, use the <a href="/blog/missing-location-history-iphone/">missing visits and route points checklist</a>.</p>
+</section>
+
+<section aria-labelledby="download">
+  <h2 id="download">Can I download my iPhone location history?</h2>
+  <p>There is no single download for every source. Google Timeline exports <code>location-history.json</code>, Whereday exports JSON, GPX and CSV, and Apple’s Visited Places guide documents no export. <a href="/blog/export-iphone-location-history/">Export iPhone location history to GPX or CSV</a> covers each source and how to check the saved file.</p>
 </section>
 
 <section aria-labelledby="future">
-  <h2 id="future">Record your next day with Whereday</h2>
-  <p>Choosing an app to record from now on? <a href="/compare/location-history-apps-iphone/">Compare the options</a>. Want an app that records places automatically? <a href="/compare/location-history-apps-iphone/#automatic-or-manual">Compare them</a>.</p>
-  <p>If you want a separate journal without a Whereday account, try a short recording before a longer trip:</p>
-  <ol>
-    <li>Install Whereday and complete permission setup. Always location access allows recording in the background.</li>
-    <li>On Map, tap the recording control before you leave. Start enables GPS recording and visit monitoring together.</li>
-    <li>Stop when you finish. In the map’s day sheet, tap Pick a day, choose the day, and open the outing. Check its Points count, Path, and times; a saved outing alone does not prove a GPS route was captured.</li>
-    <li>If you need a portable route file, follow <a href="/blog/record-iphone-route-gpx/">the iPhone route and GPX guide</a>.</li>
-  </ol>
-  <p>From version 1.8, new users need an eligible trial, subscription, or Lifetime purchase to track. Existing users keep free tracking and prior purchase rights. Supported import and Export Preview are free. New users from 1.8 retain exports after tracking access expires; existing free users keep their previous export-unlock requirement. Read <a href="/blog/private-location-journal-iphone/">the setup walkthrough</a> for permissions, battery controls, and keeping supported copies.</p>
-  <p>Core records are stored on your phone. Apple services supply place names and map features. Production version 1.8 disables onboarding and purchase analytics; earlier versions can still send the technical events described in the privacy policy. Optional webhooks send records to your chosen endpoint. The <a href="/privacy">privacy policy</a> explains those boundaries.</p>
+  <h2 id="future">Nothing there? Start a record you keep</h2>
+  <p>Whereday records visits and, optionally, GPS routes on your phone, and exports GPX, CSV and JSON. It can’t recover days before you installed it. Compare options in <a href="/compare/location-history-apps-iphone/">location history apps for iPhone</a>.</p>
+  <p>From version 1.8, new users need an eligible trial, subscription, or Lifetime purchase to track. Existing users keep free tracking and prior purchase rights. Whereday records the iPhone it is installed on, for its owner. Core records are stored on your phone; see the <a href="/privacy">privacy policy</a>.</p>
+  <p><a class="button" href="https://apps.apple.com/app/id6761960794">Download free for iPhone</a></p>
 </section>
 
 <section aria-labelledby="history-questions">
   <h2 id="history-questions">Common location-history questions</h2>
+  <h3>Do iPhones keep location history?</h3>
+  <p>Yes, in the features above, if they were on, and only from then. Visited Places and Significant Locations &amp; Routes sync across your devices with end-to-end encryption.</p>
   <h3>Can I see the times I arrived and left?</h3>
-  <p>It depends on the source. <a href="https://support.apple.com/guide/iphone/view-and-manage-visited-places-iph0c2597c4f/26/ios/26">Apple’s Visited Places guide</a> documents search and filtering by date, category or city, but does not document arrival and departure times. Apple describes Significant Locations &amp; Routes as tracking how often and when you visited places, without documenting a reader view. In Whereday, open the day with Pick a day and check the outing’s times. See the <a href="/blog/iphone-location-history-by-date/">guide to a specific date</a>.</p>
-  <h3>Can I see my iPhone’s location history on another device or iCloud.com?</h3>
-  <p>Apple says Visited Places and Significant Locations &amp; Routes sync across your devices with end-to-end encryption (<a href="https://support.apple.com/guide/iphone/view-and-manage-visited-places-iph0c2597c4f/26/ios/26">Apple</a>). Neither source documents a web view, so don’t expect one on iCloud.com. For Google, <a href="/blog/google-maps-timeline-iphone/">Timeline on iPhone</a> describes backup and device selection.</p>
-  <h3>Can I use my location history to prove where I was?</h3>
-  <p>A location record is data a service saved about your device. It shows where the device was, not who held it, and gaps are normal. Whether it is accepted as evidence is for the party asking, and this is not legal advice. To rebuild past trips, see <a href="/blog/find-your-travel-history/">how to find your travel history</a>, and to count days by country use the <a href="/tools/country-days-calculator/">country days calculator</a>.</p>
+  <p><a href="https://support.apple.com/guide/iphone/view-and-manage-visited-places-iph0c2597c4f/26/ios/26">Apple’s Visited Places guide</a> documents filtering by date, category or city, but not arrival and departure times. In Whereday, open the day with Pick a day and check the outing’s times.</p>
+  <h3>Can I see my iPhone’s location history on iCloud.com?</h3>
+  <p>Apple documents no web view for either feature, so don’t expect one.</p>
   <h3>How do I delete it?</h3>
-  <p>In Maps, open <strong>Places → Visited Places</strong>, then choose <strong>Clear History</strong>, or use <strong>More → Remove</strong> on one place. See Apple’s <a href="https://support.apple.com/guide/iphone/view-and-manage-visited-places-iph0c2597c4f/26/ios/26">Visited Places guide</a>, and <a href="/blog/apple-maps-history/#delete">Apple Maps history</a> for Recents and Significant Locations. Clearing cannot be undone, so export or back up anything else first.</p>
+  <p>Maps → Places → Visited Places → <strong>Clear History</strong>, or <strong>More → Remove</strong> on one place. See <a href="/blog/apple-maps-history/#delete">Apple Maps history</a>. Export anything you need first.</p>
   <h3>Can a new app recover a trip from before it was installed?</h3>
-  <p>A new Whereday installation cannot reconstruct GPS points it never recorded. Check the original recorder and any supported retained files. Photos or calendar entries can help you remember a day, but they are not a recovered GPS path.</p>
-  <h3>Does a saved place prove that I visited it?</h3>
-  <p>No. In Whereday, a saved location is a reusable name and pin for future matching. It can exist without a visit. A manually added visit records the details you enter; it is separate from automatically recorded history. The <a href="/docs/places/">places reference</a> explains those records.</p>
-  <h3>Does location permission mean every trip was recorded?</h3>
-  <p>Permission allows location requests; it does not establish what was saved. Check the day’s actual visits and route points. The <a href="/blog/private-location-journal-iphone/#first-recording">checked recording-state example</a> shows an outing with a running timer but no saved GPS points.</p>
+  <p>No. A recorder can’t reconstruct points it never captured. Photos or calendar entries help you remember, but they aren’t a GPS path.</p>
+  <h3>Can I use my location history to prove where I was?</h3>
+  <p>A record shows where a device was, not who held it, and gaps are normal. Whether it is accepted as evidence is for the party asking, and this is not legal advice.</p>
 </section>
 
 <figure class="product-example"><img src="/screenshots/map-home-480.webp" srcset="/screenshots/map-home-480.webp 480w, /screenshots/map-home-720.webp 720w, /screenshots/map-home.webp 900w" sizes="240px" width="1206" height="2622" alt="Whereday’s map home: today’s route coloured by place, visit names, date range chips from Today to All, and the day card" loading="lazy" decoding="async"><figcaption>Whereday opens on a map of the day; swipe up the day card for the day so far. This illustrative screenshot uses an invented journal.</figcaption></figure>
 
-<p>Need a file? <a href="/blog/export-iphone-location-history/">Export iPhone location history to GPX or CSV</a> covers which sources allow it.</p>
-
 <section class="closing" aria-labelledby="next-day">
   <h2 id="next-day">Remember your next trip.<br>Start recording before you go.</h2>
-  <p>Check your tracking access, then record and review the route and visits on your iPhone.</p>
+  <p>Whereday records the iPhone it is installed on, for its owner.</p>
   <a class="button" href="https://apps.apple.com/app/id6761960794">Download free for iPhone</a>
 </section>
 
-<p class="source-note">Reviewed November 24, 2026 against the linked Apple iOS 26 guides, Apple’s Location Services &amp; Privacy page, Google’s iPhone Timeline help, and the published Whereday export and file-inspection guides. Earlier native workflow evidence retains its own dates; no new device-transfer test is claimed. Apple and Google steps follow their linked help pages; menus may vary by version and region. The screenshot illustrates Whereday.</p>
+<p class="source-note">Reviewed December 20, 2026 against Apple’s iOS 26 Visited Places guide, Apple’s Location Services &amp; Privacy page, Apple’s Find My and location sharing and Safety Check help, Google’s iPhone Timeline help, and Whereday’s documentation. Apple and Google steps follow their linked help pages; menus may vary by version and region. The screenshot illustrates Whereday.</p>
