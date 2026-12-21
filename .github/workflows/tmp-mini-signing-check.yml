@@ -50,8 +50,9 @@ jobs:
           basicConstraints=critical,CA:false
           EOF
           openssl req -x509 -newkey rsa:2048 -nodes -days 1 -config cs.cnf -keyout k.pem -out c.pem 2>/dev/null
-          openssl pkcs12 -export -inkey k.pem -in c.pem -passout pass:throwaway -out id.p12 2>/dev/null || \
-            openssl pkcs12 -export -legacy -inkey k.pem -in c.pem -passout pass:throwaway -out id.p12
+          # macOS `security import` only reads the legacy PKCS#12 ciphers (OpenSSL 3 needs -legacy).
+          openssl pkcs12 -export -legacy -inkey k.pem -in c.pem -passout pass:throwaway -out id.p12 2>/dev/null || \
+            openssl pkcs12 -export -inkey k.pem -in c.pem -passout pass:throwaway -out id.p12
           rm -f k.pem
           echo "P12=$RUNNER_TEMP/id.p12" >> "$GITHUB_ENV"
       - name: Set up temp keychain
