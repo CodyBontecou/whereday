@@ -13,6 +13,7 @@
     <string name="active_recording_map_start">بداية التسجيل الحالي · %1$s · %2$s</string>
     <string name="active_recording_map_summary">مسار التسجيل الحالي: معروض %1$d من %2$d نقطة.</string>
     <string name="archive_all_options">كل الخيارات</string>
+    <string name="archive_back">العودة إلى الأرشيف</string>
     <string name="archive_change_folder">تغيير المجلد</string>
     <string name="archive_choose_folder">اختيار مجلد</string>
     <string name="archive_delete_recipe_confirm">حذف الوصفة</string>
@@ -476,8 +477,8 @@
     <string name="export_delivery_failed">تعذّر إكمال الحفظ. استأنف أو اختر وجهة أخرى؛ وتحقّق من الوجهة السابقة بحثًا عن ملف غير مكتمل.</string>
     <string name="export_delivery_folder">حفظ الملف في مجلد التصدير</string>
     <string name="export_delivery_folder_help">اختر مجلد تصدير في الإعدادات لاستخدام التسليم إلى مجلد.</string>
-    <string name="export_delivery_folder_plan_policy">يتطلب تصدير الملفات خطة Whereday نشطة. يحتفظ التصدير إلى مجلد بالملفين عند وجود الاسم مسبقًا. اختر مجلدًا من الإعدادات.</string>
-    <string name="export_delivery_folder_policy_free">يحتفظ التصدير إلى مجلد بالملفين عند وجود الاسم مسبقًا. اختر مجلدًا من الإعدادات.</string>
+    <string name="export_delivery_folder_plan_policy">تصدير الملفات مشمول في كل خطط Whereday. يحتفظ التصدير إلى مجلد بالملفين عند وجود الاسم مسبقًا. اختر مجلدًا أعلاه.</string>
+    <string name="export_delivery_folder_policy_free">يحتفظ التصدير إلى مجلد بالملفين عند وجود الاسم مسبقًا. اختر مجلدًا أعلاه.</string>
     <string name="export_delivery_folder_required">اختر مجلد تصدير في الإعدادات أولًا.</string>
     <string name="export_delivery_help_free">اختر مكان مشاركة هذا الملف أو حفظه.</string>
     <string name="export_delivery_interrupted">انقطع الحفظ. استأنف الطلب المحفوظ أو ألغِه.</string>

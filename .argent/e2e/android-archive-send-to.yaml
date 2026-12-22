@@ -1,0 +1,105 @@
+# Android Archive Send to sheet (iOS parity, cloud PR #496): the sentence's destination opens the Send to sheet,
+# with Files folder chosen by default; choosing Dawarich server shows NOT CONNECTED and opens the existing webhook
+# settings inside the Archive (they moved out of Settings), whose back button returns to the Archive; the sentence
+# and footer then read "my Dawarich server" / "Connect a server". Switching back to Files restores "Export 1 file".
+# Prerequisites: the disposable QA package com.bontecou.whereday.mapqa (never com.bontecou.whereday) on an English
+# Android emulator booted with guest Vulkan (the MapLibre map needs it), with no webhook configured.
+# DemoJournalActivity (mapQa-only) skips onboarding and seeds the synthetic week.
+# Side effects (QA package only): replaces the QA package's history with the synthetic week; the destination ends
+# on Files folder (shutdown puts it back if a step failed while the server was chosen); no webhook is saved.
+version: 3
+requires:
+  platform: android
+steps:
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+      activity: com.bontecou.whereday.DemoJournalActivity
+  - await:
+      visible:
+        id: map-header-title
+      timeout: 30000
+  - tap:
+      id: navigation-archive
+  - await:
+      text:
+        in:
+          id: recipe-destination
+        equals: the share sheet
+      timeout: 15000
+  - tap:
+      id: recipe-destination
+  - await:
+      visible:
+        id: archive-destination-sheet
+      timeout: 10000
+  - assert:
+      visible:
+        id: archive-destination-files
+        checked: true
+  - tap:
+      id: archive-destination-server
+  - assert:
+      text:
+        in:
+          id: archive-server-status
+        equals: NOT CONNECTED
+  - tap:
+      id: archive-server-settings
+  - assert:
+      visible:
+        id: webhook-enabled
+        checked: false
+  - assert:
+      visible:
+        id: top-bar-back
+        text: Back to Archive
+  - tap:
+      id: top-bar-back
+  - await:
+      text:
+        in:
+          id: recipe-destination
+        equals: my Dawarich server
+      timeout: 10000
+  - assert:
+      text:
+        in:
+          id: export-run
+        equals: Connect a server
+  - tap:
+      id: recipe-destination
+  - tap:
+      id: archive-destination-files
+  - tap:
+      id: archive-destination-done
+  - await:
+      text:
+        in:
+          id: recipe-destination
+        equals: the share sheet
+      timeout: 10000
+  - assert:
+      text:
+        in:
+          id: export-run
+        equals: Export 1 file
+shutdown:
+  - when: { visible: { id: webhook-screen } }
+    steps:
+      - tap:
+          id: top-bar-back
+  - when: { visible: { id: recipe-destination, text: my Dawarich server } }
+    steps:
+      - tap:
+          id: recipe-destination
+      - tap:
+          id: archive-destination-files
+      - tap:
+          id: archive-destination-done
+      - await:
+          text:
+            in:
+              id: recipe-destination
+            equals: the share sheet
+          timeout: 10000

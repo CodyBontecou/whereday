@@ -13,6 +13,7 @@
     <string name="active_recording_map_start">वर्तमान रिकॉर्डिंग की शुरुआत · %1$s · %2$s</string>
     <string name="active_recording_map_summary">वर्तमान रिकॉर्डिंग पथ: %2$d में से %1$d पॉइंट दिखाए गए।</string>
     <string name="archive_all_options">सभी विकल्प</string>
+    <string name="archive_back">संग्रह पर वापस जाएँ</string>
     <string name="archive_change_folder">फ़ोल्डर बदलें</string>
     <string name="archive_choose_folder">फ़ोल्डर चुनें</string>
     <string name="archive_delete_recipe_confirm">रेसिपी हटाएं</string>
@@ -428,8 +429,8 @@
     <string name="export_delivery_failed">सहेजना पूरा नहीं हो सका। फिर शुरू करें या कोई दूसरा गंतव्य चुनें; अधूरी फ़ाइल के लिए पिछला गंतव्य जाँचें।</string>
     <string name="export_delivery_folder">फ़ाइल निर्यात फ़ोल्डर में सहेजें</string>
     <string name="export_delivery_folder_help">फ़ोल्डर डिलीवरी उपयोग करने के लिए सेटिंग्स में निर्यात फ़ोल्डर चुनें।</string>
-    <string name="export_delivery_folder_plan_policy">फ़ाइल निर्यात के लिए सक्रिय Whereday प्लान ज़रूरी है। नाम पहले से मौजूद होने पर फ़ोल्डर निर्यात दोनों फ़ाइलें रखता है। सेटिंग्स में फ़ोल्डर चुनें।</string>
-    <string name="export_delivery_folder_policy_free">नाम पहले से मौजूद होने पर फ़ोल्डर निर्यात दोनों फ़ाइलें रखता है। सेटिंग्स में फ़ोल्डर चुनें।</string>
+    <string name="export_delivery_folder_plan_policy">हर Whereday प्लान में फ़ाइल निर्यात शामिल है। नाम पहले से मौजूद होने पर फ़ोल्डर निर्यात दोनों फ़ाइलें रखता है। ऊपर फ़ोल्डर चुनें।</string>
+    <string name="export_delivery_folder_policy_free">नाम पहले से मौजूद होने पर फ़ोल्डर निर्यात दोनों फ़ाइलें रखता है। ऊपर फ़ोल्डर चुनें।</string>
     <string name="export_delivery_folder_required">पहले सेटिंग्स में निर्यात फ़ोल्डर चुनें।</string>
     <string name="export_delivery_help_free">चुनें कि यह फ़ाइल कहाँ साझा या सहेजनी है।</string>
     <string name="export_delivery_interrupted">सहेजना बाधित हो गया। सहेजा गया अनुरोध फिर शुरू करें या रद्द करें।</string>

@@ -71,7 +71,7 @@ private data class ExportPreviewResult(val request:ExportPreviewRequest,val text
     if(restoring.phase!=com.bontecou.whereday.platform.BackupRestorePhase.idle) {BackupRestoreScreen(graph.backupRestore);return}
     // Server settings (Dawarich and other webhooks) opens from the Send to sheet, as on iOS; it used to live in Settings › Webhook.
     var serverSettings by rememberSaveable {mutableStateOf(false)}
-    if(serverSettings) {WebhookScreen(graph) {serverSettings=false};return}
+    if(serverSettings) {WebhookScreen(graph,stringResource(R.string.archive_back)) {serverSettings=false};return}
     // Null until the first read so re-entering Archive does not flash "0 route points" / "Nothing recorded yet".
     val count by remember(graph) {graph.history.dao.pointCount().map<Long,Long?> {it}}.collectAsStateWithLifecycle(null)
     val history=archiveHistory(count)

@@ -1,6 +1,6 @@
 {
   "locale": "hi",
-  "defaultSourceSha256": "924bd43f63446cbc2d11886d6ba1f78ba36f2bc12e4102d1c6681315db2b4447",
+  "defaultSourceSha256": "5410886210938386ca4ac4fc6703f75d3c3ad901f0454a0e827bd636eb384ee2",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -388,7 +388,7 @@
     "export_delivery_failed": "सहेजना पूरा नहीं हो सका। फिर शुरू करें या कोई दूसरा गंतव्य चुनें; अधूरी फ़ाइल के लिए पिछला गंतव्य जाँचें।",
     "export_delivery_folder": "फ़ाइल निर्यात फ़ोल्डर में सहेजें",
     "export_delivery_folder_help": "फ़ोल्डर डिलीवरी उपयोग करने के लिए सेटिंग्स में निर्यात फ़ोल्डर चुनें।",
-    "export_delivery_folder_plan_policy": "फ़ाइल निर्यात के लिए सक्रिय Whereday प्लान ज़रूरी है। नाम पहले से मौजूद होने पर फ़ोल्डर निर्यात दोनों फ़ाइलें रखता है। सेटिंग्स में फ़ोल्डर चुनें।",
+    "export_delivery_folder_plan_policy": "हर Whereday प्लान में फ़ाइल निर्यात शामिल है। नाम पहले से मौजूद होने पर फ़ोल्डर निर्यात दोनों फ़ाइलें रखता है। ऊपर फ़ोल्डर चुनें।",
     "export_delivery_folder_required": "पहले सेटिंग्स में निर्यात फ़ोल्डर चुनें।",
     "export_delivery_interrupted": "सहेजना बाधित हो गया। सहेजा गया अनुरोध फिर शुरू करें या रद्द करें।",
     "export_delivery_locked": "सभी प्लान में एक्सपोर्ट शामिल है: साप्ताहिक, वार्षिक या आजीवन।",
@@ -2205,7 +2205,7 @@
     "widget_today_label": "आज",
     "workspace_visit_wait": "चुनी गई विज़िट खोलने के लिए इस विज़िट का संपादन पूरा करें।",
     "automatic_export_policy_free": "दिन में एक बार के रन अब तक का पूरा दिन फिर से लिखते हैं। छूटे हुए पिछले दिन हाथ से निर्यात किए जा सकते हैं।",
-    "export_delivery_folder_policy_free": "नाम पहले से मौजूद होने पर फ़ोल्डर निर्यात दोनों फ़ाइलें रखता है। सेटिंग्स में फ़ोल्डर चुनें।",
+    "export_delivery_folder_policy_free": "नाम पहले से मौजूद होने पर फ़ोल्डर निर्यात दोनों फ़ाइलें रखता है। ऊपर फ़ोल्डर चुनें।",
     "export_delivery_help_free": "चुनें कि यह फ़ाइल कहाँ साझा या सहेजनी है।",
     "onboarding_export_note_free": "इसे रोज़ किसी फ़ोल्डर में शेड्यूल करें, या एक बार निर्यात करें।",
     "automation_detail_exports": "अनुरोधित फ़िल्टर के साथ पूरी फ़ाइलें।",
@@ -2320,6 +2320,7 @@
     "archive_server_connect": "सर्वर कनेक्ट करें",
     "archive_server_send": "सर्वर पर भेजें",
     "archive_server_sending": "भेजा जा रहा है…",
-    "archive_server_help": "चुनी गई तारीखों के रूट पॉइंट आपके वेबहुक से भेजता है। वे कतार में रहते हैं और सर्वर के स्वीकार करने तक दोबारा भेजे जाते हैं।"
+    "archive_server_help": "चुनी गई तारीखों के रूट पॉइंट आपके वेबहुक से भेजता है। वे कतार में रहते हैं और सर्वर के स्वीकार करने तक दोबारा भेजे जाते हैं।",
+    "archive_back": "संग्रह पर वापस जाएँ"
   }
 }

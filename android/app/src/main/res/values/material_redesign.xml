@@ -265,4 +265,5 @@
     <string name="archive_server_send">Send to server</string>
     <string name="archive_server_sending">Sending…</string>
     <string name="archive_server_help">Sends the route points in your chosen dates through your webhook. They wait in a queue and are retried until the server accepts them.</string>
+    <string name="archive_back">Back to Archive</string>
 </resources>

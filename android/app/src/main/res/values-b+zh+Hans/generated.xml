@@ -13,6 +13,7 @@
     <string name="active_recording_map_start">当前记录开始 · %1$s · %2$s</string>
     <string name="active_recording_map_summary">当前记录路线：显示 %2$d 个位置点中的 %1$d 个。</string>
     <string name="archive_all_options">所有选项</string>
+    <string name="archive_back">返回归档</string>
     <string name="archive_change_folder">更改文件夹</string>
     <string name="archive_choose_folder">选择文件夹</string>
     <string name="archive_delete_recipe_confirm">删除配方</string>
@@ -416,8 +417,8 @@
     <string name="export_delivery_failed">保存未能完成。请继续或选择其他目标位置；并检查之前的目标位置中是否有不完整的文件。</string>
     <string name="export_delivery_folder">将文件保存到导出文件夹</string>
     <string name="export_delivery_folder_help">请在“设置”中选择导出文件夹，以使用文件夹导出。</string>
-    <string name="export_delivery_folder_plan_policy">导出文件需要有效的 Whereday 方案。导出到文件夹时，如果名称已存在，会保留两个文件。请在设置中选择文件夹。</string>
-    <string name="export_delivery_folder_policy_free">导出到文件夹时，如果名称已存在，会保留两个文件。请在设置中选择文件夹。</string>
+    <string name="export_delivery_folder_plan_policy">每个 Whereday 方案都包含文件导出。导出到文件夹时，如果名称已存在，会保留两个文件。请在上方选择文件夹。</string>
+    <string name="export_delivery_folder_policy_free">导出到文件夹时，如果名称已存在，会保留两个文件。请在上方选择文件夹。</string>
     <string name="export_delivery_folder_required">请先在“设置”中选择导出文件夹。</string>
     <string name="export_delivery_help_free">请选择分享或保存此文件的位置。</string>
     <string name="export_delivery_interrupted">保存已中断。请继续或取消已保存的请求。</string>

@@ -13,6 +13,7 @@
     <string name="active_recording_map_start">বর্তমান রেকর্ডিংয়ের শুরু · %1$s · %2$s</string>
     <string name="active_recording_map_summary">বর্তমান রেকর্ডিংয়ের পথ: %2$d-এর মধ্যে %1$d পয়েন্ট দেখানো হচ্ছে।</string>
     <string name="archive_all_options">সব বিকল্প</string>
+    <string name="archive_back">আর্কাইভে ফিরে যান</string>
     <string name="archive_change_folder">ফোল্ডার বদলান</string>
     <string name="archive_choose_folder">ফোল্ডার বেছে নিন</string>
     <string name="archive_delete_recipe_confirm">রেসিপি মুছুন</string>
@@ -428,8 +429,8 @@
     <string name="export_delivery_failed">সংরক্ষণ শেষ করা যায়নি। আবার চালু করুন বা অন্য গন্তব্য বেছে নিন; আগের গন্তব্যে অসম্পূর্ণ ফাইল আছে কিনা দেখুন।</string>
     <string name="export_delivery_folder">রপ্তানি ফোল্ডারে ফাইল সংরক্ষণ করুন</string>
     <string name="export_delivery_folder_help">ফোল্ডারে পাঠাতে সেটিংসে একটি রপ্তানি ফোল্ডার বেছে নিন।</string>
-    <string name="export_delivery_folder_plan_policy">ফাইল রপ্তানির জন্য একটি সক্রিয় Whereday প্ল্যান প্রয়োজন। নাম আগে থেকে থাকলে ফোল্ডার রপ্তানি দুটি ফাইলই রাখে। সেটিংসে একটি ফোল্ডার বেছে নিন।</string>
-    <string name="export_delivery_folder_policy_free">নাম আগে থেকে থাকলে ফোল্ডার রপ্তানি দুটি ফাইলই রাখে। সেটিংসে একটি ফোল্ডার বেছে নিন।</string>
+    <string name="export_delivery_folder_plan_policy">প্রতিটি Whereday প্ল্যানে ফাইল রপ্তানি অন্তর্ভুক্ত। নাম আগে থেকে থাকলে ফোল্ডার রপ্তানি দুটি ফাইলই রাখে। উপরে একটি ফোল্ডার বেছে নিন।</string>
+    <string name="export_delivery_folder_policy_free">নাম আগে থেকে থাকলে ফোল্ডার রপ্তানি দুটি ফাইলই রাখে। উপরে একটি ফোল্ডার বেছে নিন।</string>
     <string name="export_delivery_folder_required">প্রথমে সেটিংসে একটি রপ্তানি ফোল্ডার বেছে নিন।</string>
     <string name="export_delivery_help_free">ফাইলটি কোথায় শেয়ার বা সংরক্ষণ করবেন বেছে নিন।</string>
     <string name="export_delivery_interrupted">সংরক্ষণ বাধাগ্রস্ত হয়েছে। সংরক্ষিত অনুরোধটি আবার চালু বা বাতিল করুন।</string>

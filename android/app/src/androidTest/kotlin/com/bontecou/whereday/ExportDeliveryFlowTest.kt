@@ -180,13 +180,13 @@ class ExportDeliveryFlowTest {
     }
     @Test fun mainExportDestinationsWrapWithinTheAvailableWidth() {
         compose.setContent {MaterialTheme {Surface(Modifier.systemBarsPadding()) {ExportScreen(graph)}}}
-        // The destinations live in the All options sheet (iOS parity).
-        compose.onNodeWithTag("export-advanced").performClick()
+        // The destinations live in the Send to sheet (iOS parity).
+        compose.onNodeWithTag("recipe-destination").performClick()
         val share=compose.onNodeWithTag("export-share")
         val save=compose.onNodeWithTag("export-save-as")
         share.performScrollTo().assertTextContains("Compartir exportación");save.performScrollTo().assertTextContains("Guardar exportación como…")
         share.assertIsDisplayed();save.assertIsDisplayed()
-        val screen=compose.onNodeWithTag("archive-all-options").fetchSemanticsNode().boundsInRoot
+        val screen=compose.onNodeWithTag("archive-destination-sheet").fetchSemanticsNode().boundsInRoot
         for(node in listOf(share,save)) {
             val bounds=node.fetchSemanticsNode().boundsInRoot
             assertTrue(bounds.left>=screen.left && bounds.right<=screen.right)

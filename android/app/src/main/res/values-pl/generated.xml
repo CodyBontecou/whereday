@@ -13,6 +13,7 @@
     <string name="active_recording_map_start">Początek bieżącego rejestrowania · %1$s · %2$s</string>
     <string name="active_recording_map_summary">Ścieżka bieżącego rejestrowania: pokazano %1$d z %2$d punktów.</string>
     <string name="archive_all_options">Wszystkie opcje</string>
+    <string name="archive_back">Wróć do archiwum</string>
     <string name="archive_change_folder">Zmień folder</string>
     <string name="archive_choose_folder">Wybierz folder</string>
     <string name="archive_delete_recipe_confirm">Usuń przepis</string>
@@ -452,8 +453,8 @@
     <string name="export_delivery_failed">Nie udało się dokończyć zapisu. Wznów lub wybierz inne miejsce docelowe; sprawdź, czy w poprzednim nie ma niekompletnego pliku.</string>
     <string name="export_delivery_folder">Zapisz plik w folderze eksportu</string>
     <string name="export_delivery_folder_help">Wybierz folder eksportu w Ustawieniach, aby zapisywać do folderu.</string>
-    <string name="export_delivery_folder_plan_policy">Eksport plików wymaga aktywnego planu Whereday. Eksport do folderu zachowuje oba pliki, gdy nazwa już istnieje. Wybierz folder w Ustawieniach.</string>
-    <string name="export_delivery_folder_policy_free">Eksport do folderu zachowuje oba pliki, gdy nazwa już istnieje. Wybierz folder w Ustawieniach.</string>
+    <string name="export_delivery_folder_plan_policy">Eksport plików jest dostępny w każdym planie Whereday. Eksport do folderu zachowuje oba pliki, gdy nazwa już istnieje. Wybierz folder powyżej.</string>
+    <string name="export_delivery_folder_policy_free">Eksport do folderu zachowuje oba pliki, gdy nazwa już istnieje. Wybierz folder powyżej.</string>
     <string name="export_delivery_folder_required">Najpierw wybierz folder eksportu w Ustawieniach.</string>
     <string name="export_delivery_help_free">Wybierz, gdzie udostępnić lub zapisać ten plik.</string>
     <string name="export_delivery_interrupted">Zapis został przerwany. Wznów lub anuluj zapisane żądanie.</string>

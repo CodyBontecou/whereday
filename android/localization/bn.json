@@ -1,6 +1,6 @@
 {
   "locale": "bn",
-  "defaultSourceSha256": "924bd43f63446cbc2d11886d6ba1f78ba36f2bc12e4102d1c6681315db2b4447",
+  "defaultSourceSha256": "5410886210938386ca4ac4fc6703f75d3c3ad901f0454a0e827bd636eb384ee2",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -388,7 +388,7 @@
     "export_delivery_failed": "সংরক্ষণ শেষ করা যায়নি। আবার চালু করুন বা অন্য গন্তব্য বেছে নিন; আগের গন্তব্যে অসম্পূর্ণ ফাইল আছে কিনা দেখুন।",
     "export_delivery_folder": "রপ্তানি ফোল্ডারে ফাইল সংরক্ষণ করুন",
     "export_delivery_folder_help": "ফোল্ডারে পাঠাতে সেটিংসে একটি রপ্তানি ফোল্ডার বেছে নিন।",
-    "export_delivery_folder_plan_policy": "ফাইল রপ্তানির জন্য একটি সক্রিয় Whereday প্ল্যান প্রয়োজন। নাম আগে থেকে থাকলে ফোল্ডার রপ্তানি দুটি ফাইলই রাখে। সেটিংসে একটি ফোল্ডার বেছে নিন।",
+    "export_delivery_folder_plan_policy": "প্রতিটি Whereday প্ল্যানে ফাইল রপ্তানি অন্তর্ভুক্ত। নাম আগে থেকে থাকলে ফোল্ডার রপ্তানি দুটি ফাইলই রাখে। উপরে একটি ফোল্ডার বেছে নিন।",
     "export_delivery_folder_required": "প্রথমে সেটিংসে একটি রপ্তানি ফোল্ডার বেছে নিন।",
     "export_delivery_interrupted": "সংরক্ষণ বাধাগ্রস্ত হয়েছে। সংরক্ষিত অনুরোধটি আবার চালু বা বাতিল করুন।",
     "export_delivery_locked": "সব প্ল্যানেই এক্সপোর্ট অন্তর্ভুক্ত: সাপ্তাহিক, বার্ষিক বা আজীবন।",
@@ -2205,7 +2205,7 @@
     "widget_today_label": "আজ",
     "workspace_visit_wait": "নির্বাচিত ভিজিট খুলতে এই ভিজিটের সম্পাদনা শেষ করুন।",
     "automatic_export_policy_free": "দিনে একবারের রান এখন পর্যন্ত পুরো দিনটি নতুন করে লেখে। বাদ পড়া আগের দিনগুলো হাতে রপ্তানি করা যায়।",
-    "export_delivery_folder_policy_free": "নাম আগে থেকে থাকলে ফোল্ডার রপ্তানি দুটি ফাইলই রাখে। সেটিংসে একটি ফোল্ডার বেছে নিন।",
+    "export_delivery_folder_policy_free": "নাম আগে থেকে থাকলে ফোল্ডার রপ্তানি দুটি ফাইলই রাখে। উপরে একটি ফোল্ডার বেছে নিন।",
     "export_delivery_help_free": "ফাইলটি কোথায় শেয়ার বা সংরক্ষণ করবেন বেছে নিন।",
     "onboarding_export_note_free": "এটি প্রতিদিন কোনো ফোল্ডারে শিডিউল করুন, অথবা একবার এক্সপোর্ট করুন।",
     "automation_detail_exports": "অনুরোধ করা ফিল্টারসহ সম্পূর্ণ ফাইল।",
@@ -2320,6 +2320,7 @@
     "archive_server_connect": "একটি সার্ভার সংযুক্ত করুন",
     "archive_server_send": "সার্ভারে পাঠান",
     "archive_server_sending": "পাঠানো হচ্ছে…",
-    "archive_server_help": "বেছে নেওয়া তারিখের রুট পয়েন্ট আপনার ওয়েবহুক দিয়ে পাঠায়। সেগুলো একটি সারিতে অপেক্ষা করে এবং সার্ভার গ্রহণ না করা পর্যন্ত আবার চেষ্টা করা হয়।"
+    "archive_server_help": "বেছে নেওয়া তারিখের রুট পয়েন্ট আপনার ওয়েবহুক দিয়ে পাঠায়। সেগুলো একটি সারিতে অপেক্ষা করে এবং সার্ভার গ্রহণ না করা পর্যন্ত আবার চেষ্টা করা হয়।",
+    "archive_back": "আর্কাইভে ফিরে যান"
   }
 }

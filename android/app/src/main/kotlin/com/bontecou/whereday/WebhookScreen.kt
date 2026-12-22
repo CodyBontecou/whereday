@@ -50,7 +50,7 @@ internal data class WebhookActions(
     val resume:()->Unit,val refresh:()->Unit,
 )
 
-@Composable fun WebhookScreen(graph:AppGraph,back:()->Unit) {
+@Composable fun WebhookScreen(graph:AppGraph,backLabel:String=stringResource(R.string.webhook_back),back:()->Unit) {
     val ui by graph.webhookController.state.collectAsStateWithLifecycle()
     val purchase by graph.purchases.state.collectAsStateWithLifecycle()
     val checkout by graph.purchases.checkoutInFlight.collectAsStateWithLifecycle()
@@ -64,7 +64,7 @@ internal data class WebhookActions(
         {graph.webhookController.sendHistory()},graph.webhookController::flush,graph.webhookController::retry,
         graph.webhookController::discard,graph.webhookController::foreground,graph.webhookController::refresh,
     )}
-    WebhookSettingsContent(ui,editor,actions,purchase.unlocked,back,plans=purchase.enforced) {
+    WebhookSettingsContent(ui,editor,actions,purchase.unlocked,back,plans=purchase.enforced,backLabel=backLabel) {
         Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(10.dp)) {
             Text(stringResource(R.string.webhook_purchase_body),style=MaterialTheme.typography.bodyMedium,color=wd.textPrimary)
             purchase.notice?.let {Text(billingNoticeText(it),style=WdType.caption2,color=wd.textMuted)}
@@ -82,7 +82,7 @@ internal data class WebhookActions(
 }
 
 @Composable internal fun WebhookSettingsContent(ui:WebhookUiState,editor:WebhookEditorViewModel,actions:WebhookActions,
-    hasAccess:Boolean,back:()->Unit,plans:Boolean=true,purchasePanel:@Composable ()->Unit={}) {
+    hasAccess:Boolean,back:()->Unit,plans:Boolean=true,backLabel:String=stringResource(R.string.webhook_back),purchasePanel:@Composable ()->Unit={}) {
     val currentUi by rememberUpdatedState(ui)
     val currentAccess by rememberUpdatedState(hasAccess)
     val config=ui.state?.configuration
@@ -121,7 +121,7 @@ internal data class WebhookActions(
     val enabledLabel=stringResource(R.string.webhook_enabled_label)
     // The back capsule scrolls with the form so it stays reachable through the page's scroll container.
     Column(Modifier.fillMaxSize().background(wd.surface).semantics {testTagsAsResourceId=true}.testTag("webhook-screen").verticalScroll(rememberScrollState()).imePadding().padding(bottom=24.dp)) {
-        WdTopBar(stringResource(R.string.webhook_title),{leave()},backLabel=stringResource(R.string.webhook_back))
+        WdTopBar(stringResource(R.string.webhook_title),{leave()},backLabel=backLabel)
         ExportBody(stringResource(R.string.webhook_intro),Modifier.padding(horizontal=24.dp).padding(top=4.dp))
         if(!ui.loaded && ui.error==null) Column(Modifier.exportInset().padding(top=20.dp),verticalArrangement=Arrangement.spacedBy(10.dp)) {ExportProgress();ExportBusyLine(stringResource(R.string.webhook_loading))}
         if(ui.loaded && config!=null) {

@@ -13,6 +13,7 @@
     <string name="active_recording_map_start">現在の記録の開始 · %1$s · %2$s</string>
     <string name="active_recording_map_summary">現在の記録の経路: %2$d 件中 %1$d 件のポイントを表示。</string>
     <string name="archive_all_options">すべてのオプション</string>
+    <string name="archive_back">アーカイブに戻る</string>
     <string name="archive_change_folder">フォルダを変更</string>
     <string name="archive_choose_folder">フォルダを選択</string>
     <string name="archive_delete_recipe_confirm">レシピを削除</string>
@@ -416,8 +417,8 @@
     <string name="export_delivery_failed">保存を完了できませんでした。再開するか別の保存先を選択してください。以前の保存先に不完全なファイルがないか確認してください。</string>
     <string name="export_delivery_folder">ファイルをエクスポート先フォルダに保存</string>
     <string name="export_delivery_folder_help">フォルダに保存するには、設定でエクスポート先フォルダを選択してください。</string>
-    <string name="export_delivery_folder_plan_policy">ファイルのエクスポートには有効な Whereday プランが必要です。フォルダへのエクスポートでは、同じ名前がある場合も両方のファイルを残します。フォルダは設定で選べます。</string>
-    <string name="export_delivery_folder_policy_free">フォルダへのエクスポートでは、同じ名前がある場合も両方のファイルを残します。フォルダは設定で選べます。</string>
+    <string name="export_delivery_folder_plan_policy">ファイルのエクスポートはすべての Whereday プランに含まれます。フォルダへのエクスポートでは、同じ名前がある場合も両方のファイルを残します。フォルダは上で選べます。</string>
+    <string name="export_delivery_folder_policy_free">フォルダへのエクスポートでは、同じ名前がある場合も両方のファイルを残します。フォルダは上で選べます。</string>
     <string name="export_delivery_folder_required">先に設定でエクスポート先フォルダを選択してください。</string>
     <string name="export_delivery_help_free">このファイルの共有先または保存先を選んでください。</string>
     <string name="export_delivery_interrupted">保存が中断されました。保存されたリクエストを再開するかキャンセルしてください。</string>

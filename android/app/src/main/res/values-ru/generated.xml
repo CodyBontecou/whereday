@@ -13,6 +13,7 @@
     <string name="active_recording_map_start">Начало текущей записи · %1$s · %2$s</string>
     <string name="active_recording_map_summary">Путь текущей записи: показано точек — %1$d из %2$d.</string>
     <string name="archive_all_options">Все параметры</string>
+    <string name="archive_back">Назад в архив</string>
     <string name="archive_change_folder">Сменить папку</string>
     <string name="archive_choose_folder">Выбрать папку</string>
     <string name="archive_delete_recipe_confirm">Удалить рецепт</string>
@@ -452,8 +453,8 @@
     <string name="export_delivery_failed">Не удалось завершить сохранение. Возобновите или выберите другое место; проверьте прежнее место на наличие неполного файла.</string>
     <string name="export_delivery_folder">Сохранить файл в папку экспорта</string>
     <string name="export_delivery_folder_help">Чтобы сохранять в папку, выберите папку экспорта в настройках.</string>
-    <string name="export_delivery_folder_plan_policy">Для экспорта файлов нужен активный тариф Whereday. При экспорте в папку сохраняются оба файла, если имя уже занято. Выберите папку в Настройках.</string>
-    <string name="export_delivery_folder_policy_free">При экспорте в папку сохраняются оба файла, если имя уже занято. Выберите папку в Настройках.</string>
+    <string name="export_delivery_folder_plan_policy">Экспорт файлов входит в любой тариф Whereday. При экспорте в папку сохраняются оба файла, если имя уже занято. Выберите папку выше.</string>
+    <string name="export_delivery_folder_policy_free">При экспорте в папку сохраняются оба файла, если имя уже занято. Выберите папку выше.</string>
     <string name="export_delivery_folder_required">Сначала выберите папку экспорта в настройках.</string>
     <string name="export_delivery_help_free">Выберите, куда отправить или сохранить файл.</string>
     <string name="export_delivery_interrupted">Сохранение прервано. Возобновите или отмените сохранённый запрос.</string>

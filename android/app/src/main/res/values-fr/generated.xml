@@ -13,6 +13,7 @@
     <string name="active_recording_map_start">Début de l’enregistrement en cours · %1$s · %2$s</string>
     <string name="active_recording_map_summary">Tracé de l’enregistrement en cours : %1$d points affichés sur %2$d.</string>
     <string name="archive_all_options">Toutes les options</string>
+    <string name="archive_back">Retour aux archives</string>
     <string name="archive_change_folder">Changer de dossier</string>
     <string name="archive_choose_folder">Choisir un dossier</string>
     <string name="archive_delete_recipe_confirm">Supprimer la recette</string>
@@ -440,8 +441,8 @@
     <string name="export_delivery_failed">L’enregistrement n’a pas pu aboutir. Reprenez ou choisissez une autre destination ; vérifiez si la destination précédente contient un fichier incomplet.</string>
     <string name="export_delivery_folder">Enregistrer dans le dossier d’export</string>
     <string name="export_delivery_folder_help">Choisissez un dossier d’export dans les Paramètres pour utiliser l’envoi vers un dossier.</string>
-    <string name="export_delivery_folder_plan_policy">Les exports de fichiers nécessitent une formule Whereday active. Les exports vers un dossier conservent les deux fichiers si le nom existe déjà. Choisissez un dossier dans Paramètres.</string>
-    <string name="export_delivery_folder_policy_free">Les exports vers un dossier conservent les deux fichiers si le nom existe déjà. Choisissez un dossier dans Paramètres.</string>
+    <string name="export_delivery_folder_plan_policy">Les exports de fichiers sont inclus dans toutes les formules Whereday. Les exports vers un dossier conservent les deux fichiers si le nom existe déjà. Choisissez un dossier ci-dessus.</string>
+    <string name="export_delivery_folder_policy_free">Les exports vers un dossier conservent les deux fichiers si le nom existe déjà. Choisissez un dossier ci-dessus.</string>
     <string name="export_delivery_folder_required">Choisissez d’abord un dossier d’export dans les Paramètres.</string>
     <string name="export_delivery_help_free">Choisissez où partager ou enregistrer ce fichier.</string>
     <string name="export_delivery_interrupted">L’enregistrement a été interrompu. Reprenez ou annulez la demande enregistrée.</string>
