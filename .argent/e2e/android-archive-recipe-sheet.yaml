@@ -32,7 +32,8 @@ steps:
       text:
         in:
           id: archive-outcome-summary
-        equals: 33 visits · 2,666 route points
+        # The seeded week adds today's points up to now, so the route count moves with the clock.
+        matches: "^33 visits · [0-9,]+ route points$"
   - assert:
       text:
         in:
@@ -59,19 +60,22 @@ steps:
         id: archive-all-options
       timeout: 10000
 shutdown:
-  - tap:
-      id: export-advanced
-  - tap:
-      text: CSV
-      within:
-        id: archive-all-options
-  - tap:
-      text: JSON
-  - tap:
-      id: export-options-done
-  - await:
-      text:
-        in:
-          id: recipe-format
-        equals: JSON
-      timeout: 10000
+  # Only when the run got as far as switching to CSV: put the format back to JSON for the next run.
+  - when: { visible: { id: recipe-format, text: CSV } }
+    steps:
+      - tap:
+          id: export-advanced
+      - tap:
+          text: CSV
+          within:
+            id: archive-all-options
+      - tap:
+          text: JSON
+      - tap:
+          id: export-options-done
+      - await:
+          text:
+            in:
+              id: recipe-format
+            equals: JSON
+          timeout: 10000
