@@ -54,7 +54,7 @@ class MyselfSignIn(
         return try {
             val code=MyselfOAuth.code(callback,state)
             val accessToken=client.exchange(code,MyselfOAuth.Pkce(verifier),MyselfOAuth.Endpoints(auth,token))
-            val proof=if(MyselfServer.isStaging) MyselfPurchaseProof.StagingTest
+            val proof=if(MyselfServer.isStaging) MyselfPurchaseProof.StagingTest.current()
                 else purchase()?.let {MyselfPurchaseProof.GooglePlay(it.productId,it.token)} ?: return MyselfSignInResult.PurchaseRequired
             val (credential,status)=client.connect(accessToken,MyselfConnectRequest(deviceId(),deviceName(),schedule(),proof))
             if(!credentials.write(credential)) return MyselfSignInResult.Failed("credential_store")

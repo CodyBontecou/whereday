@@ -118,9 +118,30 @@ class MyselfAccount internal constructor(
         upload={artifact,completeness,purpose->client.upload(credential,artifact,completeness,purpose)},
         known={client.known(credential,it)},zone=zone(),
         refreshPurchase={
-            val proof=if(MyselfServer.isStaging) MyselfPurchaseProof.StagingTest else purchaseProof()
+            val proof=if(MyselfServer.isStaging) MyselfPurchaseProof.StagingTest.current() else purchaseProof()
             proof!=null && runCatching {client.refreshPurchase(credential,proof)}.isSuccess
         })
+
+    /**
+     * Staging tests only: tells myself.md the test purchase as it is now. With the plan ended, both of Whereday's own test
+     * purchases (this build's and the iOS one on the shared test account) become weekly subscriptions that lapse
+     * [lapseMillis] from now; staging refuses one that has already ended, and any active Whereday purchase keeps the plan
+     * on. Otherwise this build's lifetime purchase comes back. Does nothing off staging or when not connected.
+     */
+    suspend fun syncStagingPurchase(lapseMillis:Long=20_000) {
+        if(!MyselfServer.isStaging) return
+        val credential=credentials.read() ?: return
+        val proofs=if(MyselfServer.stagingPlanEnded) {
+            val lapse=clock().toEpochMilli()+lapseMillis
+            listOf(MyselfPurchaseProof.StagingTest.ANDROID,MyselfPurchaseProof.StagingTest.IOS)
+                .map {MyselfPurchaseProof.StagingTest(MyselfPurchaseProof.StagingTest.WEEKLY,it,lapse)}
+        } else listOf(MyselfPurchaseProof.StagingTest())
+        proofs.forEach {proof->
+            val result=runCatching {client.refreshPurchase(credential,proof)}
+            // Staging only: no account, credential or health data, just which test purchase and whether staging took it.
+            android.util.Log.i("MyselfStaging","purchase ${proof.reference} ${proof.productId} -> ${result.exceptionOrNull()?.message ?: "ok"}")
+        }
+    }
 
     /** Revokes this device's credential on myself.md (best effort) and forgets it with what was sent. Data already sent stays there. */
     suspend fun stopSending() {

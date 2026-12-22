@@ -25,7 +25,20 @@ object MyselfServer {
     }
 
     fun restoreDebugOverride(context:android.content.Context) {
-        if(debuggable(context)) setDebugOverride(prefs(context).getString("server",null))
+        if(!debuggable(context)) return
+        setDebugOverride(prefs(context).getString("server",null))
+        stagingPlanEnded=prefs(context).getBoolean("plan_ended",false)
+    }
+
+    /** Staging test only: the test purchase reads as ended (a past `expires_at`), so myself.md answers app_plan_inactive. */
+    @Volatile var stagingPlanEnded=false
+        private set
+
+    /** Debug builds only: remembers whether the staging test purchase has ended (see [stagingPlanEnded]). */
+    fun saveStagingPlanEnded(context:android.content.Context,ended:Boolean) {
+        if(!debuggable(context)) return
+        stagingPlanEnded=ended
+        prefs(context).edit().putBoolean("plan_ended",ended).commit()
     }
 
     private fun debuggable(context:android.content.Context)=context.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE!=0
