@@ -129,7 +129,6 @@ private data class ClearConfirmation(val id:Long,val attempt:Long)
             WdNavRow(stringResource(R.string.backup_settings_row),Modifier.testTag("settings-backup"),icon=Icons.Outlined.Backup,enabled=!busy,onClick={if(foreground() && !currentClear.busy) actions.backup(false)})
             WdNavRow(stringResource(if(settings.exportFolder==null) R.string.settings_choose_folder else R.string.settings_change_folder),icon=Icons.Outlined.Folder,enabled=editable,onClick={if(foreground() && !currentClear.busy && !currentCommands.busy) actions.folder()})
             WdNavRow(stringResource(R.string.settings_automatic_exports),icon=Icons.Outlined.Schedule,enabled=!busy,onClick={navigate(SettingsDestination.exports)})
-            WdNavRow(stringResource(R.string.settings_webhooks),icon=Icons.Outlined.Webhook,enabled=!busy,onClick={navigate(SettingsDestination.webhooks)})
             WdNavRow(stringResource(R.string.settings_automation),icon=Icons.Outlined.SmartToy,divider=false,enabled=!busy,onClick={navigate(SettingsDestination.automation)})
         }}
         item("point-count") {WdSectionFooter(pluralStringResource(R.plurals.settings_point_count,count.coerceIn(0,Int.MAX_VALUE.toLong()).toInt(),number.format(count)),Modifier.testTag("settings-point-count"))}

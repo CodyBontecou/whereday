@@ -91,7 +91,7 @@ internal enum class SettingsDestination {whatsNew,listening,support,countries,li
         SettingsDestination.software->{SoftwareNoticesScreen(back);return}
         SettingsDestination.exports->{AutomaticExportsScreen(graph,settings.exportFolder!=null,back);return}
         SettingsDestination.automation->{AutomationScreen(graph,back);return}
-        SettingsDestination.webhooks->{WebhookScreen(graph,back);return}
+        SettingsDestination.webhooks->{WebhookScreen(graph,back=back);return}
         SettingsDestination.photos->{PhotosScreen(graph,back=back);return}
         SettingsDestination.places->{SavedPlacesScreen(graph,places,back);return}
         SettingsDestination.subscription->{

@@ -1,6 +1,6 @@
 {
   "locale": "es",
-  "defaultSourceSha256": "9f03c69b26b563361f42c13153c0d6b6c7e17b17376e2897e891e700d8d036fb",
+  "defaultSourceSha256": "5410886210938386ca4ac4fc6703f75d3c3ad901f0454a0e827bd636eb384ee2",
   "catalog": {
     "common_continue": "Continue",
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
@@ -392,7 +392,7 @@
     "export_delivery_failed": "No se ha podido terminar el guardado. Reanuda o elige otro destino; comprueba si hay un archivo incompleto en el destino anterior.",
     "export_delivery_folder": "Guardar archivo en la carpeta de exportación",
     "export_delivery_folder_help": "Elige una carpeta de exportación en Ajustes para guardar allí los archivos.",
-    "export_delivery_folder_plan_policy": "Las exportaciones de archivos están incluidas en todos los planes de Whereday. Si un nombre ya existe, las exportaciones a una carpeta conservan ambos archivos. Elige una carpeta en Ajustes.",
+    "export_delivery_folder_plan_policy": "Las exportaciones de archivos están incluidas en todos los planes de Whereday. Si un nombre ya existe, las exportaciones a una carpeta conservan ambos archivos. Elige una carpeta arriba.",
     "export_delivery_folder_required": "Primero elige una carpeta de exportación en Ajustes.",
     "export_delivery_interrupted": "El guardado se ha interrumpido. Reanuda o cancela la solicitud guardada.",
     "export_delivery_locked": "Las exportaciones están incluidas en todos los planes: Semanal, Anual o De por vida.",
@@ -1694,7 +1694,6 @@
     "settings_stop_after": "Detener después de",
     "settings_system": "Sistema",
     "settings_theme": "Tema",
-    "settings_webhooks": "Webhooks",
     "shell_archive": "Archivo",
     "shell_atlas": "Atlas",
     "shell_places": "Lugares",
@@ -2206,7 +2205,7 @@
     "widget_today_label": "Hoy",
     "workspace_visit_wait": "Termina de editar esta visita para abrir la visita seleccionada.",
     "automatic_export_policy_free": "Las ejecuciones diarias sobrescriben el día completo hasta el momento. Los días anteriores omitidos pueden exportarse manualmente.",
-    "export_delivery_folder_policy_free": "Si un nombre ya existe, las exportaciones a una carpeta conservan ambos archivos. Elige una carpeta en Ajustes.",
+    "export_delivery_folder_policy_free": "Si un nombre ya existe, las exportaciones a una carpeta conservan ambos archivos. Elige una carpeta arriba.",
     "export_delivery_help_free": "Elige dónde compartir o guardar este archivo.",
     "onboarding_export_note_free": "Prográmala a diario en una carpeta o exporta una sola vez.",
     "automation_detail_exports": "Archivos completos con los filtros solicitados.",
@@ -2303,6 +2302,25 @@
     "archive_outcome_points": {
       "one": "%1$s punto de ruta",
       "other": "%1$s puntos de ruta"
-    }
+    },
+    "archive_destination_title": "Enviar a",
+    "archive_destination_files_title": "Carpeta de archivos",
+    "archive_destination_files_detail": "Una carpeta de este dispositivo o la hoja para compartir",
+    "archive_destination_server_title": "Servidor Dawarich",
+    "archive_destination_server_detail": "Puntos de ruta enviados por tu webhook",
+    "archive_destination_my_server": "mi servidor",
+    "archive_destination_dawarich": "mi servidor Dawarich",
+    "archive_export_folder_header": "Carpeta de exportación",
+    "archive_choose_folder": "Elegir carpeta",
+    "archive_change_folder": "Cambiar carpeta",
+    "archive_server_header": "Servidor",
+    "archive_server_connected": "Conectado",
+    "archive_server_not_connected": "Sin conectar",
+    "archive_server_settings": "Ajustes del servidor",
+    "archive_server_connect": "Conectar un servidor",
+    "archive_server_send": "Enviar al servidor",
+    "archive_server_sending": "Enviando…",
+    "archive_server_help": "Envía los puntos de ruta de las fechas elegidas por tu webhook. Esperan en una cola y se reintentan hasta que el servidor los acepta.",
+    "archive_back": "Volver al archivo"
   }
 }

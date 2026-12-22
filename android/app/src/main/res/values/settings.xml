@@ -41,7 +41,6 @@
     <string name="settings_choose_folder">Choose export folder</string>
     <string name="settings_change_folder">Change export folder</string>
     <string name="settings_automatic_exports">Automatic exports</string>
-    <string name="settings_webhooks">Webhooks</string>
     <string name="settings_automation">Automation access</string>
     <string name="settings_clear">Clear all journal data</string>
     <string name="settings_replay_onboarding">Replay onboarding</string>

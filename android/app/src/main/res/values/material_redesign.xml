@@ -247,4 +247,23 @@
         <item quantity="one">%1$s route point</item>
         <item quantity="other">%1$s route points</item>
     </plurals>
+    <string name="archive_destination_title">Send to</string>
+    <string name="archive_destination_files_title">Files folder</string>
+    <string name="archive_destination_files_detail">A folder on this device, or the share sheet</string>
+    <string name="archive_destination_server_title">Dawarich server</string>
+    <string name="archive_destination_server_detail">Route points sent through your webhook</string>
+    <string name="archive_destination_my_server">my server</string>
+    <string name="archive_destination_dawarich">my Dawarich server</string>
+    <string name="archive_export_folder_header">Export folder</string>
+    <string name="archive_choose_folder">Choose folder</string>
+    <string name="archive_change_folder">Change folder</string>
+    <string name="archive_server_header">Server</string>
+    <string name="archive_server_connected">Connected</string>
+    <string name="archive_server_not_connected">Not connected</string>
+    <string name="archive_server_settings">Server settings</string>
+    <string name="archive_server_connect">Connect a server</string>
+    <string name="archive_server_send">Send to server</string>
+    <string name="archive_server_sending">Sending…</string>
+    <string name="archive_server_help">Sends the route points in your chosen dates through your webhook. They wait in a queue and are retried until the server accepts them.</string>
+    <string name="archive_back">Back to Archive</string>
 </resources>

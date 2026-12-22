@@ -13,10 +13,20 @@
     <string name="active_recording_map_start">بداية التسجيل الحالي · %1$s · %2$s</string>
     <string name="active_recording_map_summary">مسار التسجيل الحالي: معروض %1$d من %2$d نقطة.</string>
     <string name="archive_all_options">كل الخيارات</string>
+    <string name="archive_back">العودة إلى الأرشيف</string>
+    <string name="archive_change_folder">تغيير المجلد</string>
+    <string name="archive_choose_folder">اختيار مجلد</string>
     <string name="archive_delete_recipe_confirm">حذف الوصفة</string>
     <string name="archive_delete_recipe_title">حذف «%1$s»؟</string>
+    <string name="archive_destination_dawarich">خادم Dawarich الخاص بي</string>
+    <string name="archive_destination_files_detail">مجلد على هذا الجهاز أو ورقة المشاركة</string>
+    <string name="archive_destination_files_title">مجلد الملفات</string>
     <string name="archive_destination_folder">الملفات › %1$s</string>
+    <string name="archive_destination_my_server">خادمي</string>
+    <string name="archive_destination_server_detail">نقاط المسار المرسلة عبر الـ Webhook الخاص بك</string>
+    <string name="archive_destination_server_title">خادم Dawarich</string>
     <string name="archive_destination_share">ورقة المشاركة</string>
+    <string name="archive_destination_title">إرسال إلى</string>
     <string name="archive_done">تم</string>
     <string name="archive_export_daily_files">تصدير ملف لكل يوم</string>
     <plurals name="archive_export_files">
@@ -27,6 +37,7 @@
         <item quantity="many">تصدير %1$s ملفًا</item>
         <item quantity="other">تصدير %1$s ملف</item>
     </plurals>
+    <string name="archive_export_folder_header">مجلد التصدير</string>
     <string name="archive_new_recipe">وصفة جديدة</string>
     <string name="archive_outcome_outings">النزهات المسجلة</string>
     <plurals name="archive_outcome_points">
@@ -64,6 +75,14 @@
     <string name="archive_save_recipe_confirm">حفظ</string>
     <string name="archive_save_recipe_name">الاسم</string>
     <string name="archive_save_recipe_title">حفظ الوصفة</string>
+    <string name="archive_server_connect">ربط خادم</string>
+    <string name="archive_server_connected">متصل</string>
+    <string name="archive_server_header">الخادم</string>
+    <string name="archive_server_help">يرسل نقاط المسار في التواريخ المختارة عبر الـ Webhook الخاص بك. تنتظر في قائمة وتُعاد محاولة إرسالها حتى يقبلها الخادم.</string>
+    <string name="archive_server_not_connected">غير متصل</string>
+    <string name="archive_server_send">إرسال إلى الخادم</string>
+    <string name="archive_server_sending">جارٍ الإرسال…</string>
+    <string name="archive_server_settings">إعدادات الخادم</string>
     <string name="archive_unlock_export">فتح التصدير</string>
     <string name="atlas_add_stay">أضف إقامة</string>
     <string name="atlas_all_countries">كل الدول</string>
@@ -458,8 +477,8 @@
     <string name="export_delivery_failed">تعذّر إكمال الحفظ. استأنف أو اختر وجهة أخرى؛ وتحقّق من الوجهة السابقة بحثًا عن ملف غير مكتمل.</string>
     <string name="export_delivery_folder">حفظ الملف في مجلد التصدير</string>
     <string name="export_delivery_folder_help">اختر مجلد تصدير في الإعدادات لاستخدام التسليم إلى مجلد.</string>
-    <string name="export_delivery_folder_plan_policy">يتطلب تصدير الملفات خطة Whereday نشطة. يحتفظ التصدير إلى مجلد بالملفين عند وجود الاسم مسبقًا. اختر مجلدًا من الإعدادات.</string>
-    <string name="export_delivery_folder_policy_free">يحتفظ التصدير إلى مجلد بالملفين عند وجود الاسم مسبقًا. اختر مجلدًا من الإعدادات.</string>
+    <string name="export_delivery_folder_plan_policy">تصدير الملفات مشمول في كل خطط Whereday. يحتفظ التصدير إلى مجلد بالملفين عند وجود الاسم مسبقًا. اختر مجلدًا أعلاه.</string>
+    <string name="export_delivery_folder_policy_free">يحتفظ التصدير إلى مجلد بالملفين عند وجود الاسم مسبقًا. اختر مجلدًا أعلاه.</string>
     <string name="export_delivery_folder_required">اختر مجلد تصدير في الإعدادات أولًا.</string>
     <string name="export_delivery_help_free">اختر مكان مشاركة هذا الملف أو حفظه.</string>
     <string name="export_delivery_interrupted">انقطع الحفظ. استأنف الطلب المحفوظ أو ألغِه.</string>
@@ -1919,7 +1938,6 @@
     <string name="settings_stop_after">الإيقاف بعد</string>
     <string name="settings_system">النظام</string>
     <string name="settings_theme">السمة</string>
-    <string name="settings_webhooks">Webhooks</string>
     <string name="shell_archive">الأرشيف</string>
     <string name="shell_atlas">الأطلس</string>
     <string name="shell_export">تصدير</string>

@@ -7,6 +7,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
+import androidx.compose.material.icons.outlined.Dns
 import androidx.compose.material.icons.outlined.FileUpload
 import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material.icons.outlined.IosShare
@@ -68,6 +69,9 @@ private data class ExportPreviewResult(val request:ExportPreviewRequest,val text
     if(importing.phase!=com.bontecou.whereday.platform.HistoryImportPhase.idle) {HistoryImportScreen(graph.historyImports);return}
     val restoring by graph.backupRestore.state.collectAsStateWithLifecycle()
     if(restoring.phase!=com.bontecou.whereday.platform.BackupRestorePhase.idle) {BackupRestoreScreen(graph.backupRestore);return}
+    // Server settings (Dawarich and other webhooks) opens from the Send to sheet, as on iOS; it used to live in Settings › Webhook.
+    var serverSettings by rememberSaveable {mutableStateOf(false)}
+    if(serverSettings) {WebhookScreen(graph,stringResource(R.string.archive_back)) {serverSettings=false};return}
     // Null until the first read so re-entering Archive does not flash "0 route points" / "Nothing recorded yet".
     val count by remember(graph) {graph.history.dao.pointCount().map<Long,Long?> {it}}.collectAsStateWithLifecycle(null)
     val history=archiveHistory(count)
@@ -191,6 +195,33 @@ private data class ExportPreviewResult(val request:ExportPreviewRequest,val text
     val recipes by recipeStore.recipes.collectAsStateWithLifecycle()
     val matchingRecipe=recipes.matching(selection)
     var allOptions by rememberSaveable {mutableStateOf(false)}
+    var sendTo by rememberSaveable {mutableStateOf(false)}
+    val destinationStore=remember(context) {ArchiveDestinationStore.get(context)}
+    val destination by destinationStore.destination.collectAsStateWithLifecycle()
+    val webhook by graph.webhookController.state.collectAsStateWithLifecycle()
+    LaunchedEffect(Unit) {graph.webhookController.refresh()}
+    val webhookSettings=webhook.state?.configuration?.settings
+    val server=ArchiveServerStatus(configured=webhookSettings?.enabled==true,format=webhookSettings?.format?.let {recipeFormatName(it)},
+        error=webhook.failure?.let {webhookFailureText(it)})
+    val folderName=archiveFolderName(settings.exportFolder)
+    val folderPicker=rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) {uri->if(uri!=null) graph.settingsActions.folder(uri.toString())}
+    // Route points in the Archive's range go to the server through the webhook queue, as iOS "Send N files" does.
+    fun sendToServer() {
+        if(locked) {notice=null;plans=true;return}
+        if(!server.configured) {sendTo=false;serverSettings=true;return}
+        if(!busy && ready && !webhook.busy) graph.webhookController.sendHistory(options.copy(kind=DataKind.points))
+    }
+    if(sendTo) WorkspaceModalBottomSheet(onDismissRequest={sendTo=false},fullHeight=true) {
+        ArchiveDestinationSheetContent(destination,folderName,server,enabled=canEdit,deliverable=deliverable,canSaveAs=!splitDays && (extraFormats+format).size==1,
+            plans=purchase.enforced,actions=ArchiveDestinationActions(
+                select=destinationStore::select,
+                chooseFolder={folderPicker.launch(null)},
+                exportToFolder={sendTo=false;deliverOrUnlock("folder")},
+                share={sendTo=false;deliverOrUnlock("share")},
+                saveAs={sendTo=false;deliverOrUnlock("save")},
+                serverSettings={sendTo=false;serverSettings=true},
+                done={sendTo=false}))
+    }
     var savingRecipe by rememberSaveable {mutableStateOf(false)}
     var newRecipeName by rememberSaveable {mutableStateOf("")}
     var deletingRecipe by remember {mutableStateOf<ArchiveRecipe?>(null)}
@@ -237,11 +268,9 @@ private data class ExportPreviewResult(val request:ExportPreviewRequest,val text
             if(selection.outings) WdSectionFooter(stringResource(R.string.export_outings_help))
             WdSectionHeader(stringResource(R.string.export_redesign_section_send))
             ExportCard {
-                WdNavRow(stringResource(R.string.export_delivery_export_folder),icon=Icons.Outlined.Folder,enabled=deliverable && settings.exportFolder!=null) {allOptions=false;deliverOrUnlock("folder")}
-                WdNavRow(stringResource(R.string.export_delivery_share_export),Modifier.testTag("export-share"),icon=Icons.Outlined.IosShare,enabled=deliverable) {allOptions=false;deliverOrUnlock("share")}
-                WdNavRow(stringResource(R.string.export_delivery_save_export_as),Modifier.testTag("export-save-as"),divider=false,enabled=deliverable && !splitDays && (extraFormats+format).size==1) {allOptions=false;deliverOrUnlock("save")}
+                WdNavRow(stringResource(R.string.archive_destination_title),Modifier.testTag("archive-open-destination"),value=archiveDestinationPhrase(destination,folderName,server),
+                    icon=if(destination==ArchiveDestination.server) Icons.Outlined.Dns else Icons.Outlined.Folder,divider=false) {allOptions=false;sendTo=true}
             }
-            WdSectionFooter(stringResource(if(purchase.enforced) R.string.export_delivery_folder_plan_policy else R.string.export_delivery_folder_policy_free))
             ExportFilters(options,{graph.exportSettings.update(selection.copy(options=it))},kind,outings=selection.outings,enabled=canEdit,settingsReady=loadedSettings!=null && saved.ready)
             val presets=mapOf("readable" to FilenamePlanner.readablePattern,"compact" to FilenamePlanner.compactPattern,"folders" to FilenamePlanner.datedFoldersPattern)
             val presetLabels=mapOf("readable" to stringResource(R.string.export_filename_readable),"compact" to stringResource(R.string.export_filename_compact),"folders" to stringResource(R.string.export_filename_folders),"custom" to stringResource(R.string.export_filename_custom))
@@ -295,7 +324,7 @@ private data class ExportPreviewResult(val request:ExportPreviewRequest,val text
                     RecipeToken(archiveRangePhrase(options),"recipe-range") {allOptions=true},
                     RecipeToken(recipeFormatName(format),"recipe-format") {graph.exportSettings.update(selection.copy(format=formats[(formats.indexOf(format)+1)%formats.size]))},
                     RecipeToken(stringResource(if(!splitDays) R.string.archive_recipe_single else if(selection.outings) R.string.archive_recipe_split_outing else R.string.archive_recipe_split),"recipe-split") {graph.exportSettings.update(selection.copy(splitDays=!splitDays))},
-                    RecipeToken(archiveFolderName(settings.exportFolder)?.let {stringResource(R.string.archive_destination_folder,it)} ?: stringResource(R.string.archive_destination_share),"recipe-destination") {allOptions=true},
+                    RecipeToken(archiveDestinationPhrase(destination,folderName,server),"recipe-destination") {sendTo=true},
                 ),enabled=canEdit,onAllOptions={allOptions=true},Modifier.padding(horizontal=24.dp).padding(top=14.dp))
             }
             if(history==ArchiveHistory.empty) ExportCallout(stringResource(R.string.export_redesign_empty_body),Modifier.exportInset().padding(top=16.dp),title=stringResource(R.string.export_redesign_empty_title))
@@ -353,6 +382,10 @@ private data class ExportPreviewResult(val request:ExportPreviewRequest,val text
             WdDivider()
             Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal=16.dp).padding(top=12.dp,bottom=10.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
                 notice?.let {ExportCallout(exportDeliveryText(it,savedFiles),textModifier=Modifier.testTag("export-delivery-notice"),warning=it.isFailure)}
+                if(destination==ArchiveDestination.server) {
+                    webhook.failure?.let {ExportCallout(webhookFailureText(it),textModifier=Modifier.testTag("archive-server-notice"),warning=true)}
+                    webhook.feedback?.let {ExportCallout(webhookFeedbackText(it),textModifier=Modifier.testTag("archive-server-notice"))}
+                }
                 if(locked) Row(Modifier.fillMaxWidth().testTag("export-locked"),horizontalArrangement=Arrangement.spacedBy(8.dp),verticalAlignment=Alignment.CenterVertically) {
                     Icon(Icons.Outlined.Lock,null,Modifier.size(16.dp),tint=wd.textMuted)
                     Text(stringResource(R.string.export_delivery_locked),Modifier.weight(1f),style=WdType.caption,color=wd.textMuted)
@@ -361,15 +394,21 @@ private data class ExportPreviewResult(val request:ExportPreviewRequest,val text
                 progress?.let {Text(stringResource(R.string.export_delivery_progress,number.format(it.visits),number.format(it.points)),style=WdType.caption,color=wd.textMuted)}
                 if(operation==ExportUiOperation.delivery && exportJob?.isActive==true) ExportLink(stringResource(R.string.export_delivery_cancel_preparation),{exportJob?.cancel()},Modifier.testTag("export-cancel-operation"))
                 // iOS footer: Preview beside the primary action. Export goes to the chosen folder, otherwise the share sheet.
-                val toFolder=settings.exportFolder!=null
+                val toServer=destination==ArchiveDestination.server
+                val toFolder=!toServer && settings.exportFolder!=null
                 val fileCount=if(splitDays) null else (extraFormats+format).size
                 val exportLabel=when {
                     locked->stringResource(R.string.archive_unlock_export)
+                    toServer && webhook.busy->stringResource(R.string.archive_server_sending)
+                    toServer && !server.configured->stringResource(R.string.archive_server_connect)
+                    toServer->stringResource(R.string.archive_server_send)
                     fileCount!=null->pluralStringResource(R.plurals.archive_export_files,fileCount,number.format(fileCount))
                     else->stringResource(R.string.archive_export_daily_files)
                 }
                 val previewButton:@Composable (Modifier)->Unit={WdButton(stringResource(if(operation==ExportUiOperation.preview) R.string.export_preview_loading else R.string.archive_preview),{showPreview()},it.testTag("export-preview-start"),enabled=!busy && ready)}
-                val exportButton:@Composable (Modifier)->Unit={WdButton(exportLabel,{deliverOrUnlock(if(toFolder) "folder" else "share")},it.testTag("export-run"),emphasis=WdEmphasis.primary,enabled=deliverable,busy=operation==ExportUiOperation.delivery,icon=if(locked) Icons.Outlined.Lock else if(toFolder) Icons.Outlined.Folder else Icons.Outlined.IosShare)}
+                val exportButton:@Composable (Modifier)->Unit={WdButton(exportLabel,{if(toServer) sendToServer() else deliverOrUnlock(if(toFolder) "folder" else "share")},it.testTag("export-run"),emphasis=WdEmphasis.primary,
+                    enabled=if(toServer) !busy && ready && !webhook.busy else deliverable,busy=operation==ExportUiOperation.delivery || toServer && webhook.busy,
+                    icon=if(locked) Icons.Outlined.Lock else if(toServer) Icons.Outlined.Dns else if(toFolder) Icons.Outlined.Folder else Icons.Outlined.IosShare)}
                 if(stacked) {exportButton(Modifier);previewButton(Modifier)}
                 else Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp),verticalAlignment=Alignment.CenterVertically) {previewButton(Modifier.weight(1f));exportButton(Modifier.weight(1.6f))}
             }

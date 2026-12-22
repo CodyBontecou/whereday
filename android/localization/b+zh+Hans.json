@@ -1,7 +1,7 @@
 {
   "locale": "b+zh+Hans",
   "catalogLocale": "zh-Hans",
-  "defaultSourceSha256": "9f03c69b26b563361f42c13153c0d6b6c7e17b17376e2897e891e700d8d036fb",
+  "defaultSourceSha256": "5410886210938386ca4ac4fc6703f75d3c3ad901f0454a0e827bd636eb384ee2",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -380,7 +380,7 @@
     "export_delivery_failed": "保存未能完成。请继续或选择其他目标位置；并检查之前的目标位置中是否有不完整的文件。",
     "export_delivery_folder": "将文件保存到导出文件夹",
     "export_delivery_folder_help": "请在“设置”中选择导出文件夹，以使用文件夹导出。",
-    "export_delivery_folder_plan_policy": "导出文件需要有效的 Whereday 方案。导出到文件夹时，如果名称已存在，会保留两个文件。请在设置中选择文件夹。",
+    "export_delivery_folder_plan_policy": "每个 Whereday 方案都包含文件导出。导出到文件夹时，如果名称已存在，会保留两个文件。请在上方选择文件夹。",
     "export_delivery_folder_required": "请先在“设置”中选择导出文件夹。",
     "export_delivery_interrupted": "保存已中断。请继续或取消已保存的请求。",
     "export_delivery_locked": "所有方案均包含导出功能：周付、年付或终身。",
@@ -1640,7 +1640,6 @@
     "settings_stop_after": "停止时间",
     "settings_system": "跟随系统",
     "settings_theme": "主题",
-    "settings_webhooks": "Webhook",
     "shell_archive": "归档",
     "shell_atlas": "地图集",
     "shell_export": "导出",
@@ -2147,7 +2146,7 @@
     "widget_today_label": "今天",
     "workspace_visit_wait": "请先完成编辑此到访，再打开所选到访。",
     "automatic_export_policy_free": "每天一次的运行会重写当天至今的完整内容。错过的历史日期可以手动导出。",
-    "export_delivery_folder_policy_free": "导出到文件夹时，如果名称已存在，会保留两个文件。请在设置中选择文件夹。",
+    "export_delivery_folder_policy_free": "导出到文件夹时，如果名称已存在，会保留两个文件。请在上方选择文件夹。",
     "export_delivery_help_free": "请选择分享或保存此文件的位置。",
     "onboarding_export_note_free": "可每天定时导出到文件夹，也可只导出一次。",
     "automation_detail_exports": "按所请求的筛选条件生成完整文件。",
@@ -2239,6 +2238,25 @@
     },
     "archive_outcome_points": {
       "other": "%1$s 个路线点"
-    }
+    },
+    "archive_destination_title": "发送到",
+    "archive_destination_files_title": "文件夹",
+    "archive_destination_files_detail": "此设备上的文件夹或共享面板",
+    "archive_destination_server_title": "Dawarich 服务器",
+    "archive_destination_server_detail": "通过你的 Webhook 发送路线点",
+    "archive_destination_my_server": "我的服务器",
+    "archive_destination_dawarich": "我的 Dawarich 服务器",
+    "archive_export_folder_header": "导出文件夹",
+    "archive_choose_folder": "选择文件夹",
+    "archive_change_folder": "更改文件夹",
+    "archive_server_header": "服务器",
+    "archive_server_connected": "已连接",
+    "archive_server_not_connected": "未连接",
+    "archive_server_settings": "服务器设置",
+    "archive_server_connect": "连接服务器",
+    "archive_server_send": "发送到服务器",
+    "archive_server_sending": "正在发送…",
+    "archive_server_help": "通过你的 Webhook 发送所选日期的路线点。它们会在队列中等待，并重试直到服务器接受。",
+    "archive_back": "返回归档"
   }
 }
