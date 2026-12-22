@@ -285,6 +285,18 @@ final class DailyExportScheduler: ObservableObject {
         guard let container = await waitForModelContainer() else {
             return fail(String(localized: "No model container attached"))
         }
+        // myself.md as the Archive's destination: send what's new (missed days catch up), no files.
+        if MyselfConnection.shared.isScheduledDestination {
+            guard let run = await MyselfConnection.shared.send(.scheduled, container: container, now: now) else {
+                return fail(String(localized: "Already sending to myself.md"))
+            }
+            guard run.succeeded else { return fail(MyselfRunText.summary(run)) }
+            recordSuccess(now)
+            if let scheduledFireDate {
+                notificationScheduler.cancelFallbackNotification(fireDate: scheduledFireDate)
+            }
+            return .exported
+        }
         // An Archive recipe sending to Obsidian makes the vault the scheduled target.
         let writesToVault = ObsidianVaultStore.shared.isScheduledDestination
         guard writesToVault || ExportFolderManager.shared.hasDefaultFolder else {

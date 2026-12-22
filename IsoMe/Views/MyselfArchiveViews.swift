@@ -165,3 +165,85 @@ struct MyselfPresentation: ViewModifier {
             }
     }
 }
+
+/// RECENT RUNS on the Archive: what each send did, newest first, with a fix on failed runs (canvas: Runs).
+struct MyselfRecentRunsCard: View {
+    @ObservedObject var connection: MyselfConnection
+    var signIn: () -> Void
+    @Environment(\.openURL) private var openURL
+    private let shown = 5
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            HStack {
+                Text("RECENT RUNS")
+                    .font(TE.mono(.caption2))
+                    .tracking(1.5)
+                    .foregroundStyle(TE.textMuted)
+                Spacer()
+                if connection.historyPending, let from = connection.historyFrom {
+                    Text("HISTORY FROM \(from) · SENDING")
+                        .font(TE.mono(.caption2))
+                        .foregroundStyle(TE.textMuted)
+                }
+            }
+            .padding(.bottom, 10)
+
+            if connection.runs.isEmpty {
+                Text("Nothing sent yet. Your daily export sends what's new, or send now.")
+                    .font(.footnote)
+                    .foregroundStyle(TE.textMuted)
+                    .fixedSize(horizontal: false, vertical: true)
+            } else {
+                ForEach(Array(connection.runs.prefix(shown).enumerated()), id: \.element.id) { index, run in
+                    if index > 0 { Divider().overlay(TE.border).padding(.vertical, 8) }
+                    row(run)
+                }
+            }
+        }
+        .padding(16)
+        .background(RoundedRectangle(cornerRadius: 18).fill(TE.card))
+        .overlay(RoundedRectangle(cornerRadius: 18).strokeBorder(TE.border, lineWidth: 1))
+        .accessibilityIdentifier("myself-recent-runs")
+    }
+
+    private func row(_ run: MyselfRun) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 10) {
+            Image(systemName: run.succeeded ? "checkmark" : "exclamationmark.triangle")
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(run.succeeded ? TE.accent : TE.inkRust)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(MyselfRunText.summary(run))
+                    .font(.footnote)
+                    .foregroundStyle(run.succeeded ? TE.textPrimary : TE.inkRust)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text("\(run.finishedAt.formatted(date: .abbreviated, time: .shortened)) · \(kindText(run.kind))")
+                    .font(TE.mono(.caption2))
+                    .foregroundStyle(TE.textMuted)
+            }
+            Spacer(minLength: 8)
+            if let failure = run.failure, let title = MyselfRunText.fixTitle(failure) {
+                Button(title) { fix(run, failure) }
+                    .font(TE.mono(.caption2, weight: .bold))
+                    .tracking(1)
+                    .foregroundStyle(TE.accent)
+                    .frame(minHeight: 44)
+            }
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    private func kindText(_ kind: MyselfRun.Kind) -> String {
+        switch kind {
+        case .scheduled: String(localized: "Daily export")
+        case .manual: String(localized: "Sent now")
+        case .backfill: String(localized: "History")
+        }
+    }
+
+    private func fix(_ run: MyselfRun, _ failure: MyselfRunFailure) {
+        if failure.needsSignIn { signIn(); return }
+        if let url = run.fixURL ?? connection.status?.openURL { openURL(url) }
+    }
+}

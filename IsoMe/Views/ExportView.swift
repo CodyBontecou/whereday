@@ -337,6 +337,9 @@ struct ExportView: View {
         VStack(spacing: 12) {
             outcomeCard
             scheduleCard
+            if destination == .myself && (myself.isConnected || !myself.runs.isEmpty) {
+                MyselfRecentRunsCard(connection: myself) { showingMyselfConnect = true }
+            }
         }
         .padding(.horizontal, 16)
         .padding(.top, 18)
@@ -902,7 +905,8 @@ struct ExportView: View {
 
     /// Scheduled files go to the Obsidian vault when that's the destination, otherwise the export folder.
     private var hasScheduleTarget: Bool {
-        (destination == .obsidian && obsidianVault.hasVault) || exportFolderManager.hasDefaultFolder
+        (destination == .myself && myself.isConnected)
+            || (destination == .obsidian && obsidianVault.hasVault) || exportFolderManager.hasDefaultFolder
     }
 
     private var scheduleCard: some View {
@@ -951,7 +955,9 @@ struct ExportView: View {
                         scheduleLabel(
                             title: String(localized: "Repeat automatically"),
                             detail: storeManager.canExport
-                                ? String(localized: "Choose a folder for scheduled files first")
+                                ? (destination == .myself
+                                    ? String(localized: "Connect to myself.md first")
+                                    : String(localized: "Choose a folder for scheduled files first"))
                                 : String(localized: "Part of a Whereday plan")
                         )
                         Spacer(minLength: 0)
@@ -1085,6 +1091,8 @@ struct ExportView: View {
             if hasScheduleTarget && storeManager.canExport {
                 dailyExportSection
                 matchScheduleToRecipeRow
+            } else if destination == .myself {
+                myselfAccountSection
             } else {
                 exportFolderSection
             }
@@ -1669,85 +1677,90 @@ struct ExportView: View {
                             }
                         }
 
-                        TERow {
-                            HStack {
-                                Text("FILE LAYOUT")
-                                    .font(TE.mono(.caption, weight: .medium))
-                                    .tracking(1)
-                                    .foregroundStyle(TE.textPrimary)
-                                Spacer()
-                                Text("ONE FILE PER DAY")
-                                    .font(TE.mono(.caption2, weight: .medium))
-                                    .multilineTextAlignment(.trailing)
-                                    .foregroundStyle(TE.accent)
-                            }
-                        }
-
-                        if dailyScheduler.isIntervalSchedule {
+                        if destination == .myself {
+                            myselfScheduleRows
+                        } else {
                             TERow {
                                 HStack {
-                                    Text("UPDATE MODE")
+                                    Text("FILE LAYOUT")
+                                        .font(TE.mono(.caption, weight: .medium))
+                                        .tracking(1)
+                                        .foregroundStyle(TE.textPrimary)
+                                    Spacer()
+                                    Text("ONE FILE PER DAY")
+                                        .font(TE.mono(.caption2, weight: .medium))
+                                        .multilineTextAlignment(.trailing)
+                                        .foregroundStyle(TE.accent)
+                                }
+                            }
+
+                            if dailyScheduler.isIntervalSchedule {
+                                TERow {
+                                    HStack {
+                                        Text("UPDATE MODE")
+                                            .font(TE.mono(.caption, weight: .medium))
+                                            .tracking(1)
+                                            .foregroundStyle(TE.textPrimary)
+                                        Spacer()
+                                        Picker("", selection: Binding(
+                                            get: { dailyScheduler.fileMode },
+                                            set: { dailyScheduler.fileMode = $0 }
+                                        )) {
+                                            Text("REWRITE").tag(ScheduledExportFileMode.rewrite)
+                                            Text("APPEND").tag(ScheduledExportFileMode.append)
+                                        }
+                                        .labelsHidden()
+                                        .tint(TE.accent)
+                                    }
+                                }
+                            }
+
+                            TERow {
+                                HStack {
+                                    Text("FORMAT")
                                         .font(TE.mono(.caption, weight: .medium))
                                         .tracking(1)
                                         .foregroundStyle(TE.textPrimary)
                                     Spacer()
                                     Picker("", selection: Binding(
-                                        get: { dailyScheduler.fileMode },
-                                        set: { dailyScheduler.fileMode = $0 }
+                                        get: { dailyScheduler.format },
+                                        set: { dailyScheduler.format = $0 }
                                     )) {
-                                        Text("REWRITE").tag(ScheduledExportFileMode.rewrite)
-                                        Text("APPEND").tag(ScheduledExportFileMode.append)
+                                        Text("JSON").tag(ExportFormat.json)
+                                        Text("CSV").tag(ExportFormat.csv)
+                                        Text("MARKDOWN").tag(ExportFormat.markdown)
+                                        Text("OWNTRACKS").tag(ExportFormat.owntracks)
+                                        Text("OVERLAND").tag(ExportFormat.overland)
+                                        Text("GPX").tag(ExportFormat.gpx)
+                                        Text("KML").tag(ExportFormat.kml)
+                                        Text("GEOJSON").tag(ExportFormat.geojson)
                                     }
                                     .labelsHidden()
                                     .tint(TE.accent)
                                 }
                             }
-                        }
 
-                        TERow {
-                            HStack {
-                                Text("FORMAT")
-                                    .font(TE.mono(.caption, weight: .medium))
-                                    .tracking(1)
-                                    .foregroundStyle(TE.textPrimary)
-                                Spacer()
-                                Picker("", selection: Binding(
-                                    get: { dailyScheduler.format },
-                                    set: { dailyScheduler.format = $0 }
-                                )) {
-                                    Text("JSON").tag(ExportFormat.json)
-                                    Text("CSV").tag(ExportFormat.csv)
-                                    Text("MARKDOWN").tag(ExportFormat.markdown)
-                                    Text("OWNTRACKS").tag(ExportFormat.owntracks)
-                                    Text("OVERLAND").tag(ExportFormat.overland)
-                                    Text("GPX").tag(ExportFormat.gpx)
-                                    Text("KML").tag(ExportFormat.kml)
-                                    Text("GEOJSON").tag(ExportFormat.geojson)
+                            TERow {
+                                HStack {
+                                    Text("DATA")
+                                        .font(TE.mono(.caption, weight: .medium))
+                                        .tracking(1)
+                                        .foregroundStyle(TE.textPrimary)
+                                    Spacer()
+                                    Picker("", selection: Binding(
+                                        get: { dailyScheduler.dataKind },
+                                        set: { dailyScheduler.dataKind = $0 }
+                                    )) {
+                                        Text("VISITS").tag(ExportOptions.DataKind.visits)
+                                        Text("POINTS").tag(ExportOptions.DataKind.points)
+                                        Text("OUTINGS").tag(ExportOptions.DataKind.outings)
+                                        Text("ALL").tag(ExportOptions.DataKind.all)
+                                    }
+                                    .labelsHidden()
+                                    .tint(TE.accent)
                                 }
-                                .labelsHidden()
-                                .tint(TE.accent)
                             }
-                        }
 
-                        TERow {
-                            HStack {
-                                Text("DATA")
-                                    .font(TE.mono(.caption, weight: .medium))
-                                    .tracking(1)
-                                    .foregroundStyle(TE.textPrimary)
-                                Spacer()
-                                Picker("", selection: Binding(
-                                    get: { dailyScheduler.dataKind },
-                                    set: { dailyScheduler.dataKind = $0 }
-                                )) {
-                                    Text("VISITS").tag(ExportOptions.DataKind.visits)
-                                    Text("POINTS").tag(ExportOptions.DataKind.points)
-                                    Text("OUTINGS").tag(ExportOptions.DataKind.outings)
-                                    Text("ALL").tag(ExportOptions.DataKind.all)
-                                }
-                                .labelsHidden()
-                                .tint(TE.accent)
-                            }
                         }
 
                         TERow {
@@ -1803,7 +1816,50 @@ struct ExportView: View {
         }
     }
 
+    /// With myself.md the daily export sends only what's new; history set at connect keeps going out.
+    @ViewBuilder
+    private var myselfScheduleRows: some View {
+        TERow {
+            HStack {
+                Text("SENDS")
+                    .font(TE.mono(.caption, weight: .medium))
+                    .tracking(1)
+                    .foregroundStyle(TE.textPrimary)
+                Spacer()
+                Text("ONLY WHAT'S NEW")
+                    .font(TE.mono(.caption2, weight: .medium))
+                    .foregroundStyle(TE.accent)
+            }
+        }
+        TERow {
+            HStack {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("ALSO SEND HISTORY")
+                        .font(TE.mono(.caption, weight: .medium))
+                        .tracking(1)
+                        .foregroundStyle(TE.textPrimary)
+                    Text("First run only")
+                        .font(TE.mono(.caption2))
+                        .foregroundStyle(TE.textMuted)
+                }
+                Spacer()
+                Text(myselfHistoryText)
+                    .font(TE.mono(.caption2, weight: .medium))
+                    .multilineTextAlignment(.trailing)
+                    .foregroundStyle(TE.accent)
+            }
+        }
+    }
+
+    private var myselfHistoryText: String {
+        guard let from = myself.historyFrom else { return String(localized: "OFF") }
+        return myself.historyPending ? String(localized: "FROM \(from)") : String(localized: "SENT FROM \(from)")
+    }
+
     private func footerText(for scheduler: DailyExportScheduler) -> LocalizedStringKey {
+        if destination == .myself {
+            return "Each run sends the days that changed since the last one, so missed days catch up on their own. Nothing is sent twice."
+        }
         guard scheduler.isEnabled else {
             return "Automatically save one dated file for each local calendar day."
         }
