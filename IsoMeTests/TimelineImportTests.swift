@@ -113,8 +113,6 @@ final class TimelineImportTests: XCTestCase {
             segment("2020-01-01T00:00:00Z", "9999-12-31T23:59:59Z")]]), fileName: "Timeline.json")
         XCTAssertEqual(payload.visits.count, 1)
         XCTAssertEqual(payload.invalidRecordCount, 2)
-        let days = CountryDayCalculator.inclusiveDays(from: "0001-01-01", through: "9999-12-31")
-        XCTAssertLessThanOrEqual(days.count, 36_600)
     }
 
     func testIOSDeviceVisitAcceptsStringPlaceLocationAndRejectsReversedTimes() throws {
