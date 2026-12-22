@@ -168,6 +168,20 @@ Point (the JSON export's point fields):
 | `horizontalAccuracy` | number | Meters                                           |
 | `isOutlier`          | bool   | The app's GPS-glitch detector flagged this point |
 
+### How myself.md indexes them
+
+myself.md keeps each artifact whole and also indexes these records (the `source_id` is the artifact schema,
+`whereday.visits` or `whereday.points`, as with Agent Data v1):
+
+| Metric | Locator | Time |
+|---|---|---|
+| `whereday.visits#visit` | `/visits/i` | `arrivedAt` → `departedAt` |
+| `whereday.visits#place` | `/places/i` | none |
+| `whereday.points#point` | `/points/i` | `timestamp` |
+
+Day-level fields (`totalPoints`, `dateRange`) are not records. They stay readable in the whole artifact. A new field
+that should be its own record needs a word with the ingest workstream first.
+
 ### Example (synthetic)
 
 ```json
