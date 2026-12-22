@@ -13406,6 +13406,76 @@
         }
       }
     },
+    "%@ of %@ used" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم استخدام %@ من %@"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ব্যবহৃত, মোট %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ of %@ used"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ de %@ usados"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ utilisés sur %@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ इस्तेमाल हुए, कुल %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ / %@ 使用中"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Użyto %@ z %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ de %@ usados"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Занято %@ из %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已用 %@，共 %@"
+          }
+        }
+      }
+    },
     "%@ of days now show in Atlas." : {
       "localizations" : {
         "ar" : {
@@ -33381,6 +33451,76 @@
         }
       }
     },
+    "Also send history" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أرسل السجل أيضًا"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ইতিহাসও পাঠান"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Also send history"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enviar también el historial"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envoyer aussi l’historique"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इतिहास भी भेजें"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "履歴も送信"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wyślij też historię"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enviar também o histórico"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправить и историю"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同时发送历史记录"
+          }
+        }
+      }
+    },
     "ALTITUDE" : {
       "localizations" : {
         "ar" : {
@@ -47498,6 +47638,76 @@
         }
       }
     },
+    "CONNECT" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ربط"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "সংযুক্ত করুন"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CONNECT"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CONECTAR"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CONNECTER"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कनेक्ट करें"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "接続"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "POŁĄCZ"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CONECTAR"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ПОДКЛЮЧИТЬ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "连接"
+          }
+        }
+      }
+    },
     "Connect a server" : {
       "localizations" : {
         "ar" : {
@@ -47778,6 +47988,76 @@
         }
       }
     },
+    "Connect to myself.md" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الاتصال بـ myself.md"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "myself.md-এ সংযুক্ত করুন"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connect to myself.md"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conectar con myself.md"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se connecter à myself.md"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "myself.md से कनेक्ट करें"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "myself.mdに接続"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Połącz z myself.md"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conectar ao myself.md"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подключить myself.md"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "连接到 myself.md"
+          }
+        }
+      }
+    },
     "Connected" : {
       "localizations" : {
         "ar" : {
@@ -47918,6 +48198,76 @@
         }
       }
     },
+    "Connected. Change it or stop sending in Archive › All options." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "متصل. غيّره أو أوقف الإرسال من الأرشيف › كل الخيارات."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "সংযুক্ত। আর্কাইভ › সব বিকল্প-এ গিয়ে এটি বদলান বা পাঠানো বন্ধ করুন।"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connected. Change it or stop sending in Archive › All options."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conectado. Cámbialo o deja de enviar en Archivo › Todas las opciones."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connecté. Modifiez-le ou arrêtez l’envoi dans Archives › Toutes les options."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कनेक्ट हो गया। इसे बदलें या भेजना बंद करें: आर्काइव › सभी विकल्प में।"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "接続済み。変更または送信の停止は「アーカイブ › すべてのオプション」で行えます。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Połączono. Zmień to lub przestań wysyłać w Archiwum › Wszystkie opcje."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conectado. Altere ou pare de enviar em Acervo › Todas as opções."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подключено. Изменить или остановить отправку можно в разделе Архив › Все параметры."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已连接。可在“归档 › 所有选项”中更改或停止发送。"
+          }
+        }
+      }
+    },
     "Connecting Photos lets Whereday show pictures taken during this outing." : {
       "localizations" : {
         "ar" : {
@@ -48054,6 +48404,146 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "继续"
+          }
+        }
+      }
+    },
+    "Continue with Apple" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المتابعة باستخدام Apple"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple দিয়ে চালিয়ে যান"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continue with Apple"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuar con Apple"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuer avec Apple"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple के साथ जारी रखें"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appleで続ける"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontynuuj z Apple"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuar com a Apple"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Продолжить с Apple"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通过 Apple 继续"
+          }
+        }
+      }
+    },
+    "Continue with Google" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المتابعة باستخدام Google"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Google দিয়ে চালিয়ে যান"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continue with Google"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuar con Google"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuer avec Google"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Google के साथ जारी रखें"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Googleで続ける"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontynuuj z Google"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuar com o Google"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Продолжить с Google"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通过 Google 继续"
           }
         }
       }
@@ -49177,6 +49667,76 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "无法加载附近的商家。"
+          }
+        }
+      }
+    },
+    "Couldn't reach myself.md. Check your connection and try again." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّر الوصول إلى myself.md. تحقق من اتصالك وحاول مرة أخرى."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "myself.md-এ পৌঁছানো যায়নি। আপনার সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't reach myself.md. Check your connection and try again."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo conectar con myself.md. Revisa tu conexión e inténtalo de nuevo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de joindre myself.md. Vérifiez votre connexion et réessayez."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "myself.md तक नहीं पहुँच सके। अपना कनेक्शन जाँचें और फिर से कोशिश करें।"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "myself.mdに接続できませんでした。接続を確認して、もう一度お試しください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie udało się połączyć z myself.md. Sprawdź połączenie i spróbuj ponownie."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível acessar o myself.md. Verifique sua conexão e tente novamente."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось связаться с myself.md. Проверьте подключение и повторите попытку."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法连接 myself.md。请检查网络连接后重试。"
           }
         }
       }
@@ -61189,6 +61749,76 @@
         }
       }
     },
+    "Encrypted at rest. Only you can see it until you share." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مشفّرة أثناء التخزين. لا يراها أحد غيرك حتى تشاركها."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "সংরক্ষিত অবস্থায় এনক্রিপ্ট করা। আপনি শেয়ার না করা পর্যন্ত শুধু আপনিই দেখতে পারেন।"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encrypted at rest. Only you can see it until you share."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cifrado en reposo. Solo tú puedes verlo hasta que lo compartas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chiffré au repos. Vous seul pouvez le voir jusqu’à ce que vous le partagiez."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "स्टोरेज में एन्क्रिप्टेड। जब तक आप शेयर न करें, सिर्फ़ आप इसे देख सकते हैं।"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存時に暗号化。共有するまで、見られるのはあなただけです。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Szyfrowane w spoczynku. Tylko ty to widzisz, dopóki nie udostępnisz."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Criptografado em repouso. Só você vê até compartilhar."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зашифровано при хранении. Пока вы не поделитесь, видите это только вы."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "静态加密存储。在你分享之前，只有你能看到。"
+          }
+        }
+      }
+    },
     "END" : {
       "localizations" : {
         "ar" : {
@@ -66403,6 +67033,77 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "导出我的 %@，时间为 %@，格式为 %@，%@，保存到 %@。"
+          }
+        }
+      }
+    },
+    "Export my %@ from %@ into %@." : {
+      "comment" : "Archive recipe sentence when sending to myself.md, which has a fixed format. Placeholders are tappable choices: data, date range, destination.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صدّر %@ الخاصة بي من %@ إلى %@."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "আমার %@ রপ্তানি করুন: %@, গন্তব্য %@।"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export my %@ from %@ into %@."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportar mis %@ de %@ a %@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exporter mes %@ pour %@ vers %@."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ निर्यात करें — %@ की, %@ में।"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@（%@）を%@に書き出す。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eksportuj moje %@ (%@) → %@."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportar %@ (%@) para %@."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Экспортировать мои %@ за %@ → %@."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "导出我的 %@，时间为 %@，保存到 %@。"
           }
         }
       }
@@ -73571,6 +74272,76 @@
         }
       }
     },
+    "From %@. Newest days go first." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "منذ %@. تُرسل الأيام الأحدث أولًا."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ থেকে। নতুন দিনগুলো আগে যায়।"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From %@. Newest days go first."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desde el %@. Los días más recientes van primero."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Depuis le %@. Les jours les plus récents partent en premier."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ से। सबसे नए दिन पहले भेजे जाते हैं।"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@から。新しい日から順に送信します。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Od %@. Najnowsze dni idą pierwsze."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desde %@. Os dias mais recentes vão primeiro."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "С %@. Сначала отправляются самые новые дни."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "从 %@ 开始。最新的日期优先发送。"
+          }
+        }
+      }
+    },
     "Future automatic visits inside this radius use the saved name. Choose 25–10,000 meters. Editing a saved location does not change past visits." : {
       "extractionState" : "stale",
       "localizations" : {
@@ -79841,6 +80612,146 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "包含更早的历史记录"
+          }
+        }
+      }
+    },
+    "INCLUDED WITH YOUR PLAN" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مُضمَّن في خطتك"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "আপনার প্ল্যানে অন্তর্ভুক্ত"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "INCLUDED WITH YOUR PLAN"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "INCLUIDO EN TU PLAN"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "INCLUS DANS VOTRE FORFAIT"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपके प्लान में शामिल"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プランに含まれています"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "W CENIE TWOJEGO PLANU"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "INCLUÍDO NO SEU PLANO"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ВХОДИТ В ВАШ ПЛАН"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "包含在你的方案中"
+          }
+        }
+      }
+    },
+    "Included with your Whereday plan. Already claimed myself.md access? Use the same account. Stop sending any time in Archive." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مُضمَّن في خطة Whereday. هل حصلت على وصول myself.md من قبل؟ استخدم الحساب نفسه. أوقف الإرسال في أي وقت من الأرشيف."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "আপনার Whereday প্ল্যানে অন্তর্ভুক্ত। আগেই myself.md অ্যাক্সেস নিয়েছেন? একই অ্যাকাউন্ট ব্যবহার করুন। আর্কাইভ থেকে যেকোনো সময় পাঠানো বন্ধ করুন।"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Included with your Whereday plan. Already claimed myself.md access? Use the same account. Stop sending any time in Archive."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incluido en tu plan de Whereday. ¿Ya obtuviste acceso a myself.md? Usa la misma cuenta. Deja de enviar cuando quieras en Archivo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inclus dans votre forfait Whereday. Vous avez déjà obtenu l’accès à myself.md ? Utilisez le même compte. Arrêtez l’envoi à tout moment dans Archives."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपके Whereday प्लान में शामिल। पहले से myself.md एक्सेस ले चुके हैं? वही खाता इस्तेमाल करें। आर्काइव में कभी भी भेजना बंद करें।"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wheredayのプランに含まれています。myself.mdのアクセスをすでに受け取っている場合は、同じアカウントを使ってください。送信はアーカイブでいつでも停止できます。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "W cenie planu Whereday. Masz już dostęp do myself.md? Użyj tego samego konta. Wysyłanie zatrzymasz w każdej chwili w Archiwum."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incluído no seu plano do Whereday. Já resgatou o acesso ao myself.md? Use a mesma conta. Pare de enviar quando quiser em Acervo."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Входит в ваш план Whereday. Уже получили доступ к myself.md? Используйте ту же учётную запись. Остановить отправку можно в любой момент в Архиве."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "包含在你的 Whereday 方案中。已领取 myself.md 权限？请使用同一账户。可随时在“归档”中停止发送。"
           }
         }
       }
@@ -90104,6 +91015,76 @@
         }
       }
     },
+    "MANAGE STORAGE" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إدارة التخزين"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "স্টোরেজ পরিচালনা"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MANAGE STORAGE"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GESTIONAR ALMACENAMIENTO"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GÉRER LE STOCKAGE"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "स्टोरेज प्रबंधित करें"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ストレージを管理"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ZARZĄDZAJ MIEJSCEM"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GERENCIAR ARMAZENAMENTO"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "УПРАВЛЕНИЕ ХРАНИЛИЩЕМ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "管理存储空间"
+          }
+        }
+      }
+    },
     "Manage subscription" : {
       "localizations" : {
         "ar" : {
@@ -97473,6 +98454,356 @@
         }
       }
     },
+    "MYSELF.MD ACCOUNT" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حساب MYSELF.MD"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MYSELF.MD অ্যাকাউন্ট"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MYSELF.MD ACCOUNT"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CUENTA DE MYSELF.MD"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "COMPTE MYSELF.MD"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MYSELF.MD खाता"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MYSELF.MDアカウント"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KONTO MYSELF.MD"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CONTA DO MYSELF.MD"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "АККАУНТ MYSELF.MD"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MYSELF.MD 账户"
+          }
+        }
+      }
+    },
+    "myself.md comes with a Whereday plan. Use the Apple Account that has your plan, or restore purchases, then try again. If this plan is already connected to another myself.md account, sign in with that one." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يأتي myself.md مع خطة Whereday. استخدم حساب Apple الذي يتضمن خطتك، أو استعد المشتريات، ثم حاول مرة أخرى. إذا كانت هذه الخطة مرتبطة بالفعل بحساب myself.md آخر، فسجّل الدخول به."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "myself.md একটি Whereday প্ল্যানের সাথে আসে। যে Apple অ্যাকাউন্টে আপনার প্ল্যান আছে সেটি ব্যবহার করুন, বা কেনাকাটা পুনরুদ্ধার করুন, তারপর আবার চেষ্টা করুন। এই প্ল্যান যদি আগে থেকেই অন্য একটি myself.md অ্যাকাউন্টে সংযুক্ত থাকে, তাহলে সেটি দিয়ে সাইন ইন করুন।"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "myself.md comes with a Whereday plan. Use the Apple Account that has your plan, or restore purchases, then try again. If this plan is already connected to another myself.md account, sign in with that one."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "myself.md viene con un plan de Whereday. Usa la cuenta de Apple que tiene tu plan o restaura las compras y vuelve a intentarlo. Si este plan ya está conectado a otra cuenta de myself.md, inicia sesión con esa."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "myself.md est fourni avec un forfait Whereday. Utilisez le compte Apple qui détient votre forfait, ou restaurez vos achats, puis réessayez. Si ce forfait est déjà connecté à un autre compte myself.md, connectez-vous avec celui-ci."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "myself.md, Whereday प्लान के साथ आता है। वह Apple खाता इस्तेमाल करें जिसमें आपका प्लान है, या खरीदारी बहाल करें, फिर से कोशिश करें। अगर यह प्लान पहले से किसी दूसरे myself.md खाते से जुड़ा है, तो उसी से साइन इन करें।"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "myself.mdはWheredayのプランに付属しています。プランのあるAppleアカウントを使うか、購入を復元してから、もう一度お試しください。このプランがすでに別のmyself.mdアカウントに接続されている場合は、そのアカウントでサインインしてください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "myself.md jest dostępny z planem Whereday. Użyj konta Apple, na którym masz plan, lub przywróć zakupy, a potem spróbuj ponownie. Jeśli ten plan jest już połączony z innym kontem myself.md, zaloguj się na nie."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O myself.md vem com um plano do Whereday. Use a Conta Apple que tem seu plano ou restaure as compras e tente novamente. Se este plano já estiver conectado a outra conta do myself.md, entre com ela."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "myself.md входит в план Whereday. Используйте Аккаунт Apple, в котором оформлен план, или восстановите покупки и повторите попытку. Если этот план уже подключён к другой учётной записи myself.md, войдите в неё."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "myself.md 随 Whereday 方案提供。请使用拥有该方案的 Apple 账户，或恢复购买，然后重试。如果此方案已连接到另一个 myself.md 账户，请使用该账户登录。"
+          }
+        }
+      }
+    },
+    "myself.md included" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "myself.md مُضمَّن"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "myself.md অন্তর্ভুক্ত"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "myself.md included"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "myself.md incluido"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "myself.md inclus"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "myself.md शामिल"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "myself.md付き"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "myself.md w cenie"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "myself.md incluído"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "myself.md включён"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "含 myself.md"
+          }
+        }
+      }
+    },
+    "myself.md reads it to run your agents and insights across apps, like time away from home next to your sleep." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يقرؤها myself.md لتشغيل وكلائك ورؤاك عبر التطبيقات، مثل الوقت الذي تقضيه خارج المنزل بجانب نومك."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "myself.md এটি পড়ে বিভিন্ন অ্যাপ জুড়ে আপনার এজেন্ট ও ইনসাইট চালাতে, যেমন আপনার ঘুমের পাশাপাশি বাড়ির বাইরে কাটানো সময়।"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "myself.md reads it to run your agents and insights across apps, like time away from home next to your sleep."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "myself.md lo lee para ejecutar tus agentes y análisis entre apps, como el tiempo fuera de casa junto a tu sueño."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "myself.md les lit pour faire tourner vos agents et analyses entre apps, comme le temps passé hors de chez vous à côté de votre sommeil."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "myself.md इसे पढ़कर ऐप्स के बीच आपके एजेंट और इनसाइट चलाता है, जैसे आपकी नींद के साथ घर से बाहर बिताया समय।"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "myself.mdはこれを読み取り、アプリをまたいだエージェントやインサイトに使います。たとえば、睡眠と並べた外出時間などです。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "myself.md odczytuje je, by uruchamiać twoich agentów i analizy łączące aplikacje, np. czas poza domem obok snu."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O myself.md lê isso para rodar seus agentes e insights entre apps, como o tempo fora de casa ao lado do seu sono."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "myself.md читает эти данные, чтобы запускать ваших агентов и аналитику по всем приложениям — например, время вне дома рядом со сном."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "myself.md 会读取这些数据，在各个应用之间运行你的智能体和洞察，例如将离家时间与睡眠放在一起。"
+          }
+        }
+      }
+    },
+    "MYSELF.MD RECORDS" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سجلات MYSELF.MD"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MYSELF.MD রেকর্ড"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MYSELF.MD RECORDS"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "REGISTROS DE MYSELF.MD"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ENREGISTREMENTS MYSELF.MD"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MYSELF.MD रिकॉर्ड"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MYSELF.MDレコード"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "REKORDY MYSELF.MD"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "REGISTROS DO MYSELF.MD"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ЗАПИСИ MYSELF.MD"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MYSELF.MD 记录"
+          }
+        }
+      }
+    },
     "Name" : {
       "localizations" : {
         "ar" : {
@@ -104542,6 +105873,76 @@
         }
       }
     },
+    "Not connected" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "غير متصل"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "সংযুক্ত নয়"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not connected"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No conectado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non connecté"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कनेक्ट नहीं है"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未接続"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie połączono"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não conectado"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не подключено"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未连接"
+          }
+        }
+      }
+    },
     "Not here" : {
       "localizations" : {
         "ar" : {
@@ -104959,6 +106360,496 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "未选择"
+          }
+        }
+      }
+    },
+    "Not sent: couldn't reach myself.md. Tries again with the next export." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يُرسل: تعذّر الوصول إلى myself.md. ستُعاد المحاولة مع التصدير التالي."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "পাঠানো হয়নি: myself.md-এ পৌঁছানো যায়নি। পরের রপ্তানিতে আবার চেষ্টা করবে।"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not sent: couldn't reach myself.md. Tries again with the next export."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No enviado: no se pudo conectar con myself.md. Se reintentará con la próxima exportación."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non envoyé : impossible de joindre myself.md. Nouvel essai à la prochaine exportation."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नहीं भेजा गया: myself.md तक नहीं पहुँच सके। अगले निर्यात के साथ फिर कोशिश होगी।"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未送信：myself.mdに接続できませんでした。次回のエクスポートで再試行します。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie wysłano: brak połączenia z myself.md. Ponowna próba przy następnym eksporcie."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não enviado: não foi possível acessar o myself.md. Tenta de novo na próxima exportação."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не отправлено: не удалось связаться с myself.md. Повторная попытка — при следующем экспорте."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未发送：无法连接 myself.md。将在下次导出时重试。"
+          }
+        }
+      }
+    },
+    "Not sent: myself.md couldn't read a file" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يُرسل: تعذّر على myself.md قراءة ملف"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "পাঠানো হয়নি: myself.md একটি ফাইল পড়তে পারেনি"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not sent: myself.md couldn't read a file"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No enviado: myself.md no pudo leer un archivo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non envoyé : myself.md n’a pas pu lire un fichier"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नहीं भेजा गया: myself.md एक फ़ाइल नहीं पढ़ सका"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未送信：myself.mdがファイルを読み取れませんでした"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie wysłano: myself.md nie mógł odczytać pliku"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não enviado: o myself.md não conseguiu ler um arquivo"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не отправлено: myself.md не смог прочитать файл"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未发送：myself.md 无法读取某个文件"
+          }
+        }
+      }
+    },
+    "Not sent: signed out of myself.md" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يُرسل: تم تسجيل الخروج من myself.md"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "পাঠানো হয়নি: myself.md থেকে সাইন আউট হয়ে গেছে"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not sent: signed out of myself.md"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No enviado: se cerró la sesión de myself.md"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non envoyé : déconnecté de myself.md"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नहीं भेजा गया: myself.md से साइन आउट हो गए"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未送信：myself.mdからサインアウトされています"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie wysłano: wylogowano z myself.md"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não enviado: você saiu do myself.md"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не отправлено: выполнен выход из myself.md"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未发送：已退出 myself.md 登录"
+          }
+        }
+      }
+    },
+    "Not sent: this connection belongs to another app" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يُرسل: هذا الاتصال يخص تطبيقًا آخر"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "পাঠানো হয়নি: এই সংযোগটি অন্য একটি অ্যাপের"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not sent: this connection belongs to another app"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No enviado: esta conexión pertenece a otra app"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non envoyé : cette connexion appartient à une autre app"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नहीं भेजा गया: यह कनेक्शन किसी दूसरे ऐप का है"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未送信：この接続は別のアプリのものです"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie wysłano: to połączenie należy do innej aplikacji"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não enviado: esta conexão pertence a outro app"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не отправлено: это подключение принадлежит другому приложению"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未发送：此连接属于另一个应用"
+          }
+        }
+      }
+    },
+    "Not sent: this phone was disconnected on myself.md" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يُرسل: تم فصل هذا الهاتف على myself.md"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "পাঠানো হয়নি: myself.md-এ এই ফোনের সংযোগ বিচ্ছিন্ন করা হয়েছে"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not sent: this phone was disconnected on myself.md"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No enviado: este teléfono se desconectó en myself.md"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non envoyé : ce téléphone a été déconnecté sur myself.md"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नहीं भेजा गया: myself.md पर इस फ़ोन को डिस्कनेक्ट कर दिया गया"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未送信：この端末はmyself.mdで接続解除されました"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie wysłano: ten telefon został odłączony w myself.md"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não enviado: este celular foi desconectado no myself.md"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не отправлено: этот телефон отключён в myself.md"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未发送：此手机已在 myself.md 上断开连接"
+          }
+        }
+      }
+    },
+    "Not sent: your myself.md storage is full" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يُرسل: مساحة تخزين myself.md ممتلئة"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "পাঠানো হয়নি: আপনার myself.md স্টোরেজ ভরে গেছে"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not sent: your myself.md storage is full"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No enviado: tu almacenamiento de myself.md está lleno"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non envoyé : votre stockage myself.md est plein"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नहीं भेजा गया: आपका myself.md स्टोरेज भर गया है"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未送信：myself.mdのストレージがいっぱいです"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie wysłano: brak miejsca w myself.md"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não enviado: seu armazenamento do myself.md está cheio"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не отправлено: хранилище myself.md заполнено"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未发送：你的 myself.md 存储空间已满"
+          }
+        }
+      }
+    },
+    "Not sent: your Whereday plan isn't active" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يُرسل: خطة Whereday غير نشطة"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "পাঠানো হয়নি: আপনার Whereday প্ল্যান সক্রিয় নয়"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not sent: your Whereday plan isn't active"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No enviado: tu plan de Whereday no está activo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non envoyé : votre forfait Whereday n’est pas actif"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नहीं भेजा गया: आपका Whereday प्लान सक्रिय नहीं है"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未送信：Wheredayのプランが有効ではありません"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie wysłano: twój plan Whereday jest nieaktywny"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não enviado: seu plano do Whereday não está ativo"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не отправлено: ваш план Whereday не активен"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未发送：你的 Whereday 方案未生效"
           }
         }
       }
@@ -106084,6 +107975,76 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "没有与“%@”匹配的内容。"
+          }
+        }
+      }
+    },
+    "Nothing is shared with anyone until you choose, person by person, on myself.md." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا تتم مشاركة أي شيء مع أي أحد حتى تختار أنت، شخصًا بشخص، على myself.md."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "myself.md-এ আপনি একে একে প্রত্যেক ব্যক্তিকে বেছে না নেওয়া পর্যন্ত কারও সাথে কিছুই শেয়ার হয় না।"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing is shared with anyone until you choose, person by person, on myself.md."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se comparte nada con nadie hasta que tú lo elijas, persona por persona, en myself.md."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rien n’est partagé avec qui que ce soit tant que vous ne le choisissez pas, personne par personne, sur myself.md."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जब तक आप myself.md पर एक-एक व्यक्ति चुनकर तय न करें, किसी के साथ कुछ भी शेयर नहीं होता।"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "myself.mdで一人ずつ選ぶまで、誰とも何も共有されません。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nic nie jest nikomu udostępniane, dopóki sam nie wybierzesz, osoba po osobie, na myself.md."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nada é compartilhado com ninguém até você escolher, pessoa por pessoa, no myself.md."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ничего не передаётся никому, пока вы не выберете получателей по одному на myself.md."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在你于 myself.md 上逐人选择之前，不会与任何人分享任何内容。"
           }
         }
       }
@@ -110508,6 +112469,76 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "打开地图过滤器"
+          }
+        }
+      }
+    },
+    "Open myself.md" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فتح myself.md"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "myself.md খুলুন"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open myself.md"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir myself.md"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir myself.md"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "myself.md खोलें"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "myself.mdを開く"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otwórz myself.md"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir o myself.md"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открыть myself.md"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开 myself.md"
           }
         }
       }
@@ -120264,6 +122295,76 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "地点和到访"
+          }
+        }
+      }
+    },
+    "PLACES ARE SENSITIVE" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الأماكن معلومات حساسة"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "স্থান সংবেদনশীল তথ্য"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PLACES ARE SENSITIVE"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LOS LUGARES SON SENSIBLES"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LES LIEUX SONT SENSIBLES"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जगहें संवेदनशील होती हैं"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "場所は機微な情報です"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MIEJSCA TO DANE WRAŻLIWE"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LUGARES SÃO SENSÍVEIS"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "МЕСТА — ЛИЧНЫЕ ДАННЫЕ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "地点属于敏感信息"
           }
         }
       }
@@ -139190,6 +141291,76 @@
         }
       }
     },
+    "SEE PLANS" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عرض الخطط"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "প্ল্যান দেখুন"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SEE PLANS"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VER PLANES"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VOIR LES FORMULES"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "प्लान देखें"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プランを見る"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ZOBACZ PLANY"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VER PLANOS"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ПОСМОТРЕТЬ ПЛАНЫ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "查看方案"
+          }
+        }
+      }
+    },
     "See visits, distance, location points, current location, and remaining session time right on the watch." : {
       "localizations" : {
         "ar" : {
@@ -141230,6 +143401,76 @@
         }
       }
     },
+    "Send to myself.md" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إرسال إلى myself.md"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "myself.md-এ পাঠান"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send to myself.md"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enviar a myself.md"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envoyer vers myself.md"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "myself.md पर भेजें"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "myself.mdに送信"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wyślij do myself.md"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enviar para o myself.md"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправить в myself.md"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "发送到 myself.md"
+          }
+        }
+      }
+    },
     "SEND TO YOUR OWN SERVER" : {
       "localizations" : {
         "ar" : {
@@ -141296,6 +143537,76 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "发送到你自己的服务器"
+          }
+        }
+      }
+    },
+    "Send your places to your own cloud and explore them on the web." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أرسل أماكنك إلى سحابتك الخاصة واستكشفها على الويب."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "আপনার স্থানগুলো নিজের ক্লাউডে পাঠান এবং ওয়েবে ঘুরে দেখুন।"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send your places to your own cloud and explore them on the web."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envía tus lugares a tu propia nube y explóralos en la web."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envoyez vos lieux dans votre propre cloud et explorez-les sur le web."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अपनी जगहें अपने ख़ुद के क्लाउड पर भेजें और उन्हें वेब पर देखें।"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "場所を自分専用のクラウドに送り、Webで振り返れます。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wysyłaj swoje miejsca do własnej chmury i przeglądaj je w sieci."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envie seus lugares para sua própria nuvem e explore-os na web."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправляйте свои места в собственное облако и изучайте их в браузере."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "把你的地点发送到你自己的云端，在网页上浏览。"
           }
         }
       }
@@ -141716,6 +144027,256 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已将 %lld 个文件发送到 %@"
+          }
+        }
+      }
+    },
+    "Sent %lld new records" : {
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "تم إرسال %lld سجلات جديدة"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "تم إرسال %lld سجلًا جديدًا"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "تم إرسال %lld سجل جديد"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "تم إرسال %lld سجل جديد"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "تم إرسال %lld سجلين جديدين"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "تم إرسال %lld سجل جديد"
+                }
+              }
+            }
+          }
+        },
+        "bn" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lldটি নতুন রেকর্ড পাঠানো হয়েছে"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lldটি নতুন রেকর্ড পাঠানো হয়েছে"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Sent %lld new record"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Sent %lld new records"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Se envió %lld registro nuevo"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Se enviaron %lld registros nuevos"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld nouveaux enregistrements envoyés"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld nouvel enregistrement envoyé"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld nouveaux enregistrements envoyés"
+                }
+              }
+            }
+          }
+        },
+        "hi" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld नया रिकॉर्ड भेजा गया"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld नए रिकॉर्ड भेजे गए"
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld件の新しいレコードを送信しました"
+                }
+              }
+            }
+          }
+        },
+        "pl" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Wysłano %lld nowe rekordy"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Wysłano %lld nowych rekordów"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Wysłano %lld nowy rekord"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Wysłano %lld nowego rekordu"
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld novos registros enviados"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld novo registro enviado"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld novos registros enviados"
+                }
+              }
+            }
+          }
+        },
+        "ru" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Отправлено %lld новые записи"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Отправлено %lld новых записей"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Отправлена %lld новая запись"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Отправлено %lld новой записи"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "已发送 %lld 条新记录"
+                }
+              }
+            }
           }
         }
       }
@@ -146639,6 +149200,76 @@
         }
       }
     },
+    "SIGN IN AGAIN" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سجّل الدخول مجددًا"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "আবার সাইন ইন করুন"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SIGN IN AGAIN"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "INICIAR SESIÓN DE NUEVO"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SE RECONNECTER"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फिर से साइन इन करें"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再度サインイン"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ZALOGUJ SIĘ PONOWNIE"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ENTRAR DE NOVO"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ВОЙТИ СНОВА"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重新登录"
+          }
+        }
+      }
+    },
     "SIGN-IN" : {
       "localizations" : {
         "ar" : {
@@ -146775,6 +149406,76 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "登录方式、间隔和批量大小"
+          }
+        }
+      }
+    },
+    "Signing in to myself.md didn't finish. Try again." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يكتمل تسجيل الدخول إلى myself.md. حاول مرة أخرى."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "myself.md-এ সাইন ইন শেষ হয়নি। আবার চেষ্টা করুন।"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signing in to myself.md didn't finish. Try again."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se completó el inicio de sesión en myself.md. Inténtalo de nuevo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La connexion à myself.md n’a pas abouti. Réessayez."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "myself.md में साइन इन पूरा नहीं हुआ। फिर से कोशिश करें।"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "myself.mdへのサインインが完了しませんでした。もう一度お試しください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logowanie do myself.md nie zostało dokończone. Spróbuj ponownie."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A entrada no myself.md não foi concluída. Tente novamente."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вход в myself.md не завершён. Попробуйте ещё раз."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "myself.md 登录未完成。请重试。"
           }
         }
       }
@@ -150701,6 +153402,216 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "停止路线"
+          }
+        }
+      }
+    },
+    "Stop sending" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إيقاف الإرسال"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "পাঠানো বন্ধ করুন"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop sending"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dejar de enviar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrêter l’envoi"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "भेजना बंद करें"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "送信を停止"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przestań wysyłać"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parar de enviar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прекратить отправку"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "停止发送"
+          }
+        }
+      }
+    },
+    "STOP SENDING TO MYSELF.MD" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إيقاف الإرسال إلى MYSELF.MD"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MYSELF.MD-এ পাঠানো বন্ধ করুন"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "STOP SENDING TO MYSELF.MD"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DEJAR DE ENVIAR A MYSELF.MD"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ARRÊTER L’ENVOI VERS MYSELF.MD"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MYSELF.MD पर भेजना बंद करें"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MYSELF.MDへの送信を停止"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PRZESTAŃ WYSYŁAĆ DO MYSELF.MD"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PARAR DE ENVIAR AO MYSELF.MD"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ПРЕКРАТИТЬ ОТПРАВКУ В MYSELF.MD"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "停止发送到 MYSELF.MD"
+          }
+        }
+      }
+    },
+    "Stop sending to myself.md?" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إيقاف الإرسال إلى myself.md؟"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "myself.md-এ পাঠানো বন্ধ করবেন?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop sending to myself.md?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Dejar de enviar a myself.md?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrêter l’envoi vers myself.md ?"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "myself.md पर भेजना बंद करें?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "myself.mdへの送信を停止しますか？"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przestać wysyłać do myself.md?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parar de enviar ao myself.md?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прекратить отправку в myself.md?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "停止发送到 myself.md？"
           }
         }
       }
@@ -158344,6 +161255,76 @@
         }
       }
     },
+    "They're never shared, even under “Share all”, unless you turn places on for that person." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا تتم مشاركتها أبدًا، حتى مع «Share all»، ما لم تفعّل الأماكن لذلك الشخص."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Share all” চালু থাকলেও এগুলো কখনো শেয়ার হয় না, যদি না আপনি সেই ব্যক্তির জন্য স্থান চালু করেন।"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "They're never shared, even under “Share all”, unless you turn places on for that person."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nunca se comparten, ni siquiera con «Share all», a menos que actives los lugares para esa persona."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ils ne sont jamais partagés, même avec « Share all », sauf si vous activez les lieux pour cette personne."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Share all” में भी ये कभी शेयर नहीं होतीं, जब तक आप उस व्यक्ति के लिए जगहें चालू न करें।"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「Share all」でも、その人に対して場所をオンにしない限り共有されません。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nigdy nie są udostępniane, nawet przy „Share all”, chyba że włączysz miejsca dla tej osoby."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nunca são compartilhados, nem com “Share all”, a menos que você ative os lugares para essa pessoa."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Они никогда не передаются, даже при «Share all», если вы не включите места для этого человека."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "即使开启“Share all”，也不会分享地点，除非你为此人开启地点。"
+          }
+        }
+      }
+    },
     "This backup version is not supported. Update Whereday before restoring it." : {
       "localizations" : {
         "ar" : {
@@ -159387,6 +162368,76 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "这将永久删除所有到访、位置点、出行、已保存的地点、照片匹配和手动国家停留。此操作无法撤销。"
+          }
+        }
+      }
+    },
+    "This phone stops sending. What's already on myself.md stays there; delete it in myself.md under Apps and storage." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سيتوقف هذا الهاتف عن الإرسال. يبقى ما هو موجود على myself.md هناك؛ احذفه في myself.md ضمن «Apps and storage»."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "এই ফোন পাঠানো বন্ধ করবে। myself.md-এ যা আগে থেকে আছে তা সেখানেই থাকবে; myself.md-এর “Apps and storage”-এ গিয়ে মুছুন।"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This phone stops sending. What's already on myself.md stays there; delete it in myself.md under Apps and storage."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este teléfono deja de enviar. Lo que ya está en myself.md se queda allí; bórralo en myself.md, en «Apps and storage»."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce téléphone arrête l’envoi. Ce qui est déjà sur myself.md y reste ; supprimez-le sur myself.md dans « Apps and storage »."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यह फ़ोन भेजना बंद कर देगा। myself.md पर जो पहले से है वह वहीं रहेगा; उसे myself.md में “Apps and storage” के अंदर हटाएँ।"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この端末からの送信を停止します。すでにmyself.mdにあるデータはそのまま残ります。削除はmyself.mdの「Apps and storage」で行えます。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ten telefon przestanie wysyłać. To, co już jest na myself.md, tam zostanie; usuniesz to w myself.md w sekcji „Apps and storage”."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este celular para de enviar. O que já está no myself.md continua lá; apague em myself.md, em “Apps and storage”."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Этот телефон перестанет отправлять данные. То, что уже есть на myself.md, там и останется; удалить это можно на myself.md в разделе «Apps and storage»."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此手机将停止发送。已在 myself.md 上的内容会保留；可在 myself.md 的“Apps and storage”中删除。"
           }
         }
       }
@@ -166484,6 +169535,146 @@
         }
       }
     },
+    "Up to date. myself.md already had these days." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "محدَّث. كانت هذه الأيام موجودة على myself.md بالفعل."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "হালনাগাদ। এই দিনগুলো myself.md-এ আগেই ছিল।"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Up to date. myself.md already had these days."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Al día. myself.md ya tenía estos días."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À jour. myself.md avait déjà ces jours."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अप-टू-डेट। ये दिन myself.md पर पहले से थे।"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最新です。これらの日はすでにmyself.mdにあります。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktualne. myself.md miał już te dni."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tudo em dia. O myself.md já tinha esses dias."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Всё актуально. Эти дни уже есть на myself.md."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已是最新。myself.md 已有这些日期的数据。"
+          }
+        }
+      }
+    },
+    "Up to date. Nothing new to send." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "محدَّث. لا جديد لإرساله."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "হালনাগাদ। পাঠানোর মতো নতুন কিছু নেই।"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Up to date. Nothing new to send."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Al día. No hay nada nuevo que enviar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À jour. Rien de nouveau à envoyer."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अप-टू-डेट। भेजने के लिए कुछ नया नहीं।"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最新です。送信する新しいデータはありません。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktualne. Nie ma nic nowego do wysłania."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tudo em dia. Nada novo para enviar."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Всё актуально. Нечего отправлять."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已是最新。没有新内容需要发送。"
+          }
+        }
+      }
+    },
     "Update matching location" : {
       "localizations" : {
         "ar" : {
@@ -171460,6 +174651,146 @@
         }
       }
     },
+    "Visits and route points, one file per day, in the format myself.md reads. Outings aren't sent yet." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الزيارات ونقاط الطريق، ملف واحد لكل يوم، بالتنسيق الذي يقرؤه myself.md. لا تُرسل النزهات بعد."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ভিজিট ও রুট পয়েন্ট, প্রতিদিন একটি ফাইল, myself.md যে ফরম্যাট পড়ে সেই ফরম্যাটে। আউটিং এখনো পাঠানো হয় না।"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visits and route points, one file per day, in the format myself.md reads. Outings aren't sent yet."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visitas y puntos de ruta, un archivo por día, en el formato que lee myself.md. Las salidas aún no se envían."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visites et points d’itinéraire, un fichier par jour, au format lu par myself.md. Les sorties ne sont pas encore envoyées."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "विज़िट और रूट पॉइंट, हर दिन की एक फ़ाइल, उस फ़ॉर्मैट में जिसे myself.md पढ़ता है। आउटिंग अभी नहीं भेजी जातीं।"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "訪問とルートポイントを、1日1ファイル、myself.mdが読み取れる形式で送ります。外出はまだ送信されません。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wizyty i punkty trasy, jeden plik na dzień, w formacie czytanym przez myself.md. Podróże nie są jeszcze wysyłane."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visitas e pontos do trajeto, um arquivo por dia, no formato que o myself.md lê. Os passeios ainda não são enviados."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Посещения и точки маршрута, по одному файлу в день, в формате, который читает myself.md. Прогулки пока не отправляются."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "访问和路线点，每天一个文件，采用 myself.md 可读取的格式。出行暂不发送。"
+          }
+        }
+      }
+    },
+    "Visits and routes are sent with your daily export. Nothing is shared until you choose, person by person." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تُرسل الزيارات والمسارات مع التصدير اليومي. لا تتم مشاركة أي شيء حتى تختار أنت، شخصًا بشخص."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ভিজিট ও রুট আপনার দৈনিক রপ্তানির সাথে পাঠানো হয়। আপনি একে একে প্রত্যেক ব্যক্তিকে বেছে না নেওয়া পর্যন্ত কিছুই শেয়ার হয় না।"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visits and routes are sent with your daily export. Nothing is shared until you choose, person by person."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las visitas y rutas se envían con tu exportación diaria. No se comparte nada hasta que tú lo elijas, persona por persona."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les visites et les trajets sont envoyés avec votre exportation quotidienne. Rien n’est partagé tant que vous ne le choisissez pas, personne par personne."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "विज़िट और रूट आपके दैनिक निर्यात के साथ भेजे जाते हैं। जब तक आप एक-एक व्यक्ति चुनकर तय न करें, कुछ भी शेयर नहीं होता।"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "訪問とルートは毎日のエクスポートと一緒に送信されます。一人ずつ選ぶまで、何も共有されません。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wizyty i trasy są wysyłane z codziennym eksportem. Nic nie jest udostępniane, dopóki sam nie wybierzesz, osoba po osobie."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visitas e trajetos são enviados com sua exportação diária. Nada é compartilhado até você escolher, pessoa por pessoa."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Посещения и маршруты отправляются с ежедневным экспортом. Ничего не передаётся, пока вы не выберете получателей по одному."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "访问和路线会随每日导出一起发送。在你逐人选择之前，不会分享任何内容。"
+          }
+        }
+      }
+    },
     "Visits and routes log in the background. No check-ins." : {
       "comment" : "Carousel paywall.",
       "localizations" : {
@@ -175946,6 +179277,76 @@
         }
       }
     },
+    "Whereday checks your plan with the App Store and signs you in. Already have myself.md? Use the same account." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يتحقق Whereday من خطتك عبر App Store ويسجّل دخولك. لديك myself.md بالفعل؟ استخدم الحساب نفسه."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whereday App Store-এ আপনার প্ল্যান যাচাই করে আপনাকে সাইন ইন করায়। আগে থেকেই myself.md আছে? একই অ্যাকাউন্ট ব্যবহার করুন।"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whereday checks your plan with the App Store and signs you in. Already have myself.md? Use the same account."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whereday comprueba tu plan con el App Store e inicia tu sesión. ¿Ya tienes myself.md? Usa la misma cuenta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whereday vérifie votre forfait auprès de l’App Store et vous connecte. Vous avez déjà myself.md ? Utilisez le même compte."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whereday App Store से आपका प्लान जाँचता है और आपको साइन इन करता है। पहले से myself.md है? वही खाता इस्तेमाल करें।"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WheredayがApp Storeでプランを確認し、サインインします。すでにmyself.mdをお使いの場合は、同じアカウントを使ってください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whereday sprawdza twój plan w App Store i cię loguje. Masz już myself.md? Użyj tego samego konta."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Whereday confere seu plano na App Store e faz seu login. Já tem myself.md? Use a mesma conta."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whereday проверяет ваш план в App Store и выполняет вход. Уже пользуетесь myself.md? Используйте ту же учётную запись."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whereday 会通过 App Store 验证你的方案并为你登录。已有 myself.md？请使用同一账户。"
+          }
+        }
+      }
+    },
     "Whereday Couldn't Open Your Data" : {
       "localizations" : {
         "ar" : {
@@ -177135,6 +180536,76 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "给谁使用？"
+          }
+        }
+      }
+    },
+    "With Whereday's daily export" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مع التصدير اليومي من Whereday"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whereday-এর দৈনিক রপ্তানির সাথে"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With Whereday's daily export"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con la exportación diaria de Whereday"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avec l’exportation quotidienne de Whereday"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whereday के दैनिक निर्यात के साथ"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wheredayの毎日のエクスポートと一緒に"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Z codziennym eksportem Whereday"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Com a exportação diária do Whereday"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "С ежедневным экспортом Whereday"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "随 Whereday 每日导出一起发送"
           }
         }
       }
@@ -179859,6 +183330,76 @@
         }
       }
     },
+    "Your own cloud, explored on the web" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سحابتك الخاصة، تستكشفها على الويب"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "আপনার নিজের ক্লাউড, ওয়েবে ঘুরে দেখুন"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your own cloud, explored on the web"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu propia nube, para explorar en la web"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre propre cloud, à explorer sur le web"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपका अपना क्लाउड, वेब पर देखें"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自分専用のクラウドを、Webで"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Własna chmura, do przeglądania w sieci"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sua própria nuvem, para explorar na web"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Собственное облако с доступом из браузера"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你自己的云端，在网页上浏览"
+          }
+        }
+      }
+    },
     "Your path while moving, quiet when still." : {
       "extractionState" : "stale",
       "localizations" : {
@@ -179926,6 +183467,146 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "移动时记录路径，静止时保持安静。"
+          }
+        }
+      }
+    },
+    "Your places and visits go to your own myself.md account, where you can explore them on the web next to your health and screen time." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تذهب أماكنك وزياراتك إلى حسابك الخاص على myself.md، حيث يمكنك استكشافها على الويب بجانب بيانات صحتك ووقت الشاشة."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "আপনার স্থান ও ভিজিট আপনার নিজের myself.md অ্যাকাউন্টে যায়, যেখানে ওয়েবে আপনার স্বাস্থ্য ও স্ক্রিন টাইমের পাশাপাশি সেগুলো ঘুরে দেখতে পারেন।"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your places and visits go to your own myself.md account, where you can explore them on the web next to your health and screen time."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus lugares y visitas van a tu propia cuenta de myself.md, donde puedes explorarlos en la web junto a tu salud y tu tiempo de pantalla."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos lieux et visites vont sur votre propre compte myself.md, où vous pouvez les explorer sur le web à côté de votre santé et de votre temps d’écran."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपकी जगहें और विज़िट आपके अपने myself.md खाते में जाती हैं, जहाँ आप उन्हें वेब पर अपनी सेहत और स्क्रीन टाइम के साथ देख सकते हैं।"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "場所と訪問はあなた自身のmyself.mdアカウントに送られ、健康やスクリーンタイムと並べてWebで振り返れます。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twoje miejsca i wizyty trafiają na twoje własne konto myself.md, gdzie możesz je przeglądać w sieci obok zdrowia i czasu przed ekranem."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seus lugares e visitas vão para sua própria conta do myself.md, onde você pode explorá-los na web ao lado da sua saúde e do seu tempo de tela."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваши места и посещения попадают в вашу собственную учётную запись myself.md, где их можно изучать в браузере рядом с данными о здоровье и экранном времени."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的地点和访问会发送到你自己的 myself.md 账户，可在网页上与健康和屏幕使用时间放在一起浏览。"
+          }
+        }
+      }
+    },
+    "Your places go to your account" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تذهب أماكنك إلى حسابك"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "আপনার স্থান আপনার অ্যাকাউন্টে যায়"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your places go to your account"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus lugares van a tu cuenta"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos lieux vont sur votre compte"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपकी जगहें आपके खाते में जाती हैं"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "場所はあなたのアカウントへ"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twoje miejsca trafiają na twoje konto"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seus lugares vão para sua conta"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваши места попадают в вашу учётную запись"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的地点会发送到你的账户"
           }
         }
       }
@@ -180487,6 +184168,76 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "你的 Whereday 方案"
+          }
+        }
+      }
+    },
+    "Your Whereday plan includes myself.md: your own cloud, where you explore your places on the web next to your health and screen time." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تشمل خطة Whereday الخاصة بك myself.md: سحابتك الخاصة، حيث تستكشف أماكنك على الويب بجانب بيانات صحتك ووقت الشاشة."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "আপনার Whereday প্ল্যানে myself.md অন্তর্ভুক্ত: আপনার নিজের ক্লাউড, যেখানে ওয়েবে আপনার স্বাস্থ্য ও স্ক্রিন টাইমের পাশাপাশি স্থানগুলো ঘুরে দেখতে পারেন।"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your Whereday plan includes myself.md: your own cloud, where you explore your places on the web next to your health and screen time."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu plan de Whereday incluye myself.md: tu propia nube, donde exploras tus lugares en la web junto a tu salud y tu tiempo de pantalla."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre forfait Whereday inclut myself.md : votre propre cloud, où vous explorez vos lieux sur le web à côté de votre santé et de votre temps d’écran."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपके Whereday प्लान में myself.md शामिल है: आपका अपना क्लाउड, जहाँ आप वेब पर अपनी सेहत और स्क्रीन टाइम के साथ अपनी जगहें देखते हैं।"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wheredayのプランにはmyself.mdが含まれます。自分専用のクラウドで、健康やスクリーンタイムと並べて、場所をWebで振り返れます。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twój plan Whereday obejmuje myself.md: własną chmurę, w której przeglądasz swoje miejsca w sieci obok zdrowia i czasu przed ekranem."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seu plano do Whereday inclui o myself.md: sua própria nuvem, onde você explora seus lugares na web ao lado da sua saúde e do seu tempo de tela."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваш план Whereday включает myself.md — ваше собственное облако, где вы изучаете свои места в браузере рядом с данными о здоровье и экранном времени."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的 Whereday 方案包含 myself.md：你自己的云端，可在网页上将你的地点与健康和屏幕使用时间放在一起浏览。"
           }
         }
       }
