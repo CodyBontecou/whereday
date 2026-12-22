@@ -91,7 +91,7 @@ final class MyselfSenderTests: XCTestCase {
     func testStorageFullKeepsTheFixLink() async {
         let source = Source(); let server = Server()
         source.content = ["2026-12-22": "b"]
-        let fix = URL(string: "https://myself.md/apps")!
+        let fix = URL(string: "https://myself.md/cloud/apps")!
         server.failures["2026-12-22"] = .storageFull(fixURL: fix)
         var state = MyselfSendState(sent: ["x": .init(sha256: "s", complete: true)])
         let run = await sender(source, server).run(.scheduled, state: &state, now: at("2026-12-22T20:00:00Z"))
@@ -170,5 +170,19 @@ final class MyselfSenderTests: XCTestCase {
         XCTAssertThrowsError(try MyselfOAuth.code(from: URL(string: "whereday://myself-md/oauth?error=access_denied&state=st")!, expectedState: "st")) {
             XCTAssertEqual($0 as? MyselfOAuth.Failure, .canceled)
         }
+    }
+
+    func testRunTextSaysWhatHappenedWithoutRecords() {
+        func run(sent: Int, already: Int = 0, failure: MyselfRunFailure? = nil) -> MyselfRun {
+            MyselfRun(id: UUID(), finishedAt: Date(), kind: .manual, sentRecords: sent, days: [], alreadyThere: already, failure: failure, fixURL: nil)
+        }
+        XCTAssertEqual(MyselfRunText.summary(run(sent: 412)), "Sent 412 new records")
+        XCTAssertEqual(MyselfRunText.summary(run(sent: 0, already: 3)), "Up to date. myself.md already had these days.")
+        XCTAssertEqual(MyselfRunText.summary(run(sent: 0)), "Up to date. Nothing new to send.")
+        XCTAssertEqual(MyselfRunText.summary(run(sent: 0, failure: .signedOut)), "Not sent: signed out of myself.md")
+        XCTAssertNotNil(MyselfRunText.fixTitle(.storageFull))
+        XCTAssertNil(MyselfRunText.fixTitle(.network))
+        XCTAssertTrue(MyselfRunFailure.wrongApp.needsSignIn)
+        XCTAssertFalse(MyselfRunFailure.storageFull.needsSignIn)
     }
 }

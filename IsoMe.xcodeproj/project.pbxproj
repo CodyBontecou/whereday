@@ -54,6 +54,8 @@
 		A0660002212F000100000001 /* AutomaticPhotoSyncRangeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0660002212F000000000001 /* AutomaticPhotoSyncRangeTests.swift */; };
 		A06500000000000000000002 /* PhotoMapMarkerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A06500000000000000000001 /* PhotoMapMarkerTests.swift */; };
 		CC1090010000000000000001 /* MyselfClaimView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC1090010000000000000002 /* MyselfClaimView.swift */; };
+		4D5E1F000000000000000013 /* MyselfArchiveViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D5E1F000000000000000014 /* MyselfArchiveViews.swift */; };
+		4D5E1F000000000000000011 /* MyselfConnectView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D5E1F000000000000000012 /* MyselfConnectView.swift */; };
 		C0DE0001212F000100000001 /* RecordingSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DE0001212F000000000001 /* RecordingSession.swift */; };
 		C0DE0101212F000100000101 /* PhotoMoment.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DE0101212F000000000101 /* PhotoMoment.swift */; };
 		C0DE0102212F000100000102 /* PhotoLibraryManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DE0102212F000000000102 /* PhotoLibraryManager.swift */; };
@@ -385,6 +387,8 @@
 		A0660002212F000000000001 /* AutomaticPhotoSyncRangeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutomaticPhotoSyncRangeTests.swift; sourceTree = "<group>"; };
 		A06500000000000000000001 /* PhotoMapMarkerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoMapMarkerTests.swift; sourceTree = "<group>"; };
 		CC1090010000000000000002 /* MyselfClaimView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyselfClaimView.swift; sourceTree = "<group>"; };
+		4D5E1F000000000000000014 /* MyselfArchiveViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyselfArchiveViews.swift; sourceTree = "<group>"; };
+		4D5E1F000000000000000012 /* MyselfConnectView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyselfConnectView.swift; sourceTree = "<group>"; };
 		C0DE0001212F000000000001 /* RecordingSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingSession.swift; sourceTree = "<group>"; };
 		C0DE0101212F000000000101 /* PhotoMoment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoMoment.swift; sourceTree = "<group>"; };
 		C0DE0102212F000000000102 /* PhotoLibraryManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoLibraryManager.swift; sourceTree = "<group>"; };
@@ -822,6 +826,8 @@
 				A100000C212F00000000000C /* SettingsView.swift */,
 				2BF3AA76C3AB454B8655127B /* ImportPreviewView.swift */,
 				CC1090010000000000000002 /* MyselfClaimView.swift */,
+				4D5E1F000000000000000014 /* MyselfArchiveViews.swift */,
+				4D5E1F000000000000000012 /* MyselfConnectView.swift */,
 				CA1E00860000000000000002 /* CalendarEventEditor.swift */,
 				A100000D212F00000000000D /* VisitDetailView.swift */,
 				9DE47A9C94C8FC4C2E32835B /* SessionPathMapView.swift */,
@@ -1340,6 +1346,8 @@
 				A100000C212F00010000000C /* SettingsView.swift in Sources */,
 				2CC3A28B9A3146D59DF28C11 /* ImportPreviewView.swift in Sources */,
 				CC1090010000000000000001 /* MyselfClaimView.swift in Sources */,
+				4D5E1F000000000000000013 /* MyselfArchiveViews.swift in Sources */,
+				4D5E1F000000000000000011 /* MyselfConnectView.swift in Sources */,
 				CA1E00860000000000000001 /* CalendarEventEditor.swift in Sources */,
 				A100000D212F00010000000D /* VisitDetailView.swift in Sources */,
 				A100001A212F00010000001A /* LocationActivityAttributes.swift in Sources */,

@@ -16,6 +16,9 @@ enum MyselfRunFailure: String, Codable, Equatable, Sendable {
         case .tooLarge, .unexpected: self = .unreadable
         }
     }
+
+    /// Fixed by connecting again from the phone.
+    var needsSignIn: Bool { self == .signedOut || self == .disconnected || self == .wrongApp }
 }
 
 /// One RECENT RUNS entry. Health-free: counts and dates only.

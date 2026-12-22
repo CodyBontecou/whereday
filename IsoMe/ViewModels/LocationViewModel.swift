@@ -21,6 +21,8 @@ struct TimelineDaySnapshot {
 final class LocationViewModel {
     var locationManager: LocationManager
     private var modelContext: ModelContext
+    /// For background work that makes its own context (myself.md sending).
+    var modelContainer: ModelContainer { modelContext.container }
     private let timelineImportService: TimelineImportService
 
     // Cached data
