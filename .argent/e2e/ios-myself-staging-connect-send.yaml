@@ -1,0 +1,139 @@
+# iOS myself.md destination end to end against the myself.md STAGING server (synthetic data only): choose MYSELF.MD,
+# Continue with Google (staging skips the provider hint and shows its own sign-in), allow the system "Wants to Use ...
+# to Sign In" alert, come back connected, send now, then check RECENT RUNS (a "History" run for the backfill from the
+# first recorded day and a "Sent now" run), the MYSELF.MD ACCOUNT card (storage used), and Stop sending (alert, then
+# Not connected). Ends with the destination back on Files.
+# Prerequisites:
+#   - An iOS pool simulator (recorded on iPhone Duo, cover screen; English) with a Debug install (plan unlocked, and
+#     Debug honours -myselfmd.server).
+#   - The simulator's web sign-in session is already signed in to staging as the reviewer account. Argent can't type
+#     into ASWebAuthenticationSession's out-of-process page, so do this once by hand (Reviewer sign-in, username
+#     "reviewer", password from the ingest workstream's local staging/reviewer.json; never commit it). Sign-in then
+#     returns straight to the app. If the staging sign-in page shows, the run fails at the connected check.
+#   - Destination Files and no myself.md connection.
+# Side effects: --seed-screenshot-data replaces all local data with the synthetic screenshot days. On the shared
+# staging reviewer account it creates a Whereday connection, uploads the synthetic days (history + today), and Stop
+# sending deletes the connection (uploaded synthetic days stay, as designed).
+version: 3
+requires:
+  platform: ios
+steps:
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --seed-screenshot-data
+          - -Notelet.LatestSeenAppVersion
+          - "2.0"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+          - -myselfmd.server
+          - https://myself-md-staging.costream.workers.dev
+  - tap:
+      id: main-tab-archive
+  - tap:
+      id: whereday-recipe://destination
+  - tap:
+      text: MYSELF.MD, Your own cloud, explored on the web
+  - await:
+      visible:
+        id: myself-connect-apple
+      timeout: 10000
+  - tap:
+      id: myself-connect-google
+  # Exact match: plain "Continue" would also match "Continue with Apple/Google" on the Connect screen.
+  - await:
+      visible:
+        text: { equals: Continue }
+        role: button
+      timeout: 15000
+  - tap:
+      text: { equals: Continue }
+      role: button
+  - echo: Waiting for the connection (fails here if staging asks for the reviewer sign-in again; see header)
+  - await:
+      visible:
+        text: MYSELF.MD, Your own cloud, explored on the web
+        selected: true
+      timeout: 60000
+  - tap:
+      text: Done
+      role: button
+  - tap:
+      text: Send to myself.md
+      role: button
+  - await:
+      visible:
+        text: Send to myself.md
+        role: button
+      timeout: 120000
+  - assert:
+      visible:
+        text: · Sent now
+        id: myself-recent-runs
+  - assert:
+      visible:
+        text: · History
+        id: myself-recent-runs
+  - tap:
+      id: whereday-recipe://destination
+  - scroll-to:
+      target:
+        id: myself-stop-sending
+      direction: down
+  - assert:
+      visible:
+        text: of 10 GB used
+  - tap:
+      id: myself-stop-sending
+  - tap:
+      role: button
+      text:
+        equals: Stop sending
+  - await:
+      hidden:
+        id: myself-stop-sending
+      timeout: 15000
+  - assert:
+      visible:
+        text:
+          equals: Not connected
+  - tap:
+      text: FILES FOLDER, A folder in Files, or the share sheet
+  - scroll-to:
+      target:
+        text: Done
+        role: button
+      direction: up
+  - tap:
+      text: Done
+      role: button
+  - await:
+      visible:
+        text: the share sheet
+        id: whereday-recipe://destination
+      timeout: 10000
+shutdown:
+  # Only after a failure partway: close the sign-in sheet or Connect screen, stop sending, and put Files back.
+  - when: { visible: { id: CancelBarItemButton } }
+    steps:
+      - tap: { id: CancelBarItemButton }
+  - when: { visible: { id: myself-connect-apple } }
+    steps:
+      - tap: { id: xmark }
+  - when: { visible: { id: whereday-recipe://destination, text: myself.md } }
+    steps:
+      - tap: { id: whereday-recipe://destination }
+      - scroll-to: { target: { id: myself-account-change }, direction: down }
+      - when: { visible: { id: myself-stop-sending } }
+        steps:
+          - tap: { id: myself-stop-sending }
+          - tap: { role: button, text: { equals: Stop sending } }
+          - await: { hidden: { id: myself-stop-sending }, timeout: 15000 }
+      - scroll-to: { target: { text: "FILES FOLDER, A folder in Files, or the share sheet" }, direction: up }
+      - tap: { text: "FILES FOLDER, A folder in Files, or the share sheet" }
+      - scroll-to: { target: { text: Done, role: button }, direction: up }
+      - tap: { text: Done, role: button }

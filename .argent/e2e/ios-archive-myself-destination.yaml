@@ -3,8 +3,8 @@
 # on by default); closing it keeps myself.md chosen, the sheet shows MYSELF.MD ACCOUNT (Not connected, CONNECT) and
 # the fixed MYSELF.MD RECORDS format, the sentence drops format and layout ("Export my visits from all time into
 # myself.md.") and the footer reads "Connect to myself.md". Then switches back to Files.
-# Sign-in itself is not tested: there is no hosted myself.md that runs the cloud API yet (no staging; production
-# doesn't run the cloud branch), so this never taps Continue with Apple/Google.
+# Sign-in is not tested here (this runs against production, which doesn't run the cloud API); the staging end to end
+# test is ios-myself-staging-connect-send.
 # Prerequisites: an iOS pool simulator (recorded on iPhone Duo, cover screen; English) with a Debug install, so
 # the plan is unlocked; destination Files (the share sheet) and no myself.md connection.
 # Side effects (synthetic data only): --seed-screenshot-data replaces all data with the synthetic screenshot days and
