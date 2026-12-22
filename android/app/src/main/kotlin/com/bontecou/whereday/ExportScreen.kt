@@ -371,7 +371,7 @@ private data class ExportPreviewResult(val request:ExportPreviewRequest,val text
                 val previewButton:@Composable (Modifier)->Unit={WdButton(stringResource(if(operation==ExportUiOperation.preview) R.string.export_preview_loading else R.string.archive_preview),{showPreview()},it.testTag("export-preview-start"),enabled=!busy && ready)}
                 val exportButton:@Composable (Modifier)->Unit={WdButton(exportLabel,{deliverOrUnlock(if(toFolder) "folder" else "share")},it.testTag("export-run"),emphasis=WdEmphasis.primary,enabled=deliverable,busy=operation==ExportUiOperation.delivery,icon=if(locked) Icons.Outlined.Lock else if(toFolder) Icons.Outlined.Folder else Icons.Outlined.IosShare)}
                 if(stacked) {exportButton(Modifier);previewButton(Modifier)}
-                else Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp),verticalAlignment=Alignment.CenterVertically) {previewButton(Modifier.widthIn(min=120.dp));exportButton(Modifier.weight(1f))}
+                else Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp),verticalAlignment=Alignment.CenterVertically) {previewButton(Modifier.weight(1f));exportButton(Modifier.weight(1.6f))}
             }
         }
     }

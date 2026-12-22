@@ -1,5 +1,8 @@
 package com.bontecou.whereday
 
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import android.text.format.DateFormat
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
@@ -32,12 +35,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.LinkAnnotation
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.TextLinkStyles
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextDecoration
-import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -48,24 +46,56 @@ internal data class RecipeToken(val text:String,val tag:String,val onClick:()->U
  * The Archive board's "export as a sentence" (iOS `recipeSentence`): the localized template's %n$s slots become
  * tappable ink words on paper, with the hint and ALL OPTIONS beneath it.
  */
-@Composable internal fun ArchiveRecipeSentence(template:String,tokens:List<RecipeToken>,enabled:Boolean,onAllOptions:()->Unit,modifier:Modifier=Modifier) {
-    val rust=wd.inkRust
-    val muted=wd.textMuted
-    val text=buildAnnotatedString {
-        val slot=Regex("%(\\d+)\\\$s")
-        var cursor=0
-        slot.findAll(template).forEach {match->
-            append(template.substring(cursor,match.range.first))
-            val token=tokens.getOrNull(match.groupValues[1].toInt()-1)
-            if(token==null) append(match.value)
-            else if(!enabled) withStyleSpan(SpanStyle(color=muted,textDecoration=TextDecoration.Underline)) {append(token.text)}
-            else withLink(LinkAnnotation.Clickable(token.tag,TextLinkStyles(SpanStyle(color=rust,textDecoration=TextDecoration.Underline))) {token.onClick()}) {append(token.text)}
-            cursor=match.range.last+1
+/** One piece of the flowing sentence: plain words, or a choice with any punctuation that follows it without a space. */
+internal sealed interface SentencePiece {
+    data class Word(val text:String):SentencePiece
+    data class Choice(val token:RecipeToken,val trailing:String):SentencePiece
+}
+
+/** Splits a `%1$s` template into words and choices. Punctuation right after a choice stays with it, so it never wraps alone. */
+internal fun sentencePieces(template:String,tokens:List<RecipeToken>):List<SentencePiece> {
+    val pieces=mutableListOf<SentencePiece>()
+    var cursor=0
+    fun plain(text:String) {
+        var rest=text
+        val last=pieces.lastOrNull()
+        if(last is SentencePiece.Choice && rest.isNotEmpty() && !rest.first().isWhitespace()) {
+            val glued=rest.takeWhile {!it.isWhitespace()}
+            pieces[pieces.lastIndex]=last.copy(trailing=last.trailing+glued)
+            rest=rest.drop(glued.length)
         }
-        append(template.substring(cursor))
+        rest.split(Regex("\\s+")).filter {it.isNotEmpty()}.forEach {pieces+=SentencePiece.Word(it)}
     }
+    Regex("%(\\d+)\\\$s").findAll(template).forEach {match->
+        plain(template.substring(cursor,match.range.first))
+        val token=tokens.getOrNull(match.groupValues[1].toInt()-1)
+        if(token==null) plain(match.value) else pieces+=SentencePiece.Choice(token,"")
+        cursor=match.range.last+1
+    }
+    plain(template.substring(cursor))
+    return pieces
+}
+
+/**
+ * The Archive sentence (iOS `recipeSentence`). Each choice is its own button with its tag, so TalkBack offers every choice
+ * and tests can reach it, the way iOS adds an accessibility action per choice.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable internal fun ArchiveRecipeSentence(template:String,tokens:List<RecipeToken>,enabled:Boolean,onAllOptions:()->Unit,modifier:Modifier=Modifier) {
+    val style=WdType.serifBody.copy(fontSize=27.sp,lineHeight=39.sp)
+    val space=with(LocalDensity.current) {(style.fontSize*0.28f).toDp()}
     Column(modifier.fillMaxWidth().testTag("archive-recipe")) {
-        Text(text,style=WdType.serifBody.copy(fontSize=27.sp,lineHeight=39.sp),color=wd.textPrimary)
+        FlowRow(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(space)) {
+            sentencePieces(template,tokens).forEach {piece->when(piece) {
+                is SentencePiece.Word->Text(piece.text,style=style,color=wd.textPrimary)
+                is SentencePiece.Choice->Row {
+                    Text(piece.token.text,
+                        Modifier.clickable(enabled=enabled,role=Role.Button,onClick=piece.token.onClick).testTag(piece.token.tag),
+                        style=style.copy(textDecoration=TextDecoration.Underline),color=if(enabled) wd.inkRust else wd.textMuted)
+                    if(piece.trailing.isNotEmpty()) Text(piece.trailing,style=style,color=wd.textPrimary)
+                }
+            }}
+        }
         Row(Modifier.fillMaxWidth().padding(top=4.dp),verticalAlignment=Alignment.CenterVertically) {
             Text(stringResource(R.string.archive_recipe_hint).uppercase(),Modifier.weight(1f),style=WdType.caption2.copy(fontSize=10.sp,letterSpacing=0.1.em),color=wd.textMuted)
             Text(stringResource(R.string.archive_all_options).uppercase(),
@@ -152,11 +182,6 @@ internal fun archiveFolderName(tree:String?):String? {
     if(tree.isNullOrBlank()) return null
     val document=runCatching {java.net.URLDecoder.decode(tree.substringAfterLast("/tree/",tree).substringBefore("/document/"),"UTF-8")}.getOrNull() ?: return null
     return document.substringAfterLast('/').substringAfterLast(':').ifBlank {null}
-}
-
-private inline fun androidx.compose.ui.text.AnnotatedString.Builder.withStyleSpan(style:SpanStyle,block:androidx.compose.ui.text.AnnotatedString.Builder.()->Unit) {
-    val index=pushStyle(style)
-    try {block()} finally {pop(index)}
 }
 
 /** Protocol format names as people write them (GPX, GeoJSON, OwnTracks); these are product names, not translated. */

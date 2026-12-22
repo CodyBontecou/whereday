@@ -82,7 +82,10 @@ class ExportOptionsFlowTest {
     }
     private fun action(tag:String) {compose.onNodeWithTag(tag).performScrollTo().performClick()}
     private fun choose(current:String,next:String) {
-        compose.onNodeWithText(current).performScrollTo().performClick()
+        // The sentence on the Archive names the same choice; pick the one in the All options sheet.
+        // Tests that render the filters alone have no sheet.
+        val inSheet=compose.onAllNodesWithTag("archive-all-options").fetchSemanticsNodes().isNotEmpty()
+        compose.onNode(if(inSheet) hasText(current) and hasAnyAncestor(hasTestTag("archive-all-options")) else hasText(current)).performScrollTo().performClick()
         compose.onNode(hasText(next) and hasAnyAncestor(isPopup())).performClick()
     }
     private fun preview():String {

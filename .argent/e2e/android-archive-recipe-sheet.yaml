@@ -1,0 +1,77 @@
+# Android Archive (iOS parity, cloud PR #495): the recipe reads as one sentence whose underlined choices are buttons,
+# WHAT YOU'LL GET counts the synthetic week and names the file, tapping the format choice moves JSON -> CSV and the
+# file name follows, and ALL OPTIONS opens the All options sheet, which Done closes.
+# Prerequisites: the disposable QA package com.bontecou.whereday.mapqa (never com.bontecou.whereday) on an English
+# Android emulator booted with guest Vulkan (the MapLibre map needs it). The export format must start on JSON (the
+# default); shutdown sets it back. DemoJournalActivity (mapQa-only) skips onboarding and seeds the synthetic week.
+# Side effects (QA package only): replaces the QA package's history with the synthetic week; format ends on JSON.
+version: 3
+requires:
+  platform: android
+steps:
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+      activity: com.bontecou.whereday.DemoJournalActivity
+  - await:
+      visible:
+        id: map-header-title
+      timeout: 30000
+  - tap:
+      id: navigation-archive
+  - await:
+      visible:
+        id: recipe-destination
+      timeout: 15000
+  - assert:
+      text:
+        in:
+          id: recipe-format
+        equals: JSON
+  - assert:
+      text:
+        in:
+          id: archive-outcome-summary
+        equals: 33 visits · 2,666 route points
+  - assert:
+      text:
+        in:
+          id: export-run
+        equals: Export 1 file
+  - tap:
+      id: recipe-format
+  - await:
+      text:
+        in:
+          id: archive-outcome-file
+        matches: .*\.csv$
+      timeout: 5000
+  - tap:
+      id: export-advanced
+  - await:
+      visible:
+        id: archive-all-options
+      timeout: 10000
+  - tap:
+      id: export-options-done
+  - await:
+      hidden:
+        id: archive-all-options
+      timeout: 10000
+shutdown:
+  - tap:
+      id: export-advanced
+  - tap:
+      text: CSV
+      within:
+        id: archive-all-options
+  - tap:
+      text: JSON
+  - tap:
+      id: export-options-done
+  - await:
+      text:
+        in:
+          id: recipe-format
+        equals: JSON
+      timeout: 10000

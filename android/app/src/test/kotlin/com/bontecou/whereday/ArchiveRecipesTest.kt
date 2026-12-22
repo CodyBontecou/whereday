@@ -59,4 +59,14 @@ class ArchiveRecipesTest {
         assertEquals("Whereday - Monday 2026-12-14 - points.gpx",archiveSampleFile(weekly.copy(splitDays=true)))
         assertEquals("Whereday - Tuesday 2026-12-22 - all.json",archiveSampleFile(ExportSelection(options=ExportOptions(zone=zone)),today=LocalDate.parse("2026-12-22")))
     }
+
+    @Test fun sentenceKeepsPunctuationWithItsChoiceAndSplitsWords() {
+        val tokens=listOf("visits","all time","JSON","one file","the share sheet").mapIndexed {i,text->RecipeToken(text,"t$i") {}}
+        val pieces=sentencePieces("Export my %1\$s from %2\$s as %3\$s, %4\$s, into %5\$s.",tokens)
+        fun label(piece:SentencePiece)=when(piece) {is SentencePiece.Word->piece.text; is SentencePiece.Choice->"[${piece.token.text}]${piece.trailing}"}
+        assertEquals(listOf("Export","my","[visits]","from","[all time]","as","[JSON],","[one file],","into","[the share sheet]."),pieces.map(::label))
+        // A translation can reorder the choices; Japanese has no spaces, so its plain runs stay whole.
+        val ja=sentencePieces("%2\$sの%1\$sを%3\$sで、%4\$s、%5\$sへエクスポート。",tokens)
+        assertEquals(listOf("[all time]の","[visits]を","[JSON]で、","[one file]、","[the share sheet]へエクスポート。"),ja.map(::label))
+    }
 }
