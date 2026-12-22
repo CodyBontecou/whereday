@@ -79,6 +79,8 @@ data class MyselfConnectRequest(val deviceId:String,val deviceName:String,val pr
 sealed class MyselfConnectError(message:String):Exception(message) {
     data object SignInExpired:MyselfConnectError("sign-in expired")
     data object PurchaseRequired:MyselfConnectError("purchase required")
+    /** A child whose guardian hasn't approved myself.md (403 `consent_required`). */
+    data object ConsentRequired:MyselfConnectError("consent required")
     data class Rejected(val status:Int):MyselfConnectError("rejected: $status")
     data object MalformedResponse:MyselfConnectError("malformed response")
     data object Network:MyselfConnectError("network")
@@ -122,6 +124,8 @@ class MyselfClient(
             }
             401->throw MyselfConnectError.SignInExpired
             402->throw MyselfConnectError.PurchaseRequired
+            403->if(runCatching {JsonParser.parseString(text).asJsonObject.get("error")?.asString}.getOrNull()=="consent_required")
+                throw MyselfConnectError.ConsentRequired else throw MyselfConnectError.Rejected(403)
             else->throw MyselfConnectError.Rejected(status)
         }
     }

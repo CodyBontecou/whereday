@@ -115,6 +115,8 @@ class MyselfConnectTest {
         for((code,body,expected) in listOf(
             Triple(402,"",MyselfConnectError.PurchaseRequired),Triple(401,"",MyselfConnectError.SignInExpired),
             Triple(201,"""{"upload_credential":"nope"}""",MyselfConnectError.MalformedResponse),Triple(500,"",MyselfConnectError.Rejected(500)),
+            Triple(403,"""{"error":"consent_required","reason":"guardian_consent_required"}""",MyselfConnectError.ConsentRequired),
+            Triple(403,"",MyselfConnectError.Rejected(403)),
         )) {
             server.enqueue(MockResponse().setResponseCode(code).setBody(body))
             try {client().connect("at",request);fail()} catch(e:MyselfConnectError) {assertEquals(expected,e)}

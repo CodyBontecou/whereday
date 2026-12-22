@@ -12,6 +12,8 @@ sealed interface MyselfSignInResult {
     data object Stale:MyselfSignInResult
     /** No paid Whereday plan on this Play account, or myself.md refused it (402). */
     data object PurchaseRequired:MyselfSignInResult
+    /** A child account whose parent or guardian hasn't approved myself.md yet. */
+    data object ConsentRequired:MyselfSignInResult
     data object Network:MyselfSignInResult
     data class Failed(val reason:String):MyselfSignInResult
 }
@@ -68,6 +70,7 @@ class MyselfSignIn(
         } catch(e:MyselfConnectError) {
             when(e) {
                 MyselfConnectError.PurchaseRequired->MyselfSignInResult.PurchaseRequired
+                MyselfConnectError.ConsentRequired->MyselfSignInResult.ConsentRequired
                 MyselfConnectError.Network->MyselfSignInResult.Network
                 MyselfConnectError.SignInExpired->MyselfSignInResult.Failed("sign_in_expired")
                 MyselfConnectError.MalformedResponse->MyselfSignInResult.Failed("malformed_response")
