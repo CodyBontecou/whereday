@@ -32,8 +32,8 @@ steps:
       text:
         in:
           id: archive-outcome-summary
-        # The seeded week adds today's points up to now, so the route count moves with the clock.
-        matches: "^33 visits · [0-9,]+ route points$"
+        # The seeded week adds today's visits and points up to now, so both counts move with the clock.
+        matches: "^[0-9]+ visits · [0-9,]+ route points$"
   - assert:
       text:
         in:

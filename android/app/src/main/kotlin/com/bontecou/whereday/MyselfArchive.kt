@@ -221,7 +221,7 @@ internal fun myselfConnectFailure(result:MyselfSignInResult?):Int?=when(result) 
             Text(stringResource(R.string.myself_runs_header).uppercase(),style=WdType.eyebrow.copy(letterSpacing=0.18.em),color=wd.textMuted)
             Spacer(Modifier.weight(1f))
             state.backfillFrom?.takeIf {state.historyPending}?.let {
-                Text(stringResource(R.string.myself_runs_history,it).uppercase(),Modifier.testTag("myself-history-pending"),style=WdType.caption2,color=wd.textMuted)
+                Text(stringResource(R.string.myself_runs_history,myselfDay(it)).uppercase(),Modifier.testTag("myself-history-pending"),style=WdType.caption2,color=wd.textMuted)
             }
         }
         if(state.runs.isEmpty()) WdRow(divider=false) {

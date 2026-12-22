@@ -138,3 +138,11 @@ class DemoGoogleRawSparseActivity:DemoJournalActivity() {override val googleImpo
 class DemoGoogleSemanticActivity:DemoJournalActivity() {override val googleImport:String get()="semantic"}
 /** QA-only: empty journal, then the Google import review on a synthetic raw file of 240,000 fixes. */
 class DemoGoogleRawLargeActivity:DemoJournalActivity() {override val googleImport:String get()="raw-large"}
+
+/** The synthetic week, with myself.md pointed at its synthetic-data staging server (myself.md docs/cloud/staging.md). */
+class DemoMyselfStagingActivity:DemoJournalActivity() {
+    override fun onCreate(state:android.os.Bundle?) {
+        com.bontecou.whereday.platform.myself.MyselfServer.saveDebugOverride(this,"https://myself-md-staging.costream.workers.dev")
+        super.onCreate(state)
+    }
+}
