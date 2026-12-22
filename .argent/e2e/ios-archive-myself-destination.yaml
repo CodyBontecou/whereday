@@ -1,0 +1,93 @@
+# iOS Archive with myself.md as the destination (cloud PR #499), not connected: MYSELF.MD is the fourth Send to
+# choice; choosing it opens "Connect to myself.md" (Continue with Apple, PLACES ARE SENSITIVE, "Also send history"
+# on by default); closing it keeps myself.md chosen, the sheet shows MYSELF.MD ACCOUNT (Not connected, CONNECT) and
+# the fixed MYSELF.MD RECORDS format, the sentence drops format and layout ("Export my visits from all time into
+# myself.md.") and the footer reads "Connect to myself.md". Then switches back to Files.
+# Sign-in itself is not tested: there is no hosted myself.md that runs the cloud API yet (no staging; production
+# doesn't run the cloud branch), so this never taps Continue with Apple/Google.
+# Prerequisites: an iOS pool simulator (recorded on iPhone Duo, cover screen; English) with a Debug install, so
+# the plan is unlocked; destination Files (the share sheet) and no myself.md connection.
+# Side effects (synthetic data only): --seed-screenshot-data replaces all data with the synthetic screenshot days and
+# sets hasCompletedOnboarding; the destination ends on Files.
+version: 3
+requires:
+  platform: ios
+steps:
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --seed-screenshot-data
+          - -Notelet.LatestSeenAppVersion
+          - "2.0"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - tap:
+      id: main-tab-archive
+  - await:
+      visible:
+        id: whereday-recipe://destination
+        text: the share sheet
+      timeout: 10000
+  - tap:
+      id: whereday-recipe://destination
+  - tap:
+      text: MYSELF.MD, Your own cloud, explored on the web
+  - await:
+      visible:
+        id: myself-connect-apple
+      timeout: 10000
+  - assert:
+      visible:
+        id: myself-send-history
+        checked: true
+  - assert:
+      visible:
+        text: PLACES ARE SENSITIVE
+  - tap:
+      id: xmark
+  - scroll-to:
+      target:
+        id: myself-account-change
+      direction: down
+  - assert:
+      visible:
+        id: myself-records-format
+  - tap:
+      text: Done
+  - await:
+      visible:
+        text: Connect to myself.md
+        role: AXButton
+      timeout: 10000
+  - assert:
+      visible:
+        text: Export my visits from all time into myself.md.
+  - tap:
+      id: whereday-recipe://destination
+  - tap:
+      text: FILES FOLDER, A folder in Files, or the share sheet
+  - tap:
+      text: Done
+  - await:
+      visible:
+        text: the share sheet
+        id: whereday-recipe://destination
+      timeout: 10000
+shutdown:
+  # Only after a failure partway: close Connect, then put the destination back to Files.
+  - when: { visible: { id: myself-connect-apple } }
+    steps:
+      - tap:
+          id: xmark
+  - when: { visible: { id: whereday-recipe://destination, text: myself.md } }
+    steps:
+      - tap:
+          id: whereday-recipe://destination
+      - tap:
+          text: FILES FOLDER, A folder in Files, or the share sheet
+      - tap:
+          text: Done
