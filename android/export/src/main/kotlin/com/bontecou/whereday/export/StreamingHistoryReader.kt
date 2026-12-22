@@ -7,7 +7,7 @@ import com.google.gson.stream.JsonToken
 import java.io.Reader
 import java.util.concurrent.CancellationException
 
-data class ImportScan(val visits:Int,val points:Int,val rejected:Int,val errors:List<String>,val source:HistoryImportSource=HistoryImportSource.whereday,val unsupported:Int=0,
+data class ImportScan(val visits:Int,val points:Int,val rejected:Int,val errors:List<String>,val source:HistoryImportSource=HistoryImportSource.whereday,val unsupported:Int=0,val inferredVisits:Int=0,
     /** Typed reasons for the first rejected records, index-aligned with [errors]. */
     val issues:List<HistoryImportIssue> = emptyList())
 
@@ -30,9 +30,10 @@ internal class ImportScanCollector(private val onVisit:(Visit)->Unit,private val
     }
     fun visit(value:Visit) {onVisit(value);visits=Math.addExact(visits,1)}
     fun point(value:TrackPoint) {onPoint(value);points=Math.addExact(points,1)}
-    fun finish():ImportScan {
+    val visitCount get()=visits
+    fun finish(inferred:Int=0):ImportScan {
         if(visits==0 && points==0) throw NoImportableHistory(issues.firstOrNull())
-        return ImportScan(visits,points,rejected,errors.toList(),unsupported=unsupported,issues=issues.toList())
+        return ImportScan(visits,points,rejected,errors.toList(),unsupported=unsupported,inferredVisits=inferred,issues=issues.toList())
     }
 }
 

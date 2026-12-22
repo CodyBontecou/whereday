@@ -74,6 +74,7 @@ import java.time.*
     var selectedDayScoped by rememberSaveable { mutableStateOf(false) }
     var editing by rememberSaveable(stateSaver=VisitEditorVisitSaver) { mutableStateOf<Visit?>(null) }
     var adding by rememberSaveable { mutableStateOf(false) }
+    var suggestingFromPhotos by rememberSaveable { mutableStateOf(false) }
     var openedVisitId by rememberSaveable { mutableStateOf<String?>(null) }
     // Settings saves (an outing's export format) and returning from another activity (the Save picker) restart
     // timelineWindow, which emits Loading first. Keep the last loaded window so an open inferred outing does not flip to
@@ -128,6 +129,17 @@ import java.time.*
         } }
         if(today!=null && isToday) item {
             today.access?.let {RecordingAccessNotice(it,today.onAccessOptions,contentPadding=PaddingValues(start=16.dp,end=16.dp,top=4.dp,bottom=8.dp))}
+        }
+        item("timeline-photo-suggestions") {
+            val shape=RoundedCornerShape(28.dp)
+            Row(Modifier.fillMaxWidth().padding(horizontal=16.dp).padding(top=8.dp).clip(shape).border(1.dp,wd.border,shape).clickable(role=Role.Button) {suggestingFromPhotos=true}
+                .padding(start=20.dp,end=16.dp,top=12.dp,bottom=12.dp).testTag("timeline-photo-suggestions"),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(16.dp)) {
+                Column(Modifier.weight(1f)) {
+                    Text(stringResource(R.string.photo_suggestions_entry_title),style=MaterialTheme.typography.bodyLarge.copy(fontWeight=FontWeight.Medium),color=wd.textPrimary)
+                    Text(stringResource(R.string.photo_suggestions_entry_body),style=MaterialTheme.typography.bodyMedium,color=wd.textMuted)
+                }
+                Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight,null,Modifier.size(24.dp),tint=wd.textPrimary)
+            }
         }
         when(val current=state) {
             WindowState.Loading -> item { WdLoading(Modifier.padding(top=24.dp)) }
@@ -320,6 +332,7 @@ import java.time.*
             DatePicker(state,colors=DatePickerDefaults.colors(containerColor=wd.containerHigh,selectedDayContainerColor=wd.accent,selectedDayContentColor=wd.surface,todayDateBorderColor=wd.accent,todayContentColor=wd.accent))
         }
     }
+    if(suggestingFromPhotos) PhotoVisitSuggestionsSheet(graph) {suggestingFromPhotos=false}
     if(adding || editing!=null) {
         val expected=editing
         VisitEditor(graph,expected,{adding=false;editing=null},{value,reuse,remember,overlap->graph.history.saveVisit(value,expected,reuse,remember,overlap)},expected?.let {value->{graph.history.deleteVisit(value)}},

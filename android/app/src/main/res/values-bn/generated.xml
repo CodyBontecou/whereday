@@ -512,6 +512,10 @@
     <string name="history_import_google_existing">রাখার মতো জার্নালের মিল: %1$d। একত্র করা পুনরাবৃত্ত ফাইল রেকর্ড: %2$d। Google আমদানি অবস্থান ও সময় তুলনা করে।</string>
     <string name="history_import_google_raw">Google লোকেশন হিস্ট্রি</string>
     <string name="history_import_google_semantic">Google সিম্যান্টিক টাইমলাইন</string>
+    <plurals name="history_import_inferred">
+        <item quantity="one">কাঁচা অবস্থান পয়েন্ট থেকে %dটি ভিজিট অনুমান করা হয়েছে, যেগুলো ১৫+ মিনিট প্রায় ১২০ মিটারের মধ্যে ছিল। শুধু পয়েন্ট ইমপোর্ট করতে ভিজিট বন্ধ করুন।</item>
+        <item quantity="other">কাঁচা অবস্থান পয়েন্ট থেকে %dটি ভিজিট অনুমান করা হয়েছে, যেগুলো ১৫+ মিনিট প্রায় ১২০ মিটারের মধ্যে ছিল। শুধু পয়েন্ট ইমপোর্ট করতে ভিজিট বন্ধ করুন।</item>
+    </plurals>
     <string name="history_import_issue">%1$s: %2$s</string>
     <string name="history_import_keep">বিদ্যমান রেকর্ড রাখুন</string>
     <plurals name="history_import_kept_count">
@@ -1265,6 +1269,27 @@
     <string name="photo_source_route">রুট থেকে অনুমান করা হয়েছে</string>
     <string name="photo_source_visit">পরিদর্শন থেকে অনুমান করা হয়েছে</string>
     <string name="photo_stop_sync">ফটো সিঙ্ক থামান</string>
+    <string name="photo_suggestions_add">টাইমলাইনে যোগ করুন</string>
+    <string name="photo_suggestions_add_failed">এই স্টপ যোগ করা যায়নি। আবার চেষ্টা করুন।</string>
+    <string name="photo_suggestions_allow">ছবিতে অ্যাক্সেসের অনুমতি দিন</string>
+    <string name="photo_suggestions_detail">%1$s – %2$s · %3$s</string>
+    <string name="photo_suggestions_dismiss">বাদ দিন</string>
+    <string name="photo_suggestions_done">সম্পন্ন</string>
+    <string name="photo_suggestions_empty">শেষ %1$d সপ্তাহে কোনো পরামর্শ নেই।</string>
+    <string name="photo_suggestions_entry_body">লোকেশনসহ ছবিতে পাওয়া ভিজিট যোগ করুন</string>
+    <string name="photo_suggestions_entry_title">ছবি থেকে পরামর্শ</string>
+    <string name="photo_suggestions_failed">আপনার ছবি পড়া যায়নি। আবার চেষ্টা করুন।</string>
+    <string name="photo_suggestions_further_back">আরও আগের সময় দেখুন</string>
+    <string name="photo_suggestions_loading">আপনার ছবি দেখা হচ্ছে…</string>
+    <string name="photo_suggestions_no_access">লোকেশনসহ ছবি থেকে ভিজিট প্রস্তাব করতে ছবি ও ছবির লোকেশনে অ্যাক্সেসের অনুমতি দিন।</string>
+    <string name="photo_suggestions_overlap">এই স্টপটি আপনার টাইমলাইনে থাকা একটি ভিজিটের সাথে মিলে যায়।</string>
+    <plurals name="photo_suggestions_photos">
+        <item quantity="one">%d টি ছবি</item>
+        <item quantity="other">%d টি ছবি</item>
+    </plurals>
+    <string name="photo_suggestions_range">শেষ %1$d সপ্তাহ দেখানো হচ্ছে</string>
+    <string name="photo_suggestions_stop">ছবির স্টপ</string>
+    <string name="photo_suggestions_title">ছবি থেকে পরামর্শ</string>
     <string name="photo_sync_accessible">অ্যাক্সেসযোগ্য লাইব্রেরি সিঙ্ক করুন</string>
     <string name="photo_sync_description">লাইব্রেরি সিঙ্ক Android-এর অনুমোদিত ফটোর তোলার সময় ও উপলব্ধ অবস্থানের মেটাডেটা পড়ে। মূল ফটো তাদের লাইব্রেরিতেই থাকে। ম্যানুয়াল পরীক্ষার জন্য অ্যাক্সেসযোগ্য লাইব্রেরি সিঙ্ক করুন বেছে নিন, অথবা স্বয়ংক্রিয় ফটো সিঙ্ক চালু করুন।</string>
     <string name="photo_sync_processed">ফটো পরীক্ষা করা হচ্ছে · %1$d</string>

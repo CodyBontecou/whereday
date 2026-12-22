@@ -79,6 +79,7 @@ import java.util.Locale
                     if(review.format==com.bontecou.whereday.export.ExportFormat.markdown) Text(stringResource(R.string.history_import_context,language,zoneName),style=WdType.caption2,color=wd.textMuted)
                     WdDivider()
                     Text(stringResource(if(review.source==HistoryImportSource.whereday) R.string.history_import_existing else R.string.history_import_google_existing,review.existing,review.repeated),Modifier.testTag("history-import-existing"),style=MaterialTheme.typography.bodyMedium,color=wd.textPrimary)
+                    if(review.inferredVisits>0) Text(pluralStringResource(R.plurals.history_import_inferred,review.inferredVisits,review.inferredVisits),Modifier.testTag("history-import-inferred"),style=MaterialTheme.typography.bodyMedium,color=wd.textMuted)
                     if(review.unsupported>0) Text(pluralStringResource(R.plurals.history_import_unsupported,review.unsupported,review.unsupported),style=MaterialTheme.typography.bodyMedium,color=wd.warning)
                 }
             }
