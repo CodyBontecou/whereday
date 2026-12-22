@@ -12,12 +12,47 @@
     <string name="active_recording_map_retry">वर्तमान रिकॉर्डिंग पथ फिर लोड करें</string>
     <string name="active_recording_map_start">वर्तमान रिकॉर्डिंग की शुरुआत · %1$s · %2$s</string>
     <string name="active_recording_map_summary">वर्तमान रिकॉर्डिंग पथ: %2$d में से %1$d पॉइंट दिखाए गए।</string>
+    <string name="archive_all_options">सभी विकल्प</string>
+    <string name="archive_delete_recipe_confirm">रेसिपी हटाएं</string>
+    <string name="archive_delete_recipe_title">“%1$s” हटाएं?</string>
+    <string name="archive_destination_folder">Files › %1$s</string>
+    <string name="archive_destination_share">शेयर शीट</string>
+    <string name="archive_done">हो गया</string>
+    <string name="archive_export_daily_files">हर दिन की एक फ़ाइल एक्सपोर्ट करें</string>
+    <plurals name="archive_export_files">
+        <item quantity="one">%1$s फ़ाइल एक्सपोर्ट करें</item>
+        <item quantity="other">%1$s फ़ाइलें एक्सपोर्ट करें</item>
+    </plurals>
+    <string name="archive_new_recipe">नई रेसिपी</string>
+    <string name="archive_outcome_outings">रिकॉर्ड की गई सैर</string>
+    <plurals name="archive_outcome_points">
+        <item quantity="one">%1$s रूट पॉइंट</item>
+        <item quantity="other">%1$s रूट पॉइंट</item>
+    </plurals>
+    <plurals name="archive_outcome_visits">
+        <item quantity="one">%1$s विज़िट</item>
+        <item quantity="other">%1$s विज़िट</item>
+    </plurals>
+    <string name="archive_preview">पूर्वावलोकन</string>
+    <string name="archive_range_all_time">पूरे समय</string>
+    <string name="archive_range_between">%1$s – %2$s</string>
+    <string name="archive_range_since">%1$s से आगे</string>
+    <string name="archive_range_through">शुरुआत से %1$s तक</string>
+    <string name="archive_range_today">आज</string>
+    <string name="archive_range_yesterday">कल</string>
     <string name="archive_recipe_all">विज़िट और पॉइंट</string>
     <string name="archive_recipe_hint">बदलने के लिए किसी भी रेखांकित शब्द पर टैप करें</string>
-    <string name="archive_recipe_sentence">मेरे %1$s को %2$s के रूप में निर्यात करें, %3$s।</string>
+    <string name="archive_recipe_loaded">लोड हुई</string>
+    <string name="archive_recipe_sentence_full">मेरी %2$s की %1$s को %3$s के रूप में, %4$s, %5$s में एक्सपोर्ट करें।</string>
     <string name="archive_recipe_single">सब एक फ़ाइल में</string>
     <string name="archive_recipe_split">हर दिन की एक फ़ाइल</string>
     <string name="archive_recipe_split_outing">हर आउटिंग की एक फ़ाइल</string>
+    <string name="archive_save_recipe_body">सहेजी गई रेसिपी वाक्य के ऊपर दिखती हैं। उसके विकल्प लोड करने के लिए किसी पर टैप करें।</string>
+    <string name="archive_save_recipe_chip">+ इसे सहेजें</string>
+    <string name="archive_save_recipe_confirm">सहेजें</string>
+    <string name="archive_save_recipe_name">नाम</string>
+    <string name="archive_save_recipe_title">रेसिपी सहेजें</string>
+    <string name="archive_unlock_export">एक्सपोर्ट अनलॉक करें</string>
     <string name="atlas_add_stay">ठहराव जोड़ें</string>
     <string name="atlas_all_countries">सभी देश</string>
     <string name="atlas_all_years">सभी साल</string>
@@ -471,7 +506,6 @@
     <string name="export_time_of_day">दिन का समय</string>
     <string name="export_time_value">%1$s: %2$s</string>
     <string name="export_time_zone">समय क्षेत्र: %1$s</string>
-    <string name="export_title">आपका इतिहास, आपके फ़ॉर्मेट में</string>
     <string name="export_until_time">समय तक</string>
     <string name="export_visit_address">पता</string>
     <string name="export_visit_coordinates">विज़िट निर्देशांक</string>

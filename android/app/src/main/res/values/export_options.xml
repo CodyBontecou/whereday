@@ -1,5 +1,4 @@
 <resources>
-    <string name="export_title">Your history, in your format</string>
     <string name="export_access_title">Exports are part of your plan</string>
     <string name="export_access_body">Every Whereday plan includes exports: Weekly, Yearly or a one-time Lifetime purchase. Imports and export previews are free.</string>
     <string name="export_access_verified">Purchase verified</string>

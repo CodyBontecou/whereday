@@ -12,12 +12,47 @@
     <string name="active_recording_map_retry">Reintentar la ruta de la grabación actual</string>
     <string name="active_recording_map_start">Inicio de la grabación actual · %1$s · %2$s</string>
     <string name="active_recording_map_summary">Ruta de la grabación actual: se muestran %1$d de %2$d puntos.</string>
+    <string name="archive_all_options">Todas las opciones</string>
+    <string name="archive_delete_recipe_confirm">Eliminar receta</string>
+    <string name="archive_delete_recipe_title">¿Eliminar «%1$s»?</string>
+    <string name="archive_destination_folder">Archivos › %1$s</string>
+    <string name="archive_destination_share">la hoja para compartir</string>
+    <string name="archive_done">Listo</string>
+    <string name="archive_export_daily_files">Exportar un archivo por día</string>
+    <plurals name="archive_export_files">
+        <item quantity="one">Exportar %1$s archivo</item>
+        <item quantity="other">Exportar %1$s archivos</item>
+    </plurals>
+    <string name="archive_new_recipe">Receta nueva</string>
+    <string name="archive_outcome_outings">Salidas grabadas</string>
+    <plurals name="archive_outcome_points">
+        <item quantity="one">%1$s punto de ruta</item>
+        <item quantity="other">%1$s puntos de ruta</item>
+    </plurals>
+    <plurals name="archive_outcome_visits">
+        <item quantity="one">%1$s visita</item>
+        <item quantity="other">%1$s visitas</item>
+    </plurals>
+    <string name="archive_preview">Vista previa</string>
+    <string name="archive_range_all_time">todo el historial</string>
+    <string name="archive_range_between">%1$s – %2$s</string>
+    <string name="archive_range_since">%1$s en adelante</string>
+    <string name="archive_range_through">el inicio hasta %1$s</string>
+    <string name="archive_range_today">hoy</string>
+    <string name="archive_range_yesterday">ayer</string>
     <string name="archive_recipe_all">Visitas y puntos</string>
     <string name="archive_recipe_hint">Toca cualquier palabra subrayada para cambiarla</string>
-    <string name="archive_recipe_sentence">Exportar mis %1$s como %2$s, %3$s.</string>
+    <string name="archive_recipe_loaded">Cargada</string>
+    <string name="archive_recipe_sentence_full">Exportar mis %1$s de %2$s como %3$s, %4$s, a %5$s.</string>
     <string name="archive_recipe_single">todo en un archivo</string>
     <string name="archive_recipe_split">un archivo por día</string>
     <string name="archive_recipe_split_outing">un archivo por salida</string>
+    <string name="archive_save_recipe_body">Las recetas guardadas aparecen sobre la frase. Toca una para cargar sus opciones.</string>
+    <string name="archive_save_recipe_chip">+ Guardar</string>
+    <string name="archive_save_recipe_confirm">Guardar</string>
+    <string name="archive_save_recipe_name">Nombre</string>
+    <string name="archive_save_recipe_title">Guardar receta</string>
+    <string name="archive_unlock_export">Desbloquear exportación</string>
     <string name="atlas_add_stay">Añadir estancia</string>
     <string name="atlas_all_countries">Todos los países</string>
     <string name="atlas_all_years">Todos los años</string>
@@ -471,7 +506,6 @@
     <string name="export_time_of_day">Hora del día</string>
     <string name="export_time_value">%1$s: %2$s</string>
     <string name="export_time_zone">Zona horaria: %1$s</string>
-    <string name="export_title">Tu historial, en tu formato</string>
     <string name="export_until_time">Hasta la hora</string>
     <string name="export_visit_address">Dirección</string>
     <string name="export_visit_coordinates">Coordenadas de la visita</string>

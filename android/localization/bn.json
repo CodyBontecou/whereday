@@ -1,6 +1,6 @@
 {
   "locale": "bn",
-  "defaultSourceSha256": "7a1ee76d61c72ff39db35d5fbc4eb6a979f26b4dc69d39ea1501221a8abe0822",
+  "defaultSourceSha256": "9f03c69b26b563361f42c13153c0d6b6c7e17b17376e2897e891e700d8d036fb",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -32,7 +32,6 @@
     "active_recording_map_summary": "বর্তমান রেকর্ডিংয়ের পথ: %2$d-এর মধ্যে %1$d পয়েন্ট দেখানো হচ্ছে।",
     "archive_recipe_all": "ভিজিট ও পয়েন্ট",
     "archive_recipe_hint": "বদলাতে যেকোনো আন্ডারলাইন করা শব্দে ট্যাপ করুন",
-    "archive_recipe_sentence": "আমার %1$s %2$s হিসেবে রপ্তানি করুন, %3$s।",
     "archive_recipe_single": "সব এক ফাইলে",
     "archive_recipe_split": "প্রতিদিন একটি ফাইল",
     "atlas_add_stay": "অবস্থানকাল যোগ করুন",
@@ -483,7 +482,6 @@
     "export_time_of_day": "দিনের সময়",
     "export_time_value": "%1$s: %2$s",
     "export_time_zone": "টাইম জোন: %1$s",
-    "export_title": "আপনার ইতিহাস, আপনার ফরম্যাটে",
     "export_until_time": "শেষের সময়",
     "export_visit_address": "ঠিকানা",
     "export_visit_coordinates": "ভিজিটের স্থানাঙ্ক",
@@ -2269,6 +2267,42 @@
     "photo_suggestions_photos": {
       "one": "%d টি ছবি",
       "other": "%d টি ছবি"
+    },
+    "archive_new_recipe": "নতুন রেসিপি",
+    "archive_recipe_sentence_full": "আমার %2$s-এর %1$s %3$s হিসেবে, %4$s, %5$s-এ এক্সপোর্ট করুন।",
+    "archive_destination_folder": "Files › %1$s",
+    "archive_destination_share": "শেয়ার শিট",
+    "archive_all_options": "সব বিকল্প",
+    "archive_done": "সম্পন্ন",
+    "archive_preview": "প্রিভিউ",
+    "archive_unlock_export": "এক্সপোর্ট আনলক করুন",
+    "archive_export_daily_files": "প্রতিদিনের জন্য একটি ফাইল এক্সপোর্ট করুন",
+    "archive_save_recipe_title": "রেসিপি সংরক্ষণ করুন",
+    "archive_save_recipe_body": "সংরক্ষিত রেসিপি বাক্যের উপরে দেখা যায়। এর পছন্দগুলো লোড করতে একটিতে ট্যাপ করুন।",
+    "archive_save_recipe_name": "নাম",
+    "archive_save_recipe_confirm": "সংরক্ষণ করুন",
+    "archive_save_recipe_chip": "+ এটি সংরক্ষণ করুন",
+    "archive_delete_recipe_title": "“%1$s” মুছবেন?",
+    "archive_delete_recipe_confirm": "রেসিপি মুছুন",
+    "archive_recipe_loaded": "লোড হয়েছে",
+    "archive_outcome_outings": "রেকর্ড করা আউটিং",
+    "archive_range_all_time": "সব সময়",
+    "archive_range_since": "%1$s থেকে পরবর্তী",
+    "archive_range_through": "শুরু থেকে %1$s পর্যন্ত",
+    "archive_range_today": "আজ",
+    "archive_range_yesterday": "গতকাল",
+    "archive_range_between": "%1$s – %2$s",
+    "archive_export_files": {
+      "one": "%1$sটি ফাইল এক্সপোর্ট করুন",
+      "other": "%1$sটি ফাইল এক্সপোর্ট করুন"
+    },
+    "archive_outcome_visits": {
+      "one": "%1$sটি ভিজিট",
+      "other": "%1$sটি ভিজিট"
+    },
+    "archive_outcome_points": {
+      "one": "%1$sটি রুট পয়েন্ট",
+      "other": "%1$sটি রুট পয়েন্ট"
     }
   }
 }

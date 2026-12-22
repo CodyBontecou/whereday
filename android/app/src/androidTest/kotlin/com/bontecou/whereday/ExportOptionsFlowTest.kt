@@ -82,7 +82,10 @@ class ExportOptionsFlowTest {
     }
     private fun action(tag:String) {compose.onNodeWithTag(tag).performScrollTo().performClick()}
     private fun choose(current:String,next:String) {
-        compose.onNodeWithText(current).performScrollTo().performClick()
+        // The sentence on the Archive names the same choice; pick the one in the All options sheet.
+        // Tests that render the filters alone have no sheet.
+        val inSheet=compose.onAllNodesWithTag("archive-all-options").fetchSemanticsNodes().isNotEmpty()
+        compose.onNode(if(inSheet) hasText(current) and hasAnyAncestor(hasTestTag("archive-all-options")) else hasText(current)).performScrollTo().performClick()
         compose.onNode(hasText(next) and hasAnyAncestor(isPopup())).performClick()
     }
     private fun preview():String {
@@ -109,7 +112,8 @@ class ExportOptionsFlowTest {
         var current=ExportFormat.json
         val markers=mapOf(ExportFormat.json to "\"visits\"",ExportFormat.csv to "arrived_at,departed_at",ExportFormat.markdown to "#",ExportFormat.geojson to "FeatureCollection",ExportFormat.gpx to "<gpx",ExportFormat.kml to "<kml",ExportFormat.owntracks to "_type",ExportFormat.overland to "locations")
         for(format in ExportFormat.entries) {
-            if(format!=current) choose(recipeFormatName(current),recipeFormatName(format))
+            // Format and data rows live in the All options sheet; the preview stays on the Archive page beneath it.
+            if(format!=current) {action("export-advanced");choose(recipeFormatName(current),recipeFormatName(format));action("export-options-done")}
             awaitSelection {it.format==format};current=format
             val value=preview();assertTrue("Missing ${format.name} syntax",value.contains(markers.getValue(format)))
             assertEquals(format,ExportSelectionCodec.decode(runBlocking {graph.preferences.settings.first().exportConfiguration}).format)
@@ -149,6 +153,7 @@ class ExportOptionsFlowTest {
         action("export-extra-gpx");awaitSelection {ExportFormat.gpx in it.additionalFormats}
         val decoded=ExportSelectionCodec.decode(runBlocking {graph.preferences.settings.first().exportConfiguration})
         assertEquals(custom,decoded.filename);assertTrue(decoded.splitDays);assertEquals(setOf(ExportFormat.gpx),decoded.additionalFormats)
+        action("export-options-done")
         assertEquals(before,text("export-preview-result"));assertEquals(1,calls.get())
     }
     @Test fun dateApplicationPreservesDstCivilBoundsAndResetKeepsOtherFilters() {
@@ -203,7 +208,7 @@ class ExportOptionsFlowTest {
     }
     @Test fun changingAndRestoringFiltersDoesNotBringBackAnOldPreview() {
         val calls=AtomicInteger();show {f,o,outings,inference->calls.incrementAndGet();graph.exports.preview(f,o,outings,inference)}
-        preview();choose("Todo","Puntos");awaitSelection {it.options.kind==DataKind.points}
+        preview();action("export-advanced");choose("Todo","Puntos");awaitSelection {it.options.kind==DataKind.points}
         compose.onNodeWithTag("export-preview-result").assertDoesNotExist()
         choose("Puntos","Todo");awaitSelection {it.options.kind==DataKind.all}
         compose.onNodeWithTag("export-preview-result").assertDoesNotExist();assertEquals(1,calls.get())

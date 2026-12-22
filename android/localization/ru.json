@@ -1,6 +1,6 @@
 {
   "locale": "ru",
-  "defaultSourceSha256": "7a1ee76d61c72ff39db35d5fbc4eb6a979f26b4dc69d39ea1501221a8abe0822",
+  "defaultSourceSha256": "9f03c69b26b563361f42c13153c0d6b6c7e17b17376e2897e891e700d8d036fb",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -32,7 +32,6 @@
     "active_recording_map_summary": "Путь текущей записи: показано точек — %1$d из %2$d.",
     "archive_recipe_all": "Посещения и точки",
     "archive_recipe_hint": "Нажмите на любое подчёркнутое слово, чтобы изменить его",
-    "archive_recipe_sentence": "Экспортировать %1$s в %2$s, %3$s.",
     "archive_recipe_single": "всё в одном файле",
     "archive_recipe_split": "по файлу на день",
     "atlas_add_stay": "Добавить пребывание",
@@ -505,7 +504,6 @@
     "export_time_of_day": "Время дня",
     "export_time_value": "%1$s: %2$s",
     "export_time_zone": "Часовой пояс: %1$s",
-    "export_title": "Ваша история в вашем формате",
     "export_until_time": "До какого времени",
     "export_visit_address": "Адрес",
     "export_visit_coordinates": "Координаты посещения",
@@ -2393,6 +2391,48 @@
       "few": "%d фото",
       "many": "%d фото",
       "other": "%d фото"
+    },
+    "archive_new_recipe": "Новый рецепт",
+    "archive_recipe_sentence_full": "Экспортировать мои %1$s за %2$s в формате %3$s, %4$s, в %5$s.",
+    "archive_destination_folder": "Файлы › %1$s",
+    "archive_destination_share": "меню «Поделиться»",
+    "archive_all_options": "Все параметры",
+    "archive_done": "Готово",
+    "archive_preview": "Просмотр",
+    "archive_unlock_export": "Разблокировать экспорт",
+    "archive_export_daily_files": "Экспортировать по файлу на день",
+    "archive_save_recipe_title": "Сохранить рецепт",
+    "archive_save_recipe_body": "Сохранённые рецепты появляются над фразой. Нажмите на рецепт, чтобы загрузить его настройки.",
+    "archive_save_recipe_name": "Название",
+    "archive_save_recipe_confirm": "Сохранить",
+    "archive_save_recipe_chip": "+ Сохранить",
+    "archive_delete_recipe_title": "Удалить «%1$s»?",
+    "archive_delete_recipe_confirm": "Удалить рецепт",
+    "archive_recipe_loaded": "Загружен",
+    "archive_outcome_outings": "Записанные прогулки",
+    "archive_range_all_time": "всё время",
+    "archive_range_since": "период с %1$s",
+    "archive_range_through": "период до %1$s",
+    "archive_range_today": "сегодня",
+    "archive_range_yesterday": "вчера",
+    "archive_range_between": "%1$s – %2$s",
+    "archive_export_files": {
+      "one": "Экспортировать %1$s файл",
+      "few": "Экспортировать %1$s файла",
+      "many": "Экспортировать %1$s файлов",
+      "other": "Экспортировать %1$s файла"
+    },
+    "archive_outcome_visits": {
+      "one": "%1$s визит",
+      "few": "%1$s визита",
+      "many": "%1$s визитов",
+      "other": "%1$s визита"
+    },
+    "archive_outcome_points": {
+      "one": "%1$s точка маршрута",
+      "few": "%1$s точки маршрута",
+      "many": "%1$s точек маршрута",
+      "other": "%1$s точки маршрута"
     }
   }
 }

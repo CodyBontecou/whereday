@@ -1,6 +1,6 @@
 {
   "locale": "ja",
-  "defaultSourceSha256": "7a1ee76d61c72ff39db35d5fbc4eb6a979f26b4dc69d39ea1501221a8abe0822",
+  "defaultSourceSha256": "9f03c69b26b563361f42c13153c0d6b6c7e17b17376e2897e891e700d8d036fb",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -32,7 +32,6 @@
     "active_recording_map_summary": "現在の記録の経路: %2$d 件中 %1$d 件のポイントを表示。",
     "archive_recipe_all": "訪問とポイント",
     "archive_recipe_hint": "下線の付いた語をタップすると変更できます",
-    "archive_recipe_sentence": "%1$sを%2$s形式で、%3$sでエクスポートします。",
     "archive_recipe_single": "すべて1ファイル",
     "archive_recipe_split": "1日1ファイル",
     "atlas_add_stay": "滞在を追加",
@@ -472,7 +471,6 @@
     "export_time_of_day": "時刻",
     "export_time_value": "%1$s: %2$s",
     "export_time_zone": "タイムゾーン: %1$s",
-    "export_title": "あなたの履歴を、好きな形式で",
     "export_until_time": "終了時刻",
     "export_visit_address": "住所",
     "export_visit_coordinates": "訪問の座標",
@@ -2207,6 +2205,39 @@
     "photo_suggestions_detail": "%1$s – %2$s · %3$s",
     "photo_suggestions_photos": {
       "other": "写真%d枚"
+    },
+    "archive_new_recipe": "新しいレシピ",
+    "archive_recipe_sentence_full": "%2$sの%1$sを%3$sで、%4$s、%5$sへエクスポート。",
+    "archive_destination_folder": "ファイル › %1$s",
+    "archive_destination_share": "共有シート",
+    "archive_all_options": "すべてのオプション",
+    "archive_done": "完了",
+    "archive_preview": "プレビュー",
+    "archive_unlock_export": "エクスポートを解除",
+    "archive_export_daily_files": "1日1ファイルでエクスポート",
+    "archive_save_recipe_title": "レシピを保存",
+    "archive_save_recipe_body": "保存したレシピは文の上に表示されます。タップすると設定を読み込みます。",
+    "archive_save_recipe_name": "名前",
+    "archive_save_recipe_confirm": "保存",
+    "archive_save_recipe_chip": "+ 保存",
+    "archive_delete_recipe_title": "「%1$s」を削除しますか？",
+    "archive_delete_recipe_confirm": "レシピを削除",
+    "archive_recipe_loaded": "読み込み済み",
+    "archive_outcome_outings": "記録したお出かけ",
+    "archive_range_all_time": "全期間",
+    "archive_range_since": "%1$s以降",
+    "archive_range_through": "最初から%1$sまで",
+    "archive_range_today": "今日",
+    "archive_range_yesterday": "昨日",
+    "archive_range_between": "%1$s～%2$s",
+    "archive_export_files": {
+      "other": "%1$s個のファイルをエクスポート"
+    },
+    "archive_outcome_visits": {
+      "other": "%1$s件の訪問"
+    },
+    "archive_outcome_points": {
+      "other": "%1$s個のルートポイント"
     }
   }
 }

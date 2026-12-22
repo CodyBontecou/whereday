@@ -19,7 +19,8 @@
 # default, the open Archive checks) were checked step by step with the CLI runner, which reads the current tree.
 # The export-access/export-locked hidden checks are absence checks for elements that exist only in builds with
 # Play billing configured (covered there by ExportOptionsFlowTest); the positive evidence here is the billing-free
-# folder copy and the unlocked Share button.
+# folder copy, the unlocked Export button and the Share row in All options (moved there
+# 2026-12-22 when Android Archive took the iOS layout).
 # No coordinate exceptions: every tap is an id, and the scrolls are scroll-to.
 version: 1
 requires:
@@ -92,13 +93,19 @@ steps:
   - tap: { id: navigation-archive }
   - await: { visible: { id: archive-settings } }
   - await: { idle: true }
-  - await: { visible: { id: export-share } }
-  - assert: { text: { in: { id: export-share }, equals: Share export } }
+  - await: { visible: { id: export-run } }
+  - assert: { text: { in: { id: export-run }, equals: Export 1 file } }
   - assert: { hidden: { id: export-locked } }
   - assert: { hidden: { id: export-access } }
   - assert: { hidden: { text: Purchases are not available } }
+  - echo: The send actions and the billing-free folder copy live in the All options sheet.
+  - tap: { id: export-advanced }
+  - await: { visible: { id: archive-all-options } }
   - scroll-to: { target: { text: "Folder exports keep both files when a name already exists." } }
   - assert: { visible: { text: "Folder exports keep both files when a name already exists." } }
+  - assert: { text: { in: { id: export-share }, equals: Share export } }
+  - tap: { id: export-options-done }
+  - await: { hidden: { id: archive-all-options } }
   - echo: Archive is open for export. Open Settings; expect the Reminders row.
   - tap: { id: archive-settings }
   - await: { visible: { id: settings-reminders } }
