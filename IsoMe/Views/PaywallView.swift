@@ -248,6 +248,8 @@ struct PaywallView: View {
                                   detail: "Scheduled exports land in your folder or Obsidian vault.")
                 PaywallBenefitRow(systemImage: "link", title: "Webhooks and Shortcuts",
                                   detail: "Send each day to your own server or automation.")
+                PaywallBenefitRow(systemImage: "cloud", title: "myself.md included",
+                                  detail: "Send your places to your own cloud and explore them on the web.")
             }
         }
     }

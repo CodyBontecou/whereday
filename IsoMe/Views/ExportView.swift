@@ -13,6 +13,7 @@ struct ExportView: View {
     @ObservedObject private var storeManager = StoreManager.shared
     @ObservedObject private var obsidianVault = ObsidianVaultStore.shared
     @ObservedObject private var webhookManager = WebhookManager.shared
+    @ObservedObject private var myself = MyselfConnection.shared
 
     @State private var options = ExportPreferencesStore.load().options
     @State private var selectedFormats: Set<ExportFormat> = ExportPreferencesStore.load().selectedFormats
@@ -30,6 +31,9 @@ struct ExportView: View {
     @State private var livePreview: RecipeLivePreview = .idle
     @State private var showingVaultPicker = false
     @State private var isSendingToServer = false
+    @State private var showingMyselfConnect = false
+    @State private var showingStopMyself = false
+    @State private var showingMyselfPaywall = false
 
     @AppStorage("useDefaultExportFolder") private var useDefaultExportFolder = true
     @AppStorage("exportFilenamePattern") private var filenamePattern = FilenameTemplate.defaultPattern
@@ -156,6 +160,7 @@ struct ExportView: View {
                 PaywallView(storeManager: storeManager, context: .export)
             }
             .modifier(VaultPresentation(isPicking: presentation($showingVaultPicker, inOptionsSheet: false), vault: obsidianVault))
+            .modifier(myselfPresentation(inOptionsSheet: false))
             .navigationDestination(isPresented: $showingListening) {
                 ListeningView(viewModel: viewModel)
             }
@@ -217,6 +222,23 @@ struct ExportView: View {
     }
 
     /// Folder sheets are owned by whichever layer is frontmost, so the options sheet can present them too.
+    private func myselfPresentation(inOptionsSheet: Bool) -> MyselfPresentation {
+        MyselfPresentation(
+            isConnecting: presentation($showingMyselfConnect, inOptionsSheet: inOptionsSheet),
+            isStopping: presentation($showingStopMyself, inOptionsSheet: inOptionsSheet),
+            needsPlan: presentation($showingMyselfPaywall, inOptionsSheet: inOptionsSheet),
+            connection: myself,
+            storeManager: storeManager,
+            earliestDay: earliestRecordedDay
+        )
+    }
+
+    /// Oldest recorded day, offered as "Also send history from" when connecting.
+    private var earliestRecordedDay: Date? {
+        [viewModel.allVisits.map(\.arrivedAt).min(), viewModel.locationPoints.map(\.timestamp).min()]
+            .compactMap { $0 }.min()
+    }
+
     private func presentation(_ flag: Binding<Bool>, inOptionsSheet: Bool) -> Binding<Bool> {
         Binding(
             get: { flag.wrappedValue && (editingToken != nil) == inOptionsSheet },
@@ -482,10 +504,15 @@ struct ExportView: View {
     /// Builds the recipe sentence from one localized template so translations can reorder the choices.
     private var sentenceText: AttributedString {
         let markers = (0..<5).map { "\u{E000}\($0)\u{E001}" }
-        let template = String(
-            localized: "Export my \(markers[0]) from \(markers[1]) as \(markers[2]), \(markers[3]), into \(markers[4]).",
-            comment: "Archive recipe sentence. Each placeholder is a tappable choice: data, date range, format, file layout, destination."
-        )
+        let template = destination == .myself
+            ? String(
+                localized: "Export my \(markers[0]) from \(markers[1]) into \(markers[4]).",
+                comment: "Archive recipe sentence when sending to myself.md, which has a fixed format. Placeholders are tappable choices: data, date range, destination."
+            )
+            : String(
+                localized: "Export my \(markers[0]) from \(markers[1]) as \(markers[2]), \(markers[3]), into \(markers[4]).",
+                comment: "Archive recipe sentence. Each placeholder is a tappable choice: data, date range, format, file layout, destination."
+            )
         let tokens: [(RecipeToken, String)] = [
             (.what, whatPhrase),
             (.range, rangePhrase),
@@ -599,6 +626,8 @@ struct ExportView: View {
             return String(localized: "the share sheet")
         case .obsidian:
             return String(localized: "my Obsidian vault")
+        case .myself:
+            return "myself.md"
         case .server:
             return serverIsDawarich || !serverIsConfigured
                 ? String(localized: "my Dawarich server")
@@ -1014,6 +1043,7 @@ struct ExportView: View {
                 folderManager: exportFolderManager
             ))
             .modifier(VaultPresentation(isPicking: presentation($showingVaultPicker, inOptionsSheet: true), vault: obsidianVault))
+            .modifier(myselfPresentation(inOptionsSheet: true))
         }
         .presentationDetents(token == .all ? [.large] : [.medium, .large])
     }
@@ -1047,6 +1077,9 @@ struct ExportView: View {
                 filenameSection
             case .server:
                 serverSection
+            case .myself:
+                myselfAccountSection
+                MyselfRecordsFormatSection()
             }
         case .schedule:
             if hasScheduleTarget && storeManager.canExport {
@@ -1124,15 +1157,23 @@ struct ExportView: View {
 
     private var exportSections: some View {
         VStack(spacing: 0) {
-            formatSection
-            dataKindSection
-            webhookSection
-            exportFolderSection
+            if destination == .myself {
+                MyselfRecordsFormatSection()
+                dataKindSection
+                myselfAccountSection
+            } else {
+                formatSection
+                dataKindSection
+                webhookSection
+                exportFolderSection
+            }
             if hasScheduleTarget && storeManager.canExport {
                 dailyExportSection
             }
-            filenameSection
-            outputSection
+            if destination != .myself {
+                filenameSection
+                outputSection
+            }
             dateRangeSection
                 .id("export-date-range")
             timeOfDaySection
@@ -1277,6 +1318,16 @@ struct ExportView: View {
 
     /// Obsidian reads plain Markdown, so the vault gets one Markdown note per day.
     private func selectDestination(_ choice: ArchiveDestination) {
+        if choice == .myself {
+            // myself.md comes with a paid plan; free users see the existing paywall.
+            guard storeManager.canExport else {
+                showingMyselfPaywall = true
+                return
+            }
+            destinationRaw = choice.rawValue
+            if !myself.isConnected { showingMyselfConnect = true }
+            return
+        }
         destinationRaw = choice.rawValue
         if choice == .obsidian {
             selectedFormats = [.markdown]
@@ -2339,6 +2390,12 @@ struct ExportView: View {
     }
 
     private var exportButtonLabel: LocalizedStringKey {
+        if destination == .myself {
+            if myself.isSending { return "Sending…" }
+            if !storeManager.canExport { return "Unlock export" }
+            if !myself.isConnected { return "Connect to myself.md" }
+            return "Send to myself.md"
+        }
         if destination == .server {
             if isSendingToServer { return "Sending…" }
             if !storeManager.canExport { return "Unlock export" }
@@ -2358,6 +2415,7 @@ struct ExportView: View {
     }
 
     private var exportButtonDisabled: Bool {
+        if destination == .myself { return myself.isSending }
         if destination == .server {
             return isSendingToServer || (storeManager.canExport && serverIsConfigured && serverBatches.isEmpty)
         }
@@ -2424,6 +2482,9 @@ struct ExportView: View {
         ensurePointDataIfNeeded()
 
         switch destination {
+        case .myself:
+            sendToMyself()
+            return
         case .server:
             sendToServer()
             return
@@ -2501,6 +2562,28 @@ struct ExportView: View {
     }
 
     /// Reuses the webhook's own queue, format and sign-in: each batch is queued, then flushed as one request.
+    private var myselfAccountSection: some View {
+        MyselfAccountSection(
+            connection: myself,
+            connect: { showingMyselfConnect = true },
+            stop: { showingStopMyself = true }
+        )
+    }
+
+    /// Run now: sends what's new (and continues history) and says how it went.
+    private func sendToMyself() {
+        guard myself.isConnected else {
+            showingMyselfConnect = true
+            return
+        }
+        let container = viewModel.modelContainer
+        Task { @MainActor in
+            guard let run = await myself.send(.manual, container: container) else { return }
+            let message = MyselfRunText.summary(run)
+            ExportToastCenter.shared.show(run.succeeded ? .success(message: message) : .failure(message: message))
+        }
+    }
+
     private func sendToServer() {
         guard serverIsConfigured else {
             editingToken = .destination
@@ -2724,6 +2807,7 @@ enum ArchiveDestination: String, CaseIterable, Identifiable, Codable {
     case files
     case obsidian
     case server
+    case myself
 
     var id: String { rawValue }
 
@@ -2732,6 +2816,7 @@ enum ArchiveDestination: String, CaseIterable, Identifiable, Codable {
         case .files: "FILES FOLDER"
         case .obsidian: "OBSIDIAN VAULT"
         case .server: "DAWARICH SERVER"
+        case .myself: "MYSELF.MD"
         }
     }
 
@@ -2740,6 +2825,7 @@ enum ArchiveDestination: String, CaseIterable, Identifiable, Codable {
         case .files: "A folder in Files, or the share sheet"
         case .obsidian: "Markdown daily notes in your vault"
         case .server: "Route points sent through your webhook"
+        case .myself: "Your own cloud, explored on the web"
         }
     }
 
@@ -2748,6 +2834,7 @@ enum ArchiveDestination: String, CaseIterable, Identifiable, Codable {
         case .files: "folder"
         case .obsidian: "books.vertical"
         case .server: "server.rack"
+        case .myself: "cloud"
         }
     }
 }

@@ -171,4 +171,18 @@ final class MyselfSenderTests: XCTestCase {
             XCTAssertEqual($0 as? MyselfOAuth.Failure, .canceled)
         }
     }
+
+    func testRunTextSaysWhatHappenedWithoutRecords() {
+        func run(sent: Int, already: Int = 0, failure: MyselfRunFailure? = nil) -> MyselfRun {
+            MyselfRun(id: UUID(), finishedAt: Date(), kind: .manual, sentRecords: sent, days: [], alreadyThere: already, failure: failure, fixURL: nil)
+        }
+        XCTAssertEqual(MyselfRunText.summary(run(sent: 412)), "Sent 412 new records")
+        XCTAssertEqual(MyselfRunText.summary(run(sent: 0, already: 3)), "Up to date. myself.md already had these days.")
+        XCTAssertEqual(MyselfRunText.summary(run(sent: 0)), "Up to date. Nothing new to send.")
+        XCTAssertEqual(MyselfRunText.summary(run(sent: 0, failure: .signedOut)), "Not sent: signed out of myself.md")
+        XCTAssertNotNil(MyselfRunText.fixTitle(.storageFull))
+        XCTAssertNil(MyselfRunText.fixTitle(.network))
+        XCTAssertTrue(MyselfRunFailure.wrongApp.needsSignIn)
+        XCTAssertFalse(MyselfRunFailure.storageFull.needsSignIn)
+    }
 }
