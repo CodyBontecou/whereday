@@ -283,6 +283,21 @@ Directory drafts remain above transient preparation/revalidation. Fresh requests
 
 Selected Swift photo/correlation/place/marker fixture provenance remains unchanged. Native evidence checks rebuilt equal directories, reused numeric IDs with changed photos, bounded/scoped cursors, held ranges/live clock changes, failed-validation recovery, and actual MainActivity recreation. This records Android ownership/restoration corrections, not full SwiftUI lifecycle equivalence or complete phone parity. Process death, every navigation/clear/access/provider/OS/OEM condition, opaque URI/content reuse, full themes/RTL/TalkBack/motion, actual hinges/live windows and physical/large-library performance remain separate acceptance gates.
 
+## December 21: Android outing transport mode (reverses November 18)
+
+The owner reversed the November 18 call below: Android now has outing transport modes, matching iOS.
+
+- `RecordingSession` has a nullable `travelMode` (`walk`, `run`, `bike`, `drive`, `transit`, `fly`, `other`) and `travelModeSource` (`manual` or `defaultSetting`) stored in the `sessions` table (Room version 13, `MIGRATION_12_13`). A stored mode without a source reads as manual and a source without a mode is dropped, as on iOS.
+- Settings › Recording has "Default transport mode" (Automatic or one fixed mode, stored as `defaultTravelMode`). A new recording starts with a fixed default (source `defaultSetting`); Automatic stores nothing, so the mode keeps being inferred from GPS speed.
+- A stored outing's mode is changed from its details (a "Transport mode" row with Automatic and every mode) or by long-pressing its row in the day timeline. Automatic clears the stored mode.
+- Exports match iOS: trailing `travel_mode`/`travel_mode_source` CSV columns, `travelMode` (omitted when nil)/`travelModeSource` JSON fields, `travel_mode`/`travel_mode_source` front matter, a page `Mode` row and a trailing bulk-table `Mode` column. The exported mode is the stored one, else the one inferred from the route (`InferredTravelModeBuilder`, the iOS `RouteMetrics.inferredTravelMode` rules: average speed over moving time, with sustained motorized speed reading as a drive); the source is `manual`, `default` or `automatic`.
+- Backups write and restore `travelModeRawValue`/`travelModeSourceRawValue`. `savedFromInferredOuting` is still ignored.
+- `scripts/travel_mode_fixture_filter.py`, its test and samples are gone. `generate_outing_fixtures.py` and `generate_outing_markdown_fixtures.py` keep the actual Swift output unchanged, so `OutingParityTest`, `OutingMarkdownParityTest` and the native `OutingMarkdownFilesTest` compare travel mode too. The inputs gained stored (manual, default, `other`) and inferred (drive, bike) cases.
+
+Not yet on Android: choosing a mode on an inferred outing (iOS saves a stored outing over the same span), the "Automatic (Walk)" hint on the menu, and showing the mode in the outing details header. Inferred outings keep their speed-based mode only in exports and the day sheet. The sustained-motorized rule is pinned by a unit test (`TravelModeInferenceTest`), not by a Swift fixture, because a route long enough to trigger it makes the exported distance's second decimal differ from CoreLocation's.
+
+The section below is the earlier decision, kept as history.
+
 ## November 18: iOS-only outing travel mode
 
 iOS outings can now store a travel mode (picked by hand or applied from a Settings default), and iOS outing exports carry it: trailing `travel_mode`/`travel_mode_source` CSV columns, `travelMode`/`travelModeSource` JSON fields, `travel_mode`/`travel_mode_source` front matter, a page `Mode` row and a trailing bulk-table `Mode` column in Markdown (earlier columns keep their positions). Backups add optional `travelModeRawValue`/`travelModeSourceRawValue`/`savedFromInferredOuting` session fields. This is an intentional iOS-only difference: Android has no travel mode, its exports omit these fields, and its backup restore ignores them with the other iOS-only outing fields.

@@ -100,6 +100,9 @@
     <string name="travel_driving">Driving</string>
     <string name="travel_on_train">On a train</string>
     <string name="travel_flying">Flying</string>
+    <string name="travel_moving">Moving</string>
+    <string name="travel_other">Other</string>
+    <string name="travel_automatic">Automatic</string>
     <string name="map_home_access_location">Location is off</string>
     <string name="map_home_access_approximate">Location is approximate</string>
     <string name="map_home_access_notifications">Notifications are off</string>

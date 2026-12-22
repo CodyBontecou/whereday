@@ -65,7 +65,12 @@ object WheredayBackupMapping {
     fun point(record:BackupPointRecord):TrackPoint=TrackPoint(androidId(record.id),Coordinate(record.latitude,record.longitude),instant(record.timestamp),
         record.horizontalAccuracy,record.altitude,record.speed,record.isOutlier,record.countryCode,record.countryTimeZoneIdentifier,optionalInstant(record.countryResolutionAttemptedAt))
 
-    fun session(record:BackupSessionRecord):RecordingSession=RecordingSession(androidId(record.id),instant(record.startedAt),record.endedAt?.let(::instant),record.customName,record.notes)
+    fun session(record:BackupSessionRecord):RecordingSession=RecordingSession(androidId(record.id),instant(record.startedAt),record.endedAt?.let(::instant),record.customName,record.notes,
+        travelMode=TravelMode.entries.firstOrNull {it.name==record.travelModeRawValue},
+        travelModeSource=TravelModeSource.entries.firstOrNull {it.name==record.travelModeSourceRawValue}).let {session->
+        // Like iOS, only a stored mode has a source, and a stored mode without a known source reads as manual.
+        if(session.travelMode==null) session.copy(travelModeSource=null) else session.copy(travelModeSource=session.resolvedTravelModeSource)
+    }
 
     fun place(record:BackupSavedPlaceRecord):SavedPlace?=record.name.takeIf {it.isNotBlank()}?.let {
         SavedPlace(androidId(record.id),it,Coordinate(record.latitude,record.longitude),record.address,record.radiusMeters.coerceIn(25.0,10_000.0))
@@ -98,7 +103,8 @@ object WheredayBackupMapping {
         finite(point.altitude),finite(point.speed),point.accuracy.takeIf {it.isFinite() && it>=-1} ?: -1.0,point.outlier,point.countryCode,point.timeZone,
         point.countryResolutionAttemptedAt?.let(::millis))
 
-    fun record(session:RecordingSession):BackupSessionRecord=BackupSessionRecord(backupId(session.id,"session"),millis(session.startedAt),session.endedAt?.let(::millis),session.name,session.notes)
+    fun record(session:RecordingSession):BackupSessionRecord=BackupSessionRecord(backupId(session.id,"session"),millis(session.startedAt),session.endedAt?.let(::millis),session.name,session.notes,
+        travelModeRawValue=session.travelMode?.name,travelModeSourceRawValue=session.resolvedTravelModeSource?.name)
 
     fun record(place:SavedPlace,exportedAtMillis:Long):BackupSavedPlaceRecord=BackupSavedPlaceRecord(backupId(place.id,"place"),place.name,place.coordinate.latitude,
         place.coordinate.longitude,place.address,place.radius,exportedAtMillis.toDouble(),exportedAtMillis.toDouble())

@@ -25,4 +25,6 @@
     <string name="outing_complete_explanation">Open the complete outing to rename it, edit notes or delete it.</string>
     <plurals name="outing_glitch_count"><item quantity="one">%d GPS glitch</item><item quantity="other">%d GPS glitches</item></plurals>
     <plurals name="outing_sampled"><item quantity="one">The map is sampled; statistics include the full %d point.</item><item quantity="other">The map is sampled; statistics include all %d points.</item></plurals>
+    <string name="outing_transport_mode">Transport mode</string>
+    <string name="outing_transport_mode_error">Couldn\'t change the transport mode. Try again.</string>
 </resources>

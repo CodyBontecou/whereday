@@ -24,13 +24,14 @@ class HistoryRepository(val database: HistoryDatabase, private val clock: Clock 
     private val lock = Mutex()
     private val detector = VisitDetector()
 
-    suspend fun start(stopAfterHours: Int,startedBootCount:Int?=null): RecordingRow = lock.withLock {
+    /** [defaultTravelMode] is the Settings default for a new outing; null (Automatic) leaves the mode inferred. */
+    suspend fun start(stopAfterHours: Int,startedBootCount:Int?=null,defaultTravelMode:TravelMode?=null): RecordingRow = lock.withLock {
         database.writeTransaction {
             val existing = dao.recording()
             if (existing?.requested == true && dao.openSessions().any { it.value.id == existing.sessionId }) return@writeTransaction existing
             val now = clock.instant()
             closeSessions(now)
-            val session = RecordingSession(startedAt = now)
+            val session = RecordingSession(startedAt = now).withDefaultTravelMode(defaultTravelMode)
             dao.put(SessionRow(session))
             RecordingRow(requested = true, sessionId = session.id,startedBootCount=startedBootCount,
                 deadline = stopAfterHours.takeIf { it > 0 }?.let { now.plus(Duration.ofHours(it.toLong())) }).also { dao.put(it) }
@@ -651,6 +652,14 @@ class HistoryRepository(val database: HistoryDatabase, private val clock: Clock 
             val old=if(id==null) dao.latestOpenSession()?.value ?: throw NoCurrentOuting()
                 else dao.session(id)?.value ?: throw JournalItemNotFound()
             old.copy(name=trimmed).also {dao.put(SessionRow(it))}
+        }
+    }
+
+    /** Sets an outing's mode by hand, or clears it (null) so the mode is inferred from GPS speed again. */
+    suspend fun setOutingTravelMode(id:String,mode:TravelMode?):RecordingSession = lock.withLock {
+        database.writeTransaction {
+            val old=dao.session(id)?.value ?: throw JournalItemNotFound()
+            old.withManualTravelMode(mode).also {dao.put(SessionRow(it))}
         }
     }
 

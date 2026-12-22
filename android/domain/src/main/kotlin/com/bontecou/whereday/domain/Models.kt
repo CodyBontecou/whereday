@@ -55,7 +55,20 @@ data class Visit(
 data class SavedPlace(val id: String = UUID.randomUUID().toString(), val name: String, val coordinate: Coordinate, val address: String? = null, val radius: Double = 150.0) {
     init { require(name.isNotBlank()); require(radius in 25.0..10_000.0) }
 }
-data class RecordingSession(val id: String = UUID.randomUUID().toString(), val startedAt: Instant, val endedAt: Instant? = null, val name: String? = null, val notes: String? = null)
+/** Who set an outing's stored travel mode (iOS TravelModeSource). */
+enum class TravelModeSource { manual, defaultSetting }
+data class RecordingSession(val id: String = UUID.randomUUID().toString(), val startedAt: Instant, val endedAt: Instant? = null, val name: String? = null, val notes: String? = null,
+    /** The mode chosen for this outing. null means it is inferred from GPS speed. */
+    val travelMode: TravelMode? = null,
+    /** Who set [travelMode]. Only stored modes have a source; a stored mode without one reads as manual. */
+    val travelModeSource: TravelModeSource? = null) {
+    /** The source as iOS resolves it: none without a stored mode, manual when a mode has no recorded source. */
+    val resolvedTravelModeSource: TravelModeSource? get() = travelMode?.let { travelModeSource ?: TravelModeSource.manual }
+    /** Picked by hand: nothing else changes it. */
+    fun withManualTravelMode(mode: TravelMode?) = copy(travelMode = mode, travelModeSource = mode?.let { TravelModeSource.manual })
+    /** The Settings default applied to a new outing; Automatic (null) and outings that already have a mode are left alone. */
+    fun withDefaultTravelMode(mode: TravelMode?) = if (travelMode != null || mode == null) this else copy(travelMode = mode, travelModeSource = TravelModeSource.defaultSetting)
+}
 data class CountryStay(val id: String = UUID.randomUUID().toString(), val countryCode: String, val firstDay: LocalDate, val lastDay: LocalDate) {
     init { require(firstDay <= lastDay); require(countryCode in CountryRegions.all) }
 }

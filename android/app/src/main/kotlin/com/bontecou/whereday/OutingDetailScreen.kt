@@ -127,6 +127,20 @@ private sealed interface OutingState {
                             style=WdType.caption,color=wd.textMuted,modifier=Modifier.testTag("outing-point-summary"))
                     }
                 }
+                // A day slice and an inferred outing have no stored session of their own to carry a mode.
+                if(!detail.inferred && slice==null) Box(Modifier.testTag("outing-travel-mode")) {
+                    val modeLabels=travelModeChoiceLabels()
+                    Choice(stringResource(R.string.outing_transport_mode),session.travelMode?.name ?: TRAVEL_MODE_AUTOMATIC,travelModeChoices,!busy,labelFor={modeLabels[it] ?: it}) {key->
+                        if(!busy) {
+                            busy=true
+                            scope.launch {
+                                try {graph.history.setOutingTravelMode(id,TravelMode.entries.firstOrNull {it.name==key});error=null}
+                                catch(e:Exception) {if(e is CancellationException) throw e;error=R.string.outing_transport_mode_error}
+                                finally {busy=false}
+                            }
+                        }
+                    }
+                }
                 if(detail.summary.count>detail.points.size) Text(resources.getQuantityString(R.plurals.outing_sampled,detail.summary.count.coerceAtMost(Int.MAX_VALUE.toLong()).toInt(),detail.summary.count),style=WdType.caption2,color=wd.textMuted)
                 session.notes?.takeIf { it.isNotBlank() }?.let {
                     OutingSectionLabel(stringResource(R.string.timeline_redesign_notes))
