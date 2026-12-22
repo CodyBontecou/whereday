@@ -177,7 +177,11 @@ class MainActivity : ComponentActivity() {
         val uri=intent?.data
         if(uri!=null && com.bontecou.whereday.platform.myself.MyselfOAuth.isCallback(uri.toString())) {
             val callback=uri.toString()
-            lifecycleScope.launch {graph.myself.complete(callback)}
+            lifecycleScope.launch {
+                graph.myself.complete(callback)
+                // "Also send history": start sending older days in the background right away.
+                if(graph.myself.sendState.value.historyPending) com.bontecou.whereday.platform.myself.MyselfSendWorker.enqueue(applicationContext)
+            }
             return
         }
         if(uri?.scheme in setOf("isome","whereday") && uri?.host in setOf("check-in","log-visit","visit")) {

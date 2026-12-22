@@ -220,6 +220,12 @@ interface HistoryDao {
     @Query("SELECT * FROM visits WHERE value_id=:id") suspend fun visit(id: String): VisitRow?
     @Query("SELECT * FROM visits WHERE value_id=:id COLLATE NOCASE LIMIT 2") suspend fun visitLinkCandidates(id:String):List<VisitRow>
     @Query("SELECT * FROM places") suspend fun places(): List<PlaceRow>
+    // myself.md sending: which local days have records, and which were edited since the last successful send.
+    @Query("SELECT MIN(value_arrivedAt) FROM visits") suspend fun myselfEarliestVisit():Instant?
+    @Query("SELECT MIN(value_time) FROM points") suspend fun myselfEarliestPoint():Instant?
+    @Query("SELECT value_arrivedAt FROM visits WHERE value_updatedAt>:since") suspend fun myselfEditedArrivals(since:Instant):List<Instant>
+    @Query("SELECT EXISTS(SELECT 1 FROM visits WHERE value_arrivedAt>=:from AND value_arrivedAt<:until) OR EXISTS(SELECT 1 FROM points WHERE value_time>=:from AND value_time<:until)")
+    suspend fun myselfHasRecords(from:Instant,until:Instant):Boolean
     @Query("SELECT * FROM places WHERE value_id=:id") suspend fun place(id:String):PlaceRow?
     @Upsert suspend fun put(row: PointRow)
     @Upsert suspend fun putPoints(rows: List<PointRow>)

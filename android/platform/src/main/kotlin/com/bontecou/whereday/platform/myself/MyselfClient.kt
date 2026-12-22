@@ -137,6 +137,14 @@ class MyselfClient(
         }
     }
 
+    /** Sends the purchase proof again (`PUT /v1/connection/purchase`) after a renewal or restore. Throws on any non-2xx. */
+    suspend fun refreshPurchase(credential:String,purchase:MyselfPurchaseProof)=io {
+        val body=com.google.gson.Gson().toJson(JsonObject().apply {add("purchase",purchase.json())}).toRequestBody(json)
+        call(authorized("v1/connection/purchase",credential).put(body).build()) {status,retry,text->
+            if(status !in 200..299) throw MyselfUploadException(MyselfIngestResponse.transportError(status,retry,text))
+        }
+    }
+
     /** Revokes this device's credential. Data already on myself.md stays. A 401 means it's already gone. */
     suspend fun disconnect(credential:String)=io {
         call(authorized("v1/connection",credential).delete().build()) {status,retry,text->

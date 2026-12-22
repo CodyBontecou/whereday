@@ -29,6 +29,14 @@ data class AutomaticExportState(val settings:AutomaticExportSettings=AutomaticEx
     val lastNotice:String? get()=lastStatus?.diagnostic
 }
 enum class AutomaticRunOutcome { exported, disabled, notDue, failed }
+/** A scheduled run that went to myself.md instead of the export folder (see [ScheduledExportCoordinator]'s `scheduledSend`). */
+enum class ScheduledSendResult {
+    sent,
+    /** Network trouble: the worker retries with backoff. */
+    retry,
+    /** The person has to act (sign in, storage, plans, consent): skip this occurrence; RECENT RUNS says why. */
+    skip,
+}
 internal enum class AutomaticExportCheckpoint { captured, delivered, committed }
 
 /** Owns the exact occurrence/window and atomically commits success plus cursor after verified delivery.
@@ -38,6 +46,8 @@ class ScheduledExportCoordinator internal constructor(
     context:Context,private val files:ExportFiles,private val inputs:suspend ()->ScheduledExportInputs,
     private val authorize:suspend (Capability)->Unit,private val clock:()->Instant={Instant.now()},
     private val zone:()->ZoneId={ZoneId.systemDefault()},private val checkpoint:(AutomaticExportCheckpoint)->Unit={},
+    /** Sends to myself.md when that is the Archive's destination, in place of writing a file; null means write files as usual. */
+    private val scheduledSend:suspend ()->ScheduledSendResult?={null},
 ) {
     private val root=File(context.filesDir,"automatic-exports")
     private val stateFile=AtomicFile(File(root,"state.json"))
@@ -85,6 +95,18 @@ class ScheduledExportCoordinator internal constructor(
                     if(!force && occurrence==null) return@locked AutomaticRunOutcome.notDue
                     if(!force && occurrence==state.canceledOccurrence) return@locked AutomaticRunOutcome.notDue
                     authorize(Capability.scheduledExport)
+                    when(scheduledSend()) {
+                        null->{}
+                        ScheduledSendResult.sent->{
+                            put(state.copy(lastSuccess=now,lastFailure=null,lastStatus=null));completed=true
+                            return@locked AutomaticRunOutcome.exported
+                        }
+                        ScheduledSendResult.retry->{put(state.copy(lastFailure=AutomaticExportFailure.execution));completed=true;return@locked AutomaticRunOutcome.failed}
+                        ScheduledSendResult.skip->{
+                            put(state.copy(lastFailure=AutomaticExportFailure.execution,canceledOccurrence=occurrence ?: state.canceledOccurrence));completed=true
+                            return@locked if(force) AutomaticRunOutcome.failed else AutomaticRunOutcome.notDue
+                        }
+                    }
                     val input=inputs();val folder=Uri.parse(input.folder)
                     require(folder.scheme=="content" && DocumentsContract.isTreeUri(folder)) {"Choose an export folder in Settings first."}
                     val plan=ScheduledExportPlan.resolve(state.settings.format,ExportOptions(kind=state.settings.kind,zone=zone()),input.filenamePattern,

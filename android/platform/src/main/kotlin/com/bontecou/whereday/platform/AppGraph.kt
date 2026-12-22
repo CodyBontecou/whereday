@@ -74,13 +74,24 @@ class AppGraph internal constructor(private val context: Context, roadDirections
     val exportSettings = ExportSettingsController(preferences)
     /** myself.md destination (docs/cloud/myself-destination.md). The schedule text is filled in with the Archive UI. */
     val myself:com.bontecou.whereday.platform.myself.MyselfAccount by lazy {
-        com.bontecou.whereday.platform.myself.MyselfAccount.create(context,{"Every day · only what's new"}) {purchases.myselfPurchaseProof()}
+        com.bontecou.whereday.platform.myself.MyselfAccount.create(context,history.dao,{"Every day · only what's new"}) {purchases.myselfPurchaseProof()}
     }
     val exportPicker = ExportPickerController(exports)
     val automaticExports=ScheduledExportCoordinator(context.applicationContext,exports,{
         val settings=preferences.settings.first()
         ScheduledExportInputs(settings.exportFolder ?: error("Choose an export folder in Settings first."),ExportSelectionCodec.decode(settings.exportConfiguration).filename,settings.inferenceRules.takeIf {settings.inferredEnabled})
-    },purchases::requireAccess)
+    },purchases::requireAccess,scheduledSend={
+        if(!myself.isScheduledDestination) null
+        else when(val run=myself.send(com.bontecou.whereday.platform.myself.MyselfRun.Kind.scheduled)) {
+            // Already sending (Send now or history): try again shortly.
+            null->ScheduledSendResult.retry
+            else->when(run.failure) {
+                null->ScheduledSendResult.sent
+                com.bontecou.whereday.platform.myself.MyselfRunFailure.network->ScheduledSendResult.retry
+                else->ScheduledSendResult.skip
+            }
+        }
+    })
     val automaticExportWork=ScheduledExportWorkScheduler(androidx.work.WorkManager.getInstance(context.applicationContext),automaticExports)
     val automaticExportController=AutomaticExportController(automaticExports,automaticExportWork)
     val countryAnalysis = CountryAnalysisController(context.applicationContext,database,preferences)
