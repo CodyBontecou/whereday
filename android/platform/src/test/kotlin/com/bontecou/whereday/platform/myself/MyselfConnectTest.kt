@@ -110,14 +110,14 @@ class MyselfConnectTest {
         assertTrue(json,json.contains(""""purchase":{"store":"test","product_id":"com.bontecou.isome.lifetime.individual","reference":"whereday-android-debug","expires_at":null}"""))
     }
 
-    @Test fun purchaseRefreshSendsTheProofItselfAsTheBody() = runBlocking {
+    @Test fun purchaseRefreshWrapsTheProofAndKeepsNulls() = runBlocking {
         server.enqueue(MockResponse().setResponseCode(200).setBody("{}"))
         client().refreshPurchase("mup_synthetic",MyselfPurchaseProof.StagingTest)
         val request=server.takeRequest()
         assertEquals("PUT",request.method)
         assertTrue(request.path!!.endsWith("/v1/connection/purchase"))
         assertEquals("Bearer mup_synthetic",request.getHeader("Authorization"))
-        assertEquals("""{"store":"test","product_id":"com.bontecou.isome.lifetime.individual","reference":"whereday-android-debug","expires_at":null}""",request.body.readUtf8())
+        assertEquals("""{"purchase":{"store":"test","product_id":"com.bontecou.isome.lifetime.individual","reference":"whereday-android-debug","expires_at":null}}""",request.body.readUtf8())
     }
 
     @Test fun connectFailuresAreNamed() = runBlocking {

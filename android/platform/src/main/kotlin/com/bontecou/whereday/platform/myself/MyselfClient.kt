@@ -139,9 +139,8 @@ class MyselfClient(
 
     /** Sends the purchase proof again (`PUT /v1/connection/purchase`) after a renewal or restore. Throws on any non-2xx. */
     suspend fun refreshPurchase(credential:String,purchase:MyselfPurchaseProof)=io {
-        // The body is the purchase proof itself, the same object as `purchase` in connect (myself.md worker/cloud/routes.js
-        // parses it directly; a wrapped {"purchase": …} gets 400). Keep "expires_at": null: staging requires the key.
-        val body=com.google.gson.GsonBuilder().serializeNulls().create().toJson(purchase.json()).toRequestBody(json)
+        // {"purchase": …}, the same object as in connect (app-api.md §5). Keep "expires_at": null: the test store requires the key.
+        val body=com.google.gson.GsonBuilder().serializeNulls().create().toJson(JsonObject().apply {add("purchase",purchase.json())}).toRequestBody(json)
         call(authorized("v1/connection/purchase",credential).put(body).build()) {status,retry,text->
             if(status !in 200..299) throw MyselfUploadException(MyselfIngestResponse.transportError(status,retry,text))
         }

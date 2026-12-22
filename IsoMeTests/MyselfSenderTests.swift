@@ -225,10 +225,10 @@ final class MyselfSenderTests: XCTestCase {
         XCTAssertFalse(MyselfClient.isStaging)
     }
 
-    func testPurchaseRefreshBodyIsTheProofItself() throws {
+    func testPurchaseRefreshBodyWrapsTheProof() throws {
         let body = try MyselfClient.refreshBody(.stagingTest)
         XCTAssertEqual(String(decoding: body, as: UTF8.self),
-                       #"{"expires_at":null,"product_id":"com.bontecou.isome.lifetime.individual","reference":"whereday-ios-debug","store":"test"}"#)
+                       #"{"purchase":{"expires_at":null,"product_id":"com.bontecou.isome.lifetime.individual","reference":"whereday-ios-debug","store":"test"}}"#)
     }
 
     func testConsentAndAppPlanErrorsAreTheirOwnFailures() {

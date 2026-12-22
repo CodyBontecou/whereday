@@ -216,12 +216,11 @@ struct MyselfClient: Sendable {
         return try Self.decoder.decode(MyselfConnectionStatus.self, from: data)
     }
 
-    /// The body of `PUT /v1/connection/purchase`: the purchase proof itself, the same object as `purchase` in connect
-    /// (myself.md `worker/cloud/routes.js` parses it directly; a wrapped `{"purchase": …}` gets `400`).
+    /// The body of `PUT /v1/connection/purchase`: `{"purchase": …}`, the same object as in connect (app-api.md §5).
     static func refreshBody(_ purchase: MyselfConnectRequest.Purchase) throws -> Data {
         let encoder = JSONEncoder()
         encoder.outputFormatting = .sortedKeys
-        return try encoder.encode(purchase)
+        return try encoder.encode(["purchase": purchase])
     }
 
     /// Sends the current purchase proof again after a renewal, restore or upgrade (app API §5).
