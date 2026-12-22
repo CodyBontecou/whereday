@@ -1,0 +1,56 @@
+# android-transport-mode-menus: long-pressing an outing row in the day timeline opens a menu listing Automatic and every mode; picking
+# Bike updates the row, it persists after a relaunch, and choosing Automatic clears it.
+# Prerequisites: the disposable QA package com.bontecou.whereday.mapqa (never com.bontecou.whereday) installed from the mapQa build on an
+# English Android emulator. TransportModeDemoActivity (mapQa-only) clears this package's journal, skips onboarding and seeds one finished
+# outing, "Demo outing", today, so every run starts the same on a fresh install. Not within an hour after midnight (the outing starts 40
+# minutes ago and must fall on today's timeline).
+# Side effects (QA package only): empties its journal; the seeded outing ends with no stored transport mode.
+version: 1
+requires:
+  platform: android
+steps:
+  - launch: com.bontecou.whereday.mapqa
+  - await: { idle: true }
+  - echo: Seed the demo outing and open the app on the Map.
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+      activity: com.bontecou.whereday.mapqa/com.bontecou.whereday.TransportModeDemoActivity
+  - await: { visible: { id: map-day-peek }, timeout: 30000 }
+  - tap: { id: map-day-peek }
+  - await: { visible: { id: map-open-timeline } }
+  - tap: { id: map-open-timeline }
+  - await: { visible: { id: timeline-content } }
+  - await: { visible: { id: today-move-demo-outing }, timeout: 20000 }
+  - await: { idle: true }
+  - echo: Long-press the outing row; the menu lists Automatic and all seven modes.
+  - long-press: { id: today-move-demo-outing }
+  - await: { visible: { id: today-move-mode-automatic } }
+  - await: { visible: { id: today-move-mode-walk } }
+  - await: { visible: { id: today-move-mode-run } }
+  - await: { visible: { id: today-move-mode-bike } }
+  - await: { visible: { id: today-move-mode-drive } }
+  - await: { visible: { id: today-move-mode-transit } }
+  - await: { visible: { id: today-move-mode-fly } }
+  - await: { visible: { id: today-move-mode-other } }
+  - await: { visible: { text: { matches: '^Train$' } } }
+  - await: { visible: { text: { matches: '^Flight$' } } }
+  - echo: Pick Bike; the row shows it right away.
+  - tap: { id: today-move-mode-bike }
+  - await: { hidden: { id: today-move-mode-bike } }
+  - await: { visible: { text: { matches: '^· Bike · .*' } } }
+  - echo: Relaunch the app; the row still says Bike.
+  - launch: com.bontecou.whereday.mapqa
+  - await: { visible: { id: map-day-peek }, timeout: 30000 }
+  - tap: { id: map-day-peek }
+  - await: { visible: { id: map-open-timeline } }
+  - tap: { id: map-open-timeline }
+  - await: { visible: { id: today-move-demo-outing }, timeout: 20000 }
+  - await: { visible: { text: { matches: '^· Bike · .*' } } }
+  - echo: Choose Automatic; the mode leaves the row.
+  - long-press: { id: today-move-demo-outing }
+  - await: { visible: { id: today-move-mode-automatic } }
+  - tap: { id: today-move-mode-automatic }
+  - await: { hidden: { id: today-move-mode-automatic } }
+  - await: { hidden: { text: { matches: '^· Bike · .*' } } }
+  - await: { visible: { id: today-move-demo-outing } }
