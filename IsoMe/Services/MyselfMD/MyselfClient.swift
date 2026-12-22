@@ -216,11 +216,18 @@ struct MyselfClient: Sendable {
         return try Self.decoder.decode(MyselfConnectionStatus.self, from: data)
     }
 
+    /// The body of `PUT /v1/connection/purchase`: `{"purchase": …}`, the same object as in connect (app-api.md §5).
+    static func refreshBody(_ purchase: MyselfConnectRequest.Purchase) throws -> Data {
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = .sortedKeys
+        return try encoder.encode(["purchase": purchase])
+    }
+
     /// Sends the current purchase proof again after a renewal, restore or upgrade (app API §5).
     func refreshPurchase(credential: String, purchase: MyselfConnectRequest.Purchase) async throws {
         var request = authorized("v1/connection/purchase", method: "PUT", credential: credential)
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        request.httpBody = try JSONEncoder().encode(["purchase": purchase])
+        request.httpBody = try Self.refreshBody(purchase)
         let (data, response) = try await session.data(for: request)
         let http = response as? HTTPURLResponse
         guard let code = http?.statusCode, (200..<300).contains(code) else {
