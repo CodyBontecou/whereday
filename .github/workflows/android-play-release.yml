@@ -74,6 +74,10 @@ jobs:
     permissions:
       contents: read
     uses: ./.github/workflows/android-release.yml
+    # A called workflow sees only the secrets its caller passes, even in its own environment job: without this the
+    # android-release environment's upload-key secrets arrive empty (2.0.7 failed 10 times on "signing inputs are
+    # incomplete" while the direct dispatch of android-release.yml signed fine).
+    secrets: inherit
     with:
       version_code: ${{ inputs.version_code }}
       version_name: ${{ inputs.version_name }}

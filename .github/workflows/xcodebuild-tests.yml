@@ -19,7 +19,7 @@ jobs:
     # on the mini.
     runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON('["self-hosted","whereday-mini"]') || 'macos-26' }}
     # On the mini the job may first wait for a CI slot and a simulator slot.
-    timeout-minutes: 90
+    timeout-minutes: 150
 
     steps:
       - name: Check out repository
@@ -56,6 +56,8 @@ jobs:
         run: '"$HOME/ci-hooks/sim-slot.sh" acquire "whereday-${{ github.run_id }}-${{ github.run_attempt }}-xcodebuild-tests" 45'
 
       - name: Run IsoMe tests
+        # The job timeout also counts queueing for the mini and a simulator slot; this catches real hangs.
+        timeout-minutes: 80
         env:
           SIM_UDID: ${{ steps.simulator.outputs.udid }}
         run: |

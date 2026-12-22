@@ -1,7 +1,7 @@
 {
   "locale": "b+zh+Hans",
   "catalogLocale": "zh-Hans",
-  "defaultSourceSha256": "aaf4454749bef892af00854af17102bacfa0cab4faa9adfc29064ba051ca0e0c",
+  "defaultSourceSha256": "7a1ee76d61c72ff39db35d5fbc4eb6a979f26b4dc69d39ea1501221a8abe0822",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -2185,6 +2185,29 @@
     "milestones_settings_body": "统计完成了哪些设置步骤。不含位置、个人数据或标识符。",
     "milestones_settings_title": "共享匿名设置统计",
     "subscription_switch_lifetime": "切换到终身版",
-    "subscription_switch_lifetime_note": "一次性购买。之后请在 Google Play 中取消订阅，以免再次扣费。"
+    "subscription_switch_lifetime_note": "一次性购买。之后请在 Google Play 中取消订阅，以免再次扣费。",
+    "history_import_inferred": {
+      "other": "根据在约 120 米范围内停留 15 分钟以上的原始位置点，推断出 %d 次访问。关闭访问即可仅导入位置点。"
+    },
+    "photo_suggestions_entry_title": "来自照片的建议",
+    "photo_suggestions_entry_body": "添加从带位置信息的照片中找到的到访",
+    "photo_suggestions_title": "来自照片的建议",
+    "photo_suggestions_done": "完成",
+    "photo_suggestions_no_access": "请允许访问照片及照片位置信息，以便根据带位置信息的照片建议到访。",
+    "photo_suggestions_allow": "允许访问照片",
+    "photo_suggestions_range": "显示最近 %1$d 周",
+    "photo_suggestions_empty": "最近 %1$d 周没有建议。",
+    "photo_suggestions_loading": "正在查看你的照片…",
+    "photo_suggestions_failed": "无法读取你的照片。请重试。",
+    "photo_suggestions_further_back": "向前追溯更早",
+    "photo_suggestions_add": "添加到时间线",
+    "photo_suggestions_dismiss": "忽略",
+    "photo_suggestions_stop": "照片停留点",
+    "photo_suggestions_overlap": "此停留点与时间线上已有的到访重叠。",
+    "photo_suggestions_add_failed": "无法添加此停留点。请重试。",
+    "photo_suggestions_detail": "%1$s – %2$s · %3$s",
+    "photo_suggestions_photos": {
+      "other": "%d 张照片"
+    }
   }
 }

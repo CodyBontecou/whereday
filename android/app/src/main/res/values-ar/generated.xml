@@ -556,6 +556,14 @@
     <string name="history_import_google_existing">تطابقات اليوميات التي سيُحتفظ بها: %1$d. سجلات الملف المكررة التي دُمجت: %2$d. تقارن عمليات استيراد Google المواقع والأوقات.</string>
     <string name="history_import_google_raw">Google Location History</string>
     <string name="history_import_google_semantic">Google Semantic Timeline</string>
+    <plurals name="history_import_inferred">
+        <item quantity="zero">تم استنتاج %d زيارة من نقاط موقع خام بقيت ضمن نحو 120 م لمدة 15+ دقيقة. أوقف الزيارات لاستيراد النقاط فقط.</item>
+        <item quantity="one">تم استنتاج %d زيارة من نقاط موقع خام بقيت ضمن نحو 120 م لمدة 15+ دقيقة. أوقف الزيارات لاستيراد النقاط فقط.</item>
+        <item quantity="two">تم استنتاج %d زيارة من نقاط موقع خام بقيت ضمن نحو 120 م لمدة 15+ دقيقة. أوقف الزيارات لاستيراد النقاط فقط.</item>
+        <item quantity="few">تم استنتاج %d زيارة من نقاط موقع خام بقيت ضمن نحو 120 م لمدة 15+ دقيقة. أوقف الزيارات لاستيراد النقاط فقط.</item>
+        <item quantity="many">تم استنتاج %d زيارة من نقاط موقع خام بقيت ضمن نحو 120 م لمدة 15+ دقيقة. أوقف الزيارات لاستيراد النقاط فقط.</item>
+        <item quantity="other">تم استنتاج %d زيارة من نقاط موقع خام بقيت ضمن نحو 120 م لمدة 15+ دقيقة. أوقف الزيارات لاستيراد النقاط فقط.</item>
+    </plurals>
     <string name="history_import_issue">%1$s: %2$s</string>
     <string name="history_import_keep">الاحتفاظ بالسجلات الموجودة</string>
     <plurals name="history_import_kept_count">
@@ -1401,6 +1409,31 @@
     <string name="photo_source_route">مستنتَج من المسار</string>
     <string name="photo_source_visit">مستنتَج من الزيارة</string>
     <string name="photo_stop_sync">إيقاف مزامنة الصور</string>
+    <string name="photo_suggestions_add">إضافة إلى الخط الزمني</string>
+    <string name="photo_suggestions_add_failed">تعذّرت إضافة هذا التوقف. حاول مرة أخرى.</string>
+    <string name="photo_suggestions_allow">السماح بالوصول إلى الصور</string>
+    <string name="photo_suggestions_detail">%1$s – %2$s · %3$s</string>
+    <string name="photo_suggestions_dismiss">تجاهل</string>
+    <string name="photo_suggestions_done">تم</string>
+    <string name="photo_suggestions_empty">لا توجد اقتراحات في آخر %1$d أسابيع.</string>
+    <string name="photo_suggestions_entry_body">أضف زيارات عُثر عليها في صورك التي تحمل مواقع</string>
+    <string name="photo_suggestions_entry_title">اقتراحات من الصور</string>
+    <string name="photo_suggestions_failed">تعذّرت قراءة صورك. حاول مرة أخرى.</string>
+    <string name="photo_suggestions_further_back">ابحث في وقت أبعد</string>
+    <string name="photo_suggestions_loading">جارٍ فحص صورك…</string>
+    <string name="photo_suggestions_no_access">اسمح بالوصول إلى الصور ومواقعها لاقتراح زيارات من صورك التي تحمل مواقع.</string>
+    <string name="photo_suggestions_overlap">يتداخل هذا التوقف مع زيارة موجودة بالفعل في خطك الزمني.</string>
+    <plurals name="photo_suggestions_photos">
+        <item quantity="zero">%d صورة</item>
+        <item quantity="one">%d صورة</item>
+        <item quantity="two">%d صورة</item>
+        <item quantity="few">%d صور</item>
+        <item quantity="many">%d صورة</item>
+        <item quantity="other">%d صورة</item>
+    </plurals>
+    <string name="photo_suggestions_range">عرض آخر %1$d أسابيع</string>
+    <string name="photo_suggestions_stop">توقف من الصور</string>
+    <string name="photo_suggestions_title">اقتراحات من الصور</string>
     <string name="photo_sync_accessible">مزامنة المكتبة المتاحة</string>
     <string name="photo_sync_description">تقرأ مزامنة المكتبة أوقات الالتقاط وبيانات الموقع الوصفية المتاحة للصور التي يسمح بها Android. تبقى الصور الأصلية في مكتبتها. اختر «مزامنة المكتبة المتاحة» لفحص يدوي، أو فعّل المزامنة التلقائية للصور.</string>
     <string name="photo_sync_processed">جارٍ فحص الصور · %1$d</string>
