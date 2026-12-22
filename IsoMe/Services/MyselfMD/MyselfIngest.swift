@@ -23,8 +23,9 @@ enum MyselfIngestRequest {
     static let contentType = "application/x-healthmd-agent-data-ingest"
     static let maximumArtifactBytes = 64 * 1024 * 1024
 
+    /// Exactly the v1 fields; an extra or zero `record_count` would be rejected as `manifest_incomplete`.
     static func manifest(for artifact: MyselfArtifact, completeness: MyselfCompleteness) -> [String: Any] {
-        [
+        var manifest: [String: Any] = [
             "schema": "myselfmd.app_data_ingest",
             "schema_version": 1,
             "artifact_kind": artifact.kind.rawValue,
@@ -36,9 +37,10 @@ enum MyselfIngestRequest {
             "media_type": "application/json",
             "byte_count": artifact.bytes.count,
             "sha256": artifact.sha256,
-            "record_count": artifact.recordCount,
             "completeness": completeness.json(ownerDate: artifact.ownerDate),
         ]
+        if artifact.recordCount >= 1 { manifest["record_count"] = artifact.recordCount }
+        return manifest
     }
 
     static func body(for artifact: MyselfArtifact, completeness: MyselfCompleteness) throws -> Data {

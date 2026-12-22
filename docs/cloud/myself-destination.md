@@ -9,7 +9,8 @@ apps use the API. Changes to the formats need a new `schema_version` and a note 
 ## In the app
 
 myself.md is a destination of the Archive, beside the export folder (and Obsidian and Dawarich on iOS).
-"Connect to myself.md" signs in (OAuth, client `whereday-phone`, redirect `whereday://myself-md/oauth`),
+"Connect to myself.md" signs in (OAuth, client `whereday-phone`, redirect `whereday://myself-md/oauth`;
+"Continue with Apple / Google" adds `kc_idp_hint=apple|google`, which falls back to the chooser when unknown),
 then `POST /v1/connections` with:
 
 | Field              | Whereday value                                                                 |
@@ -74,6 +75,8 @@ stays there; the dialog points to Apps and storage on myself.md for deleting it.
 `artifact_kind` `whereday_visits_daily` or `whereday_points_daily`, `artifact_schema`
 `whereday.visits` / `whereday.points`, `artifact_schema_version` 1, `physical_format` `json`,
 `media_type` `application/json`, `platform` `apple` or `android`, `owner_date` the local day.
+`record_count` (informational) is the number of visits or points and is left out rather than sent as 0;
+no other fields are added, since unknown manifest fields are rejected as `manifest_incomplete`.
 
 ## Artifact bytes
 
