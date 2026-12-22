@@ -164,6 +164,7 @@ final class MyselfConnection: ObservableObject {
 
     /// The proof for `POST /v1/connections`: the current Whereday purchase's signed transaction.
     static func currentPurchase() async -> MyselfConnectRequest.Purchase? {
+        if MyselfClient.isStaging { return .stagingTest }
         var best: VerificationResult<Transaction>?
         for await result in Transaction.currentEntitlements {
             guard case .verified(let transaction) = result,

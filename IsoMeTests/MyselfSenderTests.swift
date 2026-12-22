@@ -209,4 +209,19 @@ final class MyselfSenderTests: XCTestCase {
         defaults.set(ArchiveDestination.files.rawValue, forKey: ObsidianVaultStore.destinationDefaultsKey)
         XCTAssertFalse(MyselfConnection(credentials: credentials, defaults: defaults).isScheduledDestination)
     }
+
+    func testProductionServerIsTheDefault() {
+        XCTAssertEqual(MyselfClient.server, MyselfClient.production)
+        XCTAssertEqual(MyselfOAuth.issuer.absoluteString, "https://myself.md/auth/realms/myselfmd")
+        XCTAssertEqual(MyselfOAuth.resource, "https://myself.md/v1")
+    }
+
+    func testStagingTestPurchaseEncoding() throws {
+        let data = try JSONEncoder().encode(MyselfConnectRequest.Purchase.stagingTest)
+        let json = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        XCTAssertEqual(json["store"] as? String, "test")
+        XCTAssertEqual(json["product_id"] as? String, "com.bontecou.isome.lifetime.individual")
+        XCTAssertTrue(json["expires_at"] is NSNull)
+        XCTAssertFalse(MyselfClient.isStaging)
+    }
 }

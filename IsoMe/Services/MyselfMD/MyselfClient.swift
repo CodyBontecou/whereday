@@ -116,6 +116,8 @@ struct MyselfConnectRequest: Encodable, Sendable {
     struct Profile: Encodable, Sendable { let id: String; let name: String; let schedule: String }
     enum Purchase: Encodable, Sendable {
         case appStore(signedTransaction: String)
+        /// Staging only (myself.md docs/cloud/staging.md); production refuses it.
+        case stagingTest
 
         func encode(to encoder: Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
@@ -123,11 +125,18 @@ struct MyselfConnectRequest: Encodable, Sendable {
             case .appStore(let jws):
                 try container.encode("app_store", forKey: .store)
                 try container.encode(jws, forKey: .signedTransaction)
+            case .stagingTest:
+                try container.encode("test", forKey: .store)
+                try container.encode("com.bontecou.isome.lifetime.individual", forKey: .productID)
+                try container.encode("whereday-ios-debug", forKey: .reference)
+                try container.encodeNil(forKey: .expiresAt)
             }
         }
         enum CodingKeys: String, CodingKey {
-            case store
+            case store, reference
             case signedTransaction = "signed_transaction"
+            case productID = "product_id"
+            case expiresAt = "expires_at"
         }
     }
 
@@ -150,10 +159,25 @@ enum MyselfConnectError: Error, Equatable, Sendable {
 struct MyselfClient: Sendable {
     static let production = URL(string: "https://myself.md")!
 
+    /// The server this build talks to. Debug builds can point at a synthetic-data staging server with the launch
+    /// argument `-myselfmd.server https://…` (or `http://localhost:…`); release builds always use production.
+    /// A Debug build pointed at a staging server: no Apple/Google sign-in there, and purchases are test purchases.
+    static var isStaging: Bool { server != production }
+
+    static var server: URL {
+        #if DEBUG
+        if let raw = UserDefaults.standard.string(forKey: "myselfmd.server"), let url = URL(string: raw),
+           url.scheme == "https" || (url.scheme == "http" && url.host == "localhost") {
+            return url
+        }
+        #endif
+        return production
+    }
+
     let base: URL
     let session: URLSession
 
-    init(base: URL = MyselfClient.production, session: URLSession = .shared) {
+    init(base: URL = MyselfClient.server, session: URLSession = .shared) {
         self.base = base
         self.session = session
     }
