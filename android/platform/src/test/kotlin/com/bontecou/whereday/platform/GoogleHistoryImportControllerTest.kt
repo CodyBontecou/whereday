@@ -33,7 +33,7 @@ class GoogleHistoryImportControllerTest {
     @Test fun repeatedGooglePointsKeepTheFirstPayloadAndDiscardedReviewCannotApply():Unit=runBlocking {
         val target=Target();val controller=HistoryImportController(target,memoryImportWorkspaces())
         try {
-            controller.select(input("""{"locations":[{"latitudeE7":180000000,"longitudeE7":-660000000,"timestampMs":0,"accuracy":5},{"latitudeE7":180000001,"longitudeE7":-660000000,"timestampMs":1,"accuracy":8},{"latitudeE7":180000000,"longitudeE7":-660000000,"timestampMs":0,"accuracy":99}]}"""))!!.join()
+            controller.select(input("""{"locations":[{"latitudeE7":180000000,"longitudeE7":-660000000,"timestampMs":1577836800000,"accuracy":5},{"latitudeE7":180000001,"longitudeE7":-660000000,"timestampMs":1577836800001,"accuracy":8},{"latitudeE7":180000000,"longitudeE7":-660000000,"timestampMs":1577836800000,"accuracy":99}]}"""))!!.join()
             val review=controller.state.value.review!!;assertEquals(1,review.points);assertEquals(2,review.repeated)
             controller.discard();assertNull(controller.commit(review.id,HistoryImportPolicy.keepExisting));assertTrue(target.applied.isEmpty())
         } finally {controller.close()}

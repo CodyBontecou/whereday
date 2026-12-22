@@ -55,7 +55,7 @@ class GoogleTimelineImportTest {
         } finally {root.deleteRecursively()}
     }
     @Test fun unknownFieldsCannotAllocateUnboundedMetadataAndKnownFieldsRemainBounded() {
-        val point="\"latitudeE7\":0,\"longitudeE7\":0,\"timestampMs\":0"
+        val point="\"latitudeE7\":0,\"longitudeE7\":0,\"timestampMs\":1577836800000"
         val unknown="x".repeat(ImportRecordLimits.textCharacters+1)
         val accepted=HistoryImporter.parse("{\"locations\":[{$point,\"unused\":\"$unknown\"}]}",ExportFormat.json)
         assertEquals(1,accepted.points.size)
