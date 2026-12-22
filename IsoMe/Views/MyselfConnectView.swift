@@ -155,6 +155,8 @@ struct MyselfConnectView: View {
         switch failure {
         case .purchaseRequired:
             String(localized: "myself.md comes with a Whereday plan. Use the Apple Account that has your plan, or restore purchases, then try again. If this plan is already connected to another myself.md account, sign in with that one.")
+        case .consentRequired:
+            String(localized: "A parent or guardian needs to approve myself.md first. They can do it on myself.md, then try again.")
         case .signInFailed:
             String(localized: "Signing in to myself.md didn't finish. Try again.")
         case .network:

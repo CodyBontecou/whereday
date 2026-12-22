@@ -3,7 +3,7 @@ import SwiftData
 
 /// Why a run stopped. Each has a RECENT RUNS line and a fix (docs/cloud/myself-destination.md).
 enum MyselfRunFailure: String, Codable, Equatable, Sendable {
-    case signedOut, disconnected, wrongApp, storageFull, planInactive, network, unreadable
+    case signedOut, disconnected, wrongApp, storageFull, planInactive, appPlanInactive, consentRequired, network, unreadable
 
     init(_ error: MyselfUploadError) {
         switch error {
@@ -12,6 +12,8 @@ enum MyselfRunFailure: String, Codable, Equatable, Sendable {
         case .wrongApp: self = .wrongApp
         case .storageFull: self = .storageFull
         case .planInactive: self = .planInactive
+        case .appPlanInactive: self = .appPlanInactive
+        case .consentRequired: self = .consentRequired
         case .transport: self = .network
         case .tooLarge, .unexpected: self = .unreadable
         }
@@ -104,12 +106,15 @@ struct MyselfSender: Sendable {
     typealias Upload = @Sendable (MyselfArtifact, MyselfCompleteness, MyselfUploadPurpose) async throws -> MyselfUploadOutcome
     typealias Known = @Sendable ([MyselfArtifact]) async throws -> [Bool]
     typealias Sleep = @Sendable (TimeInterval) async -> Void
+    /// Sends the current purchase again (`PUT /v1/connection/purchase`); true when the server took it.
+    typealias RefreshPurchase = @Sendable () async -> Bool
 
     let source: MyselfRecordSource
     let upload: Upload
     let known: Known
     var timeZone: TimeZone = .current
     var retryDelays: [TimeInterval] = [2, 8]
+    var refreshPurchase: RefreshPurchase = { false }
     var sleep: Sleep = { seconds in try? await Task.sleep(nanoseconds: UInt64(seconds * 1_000_000_000)) }
 
     /// Days a regular run sends: every day since the last covered one through today (catching up missed days), plus days
@@ -187,6 +192,7 @@ struct MyselfSender: Sendable {
         var alreadyThere = 0
         var askedKnown = !state.sent.isEmpty
         var finished: [String] = []
+        var refreshedPurchase = false
         func finish(_ failure: MyselfRunFailure?, fixURL: URL? = nil) -> (run: MyselfRun, finished: [String]) {
             (MyselfRun(id: UUID(), finishedAt: now, kind: kind, sentRecords: sentRecords, days: sentDays, alreadyThere: alreadyThere, failure: failure, fixURL: fixURL), finished)
         }
@@ -214,7 +220,17 @@ struct MyselfSender: Sendable {
             var dayHadUpload = false
             for artifact in pending {
                 do {
-                    switch try await uploadWithRetry(artifact, completeness: complete ? .complete : .partialToday, purpose: purpose) {
+                    let completeness: MyselfCompleteness = complete ? .complete : .partialToday
+                    let outcome: MyselfUploadOutcome
+                    do {
+                        outcome = try await uploadWithRetry(artifact, completeness: completeness, purpose: purpose)
+                    } catch MyselfUploadError.appPlanInactive where !refreshedPurchase {
+                        // A renewal or restore the server hasn't seen yet: send the purchase once, then try again.
+                        refreshedPurchase = true
+                        guard await refreshPurchase() else { throw MyselfUploadError.appPlanInactive }
+                        outcome = try await uploadWithRetry(artifact, completeness: completeness, purpose: purpose)
+                    }
+                    switch outcome {
                     case .accepted:
                         state.sent[MyselfSendState.key(artifact.kind, artifact.ownerDate)] = .init(sha256: artifact.sha256, complete: complete)
                         sentRecords += artifact.recordCount
@@ -227,6 +243,7 @@ struct MyselfSender: Sendable {
                 } catch let error as MyselfUploadError {
                     if case .storageFull(let url) = error { return finish(.storageFull, fixURL: url) }
                     if case .planInactive(let url) = error { return finish(.planInactive, fixURL: url) }
+                    if case .consentRequired(let url) = error { return finish(.consentRequired, fixURL: url) }
                     return finish(MyselfRunFailure(error))
                 } catch {
                     return finish(.network)

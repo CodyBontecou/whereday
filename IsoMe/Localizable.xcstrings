@@ -26580,6 +26580,76 @@
         }
       }
     },
+    "A parent or guardian needs to approve myself.md first. They can do it on myself.md, then try again." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يجب أن يوافق أحد الوالدين أو الوصي على myself.md أولًا. يمكنه فعل ذلك على myself.md، ثم حاول مرة أخرى."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "প্রথমে একজন অভিভাবককে myself.md অনুমোদন করতে হবে। তিনি myself.md-এ তা করতে পারেন, তারপর আবার চেষ্টা করুন।"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A parent or guardian needs to approve myself.md first. They can do it on myself.md, then try again."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Primero, un padre, madre o tutor debe aprobar myself.md. Puede hacerlo en myself.md; después, vuelve a intentarlo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un parent ou tuteur doit d’abord approuver myself.md. Il peut le faire sur myself.md, puis réessayez."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पहले किसी माता-पिता या अभिभावक को myself.md को मंज़ूरी देनी होगी। वे myself.md पर ऐसा कर सकते हैं, फिर दोबारा कोशिश करें।"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "まず保護者がmyself.mdを承認する必要があります。myself.mdで承認してもらってから、もう一度お試しください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Najpierw rodzic lub opiekun musi zatwierdzić myself.md. Może to zrobić na myself.md, a potem spróbuj ponownie."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Primeiro, um pai, mãe ou responsável precisa aprovar o myself.md. Isso pode ser feito no myself.md; depois, tente novamente."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сначала родитель или опекун должен одобрить myself.md. Это можно сделать на myself.md, после чего попробуйте снова."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "需要先由家长或监护人批准 myself.md。他们可以在 myself.md 上完成，然后请重试。"
+          }
+        }
+      }
+    },
     "A point every 5 m, always. For hikes and rides. Stops on its own after 2 h." : {
       "extractionState" : "stale",
       "localizations" : {
@@ -106994,6 +107064,76 @@
         }
       }
     },
+    "Not sent: a parent or guardian needs to approve myself.md" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يُرسل: يجب أن يوافق أحد الوالدين أو الوصي على myself.md"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "পাঠানো হয়নি: একজন অভিভাবককে myself.md অনুমোদন করতে হবে"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not sent: a parent or guardian needs to approve myself.md"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No enviado: un padre, madre o tutor debe aprobar myself.md"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non envoyé : un parent ou tuteur doit approuver myself.md"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नहीं भेजा गया: किसी माता-पिता या अभिभावक को myself.md को मंज़ूरी देनी होगी"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未送信：保護者がmyself.mdを承認する必要があります"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie wysłano: rodzic lub opiekun musi zatwierdzić myself.md"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não enviado: um pai, mãe ou responsável precisa aprovar o myself.md"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не отправлено: родитель или опекун должен одобрить myself.md"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未发送：需要家长或监护人批准 myself.md"
+          }
+        }
+      }
+    },
     "Not sent: couldn't reach myself.md. Tries again with the next export." : {
       "localizations" : {
         "ar" : {
@@ -107340,6 +107480,76 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "未发送：此手机已在 myself.md 上断开连接"
+          }
+        }
+      }
+    },
+    "Not sent: your myself.md plan has ended" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يُرسل: انتهت خطتك في myself.md"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "পাঠানো হয়নি: আপনার myself.md প্ল্যান শেষ হয়েছে"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not sent: your myself.md plan has ended"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No enviado: tu plan de myself.md terminó"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non envoyé : votre forfait myself.md a pris fin"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नहीं भेजा गया: आपका myself.md प्लान समाप्त हो गया है"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未送信：myself.mdのプランが終了しました"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie wysłano: Twój plan myself.md się zakończył"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não enviado: seu plano do myself.md terminou"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не отправлено: ваш тариф myself.md закончился"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未发送：你的 myself.md 方案已结束"
           }
         }
       }
@@ -113379,6 +113589,76 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "打开 myself.md"
+          }
+        }
+      }
+    },
+    "OPEN MYSELF.MD" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "افتح MYSELF.MD"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MYSELF.MD খুলুন"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OPEN MYSELF.MD"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ABRIR MYSELF.MD"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OUVRIR MYSELF.MD"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MYSELF.MD खोलें"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MYSELF.MDを開く"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OTWÓRZ MYSELF.MD"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ABRIR MYSELF.MD"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ОТКРЫТЬ MYSELF.MD"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开 MYSELF.MD"
           }
         }
       }

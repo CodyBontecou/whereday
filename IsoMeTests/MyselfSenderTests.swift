@@ -224,4 +224,38 @@ final class MyselfSenderTests: XCTestCase {
         XCTAssertTrue(json["expires_at"] is NSNull)
         XCTAssertFalse(MyselfClient.isStaging)
     }
+
+    func testConsentAndAppPlanErrorsAreTheirOwnFailures() {
+        let family = URL(string: "https://myself.md/cloud/family")!
+        XCTAssertEqual(MyselfIngestResponse.transportError(status: 403, headers: [:], body: Data(#"{"error":"consent_required","reason":"guardian_consent_required","fix_url":"https://myself.md/cloud/family"}"#.utf8)), .consentRequired(fixURL: family))
+        XCTAssertEqual(MyselfIngestResponse.transportError(status: 403, headers: [:], body: Data(#"{"error":"quota_exceeded","reason":"app_plan_inactive"}"#.utf8)), .appPlanInactive)
+        XCTAssertEqual(MyselfIngestResponse.transportError(status: 403, headers: [:], body: Data(#"{"error":"quota_exceeded","reason":"plan_inactive"}"#.utf8)), .planInactive(fixURL: nil))
+        XCTAssertEqual(MyselfRunFailure(.consentRequired(fixURL: family)), .consentRequired)
+        XCTAssertEqual(MyselfRunText.failureLine(.consentRequired), "Not sent: a parent or guardian needs to approve myself.md")
+    }
+
+    func testAppPlanInactiveRefreshesThePurchaseOnceThenRetries() async {
+        let source = Source(); let server = Server()
+        source.content = ["2026-12-21": "a", "2026-12-22": "b"]
+        server.failures["2026-12-22"] = .appPlanInactive
+        var refreshes = 0
+        var renewed = sender(source, server)
+        renewed.refreshPurchase = { refreshes += 1; server.failures = [:]; return true }
+        var state = MyselfSendState(sent: ["x": .init(sha256: "s", complete: true)], coveredThrough: "2026-12-21")
+        let run = await renewed.run(.scheduled, state: &state, now: at("2026-12-22T20:00:00Z"))
+        XCTAssertTrue(run.succeeded)
+        XCTAssertEqual(refreshes, 1)
+        XCTAssertEqual(server.uploads.map(\.day), ["2026-12-22", "2026-12-21"])
+
+        // No current purchase: the run fails with RESTORE PURCHASE and doesn't loop.
+        server.uploads = []
+        source.content["2026-12-22"] = "b2"
+        server.failures["2026-12-22"] = .appPlanInactive
+        var lapsed = sender(source, server)
+        lapsed.refreshPurchase = { refreshes += 1; return false }
+        let failed = await lapsed.run(.manual, state: &state, now: at("2026-12-22T21:00:00Z"))
+        XCTAssertEqual(failed.failure, .appPlanInactive)
+        XCTAssertEqual(refreshes, 2)
+        XCTAssertEqual(MyselfRunText.fixTitle(.appPlanInactive), "RESTORE PURCHASE")
+    }
 }

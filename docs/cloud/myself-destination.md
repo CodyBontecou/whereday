@@ -61,8 +61,14 @@ Android Keystore. OAuth tokens are dropped after connecting.
 | `401` `wrong_app`                                 | "Not sent: myself.md rejected this data type"        | Update the app            |
 | `403` `storage_full`                              | "Not sent: myself.md storage is full"                | Manage storage (fix_url)  |
 | `403` `plan_inactive`                             | "Not sent: your myself.md plan has ended"            | Manage storage (fix_url)  |
+| `403` `app_plan_inactive` (Whereday's plan ended) | "Not sent: your Whereday plan isn't active"         | First `PUT /v1/connection/purchase` once and retry; then Restore purchase (paywall) |
+| `403` `consent_required` (child without verified guardian consent) | "Not sent: a parent or guardian needs to approve myself.md" | Open myself.md (fix_url, `/cloud/family`) |
 | Transport failure, `429`, `transient` receipt     | Retried with backoff; after the last try "Not sent"  | Retries at the next run   |
 | `truncated`, `checksum_invalid`, `manifest_incomplete` | "Not sent: myself.md couldn't read a file"      | Retries at the next run   |
+
+Connect gets the same `consent_required` 403 for such a child, and the Connect screen says a parent or
+guardian needs to approve myself.md first. Days the person deleted on myself.md are reported as known and
+aren't sent again (app API #39); nothing in the app changes for that.
 
 A failed run never loses data: the days stay unsent and go with the next successful run.
 
