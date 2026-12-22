@@ -3,6 +3,7 @@
 # Home Screen tap are not driven here (the springboard cannot be driven reliably).
 # Prerequisites: an iOS simulator with a Debug install of Whereday.
 # Side effects: --seed-screenshot-data replaces all data with synthetic sample days.
+# Pre-existing system alerts (e.g. a notification prompt) left on the simulator can cover the app.
 # Coordinate exception: the system "Open in Whereday?" prompt has no ids; Open is tapped at its
 # recorded centre (0.684, 0.542).
 version: 1
@@ -35,5 +36,5 @@ steps:
     args:
       condition: visible
       selector:
-        identifier: atlas-country-days
+        text: ATLAS · A YEAR IN DAYS
       timeoutMs: 15000
