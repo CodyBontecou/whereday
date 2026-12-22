@@ -103,6 +103,20 @@ final class TimelineImportTests: XCTestCase {
         }
     }
 
+    func testSentinelDatesAreSkippedAndValidSegmentsKept() throws {
+        func segment(_ start: String, _ end: String) -> [String: Any] {
+            ["startTime": start, "endTime": end, "visit": ["topCandidate": ["placeLocation": "geo:37.7,-122.4"]]]
+        }
+        let payload = try TimelineImportService.parse(data: json(["semanticSegments": [
+            segment("2020-01-01T00:00:00Z", "2020-01-01T01:00:00Z"),
+            segment("1970-01-01T00:00:00Z", "2020-01-01T01:00:00Z"),
+            segment("2020-01-01T00:00:00Z", "9999-12-31T23:59:59Z")]]), fileName: "Timeline.json")
+        XCTAssertEqual(payload.visits.count, 1)
+        XCTAssertEqual(payload.invalidRecordCount, 2)
+        let days = CountryDayCalculator.inclusiveDays(from: "0001-01-01", through: "9999-12-31")
+        XCTAssertLessThanOrEqual(days.count, 36_600)
+    }
+
     func testIOSDeviceVisitAcceptsStringPlaceLocationAndRejectsReversedTimes() throws {
         let segment: [String: Any] = ["startTime": "2020-01-01T00:00:00Z", "endTime": "2020-01-01T01:00:00Z",
                                      "visit": ["topCandidate": ["placeLocation": "geo:37.7,-122.4"]]]

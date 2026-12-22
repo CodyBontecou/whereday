@@ -164,6 +164,10 @@ enum GoogleTimelineImportService {
     }
 
     static func validDate(_ date: Date) -> Bool {
-        date.timeIntervalSince1970.isFinite && date >= Date.distantPast && date <= Date.distantFuture
+        // Google exports use epoch-zero or year-9999 placeholders; walking every day of
+        // such a span later hangs or crashes the app. Reject implausible instants.
+        date.timeIntervalSince1970.isFinite
+            && date >= Date(timeIntervalSince1970: 631_152_000) // 1990-01-01
+            && date <= Date().addingTimeInterval(86_400)
     }
 }

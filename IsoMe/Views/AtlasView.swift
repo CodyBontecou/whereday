@@ -760,7 +760,9 @@ struct CountryAtlas {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(secondsFromGMT: 0)!
         var gaps = 0
-        while date <= end {
+        var walked = 0
+        while date <= end, walked < 36_600 {
+            walked += 1
             let parts = calendar.dateComponents([.year, .month, .day], from: date)
             let day = String(format: "%04d-%02d-%02d", parts.year ?? 0, parts.month ?? 0, parts.day ?? 0)
             if countriesByDay[day] == nil { gaps += 1 }
