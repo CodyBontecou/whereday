@@ -127,7 +127,7 @@ final class MyselfArtifactsTests: XCTestCase {
         XCTAssertEqual(error(401, #"{"error":"unauthorized","reason":"disconnected"}"#), .disconnected)
         XCTAssertEqual(error(401, #"{"error":"unauthorized","reason":"wrong_app"}"#), .wrongApp)
         XCTAssertEqual(error(401, ""), .signedOut)
-        XCTAssertEqual(error(403, #"{"error":"quota_exceeded","reason":"storage_full","fix_url":"https://myself.md/apps"}"#), .storageFull(fixURL: URL(string: "https://myself.md/apps")))
+        XCTAssertEqual(error(403, #"{"error":"quota_exceeded","reason":"storage_full","fix_url":"https://myself.md/cloud/apps"}"#), .storageFull(fixURL: URL(string: "https://myself.md/cloud/apps")))
         XCTAssertEqual(error(403, #"{"error":"quota_exceeded","reason":"plan_inactive","fix_url":"javascript:alert(1)"}"#), .planInactive(fixURL: nil))
         XCTAssertEqual(error(429, "", headers: ["Retry-After": "30"]), .transport(retryAfter: 30))
         XCTAssertEqual(error(503, ""), .transport(retryAfter: nil))
@@ -146,7 +146,7 @@ final class MyselfArtifactsTests: XCTestCase {
         {"connection":{"id":"c_1","app":"whereday","device_name":"iPhone","profile_name":"Whereday daily","last_upload_at":"2026-12-22T07:00:12Z","idle_expires_at":"2027-01-21T07:00:12Z"},
          "account":{"display_name":"Sam Rivera","email":"s•••@example.com"},"plan":{"tier":"included","source_app":"health_md","active":true},
          "app_purchase":{"verified":true,"expires_at":null},"storage":{"used_bytes":10,"quota_bytes":100,"available_bytes":90},
-         "backfill":{"earliest_date":null},"sharing":null,"open_url":"https://myself.md/apps"}
+         "backfill":{"earliest_date":null},"sharing":null,"open_url":"https://myself.md/cloud/apps"}
         """#.utf8)
         let status = try MyselfClient.decoder.decode(MyselfConnectionStatus.self, from: body)
         XCTAssertEqual(status.account?.displayName, "Sam Rivera")

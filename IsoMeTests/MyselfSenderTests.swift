@@ -91,7 +91,7 @@ final class MyselfSenderTests: XCTestCase {
     func testStorageFullKeepsTheFixLink() async {
         let source = Source(); let server = Server()
         source.content = ["2026-12-22": "b"]
-        let fix = URL(string: "https://myself.md/apps")!
+        let fix = URL(string: "https://myself.md/cloud/apps")!
         server.failures["2026-12-22"] = .storageFull(fixURL: fix)
         var state = MyselfSendState(sent: ["x": .init(sha256: "s", complete: true)])
         let run = await sender(source, server).run(.scheduled, state: &state, now: at("2026-12-22T20:00:00Z"))
