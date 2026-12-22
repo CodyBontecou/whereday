@@ -185,4 +185,28 @@ final class MyselfSenderTests: XCTestCase {
         XCTAssertTrue(MyselfRunFailure.wrongApp.needsSignIn)
         XCTAssertFalse(MyselfRunFailure.storageFull.needsSignIn)
     }
+
+    @MainActor
+    func testDailyExportSendsToMyselfOnlyWhenChosenAndConnected() throws {
+        let suite = "MyselfScheduleTests-\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let credentials = MyselfCredentialStore(service: "md.myself.whereday.tests.\(UUID().uuidString)")
+        defer { credentials.delete() }
+        var state = MyselfSendState()
+        state.backfillFrom = "2026-10-27"
+        state.backfillNext = "2026-11-30"
+        MyselfSendStateStore.standard.save(state, defaults)
+
+        defaults.set(ArchiveDestination.myself.rawValue, forKey: ObsidianVaultStore.destinationDefaultsKey)
+        let signedOut = MyselfConnection(credentials: credentials, defaults: defaults)
+        XCTAssertFalse(signedOut.isScheduledDestination, "not connected: the daily export keeps writing files")
+        XCTAssertEqual(signedOut.historyFrom, "2026-10-27")
+        XCTAssertTrue(signedOut.historyPending)
+
+        XCTAssertTrue(credentials.write("mup_" + String(repeating: "A", count: 43)))
+        XCTAssertTrue(MyselfConnection(credentials: credentials, defaults: defaults).isScheduledDestination)
+        defaults.set(ArchiveDestination.files.rawValue, forKey: ObsidianVaultStore.destinationDefaultsKey)
+        XCTAssertFalse(MyselfConnection(credentials: credentials, defaults: defaults).isScheduledDestination)
+    }
 }

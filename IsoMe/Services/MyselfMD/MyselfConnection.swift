@@ -26,6 +26,9 @@ final class MyselfConnection: ObservableObject {
     @Published private(set) var status: MyselfConnectionStatus?
     @Published private(set) var runs: [MyselfRun]
     @Published private(set) var isSending = false
+    /// "Also send history": the oldest day asked for, and whether older days are still going out.
+    @Published private(set) var historyFrom: String?
+    @Published private(set) var historyPending = false
     @Published var connectFailure: ConnectFailure?
 
     static let profileID = "myselfmd-daily"
@@ -43,7 +46,21 @@ final class MyselfConnection: ObservableObject {
         self.defaults = defaults
         self.client = client
         phase = credentials.read() == nil ? .disconnected : .connected
-        runs = stateStore.load(defaults).runs
+        let state = stateStore.load(defaults)
+        runs = state.runs
+        historyFrom = state.backfillFrom
+        historyPending = state.backfillNext != nil
+    }
+
+    /// The daily export sends here instead of writing files when the Archive's destination is myself.md.
+    var isScheduledDestination: Bool {
+        isConnected && defaults.string(forKey: ObsidianVaultStore.destinationDefaultsKey) == ArchiveDestination.myself.rawValue
+    }
+
+    private func publish(_ state: MyselfSendState) {
+        runs = state.runs
+        historyFrom = state.backfillFrom
+        historyPending = state.backfillNext != nil
     }
 
     var isConnected: Bool { phase == .connected }
@@ -85,7 +102,7 @@ final class MyselfConnection: ObservableObject {
                 state.backfillNext = MyselfSender.dayBefore(MyselfArtifactBuilder.dayString(Date(), calendar: MyselfArtifactBuilder.gregorian(.current)), timeZone: .current)
             }
             stateStore.save(state, defaults)
-            runs = []
+            publish(state)
             status = result.status
             phase = .connected
         } catch MyselfOAuth.Failure.canceled {
@@ -121,7 +138,7 @@ final class MyselfConnection: ObservableObject {
         credentials.delete()
         stateStore.clear(defaults)
         status = nil
-        runs = []
+        publish(MyselfSendState())
         phase = .disconnected
     }
 
@@ -141,7 +158,7 @@ final class MyselfConnection: ObservableObject {
         var last = await sender.run(kind, state: &state, now: now)
         if last.succeeded, let history = await sender.backfill(state: &state, now: now) { last = history }
         stateStore.save(state, defaults)
-        runs = state.runs
+        publish(state)
         return last
     }
 
