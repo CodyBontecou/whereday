@@ -225,6 +225,12 @@ final class MyselfSenderTests: XCTestCase {
         XCTAssertFalse(MyselfClient.isStaging)
     }
 
+    func testPurchaseRefreshBodyIsTheProofItself() throws {
+        let body = try MyselfClient.refreshBody(.stagingTest)
+        XCTAssertEqual(String(decoding: body, as: UTF8.self),
+                       #"{"expires_at":null,"product_id":"com.bontecou.isome.lifetime.individual","reference":"whereday-ios-debug","store":"test"}"#)
+    }
+
     func testConsentAndAppPlanErrorsAreTheirOwnFailures() {
         let family = URL(string: "https://myself.md/cloud/family")!
         XCTAssertEqual(MyselfIngestResponse.transportError(status: 403, headers: [:], body: Data(#"{"error":"consent_required","reason":"guardian_consent_required","fix_url":"https://myself.md/cloud/family"}"#.utf8)), .consentRequired(fixURL: family))
