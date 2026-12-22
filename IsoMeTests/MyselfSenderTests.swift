@@ -209,4 +209,10 @@ final class MyselfSenderTests: XCTestCase {
         defaults.set(ArchiveDestination.files.rawValue, forKey: ObsidianVaultStore.destinationDefaultsKey)
         XCTAssertFalse(MyselfConnection(credentials: credentials, defaults: defaults).isScheduledDestination)
     }
+
+    func testProductionServerIsTheDefault() {
+        XCTAssertEqual(MyselfClient.server, MyselfClient.production)
+        XCTAssertEqual(MyselfOAuth.issuer.absoluteString, "https://myself.md/auth/realms/myselfmd")
+        XCTAssertEqual(MyselfOAuth.resource, "https://myself.md/v1")
+    }
 }

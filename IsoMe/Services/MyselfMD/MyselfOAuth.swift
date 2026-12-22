@@ -5,12 +5,12 @@ import Foundation
 /// Sign-in for "Connect to myself.md": OAuth 2.0 authorization code + PKCE (S256) in the system browser sheet.
 /// The access token only creates a connection and is never stored (myself.md `docs/cloud/app-api.md` §1).
 enum MyselfOAuth {
-    static let issuer = URL(string: "https://myself.md/auth/realms/myselfmd")!
+    static var issuer: URL { MyselfClient.server.appendingPathComponent("auth/realms/myselfmd") }
     static let clientID = "whereday-phone"
     static let redirectURI = "whereday://myself-md/oauth"
     static let callbackScheme = "whereday"
     static let scope = "myselfmd.connect"
-    static let resource = "https://myself.md/v1"
+    static var resource: String { MyselfClient.server.appendingPathComponent("v1").absoluteString }
 
     /// Providers the Connect screen offers, sent as `kc_idp_hint` (the name myself.md's sign-in already reads). Unknown or
     /// missing values fall back to the provider chooser.

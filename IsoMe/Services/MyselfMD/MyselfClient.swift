@@ -150,10 +150,22 @@ enum MyselfConnectError: Error, Equatable, Sendable {
 struct MyselfClient: Sendable {
     static let production = URL(string: "https://myself.md")!
 
+    /// The server this build talks to. Debug builds can point at a synthetic-data staging server with the launch
+    /// argument `-myselfmd.server https://…` (or `http://localhost:…`); release builds always use production.
+    static var server: URL {
+        #if DEBUG
+        if let raw = UserDefaults.standard.string(forKey: "myselfmd.server"), let url = URL(string: raw),
+           url.scheme == "https" || (url.scheme == "http" && url.host == "localhost") {
+            return url
+        }
+        #endif
+        return production
+    }
+
     let base: URL
     let session: URLSession
 
-    init(base: URL = MyselfClient.production, session: URLSession = .shared) {
+    init(base: URL = MyselfClient.server, session: URLSession = .shared) {
         self.base = base
         self.session = session
     }
