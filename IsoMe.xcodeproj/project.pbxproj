@@ -168,10 +168,14 @@
 		4D5E1F000000000000000004 /* MyselfIngest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D5E1F000000000000000003 /* MyselfIngest.swift */; };
 		4D5E1F000000000000000006 /* MyselfClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D5E1F000000000000000005 /* MyselfClient.swift */; };
 		4D5E1F000000000000000008 /* MyselfArtifactsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D5E1F000000000000000007 /* MyselfArtifactsTests.swift */; };
+		4D5E1F00000000000000000A /* MyselfOAuth.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D5E1F000000000000000009 /* MyselfOAuth.swift */; };
+		4D5E1F00000000000000000C /* MyselfSender.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D5E1F00000000000000000B /* MyselfSender.swift */; };
+		4D5E1F00000000000000000E /* MyselfConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D5E1F00000000000000000D /* MyselfConnection.swift */; };
 		C5F68C85D33E49FB8E0846D5 /* WebhookManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4E900BDC375415EB884300D /* WebhookManager.swift */; };
 		B4BEE4EDDABA4EBEA161EC3D /* WebhookSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24650F0FA6274DB58B9869F5 /* WebhookSettingsView.swift */; };
 		F3601C83F23A13A26444AD47 /* SharedLocationDataTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1FE2A7AF0F63FFD8AE276F3 /* SharedLocationDataTests.swift */; };
 		E6120001212F000100000012 /* ExportServiceRoundTripTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6120001212F000000000012 /* ExportServiceRoundTripTests.swift */; };
+		4D5E1F000000000000000010 /* MyselfSenderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D5E1F00000000000000000F /* MyselfSenderTests.swift */; };
 		A1178698C9FA49F18135BC6B /* WebhookManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F7F078A773745EF8CE42F37 /* WebhookManagerTests.swift */; };
 		FA110002212F000100000002 /* StoreManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA110001212F000000000001 /* StoreManagerTests.swift */; };
 		AB000001212F0EE1000000E2 /* IsoMeEntityQueryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000001212F0EE0000000E2 /* IsoMeEntityQueryTests.swift */; };
@@ -431,6 +435,9 @@
 		4D5E1F000000000000000003 /* MyselfIngest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyselfMD/MyselfIngest.swift; sourceTree = "<group>"; };
 		4D5E1F000000000000000005 /* MyselfClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyselfMD/MyselfClient.swift; sourceTree = "<group>"; };
 		4D5E1F000000000000000007 /* MyselfArtifactsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyselfArtifactsTests.swift; sourceTree = "<group>"; };
+		4D5E1F000000000000000009 /* MyselfOAuth.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyselfMD/MyselfOAuth.swift; sourceTree = "<group>"; };
+		4D5E1F00000000000000000B /* MyselfSender.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyselfMD/MyselfSender.swift; sourceTree = "<group>"; };
+		4D5E1F00000000000000000D /* MyselfConnection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyselfMD/MyselfConnection.swift; sourceTree = "<group>"; };
 		E4E900BDC375415EB884300D /* WebhookManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebhookManager.swift; sourceTree = "<group>"; };
 		24650F0FA6274DB58B9869F5 /* WebhookSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebhookSettingsView.swift; sourceTree = "<group>"; };
 		D15C04D0BA000000000000B2 /* DiscordPromoBanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiscordPromoBanner.swift; sourceTree = "<group>"; };
@@ -509,6 +516,7 @@
 		AF000001212F000000000001 /* DailyDistanceTracker.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DailyDistanceTracker.swift; sourceTree = "<group>"; };
 		F1FE2A7AF0F63FFD8AE276F3 /* SharedLocationDataTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SharedLocationDataTests.swift; sourceTree = "<group>"; };
 		E6120001212F000000000012 /* ExportServiceRoundTripTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ExportServiceRoundTripTests.swift; sourceTree = "<group>"; };
+		4D5E1F00000000000000000F /* MyselfSenderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyselfSenderTests.swift; sourceTree = "<group>"; };
 		8F7F078A773745EF8CE42F37 /* WebhookManagerTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WebhookManagerTests.swift; sourceTree = "<group>"; };
 		FA110001212F000000000001 /* StoreManagerTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StoreManagerTests.swift; sourceTree = "<group>"; };
 		AB000001212F0EE0000000E2 /* IsoMeEntityQueryTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = IsoMeEntityQueryTests.swift; sourceTree = "<group>"; };
@@ -772,6 +780,9 @@
 				4D5E1F000000000000000001 /* MyselfArtifacts.swift */,
 				4D5E1F000000000000000003 /* MyselfIngest.swift */,
 				4D5E1F000000000000000005 /* MyselfClient.swift */,
+				4D5E1F000000000000000009 /* MyselfOAuth.swift */,
+				4D5E1F00000000000000000B /* MyselfSender.swift */,
+				4D5E1F00000000000000000D /* MyselfConnection.swift */,
 				E4E900BDC375415EB884300D /* WebhookManager.swift */,
 				C0DE0206212F000000000206 /* WatchLocationSyncReceiver.swift */,
 				D1730000000000000000B001 /* RecordingHandoffStore.swift */,
@@ -955,6 +966,7 @@
 				E6120001212F000000000012 /* ExportServiceRoundTripTests.swift */,
 				F1FE2A7AF0F63FFD8AE276F3 /* SharedLocationDataTests.swift */,
 				4D5E1F000000000000000007 /* MyselfArtifactsTests.swift */,
+				4D5E1F00000000000000000F /* MyselfSenderTests.swift */,
 				8F7F078A773745EF8CE42F37 /* WebhookManagerTests.swift */,
 				FA110001212F000000000001 /* StoreManagerTests.swift */,
                 CB1030000000000000000002 /* OnboardingLaunchConfigurationTests.swift */,
@@ -1382,6 +1394,9 @@
 				4D5E1F000000000000000002 /* MyselfArtifacts.swift in Sources */,
 				4D5E1F000000000000000004 /* MyselfIngest.swift in Sources */,
 				4D5E1F000000000000000006 /* MyselfClient.swift in Sources */,
+				4D5E1F00000000000000000A /* MyselfOAuth.swift in Sources */,
+				4D5E1F00000000000000000C /* MyselfSender.swift in Sources */,
+				4D5E1F00000000000000000E /* MyselfConnection.swift in Sources */,
 				C5F68C85D33E49FB8E0846D5 /* WebhookManager.swift in Sources */,
 				B4BEE4EDDABA4EBEA161EC3D /* WebhookSettingsView.swift in Sources */,
 				9038E89D0D7D984DC89F365B /* DebugSelfie.swift in Sources */,
@@ -1469,6 +1484,7 @@
 				E6120001212F000100000012 /* ExportServiceRoundTripTests.swift in Sources */,
 				F3601C83F23A13A26444AD47 /* SharedLocationDataTests.swift in Sources */,
 				4D5E1F000000000000000008 /* MyselfArtifactsTests.swift in Sources */,
+				4D5E1F000000000000000010 /* MyselfSenderTests.swift in Sources */,
 				A1178698C9FA49F18135BC6B /* WebhookManagerTests.swift in Sources */,
 				FA110002212F000100000002 /* StoreManagerTests.swift in Sources */,
                 CB1030000000000000000001 /* OnboardingLaunchConfigurationTests.swift in Sources */,
