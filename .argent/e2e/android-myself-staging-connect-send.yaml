@@ -1,0 +1,117 @@
+# Android myself.md destination against the synthetic-data STAGING server (cloud branch, 3b): MYSELF.MD in Send to
+# opens Connect, sign-in finishes in a Chrome Custom Tab, the Archive then reads "into myself.md", sends history
+# (RECENT RUNS), Send now adds a "Sent now" run, the account card shows storage, and STOP SENDING disconnects.
+# Prerequisites: the disposable QA package com.bontecou.whereday.mapqa on an English Android emulator (guest Vulkan).
+# DemoMyselfStagingActivity (mapQa only) seeds the synthetic week and points myself.md at
+# https://myself-md-staging.costream.workers.dev. One-time manual step per emulator: sign in once in the Custom Tab
+# with "Reviewer sign-in" (username reviewer, password from the staging operator; never commit it). Chrome keeps
+# that web session, so replays go straight back to the app. Without it the run stops at the staging sign-in page.
+# Side effects: uploads the synthetic week to the shared staging reviewer account (Whereday's own records only),
+# then stops sending on this phone; records stay on staging. QA package history is replaced by the synthetic week.
+version: 3
+requires:
+  platform: android
+steps:
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+      activity: com.bontecou.whereday.DemoMyselfStagingActivity
+  - await:
+      visible:
+        id: map-header-title
+      timeout: 30000
+  - tap:
+      id: navigation-archive
+  - tap:
+      id: recipe-destination
+  - tap:
+      id: archive-destination-myself
+  - tap:
+      id: myself-connect-google
+  - when:
+      visible:
+        id: com.android.chrome:id/signin_fre_dismiss_button
+    steps:
+      - tap:
+          id: com.android.chrome:id/signin_fre_dismiss_button
+      - tap:
+          id: com.android.chrome:id/close_button
+      - tap:
+          id: myself-connect-google
+  # RECENT RUNS only shows while connected, so this proves the sign-in came back to the app.
+  - await:
+      visible:
+        id: myself-recent-runs
+      timeout: 60000
+  - assert:
+      text:
+        in:
+          id: recipe-destination
+        equals: myself.md
+  - await:
+      visible:
+        text:
+          equals: Send to myself.md
+        id: export-run
+      timeout: 120000
+  - tap:
+      id: export-run
+  - await:
+      visible:
+        text:
+          matches: · Sent now$
+      timeout: 120000
+  - tap:
+      id: recipe-destination
+  - assert:
+      visible:
+        text:
+          matches: " of 10 GB used$"
+  - tap:
+      id: myself-stop-sending
+  - tap:
+      role: View
+      text:
+        equals: Stop sending
+  - await:
+      visible:
+        text:
+          equals: Not connected
+  - tap:
+      id: archive-destination-files
+  - tap:
+      id: archive-destination-done
+  - await:
+      text:
+        in:
+          id: recipe-destination
+        equals: the share sheet
+shutdown:
+  - when:
+      visible:
+        id: myself-connect-close
+    steps:
+      - tap:
+          id: myself-connect-close
+  - when:
+      text:
+        in:
+          id: recipe-destination
+        equals: myself.md
+    steps:
+      - tap:
+          id: recipe-destination
+      - when:
+          visible:
+            id: myself-stop-sending
+        steps:
+          - tap:
+              id: myself-stop-sending
+          - tap:
+              role: View
+              text:
+                equals: Stop sending
+      - tap:
+          id: archive-destination-files
+      - tap:
+          id: archive-destination-done

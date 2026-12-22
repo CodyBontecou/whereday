@@ -53,13 +53,18 @@ internal data class AutomaticExportActions(
     val controller=graph.automaticExportController
     val actions=remember(controller) {AutomaticExportActions({controller.updateSettings(it)},controller::setEnabled,{controller.runNow()},{controller.retry()},controller::cancelPending,controller::reset,{controller.refresh()})}
     LaunchedEffect(controller) {controller.refresh()}
-    AutomaticExportsContent(ui,folderConfigured,actions,back,plans=graph.purchases.enforced)
+    // With myself.md as the Archive's destination and connected, the daily export sends records there instead of writing files.
+    val context=androidx.compose.ui.platform.LocalContext.current
+    val destination by ArchiveDestinationStore.get(context).destination.collectAsStateWithLifecycle()
+    val myselfConnected by graph.myself.connected.collectAsStateWithLifecycle()
+    AutomaticExportsContent(ui,folderConfigured,actions,back,plans=graph.purchases.enforced,
+        toMyself=destination==ArchiveDestination.myself && myselfConnected)
 }
 
 /** [plans] is false in a build without Play billing, whose footer leaves out the plan sentence. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable internal fun AutomaticExportsContent(ui:AutomaticExportUiState,folderConfigured:Boolean,actions:AutomaticExportActions,back:()->Unit,
-    chooseTime:((Int,Int,(Int,Int)->Unit)->Unit)?=null,plans:Boolean=true) {
+    chooseTime:((Int,Int,(Int,Int)->Unit)->Unit)?=null,plans:Boolean=true,toMyself:Boolean=false) {
     val context=LocalContext.current
     val locale=LocalConfiguration.current.locales[0]
     val number=NumberFormat.getIntegerInstance(locale)
@@ -145,10 +150,15 @@ internal data class AutomaticExportActions(
                 }
                 if(settings.schedule.intervalHours>0) {WdDivider(Modifier.padding(start=20.dp));ExportChoiceRow(stringResource(R.string.automatic_export_file_mode),settings.fileMode.name,ScheduledFileMode.entries.map {it.name},editable,divider=false,labelFor={modes.getValue(it)}) {value->edit {it.copy(fileMode=ScheduledFileMode.valueOf(value))}}}
                 WdDivider(Modifier.padding(start=20.dp))
-                WdRow(divider=false) {
+                WdRow(Modifier.testTag("automatic-export-target"),divider=false) {
                     Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(2.dp)) {
+                        if(toMyself) {
+                            Text(stringResource(R.string.myself_destination_title),style=MaterialTheme.typography.bodyLarge,color=wd.textPrimary)
+                            Text(stringResource(R.string.myself_repeat_detail),style=MaterialTheme.typography.bodySmall,color=wd.textMuted)
+                        } else {
                         Text(stringResource(R.string.automatic_export_folder_title),style=MaterialTheme.typography.bodyLarge,color=wd.textPrimary)
                         Text(stringResource(if(folderConfigured) R.string.automatic_export_folder_ready else R.string.automatic_export_folder_missing),style=MaterialTheme.typography.bodySmall,color=if(folderConfigured) wd.textMuted else wd.inkRust)
+                        }
                     }
                 }
             }

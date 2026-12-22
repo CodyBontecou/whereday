@@ -7,6 +7,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
+import androidx.compose.material.icons.outlined.Cloud
 import androidx.compose.material.icons.outlined.Dns
 import androidx.compose.material.icons.outlined.FileUpload
 import androidx.compose.material.icons.outlined.Folder
@@ -204,6 +205,35 @@ private data class ExportPreviewResult(val request:ExportPreviewRequest,val text
     val server=ArchiveServerStatus(configured=webhookSettings?.enabled==true,format=webhookSettings?.format?.let {recipeFormatName(it)},
         error=webhook.failure?.let {webhookFailureText(it)})
     val folderName=archiveFolderName(settings.exportFolder)
+    // myself.md as the destination: records go to the person's own myself.md account, not files.
+    val myself=graph.myself
+    val toMyself=destination==ArchiveDestination.myself
+    val myselfConnected by myself.connected.collectAsStateWithLifecycle()
+    val myselfSending by myself.sending.collectAsStateWithLifecycle()
+    val myselfStatus by myself.status.collectAsStateWithLifecycle()
+    var connectingMyself by rememberSaveable {mutableStateOf(false)}
+    var stoppingMyself by rememberSaveable {mutableStateOf(false)}
+    var myselfHistoryFrom by remember {mutableStateOf<String?>(null)}
+    LaunchedEffect(connectingMyself) {if(connectingMyself) myselfHistoryFrom=myself.historyStart()}
+    val automatic by graph.automaticExportController.state.collectAsStateWithLifecycle()
+    fun connectMyself() {sendTo=false;allOptions=false;if(locked) {notice=null;plans=true} else connectingMyself=true}
+    fun sendToMyself() {
+        when {
+            locked->{notice=null;plans=true}
+            !myselfConnected->connectMyself()
+            else->scope.launch {myself.send(com.bontecou.whereday.platform.myself.MyselfRun.Kind.manual)}
+        }
+    }
+    fun selectDestination(choice:ArchiveDestination) {
+        // Free plans see myself.md locked behind the plans, as every other paid export is.
+        if(choice==ArchiveDestination.myself && locked) {sendTo=false;notice=null;plans=true;return}
+        destinationStore.select(choice)
+        if(choice==ArchiveDestination.myself && !myselfConnected) connectMyself()
+    }
+    if(connectingMyself) MyselfConnectSheet(myself,myselfHistoryFrom) {connectingMyself=false}
+    if(stoppingMyself) MyselfStopDialog(myselfStatus?.openUrl,stop={scope.launch {
+        myself.stopSending();com.bontecou.whereday.platform.myself.MyselfSendWorker.cancel(context)
+    }},dismiss={stoppingMyself=false})
     val folderPicker=rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) {uri->if(uri!=null) graph.settingsActions.folder(uri.toString())}
     // Route points in the Archive's range go to the server through the webhook queue, as iOS "Send N files" does.
     fun sendToServer() {
@@ -214,13 +244,14 @@ private data class ExportPreviewResult(val request:ExportPreviewRequest,val text
     if(sendTo) WorkspaceModalBottomSheet(onDismissRequest={sendTo=false},fullHeight=true) {
         ArchiveDestinationSheetContent(destination,folderName,server,enabled=canEdit,deliverable=deliverable,canSaveAs=!splitDays && (extraFormats+format).size==1,
             plans=purchase.enforced,actions=ArchiveDestinationActions(
-                select=destinationStore::select,
+                select=::selectDestination,
                 chooseFolder={folderPicker.launch(null)},
                 exportToFolder={sendTo=false;deliverOrUnlock("folder")},
                 share={sendTo=false;deliverOrUnlock("share")},
                 saveAs={sendTo=false;deliverOrUnlock("save")},
                 serverSettings={sendTo=false;serverSettings=true},
-                done={sendTo=false}))
+                done={sendTo=false},
+                connectMyself=::connectMyself,stopMyself={stoppingMyself=true}),myself=myself)
     }
     var savingRecipe by rememberSaveable {mutableStateOf(false)}
     var newRecipeName by rememberSaveable {mutableStateOf("")}
@@ -260,7 +291,7 @@ private data class ExportPreviewResult(val request:ExportPreviewRequest,val text
             WdSectionHeader(stringResource(R.string.export_redesign_section_recipe))
             val kinds=mapOf("visits" to stringResource(R.string.export_data_visits),"points" to stringResource(R.string.export_data_points),"all" to stringResource(R.string.export_data_all),"outings" to stringResource(R.string.export_data_outings))
             ExportCard {
-                ExportChoiceRow(stringResource(R.string.export_format),format.name,ExportFormat.entries.map { it.name },enabled=canEdit,labelFor={recipeFormatName(ExportFormat.valueOf(it))}) { graph.exportSettings.update(selection.copy(format=ExportFormat.valueOf(it))) }
+                if(!toMyself) ExportChoiceRow(stringResource(R.string.export_format),format.name,ExportFormat.entries.map { it.name },enabled=canEdit,labelFor={recipeFormatName(ExportFormat.valueOf(it))}) { graph.exportSettings.update(selection.copy(format=ExportFormat.valueOf(it))) }
                 ExportChoiceRow(stringResource(R.string.export_data),if(selection.outings) "outings" else kind.name,DataKind.entries.map {it.name}+"outings",enabled=canEdit,divider=false,labelFor={kinds.getValue(it)}) {
                     graph.exportSettings.update(if(it=="outings") selection.copy(outings=true) else selection.copy(outings=false,options=options.copy(kind=DataKind.valueOf(it))))
                 }
@@ -269,11 +300,17 @@ private data class ExportPreviewResult(val request:ExportPreviewRequest,val text
             WdSectionHeader(stringResource(R.string.export_redesign_section_send))
             ExportCard {
                 WdNavRow(stringResource(R.string.archive_destination_title),Modifier.testTag("archive-open-destination"),value=archiveDestinationPhrase(destination,folderName,server),
-                    icon=if(destination==ArchiveDestination.server) Icons.Outlined.Dns else Icons.Outlined.Folder,divider=false) {allOptions=false;sendTo=true}
+                    icon=when(destination) {ArchiveDestination.server->Icons.Outlined.Dns;ArchiveDestination.myself->Icons.Outlined.Cloud;else->Icons.Outlined.Folder},divider=false) {allOptions=false;sendTo=true}
+            }
+            if(toMyself) {
+                MyselfRecordsFormatSection()
+                MyselfAccountSection(myself,::connectMyself) {allOptions=false;stoppingMyself=true}
             }
             ExportFilters(options,{graph.exportSettings.update(selection.copy(options=it))},kind,outings=selection.outings,enabled=canEdit,settingsReady=loadedSettings!=null && saved.ready)
             val presets=mapOf("readable" to FilenamePlanner.readablePattern,"compact" to FilenamePlanner.compactPattern,"folders" to FilenamePlanner.datedFoldersPattern)
             val presetLabels=mapOf("readable" to stringResource(R.string.export_filename_readable),"compact" to stringResource(R.string.export_filename_compact),"folders" to stringResource(R.string.export_filename_folders),"custom" to stringResource(R.string.export_filename_custom))
+            if(toMyself) WdSectionFooter(stringResource(R.string.myself_options_help))
+            if(!toMyself) {
             WdSectionHeader(stringResource(R.string.export_redesign_section_files))
             ExportCard {
                 ExportChoiceRow(stringResource(R.string.export_filename_preset),presets.entries.firstOrNull {it.value==filename}?.key ?: "custom",presets.keys.toList(),enabled=canEdit,labelFor={presetLabels.getValue(it)}) {graph.exportSettings.update(selection.copy(filename=presets.getValue(it)))}
@@ -287,6 +324,7 @@ private data class ExportPreviewResult(val request:ExportPreviewRequest,val text
             ExportCard {
                 val extras=ExportFormat.entries.filter {it!=format}
                 extras.forEach {extra -> ExportToggleRow(recipeFormatName(extra),extra in extraFormats,enabled=canEdit,modifier=Modifier.testTag("export-extra-${extra.name}"),divider=extra!=extras.last()) {enabled ->graph.exportSettings.update(selection.copy(additionalFormats=if(enabled) extraFormats+extra else extraFormats-extra))}}
+            }
             }
             WdSectionHeader(stringResource(R.string.export_redesign_section_import))
             ExportCard {
@@ -316,7 +354,15 @@ private data class ExportPreviewResult(val request:ExportPreviewRequest,val text
                 val locale=LocalConfiguration.current.locales[0]
                 val dataLabels=mapOf("visits" to stringResource(R.string.export_data_visits),"points" to stringResource(R.string.export_data_points),"all" to stringResource(R.string.archive_recipe_all),"outings" to stringResource(R.string.export_data_outings))
                 val formats=ExportFormat.entries
-                ArchiveRecipeSentence(stringResource(R.string.archive_recipe_sentence_full),listOf(
+                if(toMyself) ArchiveRecipeSentence(stringResource(R.string.myself_recipe_sentence),listOf(
+                    RecipeToken(dataLabels.getValue(current).lowercase(locale),"recipe-data") {
+                        val next=dataChoices[(dataChoices.indexOf(current)+1)%dataChoices.size]
+                        graph.exportSettings.update(if(next=="outings") selection.copy(outings=true) else selection.copy(outings=false,options=options.copy(kind=DataKind.valueOf(next))))
+                    },
+                    RecipeToken(archiveRangePhrase(options),"recipe-range") {allOptions=true},
+                    RecipeToken(archiveDestinationPhrase(destination,folderName,server),"recipe-destination") {sendTo=true},
+                ),enabled=canEdit,onAllOptions={allOptions=true},Modifier.padding(horizontal=24.dp).padding(top=14.dp))
+                else ArchiveRecipeSentence(stringResource(R.string.archive_recipe_sentence_full),listOf(
                     RecipeToken(dataLabels.getValue(current).lowercase(locale),"recipe-data") {
                         val next=dataChoices[(dataChoices.indexOf(current)+1)%dataChoices.size]
                         graph.exportSettings.update(if(next=="outings") selection.copy(outings=true) else selection.copy(outings=false,options=options.copy(kind=DataKind.valueOf(next))))
@@ -341,8 +387,22 @@ private data class ExportPreviewResult(val request:ExportPreviewRequest,val text
             }}
             if(saved.saving) ExportBusyLine(stringResource(R.string.export_settings_saving),Modifier.padding(horizontal=24.dp).padding(top=12.dp))
             // WHAT YOU'LL GET (iOS outcomeCard): what the recipe holds, in counts and the first file's name. Tapping it previews.
-            ArchiveOutcomeCard(outcome,sample=archiveSampleFile(selection),formats=(listOf(format)+extraFormats.sortedBy {it.ordinal}).map(::recipeFormatName),
+            ArchiveOutcomeCard(outcome,sample=if(toMyself) null else archiveSampleFile(selection),
+                formats=if(toMyself) listOf(stringResource(R.string.myself_records)) else (listOf(format)+extraFormats.sortedBy {it.ordinal}).map(::recipeFormatName),
                 enabled=!busy && ready,onClick={showPreview()},Modifier.exportInset().padding(top=18.dp))
+            if(toMyself) {
+                // The daily export sends what's new to myself.md (iOS: the schedule row and RECENT RUNS).
+                val schedule=automatic.state.settings.schedule
+                val at=java.time.LocalTime.of(schedule.hour,schedule.minute).format(java.time.format.DateTimeFormatter.ofLocalizedTime(java.time.format.FormatStyle.SHORT).withLocale(LocalConfiguration.current.locales[0]))
+                WdCard(Modifier.exportInset().padding(top=12.dp)) {
+                    ExportToggleRow(stringResource(R.string.myself_repeat_title,at),automatic.state.settings.enabled,
+                        enabled=myselfConnected && automatic.loaded && !automatic.busy,modifier=Modifier.testTag("myself-repeat"),divider=false,
+                        detail=stringResource(if(myselfConnected) R.string.myself_repeat_detail else R.string.myself_repeat_connect_first)) {
+                        if(locked) {notice=null;plans=true} else graph.automaticExportController.setEnabled(it)
+                    }
+                }
+                if(myselfConnected) MyselfRecentRuns(myself,signIn=::connectMyself,plans={notice=null;plans=true},Modifier.exportInset().padding(top=12.dp))
+            }
             count?.let {stored->Text(pluralStringResource(R.plurals.export_stored_points,stored.coerceAtMost(Int.MAX_VALUE.toLong()).toInt(),number.format(stored)),Modifier.padding(horizontal=24.dp).padding(top=8.dp).testTag("export-history-count"),style=WdType.caption,color=wd.textMuted)}
             if(operation==ExportUiOperation.preview) Column(Modifier.exportInset().padding(top=12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {ExportProgress();ExportLink(stringResource(R.string.export_delivery_cancel_preparation),{exportJob?.cancel()},Modifier.testTag("export-cancel-operation"))}
             if(failedPreview==request) Text(stringResource(R.string.export_preview_failed),Modifier.padding(horizontal=24.dp).padding(top=12.dp).testTag("export-preview-error"),style=MaterialTheme.typography.bodyMedium,color=wd.inkRust)
@@ -395,10 +455,13 @@ private data class ExportPreviewResult(val request:ExportPreviewRequest,val text
                 if(operation==ExportUiOperation.delivery && exportJob?.isActive==true) ExportLink(stringResource(R.string.export_delivery_cancel_preparation),{exportJob?.cancel()},Modifier.testTag("export-cancel-operation"))
                 // iOS footer: Preview beside the primary action. Export goes to the chosen folder, otherwise the share sheet.
                 val toServer=destination==ArchiveDestination.server
-                val toFolder=!toServer && settings.exportFolder!=null
+                val toFolder=!toServer && !toMyself && settings.exportFolder!=null
                 val fileCount=if(splitDays) null else (extraFormats+format).size
                 val exportLabel=when {
                     locked->stringResource(R.string.archive_unlock_export)
+                    toMyself && myselfSending->stringResource(R.string.myself_sending)
+                    toMyself && !myselfConnected->stringResource(R.string.myself_connect_first)
+                    toMyself->stringResource(R.string.myself_send)
                     toServer && webhook.busy->stringResource(R.string.archive_server_sending)
                     toServer && !server.configured->stringResource(R.string.archive_server_connect)
                     toServer->stringResource(R.string.archive_server_send)
@@ -406,9 +469,10 @@ private data class ExportPreviewResult(val request:ExportPreviewRequest,val text
                     else->stringResource(R.string.archive_export_daily_files)
                 }
                 val previewButton:@Composable (Modifier)->Unit={WdButton(stringResource(if(operation==ExportUiOperation.preview) R.string.export_preview_loading else R.string.archive_preview),{showPreview()},it.testTag("export-preview-start"),enabled=!busy && ready)}
-                val exportButton:@Composable (Modifier)->Unit={WdButton(exportLabel,{if(toServer) sendToServer() else deliverOrUnlock(if(toFolder) "folder" else "share")},it.testTag("export-run"),emphasis=WdEmphasis.primary,
-                    enabled=if(toServer) !busy && ready && !webhook.busy else deliverable,busy=operation==ExportUiOperation.delivery || toServer && webhook.busy,
-                    icon=if(locked) Icons.Outlined.Lock else if(toServer) Icons.Outlined.Dns else if(toFolder) Icons.Outlined.Folder else Icons.Outlined.IosShare)}
+                val exportButton:@Composable (Modifier)->Unit={WdButton(exportLabel,{if(toMyself) sendToMyself() else if(toServer) sendToServer() else deliverOrUnlock(if(toFolder) "folder" else "share")},it.testTag("export-run"),emphasis=WdEmphasis.primary,
+                    enabled=if(toMyself) !myselfSending else if(toServer) !busy && ready && !webhook.busy else deliverable,
+                    busy=operation==ExportUiOperation.delivery || toServer && webhook.busy || toMyself && myselfSending,
+                    icon=if(locked) Icons.Outlined.Lock else if(toMyself) Icons.Outlined.Cloud else if(toServer) Icons.Outlined.Dns else if(toFolder) Icons.Outlined.Folder else Icons.Outlined.IosShare)}
                 if(stacked) {exportButton(Modifier);previewButton(Modifier)}
                 else Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp),verticalAlignment=Alignment.CenterVertically) {previewButton(Modifier.weight(1f));exportButton(Modifier.weight(1.6f))}
             }
