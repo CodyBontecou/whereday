@@ -130,6 +130,10 @@ open class DemoJournalActivity:androidx.activity.ComponentActivity() {
     private fun jitter(c:Coordinate,i:Int,size:Double)=Coordinate(c.latitude+sin(i*1.7)*size,c.longitude+cos(i*2.3)*size)
 }
 
+/** QA-only: the demo journal, with every geo: link treated as unhandled (the no-maps-app path of "Open visit in Maps"). */
+class DemoNoMapsActivity:DemoJournalActivity() {
+    override fun onCreate(state:android.os.Bundle?) {VisitMapOpener.simulateNoMapsApp=true;super.onCreate(state)}
+}
 /** QA-only: empty journal, then the Google import review on a synthetic raw file with a 30-minute stationary cluster. */
 class DemoGoogleRawDwellActivity:DemoJournalActivity() {override val googleImport:String get()="raw-dwell"}
 /** QA-only: empty journal, then the Google import review on a synthetic raw file with no dwell. */
