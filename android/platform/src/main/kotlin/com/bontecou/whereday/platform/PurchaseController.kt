@@ -55,6 +55,11 @@ class PurchaseController(private val context: Context,
         { LeaseVerifier(configuration.publicKey,context.packageName,configuration.productIds.toSet(),identity.hash()) },
         PurchaseGrantCache(context),Clock.systemUTC())
     val state=session.state
+    /** The Play purchase that proves the plan to myself.md (`google_play` product id + token): Lifetime first, then the subscription. */
+    suspend fun myselfPurchaseProof():com.bontecou.whereday.billing.StorePurchase? = runCatching {
+        store.snapshot().purchases.filter {it.state==com.bontecou.whereday.billing.StorePurchaseState.purchased}
+            .sortedBy {if(it.productId==configuration.productId) 0 else 1}.firstOrNull()
+    }.getOrNull()
     private val cancelPrompts=kotlinx.coroutines.flow.MutableSharedFlow<Unit>(extraBufferCapacity=1)
     /** Emits right after a verified Lifetime purchase or restore while a subscription still renews: open [manageUri]. */
     val cancelSubscriptionRequests:kotlinx.coroutines.flow.SharedFlow<Unit> = cancelPrompts

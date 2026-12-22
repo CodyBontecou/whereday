@@ -14,6 +14,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.bontecou.whereday.platform.*
@@ -171,7 +172,14 @@ class MainActivity : ComponentActivity() {
             // Recreation restores only pending UI; keep the original Intent identity.
             return
         }
+        // Debug builds only: point myself.md at a synthetic-data staging server (myself.md docs/cloud/staging.md).
+        if(BuildConfig.DEBUG) intent?.getStringExtra(MYSELF_SERVER_EXTRA)?.let {com.bontecou.whereday.platform.myself.MyselfServer.saveDebugOverride(this,it.ifBlank {null})}
         val uri=intent?.data
+        if(uri!=null && com.bontecou.whereday.platform.myself.MyselfOAuth.isCallback(uri.toString())) {
+            val callback=uri.toString()
+            lifecycleScope.launch {graph.myself.complete(callback)}
+            return
+        }
         if(uri?.scheme in setOf("isome","whereday") && uri?.host in setOf("check-in","log-visit","visit")) {
             launcherAction=null
             val clear=graph.journalClear.state.value
@@ -311,3 +319,5 @@ class MainActivity : ComponentActivity() {
 
 /** Debug/mapQa launch extra: `--es UITEST_MILESTONES_REGION opt-in|opt-out` (docs/analytics/app-milestones.md). */
 internal const val MILESTONES_REGION_EXTRA="UITEST_MILESTONES_REGION"
+/** Debug builds only: myself.md server URL for staging tests (empty string resets to production). */
+internal const val MYSELF_SERVER_EXTRA="myselfmd.server"
