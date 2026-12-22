@@ -62,7 +62,8 @@ struct IsoMeApp: App {
                 }
                 .task {
                     // Country days change without a location update; keep the Atlas widget current.
-                    await AtlasWidgetPublisher.shared.startObserving()
+                    guard AppModelStore.openFailure == nil else { return }
+                    await AtlasWidgetPublisher.shared.startObserving(container: sharedModelContainer)
                 }
                 .task {
                     // Anonymous setup counts: region rule, then whatever the last session left queued.

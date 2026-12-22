@@ -357,16 +357,16 @@ actor AtlasWidgetPublisher {
     private static let coalesceDelay: Duration = .seconds(2)
     private var scheduled = false
     private var needsAnotherRun = false
-    private var isObserving = false
+    private var container: ModelContainer?
 
     nonisolated static func requestRefresh() {
         Task { await shared.schedule() }
     }
 
     /// Refreshes on launch, foreground, background and the app's visit-change notifications.
-    func startObserving() {
-        guard !isObserving else { return }
-        isObserving = true
+    func startObserving(container: ModelContainer) {
+        guard self.container == nil else { return }
+        self.container = container
         let names: [Notification.Name] = [.manualVisitsChanged, .watchLocationDataImported, .appDidBecomeActive, .appDidEnterBackground]
         for name in names {
             NotificationCenter.default.addObserver(forName: name, object: nil, queue: nil) { _ in
@@ -377,7 +377,7 @@ actor AtlasWidgetPublisher {
     }
 
     private func schedule() {
-        guard AppModelStore.openFailure == nil else { return }
+        guard container != nil else { return }
         if scheduled {
             needsAnotherRun = true
             return
@@ -390,7 +390,7 @@ actor AtlasWidgetPublisher {
         repeat {
             needsAnotherRun = false
             try? await Task.sleep(for: Self.coalesceDelay)
-            Self.publishNow(container: AppModelStore.shared)
+            if let container { Self.publishNow(container: container) }
         } while needsAnotherRun
         scheduled = false
     }

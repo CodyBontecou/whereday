@@ -687,8 +687,7 @@ struct CountryAtlas {
     /// The saved Home's country: the most common country among recorded visits (then points)
     /// inside Home's radius, else a cached reverse geocode of Home's coordinate. Nil with no Home,
     /// or while Home's country is still unknown.
-    @MainActor
-    static func homeCountryCode(homePlaces: [SavedPlace], visits: [Visit], points: [LocationPoint]) -> String? {
+    nonisolated static func homeCountryCode(homePlaces: [SavedPlace], visits: [Visit], points: [LocationPoint]) -> String? {
         guard let home = homePlaces.max(by: { $0.updatedAt < $1.updatedAt }) else { return nil }
         var counts: [String: Int] = [:]
         for visit in visits {
@@ -781,7 +780,7 @@ enum HomeCountryCache {
     private static let key = "atlas.homeCountryByCell.v1"
     private static var inFlight = Set<String>()
 
-    static func country(latitude: Double, longitude: Double) -> String? {
+    nonisolated static func country(latitude: Double, longitude: Double) -> String? {
         let cache = UserDefaults.standard.dictionary(forKey: key) as? [String: String] ?? [:]
         return cache[LocalityResolver.cell(latitude: latitude, longitude: longitude)]
     }
