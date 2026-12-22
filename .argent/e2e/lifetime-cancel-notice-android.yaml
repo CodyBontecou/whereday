@@ -4,13 +4,18 @@
 # fixture through the mapQa shell-only provider (scripts/qa-subscription-lifetime-renewing.mjs); the real LifetimeCancelNotice
 # in WheredayApp reacts to it. Opening Play leaves the app, so "Manage" is covered by LifetimeCancelFlowTest, not here.
 # Prerequisites: the disposable QA package com.bontecou.whereday.mapqa (never com.bontecou.whereday) built from this branch,
-# already onboarded (map home on launch), English, data cleared before a rerun so the notice is unseen
-# (`adb shell pm clear com.bontecou.whereday.mapqa`, then onboard); an adb device reachable (ANDROID_SERIAL when several).
+# English, data cleared before a rerun so the notice is unseen (`adb shell pm clear com.bontecou.whereday.mapqa`); an adb device reachable (ANDROID_SERIAL when several).
 # Side effects (QA package only): the lifetime_cancel_notice "shown" preference. The last step clears the fixture.
 version: 2
 requires:
   platform: android
 steps:
+  - echo: Onboard the QA package first (DemoJournalActivity marks onboarding complete, as android-map-movement-arcs.yaml relies on), then start the real app.
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+      activity: com.bontecou.whereday.DemoJournalActivity
+  - await: { idle: true, timeout: 15000 }
   - launch: com.bontecou.whereday.mapqa
   - await: { visible: { id: map-header-title }, timeout: 15000 }
   - await: { idle: true }
