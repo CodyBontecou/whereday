@@ -338,7 +338,7 @@ struct ExportView: View {
             outcomeCard
             scheduleCard
             if destination == .myself && (myself.isConnected || !myself.runs.isEmpty) {
-                MyselfRecentRunsCard(connection: myself) { showingMyselfConnect = true }
+                MyselfRecentRunsCard(connection: myself, signIn: { showingMyselfConnect = true }, showPlans: { showingMyselfPaywall = true })
             }
         }
         .padding(.horizontal, 16)

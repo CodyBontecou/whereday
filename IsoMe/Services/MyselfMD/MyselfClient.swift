@@ -151,6 +151,8 @@ enum MyselfConnectError: Error, Equatable, Sendable {
     case purchaseRequired
     /// The 10-minute access token expired before connecting; sign in again.
     case signInExpired
+    /// A child whose guardian hasn't approved myself.md (403 `consent_required`).
+    case consentRequired
     case rejected(status: Int)
     case malformedResponse
 }
@@ -199,6 +201,8 @@ struct MyselfClient: Sendable {
             return (credential, statusBody.flatMap { try? Self.decoder.decode(MyselfConnectionStatus.self, from: $0) })
         case 401: throw MyselfConnectError.signInExpired
         case 402: throw MyselfConnectError.purchaseRequired
+        case 403 where (try? JSONSerialization.jsonObject(with: data) as? [String: Any])?["error"] as? String == "consent_required":
+            throw MyselfConnectError.consentRequired
         default: throw MyselfConnectError.rejected(status: status)
         }
     }
@@ -210,6 +214,18 @@ struct MyselfClient: Sendable {
             throw MyselfIngestResponse.transportError(status: http?.statusCode ?? 0, headers: http?.allHeaderFields ?? [:], body: data)
         }
         return try Self.decoder.decode(MyselfConnectionStatus.self, from: data)
+    }
+
+    /// Sends the current purchase proof again after a renewal, restore or upgrade (app API §5).
+    func refreshPurchase(credential: String, purchase: MyselfConnectRequest.Purchase) async throws {
+        var request = authorized("v1/connection/purchase", method: "PUT", credential: credential)
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.httpBody = try JSONEncoder().encode(["purchase": purchase])
+        let (data, response) = try await session.data(for: request)
+        let http = response as? HTTPURLResponse
+        guard let code = http?.statusCode, (200..<300).contains(code) else {
+            throw MyselfIngestResponse.transportError(status: http?.statusCode ?? 0, headers: http?.allHeaderFields ?? [:], body: data)
+        }
     }
 
     /// Revokes this device's credential. Data already on myself.md stays.

@@ -76,7 +76,12 @@ enum MyselfUploadError: Error, Equatable, Sendable {
     case disconnected
     case wrongApp
     case storageFull(fixURL: URL?)
+    /// The person's myself.md plan ended (`quota_exceeded` / `plan_inactive`).
     case planInactive(fixURL: URL?)
+    /// Whereday's own paid plan ended on the server's records (`app_plan_inactive`): refresh the purchase proof.
+    case appPlanInactive
+    /// A child whose guardian hasn't approved myself.md yet (`consent_required`); `fix_url` is the family page.
+    case consentRequired(fixURL: URL?)
     /// Network trouble, `429` or a server error: retried with backoff, then left for the next run.
     case transport(retryAfter: TimeInterval?)
     case tooLarge
@@ -85,7 +90,7 @@ enum MyselfUploadError: Error, Equatable, Sendable {
     /// 401/403 are never retried automatically; the person has to act.
     var needsPerson: Bool {
         switch self {
-        case .signedOut, .disconnected, .wrongApp, .storageFull, .planInactive: true
+        case .signedOut, .disconnected, .wrongApp, .storageFull, .planInactive, .appPlanInactive, .consentRequired: true
         case .transport, .tooLarge, .unexpected: false
         }
     }
@@ -125,8 +130,14 @@ enum MyselfIngestResponse {
             case "wrong_app": return .wrongApp
             default: return .signedOut
             }
+        case (_, "consent_required"):
+            return .consentRequired(fixURL: fixURL)
         case (403, _), (_, "quota_exceeded"):
-            return reason == "plan_inactive" ? .planInactive(fixURL: fixURL) : .storageFull(fixURL: fixURL)
+            switch reason {
+            case "plan_inactive": return .planInactive(fixURL: fixURL)
+            case "app_plan_inactive": return .appPlanInactive
+            default: return .storageFull(fixURL: fixURL)
+            }
         case (413, _):
             return .tooLarge
         case (429, _), (500..., _), (408, _):

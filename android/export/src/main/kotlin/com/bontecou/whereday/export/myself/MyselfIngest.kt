@@ -47,14 +47,19 @@ sealed interface MyselfUploadError {
     data object Disconnected:MyselfUploadError
     data object WrongApp:MyselfUploadError
     data class StorageFull(val fixUrl:String?):MyselfUploadError
+    /** The person's myself.md plan ended (`quota_exceeded` / `plan_inactive`). */
     data class PlanInactive(val fixUrl:String?):MyselfUploadError
+    /** Whereday's own paid plan ended on the server's records (`app_plan_inactive`): refresh the purchase proof. */
+    data object AppPlanInactive:MyselfUploadError
+    /** A child whose guardian hasn't approved myself.md yet (`consent_required`); `fix_url` is the family page. */
+    data class ConsentRequired(val fixUrl:String?):MyselfUploadError
     /** Network trouble, 408, 429 or a server error: retried with backoff, then left for the next run. */
     data class Transport(val retryAfterSeconds:Long?):MyselfUploadError
     data object TooLarge:MyselfUploadError
     data class Unexpected(val status:Int):MyselfUploadError
 
     /** 401/403 are never retried automatically; the person has to act. */
-    val needsPerson:Boolean get()=this is SignedOut || this is Disconnected || this is WrongApp || this is StorageFull || this is PlanInactive
+    val needsPerson:Boolean get()=this is SignedOut || this is Disconnected || this is WrongApp || this is StorageFull || this is PlanInactive || this is AppPlanInactive || this is ConsentRequired
 }
 
 class MyselfUploadException(val error:MyselfUploadError):Exception(error.toString())
@@ -84,8 +89,12 @@ object MyselfIngestResponse {
                 "wrong_app"->MyselfUploadError.WrongApp
                 else->MyselfUploadError.SignedOut
             }
-            status==403 || error=="quota_exceeded"->
-                if(reason=="plan_inactive") MyselfUploadError.PlanInactive(fixUrl) else MyselfUploadError.StorageFull(fixUrl)
+            error=="consent_required"->MyselfUploadError.ConsentRequired(fixUrl)
+            status==403 || error=="quota_exceeded"->when(reason) {
+                "plan_inactive"->MyselfUploadError.PlanInactive(fixUrl)
+                "app_plan_inactive"->MyselfUploadError.AppPlanInactive
+                else->MyselfUploadError.StorageFull(fixUrl)
+            }
             status==413->MyselfUploadError.TooLarge
             status==429 || status==408 || status>=500->MyselfUploadError.Transport(retryAfter?.trim()?.toLongOrNull())
             else->MyselfUploadError.Unexpected(status)

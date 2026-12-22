@@ -18,7 +18,9 @@ enum MyselfRunText {
         case .disconnected: String(localized: "Not sent: this phone was disconnected on myself.md")
         case .wrongApp: String(localized: "Not sent: this connection belongs to another app")
         case .storageFull: String(localized: "Not sent: your myself.md storage is full")
-        case .planInactive: String(localized: "Not sent: your Whereday plan isn't active")
+        case .planInactive: String(localized: "Not sent: your myself.md plan has ended")
+        case .appPlanInactive: String(localized: "Not sent: your Whereday plan isn't active")
+        case .consentRequired: String(localized: "Not sent: a parent or guardian needs to approve myself.md")
         case .network: String(localized: "Not sent: couldn't reach myself.md. Tries again with the next export.")
         case .unreadable: String(localized: "Not sent: myself.md couldn't read a file")
         }
@@ -30,6 +32,8 @@ enum MyselfRunText {
         case .signedOut, .disconnected, .wrongApp: "SIGN IN AGAIN"
         case .storageFull: "MANAGE STORAGE"
         case .planInactive: "SEE PLANS"
+        case .appPlanInactive: "RESTORE PURCHASE"
+        case .consentRequired: "OPEN MYSELF.MD"
         case .network, .unreadable: nil
         }
     }
@@ -170,6 +174,8 @@ struct MyselfPresentation: ViewModifier {
 struct MyselfRecentRunsCard: View {
     @ObservedObject var connection: MyselfConnection
     var signIn: () -> Void
+    /// Whereday's paywall, where a lapsed plan is renewed or restored.
+    var showPlans: () -> Void = {}
     @Environment(\.openURL) private var openURL
     private let shown = 5
 
@@ -244,6 +250,7 @@ struct MyselfRecentRunsCard: View {
 
     private func fix(_ run: MyselfRun, _ failure: MyselfRunFailure) {
         if failure.needsSignIn { signIn(); return }
+        if failure == .appPlanInactive { showPlans(); return }
         if let url = run.fixURL ?? connection.status?.openURL { openURL(url) }
     }
 }

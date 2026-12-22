@@ -18,6 +18,8 @@ final class MyselfConnection: ObservableObject {
     enum ConnectFailure: Equatable {
         /// No current Whereday purchase on this Apple Account, or it's tied to another myself.md account.
         case purchaseRequired
+        /// A child account whose parent or guardian hasn't approved myself.md yet.
+        case consentRequired
         case signInFailed
         case network
     }
@@ -113,6 +115,9 @@ final class MyselfConnection: ObservableObject {
         } catch is MyselfOAuth.Failure {
             phase = .disconnected
             connectFailure = .signInFailed
+        } catch MyselfConnectError.consentRequired {
+            phase = .disconnected
+            connectFailure = .consentRequired
         } catch MyselfConnectError.signInExpired {
             phase = .disconnected
             connectFailure = .signInFailed
@@ -152,7 +157,11 @@ final class MyselfConnection: ObservableObject {
         let sender = MyselfSender(
             source: SwiftDataMyselfRecordSource(container: container),
             upload: { try await client.upload(credential: credential, artifact: $0, completeness: $1, purpose: $2) },
-            known: { try await client.known(credential: credential, artifacts: $0) }
+            known: { try await client.known(credential: credential, artifacts: $0) },
+            refreshPurchase: {
+                guard let purchase = await Self.currentPurchase() else { return false }
+                return (try? await client.refreshPurchase(credential: credential, purchase: purchase)) != nil
+            }
         )
         var state = stateStore.load(defaults)
         var last = await sender.run(kind, state: &state, now: now)
