@@ -72,6 +72,10 @@ class AppGraph internal constructor(private val context: Context, roadDirections
     val webhookController=WebhookController(webhooks,webhookWork,WebhookQueueRepository(database).observe().map {Unit},preferences.settings.map {it.showOutliers})
     val exports = ExportFiles(context.applicationContext,database,purchases::requireAccess,::succeeded)
     val exportSettings = ExportSettingsController(preferences)
+    /** myself.md destination (docs/cloud/myself-destination.md). The schedule text is filled in with the Archive UI. */
+    val myself:com.bontecou.whereday.platform.myself.MyselfAccount by lazy {
+        com.bontecou.whereday.platform.myself.MyselfAccount.create(context,{"Every day · only what's new"}) {purchases.myselfPurchaseProof()}
+    }
     val exportPicker = ExportPickerController(exports)
     val automaticExports=ScheduledExportCoordinator(context.applicationContext,exports,{
         val settings=preferences.settings.first()
