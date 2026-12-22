@@ -24,8 +24,11 @@ import java.time.Instant
 /** QA-only (mapQa) fixtures for the transport mode argent e2e tests; they only run in the disposable QA package. */
 private fun ComponentActivity.requireQaPackage() = check(packageName.endsWith(".mapqa")) {"Demo data is for the disposable QA package only"}
 
+/** One text node per line, so e2e checks match single lines. */
 private fun ComponentActivity.showText(text:String) {
-    setContentView(ScrollView(this).apply {addView(TextView(this@showText).apply {this.text=text;textSize=11f;typeface=Typeface.MONOSPACE;setPadding(24,96,24,24)})})
+    val column=android.widget.LinearLayout(this).apply {orientation=android.widget.LinearLayout.VERTICAL;setPadding(24,96,24,24)}
+    text.lines().filter {it.isNotBlank()}.forEach {line->column.addView(TextView(this).apply {this.text=line.trim();textSize=11f;typeface=Typeface.MONOSPACE})}
+    setContentView(ScrollView(this).apply {addView(column)})
 }
 
 /** Empties this package's journal, marks onboarding done (default transport mode Automatic) and opens the app with one finished outing, "Demo outing", today. */

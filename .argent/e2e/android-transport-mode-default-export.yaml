@@ -25,6 +25,7 @@ steps:
   - scroll-to: { target: { text: Default transport mode }, direction: down }
   - await: { visible: { text: Default transport mode } }
   - tap: { text: { matches: '^Automatic$' } }
+  - await: { visible: { text: { matches: '^Flight$' } } }
   - await: { visible: { text: { matches: '^Bike$' } } }
   - tap: { text: { matches: '^Bike$' } }
   - await: { hidden: { text: { matches: '^Walk$' } } }
@@ -34,8 +35,9 @@ steps:
     args:
       bundleId: com.bontecou.whereday.mapqa
       activity: com.bontecou.whereday.mapqa/com.bontecou.whereday.TransportModeExportActivity
-  - await: { visible: { text: { matches: '(?s).*"travelModeSource": "default".*' } }, timeout: 60000 }
-  - await: { visible: { text: { matches: '(?s).*default=bike.*"travelMode": "bike".*' } } }
+  - await: { visible: { text: 'default=bike' }, timeout: 60000 }
+  - await: { visible: { text: { matches: '.*"travelMode": "bike".*' } } }
+  - await: { visible: { text: { matches: '.*"travelModeSource": "default".*' } } }
   - echo: Back to Automatic in Settings, start another outing; its export is the speed guess (drive) with source automatic.
   - launch: com.bontecou.whereday.mapqa
   - await: { visible: { id: navigation-archive }, timeout: 30000 }
@@ -45,12 +47,13 @@ steps:
   - await: { visible: { id: settings-screen } }
   - scroll-to: { target: { text: Default transport mode }, direction: down }
   - tap: { text: { matches: '^Bike$' } }
-  - await: { visible: { text: { matches: '^Automatic$' } } }
+  - await: { visible: { text: { matches: '^Flight$' } } }
   - tap: { text: { matches: '^Automatic$' } }
   - await: { hidden: { text: { matches: '^Walk$' } } }
   - tool: restart-app
     args:
       bundleId: com.bontecou.whereday.mapqa
       activity: com.bontecou.whereday.mapqa/com.bontecou.whereday.TransportModeExportActivity
-  - await: { visible: { text: { matches: '(?s).*"travelModeSource": "automatic".*' } }, timeout: 60000 }
-  - await: { visible: { text: { matches: '(?s).*default=automatic.*"travelMode": "drive".*' } } }
+  - await: { visible: { text: 'default=automatic' }, timeout: 60000 }
+  - await: { visible: { text: { matches: '.*"travelMode": "drive".*' } } }
+  - await: { visible: { text: { matches: '.*"travelModeSource": "automatic".*' } } }
