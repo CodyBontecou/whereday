@@ -1,6 +1,6 @@
 {
   "locale": "fr",
-  "defaultSourceSha256": "9f03c69b26b563361f42c13153c0d6b6c7e17b17376e2897e891e700d8d036fb",
+  "defaultSourceSha256": "924bd43f63446cbc2d11886d6ba1f78ba36f2bc12e4102d1c6681315db2b4447",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -1741,7 +1741,6 @@
     "settings_stop_after": "Arrêter après",
     "settings_system": "Système",
     "settings_theme": "Thème",
-    "settings_webhooks": "Webhooks",
     "shell_archive": "Archives",
     "shell_atlas": "Atlas",
     "shell_export": "Exporter",
@@ -2368,6 +2367,24 @@
       "one": "%1$s point de trajet",
       "many": "%1$s points de trajet",
       "other": "%1$s points de trajet"
-    }
+    },
+    "archive_destination_title": "Envoyer vers",
+    "archive_destination_files_title": "Dossier de fichiers",
+    "archive_destination_files_detail": "Un dossier de cet appareil, ou la feuille de partage",
+    "archive_destination_server_title": "Serveur Dawarich",
+    "archive_destination_server_detail": "Points de trajet envoyés par votre webhook",
+    "archive_destination_my_server": "mon serveur",
+    "archive_destination_dawarich": "mon serveur Dawarich",
+    "archive_export_folder_header": "Dossier d’export",
+    "archive_choose_folder": "Choisir un dossier",
+    "archive_change_folder": "Changer de dossier",
+    "archive_server_header": "Serveur",
+    "archive_server_connected": "Connecté",
+    "archive_server_not_connected": "Non connecté",
+    "archive_server_settings": "Réglages du serveur",
+    "archive_server_connect": "Connecter un serveur",
+    "archive_server_send": "Envoyer au serveur",
+    "archive_server_sending": "Envoi…",
+    "archive_server_help": "Envoie les points de trajet des dates choisies par votre webhook. Ils attendent dans une file et sont renvoyés jusqu’à ce que le serveur les accepte."
   }
 }

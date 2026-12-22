@@ -1,6 +1,6 @@
 {
   "locale": "ru",
-  "defaultSourceSha256": "9f03c69b26b563361f42c13153c0d6b6c7e17b17376e2897e891e700d8d036fb",
+  "defaultSourceSha256": "924bd43f63446cbc2d11886d6ba1f78ba36f2bc12e4102d1c6681315db2b4447",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -1792,7 +1792,6 @@
     "settings_stop_after": "Остановить после",
     "settings_system": "Системное",
     "settings_theme": "Тема",
-    "settings_webhooks": "Вебхуки",
     "shell_archive": "Архив",
     "shell_atlas": "Атлас",
     "shell_export": "Экспорт",
@@ -2433,6 +2432,24 @@
       "few": "%1$s точки маршрута",
       "many": "%1$s точек маршрута",
       "other": "%1$s точки маршрута"
-    }
+    },
+    "archive_destination_title": "Куда отправить",
+    "archive_destination_files_title": "Папка с файлами",
+    "archive_destination_files_detail": "Папка на этом устройстве или меню «Поделиться»",
+    "archive_destination_server_title": "Сервер Dawarich",
+    "archive_destination_server_detail": "Точки маршрута отправляются через ваш вебхук",
+    "archive_destination_my_server": "мой сервер",
+    "archive_destination_dawarich": "мой сервер Dawarich",
+    "archive_export_folder_header": "Папка экспорта",
+    "archive_choose_folder": "Выбрать папку",
+    "archive_change_folder": "Сменить папку",
+    "archive_server_header": "Сервер",
+    "archive_server_connected": "Подключён",
+    "archive_server_not_connected": "Не подключён",
+    "archive_server_settings": "Настройки сервера",
+    "archive_server_connect": "Подключить сервер",
+    "archive_server_send": "Отправить на сервер",
+    "archive_server_sending": "Отправка…",
+    "archive_server_help": "Отправляет точки маршрута за выбранные даты через ваш вебхук. Они ждут в очереди и отправляются повторно, пока сервер их не примет."
   }
 }

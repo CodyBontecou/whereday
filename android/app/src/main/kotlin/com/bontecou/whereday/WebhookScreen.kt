@@ -61,7 +61,7 @@ internal data class WebhookActions(
     val actions=remember(graph) {WebhookActions(
         {draft,transition,revision->graph.webhookController.configure(draft.settings,draft.credentials,transition,revision)},
         graph.webhookController::disable,graph.webhookController::reset,graph.webhookController::testConnection,
-        graph.webhookController::sendHistory,graph.webhookController::flush,graph.webhookController::retry,
+        {graph.webhookController.sendHistory()},graph.webhookController::flush,graph.webhookController::retry,
         graph.webhookController::discard,graph.webhookController::foreground,graph.webhookController::refresh,
     )}
     WebhookSettingsContent(ui,editor,actions,purchase.unlocked,back,plans=purchase.enforced) {

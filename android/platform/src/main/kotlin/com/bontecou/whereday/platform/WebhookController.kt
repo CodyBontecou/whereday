@@ -63,7 +63,8 @@ class WebhookController internal constructor(private val coordinator:WebhookCoor
         else if(result.status==0) WebhookFeedback(WebhookNotice.connectionFailed)
         else WebhookFeedback(WebhookNotice.connectionRejected,result.status)
     }
-    fun sendHistory()=action {coordinator.enqueueHistory();WebhookFeedback(WebhookNotice.history)}
+    /** Queues saved history for the server; [options] limits it to the Archive's range and filters (default: everything). */
+    fun sendHistory(options:ExportOptions=ExportOptions())=action {coordinator.enqueueHistory(options);WebhookFeedback(WebhookNotice.history)}
     fun flush()=action {coordinator.flush();WebhookFeedback(WebhookNotice.flushed)}
     fun retry(batch:String)=action {coordinator.retry(batch);WebhookFeedback(WebhookNotice.retry)}
     fun discard(batch:String)=action {coordinator.discard(batch);WebhookFeedback(WebhookNotice.discarded)}

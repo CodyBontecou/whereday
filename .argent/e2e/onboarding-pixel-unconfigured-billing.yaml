@@ -98,14 +98,14 @@ steps:
   - assert: { hidden: { id: export-locked } }
   - assert: { hidden: { id: export-access } }
   - assert: { hidden: { text: Purchases are not available } }
-  - echo: The send actions and the billing-free folder copy live in the All options sheet.
-  - tap: { id: export-advanced }
-  - await: { visible: { id: archive-all-options } }
+  - echo: The send actions and the billing-free folder copy live in the Send to sheet (the sentence's destination).
+  - tap: { id: recipe-destination }
+  - await: { visible: { id: archive-destination-sheet } }
   - scroll-to: { target: { text: "Folder exports keep both files when a name already exists." } }
   - assert: { visible: { text: "Folder exports keep both files when a name already exists." } }
   - assert: { text: { in: { id: export-share }, equals: Share export } }
-  - tap: { id: export-options-done }
-  - await: { hidden: { id: archive-all-options } }
+  - tap: { id: archive-destination-done }
+  - await: { hidden: { id: archive-destination-sheet } }
   - echo: Archive is open for export. Open Settings; expect the Reminders row.
   - tap: { id: archive-settings }
   - await: { visible: { id: settings-reminders } }

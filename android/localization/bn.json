@@ -1,6 +1,6 @@
 {
   "locale": "bn",
-  "defaultSourceSha256": "9f03c69b26b563361f42c13153c0d6b6c7e17b17376e2897e891e700d8d036fb",
+  "defaultSourceSha256": "924bd43f63446cbc2d11886d6ba1f78ba36f2bc12e4102d1c6681315db2b4447",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -1690,7 +1690,6 @@
     "settings_stop_after": "যতক্ষণ পরে থামবে",
     "settings_system": "সিস্টেম",
     "settings_theme": "থিম",
-    "settings_webhooks": "ওয়েবহুক",
     "shell_archive": "আর্কাইভ",
     "shell_atlas": "অ্যাটলাস",
     "shell_export": "রপ্তানি",
@@ -2303,6 +2302,24 @@
     "archive_outcome_points": {
       "one": "%1$sটি রুট পয়েন্ট",
       "other": "%1$sটি রুট পয়েন্ট"
-    }
+    },
+    "archive_destination_title": "যেখানে পাঠাবেন",
+    "archive_destination_files_title": "ফাইল ফোল্ডার",
+    "archive_destination_files_detail": "এই ডিভাইসের একটি ফোল্ডার, বা শেয়ার শিট",
+    "archive_destination_server_title": "Dawarich সার্ভার",
+    "archive_destination_server_detail": "আপনার ওয়েবহুক দিয়ে পাঠানো রুট পয়েন্ট",
+    "archive_destination_my_server": "আমার সার্ভার",
+    "archive_destination_dawarich": "আমার Dawarich সার্ভার",
+    "archive_export_folder_header": "এক্সপোর্ট ফোল্ডার",
+    "archive_choose_folder": "ফোল্ডার বেছে নিন",
+    "archive_change_folder": "ফোল্ডার বদলান",
+    "archive_server_header": "সার্ভার",
+    "archive_server_connected": "সংযুক্ত",
+    "archive_server_not_connected": "সংযুক্ত নয়",
+    "archive_server_settings": "সার্ভার সেটিংস",
+    "archive_server_connect": "একটি সার্ভার সংযুক্ত করুন",
+    "archive_server_send": "সার্ভারে পাঠান",
+    "archive_server_sending": "পাঠানো হচ্ছে…",
+    "archive_server_help": "বেছে নেওয়া তারিখের রুট পয়েন্ট আপনার ওয়েবহুক দিয়ে পাঠায়। সেগুলো একটি সারিতে অপেক্ষা করে এবং সার্ভার গ্রহণ না করা পর্যন্ত আবার চেষ্টা করা হয়।"
   }
 }

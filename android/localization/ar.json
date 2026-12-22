@@ -1,6 +1,6 @@
 {
   "locale": "ar",
-  "defaultSourceSha256": "9f03c69b26b563361f42c13153c0d6b6c7e17b17376e2897e891e700d8d036fb",
+  "defaultSourceSha256": "924bd43f63446cbc2d11886d6ba1f78ba36f2bc12e4102d1c6681315db2b4447",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -1894,7 +1894,6 @@
     "settings_stop_after": "الإيقاف بعد",
     "settings_system": "النظام",
     "settings_theme": "السمة",
-    "settings_webhooks": "Webhooks",
     "shell_archive": "الأرشيف",
     "shell_atlas": "الأطلس",
     "shell_export": "تصدير",
@@ -2563,6 +2562,24 @@
       "few": "%1$s نقاط مسار",
       "many": "%1$s نقطة مسار",
       "other": "%1$s نقطة مسار"
-    }
+    },
+    "archive_destination_title": "إرسال إلى",
+    "archive_destination_files_title": "مجلد الملفات",
+    "archive_destination_files_detail": "مجلد على هذا الجهاز أو ورقة المشاركة",
+    "archive_destination_server_title": "خادم Dawarich",
+    "archive_destination_server_detail": "نقاط المسار المرسلة عبر الـ Webhook الخاص بك",
+    "archive_destination_my_server": "خادمي",
+    "archive_destination_dawarich": "خادم Dawarich الخاص بي",
+    "archive_export_folder_header": "مجلد التصدير",
+    "archive_choose_folder": "اختيار مجلد",
+    "archive_change_folder": "تغيير المجلد",
+    "archive_server_header": "الخادم",
+    "archive_server_connected": "متصل",
+    "archive_server_not_connected": "غير متصل",
+    "archive_server_settings": "إعدادات الخادم",
+    "archive_server_connect": "ربط خادم",
+    "archive_server_send": "إرسال إلى الخادم",
+    "archive_server_sending": "جارٍ الإرسال…",
+    "archive_server_help": "يرسل نقاط المسار في التواريخ المختارة عبر الـ Webhook الخاص بك. تنتظر في قائمة وتُعاد محاولة إرسالها حتى يقبلها الخادم."
   }
 }

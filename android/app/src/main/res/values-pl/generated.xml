@@ -13,10 +13,19 @@
     <string name="active_recording_map_start">Początek bieżącego rejestrowania · %1$s · %2$s</string>
     <string name="active_recording_map_summary">Ścieżka bieżącego rejestrowania: pokazano %1$d z %2$d punktów.</string>
     <string name="archive_all_options">Wszystkie opcje</string>
+    <string name="archive_change_folder">Zmień folder</string>
+    <string name="archive_choose_folder">Wybierz folder</string>
     <string name="archive_delete_recipe_confirm">Usuń przepis</string>
     <string name="archive_delete_recipe_title">Usunąć „%1$s”?</string>
+    <string name="archive_destination_dawarich">mojego serwera Dawarich</string>
+    <string name="archive_destination_files_detail">Folder na tym urządzeniu lub arkusz udostępniania</string>
+    <string name="archive_destination_files_title">Folder plików</string>
     <string name="archive_destination_folder">Pliki › %1$s</string>
+    <string name="archive_destination_my_server">mojego serwera</string>
+    <string name="archive_destination_server_detail">Punkty trasy wysyłane przez Twój webhook</string>
+    <string name="archive_destination_server_title">Serwer Dawarich</string>
     <string name="archive_destination_share">arkusza udostępniania</string>
+    <string name="archive_destination_title">Wyślij do</string>
     <string name="archive_done">Gotowe</string>
     <string name="archive_export_daily_files">Eksportuj plik na każdy dzień</string>
     <plurals name="archive_export_files">
@@ -25,6 +34,7 @@
         <item quantity="many">Eksportuj %1$s plików</item>
         <item quantity="other">Eksportuj %1$s pliku</item>
     </plurals>
+    <string name="archive_export_folder_header">Folder eksportu</string>
     <string name="archive_new_recipe">Nowy przepis</string>
     <string name="archive_outcome_outings">Zapisane wyjścia</string>
     <plurals name="archive_outcome_points">
@@ -58,6 +68,14 @@
     <string name="archive_save_recipe_confirm">Zapisz</string>
     <string name="archive_save_recipe_name">Nazwa</string>
     <string name="archive_save_recipe_title">Zapisz przepis</string>
+    <string name="archive_server_connect">Połącz serwer</string>
+    <string name="archive_server_connected">Połączono</string>
+    <string name="archive_server_header">Serwer</string>
+    <string name="archive_server_help">Wysyła punkty trasy z wybranych dat przez Twój webhook. Czekają w kolejce i są ponawiane, aż serwer je przyjmie.</string>
+    <string name="archive_server_not_connected">Nie połączono</string>
+    <string name="archive_server_send">Wyślij na serwer</string>
+    <string name="archive_server_sending">Wysyłanie…</string>
+    <string name="archive_server_settings">Ustawienia serwera</string>
     <string name="archive_unlock_export">Odblokuj eksport</string>
     <string name="atlas_add_stay">Dodaj pobyt</string>
     <string name="atlas_all_countries">Wszystkie kraje</string>
@@ -1817,7 +1835,6 @@
     <string name="settings_stop_after">Zatrzymaj po</string>
     <string name="settings_system">Systemowy</string>
     <string name="settings_theme">Motyw</string>
-    <string name="settings_webhooks">Webhooki</string>
     <string name="shell_archive">Archiwum</string>
     <string name="shell_atlas">Atlas</string>
     <string name="shell_export">Eksport</string>

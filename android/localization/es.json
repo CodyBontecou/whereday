@@ -1,6 +1,6 @@
 {
   "locale": "es",
-  "defaultSourceSha256": "9f03c69b26b563361f42c13153c0d6b6c7e17b17376e2897e891e700d8d036fb",
+  "defaultSourceSha256": "924bd43f63446cbc2d11886d6ba1f78ba36f2bc12e4102d1c6681315db2b4447",
   "catalog": {
     "common_continue": "Continue",
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
@@ -1694,7 +1694,6 @@
     "settings_stop_after": "Detener después de",
     "settings_system": "Sistema",
     "settings_theme": "Tema",
-    "settings_webhooks": "Webhooks",
     "shell_archive": "Archivo",
     "shell_atlas": "Atlas",
     "shell_places": "Lugares",
@@ -2303,6 +2302,24 @@
     "archive_outcome_points": {
       "one": "%1$s punto de ruta",
       "other": "%1$s puntos de ruta"
-    }
+    },
+    "archive_destination_title": "Enviar a",
+    "archive_destination_files_title": "Carpeta de archivos",
+    "archive_destination_files_detail": "Una carpeta de este dispositivo o la hoja para compartir",
+    "archive_destination_server_title": "Servidor Dawarich",
+    "archive_destination_server_detail": "Puntos de ruta enviados por tu webhook",
+    "archive_destination_my_server": "mi servidor",
+    "archive_destination_dawarich": "mi servidor Dawarich",
+    "archive_export_folder_header": "Carpeta de exportación",
+    "archive_choose_folder": "Elegir carpeta",
+    "archive_change_folder": "Cambiar carpeta",
+    "archive_server_header": "Servidor",
+    "archive_server_connected": "Conectado",
+    "archive_server_not_connected": "Sin conectar",
+    "archive_server_settings": "Ajustes del servidor",
+    "archive_server_connect": "Conectar un servidor",
+    "archive_server_send": "Enviar al servidor",
+    "archive_server_sending": "Enviando…",
+    "archive_server_help": "Envía los puntos de ruta de las fechas elegidas por tu webhook. Esperan en una cola y se reintentan hasta que el servidor los acepta."
   }
 }

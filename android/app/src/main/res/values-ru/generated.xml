@@ -13,10 +13,19 @@
     <string name="active_recording_map_start">Начало текущей записи · %1$s · %2$s</string>
     <string name="active_recording_map_summary">Путь текущей записи: показано точек — %1$d из %2$d.</string>
     <string name="archive_all_options">Все параметры</string>
+    <string name="archive_change_folder">Сменить папку</string>
+    <string name="archive_choose_folder">Выбрать папку</string>
     <string name="archive_delete_recipe_confirm">Удалить рецепт</string>
     <string name="archive_delete_recipe_title">Удалить «%1$s»?</string>
+    <string name="archive_destination_dawarich">мой сервер Dawarich</string>
+    <string name="archive_destination_files_detail">Папка на этом устройстве или меню «Поделиться»</string>
+    <string name="archive_destination_files_title">Папка с файлами</string>
     <string name="archive_destination_folder">Файлы › %1$s</string>
+    <string name="archive_destination_my_server">мой сервер</string>
+    <string name="archive_destination_server_detail">Точки маршрута отправляются через ваш вебхук</string>
+    <string name="archive_destination_server_title">Сервер Dawarich</string>
     <string name="archive_destination_share">меню «Поделиться»</string>
+    <string name="archive_destination_title">Куда отправить</string>
     <string name="archive_done">Готово</string>
     <string name="archive_export_daily_files">Экспортировать по файлу на день</string>
     <plurals name="archive_export_files">
@@ -25,6 +34,7 @@
         <item quantity="many">Экспортировать %1$s файлов</item>
         <item quantity="other">Экспортировать %1$s файла</item>
     </plurals>
+    <string name="archive_export_folder_header">Папка экспорта</string>
     <string name="archive_new_recipe">Новый рецепт</string>
     <string name="archive_outcome_outings">Записанные прогулки</string>
     <plurals name="archive_outcome_points">
@@ -58,6 +68,14 @@
     <string name="archive_save_recipe_confirm">Сохранить</string>
     <string name="archive_save_recipe_name">Название</string>
     <string name="archive_save_recipe_title">Сохранить рецепт</string>
+    <string name="archive_server_connect">Подключить сервер</string>
+    <string name="archive_server_connected">Подключён</string>
+    <string name="archive_server_header">Сервер</string>
+    <string name="archive_server_help">Отправляет точки маршрута за выбранные даты через ваш вебхук. Они ждут в очереди и отправляются повторно, пока сервер их не примет.</string>
+    <string name="archive_server_not_connected">Не подключён</string>
+    <string name="archive_server_send">Отправить на сервер</string>
+    <string name="archive_server_sending">Отправка…</string>
+    <string name="archive_server_settings">Настройки сервера</string>
     <string name="archive_unlock_export">Разблокировать экспорт</string>
     <string name="atlas_add_stay">Добавить пребывание</string>
     <string name="atlas_all_countries">Все страны</string>
@@ -1817,7 +1835,6 @@
     <string name="settings_stop_after">Остановить после</string>
     <string name="settings_system">Системное</string>
     <string name="settings_theme">Тема</string>
-    <string name="settings_webhooks">Вебхуки</string>
     <string name="shell_archive">Архив</string>
     <string name="shell_atlas">Атлас</string>
     <string name="shell_export">Экспорт</string>

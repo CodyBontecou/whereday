@@ -1,7 +1,7 @@
 {
   "locale": "b+zh+Hans",
   "catalogLocale": "zh-Hans",
-  "defaultSourceSha256": "9f03c69b26b563361f42c13153c0d6b6c7e17b17376e2897e891e700d8d036fb",
+  "defaultSourceSha256": "924bd43f63446cbc2d11886d6ba1f78ba36f2bc12e4102d1c6681315db2b4447",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -1640,7 +1640,6 @@
     "settings_stop_after": "停止时间",
     "settings_system": "跟随系统",
     "settings_theme": "主题",
-    "settings_webhooks": "Webhook",
     "shell_archive": "归档",
     "shell_atlas": "地图集",
     "shell_export": "导出",
@@ -2239,6 +2238,24 @@
     },
     "archive_outcome_points": {
       "other": "%1$s 个路线点"
-    }
+    },
+    "archive_destination_title": "发送到",
+    "archive_destination_files_title": "文件夹",
+    "archive_destination_files_detail": "此设备上的文件夹或共享面板",
+    "archive_destination_server_title": "Dawarich 服务器",
+    "archive_destination_server_detail": "通过你的 Webhook 发送路线点",
+    "archive_destination_my_server": "我的服务器",
+    "archive_destination_dawarich": "我的 Dawarich 服务器",
+    "archive_export_folder_header": "导出文件夹",
+    "archive_choose_folder": "选择文件夹",
+    "archive_change_folder": "更改文件夹",
+    "archive_server_header": "服务器",
+    "archive_server_connected": "已连接",
+    "archive_server_not_connected": "未连接",
+    "archive_server_settings": "服务器设置",
+    "archive_server_connect": "连接服务器",
+    "archive_server_send": "发送到服务器",
+    "archive_server_sending": "正在发送…",
+    "archive_server_help": "通过你的 Webhook 发送所选日期的路线点。它们会在队列中等待，并重试直到服务器接受。"
   }
 }

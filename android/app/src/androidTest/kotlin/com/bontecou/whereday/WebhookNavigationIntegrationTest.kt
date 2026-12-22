@@ -13,16 +13,19 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class WebhookNavigationIntegrationTest {
     @get:Rule val compose=createAndroidComposeRule<MainActivity>()
-    @Test fun realSettingsAndEnableConfirmationKeepTheSystemBackDraftGuard():Unit=runBlocking {
+    @Test fun realArchiveServerSettingsAndEnableConfirmationKeepTheSystemBackDraftGuard():Unit=runBlocking {
         val context=InstrumentationRegistry.getInstrumentation().targetContext
         check(context.packageName=="com.bontecou.whereday.mapqa")
         val graph=AppGraph.from(context)
         try {
             graph.preferences.update {it.copy(onboarded=true)}
             compose.waitUntil(10_000) {compose.onAllNodesWithTag("map-header").fetchSemanticsNodes(atLeastOneRootRequired=false).isNotEmpty()}
-            compose.openSettings()
-            compose.onNode(hasScrollAction()).performScrollToNode(hasText("Webhooks"))
-            compose.onNodeWithText("Webhooks").performClick()
+            // Server settings moved from Settings › Webhooks to Archive › Send to › Dawarich server.
+            compose.onNodeWithTag("navigation-archive").performClick()
+            compose.waitUntil(10_000) {compose.onAllNodesWithTag("recipe-destination").fetchSemanticsNodes().isNotEmpty()}
+            compose.onNodeWithTag("recipe-destination").performClick()
+            compose.onNodeWithTag("archive-destination-server").performClick()
+            compose.onNodeWithTag("archive-server-settings").performScrollTo().performClick()
             compose.waitUntil(10_000) {compose.onAllNodesWithTag("webhook-url").fetchSemanticsNodes().isNotEmpty()}
             compose.onNodeWithTag("webhook-url").performTextInput("https://example.invalid/navigation-qa")
             compose.onNodeWithText("Save webhook settings").performScrollTo().performClick()
@@ -39,7 +42,7 @@ class WebhookNavigationIntegrationTest {
             assertFalse(graph.webhooks.state().configuration.settings.enabled)
             compose.onNodeWithText("Cancel").performClick();compose.waitForIdle()
             androidx.test.espresso.Espresso.pressBack();compose.waitUntil(5000) {runCatching {compose.onNodeWithText("Discard edits").assertIsDisplayed()}.isSuccess};compose.onNodeWithText("Discard edits").performClick()
-            compose.onNodeWithTag("settings-screen").assertExists()
-        } finally {graph.webhookController.clearAll {withContext(Dispatchers.IO) {graph.database.clearAllTables()}}}
+            compose.onNodeWithTag("export-screen").assertExists()
+        } finally {ArchiveDestinationStore.get(context).select(ArchiveDestination.files);graph.webhookController.clearAll {withContext(Dispatchers.IO) {graph.database.clearAllTables()}}}
     }
 }

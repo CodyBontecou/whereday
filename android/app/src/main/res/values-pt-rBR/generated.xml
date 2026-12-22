@@ -13,10 +13,19 @@
     <string name="active_recording_map_start">Início da gravação atual · %1$s · %2$s</string>
     <string name="active_recording_map_summary">Trajeto da gravação atual: %1$d de %2$d pontos exibidos.</string>
     <string name="archive_all_options">Todas as opções</string>
+    <string name="archive_change_folder">Trocar pasta</string>
+    <string name="archive_choose_folder">Escolher pasta</string>
     <string name="archive_delete_recipe_confirm">Excluir receita</string>
     <string name="archive_delete_recipe_title">Excluir “%1$s”?</string>
+    <string name="archive_destination_dawarich">meu servidor Dawarich</string>
+    <string name="archive_destination_files_detail">Uma pasta neste dispositivo ou a planilha de compartilhamento</string>
+    <string name="archive_destination_files_title">Pasta de arquivos</string>
     <string name="archive_destination_folder">Arquivos › %1$s</string>
+    <string name="archive_destination_my_server">meu servidor</string>
+    <string name="archive_destination_server_detail">Pontos de rota enviados pelo seu webhook</string>
+    <string name="archive_destination_server_title">Servidor Dawarich</string>
     <string name="archive_destination_share">a planilha de compartilhamento</string>
+    <string name="archive_destination_title">Enviar para</string>
     <string name="archive_done">OK</string>
     <string name="archive_export_daily_files">Exportar um arquivo por dia</string>
     <plurals name="archive_export_files">
@@ -24,6 +33,7 @@
         <item quantity="many">Exportar %1$s arquivos</item>
         <item quantity="other">Exportar %1$s arquivos</item>
     </plurals>
+    <string name="archive_export_folder_header">Pasta de exportação</string>
     <string name="archive_new_recipe">Nova receita</string>
     <string name="archive_outcome_outings">Saídas gravadas</string>
     <plurals name="archive_outcome_points">
@@ -55,6 +65,14 @@
     <string name="archive_save_recipe_confirm">Salvar</string>
     <string name="archive_save_recipe_name">Nome</string>
     <string name="archive_save_recipe_title">Salvar receita</string>
+    <string name="archive_server_connect">Conectar um servidor</string>
+    <string name="archive_server_connected">Conectado</string>
+    <string name="archive_server_header">Servidor</string>
+    <string name="archive_server_help">Envia os pontos de rota das datas escolhidas pelo seu webhook. Eles aguardam numa fila e são reenviados até o servidor aceitá-los.</string>
+    <string name="archive_server_not_connected">Não conectado</string>
+    <string name="archive_server_send">Enviar ao servidor</string>
+    <string name="archive_server_sending">Enviando…</string>
+    <string name="archive_server_settings">Ajustes do servidor</string>
     <string name="archive_unlock_export">Desbloquear exportação</string>
     <string name="atlas_add_stay">Adicionar estadia</string>
     <string name="atlas_all_countries">Todos os países</string>
@@ -1766,7 +1784,6 @@
     <string name="settings_stop_after">Parar depois de</string>
     <string name="settings_system">Sistema</string>
     <string name="settings_theme">Tema</string>
-    <string name="settings_webhooks">Webhooks</string>
     <string name="shell_archive">Acervo</string>
     <string name="shell_atlas">Atlas</string>
     <string name="shell_export">Exportar</string>
