@@ -8,6 +8,7 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material.icons.outlined.Cloud
 import androidx.compose.material.icons.outlined.Dns
 import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material.icons.outlined.IosShare
@@ -31,12 +32,15 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-/** Where the Archive's Export goes, as on iOS (`ArchiveDestination`). Android has no Obsidian vault export, so it has two. */
+/** Where the Archive's Export goes, as on iOS (`ArchiveDestination`). Android has no Obsidian vault export (owner decision). */
 internal enum class ArchiveDestination {
     /** The chosen export folder, or the share sheet when no folder is chosen. */
     files,
     /** Route points sent through the webhook (Dawarich or another server), set up in Server settings. */
-    server;
+    server,
+    /** Visits and points as myself.md records, sent to the person's own myself.md account. The name is what
+     *  `MyselfAccount.DESTINATION_MYSELF` reads, so the daily export knows to send there. */
+    myself;
 
     companion object {fun parse(value:String?)=entries.firstOrNull {it.name==value} ?: files}
 }
@@ -67,12 +71,15 @@ internal data class ArchiveServerStatus(val configured:Boolean,val format:String
 @Composable internal fun archiveDestinationPhrase(destination:ArchiveDestination,folder:String?,server:ArchiveServerStatus):String=when(destination) {
     ArchiveDestination.files->folder?.let {stringResource(R.string.archive_destination_folder,it)} ?: stringResource(R.string.archive_destination_share)
     ArchiveDestination.server->stringResource(if(server.configured) R.string.archive_destination_my_server else R.string.archive_destination_dawarich)
+    ArchiveDestination.myself->stringResource(R.string.myself_destination_phrase)
 }
 
 /** Actions the Send to sheet offers. Each closes the sheet first when it leaves the Archive (pickers, Server settings). */
 internal class ArchiveDestinationActions(
     val select:(ArchiveDestination)->Unit,val chooseFolder:()->Unit,val exportToFolder:()->Unit,val share:()->Unit,val saveAs:()->Unit,
     val serverSettings:()->Unit,val done:()->Unit,
+    /** myself.md: open Connect (CONNECT or CHANGE), and the stop-sending dialog. */
+    val connectMyself:()->Unit={},val stopMyself:()->Unit={},
 )
 
 /**
@@ -83,6 +90,8 @@ internal class ArchiveDestinationActions(
 @Composable internal fun ArchiveDestinationSheetContent(
     destination:ArchiveDestination,folder:String?,server:ArchiveServerStatus,enabled:Boolean,deliverable:Boolean,
     canSaveAs:Boolean,plans:Boolean,actions:ArchiveDestinationActions,
+    /** This install's myself.md connection; null hides the choice (tests and previews). */
+    myself:com.bontecou.whereday.platform.myself.MyselfAccount?=null,
 ) {
     Column(Modifier.fillMaxWidth().semantics {testTagsAsResourceId=true}.testTag("archive-destination-sheet").verticalScroll(rememberScrollState()).padding(bottom=32.dp)) {
         Row(Modifier.fillMaxWidth().padding(start=24.dp,end=8.dp,top=4.dp,bottom=4.dp),verticalAlignment=Alignment.CenterVertically) {
@@ -92,7 +101,8 @@ internal class ArchiveDestinationActions(
         WdSectionHeader(stringResource(R.string.archive_destination_title))
         ExportCard {
             DestinationChoice(ArchiveDestination.files,destination,Icons.Outlined.Folder,R.string.archive_destination_files_title,R.string.archive_destination_files_detail,enabled,divider=true,actions.select)
-            DestinationChoice(ArchiveDestination.server,destination,Icons.Outlined.Dns,R.string.archive_destination_server_title,R.string.archive_destination_server_detail,enabled,divider=false,actions.select)
+            DestinationChoice(ArchiveDestination.server,destination,Icons.Outlined.Dns,R.string.archive_destination_server_title,R.string.archive_destination_server_detail,enabled,divider=myself!=null,actions.select)
+            if(myself!=null) DestinationChoice(ArchiveDestination.myself,destination,Icons.Outlined.Cloud,R.string.myself_destination_title,R.string.myself_destination_detail,enabled,divider=false,actions.select)
         }
         when(destination) {
             ArchiveDestination.files->{
@@ -120,6 +130,11 @@ internal class ArchiveDestinationActions(
                         divider=false,onClick=actions.serverSettings)
                 }
                 WdSectionFooter(stringResource(R.string.archive_server_help))
+            }
+            ArchiveDestination.myself->if(myself!=null) {
+                MyselfAccountSection(myself,actions.connectMyself,actions.stopMyself)
+                WdSectionFooter(stringResource(R.string.myself_destination_help))
+                MyselfRecordsFormatSection()
             }
         }
     }
