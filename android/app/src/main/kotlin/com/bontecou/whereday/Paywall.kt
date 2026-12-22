@@ -190,6 +190,7 @@ private val formatChips=listOf(FormatChip("GPX",0),FormatChip("GeoJSON",1),Forma
         PaywallBenefit(Icons.Outlined.Download,R.string.paywall_benefit_zip_title,R.string.paywall_benefit_zip_body)
         PaywallBenefit(Icons.Outlined.FolderOpen,R.string.paywall_benefit_automatic_title,R.string.paywall_benefit_automatic_body)
         PaywallBenefit(Icons.Outlined.Link,R.string.paywall_benefit_webhooks_title,R.string.paywall_benefit_webhooks_body)
+        PaywallBenefit(Icons.Outlined.Cloud,R.string.paywall_myself_title,R.string.paywall_myself_body)
     }
 }
 

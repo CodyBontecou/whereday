@@ -254,6 +254,8 @@ class ExportOptionsFlowTest {
         compose.runOnIdle {purchase=purchase.copy(access=AccessState.free,notice=null)}
         // The card opens the plan carousel, which leads with export formats here; only the carousel's Buy starts checkout.
         action("export-access-buy");assertTrue(bought.isEmpty());compose.onNodeWithTag("paywall-formats").assertExists()
+        // Like iOS, the export page says a plan includes myself.md.
+        compose.onNodeWithText("myself.md incluido").performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("paywall-buy").assertIsEnabled().performClick();assertEquals(listOf(StorePlan.yearly),bought)
         compose.runOnIdle {checkout=true};compose.onNodeWithTag("export-access-buy").assertIsNotEnabled();compose.onNodeWithTag("export-access-restore").assertIsNotEnabled()
         compose.onNodeWithTag("paywall-buy").assertIsNotEnabled();compose.onNodeWithTag("paywall-restore").assertIsNotEnabled()
