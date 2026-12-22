@@ -30,10 +30,14 @@ open class DemoJournalActivity:androidx.activity.ComponentActivity() {
             graph.preferences.update {it.copy(onboarded=true,accessGateCleared=true,networkGeocoding=false,inferredEnabled=false,
                 map=MapLayerSettings(online=intent.getBooleanExtra("online",true),visitSuggestions=intent.getBooleanExtra("suggestions",false)))}
             googleImport?.let {startGoogleImport(graph,it)}
+            prepare(graph)
             startActivity(android.content.Intent(this@DemoJournalActivity,MainActivity::class.java).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK or android.content.Intent.FLAG_ACTIVITY_CLEAR_TASK))
             finish()
         }
     }
+
+    /** Runs after seeding, before the journal opens. */
+    protected open suspend fun prepare(graph:AppGraph) {}
 
     /** Synthetic Google files, written to the cache so no system picker is involved. */
     private fun startGoogleImport(graph:AppGraph,kind:String) {
@@ -140,9 +144,16 @@ class DemoGoogleSemanticActivity:DemoJournalActivity() {override val googleImpor
 class DemoGoogleRawLargeActivity:DemoJournalActivity() {override val googleImport:String get()="raw-large"}
 
 /** The synthetic week, with myself.md pointed at its synthetic-data staging server (myself.md docs/cloud/staging.md). */
-class DemoMyselfStagingActivity:DemoJournalActivity() {
+/** The Whereday plan is active again (the default), and a connected phone tells staging so. */
+open class DemoMyselfStagingActivity:DemoJournalActivity() {
+    protected open val planEnded=false
     override fun onCreate(state:android.os.Bundle?) {
         com.bontecou.whereday.platform.myself.MyselfServer.saveDebugOverride(this,"https://myself-md-staging.costream.workers.dev")
+        com.bontecou.whereday.platform.myself.MyselfServer.saveStagingPlanEnded(this,planEnded)
         super.onCreate(state)
     }
+    override suspend fun prepare(graph:AppGraph) {graph.myself.syncStagingPurchase()}
 }
+
+/** As [DemoMyselfStagingActivity], with the staging test purchase ended: sends fail with "your Whereday plan isn't active". */
+class DemoMyselfPlanEndedActivity:DemoMyselfStagingActivity() {override val planEnded=true}

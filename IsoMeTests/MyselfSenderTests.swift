@@ -231,6 +231,13 @@ final class MyselfSenderTests: XCTestCase {
                        #"{"purchase":{"expires_at":null,"product_id":"com.bontecou.isome.lifetime.individual","reference":"whereday-ios-debug","store":"test"}}"#)
     }
 
+    func testStagingSubscriptionEncoding() throws {
+        let body = try MyselfClient.refreshBody(.stagingSubscription(reference: "whereday-ios-debug", expiresAt: 1_766_000_000_000))
+        XCTAssertEqual(String(decoding: body, as: UTF8.self),
+                       #"{"purchase":{"expires_at":1766000000000,"product_id":"com.bontecou.isome.individual.weekly","reference":"whereday-ios-debug","store":"test"}}"#)
+        XCTAssertFalse(MyselfClient.stagingPlanEnded)
+    }
+
     func testConsentAndAppPlanErrorsAreTheirOwnFailures() {
         let family = URL(string: "https://myself.md/cloud/family")!
         XCTAssertEqual(MyselfIngestResponse.transportError(status: 403, headers: [:], body: Data(#"{"error":"consent_required","reason":"guardian_consent_required","fix_url":"https://myself.md/cloud/family"}"#.utf8)), .consentRequired(fixURL: family))

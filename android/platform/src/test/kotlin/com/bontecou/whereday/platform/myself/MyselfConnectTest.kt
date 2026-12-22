@@ -106,18 +106,23 @@ class MyselfConnectTest {
     }
 
     @Test fun stagingSendsATestPurchase() {
-        val json=com.google.gson.GsonBuilder().serializeNulls().create().toJson(MyselfConnectRequest("d","Pixel 7","daily",MyselfPurchaseProof.StagingTest).json())
+        val json=com.google.gson.GsonBuilder().serializeNulls().create().toJson(MyselfConnectRequest("d","Pixel 7","daily",MyselfPurchaseProof.StagingTest()).json())
         assertTrue(json,json.contains(""""purchase":{"store":"test","product_id":"com.bontecou.isome.lifetime.individual","reference":"whereday-android-debug","expires_at":null}"""))
     }
 
     @Test fun purchaseRefreshWrapsTheProofAndKeepsNulls() = runBlocking {
         server.enqueue(MockResponse().setResponseCode(200).setBody("{}"))
-        client().refreshPurchase("mup_synthetic",MyselfPurchaseProof.StagingTest)
+        client().refreshPurchase("mup_synthetic",MyselfPurchaseProof.StagingTest())
         val request=server.takeRequest()
         assertEquals("PUT",request.method)
         assertTrue(request.path!!.endsWith("/v1/connection/purchase"))
         assertEquals("Bearer mup_synthetic",request.getHeader("Authorization"))
         assertEquals("""{"purchase":{"store":"test","product_id":"com.bontecou.isome.lifetime.individual","reference":"whereday-android-debug","expires_at":null}}""",request.body.readUtf8())
+    }
+
+    @Test fun anEndedStagingPlanSendsAWeeklyPurchaseThatHasAlreadyEnded() {
+        val ended=MyselfPurchaseProof.StagingTest(MyselfPurchaseProof.StagingTest.WEEKLY,MyselfPurchaseProof.StagingTest.IOS,1_766_000_000_000).json().toString()
+        assertEquals("""{"store":"test","product_id":"com.bontecou.isome.individual.weekly","reference":"whereday-ios-debug","expires_at":1766000000000}""",ended)
     }
 
     @Test fun connectFailuresAreNamed() = runBlocking {

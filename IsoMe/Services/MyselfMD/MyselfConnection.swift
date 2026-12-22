@@ -127,8 +127,27 @@ final class MyselfConnection: ObservableObject {
         }
     }
 
+    private static var stagingPurchaseSynced = false
+
+    /// Staging tests only, once per launch: tells staging the test purchase as it is now. With `-myselfmd.planEnded YES`
+    /// both of Whereday's own test purchases (iOS and Android, on the shared test account) become a weekly subscription
+    /// lapsing 20 s later; otherwise the iOS lifetime purchase comes back.
+    private func syncStagingPurchase(credential: String) async {
+        guard MyselfClient.isStaging, !Self.stagingPurchaseSynced else { return }
+        Self.stagingPurchaseSynced = true
+        let purchases: [MyselfConnectRequest.Purchase]
+        if MyselfClient.stagingPlanEnded {
+            let lapse = Int64(Date().timeIntervalSince1970 * 1000) + 20_000
+            purchases = ["whereday-ios-debug", "whereday-android-debug"].map { .stagingSubscription(reference: $0, expiresAt: lapse) }
+        } else {
+            purchases = [.stagingTest]
+        }
+        for purchase in purchases { try? await client.refreshPurchase(credential: credential, purchase: purchase) }
+    }
+
     func refreshStatus() async {
         guard let credential = credentials.read() else { phase = .disconnected; return }
+        await syncStagingPurchase(credential: credential)
         do {
             status = try await client.status(credential: credential)
         } catch let error as MyselfUploadError where error == .signedOut || error == .disconnected {
@@ -173,7 +192,11 @@ final class MyselfConnection: ObservableObject {
 
     /// The proof for `POST /v1/connections`: the current Whereday purchase's signed transaction.
     static func currentPurchase() async -> MyselfConnectRequest.Purchase? {
-        if MyselfClient.isStaging { return .stagingTest }
+        if MyselfClient.isStaging {
+            return MyselfClient.stagingPlanEnded
+                ? .stagingSubscription(reference: "whereday-ios-debug", expiresAt: Int64(Date().timeIntervalSince1970 * 1000) - 60_000)
+                : .stagingTest
+        }
         var best: VerificationResult<Transaction>?
         for await result in Transaction.currentEntitlements {
             guard case .verified(let transaction) = result,

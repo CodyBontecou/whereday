@@ -118,6 +118,9 @@ struct MyselfConnectRequest: Encodable, Sendable {
         case appStore(signedTransaction: String)
         /// Staging only (myself.md docs/cloud/staging.md); production refuses it.
         case stagingTest
+        /// Staging tests only: a weekly test subscription ending at `expiresAt` (epoch milliseconds), to end the Whereday
+        /// plan on staging. Staging refuses one that has already ended.
+        case stagingSubscription(reference: String, expiresAt: Int64)
 
         func encode(to encoder: Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
@@ -130,6 +133,11 @@ struct MyselfConnectRequest: Encodable, Sendable {
                 try container.encode("com.bontecou.isome.lifetime.individual", forKey: .productID)
                 try container.encode("whereday-ios-debug", forKey: .reference)
                 try container.encodeNil(forKey: .expiresAt)
+            case .stagingSubscription(let reference, let expiresAt):
+                try container.encode("test", forKey: .store)
+                try container.encode("com.bontecou.isome.individual.weekly", forKey: .productID)
+                try container.encode(reference, forKey: .reference)
+                try container.encode(expiresAt, forKey: .expiresAt)
             }
         }
         enum CodingKeys: String, CodingKey {
@@ -165,6 +173,16 @@ struct MyselfClient: Sendable {
     /// argument `-myselfmd.server https://…` (or `http://localhost:…`); release builds always use production.
     /// A Debug build pointed at a staging server: no Apple/Google sign-in there, and purchases are test purchases.
     static var isStaging: Bool { server != production }
+
+    /// Debug staging tests only: launch argument `-myselfmd.planEnded YES` ends the Whereday test plan on staging, so
+    /// sending fails with "your Whereday plan isn't active" (see `MyselfConnection.syncStagingPurchase`).
+    static var stagingPlanEnded: Bool {
+        #if DEBUG
+        return isStaging && UserDefaults.standard.bool(forKey: "myselfmd.planEnded")
+        #else
+        return false
+        #endif
+    }
 
     static var server: URL {
         #if DEBUG

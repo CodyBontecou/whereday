@@ -56,11 +56,22 @@ sealed interface MyselfPurchaseProof {
         override fun json()=JsonObject().apply {addProperty("store","google_play");addProperty("product_id",productId);addProperty("purchase_token",token)}
         override fun toString()="GooglePlay(productId=$productId, token=<redacted>)"
     }
-    /** Staging only (myself.md docs/cloud/staging.md); production refuses it. */
-    data object StagingTest:MyselfPurchaseProof {
+    /** Staging only (myself.md docs/cloud/staging.md); production refuses it. `expires_at` is epoch milliseconds; staging
+     *  ignores it for lifetime products and refuses a subscription that has already ended. */
+    data class StagingTest(val productId:String=LIFETIME,val reference:String=ANDROID,val expiresAt:Long?=null):MyselfPurchaseProof {
         override fun json()=JsonObject().apply {
-            addProperty("store","test");addProperty("product_id","com.bontecou.isome.lifetime.individual")
-            addProperty("reference","whereday-android-debug");add("expires_at",com.google.gson.JsonNull.INSTANCE)
+            addProperty("store","test");addProperty("product_id",productId);addProperty("reference",reference)
+            if(expiresAt!=null) addProperty("expires_at",expiresAt) else add("expires_at",com.google.gson.JsonNull.INSTANCE)
+        }
+        companion object {
+            const val LIFETIME="com.bontecou.isome.lifetime.individual"
+            const val WEEKLY="com.bontecou.isome.individual.weekly"
+            const val ANDROID="whereday-android-debug"
+            const val IOS="whereday-ios-debug"
+            /** What this build proves on staging: the lifetime test purchase, or an already-ended weekly one while a test
+             *  has ended the plan (MyselfServer.stagingPlanEnded). */
+            fun current(now:Long=System.currentTimeMillis())=
+                if(MyselfServer.stagingPlanEnded) StagingTest(WEEKLY,ANDROID,now-60_000) else StagingTest()
         }
     }
 }

@@ -1,0 +1,156 @@
+# Android: "Not sent: your Whereday plan isn't active" against the myself.md STAGING server (synthetic data only).
+# Resets any leftover connection, connects (as android-myself-staging-connect-send), then relaunches through
+# DemoMyselfPlanEndedActivity (mapQa only): it refreshes Whereday's two staging test purchases (test:whereday-android-debug
+# and test:whereday-ios-debug, nobody else's) to a weekly subscription lapsing 20 s later. After it lapses, Send to
+# myself.md fails with app_plan_inactive: RECENT RUNS shows the failure with RESTORE PURCHASE. DemoMyselfStagingActivity
+# then puts the Android lifetime test purchase back, and the test stops sending and returns to Files.
+# Prerequisites: same as android-myself-staging-connect-send (mapQa package, English emulator with guest Vulkan, Chrome
+# signed in to staging as the reviewer by hand once). The account's plan stays active through other apps, so this is
+# app_plan_inactive, not plan_inactive.
+# Side effects: replaces the QA package's history with the synthetic week; uploads it to the shared staging reviewer
+# account; leaves the iOS test purchase as an ended weekly one until iOS connects or relaunches normally on staging.
+version: 3
+requires:
+  platform: android
+steps:
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+      activity: com.bontecou.whereday.DemoMyselfStagingActivity
+  - await:
+      visible:
+        id: map-header-title
+      timeout: 30000
+  - tap:
+      id: navigation-archive
+  - await:
+      visible:
+        id: recipe-destination
+  - when:
+      text:
+        in:
+          id: recipe-destination
+        equals: myself.md
+    steps:
+      - tap:
+          id: recipe-destination
+      - when:
+          visible:
+            id: myself-stop-sending
+        steps:
+          - tap:
+              id: myself-stop-sending
+          - tap:
+              role: View
+              text:
+                equals: Stop sending
+          - await:
+              visible:
+                text:
+                  equals: Not connected
+      - tap:
+          id: archive-destination-files
+      - tap:
+          id: archive-destination-done
+  - tap:
+      id: recipe-destination
+  - tap:
+      id: archive-destination-myself
+  - tap:
+      id: myself-connect-google
+  - await:
+      visible:
+        id: myself-recent-runs
+      timeout: 60000
+  - await:
+      visible:
+        text:
+          equals: Send to myself.md
+        id: export-run
+      timeout: 120000
+  - echo: "Connected with the lifetime test purchase. Ending the plan: Whereday's
+      two staging test purchases become a weekly one lapsing 20 s later."
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+      activity: com.bontecou.whereday.DemoMyselfPlanEndedActivity
+  - await:
+      visible:
+        id: map-header-title
+      timeout: 30000
+  - tap:
+      id: navigation-archive
+  - wait: 25000
+  - tap:
+      id: export-run
+  - await:
+      visible:
+        text:
+          equals: "Not sent: your Whereday plan isn't active"
+      timeout: 120000
+  - assert:
+      visible:
+        id: myself-run-fix
+        text:
+          equals: RESTORE PURCHASE
+  - echo: Plan back on (lifetime), then stop sending
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+      activity: com.bontecou.whereday.DemoMyselfStagingActivity
+  - await:
+      visible:
+        id: map-header-title
+      timeout: 30000
+  - tap:
+      id: navigation-archive
+  - tap:
+      id: recipe-destination
+  - tap:
+      id: myself-stop-sending
+  - tap:
+      role: View
+      text:
+        equals: Stop sending
+  - await:
+      visible:
+        text:
+          equals: Not connected
+  - tap:
+      id: archive-destination-files
+  - tap:
+      id: archive-destination-done
+  - await:
+      text:
+        in:
+          id: recipe-destination
+        equals: the share sheet
+shutdown:
+  - when:
+      visible:
+        id: myself-connect-close
+    steps:
+      - tap:
+          id: myself-connect-close
+  - when:
+      text:
+        in:
+          id: recipe-destination
+        equals: myself.md
+    steps:
+      - tap:
+          id: recipe-destination
+      - when:
+          visible:
+            id: myself-stop-sending
+        steps:
+          - tap:
+              id: myself-stop-sending
+          - tap:
+              role: View
+              text:
+                equals: Stop sending
+      - tap:
+          id: archive-destination-files
+      - tap:
+          id: archive-destination-done
