@@ -1,6 +1,6 @@
 {
   "locale": "es",
-  "defaultSourceSha256": "7a1ee76d61c72ff39db35d5fbc4eb6a979f26b4dc69d39ea1501221a8abe0822",
+  "defaultSourceSha256": "9f03c69b26b563361f42c13153c0d6b6c7e17b17376e2897e891e700d8d036fb",
   "catalog": {
     "common_continue": "Continue",
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
@@ -37,7 +37,6 @@
     "active_recording_map_summary": "Ruta de la grabación actual: se muestran %1$d de %2$d puntos.",
     "archive_recipe_all": "Visitas y puntos",
     "archive_recipe_hint": "Toca cualquier palabra subrayada para cambiarla",
-    "archive_recipe_sentence": "Exportar mis %1$s como %2$s, %3$s.",
     "archive_recipe_single": "todo en un archivo",
     "archive_recipe_split": "un archivo por día",
     "atlas_add_stay": "Añadir estancia",
@@ -487,7 +486,6 @@
     "export_time_of_day": "Hora del día",
     "export_time_value": "%1$s: %2$s",
     "export_time_zone": "Zona horaria: %1$s",
-    "export_title": "Tu historial, en tu formato",
     "export_until_time": "Hasta la hora",
     "export_visit_address": "Dirección",
     "export_visit_coordinates": "Coordenadas de la visita",
@@ -2269,6 +2267,42 @@
     "photo_suggestions_photos": {
       "one": "%d foto",
       "other": "%d fotos"
+    },
+    "archive_new_recipe": "Receta nueva",
+    "archive_recipe_sentence_full": "Exportar mis %1$s de %2$s como %3$s, %4$s, a %5$s.",
+    "archive_destination_folder": "Archivos › %1$s",
+    "archive_destination_share": "la hoja para compartir",
+    "archive_all_options": "Todas las opciones",
+    "archive_done": "Listo",
+    "archive_preview": "Vista previa",
+    "archive_unlock_export": "Desbloquear exportación",
+    "archive_export_daily_files": "Exportar un archivo por día",
+    "archive_save_recipe_title": "Guardar receta",
+    "archive_save_recipe_body": "Las recetas guardadas aparecen sobre la frase. Toca una para cargar sus opciones.",
+    "archive_save_recipe_name": "Nombre",
+    "archive_save_recipe_confirm": "Guardar",
+    "archive_save_recipe_chip": "+ Guardar",
+    "archive_delete_recipe_title": "¿Eliminar «%1$s»?",
+    "archive_delete_recipe_confirm": "Eliminar receta",
+    "archive_recipe_loaded": "Cargada",
+    "archive_outcome_outings": "Salidas grabadas",
+    "archive_range_all_time": "todo el historial",
+    "archive_range_since": "%1$s en adelante",
+    "archive_range_through": "el inicio hasta %1$s",
+    "archive_range_today": "hoy",
+    "archive_range_yesterday": "ayer",
+    "archive_range_between": "%1$s – %2$s",
+    "archive_export_files": {
+      "one": "Exportar %1$s archivo",
+      "other": "Exportar %1$s archivos"
+    },
+    "archive_outcome_visits": {
+      "one": "%1$s visita",
+      "other": "%1$s visitas"
+    },
+    "archive_outcome_points": {
+      "one": "%1$s punto de ruta",
+      "other": "%1$s puntos de ruta"
     }
   }
 }

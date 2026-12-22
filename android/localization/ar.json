@@ -1,6 +1,6 @@
 {
   "locale": "ar",
-  "defaultSourceSha256": "7a1ee76d61c72ff39db35d5fbc4eb6a979f26b4dc69d39ea1501221a8abe0822",
+  "defaultSourceSha256": "9f03c69b26b563361f42c13153c0d6b6c7e17b17376e2897e891e700d8d036fb",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -32,7 +32,6 @@
     "active_recording_map_summary": "مسار التسجيل الحالي: معروض %1$d من %2$d نقطة.",
     "archive_recipe_all": "الزيارات والنقاط",
     "archive_recipe_hint": "انقر على أي كلمة مسطّرة لتغييرها",
-    "archive_recipe_sentence": "صدّر %1$s بصيغة %2$s، %3$s.",
     "archive_recipe_single": "الكل في ملف واحد",
     "archive_recipe_split": "ملف لكل يوم",
     "atlas_add_stay": "أضف إقامة",
@@ -527,7 +526,6 @@
     "export_time_of_day": "وقت اليوم",
     "export_time_value": "%1$s: %2$s",
     "export_time_zone": "المنطقة الزمنية: %1$s",
-    "export_title": "سجلك، بالتنسيق الذي تريده",
     "export_until_time": "حتى الوقت",
     "export_visit_address": "العنوان",
     "export_visit_coordinates": "إحداثيات الزيارة",
@@ -2517,6 +2515,54 @@
       "few": "%d صور",
       "many": "%d صورة",
       "other": "%d صورة"
+    },
+    "archive_new_recipe": "وصفة جديدة",
+    "archive_recipe_sentence_full": "صدّر %1$s الخاصة بي من %2$s بصيغة %3$s، %4$s، إلى %5$s.",
+    "archive_destination_folder": "الملفات › %1$s",
+    "archive_destination_share": "ورقة المشاركة",
+    "archive_all_options": "كل الخيارات",
+    "archive_done": "تم",
+    "archive_preview": "معاينة",
+    "archive_unlock_export": "فتح التصدير",
+    "archive_export_daily_files": "تصدير ملف لكل يوم",
+    "archive_save_recipe_title": "حفظ الوصفة",
+    "archive_save_recipe_body": "تظهر الوصفات المحفوظة فوق الجملة. اضغط على وصفة لتحميل اختياراتها.",
+    "archive_save_recipe_name": "الاسم",
+    "archive_save_recipe_confirm": "حفظ",
+    "archive_save_recipe_chip": "+ احفظ هذه",
+    "archive_delete_recipe_title": "حذف «%1$s»؟",
+    "archive_delete_recipe_confirm": "حذف الوصفة",
+    "archive_recipe_loaded": "محمّلة",
+    "archive_outcome_outings": "النزهات المسجلة",
+    "archive_range_all_time": "كل الأوقات",
+    "archive_range_since": "%1$s فصاعدًا",
+    "archive_range_through": "البداية حتى %1$s",
+    "archive_range_today": "اليوم",
+    "archive_range_yesterday": "أمس",
+    "archive_range_between": "%1$s – %2$s",
+    "archive_export_files": {
+      "zero": "تصدير %1$s ملف",
+      "one": "تصدير ملف واحد (%1$s)",
+      "two": "تصدير ملفين (%1$s)",
+      "few": "تصدير %1$s ملفات",
+      "many": "تصدير %1$s ملفًا",
+      "other": "تصدير %1$s ملف"
+    },
+    "archive_outcome_visits": {
+      "zero": "%1$s زيارة",
+      "one": "زيارة واحدة (%1$s)",
+      "two": "زيارتان (%1$s)",
+      "few": "%1$s زيارات",
+      "many": "%1$s زيارة",
+      "other": "%1$s زيارة"
+    },
+    "archive_outcome_points": {
+      "zero": "%1$s نقطة مسار",
+      "one": "نقطة مسار واحدة (%1$s)",
+      "two": "نقطتا مسار (%1$s)",
+      "few": "%1$s نقاط مسار",
+      "many": "%1$s نقطة مسار",
+      "other": "%1$s نقطة مسار"
     }
   }
 }

@@ -1,6 +1,6 @@
 {
   "locale": "hi",
-  "defaultSourceSha256": "7a1ee76d61c72ff39db35d5fbc4eb6a979f26b4dc69d39ea1501221a8abe0822",
+  "defaultSourceSha256": "9f03c69b26b563361f42c13153c0d6b6c7e17b17376e2897e891e700d8d036fb",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -32,7 +32,6 @@
     "active_recording_map_summary": "वर्तमान रिकॉर्डिंग पथ: %2$d में से %1$d पॉइंट दिखाए गए।",
     "archive_recipe_all": "विज़िट और पॉइंट",
     "archive_recipe_hint": "बदलने के लिए किसी भी रेखांकित शब्द पर टैप करें",
-    "archive_recipe_sentence": "मेरे %1$s को %2$s के रूप में निर्यात करें, %3$s।",
     "archive_recipe_single": "सब एक फ़ाइल में",
     "archive_recipe_split": "हर दिन की एक फ़ाइल",
     "atlas_add_stay": "ठहराव जोड़ें",
@@ -483,7 +482,6 @@
     "export_time_of_day": "दिन का समय",
     "export_time_value": "%1$s: %2$s",
     "export_time_zone": "समय क्षेत्र: %1$s",
-    "export_title": "आपका इतिहास, आपके फ़ॉर्मेट में",
     "export_until_time": "समय तक",
     "export_visit_address": "पता",
     "export_visit_coordinates": "विज़िट निर्देशांक",
@@ -2269,6 +2267,42 @@
     "photo_suggestions_photos": {
       "one": "%d तस्वीर",
       "other": "%d तस्वीरें"
+    },
+    "archive_new_recipe": "नई रेसिपी",
+    "archive_recipe_sentence_full": "मेरी %2$s की %1$s को %3$s के रूप में, %4$s, %5$s में एक्सपोर्ट करें।",
+    "archive_destination_folder": "Files › %1$s",
+    "archive_destination_share": "शेयर शीट",
+    "archive_all_options": "सभी विकल्प",
+    "archive_done": "हो गया",
+    "archive_preview": "पूर्वावलोकन",
+    "archive_unlock_export": "एक्सपोर्ट अनलॉक करें",
+    "archive_export_daily_files": "हर दिन की एक फ़ाइल एक्सपोर्ट करें",
+    "archive_save_recipe_title": "रेसिपी सहेजें",
+    "archive_save_recipe_body": "सहेजी गई रेसिपी वाक्य के ऊपर दिखती हैं। उसके विकल्प लोड करने के लिए किसी पर टैप करें।",
+    "archive_save_recipe_name": "नाम",
+    "archive_save_recipe_confirm": "सहेजें",
+    "archive_save_recipe_chip": "+ इसे सहेजें",
+    "archive_delete_recipe_title": "“%1$s” हटाएं?",
+    "archive_delete_recipe_confirm": "रेसिपी हटाएं",
+    "archive_recipe_loaded": "लोड हुई",
+    "archive_outcome_outings": "रिकॉर्ड की गई सैर",
+    "archive_range_all_time": "पूरे समय",
+    "archive_range_since": "%1$s से आगे",
+    "archive_range_through": "शुरुआत से %1$s तक",
+    "archive_range_today": "आज",
+    "archive_range_yesterday": "कल",
+    "archive_range_between": "%1$s – %2$s",
+    "archive_export_files": {
+      "one": "%1$s फ़ाइल एक्सपोर्ट करें",
+      "other": "%1$s फ़ाइलें एक्सपोर्ट करें"
+    },
+    "archive_outcome_visits": {
+      "one": "%1$s विज़िट",
+      "other": "%1$s विज़िट"
+    },
+    "archive_outcome_points": {
+      "one": "%1$s रूट पॉइंट",
+      "other": "%1$s रूट पॉइंट"
     }
   }
 }

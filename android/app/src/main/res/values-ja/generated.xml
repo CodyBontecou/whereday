@@ -12,12 +12,44 @@
     <string name="active_recording_map_retry">現在の記録の経路を再試行</string>
     <string name="active_recording_map_start">現在の記録の開始 · %1$s · %2$s</string>
     <string name="active_recording_map_summary">現在の記録の経路: %2$d 件中 %1$d 件のポイントを表示。</string>
+    <string name="archive_all_options">すべてのオプション</string>
+    <string name="archive_delete_recipe_confirm">レシピを削除</string>
+    <string name="archive_delete_recipe_title">「%1$s」を削除しますか？</string>
+    <string name="archive_destination_folder">ファイル › %1$s</string>
+    <string name="archive_destination_share">共有シート</string>
+    <string name="archive_done">完了</string>
+    <string name="archive_export_daily_files">1日1ファイルでエクスポート</string>
+    <plurals name="archive_export_files">
+        <item quantity="other">%1$s個のファイルをエクスポート</item>
+    </plurals>
+    <string name="archive_new_recipe">新しいレシピ</string>
+    <string name="archive_outcome_outings">記録したお出かけ</string>
+    <plurals name="archive_outcome_points">
+        <item quantity="other">%1$s個のルートポイント</item>
+    </plurals>
+    <plurals name="archive_outcome_visits">
+        <item quantity="other">%1$s件の訪問</item>
+    </plurals>
+    <string name="archive_preview">プレビュー</string>
+    <string name="archive_range_all_time">全期間</string>
+    <string name="archive_range_between">%1$s～%2$s</string>
+    <string name="archive_range_since">%1$s以降</string>
+    <string name="archive_range_through">最初から%1$sまで</string>
+    <string name="archive_range_today">今日</string>
+    <string name="archive_range_yesterday">昨日</string>
     <string name="archive_recipe_all">訪問とポイント</string>
     <string name="archive_recipe_hint">下線の付いた語をタップすると変更できます</string>
-    <string name="archive_recipe_sentence">%1$sを%2$s形式で、%3$sでエクスポートします。</string>
+    <string name="archive_recipe_loaded">読み込み済み</string>
+    <string name="archive_recipe_sentence_full">%2$sの%1$sを%3$sで、%4$s、%5$sへエクスポート。</string>
     <string name="archive_recipe_single">すべて1ファイル</string>
     <string name="archive_recipe_split">1日1ファイル</string>
     <string name="archive_recipe_split_outing">1外出1ファイル</string>
+    <string name="archive_save_recipe_body">保存したレシピは文の上に表示されます。タップすると設定を読み込みます。</string>
+    <string name="archive_save_recipe_chip">+ 保存</string>
+    <string name="archive_save_recipe_confirm">保存</string>
+    <string name="archive_save_recipe_name">名前</string>
+    <string name="archive_save_recipe_title">レシピを保存</string>
+    <string name="archive_unlock_export">エクスポートを解除</string>
     <string name="atlas_add_stay">滞在を追加</string>
     <string name="atlas_all_countries">すべての国</string>
     <string name="atlas_all_years">すべての年</string>
@@ -460,7 +492,6 @@
     <string name="export_time_of_day">時刻</string>
     <string name="export_time_value">%1$s: %2$s</string>
     <string name="export_time_zone">タイムゾーン: %1$s</string>
-    <string name="export_title">あなたの履歴を、好きな形式で</string>
     <string name="export_until_time">終了時刻</string>
     <string name="export_visit_address">住所</string>
     <string name="export_visit_coordinates">訪問の座標</string>

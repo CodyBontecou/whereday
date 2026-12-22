@@ -1,7 +1,7 @@
 {
   "locale": "pt-rBR",
   "catalogLocale": "pt-BR",
-  "defaultSourceSha256": "7a1ee76d61c72ff39db35d5fbc4eb6a979f26b4dc69d39ea1501221a8abe0822",
+  "defaultSourceSha256": "9f03c69b26b563361f42c13153c0d6b6c7e17b17376e2897e891e700d8d036fb",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -33,7 +33,6 @@
     "active_recording_map_summary": "Trajeto da gravação atual: %1$d de %2$d pontos exibidos.",
     "archive_recipe_all": "Visitas e pontos",
     "archive_recipe_hint": "Toque em qualquer palavra sublinhada para alterá-la",
-    "archive_recipe_sentence": "Exportar %1$s como %2$s, %3$s.",
     "archive_recipe_single": "tudo em um arquivo",
     "archive_recipe_split": "um arquivo por dia",
     "atlas_add_stay": "Adicionar estadia",
@@ -495,7 +494,6 @@
     "export_time_of_day": "Hora do dia",
     "export_time_value": "%1$s: %2$s",
     "export_time_zone": "Fuso horário: %1$s",
-    "export_title": "Seu histórico, no seu formato",
     "export_until_time": "Horário final",
     "export_visit_address": "Endereço",
     "export_visit_coordinates": "Coordenadas da visita",
@@ -2332,6 +2330,45 @@
       "one": "%d foto",
       "many": "%d de fotos",
       "other": "%d fotos"
+    },
+    "archive_new_recipe": "Nova receita",
+    "archive_recipe_sentence_full": "Exportar minhas %1$s de %2$s como %3$s, %4$s, para %5$s.",
+    "archive_destination_folder": "Arquivos › %1$s",
+    "archive_destination_share": "a planilha de compartilhamento",
+    "archive_all_options": "Todas as opções",
+    "archive_done": "OK",
+    "archive_preview": "Prévia",
+    "archive_unlock_export": "Desbloquear exportação",
+    "archive_export_daily_files": "Exportar um arquivo por dia",
+    "archive_save_recipe_title": "Salvar receita",
+    "archive_save_recipe_body": "As receitas salvas aparecem acima da frase. Toque em uma para carregar suas escolhas.",
+    "archive_save_recipe_name": "Nome",
+    "archive_save_recipe_confirm": "Salvar",
+    "archive_save_recipe_chip": "+ Salvar",
+    "archive_delete_recipe_title": "Excluir “%1$s”?",
+    "archive_delete_recipe_confirm": "Excluir receita",
+    "archive_recipe_loaded": "Carregada",
+    "archive_outcome_outings": "Saídas gravadas",
+    "archive_range_all_time": "todo o histórico",
+    "archive_range_since": "%1$s em diante",
+    "archive_range_through": "o início até %1$s",
+    "archive_range_today": "hoje",
+    "archive_range_yesterday": "ontem",
+    "archive_range_between": "%1$s – %2$s",
+    "archive_export_files": {
+      "one": "Exportar %1$s arquivo",
+      "many": "Exportar %1$s arquivos",
+      "other": "Exportar %1$s arquivos"
+    },
+    "archive_outcome_visits": {
+      "one": "%1$s visita",
+      "many": "%1$s visitas",
+      "other": "%1$s visitas"
+    },
+    "archive_outcome_points": {
+      "one": "%1$s ponto de rota",
+      "many": "%1$s pontos de rota",
+      "other": "%1$s pontos de rota"
     }
   }
 }

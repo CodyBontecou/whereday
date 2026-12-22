@@ -167,7 +167,6 @@
     </plurals>
 
     <!-- Archive -->
-    <string name="archive_recipe_sentence">Export my %1$s as %2$s, %3$s.</string>
     <string name="archive_recipe_all">Visits &amp; points</string>
     <string name="archive_recipe_split">one file per day</string>
     <string name="archive_recipe_split_outing">one file per outing</string>
@@ -211,5 +210,41 @@
     <plurals name="widget_days_recorded">
         <item quantity="one">%1$s day recorded in %2$s</item>
         <item quantity="other">%1$s days recorded in %2$s</item>
+    </plurals>
+    <string name="archive_new_recipe">New recipe</string>
+    <string name="archive_recipe_sentence_full">Export my %1$s from %2$s as %3$s, %4$s, into %5$s.</string>
+    <string name="archive_destination_folder">Files › %1$s</string>
+    <string name="archive_destination_share">the share sheet</string>
+    <string name="archive_all_options">All options</string>
+    <string name="archive_done">Done</string>
+    <string name="archive_preview">Preview</string>
+    <string name="archive_unlock_export">Unlock export</string>
+    <string name="archive_export_daily_files">Export a file per day</string>
+    <string name="archive_save_recipe_title">Save recipe</string>
+    <string name="archive_save_recipe_body">Saved recipes appear above the sentence. Tap one to load its choices.</string>
+    <string name="archive_save_recipe_name">Name</string>
+    <string name="archive_save_recipe_confirm">Save</string>
+    <string name="archive_save_recipe_chip">+ Save this</string>
+    <string name="archive_delete_recipe_title">Delete “%1$s”?</string>
+    <string name="archive_delete_recipe_confirm">Delete recipe</string>
+    <string name="archive_recipe_loaded">Loaded</string>
+    <string name="archive_outcome_outings">Recorded outings</string>
+    <string name="archive_range_all_time">all time</string>
+    <string name="archive_range_since">%1$s onward</string>
+    <string name="archive_range_through">the start to %1$s</string>
+    <string name="archive_range_today">today</string>
+    <string name="archive_range_yesterday">yesterday</string>
+    <string name="archive_range_between">%1$s – %2$s</string>
+    <plurals name="archive_export_files">
+        <item quantity="one">Export %1$s file</item>
+        <item quantity="other">Export %1$s files</item>
+    </plurals>
+    <plurals name="archive_outcome_visits">
+        <item quantity="one">%1$s visit</item>
+        <item quantity="other">%1$s visits</item>
+    </plurals>
+    <plurals name="archive_outcome_points">
+        <item quantity="one">%1$s route point</item>
+        <item quantity="other">%1$s route points</item>
     </plurals>
 </resources>

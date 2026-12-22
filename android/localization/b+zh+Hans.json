@@ -1,7 +1,7 @@
 {
   "locale": "b+zh+Hans",
   "catalogLocale": "zh-Hans",
-  "defaultSourceSha256": "7a1ee76d61c72ff39db35d5fbc4eb6a979f26b4dc69d39ea1501221a8abe0822",
+  "defaultSourceSha256": "9f03c69b26b563361f42c13153c0d6b6c7e17b17376e2897e891e700d8d036fb",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -33,7 +33,6 @@
     "active_recording_map_summary": "当前记录路线：显示 %2$d 个位置点中的 %1$d 个。",
     "archive_recipe_all": "到访和位置点",
     "archive_recipe_hint": "轻点任意带下划线的词即可更改",
-    "archive_recipe_sentence": "将我的%1$s导出为 %2$s，%3$s。",
     "archive_recipe_single": "全部放在一个文件中",
     "archive_recipe_split": "每天一个文件",
     "atlas_add_stay": "添加停留",
@@ -473,7 +472,6 @@
     "export_time_of_day": "一天中的时间",
     "export_time_value": "%1$s：%2$s",
     "export_time_zone": "时区：%1$s",
-    "export_title": "你的历史，你的格式",
     "export_until_time": "结束时间",
     "export_visit_address": "地址",
     "export_visit_coordinates": "到访坐标",
@@ -2208,6 +2206,39 @@
     "photo_suggestions_detail": "%1$s – %2$s · %3$s",
     "photo_suggestions_photos": {
       "other": "%d 张照片"
+    },
+    "archive_new_recipe": "新配方",
+    "archive_recipe_sentence_full": "将%2$s的%1$s导出为%3$s，%4$s，存到%5$s。",
+    "archive_destination_folder": "文件 › %1$s",
+    "archive_destination_share": "共享面板",
+    "archive_all_options": "所有选项",
+    "archive_done": "完成",
+    "archive_preview": "预览",
+    "archive_unlock_export": "解锁导出",
+    "archive_export_daily_files": "每天导出一个文件",
+    "archive_save_recipe_title": "保存配方",
+    "archive_save_recipe_body": "已保存的配方显示在句子上方。轻点即可载入其选项。",
+    "archive_save_recipe_name": "名称",
+    "archive_save_recipe_confirm": "保存",
+    "archive_save_recipe_chip": "+ 保存",
+    "archive_delete_recipe_title": "删除“%1$s”？",
+    "archive_delete_recipe_confirm": "删除配方",
+    "archive_recipe_loaded": "已载入",
+    "archive_outcome_outings": "已记录的外出",
+    "archive_range_all_time": "全部时间",
+    "archive_range_since": "%1$s起",
+    "archive_range_through": "开始至%1$s",
+    "archive_range_today": "今天",
+    "archive_range_yesterday": "昨天",
+    "archive_range_between": "%1$s – %2$s",
+    "archive_export_files": {
+      "other": "导出 %1$s 个文件"
+    },
+    "archive_outcome_visits": {
+      "other": "%1$s 次访问"
+    },
+    "archive_outcome_points": {
+      "other": "%1$s 个路线点"
     }
   }
 }

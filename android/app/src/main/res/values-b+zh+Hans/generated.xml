@@ -12,12 +12,44 @@
     <string name="active_recording_map_retry">重试加载当前记录路线</string>
     <string name="active_recording_map_start">当前记录开始 · %1$s · %2$s</string>
     <string name="active_recording_map_summary">当前记录路线：显示 %2$d 个位置点中的 %1$d 个。</string>
+    <string name="archive_all_options">所有选项</string>
+    <string name="archive_delete_recipe_confirm">删除配方</string>
+    <string name="archive_delete_recipe_title">删除“%1$s”？</string>
+    <string name="archive_destination_folder">文件 › %1$s</string>
+    <string name="archive_destination_share">共享面板</string>
+    <string name="archive_done">完成</string>
+    <string name="archive_export_daily_files">每天导出一个文件</string>
+    <plurals name="archive_export_files">
+        <item quantity="other">导出 %1$s 个文件</item>
+    </plurals>
+    <string name="archive_new_recipe">新配方</string>
+    <string name="archive_outcome_outings">已记录的外出</string>
+    <plurals name="archive_outcome_points">
+        <item quantity="other">%1$s 个路线点</item>
+    </plurals>
+    <plurals name="archive_outcome_visits">
+        <item quantity="other">%1$s 次访问</item>
+    </plurals>
+    <string name="archive_preview">预览</string>
+    <string name="archive_range_all_time">全部时间</string>
+    <string name="archive_range_between">%1$s – %2$s</string>
+    <string name="archive_range_since">%1$s起</string>
+    <string name="archive_range_through">开始至%1$s</string>
+    <string name="archive_range_today">今天</string>
+    <string name="archive_range_yesterday">昨天</string>
     <string name="archive_recipe_all">到访和位置点</string>
     <string name="archive_recipe_hint">轻点任意带下划线的词即可更改</string>
-    <string name="archive_recipe_sentence">将我的%1$s导出为 %2$s，%3$s。</string>
+    <string name="archive_recipe_loaded">已载入</string>
+    <string name="archive_recipe_sentence_full">将%2$s的%1$s导出为%3$s，%4$s，存到%5$s。</string>
     <string name="archive_recipe_single">全部放在一个文件中</string>
     <string name="archive_recipe_split">每天一个文件</string>
     <string name="archive_recipe_split_outing">每次出行一个文件</string>
+    <string name="archive_save_recipe_body">已保存的配方显示在句子上方。轻点即可载入其选项。</string>
+    <string name="archive_save_recipe_chip">+ 保存</string>
+    <string name="archive_save_recipe_confirm">保存</string>
+    <string name="archive_save_recipe_name">名称</string>
+    <string name="archive_save_recipe_title">保存配方</string>
+    <string name="archive_unlock_export">解锁导出</string>
     <string name="atlas_add_stay">添加停留</string>
     <string name="atlas_all_countries">所有国家</string>
     <string name="atlas_all_years">所有年份</string>
@@ -460,7 +492,6 @@
     <string name="export_time_of_day">一天中的时间</string>
     <string name="export_time_value">%1$s：%2$s</string>
     <string name="export_time_zone">时区：%1$s</string>
-    <string name="export_title">你的历史，你的格式</string>
     <string name="export_until_time">结束时间</string>
     <string name="export_visit_address">地址</string>
     <string name="export_visit_coordinates">到访坐标</string>
