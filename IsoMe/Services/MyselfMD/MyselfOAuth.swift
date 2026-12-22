@@ -72,7 +72,7 @@ enum MyselfOAuth {
             URLQueryItem(name: "code_challenge", value: pkce.challenge),
             URLQueryItem(name: "code_challenge_method", value: "S256"),
         ]
-        if let provider { items.append(URLQueryItem(name: "kc_idp_hint", value: provider.rawValue)) }
+        if let provider, !MyselfClient.isStaging { items.append(URLQueryItem(name: "kc_idp_hint", value: provider.rawValue)) }
         components.queryItems = items
         return components.url!
     }
