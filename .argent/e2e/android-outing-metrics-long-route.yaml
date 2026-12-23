@@ -16,10 +16,10 @@ steps:
   - tap: { id: map-day-peek }
   - await: { visible: { id: map-open-timeline }, timeout: 15000 }
   - tap: { id: map-open-timeline }
-  - await: { visible: { id: today-move-demo-outing-long }, timeout: 20000 }
+  - scroll-to: { target: { id: today-move-demo-outing-long } }
   - tap: { id: today-move-demo-outing-long }
-  - await: { visible: { id: outing-route-metrics }, timeout: 15000 }
+  - scroll-to: { target: { id: outing-route-metrics } }
   - echo: 2,999 one-second intervals at 1.1 m/s are all moving - 49m, averaging 4 km/h.
   - await: { visible: { text: { matches: ".*49m.*" } }, timeout: 10000 }
   - await: { visible: { text: { matches: ".*4 km/h.*" } }, timeout: 10000 }
-  - await: { visible: { id: outing-speed-chart }, timeout: 10000 }
+  - scroll-to: { target: { id: outing-speed-chart } }

@@ -19,13 +19,13 @@ steps:
   - tap: { id: map-day-peek }
   - await: { visible: { id: map-open-timeline }, timeout: 15000 }
   - tap: { id: map-open-timeline }
-  - await: { visible: { id: today-move-demo-outing-moving }, timeout: 20000 }
+  - scroll-to: { target: { id: today-move-demo-outing-moving } }
   - tap: { id: today-move-demo-outing-moving }
-  - await: { visible: { id: outing-route-metrics }, timeout: 20000 }
+  - scroll-to: { target: { id: outing-route-metrics } }
   - await: { visible: { text: { matches: ".*20m.*" } }, timeout: 10000 }
   - await: { visible: { text: { matches: ".*8 km/h.*" } }, timeout: 10000 }
   - await: { visible: { text: { matches: ".*\\+\\d+ m.*" } }, timeout: 10000 }
-  - await: { visible: { id: outing-speed-chart }, timeout: 10000 }
+  - scroll-to: { target: { id: outing-speed-chart } }
   - await: { visible: { text: { matches: "top 8 km/h" } }, timeout: 10000 }
   - echo: Same outing, imperial units at a 1.5x font scale.
   - tool: restart-app
@@ -36,15 +36,16 @@ steps:
   - tap: { id: map-day-peek }
   - await: { visible: { id: map-open-timeline }, timeout: 15000 }
   - tap: { id: map-open-timeline }
-  - await: { visible: { id: today-move-demo-outing-moving }, timeout: 20000 }
+  - scroll-to: { target: { id: today-move-demo-outing-moving } }
   - tap: { id: today-move-demo-outing-moving }
-  - await: { visible: { id: outing-route-metrics }, timeout: 20000 }
+  - scroll-to: { target: { id: outing-route-metrics } }
   - await: { visible: { text: DISTANCE }, timeout: 10000 }
   - await: { visible: { text: MOVING }, timeout: 10000 }
   - await: { visible: { text: AVG }, timeout: 10000 }
   - await: { visible: { text: CLIMB }, timeout: 10000 }
   - await: { visible: { text: { matches: ".*5 mph.*" } }, timeout: 10000 }
   - await: { visible: { text: { matches: ".*\\+\\d+ ft.*" } }, timeout: 10000 }
+  - scroll-to: { target: { id: outing-speed-chart } }
   - await: { visible: { text: { matches: "top 5 mph" } }, timeout: 10000 }
   - echo: Stationary outing, metric units, normal text.
   - tool: restart-app
@@ -55,8 +56,8 @@ steps:
   - tap: { id: map-day-peek }
   - await: { visible: { id: map-open-timeline }, timeout: 15000 }
   - tap: { id: map-open-timeline }
-  - await: { visible: { id: today-move-demo-outing-stationary }, timeout: 20000 }
+  - scroll-to: { target: { id: today-move-demo-outing-stationary } }
   - tap: { id: today-move-demo-outing-stationary }
-  - await: { visible: { id: outing-route-metrics }, timeout: 20000 }
+  - scroll-to: { target: { id: outing-route-metrics } }
   - await: { visible: { text: "—" }, timeout: 10000 }
-  - await: { gone: { id: outing-speed-chart }, timeout: 10000 }
+  - await: { hidden: { id: outing-speed-chart }, timeout: 10000 }
