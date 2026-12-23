@@ -4,7 +4,7 @@ import java.security.interfaces.RSAPublicKey
 import java.security.spec.X509EncodedKeySpec
 import java.util.Base64
 
-plugins { alias(libs.plugins.android.application); alias(libs.plugins.kotlin.android); alias(libs.plugins.kotlin.compose) }
+plugins { alias(libs.plugins.android.application); alias(libs.plugins.kotlin.compose) }
 apply(from = rootProject.file("gradle/runtime-notices.gradle.kts"))
 android {
     namespace = "com.bontecou.whereday"
@@ -24,7 +24,7 @@ android {
             require(it.matches(Regex("[0-9]+\\.[0-9]+\\.[0-9]+(?:-[A-Za-z0-9.]+)?"))) { "Use a numeric major.minor.patch version with an optional suffix" }
         }
     }
-    buildFeatures { compose = true; buildConfig = true }
+    buildFeatures { compose = true; buildConfig = true; resValues = true }
     // Lists the translated values-* folders as the app's languages, so Android 13+ offers them in per-app language settings.
     androidResources { generateLocaleConfig = true }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
@@ -61,12 +61,12 @@ android {
     }
     // Connected application tests uninstall their target on cleanup. Never target the owner package.
     testBuildType = "mapQa"
-    sourceSets.getByName("debug").assets.srcDir(layout.buildDirectory.dir("generated/runtime-notices/debug"))
-    sourceSets.getByName("release").assets.srcDir(layout.buildDirectory.dir("generated/runtime-notices/release"))
+    sourceSets.getByName("debug").assets.srcDir(layout.buildDirectory.dir("generated/runtime-notices/debug").get().asFile)
+    sourceSets.getByName("release").assets.srcDir(layout.buildDirectory.dir("generated/runtime-notices/release").get().asFile)
     // QA shows the production debug graph; its instrumentation-only manifest is not a product dependency.
-    sourceSets.getByName("mapQa").assets.srcDir(layout.buildDirectory.dir("generated/runtime-notices/debug"))
+    sourceSets.getByName("mapQa").assets.srcDir(layout.buildDirectory.dir("generated/runtime-notices/debug").get().asFile)
     sourceSets.getByName("scrawl") {
-        assets.srcDir(layout.buildDirectory.dir("generated/runtime-notices/debug"))
+        assets.srcDir(layout.buildDirectory.dir("generated/runtime-notices/debug").get().asFile)
         java.srcDir("src/debug/kotlin")
         manifest.srcFile("src/scrawl/AndroidManifest.xml")
     }
