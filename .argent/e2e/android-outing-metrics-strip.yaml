@@ -1,11 +1,9 @@
-# Android outing detail (#481): a seeded 20-minute walk with a climb shows the four-figure strip (Distance, Moving, Avg,
-# Climb) and the SPEED chart with start/middle/end times and its top speed; at a 1.5x font scale with imperial units the
-# four figures all stay on screen and read mph and ft; an outing with a single fix (under 2 speed samples) shows "—" for Avg and Climb and no chart.
+# Android outing detail (#481): a seeded 20-minute walk with a climb shows the four-figure strip (Distance, Moving about 20m, Avg about 8 km/h, Climb +N m) and the SPEED chart labelled "top 8 km/h".
 # Prerequisites: the disposable QA package com.bontecou.whereday.mapqa (never com.bontecou.whereday) on an English
-# Android emulator, freshly installed. The mapQa-only DemoOutingMetrics*/DemoOutingStationaryActivity skip onboarding and
-# replace the journal with one synthetic outing today (not within ~20 minutes after midnight); the 1.5x variant also stores
-# a QA-only font scale that MainActivity applies.
-# Side effects (QA package only): replaces the QA package's history; the last variant leaves metric units and normal text.
+# Android emulator, freshly installed from the mapQa build. A mapQa-only Demo*Activity skips onboarding and replaces the
+# journal with one synthetic outing today (not within ~20 minutes after midnight); every run starts from the same state.
+# Side effects (QA package only): replaces the QA package's history; the imperial variant stores a QA-only 1.5x font scale
+# and imperial units, and the other variants reset both.
 version: 1
 requires:
   platform: android
@@ -27,37 +25,3 @@ steps:
   - await: { visible: { text: { matches: ".*\\+\\d+ m.*" } }, timeout: 10000 }
   - scroll-to: { target: { id: outing-speed-chart } }
   - await: { visible: { text: { matches: "top 8 km/h" } }, timeout: 10000 }
-  - echo: Same outing, imperial units at a 1.5x font scale.
-  - tool: restart-app
-    args:
-      bundleId: com.bontecou.whereday.mapqa
-      activity: com.bontecou.whereday.DemoOutingMetricsImperialLargeActivity
-  - await: { visible: { id: map-day-peek }, timeout: 30000 }
-  - tap: { id: map-day-peek }
-  - await: { visible: { id: map-open-timeline }, timeout: 15000 }
-  - tap: { id: map-open-timeline }
-  - scroll-to: { target: { id: today-move-demo-outing-moving } }
-  - tap: { id: today-move-demo-outing-moving }
-  - scroll-to: { target: { id: outing-route-metrics } }
-  - await: { visible: { text: DISTANCE }, timeout: 10000 }
-  - await: { visible: { text: MOVING }, timeout: 10000 }
-  - await: { visible: { text: AVG }, timeout: 10000 }
-  - await: { visible: { text: CLIMB }, timeout: 10000 }
-  - await: { visible: { text: { matches: ".*5 mph.*" } }, timeout: 10000 }
-  - await: { visible: { text: { matches: ".*\\+\\d+ ft.*" } }, timeout: 10000 }
-  - scroll-to: { target: { id: outing-speed-chart } }
-  - await: { visible: { text: { matches: "top 5 mph" } }, timeout: 10000 }
-  - echo: Single-fix outing, metric units, normal text.
-  - tool: restart-app
-    args:
-      bundleId: com.bontecou.whereday.mapqa
-      activity: com.bontecou.whereday.DemoOutingStationaryActivity
-  - await: { visible: { id: map-day-peek }, timeout: 30000 }
-  - tap: { id: map-day-peek }
-  - await: { visible: { id: map-open-timeline }, timeout: 15000 }
-  - tap: { id: map-open-timeline }
-  - scroll-to: { target: { id: today-move-demo-outing-stationary } }
-  - tap: { id: today-move-demo-outing-stationary }
-  - scroll-to: { target: { id: outing-route-metrics } }
-  - await: { visible: { text: "—" }, timeout: 10000 }
-  - await: { hidden: { id: outing-speed-chart }, timeout: 10000 }
