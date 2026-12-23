@@ -33,6 +33,8 @@ open class DemoOutingMetricsActivity:androidx.activity.ComponentActivity() {
     private suspend fun seed(graph:AppGraph) {
         val dao=graph.history.dao
         val id="demo-outing-$kind"
+        // Points of an earlier demo outing must not leak into this one's time window.
+        listOf("moving","stationary","long").forEach {dao.deleteSessionPoints("demo-outing-$it")}
         val count=when(kind) {"stationary"->11;"long"->3000;else->41}
         val step=when(kind) {"stationary"->60L;"long"->1L;else->30L}
         val latStep=if(kind=="long") 0.00001 else 0.0006
