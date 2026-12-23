@@ -21,6 +21,7 @@ enum MyselfRunText {
         case .planInactive: String(localized: "Not sent: your myself.md plan has ended")
         case .appPlanInactive: String(localized: "Not sent: your Whereday plan isn't active")
         case .consentRequired: String(localized: "Not sent: a parent or guardian needs to approve myself.md")
+        case .historyLimit: String(localized: "Not sent: older than the history your myself.md plan keeps")
         case .network: String(localized: "Not sent: couldn't reach myself.md. Tries again with the next export.")
         case .unreadable: String(localized: "Not sent: myself.md couldn't read a file")
         }
@@ -31,7 +32,7 @@ enum MyselfRunText {
         switch failure {
         case .signedOut, .disconnected, .wrongApp: "SIGN IN AGAIN"
         case .storageFull: "MANAGE STORAGE"
-        case .planInactive: "SEE PLANS"
+        case .planInactive, .historyLimit: "SEE PLANS"
         case .appPlanInactive: "RESTORE PURCHASE"
         case .consentRequired: "OPEN MYSELF.MD"
         case .network, .unreadable: nil

@@ -36,6 +36,8 @@ class MyselfIngestTest {
         assertEquals(MyselfUploadError.ConsentRequired("https://myself.md/cloud/family"),t(403,null,"""{"error":"consent_required","reason":"guardian_consent_required","fix_url":"https://myself.md/cloud/family"}"""))
         assertEquals(MyselfUploadError.AppPlanInactive,t(403,null,"""{"error":"quota_exceeded","reason":"app_plan_inactive"}"""))
         assertTrue(MyselfUploadError.ConsentRequired(null).needsPerson)
+        assertEquals(MyselfUploadError.HistoryLimit("https://myself.md/cloud/apps"),t(403,null,"""{"error":"history_limit","reason":"history_limit","fix_url":"https://myself.md/cloud/apps"}"""))
+        assertTrue(MyselfUploadError.HistoryLimit(null).needsPerson)
         assertEquals(MyselfUploadError.Transport(30),t(429,"30","not json"))
         assertEquals(MyselfUploadError.Transport(null),t(503,null,""))
         assertEquals(MyselfUploadError.TooLarge,t(413,null,""))

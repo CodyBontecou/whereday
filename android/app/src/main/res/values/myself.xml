@@ -63,6 +63,7 @@
     <string name="myself_run_storage_full">Not sent: your myself.md storage is full</string>
     <string name="myself_run_plan_inactive">Not sent: your myself.md plan has ended</string>
     <string name="myself_run_app_plan_inactive">Not sent: your Whereday plan isn\'t active</string>
+    <string name="myself_run_history_limit">Not sent: older than the history your myself.md plan keeps</string>
     <string name="myself_run_consent_required">Not sent: a parent or guardian needs to approve myself.md</string>
     <string name="myself_run_network">Not sent: couldn\'t reach myself.md. Tries again with the next export.</string>
     <string name="myself_run_unreadable">Not sent: myself.md couldn\'t read a file</string>

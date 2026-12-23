@@ -142,6 +142,34 @@ final class MyselfSenderTests: XCTestCase {
         XCTAssertNil(none)
     }
 
+    func testHistoryStopsAtTheOldestDayThePlanKeeps() async {
+        let source = Source(); let server = Server()
+        source.content = ["2025-11-01": "old", "2026-01-10": "1", "2026-12-01": "2"]
+        var state = MyselfSendState(sent: ["x": .init(sha256: "s", complete: true)], backfillFrom: "2025-01-01", backfillNext: "2026-12-21")
+        let run = await sender(source, server).backfill(state: &state, now: at("2026-12-22T20:00:00Z"), earliestDate: "2025-12-22")
+        XCTAssertEqual(server.uploads.map(\.day), ["2026-12-01", "2026-01-10"])
+        XCTAssertNil(run?.failure)
+        XCTAssertNil(state.backfillFrom, "history is done")
+    }
+
+    func testHistoryLimitStopsTheRunWithoutRetrying() async {
+        let source = Source(); let server = Server()
+        source.content = ["2026-12-01": "2", "2025-11-01": "old"]
+        let apps = URL(string: "https://myself.md/cloud/apps")!
+        server.failures["2025-11-01"] = MyselfIngestResponse.transportError(status: 403, headers: [:], body: Data(#"{"error":"history_limit","reason":"history_limit","fix_url":"https://myself.md/cloud/apps"}"#.utf8))
+        var state = MyselfSendState(sent: ["x": .init(sha256: "s", complete: true)], backfillFrom: "2025-01-01", backfillNext: "2026-12-21")
+        var attempts = 0
+        let base = sender(source, server)
+        let counting = MyselfSender(source: source, upload: { a, c, p in attempts += 1; return try await base.upload(a, c, p) }, known: base.known, timeZone: utc, retryDelays: [1, 1], sleep: { _ in })
+        let run = await counting.backfill(state: &state, now: at("2026-12-22T20:00:00Z"))
+        XCTAssertEqual(run?.failure, .historyLimit)
+        XCTAssertEqual(run?.fixURL, apps)
+        XCTAssertEqual(attempts, 2, "the old day is tried once, not retried")
+        XCTAssertNil(state.backfillFrom, "history stops")
+        XCTAssertFalse(state.needsSending(MyselfArtifact(kind: .points, ownerDate: "2025-11-01", bytes: Data("old".utf8), recordCount: 2), complete: true))
+        XCTAssertEqual(MyselfRunText.failureLine(.historyLimit), "Not sent: older than the history your myself.md plan keeps")
+    }
+
     func testRunHistoryKeepsTheLatestTwenty() {
         var state = MyselfSendState()
         for i in 0..<25 {

@@ -173,7 +173,7 @@ final class MyselfConnection: ObservableObject {
         isSending = true
         defer { isSending = false }
         let client = client
-        let sender = MyselfSender(
+        var sender = MyselfSender(
             source: SwiftDataMyselfRecordSource(container: container),
             upload: { try await client.upload(credential: credential, artifact: $0, completeness: $1, purpose: $2) },
             known: { try await client.known(credential: credential, artifacts: $0) },
@@ -182,9 +182,14 @@ final class MyselfConnection: ObservableObject {
                 return (try? await client.refreshPurchase(credential: credential, purchase: purchase)) != nil
             }
         )
+        sender.historyLimitFixURL = MyselfClient.server.appendingPathComponent("cloud/apps")
         var state = stateStore.load(defaults)
         var last = await sender.run(kind, state: &state, now: now)
-        if last.succeeded, let history = await sender.backfill(state: &state, now: now) { last = history }
+        if last.succeeded, state.backfillFrom != nil {
+            // History stops at the oldest day the plan keeps. Asked fresh: the date can change with the plan.
+            let earliest = (try? await client.status(credential: credential))?.backfill?.earliestDate
+            if let history = await sender.backfill(state: &state, now: now, earliestDate: earliest) { last = history }
+        }
         stateStore.save(state, defaults)
         publish(state)
         return last

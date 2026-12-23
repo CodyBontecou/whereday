@@ -994,6 +994,7 @@
     <string name="myself_run_app_plan_inactive">Nie wysłano: twój plan Whereday jest nieaktywny</string>
     <string name="myself_run_consent_required">Nie wysłano: rodzic lub opiekun musi zatwierdzić myself.md</string>
     <string name="myself_run_disconnected">Nie wysłano: ten telefon został odłączony w myself.md</string>
+    <string name="myself_run_history_limit">Nie wysłano: starsze niż historia, którą przechowuje twój plan myself.md</string>
     <string name="myself_run_kind_backfill">Historia</string>
     <string name="myself_run_kind_manual">Wysłano teraz</string>
     <string name="myself_run_kind_scheduled">Codzienny eksport</string>

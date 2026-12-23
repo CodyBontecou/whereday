@@ -1,7 +1,7 @@
 {
   "locale": "b+zh+Hans",
   "catalogLocale": "zh-Hans",
-  "defaultSourceSha256": "f6c088a50e4c02ee4612f4a2546f227b6a46e7eedc2fd15bd80f9e6c1286d6fd",
+  "defaultSourceSha256": "c59ac42268b71900ff94bfc4aa41b6ea0ea8b08a183eb087607ab3c3e7ebc48a",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -2302,6 +2302,7 @@
     "myself_repeat_detail": "发送新内容 · myself.md 记录",
     "myself_repeat_title": "每晚 %1$s 重复",
     "myself_run_app_plan_inactive": "未发送：你的 Whereday 方案未生效",
+    "myself_run_history_limit": "未发送：早于你的 myself.md 方案保留的历史记录",
     "myself_run_consent_required": "未发送：需要家长或监护人批准 myself.md",
     "myself_run_disconnected": "未发送：此手机已在 myself.md 上断开连接",
     "myself_run_kind_backfill": "历史记录",

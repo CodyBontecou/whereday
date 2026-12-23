@@ -934,6 +934,7 @@
     <string name="myself_run_app_plan_inactive">नहीं भेजा गया: आपका Whereday प्लान सक्रिय नहीं है</string>
     <string name="myself_run_consent_required">नहीं भेजा गया: किसी माता-पिता या अभिभावक को myself.md को मंज़ूरी देनी होगी</string>
     <string name="myself_run_disconnected">नहीं भेजा गया: myself.md पर इस फ़ोन को डिस्कनेक्ट कर दिया गया</string>
+    <string name="myself_run_history_limit">नहीं भेजा गया: आपके myself.md प्लान में रखे जाने वाले इतिहास से पुराना है</string>
     <string name="myself_run_kind_backfill">इतिहास</string>
     <string name="myself_run_kind_manual">अभी भेजा गया</string>
     <string name="myself_run_kind_scheduled">दैनिक निर्यात</string>

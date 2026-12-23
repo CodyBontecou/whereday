@@ -994,6 +994,7 @@
     <string name="myself_run_app_plan_inactive">Не отправлено: ваш план Whereday не активен</string>
     <string name="myself_run_consent_required">Не отправлено: родитель или опекун должен одобрить myself.md</string>
     <string name="myself_run_disconnected">Не отправлено: этот телефон отключён в myself.md</string>
+    <string name="myself_run_history_limit">Не отправлено: старше истории, которую хранит ваш план myself.md</string>
     <string name="myself_run_kind_backfill">История</string>
     <string name="myself_run_kind_manual">Отправлено сейчас</string>
     <string name="myself_run_kind_scheduled">Ежедневный экспорт</string>
