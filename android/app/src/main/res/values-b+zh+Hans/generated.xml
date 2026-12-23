@@ -1038,7 +1038,11 @@
     <string name="outing_duration_summary">%1$d 小时 %2$d 分钟 · %3$s</string>
     <string name="outing_edit">编辑出行</string>
     <string name="outing_export">导出出行</string>
+    <string name="outing_figure_average">平均</string>
+    <string name="outing_figure_climb">爬升</string>
     <string name="outing_figure_duration">时长</string>
+    <string name="outing_figure_moving">移动时间</string>
+    <string name="outing_figure_unavailable">—</string>
     <string name="outing_format">出行文件格式</string>
     <string name="outing_format_explanation">JSON 和 CSV 包含出行摘要。Markdown 还包含到访和每个路线位置点。路线格式仅包含位置点。</string>
     <plurals name="outing_glitch_count">
@@ -1047,6 +1051,10 @@
     <string name="outing_inferred_explanation">此出行是根据导入的或较早的路线位置点中的空缺推断出来的。其边界遵循你的推断出行设置。</string>
     <string name="outing_linked_visits">关联的到访</string>
     <string name="outing_load_error">无法加载此出行。它可能已被删除。</string>
+    <string name="outing_moving_hours">%1$d小时</string>
+    <string name="outing_moving_hours_minutes">%1$d小时%2$d分</string>
+    <string name="outing_moving_minutes">%1$d分</string>
+    <string name="outing_moving_seconds">%1$d秒</string>
     <string name="outing_point_summary">%1$s · %2$s</string>
     <plurals name="outing_sampled">
         <item quantity="other">地图为抽样显示；统计数据包含全部 %d 个位置点。</item>
@@ -1054,6 +1062,10 @@
     <string name="outing_save">保存出行</string>
     <string name="outing_save_error">无法保存你对出行的更改。</string>
     <string name="outing_show_map">在地图上显示</string>
+    <string name="outing_speed_description">行程中的速度</string>
+    <string name="outing_speed_description_top">行程中的速度。最高速度 %1$d %2$s</string>
+    <string name="outing_speed_title">速度</string>
+    <string name="outing_speed_top">最高 %1$d %2$s</string>
     <string name="outing_view_complete">查看完整的郊游</string>
     <string name="paywall_badge_once">一次性</string>
     <string name="paywall_badge_trial">免费 %1$d 天</string>

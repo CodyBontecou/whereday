@@ -1094,7 +1094,11 @@
     <string name="outing_duration_summary">%1$d h %2$d min · %3$s</string>
     <string name="outing_edit">Editar passeio</string>
     <string name="outing_export">Exportar passeio</string>
+    <string name="outing_figure_average">Méd.</string>
+    <string name="outing_figure_climb">Subida</string>
     <string name="outing_figure_duration">Duração</string>
+    <string name="outing_figure_moving">Em movimento</string>
+    <string name="outing_figure_unavailable">—</string>
     <string name="outing_format">Formato do arquivo do passeio</string>
     <string name="outing_format_explanation">JSON e CSV contêm o resumo do passeio. Markdown também inclui as visitas e todos os pontos da rota. Formatos de rota contêm apenas pontos.</string>
     <plurals name="outing_glitch_count">
@@ -1105,6 +1109,10 @@
     <string name="outing_inferred_explanation">Este passeio foi inferido a partir de lacunas em pontos de rota importados ou antigos. Os limites dele seguem as configurações de passeios inferidos.</string>
     <string name="outing_linked_visits">Visitas vinculadas</string>
     <string name="outing_load_error">Não foi possível carregar este passeio. Ele pode ter sido excluído.</string>
+    <string name="outing_moving_hours">%1$d h</string>
+    <string name="outing_moving_hours_minutes">%1$d h %2$d min</string>
+    <string name="outing_moving_minutes">%1$d min</string>
+    <string name="outing_moving_seconds">%1$d s</string>
     <string name="outing_point_summary">%1$s · %2$s</string>
     <plurals name="outing_sampled">
         <item quantity="one">O mapa é uma amostra; as estatísticas incluem o total de %d ponto.</item>
@@ -1114,6 +1122,10 @@
     <string name="outing_save">Salvar passeio</string>
     <string name="outing_save_error">Não foi possível salvar as alterações do passeio.</string>
     <string name="outing_show_map">Mostrar no mapa</string>
+    <string name="outing_speed_description">Velocidade durante a saída</string>
+    <string name="outing_speed_description_top">Velocidade durante a saída. Velocidade máxima %1$d %2$s</string>
+    <string name="outing_speed_title">Velocidade</string>
+    <string name="outing_speed_top">máx. %1$d %2$s</string>
     <string name="outing_view_complete">Veja o passeio completo</string>
     <string name="paywall_badge_once">Pagamento único</string>
     <string name="paywall_badge_trial">%1$d dias grátis</string>

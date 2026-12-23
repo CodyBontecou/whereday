@@ -1,6 +1,6 @@
 {
   "locale": "ar",
-  "defaultSourceSha256": "7a1ee76d61c72ff39db35d5fbc4eb6a979f26b4dc69d39ea1501221a8abe0822",
+  "defaultSourceSha256": "4e675fa5f645c0b9da9a080651175a43428534a3e392bbbee3cd31241a814fd8",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -2517,6 +2517,18 @@
       "few": "%d صور",
       "many": "%d صورة",
       "other": "%d صورة"
-    }
+    },
+    "outing_figure_moving": "وقت الحركة",
+    "outing_figure_average": "المتوسط",
+    "outing_figure_climb": "الصعود",
+    "outing_speed_title": "السرعة",
+    "outing_speed_top": "الأعلى %1$d %2$s",
+    "outing_speed_description": "السرعة خلال الخروج",
+    "outing_speed_description_top": "السرعة خلال الخروج. أعلى سرعة %1$d %2$s",
+    "outing_moving_hours_minutes": "%1$d س %2$d د",
+    "outing_moving_hours": "%1$d س",
+    "outing_moving_minutes": "%1$d د",
+    "outing_moving_seconds": "%1$d ث",
+    "outing_figure_unavailable": "—"
   }
 }
