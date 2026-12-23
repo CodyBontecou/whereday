@@ -33,11 +33,8 @@ class RouteMetricsTest {
     @Test fun climbSmoothsAltitudeWithAHalfWidthTwoWindowAndTwoMeterHysteresis() {
         // Altitudes 0,0,0,10,10,10 smooth to 0, 2.5, 4, 6, 7.5, 10; the 2 m hysteresis banks +2.5, +3.5 and +4.
         val altitudes = listOf(0.0, 0.0, 0.0, 10.0, 10.0, 10.0)
-        val smoothed = altitudes.indices.map { i -> altitudes.subList(maxOf(0, i - 2), minOf(5, i + 2) + 1).average() }
-        var total = 0.0; var anchor = smoothed[0]
-        for (a in smoothed.drop(1)) { val d = a - anchor; if (d >= 2) { total += d; anchor = a } else if (d <= -2) anchor = a }
         val metrics = RouteMetrics.from(altitudes.mapIndexed { i, alt -> pt(i * 10L, alt = alt) })
-        assertEquals(total, metrics.climbMeters!!, 1e-9)
+        assertEquals(10.0, metrics.climbMeters!!, 1e-9)
         assertEquals(10.0, metrics.climbMeters!!, 1e-9)
     }
 
