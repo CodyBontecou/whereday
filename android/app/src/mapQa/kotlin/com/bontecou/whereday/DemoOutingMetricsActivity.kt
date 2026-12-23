@@ -11,7 +11,7 @@ import java.time.Instant
 
 /** QA-only (mapQa): replaces this disposable package's journal with one synthetic outing today, marks onboarding done and
  *  opens the app. The outing id is `demo-outing-<kind>`. Subclasses fix the kind, units and font scale (argent e2e tests
- *  cannot pass extras): `moving` is a 20-minute walk north with a steady climb, `stationary` is ten minutes at one spot
+ *  cannot pass extras): `moving` is a 20-minute walk north with a steady climb, `stationary` is a single fix
  *  with no altitude, `long` is 3,000 fixes one second apart (above the 2,500-point display sample). */
 open class DemoOutingMetricsActivity:androidx.activity.ComponentActivity() {
     protected open val kind:String get()="moving"
@@ -35,7 +35,7 @@ open class DemoOutingMetricsActivity:androidx.activity.ComponentActivity() {
         val id="demo-outing-$kind"
         // Points of an earlier demo outing must not leak into this one's time window.
         listOf("moving","stationary","long").forEach {dao.deleteSessionPoints("demo-outing-$it")}
-        val count=when(kind) {"stationary"->11;"long"->3000;else->41}
+        val count=when(kind) {"stationary"->1;"long"->3000;else->41}
         val step=when(kind) {"stationary"->60L;"long"->1L;else->30L}
         val latStep=if(kind=="long") 0.00001 else 0.0006
         val start=Instant.now().minusSeconds(step*count+60)
