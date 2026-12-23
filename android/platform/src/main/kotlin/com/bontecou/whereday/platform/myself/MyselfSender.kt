@@ -23,7 +23,7 @@ import java.util.UUID
 
 /** Why a run stopped. Each has a RECENT RUNS line and a fix (docs/cloud/myself-destination.md), as on iOS. */
 enum class MyselfRunFailure {
-    signedOut,disconnected,wrongApp,storageFull,planInactive,appPlanInactive,consentRequired,network,unreadable;
+    signedOut,disconnected,wrongApp,storageFull,planInactive,appPlanInactive,consentRequired,historyLimit,network,unreadable;
 
     /** Fixed by connecting again from the phone. */
     val needsSignIn:Boolean get()=this==signedOut || this==disconnected || this==wrongApp
@@ -37,6 +37,7 @@ enum class MyselfRunFailure {
             is MyselfUploadError.PlanInactive->planInactive
             MyselfUploadError.AppPlanInactive->appPlanInactive
             is MyselfUploadError.ConsentRequired->consentRequired
+            is MyselfUploadError.HistoryLimit->historyLimit
             is MyselfUploadError.Transport->network
             MyselfUploadError.TooLarge,is MyselfUploadError.Unexpected->unreadable
         }
@@ -44,6 +45,7 @@ enum class MyselfRunFailure {
             is MyselfUploadError.StorageFull->error.fixUrl
             is MyselfUploadError.PlanInactive->error.fixUrl
             is MyselfUploadError.ConsentRequired->error.fixUrl
+            is MyselfUploadError.HistoryLimit->error.fixUrl
             else->null
         }
         internal fun fix(error:MyselfUploadError)=fixUrl(error)
@@ -151,6 +153,8 @@ class MyselfSender(
     private val retryDelaysSeconds:List<Long> = listOf(2,8),
     /** Sends the current purchase again (`PUT /v1/connection/purchase`); true when the server took it. */
     private val refreshPurchase:suspend ()->Boolean={false},
+    /** The fix for a day older than the plan keeps (`history_limit`) when the server sends none: myself.md's apps page. */
+    private val historyLimitFixUrl:String?=null,
     private val sleep:suspend (Long)->Unit={delay(it*1000)},
 ) {
     /** Days a regular run sends: every day since the last covered one through today (catching up missed days), plus days
@@ -185,9 +189,11 @@ class MyselfSender(
         return next.record(result) to result
     }
 
-    /** Continues "Also send history" from where it stopped. Null when no backfill is pending. */
-    suspend fun backfill(state:MyselfSendState,now:Instant=Instant.now(),maximumDays:Int=Int.MAX_VALUE):Pair<MyselfSendState,MyselfRun?> {
-        val from=state.backfillFrom;val nextDay=state.backfillNext
+    /** Continues "Also send history" from where it stopped. Null when no backfill is pending.
+     *  [earliestDate] is the oldest day the myself.md plan keeps (`backfill.earliest_date`); history stops there. */
+    suspend fun backfill(state:MyselfSendState,now:Instant=Instant.now(),maximumDays:Int=Int.MAX_VALUE,
+        earliestDate:String?=null):Pair<MyselfSendState,MyselfRun?> {
+        val from=state.backfillFrom?.let {if(earliestDate!=null && it<earliestDate) earliestDate else it};val nextDay=state.backfillNext
         if(from==null || nextDay==null || from>nextDay) return state.copy(backfillFrom=null,backfillNext=null) to null
         val today=MyselfArtifactBuilder.day(now,zone)
         val days=try {source.recordedDays(from,nextDay,zone).sortedDescending().take(maximumDays)} catch(e:Exception) {
@@ -195,7 +201,7 @@ class MyselfSender(
             val run=MyselfRun(finishedAt=now,kind=MyselfRun.Kind.backfill,failure=MyselfRunFailure.unreadable)
             return state.record(run) to run
         }
-        val sent=send(days,today,MyselfUploadPurpose.backfill,MyselfRun.Kind.backfill,state,now)
+        val sent=send(days,today,MyselfUploadPurpose.backfill,MyselfRun.Kind.backfill,state.copy(backfillFrom=from),now)
         var next=sent.state
         // Progress is kept per day, so an interrupted backfill resumes below the last finished day.
         sent.finished.lastOrNull()?.let {next=next.copy(backfillNext=dayBefore(it))}
@@ -246,6 +252,13 @@ class MyselfSender(
                         uploadWithRetry(artifact,completeness,purpose)
                     }
                 } catch(e:MyselfUploadException) {
+                    if(e.error is MyselfUploadError.HistoryLimit) {
+                        // Older than the plan keeps: never retried (app API §3). Remembered like a sent file, so only an
+                        // edit to that day tries it again, and history stops here.
+                        state=state.sent(artifact,complete)
+                        if(purpose==MyselfUploadPurpose.backfill) state=state.copy(backfillFrom=null,backfillNext=null)
+                        return finish(MyselfRunFailure.historyLimit,MyselfRunFailure.fix(e.error) ?: historyLimitFixUrl)
+                    }
                     return finish(MyselfRunFailure.of(e.error),MyselfRunFailure.fix(e.error))
                 } catch(e:Exception) {
                     if(e is CancellationException) throw e

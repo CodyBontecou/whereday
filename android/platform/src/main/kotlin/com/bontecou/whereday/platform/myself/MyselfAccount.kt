@@ -5,6 +5,7 @@ import android.content.SharedPreferences
 import com.bontecou.whereday.export.myself.MyselfArtifactBuilder
 import com.bontecou.whereday.export.myself.MyselfUploadError
 import com.bontecou.whereday.export.myself.MyselfUploadException
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -84,8 +85,8 @@ class MyselfAccount internal constructor(
             val sender=sender(credential)
             val now=clock()
             var (state,last)=sender.run(kind,stateStore.load(),now)
-            if(last.succeeded) {
-                val (afterHistory,history)=sender.backfill(state,now,maximumHistoryDays)
+            if(last.succeeded && state.backfillFrom!=null) {
+                val (afterHistory,history)=sender.backfill(state,now,maximumHistoryDays,historyEarliestDate(credential))
                 state=afterHistory
                 if(history!=null) last=history
             }
@@ -105,7 +106,7 @@ class MyselfAccount internal constructor(
         if(!sendLock.tryLock()) return null
         sendingFlow.value=true
         try {
-            val (state,run)=sender(credential).backfill(stateStore.load(),clock(),maximumDays)
+            val (state,run)=sender(credential).backfill(stateStore.load(),clock(),maximumDays,historyEarliestDate(credential))
             stateStore.save(state);stateFlow.value=state
             return run
         } finally {
@@ -114,13 +115,18 @@ class MyselfAccount internal constructor(
         }
     }
 
+    /** The oldest day the myself.md plan keeps. Asked fresh: the date can change with the plan. */
+    private suspend fun historyEarliestDate(credential:String):String?=
+        try {client.status(credential).backfillEarliestDate} catch(e:Exception) {if(e is CancellationException) throw e;null}
+
     private fun sender(credential:String)=MyselfSender(source,
         upload={artifact,completeness,purpose->client.upload(credential,artifact,completeness,purpose)},
         known={client.known(credential,it)},zone=zone(),
         refreshPurchase={
             val proof=if(MyselfServer.isStaging) MyselfPurchaseProof.StagingTest.current() else purchaseProof()
             proof!=null && runCatching {client.refreshPurchase(credential,proof)}.isSuccess
-        })
+        },
+        historyLimitFixUrl="${MyselfServer.base}/cloud/apps")
 
     /**
      * Staging tests only: tells myself.md the test purchase as it is now. With the plan ended, both of Whereday's own test

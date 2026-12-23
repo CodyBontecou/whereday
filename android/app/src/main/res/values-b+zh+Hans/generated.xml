@@ -904,6 +904,7 @@
     <string name="myself_run_app_plan_inactive">未发送：你的 Whereday 方案未生效</string>
     <string name="myself_run_consent_required">未发送：需要家长或监护人批准 myself.md</string>
     <string name="myself_run_disconnected">未发送：此手机已在 myself.md 上断开连接</string>
+    <string name="myself_run_history_limit">未发送：早于你的 myself.md 方案保留的历史记录</string>
     <string name="myself_run_kind_backfill">历史记录</string>
     <string name="myself_run_kind_manual">手动发送</string>
     <string name="myself_run_kind_scheduled">每日导出</string>

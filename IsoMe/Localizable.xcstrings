@@ -107274,6 +107274,76 @@
         }
       }
     },
+    "Not sent: older than the history your myself.md plan keeps" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يُرسل: أقدم من السجل الذي تحتفظ به خطة myself.md"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "পাঠানো হয়নি: আপনার myself.md প্ল্যান যতদিনের ইতিহাস রাখে তার চেয়ে পুরোনো"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not sent: older than the history your myself.md plan keeps"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No enviado: es anterior al historial que conserva tu plan de myself.md"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non envoyé : antérieur à l’historique que conserve votre forfait myself.md"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नहीं भेजा गया: आपके myself.md प्लान में रखे जाने वाले इतिहास से पुराना है"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未送信：myself.mdのプランで保存できる履歴より古い日です"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie wysłano: starsze niż historia, którą przechowuje twój plan myself.md"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não enviado: anterior ao histórico que seu plano do myself.md mantém"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не отправлено: старше истории, которую хранит ваш план myself.md"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未发送：早于你的 myself.md 方案保留的历史记录"
+          }
+        }
+      }
+    },
     "Not sent: signed out of myself.md" : {
       "localizations" : {
         "ar" : {

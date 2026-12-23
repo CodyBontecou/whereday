@@ -155,6 +155,28 @@ class MyselfSenderTest {
         assertEquals(2,refreshes)
     }
 
+    @Test fun historyStopsAtTheOldestDayThePlanKeeps()=runBlocking {
+        val source=Source();val server=Server()
+        source.content+=mapOf("2025-11-01" to "old","2026-01-10" to "1","2026-12-01" to "2")
+        val (state,run)=sender(source,server).backfill(MyselfSendState(sent=sentBefore,backfillFrom="2025-01-01",backfillNext="2026-12-21"),
+            at("2026-12-22T20:00:00Z"),earliestDate="2025-12-22")
+        assertEquals(listOf("2026-12-01","2026-01-10"),server.uploads.map {it.day})
+        assertNull(run?.failure)
+        assertFalse("history is done",state.historyPending)
+    }
+
+    @Test fun historyLimitStopsTheRunWithoutRetrying()=runBlocking {
+        val source=Source();val server=Server()
+        source.content+=mapOf("2026-12-01" to "2","2025-11-01" to "old")
+        server.failures["2025-11-01"]=MyselfIngestResponse.transportError(403,null,"""{"error":"history_limit","reason":"history_limit","fix_url":"https://myself.md/cloud/apps"}""")
+        val (state,run)=sender(source,server).backfill(MyselfSendState(sent=sentBefore,backfillFrom="2025-01-01",backfillNext="2026-12-21"),at("2026-12-22T20:00:00Z"))
+        assertEquals(MyselfRunFailure.historyLimit,run?.failure)
+        assertEquals("https://myself.md/cloud/apps",run?.fixUrl)
+        assertEquals("the old day is tried once, not retried",2,server.attempts)
+        assertFalse("history stops",state.historyPending)
+        assertFalse(state.needsSending(MyselfArtifact(MyselfArtifactKind.points,"2025-11-01","old".toByteArray(),2),true))
+    }
+
     @Test fun runHistoryKeepsTheLatestTwenty() {
         var state=MyselfSendState()
         repeat(25) {state=state.record(MyselfRun(finishedAt=Instant.ofEpochSecond(it.toLong()),kind=MyselfRun.Kind.scheduled,sentRecords=it))}

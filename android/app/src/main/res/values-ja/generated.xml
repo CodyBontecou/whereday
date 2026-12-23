@@ -904,6 +904,7 @@
     <string name="myself_run_app_plan_inactive">未送信：Wheredayのプランが有効ではありません</string>
     <string name="myself_run_consent_required">未送信：保護者がmyself.mdを承認する必要があります</string>
     <string name="myself_run_disconnected">未送信：この端末はmyself.mdで接続解除されました</string>
+    <string name="myself_run_history_limit">未送信：myself.mdのプランで保存できる履歴より古い日です</string>
     <string name="myself_run_kind_backfill">履歴</string>
     <string name="myself_run_kind_manual">手動で送信</string>
     <string name="myself_run_kind_scheduled">毎日のエクスポート</string>

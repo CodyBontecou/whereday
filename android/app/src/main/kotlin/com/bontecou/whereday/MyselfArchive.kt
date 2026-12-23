@@ -75,6 +75,7 @@ internal fun myselfFailureLine(failure:MyselfRunFailure)=when(failure) {
     MyselfRunFailure.planInactive->R.string.myself_run_plan_inactive
     MyselfRunFailure.appPlanInactive->R.string.myself_run_app_plan_inactive
     MyselfRunFailure.consentRequired->R.string.myself_run_consent_required
+    MyselfRunFailure.historyLimit->R.string.myself_run_history_limit
     MyselfRunFailure.network->R.string.myself_run_network
     MyselfRunFailure.unreadable->R.string.myself_run_unreadable
 }
@@ -83,7 +84,7 @@ internal fun myselfFailureLine(failure:MyselfRunFailure)=when(failure) {
 internal fun myselfFixTitle(failure:MyselfRunFailure):Int?=when(failure) {
     MyselfRunFailure.signedOut,MyselfRunFailure.disconnected,MyselfRunFailure.wrongApp->R.string.myself_fix_sign_in
     MyselfRunFailure.storageFull->R.string.myself_fix_storage
-    MyselfRunFailure.planInactive->R.string.myself_fix_plans
+    MyselfRunFailure.planInactive,MyselfRunFailure.historyLimit->R.string.myself_fix_plans
     MyselfRunFailure.appPlanInactive->R.string.myself_fix_restore
     MyselfRunFailure.consentRequired->R.string.myself_fix_open
     MyselfRunFailure.network,MyselfRunFailure.unreadable->null

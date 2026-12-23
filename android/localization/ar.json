@@ -1,6 +1,6 @@
 {
   "locale": "ar",
-  "defaultSourceSha256": "f6c088a50e4c02ee4612f4a2546f227b6a46e7eedc2fd15bd80f9e6c1286d6fd",
+  "defaultSourceSha256": "c59ac42268b71900ff94bfc4aa41b6ea0ea8b08a183eb087607ab3c3e7ebc48a",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -2626,6 +2626,7 @@
     "myself_repeat_detail": "يرسل الجديد · سجلات myself.md",
     "myself_repeat_title": "التكرار كل ليلة في %1$s",
     "myself_run_app_plan_inactive": "لم يُرسل: خطة Whereday غير نشطة",
+    "myself_run_history_limit": "لم يُرسل: أقدم من السجل الذي تحتفظ به خطة myself.md",
     "myself_run_consent_required": "لم يُرسل: يجب أن يوافق أحد الوالدين أو الوصي على myself.md",
     "myself_run_disconnected": "لم يُرسل: تم فصل هذا الهاتف على myself.md",
     "myself_run_kind_backfill": "السجل",

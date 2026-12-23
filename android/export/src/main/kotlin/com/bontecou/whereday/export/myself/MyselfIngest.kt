@@ -53,13 +53,15 @@ sealed interface MyselfUploadError {
     data object AppPlanInactive:MyselfUploadError
     /** A child whose guardian hasn't approved myself.md yet (`consent_required`); `fix_url` is the family page. */
     data class ConsentRequired(val fixUrl:String?):MyselfUploadError
+    /** A day older than the myself.md plan keeps (`history_limit`); `fix_url` is the apps page. */
+    data class HistoryLimit(val fixUrl:String?):MyselfUploadError
     /** Network trouble, 408, 429 or a server error: retried with backoff, then left for the next run. */
     data class Transport(val retryAfterSeconds:Long?):MyselfUploadError
     data object TooLarge:MyselfUploadError
     data class Unexpected(val status:Int):MyselfUploadError
 
     /** 401/403 are never retried automatically; the person has to act. */
-    val needsPerson:Boolean get()=this is SignedOut || this is Disconnected || this is WrongApp || this is StorageFull || this is PlanInactive || this is AppPlanInactive || this is ConsentRequired
+    val needsPerson:Boolean get()=this is SignedOut || this is Disconnected || this is WrongApp || this is StorageFull || this is PlanInactive || this is AppPlanInactive || this is ConsentRequired || this is HistoryLimit
 }
 
 class MyselfUploadException(val error:MyselfUploadError):Exception(error.toString())
@@ -90,6 +92,7 @@ object MyselfIngestResponse {
                 else->MyselfUploadError.SignedOut
             }
             error=="consent_required"->MyselfUploadError.ConsentRequired(fixUrl)
+            error=="history_limit"->MyselfUploadError.HistoryLimit(fixUrl)
             status==403 || error=="quota_exceeded"->when(reason) {
                 "plan_inactive"->MyselfUploadError.PlanInactive(fixUrl)
                 "app_plan_inactive"->MyselfUploadError.AppPlanInactive

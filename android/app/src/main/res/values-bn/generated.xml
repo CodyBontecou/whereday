@@ -934,6 +934,7 @@
     <string name="myself_run_app_plan_inactive">পাঠানো হয়নি: আপনার Whereday প্ল্যান সক্রিয় নয়</string>
     <string name="myself_run_consent_required">পাঠানো হয়নি: একজন অভিভাবককে myself.md অনুমোদন করতে হবে</string>
     <string name="myself_run_disconnected">পাঠানো হয়নি: myself.md-এ এই ফোনের সংযোগ বিচ্ছিন্ন করা হয়েছে</string>
+    <string name="myself_run_history_limit">পাঠানো হয়নি: আপনার myself.md প্ল্যান যতদিনের ইতিহাস রাখে তার চেয়ে পুরোনো</string>
     <string name="myself_run_kind_backfill">ইতিহাস</string>
     <string name="myself_run_kind_manual">এখনই পাঠানো হয়েছে</string>
     <string name="myself_run_kind_scheduled">দৈনিক রপ্তানি</string>

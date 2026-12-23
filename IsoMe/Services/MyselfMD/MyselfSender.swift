@@ -3,7 +3,7 @@ import SwiftData
 
 /// Why a run stopped. Each has a RECENT RUNS line and a fix (docs/cloud/myself-destination.md).
 enum MyselfRunFailure: String, Codable, Equatable, Sendable {
-    case signedOut, disconnected, wrongApp, storageFull, planInactive, appPlanInactive, consentRequired, network, unreadable
+    case signedOut, disconnected, wrongApp, storageFull, planInactive, appPlanInactive, consentRequired, historyLimit, network, unreadable
 
     init(_ error: MyselfUploadError) {
         switch error {
@@ -14,6 +14,7 @@ enum MyselfRunFailure: String, Codable, Equatable, Sendable {
         case .planInactive: self = .planInactive
         case .appPlanInactive: self = .appPlanInactive
         case .consentRequired: self = .consentRequired
+        case .historyLimit: self = .historyLimit
         case .transport: self = .network
         case .tooLarge, .unexpected: self = .unreadable
         }
@@ -115,6 +116,8 @@ struct MyselfSender: Sendable {
     var timeZone: TimeZone = .current
     var retryDelays: [TimeInterval] = [2, 8]
     var refreshPurchase: RefreshPurchase = { false }
+    /// The fix for a day older than the plan keeps (`history_limit`): myself.md's apps page.
+    var historyLimitFixURL: URL?
     var sleep: Sleep = { seconds in try? await Task.sleep(nanoseconds: UInt64(seconds * 1_000_000_000)) }
 
     /// Days a regular run sends: every day since the last covered one through today (catching up missed days), plus days
@@ -158,8 +161,10 @@ struct MyselfSender: Sendable {
     }
 
     /// Continues "Also send history" from where it stopped. Does nothing when no backfill is pending.
+    /// `earliestDate` is the oldest day the myself.md plan keeps (`backfill.earliest_date`); history stops there.
     @discardableResult
-    func backfill(state: inout MyselfSendState, now: Date = Date(), maximumDays: Int = .max) async -> MyselfRun? {
+    func backfill(state: inout MyselfSendState, now: Date = Date(), maximumDays: Int = .max, earliestDate: String? = nil) async -> MyselfRun? {
+        if let earliestDate, let from = state.backfillFrom, from < earliestDate { state.backfillFrom = earliestDate }
         guard let from = state.backfillFrom, let next = state.backfillNext, from <= next else {
             state.backfillFrom = nil
             state.backfillNext = nil
@@ -235,12 +240,18 @@ struct MyselfSender: Sendable {
                         state.sent[MyselfSendState.key(artifact.kind, artifact.ownerDate)] = .init(sha256: artifact.sha256, complete: complete)
                         sentRecords += artifact.recordCount
                         dayHadUpload = true
-                    case .rejected(let code):
+                    case .rejected:
                         // A file the server can't read won't get better by retrying now; the next run tries again.
-                        _ = code
                         return finish(.unreadable)
                     }
                 } catch let error as MyselfUploadError {
+                    if case .historyLimit(let url) = error {
+                        // Older than the plan keeps: never retried (app API §3). Remembered like a sent file, so only an
+                        // edit to that day tries it again, and history stops here.
+                        state.sent[MyselfSendState.key(artifact.kind, artifact.ownerDate)] = .init(sha256: artifact.sha256, complete: complete)
+                        if purpose == .backfill { state.backfillFrom = nil; state.backfillNext = nil }
+                        return finish(.historyLimit, fixURL: url ?? historyLimitFixURL)
+                    }
                     if case .storageFull(let url) = error { return finish(.storageFull, fixURL: url) }
                     if case .planInactive(let url) = error { return finish(.planInactive, fixURL: url) }
                     if case .consentRequired(let url) = error { return finish(.consentRequired, fixURL: url) }

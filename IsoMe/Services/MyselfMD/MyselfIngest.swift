@@ -82,6 +82,8 @@ enum MyselfUploadError: Error, Equatable, Sendable {
     case appPlanInactive
     /// A child whose guardian hasn't approved myself.md yet (`consent_required`); `fix_url` is the family page.
     case consentRequired(fixURL: URL?)
+    /// A day older than the myself.md plan keeps (`history_limit`); `fix_url` is the apps page.
+    case historyLimit(fixURL: URL?)
     /// Network trouble, `429` or a server error: retried with backoff, then left for the next run.
     case transport(retryAfter: TimeInterval?)
     case tooLarge
@@ -90,7 +92,7 @@ enum MyselfUploadError: Error, Equatable, Sendable {
     /// 401/403 are never retried automatically; the person has to act.
     var needsPerson: Bool {
         switch self {
-        case .signedOut, .disconnected, .wrongApp, .storageFull, .planInactive, .appPlanInactive, .consentRequired: true
+        case .signedOut, .disconnected, .wrongApp, .storageFull, .planInactive, .appPlanInactive, .consentRequired, .historyLimit: true
         case .transport, .tooLarge, .unexpected: false
         }
     }
@@ -132,6 +134,8 @@ enum MyselfIngestResponse {
             }
         case (_, "consent_required"):
             return .consentRequired(fixURL: fixURL)
+        case (_, "history_limit"):
+            return .historyLimit(fixURL: fixURL)
         case (403, _), (_, "quota_exceeded"):
             switch reason {
             case "plan_inactive": return .planInactive(fixURL: fixURL)

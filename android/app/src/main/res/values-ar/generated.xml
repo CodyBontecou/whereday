@@ -1054,6 +1054,7 @@
     <string name="myself_run_app_plan_inactive">لم يُرسل: خطة Whereday غير نشطة</string>
     <string name="myself_run_consent_required">لم يُرسل: يجب أن يوافق أحد الوالدين أو الوصي على myself.md</string>
     <string name="myself_run_disconnected">لم يُرسل: تم فصل هذا الهاتف على myself.md</string>
+    <string name="myself_run_history_limit">لم يُرسل: أقدم من السجل الذي تحتفظ به خطة myself.md</string>
     <string name="myself_run_kind_backfill">السجل</string>
     <string name="myself_run_kind_manual">أُرسل الآن</string>
     <string name="myself_run_kind_scheduled">التصدير اليومي</string>
