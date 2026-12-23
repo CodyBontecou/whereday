@@ -15,7 +15,9 @@ steps:
     args:
       bundleId: com.bontecou.whereday.mapqa
       activity: com.bontecou.whereday.DemoOutingMetricsActivity
-  - await: { visible: { id: map-open-timeline }, timeout: 30000 }
+  - await: { visible: { id: map-day-peek }, timeout: 30000 }
+  - tap: { id: map-day-peek }
+  - await: { visible: { id: map-open-timeline }, timeout: 15000 }
   - tap: { id: map-open-timeline }
   - await: { visible: { id: today-move-demo-outing-moving }, timeout: 20000 }
   - tap: { id: today-move-demo-outing-moving }
@@ -30,7 +32,9 @@ steps:
     args:
       bundleId: com.bontecou.whereday.mapqa
       activity: com.bontecou.whereday.DemoOutingMetricsImperialLargeActivity
-  - await: { visible: { id: map-open-timeline }, timeout: 30000 }
+  - await: { visible: { id: map-day-peek }, timeout: 30000 }
+  - tap: { id: map-day-peek }
+  - await: { visible: { id: map-open-timeline }, timeout: 15000 }
   - tap: { id: map-open-timeline }
   - await: { visible: { id: today-move-demo-outing-moving }, timeout: 20000 }
   - tap: { id: today-move-demo-outing-moving }
@@ -47,7 +51,9 @@ steps:
     args:
       bundleId: com.bontecou.whereday.mapqa
       activity: com.bontecou.whereday.DemoOutingStationaryActivity
-  - await: { visible: { id: map-open-timeline }, timeout: 30000 }
+  - await: { visible: { id: map-day-peek }, timeout: 30000 }
+  - tap: { id: map-day-peek }
+  - await: { visible: { id: map-open-timeline }, timeout: 15000 }
   - tap: { id: map-open-timeline }
   - await: { visible: { id: today-move-demo-outing-stationary }, timeout: 20000 }
   - tap: { id: today-move-demo-outing-stationary }
