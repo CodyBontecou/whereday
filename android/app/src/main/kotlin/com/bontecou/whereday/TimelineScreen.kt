@@ -291,11 +291,11 @@ import java.time.*
                         val modeLabel=session.travelMode?.let {travelModeLabel(it)}
                         val parts=listOfNotNull(label,modeLabel,entry.inferred?.let {distanceText(it.summary.distanceMeters,metric,locale)},
                             if(live) stringResource(R.string.timeline_recording) else journalDuration(session.startedAt,session.endedAt!!))
-                        // A stored outing's transport mode is changed with a long press, as on iOS; an inferred one has no session to save it on.
+                        // An outing's transport mode is changed with a long press, as on iOS; an inferred outing is saved as a stored one on the first choice.
                         var modeMenu by remember(session.id) {mutableStateOf(false)}
                         val modeScope=rememberCoroutineScope()
                         val modeAction=stringResource(R.string.outing_transport_mode)
-                        Row(rowModifier.combinedClickable(onLongClick=if(entry.session!=null) ({modeMenu=true}) else null,onLongClickLabel=if(entry.session!=null) modeAction else null) { selectedDayScoped=entry.session!=null && session.id in partial;selectedSession=session.id }.heightIn(min=32.dp).padding(horizontal=20.dp,vertical=2.dp).testTag("today-move-${session.id}"),
+                        Row(rowModifier.combinedClickable(onLongClick={modeMenu=true},onLongClickLabel=modeAction) { selectedDayScoped=entry.session!=null && session.id in partial;selectedSession=session.id }.heightIn(min=32.dp).padding(horizontal=20.dp,vertical=2.dp).testTag("today-move-${session.id}"),
                             horizontalArrangement=Arrangement.spacedBy(12.dp),verticalAlignment=Alignment.CenterVertically) {
                             Spacer(Modifier.width(journalClockWidth))
                             Box(Modifier.width(14.dp).height(28.dp).drawBehind {
@@ -308,13 +308,13 @@ import java.time.*
                                 Text(parts.drop(1).joinToString(" · ",prefix="· "),style=WdType.caption2,color=if(live) wd.inkRust else wd.textMuted)
                             }
                             Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight,stringResource(R.string.timeline_view_outing),Modifier.size(16.dp),tint=wd.textMuted)
-                            if(entry.session!=null) WorkspaceDropdownMenu(modeMenu,{modeMenu=false}) {
+                            WorkspaceDropdownMenu(modeMenu,{modeMenu=false}) {
                                 travelModeChoices.forEach {choice->
                                     val selected=(session.travelMode?.name ?: TRAVEL_MODE_AUTOMATIC)==choice
                                     DropdownMenuItem(text={Text(travelModeChoiceLabel(choice),style=MaterialTheme.typography.bodyLarge.copy(fontWeight=if(selected) FontWeight.SemiBold else FontWeight.Normal),color=wd.textPrimary)},
                                         trailingIcon=if(selected) {{Icon(Icons.Filled.Check,null,Modifier.size(18.dp),tint=wd.accent)}} else null,
                                         modifier=Modifier.testTag("today-move-mode-$choice"),
-                                        onClick={modeMenu=false;modeScope.launch {runCatching {graph.history.setOutingTravelMode(session.id,TravelMode.entries.firstOrNull {it.name==choice})}.onFailure {if(it is kotlinx.coroutines.CancellationException) throw it}}})
+                                        onClick={modeMenu=false;modeScope.launch {runCatching {graph.history.setOutingTravelMode(session.id,TravelMode.entries.firstOrNull {it.name==choice},entry.inferred)}.onFailure {if(it is kotlinx.coroutines.CancellationException) throw it}}})
                                 }
                             }
                         }

@@ -655,10 +655,16 @@ class HistoryRepository(val database: HistoryDatabase, private val clock: Clock 
         }
     }
 
-    /** Sets an outing's mode by hand, or clears it (null) so the mode is inferred from GPS speed again. */
-    suspend fun setOutingTravelMode(id:String,mode:TravelMode?):RecordingSession = lock.withLock {
+    /**
+     * Sets an outing's mode by hand, or clears it (null) so the mode is inferred from GPS speed again. An inferred outing has no
+     * stored session, so the first mode chosen for it saves one over the same span, as iOS does; Automatic leaves it inferred.
+     */
+    suspend fun setOutingTravelMode(id:String,mode:TravelMode?,inferred:InferredOutingHeader?=null):RecordingSession = lock.withLock {
         database.writeTransaction {
-            val old=dao.session(id)?.value ?: throw JournalItemNotFound()
+            val old=dao.session(id)?.value
+                ?: inferred?.takeIf {it.id==id}?.let {RecordingSession(startedAt=it.startedAt,endedAt=it.endedAt)}
+                ?: throw JournalItemNotFound()
+            if(mode==null && dao.session(id)==null) return@writeTransaction old
             old.withManualTravelMode(mode).also {dao.put(SessionRow(it))}
         }
     }

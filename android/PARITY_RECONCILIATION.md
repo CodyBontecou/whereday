@@ -294,7 +294,7 @@ The owner reversed the November 18 call below: Android now has outing transport 
 - Backups write and restore `travelModeRawValue`/`travelModeSourceRawValue`. `savedFromInferredOuting` is still ignored.
 - `scripts/travel_mode_fixture_filter.py`, its test and samples are gone. `generate_outing_fixtures.py` and `generate_outing_markdown_fixtures.py` keep the actual Swift output unchanged, so `OutingParityTest`, `OutingMarkdownParityTest` and the native `OutingMarkdownFilesTest` compare travel mode too. The inputs gained stored (manual, default, `other`) and inferred (drive, bike) cases.
 
-Not yet on Android: choosing a mode on an inferred outing (iOS saves a stored outing over the same span), the "Automatic (Walk)" hint on the menu, and showing the mode in the outing details header. Inferred outings keep their speed-based mode only in exports and the day sheet. The sustained-motorized rule is pinned by a unit test (`TravelModeInferenceTest`), not by a Swift fixture, because a route long enough to trigger it makes the exported distance's second decimal differ from CoreLocation's.
+Inferred outings can be given a mode from their details or by long-press: the first manual choice saves a stored outing over the same span (new id), as on iOS; Automatic on an inferred outing changes nothing. Not yet on Android: the "Automatic (Walk)" hint on the menu and showing the mode in the outing details header. The sustained-motorized rule is pinned by a unit test (`TravelModeInferenceTest`), not by a Swift fixture, because a route long enough to trigger it makes the exported distance's second decimal differ from CoreLocation's.
 
 The section below is the earlier decision, kept as history.
 
