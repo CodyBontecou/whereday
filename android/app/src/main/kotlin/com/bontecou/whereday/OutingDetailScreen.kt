@@ -40,6 +40,7 @@ import java.util.Locale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
+import androidx.compose.ui.semantics.testTag as semanticsTestTag
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bontecou.whereday.domain.*
@@ -285,7 +286,7 @@ private fun movingTimeText(resources:android.content.res.Resources,seconds:Doubl
                 }
                 drawPath(path,line,style=Stroke(width=stroke,cap=StrokeCap.Round,join=StrokeJoin.Round))
             }
-            Row(Modifier.fillMaxWidth().clearAndSetSemantics {},horizontalArrangement=Arrangement.SpaceBetween) {
+            Row(Modifier.fillMaxWidth().clearAndSetSemantics {semanticsTestTag="outing-speed-times"},horizontalArrangement=Arrangement.SpaceBetween) {
                 listOf(start,middle,end).forEach {Text(clock.format(it),style=WdType.caption2.copy(fontSize=10.sp),color=wd.textMuted)}
             }
         }

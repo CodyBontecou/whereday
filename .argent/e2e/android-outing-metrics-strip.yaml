@@ -25,3 +25,4 @@ steps:
   - await: { visible: { text: { matches: ".*\\+\\d+ m.*" } }, timeout: 10000 }
   - scroll-to: { target: { id: outing-speed-chart } }
   - await: { visible: { text: { matches: "top 8 km/h" } }, timeout: 10000 }
+  - await: { visible: { id: outing-speed-times }, timeout: 10000 }
