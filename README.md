@@ -226,6 +226,10 @@ Contributions are welcome — bug reports, feature ideas, and pull requests. See
 
 If you want to chat about the project, design decisions, or what to build next, jump into [GitHub Discussions](https://github.com/CodyBontecou/whereday/discussions).
 
+## Support Whereday
+
+Whereday is open source. If it's useful to you, you can support its development through [GitHub Sponsors](https://github.com/sponsors/CodyBontecou) or [Ko-fi](https://ko-fi.com/codybontecou).
+
 ## License
 
 Whereday is licensed under the [GNU Affero General Public License v3.0](LICENSE). The AGPL ensures that any modified version of Whereday — including ones run as a hosted service — must also be open source. This protects the privacy-first promise: nobody can take Whereday, bolt on tracking, and ship it as a closed product.
