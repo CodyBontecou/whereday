@@ -68,4 +68,15 @@ class RouteMetricsTest {
         assertTrue(RouteMetrics.from(listOf(pt(0))).speedSamples.isEmpty())
         assertTrue(RouteMetrics.from(listOf(pt(0), pt(0, 10.001))).speedSamples.isEmpty())
     }
+
+    @Test fun aRouteBeyondTheDisplaySamplingCapIsMeasuredFromEveryPoint() {
+        // 6000 fixes, 5 s apart, climbing; the display sample (2500 points) stretches every interval.
+        val full = (0 until 6000).map { pt(it * 5L, 10.0 + it * 0.00005, alt = it * 0.1) }
+        val metrics = RouteMetrics.from(full)
+        assertEquals(5999 * 5.0, metrics.movingSeconds, 1e-6) // 5.5 m / 5 s = 1.1 m/s, always above 0.5
+        assertEquals(48, metrics.speedSamples.size)
+        // A coarse sample (every 150th fix, 750 s apart) sees only tracking gaps: it is no substitute for the full route.
+        assertEquals(0.0, RouteMetrics.from(full.filterIndexed { index, _ -> index % 150 == 0 }).movingSeconds, 0.0)
+        assertEquals(metrics, RouteMetrics.from(full.shuffled(java.util.Random(7))))
+    }
 }
