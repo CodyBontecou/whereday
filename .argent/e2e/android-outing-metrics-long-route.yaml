@@ -1,0 +1,23 @@
+# Android outing detail (#481): an outing of 3,000 fixes (above the 2,500-point display sample) opens promptly and shows a
+# non-zero Moving time and average speed, measured from every fix rather than the sample.
+# Prerequisites: the disposable QA package com.bontecou.whereday.mapqa (never com.bontecou.whereday) on an English
+# Android emulator, freshly installed. The mapQa-only DemoOutingLongActivity skips onboarding and replaces the journal with
+# one synthetic outing today (3,000 fixes two seconds apart, 100 minutes; not within ~2 hours after midnight).
+# Side effects (QA package only): replaces the QA package's history.
+version: 1
+requires:
+  platform: android
+steps:
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+      activity: com.bontecou.whereday.DemoOutingLongActivity
+  - await: { visible: { id: map-open-timeline }, timeout: 30000 }
+  - tap: { id: map-open-timeline }
+  - await: { visible: { id: today-move-demo-outing-long }, timeout: 20000 }
+  - tap: { id: today-move-demo-outing-long }
+  - await: { visible: { id: outing-route-metrics }, timeout: 15000 }
+  - echo: 2,999 two-second intervals at 1.1 m/s are all moving - 1h 39m, averaging 4 km/h.
+  - await: { visible: { text: { matches: ".*1h 39m.*" } }, timeout: 10000 }
+  - await: { visible: { text: { matches: ".*4 km/h.*" } }, timeout: 10000 }
+  - await: { visible: { id: outing-speed-chart }, timeout: 10000 }
