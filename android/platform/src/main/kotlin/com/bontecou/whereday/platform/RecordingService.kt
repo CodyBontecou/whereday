@@ -14,6 +14,8 @@ import com.bontecou.whereday.domain.PointSummary
 import com.bontecou.whereday.domain.RecordingInterruption
 import com.bontecou.whereday.domain.RouteSampler
 import com.bontecou.whereday.domain.RouteSamplingPolicy
+import com.bontecou.whereday.domain.StationaryDetector
+import com.bontecou.whereday.domain.TrackPoint
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import java.time.Instant
@@ -30,6 +32,8 @@ class RecordingService : Service() {
     private var ticker:Job?=null
     private var summaryJob:Job?=null
     private var settingsJob:Job?=null
+    private var geofenceJob:Job?=null
+    private val geofence by lazy {StationaryGeofence(this)}
     private var summary:PointSummary?=null
     private var metric=true
     private var startedAt:Instant?=null
@@ -109,19 +113,43 @@ class RecordingService : Service() {
                 metric=settings.metric
                 // Each attachment gets its own sampler. A sampling change mid-recording re-attaches
                 // the source, as iOS applies new settings to its live location manager.
-                suspend fun attach(sampling:RouteSamplingPolicy) {
+                suspend fun attach(sampling:RouteSamplingPolicy,saveBattery:Boolean) {
                     val sampler=RouteSampler(sampling)
-                    source.start(sampling,onPoints={points ->scope.launch {commands.withLock {
+                    val detector=StationaryDetector()
+                    geofenceJob?.cancel();geofenceJob=null;geofence.remove()
+                    lateinit var onPoints:(List<TrackPoint>)->Unit
+                    val onError:(Exception)->Unit={scope.launch {commands.withLock {if(epoch==generation) finish(RecordingInterruption.locationUnavailable,startId)}}}
+                    // "Save battery when still": rest the GPS behind a balanced-power request and an exit geofence, resume on movement.
+                    suspend fun route() {geofence.remove();source.start(sampling,onPoints,onError);ActivityLog.process.record(AppEvent.gpsBackOn)}
+                    onPoints={points ->scope.launch {commands.withLock {
                         if(epoch!=generation) return@withLock
                         try {
                             if(sampling.mode.usesInterval) graph.history.ingest(points,sampler.process(points).mapTo(HashSet()) {it.id})
                             else graph.history.ingest(points)
+                            if(saveBattery) when(detector.process(points)) {
+                                StationaryDetector.Change.didRest->{
+                                    source.startResting(onPoints,onError)
+                                    detector.anchor?.let {geofence.register(it.coordinate)}
+                                    ActivityLog.process.record(AppEvent.gpsResting)
+                                }
+                                StationaryDetector.Change.didMove->route()
+                                StationaryDetector.Change.none->Unit
+                            }
                         }
                         catch(e:CancellationException) {throw e}
                         catch(_:Exception) {finish(RecordingInterruption.historyUnavailable,startId)}
-                    }}},onError={scope.launch {commands.withLock {if(epoch==generation) finish(RecordingInterruption.locationUnavailable,startId)}}})
+                    }}}
+                    if(saveBattery) geofenceJob=scope.launch {
+                        StationaryGeofenceEvents.exits.collect {commands.withLock {
+                            if(epoch!=generation || !detector.isResting) return@withLock
+                            try {detector.reset();route()}
+                            catch(e:CancellationException) {throw e}
+                            catch(_:Exception) {finish(RecordingInterruption.locationUnavailable,startId)}
+                        }}
+                    }
+                    source.start(sampling,onPoints,onError)
                 }
-                attach(settings.routeSampling)
+                attach(settings.routeSampling,settings.saveBatteryWhenStill)
                 if(ticket!=null && !RecordingStartTickets.valid(ticket)) throw CancellationException()
                 RecordingRuntime.update(true)
                 refreshWidgets()
@@ -141,12 +169,12 @@ class RecordingService : Service() {
                 settingsJob?.cancel();settingsJob=scope.launch {
                     var applied=settings
                     graph.preferences.settings.collect {next->
-                        if(next.routeSampling==applied.routeSampling && next.stopAfterHours==applied.stopAfterHours) return@collect
+                        if(next.routeSampling==applied.routeSampling && next.stopAfterHours==applied.stopAfterHours && next.saveBatteryWhenStill==applied.saveBatteryWhenStill) return@collect
                         commands.withLock {
                             if(epoch!=generation) return@withLock
                             try {
                                 if(next.stopAfterHours!=applied.stopAfterHours) graph.history.updateDeadline(sessionId,next.stopAfterHours)
-                                if(next.routeSampling!=applied.routeSampling) {source.stop();attach(next.routeSampling)}
+                                if(next.routeSampling!=applied.routeSampling || next.saveBatteryWhenStill!=applied.saveBatteryWhenStill) {source.stop();attach(next.routeSampling,next.saveBatteryWhenStill)}
                                 applied=next
                             }
                             catch(e:CancellationException) {throw e}
@@ -206,12 +234,13 @@ class RecordingService : Service() {
     }
     private suspend fun finish(reason:RecordingInterruption?,startId:Int) {
         val wasActive=RecordingRuntime.active.value
-        generation++;source.stop()
+        generation++;source.stop();geofence.remove()
         graph.webhookController.permissionsChanged()
         summaryJob?.cancel();summaryJob=null;summary=null
         // Cancelled last, like the ticker: either may be the coroutine running this finish.
         val previousSettings=settingsJob;settingsJob=null
         val previousTicker=ticker;ticker=null
+        val previousGeofence=geofenceJob;geofenceJob=null
         try {
             graph.history.stop(reason?.code)
             if(wasActive) ActivityLog.process.record(if(reason==null) AppEvent.recordingStopped else AppEvent.recordingInterrupted)
@@ -222,12 +251,13 @@ class RecordingService : Service() {
             stopSelf(startId)
             previousTicker?.cancel()
             previousSettings?.cancel()
+            previousGeofence?.cancel()
         }
     }
     /** Home-screen widgets live in the app module; a package-scoped broadcast asks them to re-render. */
     private fun refreshWidgets() {runCatching {sendBroadcast(Intent(WIDGET_REFRESH).setPackage(packageName))}}
     private fun notification(detail:String,preparing:Boolean=false,stay:RecordingNotification.Stay?=null):Notification=RecordingNotification.build(this,CHANNEL,detail,preparing,startedAt,stay)
-    override fun onDestroy() {if(RecordingRuntime.active.value) ActivityLog.process.record(AppEvent.recordingInterrupted);generation++;source.stop();scope.cancel();RecordingRuntime.update(false);super.onDestroy()}
+    override fun onDestroy() {if(RecordingRuntime.active.value) ActivityLog.process.record(AppEvent.recordingInterrupted);generation++;source.stop();geofence.remove();scope.cancel();RecordingRuntime.update(false);super.onDestroy()}
     override fun onBind(intent:Intent?):IBinder?=null
     companion object {
         const val STOP="com.bontecou.whereday.STOP"
