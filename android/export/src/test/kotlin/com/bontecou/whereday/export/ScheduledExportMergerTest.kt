@@ -12,7 +12,7 @@ class ScheduledExportMergerTest {
     @Test fun matchesActualSwiftGeneratedMergeResults() {
         val fixture=requireNotNull(javaClass.getResourceAsStream("/ios-scheduled-merge.json")).bufferedReader().use {JsonParser.parseReader(it).asJsonObject}
         val cases=fixture["cases"].asJsonArray
-        assertEquals(22,cases.size())
+        assertEquals(23,cases.size())
         for(value in cases) {
             val c=value.asJsonObject;val format=ExportFormat.valueOf(c["format"].asString)
             if(c.has("error")) {
