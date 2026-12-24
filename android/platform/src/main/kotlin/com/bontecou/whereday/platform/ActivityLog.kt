@@ -12,6 +12,8 @@ enum class AppEvent(val level:String,val message:String) {
     reviewUnavailable("INFO","Google Play review request was unavailable."),
     recordingStarted("INFO","Location recording started."),
     recordingStopped("INFO","Location recording stopped."),
+    gpsResting("INFO","GPS resting."),
+    gpsBackOn("INFO","GPS back on."),
     recordingInterrupted("WARN","Location recording was interrupted. Check the recording screen."),
     recordingStartFailed("ERROR","Location recording could not start. Check permissions and retry."),
     recordingStopFailed("ERROR","Location recording could not stop. Check its current status."),

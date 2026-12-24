@@ -1931,6 +1931,8 @@
     <string name="visit_longitude">Longitud</string>
     <string name="visit_name">Nombre</string>
     <string name="visit_notes">Notas</string>
+    <string name="visit_open_in_maps">Abrir visita en Mapas</string>
+    <string name="visit_open_in_maps_failed">No se encontró ninguna aplicación de mapas para abrir esta visita.</string>
     <string name="visit_overlap_conflict">%1$s (%2$s–%3$s) está dentro de esta parada, así que no se puede recortar. Revisa las horas o guarda para conservar ambas visitas.</string>
     <string name="visit_overlap_message">Estas horas se superponen con tu visita a %1$s. Revisa las horas o guarda ambas visitas.</string>
     <string name="visit_overlap_now">ahora</string>

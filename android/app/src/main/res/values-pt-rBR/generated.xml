@@ -1982,6 +1982,8 @@
     <string name="visit_longitude">Longitude</string>
     <string name="visit_name">Nome</string>
     <string name="visit_notes">Notas</string>
+    <string name="visit_open_in_maps">Abrir visita no Mapas</string>
+    <string name="visit_open_in_maps_failed">Nenhum app de mapas encontrado para abrir esta visita.</string>
     <string name="visit_overlap_conflict">%1$s (%2$s–%3$s) fica dentro desta parada, então não é possível ajustar o horário. Revise os horários ou salve para manter as duas visitas.</string>
     <string name="visit_overlap_message">Estes horários se sobrepõem à sua visita a %1$s. Revise os horários ou salve as duas visitas.</string>
     <string name="visit_overlap_now">agora</string>

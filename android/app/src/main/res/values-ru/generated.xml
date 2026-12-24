@@ -2033,6 +2033,8 @@
     <string name="visit_longitude">Долгота</string>
     <string name="visit_name">Имя</string>
     <string name="visit_notes">Примечания</string>
+    <string name="visit_open_in_maps">Открыть посещение в Картах</string>
+    <string name="visit_open_in_maps_failed">Не найдено приложение карт, чтобы открыть это посещение.</string>
     <string name="visit_overlap_conflict">Посещение %1$s (%2$s–%3$s) целиком попадает в эту остановку, поэтому его нельзя обрезать. Проверьте время или сохраните, чтобы оставить оба посещения.</string>
     <string name="visit_overlap_message">Это время пересекается с вашим посещением места %1$s. Проверьте время или сохраните оба посещения.</string>
     <string name="visit_overlap_now">сейчас</string>
