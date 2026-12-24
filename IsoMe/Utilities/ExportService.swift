@@ -72,6 +72,8 @@ enum ExportFormat: CaseIterable, Hashable, Codable {
 /// Lossless audit payload shared by the human-readable and map export formats.
 /// Values are already filtered by the user's coordinate/name/address export options.
 struct VisitAuditMetadata: Codable {
+    /// Stable across exports, so readers can recognize a visit exported more than once.
+    let id: String?
     let source: String?
     let confirmationStatus: String?
     let confirmedAt: String?
@@ -106,6 +108,7 @@ struct VisitAuditMetadata: Codable {
 
     func fields() -> [(String, String)] {
         var result: [(String, String)] = []
+        if let id { result.append(("id", id)) }
         if let source { result.append(("source", String(describing: source))) }
         if let confirmationStatus { result.append(("confirmationStatus", String(describing: confirmationStatus))) }
         if let confirmedAt { result.append(("confirmedAt", String(describing: confirmedAt))) }
@@ -135,6 +138,7 @@ struct ExportService {
     // MARK: - JSON Export
 
     struct ExportableVisit: Codable {
+        let id: String?
         let latitude: Double?
         let longitude: Double?
         let arrivedAt: String
@@ -166,6 +170,7 @@ struct ExportService {
 
     private static func exportableVisit(_ visit: Visit, options: ExportOptions) -> ExportableVisit {
         ExportableVisit(
+            id: visit.id.uuidString,
             latitude: options.includeVisitCoordinates ? visit.latitude : nil,
             longitude: options.includeVisitCoordinates ? visit.longitude : nil,
             arrivedAt: iso8601Formatter.string(from: visit.arrivedAt),
@@ -194,6 +199,7 @@ struct ExportService {
     private static func auditMetadata(_ visit: Visit, options: ExportOptions) -> VisitAuditMetadata {
         let record = exportableVisit(visit, options: options)
         return VisitAuditMetadata(
+            id: record.id,
             source: record.source,
             confirmationStatus: record.confirmationStatus,
             confirmedAt: record.confirmedAt,

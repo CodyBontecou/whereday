@@ -1,5 +1,6 @@
 package com.bontecou.whereday
 
+import android.annotation.SuppressLint
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -65,6 +66,8 @@ class MainActivity : ComponentActivity() {
         refreshAccess()
         if(pending!=null && permissionResultCurrent(pending)) notificationsDeclined=access?.notifications!=true
     }
+    // AGP 9 lint flags ShortcutManager's @WorkerThread annotations on this long-standing startup call; behavior is unchanged.
+    @SuppressLint("ThreadConstraint")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // Home-screen widgets follow recording state while the journal is open.

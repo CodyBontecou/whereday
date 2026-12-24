@@ -1,4 +1,4 @@
-plugins { alias(libs.plugins.android.library); alias(libs.plugins.kotlin.android); alias(libs.plugins.ksp) }
+plugins { alias(libs.plugins.android.library); alias(libs.plugins.ksp) }
 android {
     namespace = "com.bontecou.whereday.data"
     compileSdk = 36

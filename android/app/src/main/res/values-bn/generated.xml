@@ -1931,6 +1931,8 @@
     <string name="visit_longitude">দ্রাঘিমাংশ</string>
     <string name="visit_name">নাম</string>
     <string name="visit_notes">নোট</string>
+    <string name="visit_open_in_maps">ম্যাপে ভিজিট খুলুন</string>
+    <string name="visit_open_in_maps_failed">এই ভিজিটটি খোলার জন্য কোনো ম্যাপ অ্যাপ পাওয়া যায়নি।</string>
     <string name="visit_overlap_conflict">%1$s (%2$s–%3$s) এই থামার ভেতরে পড়ে, তাই এটি ছাঁটা যাবে না। সময়গুলো দেখে নিন, অথবা দুটি ভিজিট রাখতে সংরক্ষণ করুন।</string>
     <string name="visit_overlap_message">এই সময়গুলো %1$s-এ আপনার ভিজিটের সাথে মিলে যায়। সময়গুলো দেখে নিন বা দুটি ভিজিটই সংরক্ষণ করুন।</string>
     <string name="visit_overlap_now">এখন</string>

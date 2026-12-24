@@ -40,7 +40,7 @@ The isolated provider-identity regression includes one real document-picker sele
 ANDROID_SERIAL=SERIAL ./gradlew :platform:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.bontecou.whereday.platform.PhotoIdentityTest
 ```
 
-The project pins Gradle 8.11.1 with its official distribution checksum, AGP 8.9.1, Kotlin 2.1.20 and a compatible Compose BOM. Compile and target SDK are 36; minimum SDK is 29. Dependency upgrades and API 29 device validation remain release-hardening work.
+The project pins Gradle 9.9.4 with its official distribution checksum, AGP 9.5.3 (with its built-in Kotlin), Kotlin 2.1.20 and a compatible Compose BOM. Compile and target SDK are 36; minimum SDK is 29. Dependency upgrades and API 29 device validation remain release-hardening work.
 
 Schedule goldens are generated from the current iOS interval source and the clean ExportAutomationKit checkout at the iOS project's pinned revision. JVM tests compare 5,880 daily/interval cases without requiring Swift. CI checks source hashes and the package pin:
 

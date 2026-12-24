@@ -94,6 +94,8 @@
     <string name="listening_stays_leaves">What stays · what leaves</string>
     <string name="listening_journal">Your journal</string>
     <string name="listening_journal_where">This phone only</string>
+    <string name="listening_save_battery">Save battery when still</string>
+    <string name="listening_save_battery_body">Rests the GPS after 5 min in one place; moving wakes it again</string>
     <string name="listening_place_names">Place names</string>
     <string name="listening_place_names_body">Network geocoding asks a map service</string>
     <string name="listening_sends">Webhooks and automatic exports</string>
