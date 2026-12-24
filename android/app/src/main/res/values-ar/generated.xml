@@ -2135,6 +2135,8 @@
     <string name="visit_longitude">خط الطول</string>
     <string name="visit_name">اسم</string>
     <string name="visit_notes">ملحوظات</string>
+    <string name="visit_open_in_maps">فتح الزيارة في الخرائط</string>
+    <string name="visit_open_in_maps_failed">لم يتم العثور على تطبيق خرائط لفتح هذه الزيارة.</string>
     <string name="visit_overlap_conflict">يقع %1$s (%2$s–%3$s) داخل هذا التوقف، لذا لا يمكن قصّه. راجع الأوقات، أو احفظ للإبقاء على الزيارتين.</string>
     <string name="visit_overlap_message">تتداخل هذه الأوقات مع زيارتك إلى %1$s. راجع الأوقات أو احفظ الزيارتين كلتيهما.</string>
     <string name="visit_overlap_now">الآن</string>

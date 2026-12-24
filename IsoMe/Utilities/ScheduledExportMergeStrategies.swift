@@ -151,7 +151,8 @@ struct CSVAppendMergeStrategy: ExportMergeStrategy {
 /// the new payload. Handles object roots (`{ "visits": [...] }`), top-level
 /// arrays (OwnTracks), and FeatureCollection-style payloads (Overland, GeoJSON).
 struct JSONArrayMergeStrategy: ExportMergeStrategy {
-    private static let identityKeys = ["id", "arrivedAt", "timestamp", "tst", "startedAt", "started_at"]
+    // Visits exported before they carried an `id` must still match, so arrival comes first.
+    private static let identityKeys = ["arrivedAt", "id", "timestamp", "tst", "startedAt", "started_at"]
 
     func merge(existing: String, new: String, file: PlannedExportFile) throws -> String {
         guard let existingData = existing.data(using: .utf8),
