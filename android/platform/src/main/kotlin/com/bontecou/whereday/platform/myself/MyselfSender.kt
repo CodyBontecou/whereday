@@ -136,7 +136,8 @@ class MyselfSendStateStore(private val preferences:SharedPreferences) {
 interface MyselfRecordSource {
     /** Artifacts for one local day (visits, then points), empty when the day has no records. */
     suspend fun artifacts(day:String,zone:ZoneId):List<MyselfArtifact>
-    /** Local days whose visits were edited after [since] (a rename, a correction, a confirmation). */
+    /** Local days whose visits were edited after [since] (a rename, a correction, a confirmation), plus the start days of
+     *  stays still open or ended since that day began (a stay is in its start day's file). */
     suspend fun editedDays(since:Instant,zone:ZoneId):Set<String>
     /** Local days that have records between [from] and [through] (inclusive), newest first, for history backfill. */
     suspend fun recordedDays(from:String,through:String,zone:ZoneId):List<String>
@@ -317,7 +318,10 @@ class DatabaseMyselfRecordSource(private val dao:HistoryDao):MyselfRecordSource 
         return MyselfArtifactBuilder.artifacts(visits,points,places,zone,setOf(day))
     }
 
-    override suspend fun editedDays(since:Instant,zone:ZoneId)=dao.myselfEditedArrivals(since).map {MyselfArtifactBuilder.day(it,zone)}.toSet()
+    // Departures can be recorded late with an earlier time, hence the start of the last send's day, not the instant.
+    // Unchanged files don't go out again.
+    override suspend fun editedDays(since:Instant,zone:ZoneId)=
+        dao.myselfEditedArrivals(since,since.atZone(zone).toLocalDate().atStartOfDay(zone).toInstant()).map {MyselfArtifactBuilder.day(it,zone)}.toSet()
 
     override suspend fun recordedDays(from:String,through:String,zone:ZoneId):List<String> {
         val first=runCatching {LocalDate.parse(from)}.getOrNull() ?: return emptyList()

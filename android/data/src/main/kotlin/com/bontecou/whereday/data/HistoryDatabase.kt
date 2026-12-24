@@ -223,7 +223,9 @@ interface HistoryDao {
     // myself.md sending: which local days have records, and which were edited since the last successful send.
     @Query("SELECT MIN(value_arrivedAt) FROM visits") suspend fun myselfEarliestVisit():Instant?
     @Query("SELECT MIN(value_time) FROM points") suspend fun myselfEarliestPoint():Instant?
-    @Query("SELECT value_arrivedAt FROM visits WHERE value_updatedAt>:since") suspend fun myselfEditedArrivals(since:Instant):List<Instant>
+    /** Arrivals of visits edited after [since], still open, or ended on or after [endedSince] (myself.md resends their day). */
+    @Query("SELECT value_arrivedAt FROM visits WHERE value_updatedAt>:since OR value_departedAt IS NULL OR value_departedAt>=:endedSince")
+    suspend fun myselfEditedArrivals(since:Instant,endedSince:Instant):List<Instant>
     @Query("SELECT EXISTS(SELECT 1 FROM visits WHERE value_arrivedAt>=:from AND value_arrivedAt<:until) OR EXISTS(SELECT 1 FROM points WHERE value_time>=:from AND value_time<:until)")
     suspend fun myselfHasRecords(from:Instant,until:Instant):Boolean
     @Query("SELECT * FROM places WHERE value_id=:id") suspend fun place(id:String):PlaceRow?
