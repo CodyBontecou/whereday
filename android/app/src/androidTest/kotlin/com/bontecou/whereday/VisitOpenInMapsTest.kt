@@ -30,4 +30,18 @@ class VisitOpenInMapsTest {
             assertEquals("geo:37.5,-122.25?q=37.5,-122.25(Blue%20Bottle)",sent[0].data.toString())
         }
     }
+    @Test fun noMapsAppShowsFallbackWithoutCrashing() {
+        val graph=com.bontecou.whereday.platform.AppGraph.from(InstrumentationRegistry.getInstrumentation().targetContext)
+        val visit=Visit("maps-visit-2",Coordinate(37.5,-122.25),java.time.Instant.parse("2026-01-01T10:00:00Z"),java.time.Instant.parse("2026-01-01T11:00:00Z"),"Blue Bottle")
+        var attempts=0
+        // Same path as VisitMapOpener.launch hitting ActivityNotFoundException: the opener reports false.
+        compose.setContent {MaterialTheme {VisitEditor(graph,visit,{},{_,_,_,_->},null,launchMaps={attempts++;false})}}
+        compose.onNodeWithContentDescription("Open visit in Maps").performClick()
+        compose.runOnIdle {assertEquals(1,attempts)}
+        compose.onNodeWithContentDescription("Open visit in Maps").assertIsDisplayed()
+    }
+    @Test fun openerReturnsFalseWhenNoActivityHandlesIntent() {
+        val ctx=InstrumentationRegistry.getInstrumentation().targetContext
+        assertFalse(VisitMapOpener.launch(ctx,Intent(Intent.ACTION_VIEW,android.net.Uri.parse("whereday-no-handler://x"))))
+    }
 }

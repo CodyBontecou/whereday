@@ -3,18 +3,17 @@
 # VisitOpenInMapsTest; this test checks what a person sees. It never taps the button, so no maps app is launched.
 # Layout note: this covers the phone dialog; the inline inspector (wide windows) shares the same header action slot.
 # Prerequisites: the disposable QA package com.bontecou.whereday.mapqa (never com.bontecou.whereday) on an English
-# Android emulator, freshly installed. DemoJournalActivity (mapQa-only) skips onboarding and seeds a synthetic
-# San Francisco week, so every run starts from the same state.
-# Side effects (QA package only): replaces the QA package's history with the synthetic week; nothing is saved here.
+# Android emulator, already onboarded and holding the synthetic San Francisco week (the same state the other mapqa
+# flows start from). It launches the normal launcher activity, so it depends on no mapQa-only class.
+# Side effects (QA package only): none; nothing is saved here.
 version: 1
 requires:
   platform: android
 steps:
-  - echo: Seed the synthetic journal and open the map home (onboarding is skipped).
+  - echo: Launch the app's normal launcher activity and open the map home.
   - tool: restart-app
     args:
       bundleId: com.bontecou.whereday.mapqa
-      activity: com.bontecou.whereday.DemoJournalActivity
   - await: { visible: { id: map-header-title }, timeout: 30000 }
   - await: { idle: true }
   - echo: Open today's timeline and then the seeded Ferry Building visit.
