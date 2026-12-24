@@ -4,6 +4,8 @@
 # journal with one synthetic outing today (not within ~20 minutes after midnight); every run starts from the same state.
 # Side effects (QA package only): replaces the QA package's history; the imperial variant stores a QA-only 1.5x font scale
 # and imperial units, and the other variants reset both.
+# Install first: `./gradlew :app:assembleMapQa` then `adb install -r app/build/outputs/apk/mapQa/app-mapQa.apk` from this branch. The runner does
+# not install apps; an older mapQa APK fails step 1 with "Activity class {...mapqa/...Demo*Activity} does not exist".
 version: 1
 requires:
   platform: android

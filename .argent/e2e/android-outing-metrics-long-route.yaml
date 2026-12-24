@@ -4,6 +4,8 @@
 # Android emulator, freshly installed. The mapQa-only DemoOutingLongActivity skips onboarding and replaces the journal with
 # one synthetic outing today (3,000 fixes one second apart, 50 minutes; not within ~1 hour after midnight).
 # Side effects (QA package only): replaces the QA package's history.
+# Install first: `./gradlew :app:assembleMapQa` then `adb install -r app/build/outputs/apk/mapQa/app-mapQa.apk` from this branch. The runner does
+# not install apps; an older mapQa APK fails step 1 with "Activity class {...mapqa/...Demo*Activity} does not exist".
 version: 1
 requires:
   platform: android
