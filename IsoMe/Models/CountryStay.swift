@@ -55,6 +55,7 @@ struct CountryStayDraft: Equatable {
             }
             throw error
         }
+        AtlasWidgetPublisher.requestRefresh()
         return stay
     }
 }
