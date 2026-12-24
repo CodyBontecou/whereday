@@ -621,6 +621,8 @@
     <string name="listening_place_names">Названия мест</string>
     <string name="listening_place_names_body">Сетевое геокодирование обращается к картографической службе</string>
     <string name="listening_remember">Сколько запоминать?</string>
+    <string name="listening_save_battery">Экономить заряд в покое</string>
+    <string name="listening_save_battery_body">Отключает GPS после 5 мин на одном месте; при движении включается снова</string>
     <string name="listening_sends">Вебхуки и автоэкспорт</string>
     <string name="listening_status_off">Сейчас запись не идёт</string>
     <string name="listening_status_on">Запись мест и маршрутов</string>
@@ -2045,6 +2047,8 @@
     <string name="visit_longitude">Долгота</string>
     <string name="visit_name">Имя</string>
     <string name="visit_notes">Примечания</string>
+    <string name="visit_open_in_maps">Открыть посещение в Картах</string>
+    <string name="visit_open_in_maps_failed">Не найдено приложение карт, чтобы открыть это посещение.</string>
     <string name="visit_overlap_conflict">Посещение %1$s (%2$s–%3$s) целиком попадает в эту остановку, поэтому его нельзя обрезать. Проверьте время или сохраните, чтобы оставить оба посещения.</string>
     <string name="visit_overlap_message">Это время пересекается с вашим посещением места %1$s. Проверьте время или сохраните оба посещения.</string>
     <string name="visit_overlap_now">сейчас</string>

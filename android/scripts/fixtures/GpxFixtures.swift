@@ -3,6 +3,7 @@ import Foundation
 // Synthetic transport models only. Renderers and Visit duration calculation are extracted verbatim.
 struct RawValue {let rawValue: String}
 struct Visit {
+    let id = UUID(uuidString: "8E0C7C1D-3E1B-4C33-9A41-6D3C1B2A0001")!
     let latitude: Double, longitude: Double
     let arrivedAt: Date, departedAt: Date?
     let exportLocationName: String?, address: String?, notes: String?

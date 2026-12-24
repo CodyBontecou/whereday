@@ -589,6 +589,8 @@
     <string name="listening_place_names">জায়গার নাম</string>
     <string name="listening_place_names_body">নেটওয়ার্ক জিওকোডিং একটি মানচিত্র পরিষেবাকে জিজ্ঞেস করে</string>
     <string name="listening_remember">কতটা মনে রাখবে?</string>
+    <string name="listening_save_battery">স্থির থাকলে ব্যাটারি বাঁচান</string>
+    <string name="listening_save_battery_body">একই জায়গায় ৫ মিনিট থাকলে GPS বিশ্রামে যায়; নড়াচড়া করলে আবার চালু হয়</string>
     <string name="listening_sends">ওয়েবহুক ও স্বয়ংক্রিয় রপ্তানি</string>
     <string name="listening_status_off">এখন রেকর্ড হচ্ছে না</string>
     <string name="listening_status_on">জায়গা ও রুট রেকর্ড হচ্ছে</string>
@@ -1943,6 +1945,8 @@
     <string name="visit_longitude">দ্রাঘিমাংশ</string>
     <string name="visit_name">নাম</string>
     <string name="visit_notes">নোট</string>
+    <string name="visit_open_in_maps">ম্যাপে ভিজিট খুলুন</string>
+    <string name="visit_open_in_maps_failed">এই ভিজিটটি খোলার জন্য কোনো ম্যাপ অ্যাপ পাওয়া যায়নি।</string>
     <string name="visit_overlap_conflict">%1$s (%2$s–%3$s) এই থামার ভেতরে পড়ে, তাই এটি ছাঁটা যাবে না। সময়গুলো দেখে নিন, অথবা দুটি ভিজিট রাখতে সংরক্ষণ করুন।</string>
     <string name="visit_overlap_message">এই সময়গুলো %1$s-এ আপনার ভিজিটের সাথে মিলে যায়। সময়গুলো দেখে নিন বা দুটি ভিজিটই সংরক্ষণ করুন।</string>
     <string name="visit_overlap_now">এখন</string>

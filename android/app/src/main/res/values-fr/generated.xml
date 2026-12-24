@@ -605,6 +605,8 @@
     <string name="listening_place_names">Noms de lieux</string>
     <string name="listening_place_names_body">Le géocodage réseau interroge un service de cartographie</string>
     <string name="listening_remember">Que doit-il retenir ?</string>
+    <string name="listening_save_battery">Économiser la batterie à l’arrêt</string>
+    <string name="listening_save_battery_body">Met le GPS au repos après 5 min au même endroit ; il se réveille dès que vous bougez</string>
     <string name="listening_sends">Webhooks et exports automatiques</string>
     <string name="listening_status_off">Aucun enregistrement en ce moment</string>
     <string name="listening_status_on">Enregistrement des lieux et trajets</string>
@@ -1994,6 +1996,8 @@
     <string name="visit_longitude">Longitude</string>
     <string name="visit_name">Nom</string>
     <string name="visit_notes">Notes</string>
+    <string name="visit_open_in_maps">Ouvrir la visite dans Maps</string>
+    <string name="visit_open_in_maps_failed">Aucune application de cartes trouvée pour ouvrir cette visite.</string>
     <string name="visit_overlap_conflict">%1$s (%2$s–%3$s) se situe dans cet arrêt et ne peut donc pas être raccourci. Vérifiez les heures, ou enregistrez pour conserver les deux visites.</string>
     <string name="visit_overlap_message">Ces heures chevauchent votre visite à %1$s. Vérifiez les heures ou enregistrez les deux visites.</string>
     <string name="visit_overlap_now">maintenant</string>

@@ -573,6 +573,8 @@
     <string name="listening_place_names">地点名称</string>
     <string name="listening_place_names_body">网络地理编码会向地图服务查询</string>
     <string name="listening_remember">要记住多少内容？</string>
+    <string name="listening_save_battery">静止时节省电量</string>
+    <string name="listening_save_battery_body">在同一地点停留5分钟后让GPS休眠；开始移动后会再次唤醒</string>
     <string name="listening_sends">Webhook 和自动导出</string>
     <string name="listening_status_off">当前未在记录</string>
     <string name="listening_status_on">正在记录地点和路线</string>
@@ -1892,6 +1894,8 @@
     <string name="visit_longitude">经度</string>
     <string name="visit_name">名称</string>
     <string name="visit_notes">笔记</string>
+    <string name="visit_open_in_maps">在地图中打开到访</string>
+    <string name="visit_open_in_maps_failed">未找到可打开此到访的地图应用。</string>
     <string name="visit_overlap_conflict">%1$s（%2$s–%3$s）位于此次停留时间之内，因此无法裁剪。请检查时间，或保存以保留两次到访。</string>
     <string name="visit_overlap_message">这些时间与你在%1$s的到访重叠。请检查时间，或同时保存这两次到访。</string>
     <string name="visit_overlap_now">现在</string>

@@ -653,6 +653,8 @@
     <string name="listening_place_names">أسماء الأماكن</string>
     <string name="listening_place_names_body">يستعلم الترميز الجغرافي عبر الشبكة من خدمة خرائط</string>
     <string name="listening_remember">ما مقدار ما يجب أن يتذكره؟</string>
+    <string name="listening_save_battery">توفير البطارية عند الثبات</string>
+    <string name="listening_save_battery_body">يوقف GPS بعد 5 دقائق في المكان نفسه، ويعمل مجددًا عند الحركة</string>
     <string name="listening_sends">Webhooks والتصدير التلقائي</string>
     <string name="listening_status_off">لا يسجّل الآن</string>
     <string name="listening_status_on">يسجّل الأماكن والمسارات</string>
@@ -2147,6 +2149,8 @@
     <string name="visit_longitude">خط الطول</string>
     <string name="visit_name">اسم</string>
     <string name="visit_notes">ملحوظات</string>
+    <string name="visit_open_in_maps">فتح الزيارة في الخرائط</string>
+    <string name="visit_open_in_maps_failed">لم يتم العثور على تطبيق خرائط لفتح هذه الزيارة.</string>
     <string name="visit_overlap_conflict">يقع %1$s (%2$s–%3$s) داخل هذا التوقف، لذا لا يمكن قصّه. راجع الأوقات، أو احفظ للإبقاء على الزيارتين.</string>
     <string name="visit_overlap_message">تتداخل هذه الأوقات مع زيارتك إلى %1$s. راجع الأوقات أو احفظ الزيارتين كلتيهما.</string>
     <string name="visit_overlap_now">الآن</string>

@@ -573,6 +573,8 @@
     <string name="listening_place_names">場所の名前</string>
     <string name="listening_place_names_body">ネットワークジオコーディングで地図サービスに問い合わせます</string>
     <string name="listening_remember">どのくらい記録しますか？</string>
+    <string name="listening_save_battery">静止中はバッテリーを節約</string>
+    <string name="listening_save_battery_body">同じ場所に5分いるとGPSを休止し、動き出すと再開します</string>
     <string name="listening_sends">Webhook と自動エクスポート</string>
     <string name="listening_status_off">現在は記録していません</string>
     <string name="listening_status_on">場所とルートを記録中</string>
@@ -1892,6 +1894,8 @@
     <string name="visit_longitude">経度</string>
     <string name="visit_name">名前</string>
     <string name="visit_notes">メモ</string>
+    <string name="visit_open_in_maps">マップで訪問を開く</string>
+    <string name="visit_open_in_maps_failed">この訪問を開ける地図アプリが見つかりません。</string>
     <string name="visit_overlap_conflict">%1$s（%2$s–%3$s）はこの立ち寄りの時間内にあるため、短縮できません。時刻を確認するか、保存して両方の訪問を残してください。</string>
     <string name="visit_overlap_message">この時間は %1$s への訪問と重なっています。時刻を確認するか、両方の訪問を保存してください。</string>
     <string name="visit_overlap_now">今</string>

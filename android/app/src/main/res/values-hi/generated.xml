@@ -589,6 +589,8 @@
     <string name="listening_place_names">जगहों के नाम</string>
     <string name="listening_place_names_body">नेटवर्क जियोकोडिंग एक मानचित्र सेवा से पूछती है</string>
     <string name="listening_remember">इसे कितना याद रखना चाहिए?</string>
+    <string name="listening_save_battery">स्थिर रहने पर बैटरी बचाएँ</string>
+    <string name="listening_save_battery_body">एक ही जगह 5 मिनट रहने पर GPS को आराम देता है; चलने पर फिर चालू हो जाता है</string>
     <string name="listening_sends">वेबहुक और स्वचालित निर्यात</string>
     <string name="listening_status_off">अभी रिकॉर्डिंग नहीं हो रही</string>
     <string name="listening_status_on">जगहें और रूट रिकॉर्ड हो रहे हैं</string>
@@ -1943,6 +1945,8 @@
     <string name="visit_longitude">देशांतर</string>
     <string name="visit_name">नाम</string>
     <string name="visit_notes">टिप्पणियाँ</string>
+    <string name="visit_open_in_maps">मानचित्र में विज़िट खोलें</string>
+    <string name="visit_open_in_maps_failed">इस विज़िट को खोलने के लिए कोई मैप ऐप नहीं मिला।</string>
     <string name="visit_overlap_conflict">%1$s (%2$s–%3$s) इस पड़ाव के अंदर आता है, इसलिए इसे छोटा नहीं किया जा सकता। समय जाँचें, या दोनों विज़िट रखने के लिए सहेजें।</string>
     <string name="visit_overlap_message">ये समय %1$s की आपकी विज़िट से टकराते हैं। समय की समीक्षा करें या दोनों विज़िट सहेजें।</string>
     <string name="visit_overlap_now">अभी</string>
