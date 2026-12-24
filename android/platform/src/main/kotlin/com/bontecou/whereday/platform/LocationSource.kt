@@ -20,6 +20,8 @@ interface LocationSource {
     /** Distance-based recording, as before time sampling existed. */
     suspend fun start(distanceMeters:Int,onPoints:(List<TrackPoint>)->Unit,onError:(Exception)->Unit)=
         start(RouteSamplingPolicy(RouteSamplingMode.distance,distanceMeters),onPoints,onError)
+    /** Low-power updates while the phone rests ("Save battery when still"): balanced accuracy, 100 m minimum movement. */
+    suspend fun startResting(onPoints:(List<TrackPoint>)->Unit,onError:(Exception)->Unit)
     fun stop()
 }
 
@@ -35,6 +37,18 @@ class FusedLocationSource internal constructor(private val allowed:()->Boolean,
         {receiver ->LocationServices.getFusedLocationProviderClient(context).removeLocationUpdates(receiver);Unit},sampling)
     @Volatile private var callback:LocationCallback?=null
     override suspend fun start(sampling:RouteSamplingPolicy,onPoints:(List<TrackPoint>)->Unit,onError:(Exception)->Unit) {
+        val visits=this.sampling==LocationSampling.visitsOnly
+        val route=sampling.locationRequest
+        begin(LocationRequest.Builder(if(visits || !route.highAccuracy) Priority.PRIORITY_BALANCED_POWER_ACCURACY else Priority.PRIORITY_HIGH_ACCURACY,
+            if(visits) 120_000L else route.intervalMillis)
+            .setMinUpdateIntervalMillis(if(visits) 60_000L else route.minUpdateIntervalMillis)
+            .setMinUpdateDistanceMeters(if(visits) 0f else route.minUpdateDistanceMeters)
+            .setMaxUpdateDelayMillis(if(visits) 300_000L else route.maxUpdateDelayMillis).setWaitForAccurateLocation(false).build(),onPoints,onError)
+    }
+    override suspend fun startResting(onPoints:(List<TrackPoint>)->Unit,onError:(Exception)->Unit) {
+        begin(restingRequest(),onPoints,onError)
+    }
+    private suspend fun begin(request:LocationRequest,onPoints:(List<TrackPoint>)->Unit,onError:(Exception)->Unit) {
         stop()
         if(!allowed()) throw SecurityException("Location permission is required")
         val receiver=object:LocationCallback() {
@@ -48,16 +62,6 @@ class FusedLocationSource internal constructor(private val allowed:()->Boolean,
             }
         }
         callback=receiver
-        // Dwell confirmation needs stationary samples. Route distance filtering would suppress
-        // them; Visits only deliberately uses no minimum displacement and no high-accuracy GPS.
-        // Time-based route sampling also asks for no minimum displacement (see RouteSamplingPolicy).
-        val visits=this.sampling==LocationSampling.visitsOnly
-        val route=sampling.locationRequest
-        val request=LocationRequest.Builder(if(visits || !route.highAccuracy) Priority.PRIORITY_BALANCED_POWER_ACCURACY else Priority.PRIORITY_HIGH_ACCURACY,
-            if(visits) 120_000L else route.intervalMillis)
-            .setMinUpdateIntervalMillis(if(visits) 60_000L else route.minUpdateIntervalMillis)
-            .setMinUpdateDistanceMeters(if(visits) 0f else route.minUpdateDistanceMeters)
-            .setMaxUpdateDelayMillis(if(visits) 300_000L else route.maxUpdateDelayMillis).setWaitForAccurateLocation(false).build()
         withTimeout(10_000) {suspendCancellableCoroutine {continuation ->
             continuation.invokeOnCancellation {
                 if(callback===receiver) callback=null
@@ -82,3 +86,8 @@ class FusedLocationSource internal constructor(private val allowed:()->Boolean,
     }
     override fun stop() {val old=callback;callback=null;old?.let {runCatching {remove(it)}}}
 }
+
+/** The request while resting: balanced power, and no update until the phone has moved 100 m. */
+internal fun restingRequest():LocationRequest=LocationRequest.Builder(Priority.PRIORITY_BALANCED_POWER_ACCURACY,60_000L)
+    .setMinUpdateIntervalMillis(60_000L).setMinUpdateDistanceMeters(StationaryPolicy.GEOFENCE_RADIUS_METERS)
+    .setMaxUpdateDelayMillis(0L).setWaitForAccurateLocation(false).build()
