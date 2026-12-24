@@ -227,29 +227,27 @@ private sealed interface OutingState {
 }
 
 private fun movingTimeText(resources:android.content.res.Resources,seconds:Double):String {
-    val total=seconds.roundToLong().coerceAtLeast(0);val hours=(total/3600).toInt();val minutes=((total%3600)/60).toInt()
+    val t=OutingMetricsFormat.movingTime(seconds)
     return when {
-        hours>0 && minutes==0 -> resources.getString(R.string.outing_moving_hours,hours)
-        hours>0 -> resources.getString(R.string.outing_moving_hours_minutes,hours,minutes)
-        minutes>0 -> resources.getString(R.string.outing_moving_minutes,minutes)
-        else -> resources.getString(R.string.outing_moving_seconds,(total%60).toInt())
+        t.hours>0 && t.minutes==0 -> resources.getString(R.string.outing_moving_hours,t.hours)
+        t.hours>0 -> resources.getString(R.string.outing_moving_hours_minutes,t.hours,t.minutes)
+        t.minutes>0 -> resources.getString(R.string.outing_moving_minutes,t.minutes)
+        else -> resources.getString(R.string.outing_moving_seconds,t.seconds)
     }
 }
 
 /** Distance, moving time, average moving speed and climb, then the speed chart (parity with the iOS route header). */
 @Composable private fun OutingRouteMetrics(metrics:RouteMetrics?,distanceMeters:Double,start:java.time.Instant,end:java.time.Instant,metric:Boolean,locale:Locale) {
     val resources=LocalContext.current.resources
-    val factor=if(metric) 3.6 else 2.23693629
-    val unit=if(metric) "km/h" else "mph"
+    val unit=OutingMetricsFormat.speedUnit(metric)
     val none=stringResource(R.string.outing_figure_unavailable)
-    val speedFormat=java.text.NumberFormat.getIntegerInstance(locale)
     val figures=listOf(
         todayDistance(distanceMeters,metric,locale) to stringResource(R.string.timeline_redesign_distance),
         (metrics?.let {movingTimeText(resources,it.movingSeconds)} ?: none) to stringResource(R.string.outing_figure_moving),
-        (metrics?.averageMovingSpeed?.let {"${speedFormat.format((it*factor).roundToLong())} $unit"} ?: none) to stringResource(R.string.outing_figure_average),
-        (metrics?.climbMeters?.let {"+"+speedFormat.format(Math.round(if(metric) it else it*3.28084))+if(metric) " m" else " ft"} ?: none) to stringResource(R.string.outing_figure_climb),
+        (metrics?.averageMovingSpeed?.let {OutingMetricsFormat.speedText(it,metric,locale)} ?: none) to stringResource(R.string.outing_figure_average),
+        (metrics?.climbMeters?.let {OutingMetricsFormat.climbText(it,metric,locale)} ?: none) to stringResource(R.string.outing_figure_climb),
     )
-    val columns=if(LocalDensity.current.fontScale>=1.3f) 2 else 4
+    val columns=OutingMetricsFormat.columns(LocalDensity.current.fontScale)
     Column(Modifier.testTag("outing-route-metrics")) {
         WdDivider()
         figures.chunked(columns).forEach {row->
@@ -261,8 +259,9 @@ private fun movingTimeText(resources:android.content.res.Resources,seconds:Doubl
         }
         WdDivider()
     }
-    if(metrics!=null && metrics.speedSamples.size>=2) {
-        val topLabel=metrics.topSpeedMetersPerSecond?.let {(it*factor).roundToLong().toInt()}
+    if(metrics!=null && OutingMetricsFormat.showsChart(metrics)) {
+        val topLabel=OutingMetricsFormat.topSpeed(metrics,metric)
+        val factor=OutingMetricsFormat.speedFactor(metric)
         val clock=remember(locale) {java.time.format.DateTimeFormatter.ofLocalizedTime(java.time.format.FormatStyle.SHORT).withLocale(locale).withZone(java.time.ZoneId.systemDefault())}
         val middle=start.plusMillis(java.time.Duration.between(start,end).toMillis()/2)
         val line=wd.placeInks[1];val description=if(topLabel!=null) stringResource(R.string.outing_speed_description_top,topLabel,unit) else stringResource(R.string.outing_speed_description)

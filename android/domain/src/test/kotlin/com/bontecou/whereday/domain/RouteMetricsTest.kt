@@ -1,10 +1,17 @@
 package com.bontecou.whereday.domain
 
+import java.time.Duration
 import java.time.Instant
 import org.junit.Assert.*
 import org.junit.Test
 
-/** Expected values follow the iOS `RouteMetrics` algorithm (RecordingSession.swift) worked by hand for each fixed route. */
+/**
+ * Most expectations follow the iOS `RouteMetrics` algorithm (RecordingSession.swift) worked by hand for each fixed route.
+ * The `swiftParity*` tests pin numbers produced by the Swift code itself: the `struct RouteMetrics` source was copied
+ * unchanged from IsoMe/Models/RecordingSession.swift into a throwaway macOS script (with a minimal `LocationPoint` whose
+ * `distance(to:)` is `CLLocation.distance(from:)`), compiled with swiftc and run on the fixed routes below; the values
+ * are printed with 17 significant digits.
+ */
 class RouteMetricsTest {
     private val t0 = Instant.parse("2026-06-01T10:00:00Z")
     private fun pt(second: Long, lat: Double = 10.0, alt: Double? = null) =
@@ -75,5 +82,71 @@ class RouteMetricsTest {
         // A coarse sample (every 150th fix, 750 s apart) sees only tracking gaps: it is no substitute for the full route.
         assertEquals(0.0, RouteMetrics.from(full.filterIndexed { index, _ -> index % 150 == 0 }).movingSeconds, 0.0)
         assertEquals(metrics, RouteMetrics.from(full.shuffled(java.util.Random(7))))
+    }
+
+    private fun swiftRoute(vararg p: Triple<Long, Double, Double?>) = RouteMetrics.from(p.map { (sec, lat, alt) -> pt(sec, lat, alt) })
+
+    @Test fun swiftParityStopsAndAGapOverTenMinutes() {
+        val m = swiftRoute(Triple(0, 10.0, null), Triple(10, 10.0001, null), Triple(20, 10.0002, null), Triple(50, 10.0003, null), Triple(750, 10.5, null), Triple(760, 10.5001, null))
+        assertEquals(55314.943831408462, m.distanceMeters, 55314.943831408462 * 1e-4)
+        assertEquals(30.0, m.movingSeconds, 0.0)
+        assertNull(m.climbMeters)
+        assertEquals(48, m.speedSamples.size) // 760 s => bucket max(15, 15.83) = 15.83 s
+        assertEquals(78.958143408177463, m.topSpeedMetersPerSecond!!, 78.958143408177463 * 1e-4)
+        assertEquals(1.1060776543044892, m.speedSamples[0].metersPerSecond, 1.1060776543044892 * 1e-4)
+        assertEquals(0.36869255143482976, m.speedSamples[2].metersPerSecond, 0.36869255143482976 * 1e-4)
+        assertEquals(78.958143408177463, m.speedSamples[25].metersPerSecond, 78.958143408177463 * 1e-4)
+        assertEquals(1.1061116055104843, m.speedSamples[47].metersPerSecond, 1.1061116055104843 * 1e-4)
+        assertEquals(7.9166666269302368, Duration.between(t0, m.speedSamples[0].time).toNanos() / 1e9, 1e-3)
+    }
+
+    @Test fun swiftParityClimbRouteWithTwoMeterHysteresis() {
+        val alts = listOf(0.0, 0.0, 0.0, 10.0, 10.0, 10.0)
+        val m = swiftRoute(*alts.mapIndexed { i, a -> Triple(i * 10L, 10.0 + i * 0.0001, a) }.toTypedArray())
+        assertEquals(55.303882715420947, m.distanceMeters, 55.303882715420947 * 1e-4)
+        assertEquals(50.0, m.movingSeconds, 0.0)
+        assertEquals(10.0, m.climbMeters!!, 1e-12)
+        assertEquals(4, m.speedSamples.size)
+        m.speedSamples.forEach { assertEquals(1.1060776543, it.metersPerSecond, 1e-4) }
+        assertEquals(1.1060776543241373, m.topSpeedMetersPerSecond!!, 1.1060776543241373 * 1e-4)
+    }
+
+    @Test fun swiftParityFewerThanThreeAltitudesHasNoClimb() {
+        val m = swiftRoute(Triple(0, 10.0, 1.0), Triple(10, 10.0001, 50.0), Triple(20, 10.0002, null), Triple(30, 10.0003, null))
+        assertNull(m.climbMeters)
+        assertEquals(33.182329629134678, m.distanceMeters, 33.182329629134678 * 1e-4)
+        assertEquals(30.0, m.movingSeconds, 0.0)
+        assertEquals(2, m.speedSamples.size)
+        assertEquals(1.1060776543044892, m.topSpeedMetersPerSecond!!, 1.1060776543044892 * 1e-4)
+    }
+
+    @Test fun swiftParityShortRouteBuckets() {
+        val m = swiftRoute(Triple(0, 10.0, null), Triple(10, 10.0001, null), Triple(20, 10.0002, null), Triple(30, 10.0004, null), Triple(60, 10.0005, null))
+        assertEquals(55.30388271542094, m.distanceMeters, 55.30388271542094 * 1e-4)
+        assertEquals(30.0, m.movingSeconds, 0.0)
+        listOf(1.1060776543044892, 1.6591164814665578, 0.0, 0.36869255143482976).forEachIndexed { i, v -> assertEquals(v, m.speedSamples[i].metersPerSecond, v * 1e-4 + 1e-12) }
+        assertEquals(1.6591164814665578, m.topSpeedMetersPerSecond!!, 1.6591164814665578 * 1e-4)
+    }
+
+    @Test fun swiftParityLongRouteUsesDurationOverFortyEightBuckets() {
+        val m = swiftRoute(*(0..40).map { Triple(it * 120L, 10.0 + it * 0.001, (it * 0.5) as Double?) }.toTypedArray())
+        assertEquals(4424.3152602043438, m.distanceMeters, 4424.3152602043438 * 1e-4)
+        assertEquals(4800.0, m.movingSeconds, 0.0)
+        assertEquals(18.0, m.climbMeters!!, 1e-9)
+        assertEquals(48, m.speedSamples.size)
+        assertEquals(0.92173339640575935, m.topSpeedMetersPerSecond!!, 0.92173339640575935 * 1e-4)
+        assertEquals(0.9217314034570461, m.speedSamples.first().metersPerSecond, 0.9217314034570461 * 1e-4)
+        assertEquals(0.9217333964041221, m.speedSamples.last().metersPerSecond, 0.9217333964041221 * 1e-4)
+        assertEquals(50.0, Duration.between(t0, m.speedSamples[0].time).toNanos() / 1e9, 1e-6)
+        assertEquals(4750.0, Duration.between(t0, m.speedSamples[47].time).toNanos() / 1e9, 1e-6)
+    }
+
+    @Test fun swiftParityRouteBeyondTheDisplaySamplingCap() {
+        val m = swiftRoute(*(0 until 6000).map { Triple(it * 5L, 10.0 + it * 0.00005, (it * 0.1) as Double?) }.toTypedArray())
+        assertEquals(33177.09529193402, m.distanceMeters, 33177.09529193402 * 1e-4)
+        assertEquals(29995.0, m.movingSeconds, 0.0)
+        assertEquals(598.5, m.climbMeters!!, 1e-6)
+        assertEquals(48, m.speedSamples.size)
+        assertEquals(1.1060974589650514, m.topSpeedMetersPerSecond!!, 1.1060974589650514 * 1e-4)
     }
 }
