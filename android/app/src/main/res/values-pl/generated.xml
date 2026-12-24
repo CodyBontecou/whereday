@@ -2033,6 +2033,8 @@
     <string name="visit_longitude">Długość geograficzna</string>
     <string name="visit_name">Nazwa</string>
     <string name="visit_notes">Notatki</string>
+    <string name="visit_open_in_maps">Otwórz wizytę w Mapach</string>
+    <string name="visit_open_in_maps_failed">Nie znaleziono aplikacji map, w której można otworzyć tę wizytę.</string>
     <string name="visit_overlap_conflict">%1$s (%2$s–%3$s) mieści się w całości w tym postoju, więc nie można jej przyciąć. Sprawdź godziny lub zapisz, aby zachować obie wizyty.</string>
     <string name="visit_overlap_message">Te godziny nakładają się na Twoją wizytę w: %1$s. Sprawdź godziny lub zapisz obie wizyty.</string>
     <string name="visit_overlap_now">teraz</string>

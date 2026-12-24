@@ -2,9 +2,9 @@
   "provenance": {
     "exportkitRevision": "17993dc0361c41145dc6429738ed369d9976e550",
     "sha256": {
-      "IsoMe/Utilities/ScheduledExportMergeStrategies.swift": "136d5e5883d00d5f84cd892bee98e4945ae57e93c7a8e8ea6fef53cba8a929c6",
+      "IsoMe/Utilities/ScheduledExportMergeStrategies.swift": "6f1d9ca49b24d7c5ad330005d20619d4a8547ab0f0f9c5618dd84aa4011ceef4",
       "android/scripts/fixtures/MergeFixtures.swift": "581fc1d666f297cc05960b8484605818f2029d593956fb53c436316b20e405ff",
-      "android/scripts/fixtures/scheduled-merge-inputs.json": "84030eb6bc443757896506765ee458b6ffe362fe12f16a0851c6e5f2d780e065"
+      "android/scripts/fixtures/scheduled-merge-inputs.json": "46d48f756e0973466fd491b416745476a07bc3d0f4cc0a196ee4b06718aa2446"
     }
   },
   "cases": [
@@ -161,6 +161,13 @@
       "format": "owntracks",
       "incoming": "[{\"tst\":1},{\"tst\":1000},{\"tst\":0}]",
       "name": "json-equivalent-number-identities"
+    },
+    {
+      "existing": "{\"visits\":[{\"arrivedAt\":\"2026-05-04T08:00:00Z\",\"name\":\"before ids\"}]}",
+      "expected": "{\n  \"visits\" : [\n    {\n      \"arrivedAt\" : \"2026-05-04T08:00:00Z\",\n      \"name\" : \"before ids\"\n    },\n    {\n      \"arrivedAt\" : \"2026-05-04T11:00:00Z\",\n      \"id\" : \"two\"\n    }\n  ]\n}\n",
+      "format": "json",
+      "incoming": "{\"visits\":[{\"id\":\"one\",\"arrivedAt\":\"2026-05-04T08:00:00Z\",\"name\":\"with id\"},{\"id\":\"two\",\"arrivedAt\":\"2026-05-04T11:00:00Z\"}]}",
+      "name": "json-arrival-before-new-id"
     }
   ]
 }

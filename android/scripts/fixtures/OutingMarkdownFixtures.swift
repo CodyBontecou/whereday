@@ -5,6 +5,7 @@ struct ExportOptions {
     var includePointAltitude=true,includePointSpeed=true,includePointAccuracy=true,includePointOutlierFlag=true
 }
 struct Visit {
+    let id = UUID(uuidString: "8E0C7C1D-3E1B-4C33-9A41-6D3C1B2A0001")!
     var arrivedAt:Date
     var latitude=0.0,longitude=0.0
     var departedAt:Date?=nil,locationName:String?=nil,customName:String?=nil,address:String?=nil,notes:String?=nil

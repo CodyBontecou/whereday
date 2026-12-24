@@ -37,6 +37,8 @@ data class AppSettings(val onboarded: Boolean = false, val appearance: String = 
     val recapPlaceNames:Boolean=false,
     /** Ids of Suggested-from-photos stops the person dismissed (iOS dismissedPhotoVisitSuggestions). */
     val dismissedPhotoVisits:Set<String> = emptySet(),
+    /** Settings › How Whereday listens › Save battery when still (iOS saveBatteryWhenStill). */
+    val saveBatteryWhenStill:Boolean=false,
     /** Settings › Recording › Default transport mode: a [com.bontecou.whereday.domain.TravelMode] name, or "automatic" (iOS defaultTravelMode). */
     val defaultTravelMode:String=AUTOMATIC_TRAVEL_MODE) {
     /** The mode new outings start with; null (Automatic) keeps inferring it from GPS speed. */
@@ -118,6 +120,7 @@ class AppPreferences internal constructor(private val store:DataStore<Preference
         val recapQuiet=booleanPreferencesKey("recap_skip_quiet")
         val recapNames=booleanPreferencesKey("recap_place_names")
         val dismissedPhotoVisits=stringSetPreferencesKey("dismissed_photo_visit_suggestions")
+        val saveBatteryWhenStill=booleanPreferencesKey("saveBatteryWhenStill")
         val defaultTravelMode=stringPreferencesKey("defaultTravelMode")
     }
     private fun read(p: Preferences) = AppSettings(p[Keys.onboarded] ?: false, p[Keys.appearance] ?: "system", p[Keys.metric] ?: true, p[Keys.distance] ?: 5, p[Keys.hours] ?: 0, p[Keys.geocoding] ?: true, p[Keys.folder],
@@ -125,7 +128,7 @@ class AppPreferences internal constructor(private val store:DataStore<Preference
         MapLayerSettings(p[Keys.mapPath] ?: true,p[Keys.mapPoints] ?: false,p[Keys.mapVisits] ?: true,p[Keys.mapEndpoints] ?: true,p[Keys.mapStraight] ?: false,p[Keys.mapLive] ?: true,p[Keys.mapSuggestions] ?: false,p[Keys.mapOnline] ?: true,p[Keys.mapFullRoutes] ?: false),
         com.bontecou.whereday.domain.RouteSamplingMode.fromKey(p[Keys.routeMode]).key,p[Keys.routeInterval]?.takeIf {it in com.bontecou.whereday.domain.RouteSamplingPolicy.INTERVAL_OPTIONS} ?: com.bontecou.whereday.domain.RouteSamplingPolicy.DEFAULT_INTERVAL_SECONDS,
         p[Keys.onboardingIntents],p[Keys.recapFrequency],p[Keys.recapMinute]?.takeIf {it in 0 until 24*60} ?: com.bontecou.whereday.domain.RecapSettings.DEFAULT_MINUTE,
-        p[Keys.recapQuiet] ?: true,p[Keys.recapNames] ?: false,p[Keys.dismissedPhotoVisits].orEmpty(),
+        p[Keys.recapQuiet] ?: true,p[Keys.recapNames] ?: false,p[Keys.dismissedPhotoVisits].orEmpty(),p[Keys.saveBatteryWhenStill] ?: false,
         p[Keys.defaultTravelMode]?.takeIf {stored->com.bontecou.whereday.domain.TravelMode.entries.any {it.name==stored}} ?: AUTOMATIC_TRAVEL_MODE)
     val settings = store.data.map(::read)
     suspend fun update(transform: (AppSettings) -> AppSettings) { store.edit { p ->
@@ -137,6 +140,7 @@ class AppPreferences internal constructor(private val store:DataStore<Preference
         require(value.photoEpoch.length<=128)
         p[Keys.photoEpoch]=value.photoEpoch
         p[Keys.dismissedPhotoVisits]=value.dismissedPhotoVisits
+        p[Keys.saveBatteryWhenStill]=value.saveBatteryWhenStill
         require(value.defaultTravelMode==AUTOMATIC_TRAVEL_MODE || value.defaultTravelModeChoice!=null)
         p[Keys.defaultTravelMode]=value.defaultTravelMode
         p[Keys.photos]=value.showPhotoMarkers;p[Keys.photoImages]=value.showPhotoImages;p[Keys.photoLocations]=value.requestPhotoLocations;p[Keys.autoPhotos]=value.automaticPhotoSync

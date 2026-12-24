@@ -154,6 +154,7 @@ struct AtlasView: View {
                     .font(TE.mono(.caption2))
                     .tracking(1.5)
                     .foregroundStyle(TE.textMuted)
+                    .accessibilityIdentifier("atlas-header")
                 HStack(spacing: 4) {
                     Text(range == .all ? String(localized: "All years") : String(year))
                         .font(TE.editorial(.largeTitle))
@@ -687,8 +688,7 @@ struct CountryAtlas {
     /// The saved Home's country: the most common country among recorded visits (then points)
     /// inside Home's radius, else a cached reverse geocode of Home's coordinate. Nil with no Home,
     /// or while Home's country is still unknown.
-    @MainActor
-    static func homeCountryCode(homePlaces: [SavedPlace], visits: [Visit], points: [LocationPoint]) -> String? {
+    nonisolated static func homeCountryCode(homePlaces: [SavedPlace], visits: [Visit], points: [LocationPoint]) -> String? {
         guard let home = homePlaces.max(by: { $0.updatedAt < $1.updatedAt }) else { return nil }
         var counts: [String: Int] = [:]
         for visit in visits {
@@ -727,9 +727,12 @@ struct CountryAtlas {
         TE.adaptive(0x4B4F8F, 0xA2A6E2)  // indigo
     ]
 
+    func inkIndex(for countryCode: String) -> Int {
+        (rank[countryCode] ?? 0) % Self.inks.count
+    }
+
     func ink(for countryCode: String) -> Color {
-        let index = rank[countryCode] ?? 0
-        return Self.inks[index % Self.inks.count]
+        Self.inks[inkIndex(for: countryCode)]
     }
 
     /// For each of the country's days, the other countries present that day.
@@ -778,7 +781,7 @@ enum HomeCountryCache {
     private static let key = "atlas.homeCountryByCell.v1"
     private static var inFlight = Set<String>()
 
-    static func country(latitude: Double, longitude: Double) -> String? {
+    nonisolated static func country(latitude: Double, longitude: Double) -> String? {
         let cache = UserDefaults.standard.dictionary(forKey: key) as? [String: String] ?? [:]
         return cache[LocalityResolver.cell(latitude: latitude, longitude: longitude)]
     }

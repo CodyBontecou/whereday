@@ -1322,6 +1322,7 @@ final class LocationViewModel {
     func deleteVisit(_ visit: Visit) {
         modelContext.delete(visit)
         try? modelContext.save()
+        AtlasWidgetPublisher.requestRefresh()
         loadData()
     }
 
@@ -1405,6 +1406,7 @@ final class LocationViewModel {
         rememberConfirmedPlace(for: visit)
 
         try? modelContext.save()
+        AtlasWidgetPublisher.requestRefresh()
         loadTodayVisits()
         loadAllVisits()
         loadMapLocationPoints(in: mapDateRange)
@@ -1416,6 +1418,7 @@ final class LocationViewModel {
         visit.restoreOriginalValues()
 
         try? modelContext.save()
+        AtlasWidgetPublisher.requestRefresh()
         loadTodayVisits()
         loadAllVisits()
         loadMapLocationPoints(in: mapDateRange)
@@ -1719,6 +1722,7 @@ final class LocationViewModel {
             try modelContext.delete(model: SavedPlace.self)
             try modelContext.delete(model: CountryStay.self)
             try modelContext.save()
+            AtlasWidgetPublisher.requestRefresh()
             allRecordingSessions = []
             locationPoints = []
             todayLocationPoints = []

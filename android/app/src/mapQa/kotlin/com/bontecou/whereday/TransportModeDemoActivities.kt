@@ -119,8 +119,12 @@ class TransportModeMigrationActivity:ComponentActivity() {
                 val db=HistoryDatabase.create(this@TransportModeMigrationActivity,name)
                 try {
                     val sessions=db.history().observeSessions().first().map {it.value}.sortedBy {it.startedAt}
+                    val files=com.bontecou.whereday.platform.ExportFiles(this@TransportModeMigrationActivity,db) {}
+                    val prepared=files.prepareOuting("old-a",ExportFormat.json)
+                    val exported=prepared.files.single().file.readText()
+                    files.discard(prepared)
                     "v12 -> v13 migration\nsessions=${sessions.size} points=${db.history().totalPointCount()}\n"+
-                        sessions.joinToString("\n") {"session ${it.id} name=${it.name} travelMode=${it.travelMode} source=${it.travelModeSource}"}
+                        sessions.joinToString("\n") {"session ${it.id} name=${it.name} travelMode=${it.travelMode} source=${it.travelModeSource}"}+"\nexport of old-a\n"+exported
                 } finally {db.close()}
             }
             showText(report)
