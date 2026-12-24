@@ -1,6 +1,6 @@
 {
   "provenance": {
-    "IsoMe/Models/CountryStay.swift": "37d3ac74ed574206c519813013eb12ea00f218d8e8da8fb5be8870cf2f4d927d",
+    "IsoMe/Models/CountryStay.swift": "bc674b521c3b914494faf3d676aa9e79c5d9ae4dcb92ff4f3a0a04ffb6f36acf",
     "android/scripts/fixtures/CountryCsvFixtures.swift": "d53584139d3bf9d1ec5f1bf89573ecc3f5f15549690e1a359739af98ec7ef3bb",
     "android/scripts/fixtures/country-csv-inputs.json": "8bb6d0e3d32a49b4b627638cc399e9d5fd597ad0d992bbd7d3982e3f26a87aa7"
   },
