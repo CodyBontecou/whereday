@@ -1,11 +1,12 @@
-# The Atlas Home Screen widget's link (whereday://atlas, set with widgetURL) opens the Atlas tab
-# while the app is running. This opens the exact URL a widget tap sends; the widget gallery and a
-# Home Screen tap are not driven here (the springboard cannot be driven reliably).
+# The Atlas Home Screen widget's link (whereday://atlas, set with widgetURL) selects the Atlas tab
+# while the app is running. The test sends the exact URL a widget tap sends; the widget gallery is
+# not driven here (the springboard cannot be driven reliably on the runner).
 # Prerequisites: an iOS simulator with a Debug install of Whereday.
 # Side effects: --seed-screenshot-data replaces all data with synthetic sample days.
-# Pre-existing system alerts (e.g. a notification prompt) left on the simulator can cover the app.
-# Coordinate exception: the system "Open in Whereday?" prompt has no ids; Open is tapped at its
-# recorded centre (0.684, 0.542).
+# Coordinate exceptions: the system prompts have no ids. A fresh install asks for notifications
+# (Don't Allow at 0.316, 0.593) and the first whereday:// link asks "Open in Whereday?" (Open at
+# 0.684, 0.542). Where a prompt has already been answered, the tap lands on empty or harmless
+# space (the map; the right of the Atlas legend).
 version: 1
 requires:
   platform: ios
@@ -20,13 +21,17 @@ steps:
           - (en)
           - -AppleLocale
           - en_US
+  - echo: Let a first-run notification prompt appear, answer it, then wait for the map.
+  - wait: 6000
+  - tap: { x: 0.316, y: 0.593 }
+  - wait: 1000
   - tool: await-ui-element
     args:
       condition: visible
       selector:
-        identifier: map-peek-card
+        identifier: map-range-today
       timeoutMs: 30000
-  - wait: 1000
+  - echo: Send the widget link; the Atlas header must appear.
   - tool: open-url
     args:
       url: whereday://atlas
@@ -36,5 +41,5 @@ steps:
     args:
       condition: visible
       selector:
-        text: ATLAS · A YEAR IN DAYS
-      timeoutMs: 15000
+        identifier: atlas-header
+      timeoutMs: 20000

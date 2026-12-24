@@ -154,6 +154,7 @@ struct AtlasView: View {
                     .font(TE.mono(.caption2))
                     .tracking(1.5)
                     .foregroundStyle(TE.textMuted)
+                    .accessibilityIdentifier("atlas-header")
                 HStack(spacing: 4) {
                     Text(range == .all ? String(localized: "All years") : String(year))
                         .font(TE.editorial(.largeTitle))
