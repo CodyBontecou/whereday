@@ -33,12 +33,13 @@ class RecordingService : Service() {
     private var summaryJob:Job?=null
     private var settingsJob:Job?=null
     private var geofenceJob:Job?=null
+    private var restingNow=false
     private val geofence by lazy {StationaryGeofence(this)}
     private var summary:PointSummary?=null
     private var metric=true
     private var startedAt:Instant?=null
     override fun onCreate() {
-        super.onCreate();source=FusedLocationSource(this)
+        super.onCreate();source=if(QaScriptedLocation.allowed(packageName)) ScriptedLocationSource(QaScriptedLocation.moveAfterRest) else FusedLocationSource(this)
         graph.journalClear // Every service entry initializes receipt recovery; Stop never waits on it.
         updateChannel()
     }
@@ -116,11 +117,12 @@ class RecordingService : Service() {
                 suspend fun attach(sampling:RouteSamplingPolicy,saveBattery:Boolean) {
                     val sampler=RouteSampler(sampling)
                     val detector=StationaryDetector()
+                    restingNow=false
                     geofenceJob?.cancel();geofenceJob=null;geofence.remove()
                     lateinit var onPoints:(List<TrackPoint>)->Unit
                     val onError:(Exception)->Unit={scope.launch {commands.withLock {if(epoch==generation) finish(RecordingInterruption.locationUnavailable,startId)}}}
                     // "Save battery when still": rest the GPS behind a balanced-power request and an exit geofence, resume on movement.
-                    suspend fun route() {geofence.remove();source.start(sampling,onPoints,onError);ActivityLog.process.record(AppEvent.gpsBackOn)}
+                    suspend fun route() {geofence.remove();source.start(sampling,onPoints,onError);restingNow=false;ActivityLog.process.record(AppEvent.gpsBackOn)}
                     onPoints={points ->scope.launch {commands.withLock {
                         if(epoch!=generation) return@withLock
                         try {
@@ -130,6 +132,7 @@ class RecordingService : Service() {
                                 StationaryDetector.Change.didRest->{
                                     source.startResting(onPoints,onError)
                                     detector.anchor?.let {geofence.register(it.coordinate)}
+                                    restingNow=true
                                     ActivityLog.process.record(AppEvent.gpsResting)
                                 }
                                 StationaryDetector.Change.didMove->route()
@@ -174,7 +177,12 @@ class RecordingService : Service() {
                             if(epoch!=generation) return@withLock
                             try {
                                 if(next.stopAfterHours!=applied.stopAfterHours) graph.history.updateDeadline(sessionId,next.stopAfterHours)
-                                if(next.routeSampling!=applied.routeSampling || next.saveBatteryWhenStill!=applied.saveBatteryWhenStill) {source.stop();attach(next.routeSampling,next.saveBatteryWhenStill)}
+                                if(next.routeSampling!=applied.routeSampling || next.saveBatteryWhenStill!=applied.saveBatteryWhenStill) {
+                                    // Turning the switch off while resting brings the route request back at once.
+                                    val wasResting=restingNow
+                                    source.stop();attach(next.routeSampling,next.saveBatteryWhenStill)
+                                    if(wasResting) ActivityLog.process.record(AppEvent.gpsBackOn)
+                                }
                                 applied=next
                             }
                             catch(e:CancellationException) {throw e}
