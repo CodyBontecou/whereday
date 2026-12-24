@@ -61,6 +61,11 @@ struct IsoMeApp: App {
                     handleDeepLink(url)
                 }
                 .task {
+                    // Country days change without a location update; keep the Atlas widget current.
+                    guard AppModelStore.openFailure == nil else { return }
+                    await AtlasWidgetPublisher.shared.startObserving(container: sharedModelContainer)
+                }
+                .task {
                     // Anonymous setup counts: region rule, then whatever the last session left queued.
                     await AppMilestoneRecorder.shared.start()
                 }
@@ -112,6 +117,8 @@ struct IsoMeApp: App {
             manualVisitRouter.open(url)
         case "stop":
             NotificationCenter.default.post(name: .stopTracking, object: nil)
+        case "atlas":
+            if let tab = MainTabOpenRequest.tab(forHost: url.host) { MainTabOpenRequest.shared.open(tab) }
         default:
             break
         }
