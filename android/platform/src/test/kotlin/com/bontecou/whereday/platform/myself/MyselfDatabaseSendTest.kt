@@ -53,6 +53,21 @@ class MyselfDatabaseSendTest {
         assertTrue(source.artifacts("2026-12-19",berlin).isEmpty())
     }
 
+    @Test fun aStayOverSeveralDaysSendsItsStartDayAgainWhenItEnds()=runBlocking {
+        val source=DatabaseMyselfRecordSource(dao)
+        val utc=ZoneId.of("UTC")
+        val trip=Visit(id="trip",coordinate=Coordinate(48.85,2.35),arrivedAt=Instant.parse("2026-12-15T10:00:00Z"))
+        dao.put(VisitRow(trip))
+        dao.put(VisitRow(Visit(id="earlier",coordinate=Coordinate(48.86,2.34),arrivedAt=Instant.parse("2026-12-10T10:00:00Z"),
+            departedAt=Instant.parse("2026-12-10T11:00:00Z"))))
+        val lastSend=Instant.parse("2026-12-21T11:00:00Z")
+        assertEquals("still open",setOf("2026-12-15"),source.editedDays(lastSend,utc))
+        // Ended before the last send's instant but on its day: a late departure still sends the start day again.
+        dao.put(VisitRow(trip.copy(departedAt=Instant.parse("2026-12-21T05:00:00Z"))))
+        assertEquals(setOf("2026-12-15"),source.editedDays(lastSend,utc))
+        assertEquals(emptySet<String>(),source.editedDays(Instant.parse("2026-12-22T11:00:00Z"),utc))
+    }
+
     @Test fun automaticExportSendsToMyselfInsteadOfWritingFiles()=runBlocking {
         val files=ExportFiles(context,db) {}
         var result:ScheduledSendResult?=ScheduledSendResult.sent

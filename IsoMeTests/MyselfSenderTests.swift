@@ -1,4 +1,5 @@
 import XCTest
+import SwiftData
 @testable import IsoMe
 
 /// Synthetic records only. Covers "only what's new", catching up, today as partial, failures and history backfill.
@@ -168,6 +169,29 @@ final class MyselfSenderTests: XCTestCase {
         XCTAssertNil(state.backfillFrom, "history stops")
         XCTAssertFalse(state.needsSending(MyselfArtifact(kind: .points, ownerDate: "2025-11-01", bytes: Data("old".utf8), recordCount: 2), complete: true))
         XCTAssertEqual(MyselfRunText.failureLine(.historyLimit), "Not sent: older than the history your myself.md plan keeps")
+    }
+
+    @MainActor
+    func testAStayOverSeveralDaysSendsItsStartDayAgainWhenItEnds() async throws {
+        let container = try ModelContainer(for: Visit.self, LocationPoint.self, RecordingSession.self,
+                                           SavedPlace.self, PhotoMoment.self, CountryStay.self,
+                                           configurations: ModelConfiguration(isStoredInMemoryOnly: true))
+        let trip = Visit(latitude: 48.85, longitude: 2.35, arrivedAt: at("2026-12-15T10:00:00Z"))
+        let earlier = Visit(latitude: 48.86, longitude: 2.34, arrivedAt: at("2026-12-10T10:00:00Z"), departedAt: at("2026-12-10T11:00:00Z"))
+        container.mainContext.insert(trip)
+        container.mainContext.insert(earlier)
+        try container.mainContext.save()
+        let source = SwiftDataMyselfRecordSource(container: container)
+        let lastSend = at("2026-12-21T11:00:00Z")
+        let open = try await source.editedDays(since: lastSend, timeZone: utc)
+        XCTAssertEqual(open, ["2026-12-15"], "still open")
+        // Ended before the last send's instant but on its day: a late departure still sends the start day again.
+        trip.departedAt = at("2026-12-21T05:00:00Z")
+        try container.mainContext.save()
+        let ended = try await source.editedDays(since: lastSend, timeZone: utc)
+        XCTAssertEqual(ended, ["2026-12-15"])
+        let later = try await source.editedDays(since: at("2026-12-22T11:00:00Z"), timeZone: utc)
+        XCTAssertEqual(later, [])
     }
 
     func testRunHistoryKeepsTheLatestTwenty() {

@@ -96,7 +96,8 @@ struct MyselfSendStateStore: Sendable {
 protocol MyselfRecordSource: Sendable {
     /// Artifacts for one local day (visits, then points), empty when the day has no records.
     func artifacts(day: String, timeZone: TimeZone) async throws -> [MyselfArtifact]
-    /// Local days whose visits were edited after `date` (a rename, a correction, a confirmation).
+    /// Local days whose visits were edited after `date` (a rename, a correction, a confirmation), plus the start days of
+    /// stays still open or ended since that day began (a stay is in its start day's file).
     func editedDays(since date: Date, timeZone: TimeZone) async throws -> Set<String>
     /// Local days that have records between `from` and `through` (inclusive), for history backfill.
     func recordedDays(from: String, through: String, timeZone: TimeZone) async throws -> [String]
@@ -306,10 +307,14 @@ struct SwiftDataMyselfRecordSource: MyselfRecordSource {
 
     func editedDays(since date: Date, timeZone: TimeZone) async throws -> Set<String> {
         let context = ModelContext(container)
-        let edited = try context.fetch(FetchDescriptor<Visit>(predicate: #Predicate { visit in
-            visit.updatedAt != nil && visit.updatedAt! > date
-        }))
         let calendar = MyselfArtifactBuilder.gregorian(timeZone)
+        // A stay lives in its start day's file, so a stay that is still open, or ended on or after the day of the last
+        // send, sends its start day again (unchanged files don't go out). Departures can be recorded late with an
+        // earlier time, hence the day, not the instant.
+        let dayStart = calendar.startOfDay(for: date)
+        let edited = try context.fetch(FetchDescriptor<Visit>(predicate: #Predicate { visit in
+            (visit.updatedAt != nil && visit.updatedAt! > date) || visit.departedAt == nil || visit.departedAt! >= dayStart
+        }))
         return Set(edited.map { MyselfArtifactBuilder.dayString($0.arrivedAt, calendar: calendar) })
     }
 
