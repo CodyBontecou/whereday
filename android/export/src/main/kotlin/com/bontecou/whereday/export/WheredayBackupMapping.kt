@@ -21,8 +21,8 @@ data class RestoredPhotoMoment(val moment:PhotoMoment,val lastSyncedAt:Instant)
  *   session's time window (as Android's outing export/detail already use), so restored points have no sessionId.
  * - Outings: `customName`→name, notes kept; `receivedLocationCount`, `distanceFilterMeters` and route sampling are
  *   dropped (Android records sampling in its settings, not per outing).
- * - Saved places: name/coordinate/address kept; radius is clamped to Android's 25 m–10 km range; `createdAt`,
- *   `updatedAt`, `kindRaw` and `notes` are dropped. A blank name cannot be stored and is reported as unsupported.
+ * - Saved places: name/coordinate/address kept; radius is clamped to Android's 25 m–10 km range; `kindRaw` and `notes` round-trip
+ *   (an unknown kind is dropped); `createdAt` and `updatedAt` are dropped. A blank name cannot be stored and is reported as unsupported.
  * - Country stays: `note` is dropped; a code Android's region list does not know is reported as unsupported.
  * - Photo matches: only Android `content://` references are restorable. An iOS Photos identifier is meaningless
  *   here and is reported as unsupported rather than creating a dangling match. Unknown coordinate sources likewise.
@@ -68,7 +68,7 @@ object WheredayBackupMapping {
     fun session(record:BackupSessionRecord):RecordingSession=RecordingSession(androidId(record.id),instant(record.startedAt),record.endedAt?.let(::instant),record.customName,record.notes)
 
     fun place(record:BackupSavedPlaceRecord):SavedPlace?=record.name.takeIf {it.isNotBlank()}?.let {
-        SavedPlace(androidId(record.id),it,Coordinate(record.latitude,record.longitude),record.address,record.radiusMeters.coerceIn(25.0,10_000.0))
+        SavedPlace(androidId(record.id),it,Coordinate(record.latitude,record.longitude),record.address,record.radiusMeters.coerceIn(25.0,10_000.0),SavedPlaceKind.fromWire(record.kindRaw),record.notes)
     }
 
     fun stay(record:BackupCountryStayRecord):CountryStay?=if(record.countryCode !in CountryRegions.all) null
@@ -101,7 +101,7 @@ object WheredayBackupMapping {
     fun record(session:RecordingSession):BackupSessionRecord=BackupSessionRecord(backupId(session.id,"session"),millis(session.startedAt),session.endedAt?.let(::millis),session.name,session.notes)
 
     fun record(place:SavedPlace,exportedAtMillis:Long):BackupSavedPlaceRecord=BackupSavedPlaceRecord(backupId(place.id,"place"),place.name,place.coordinate.latitude,
-        place.coordinate.longitude,place.address,place.radius,exportedAtMillis.toDouble(),exportedAtMillis.toDouble())
+        place.coordinate.longitude,place.address,place.radius,exportedAtMillis.toDouble(),exportedAtMillis.toDouble(),place.kind?.wire,place.notes)
 
     fun record(photo:PhotoMoment,lastSyncedAt:Instant):BackupPhotoRecord=BackupPhotoRecord(photoId(photo.uri),photo.uri,millis(photo.takenAt),photo.coordinate.latitude,
         photo.coordinate.longitude,photo.source.wireValue,millis(lastSyncedAt))

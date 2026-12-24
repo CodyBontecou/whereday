@@ -10,7 +10,16 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.saveable.rememberSaveable
+import com.bontecou.whereday.data.SavedPlacesChanged
+import com.bontecou.whereday.domain.SavedPlaceMergePlan
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.launch
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
@@ -117,7 +126,7 @@ internal class PlaceRhythm(visits:List<Visit>,now:Instant,private val zone:ZoneI
 }
 
 /** The Place board (iOS PlaceDetailView): map, name, actions, the three figures, the weekday × hour rhythm and recent visits. */
-@Composable internal fun PlaceDetailScreen(graph:AppGraph,place:SavedPlace,back:()->Unit,edit:()->Unit,openVisit:(Visit)->Unit) {
+@Composable internal fun PlaceDetailScreen(graph:AppGraph,place:SavedPlace,back:()->Unit,edit:()->Unit,places:List<SavedPlace> = emptyList(),unsaved:Boolean=false,onSaved:()->Unit={},openVisit:(Visit)->Unit) {
     BackHandler(onBack=back)
     val zone=ZoneId.systemDefault()
     val locale=LocalConfiguration.current.locales[0] ?: Locale.getDefault()
@@ -127,22 +136,52 @@ internal class PlaceRhythm(visits:List<Visit>,now:Instant,private val zone:ZoneI
             PlaceRhythm.visitsFor(place,graph.history.dao.rangeVisits(Instant.EPOCH,Instant.now().plusSeconds(1)).map {it.value})
         }}.getOrDefault(emptyList())
     }
+    val scope=rememberCoroutineScope()
+    var renaming by rememberSaveable {mutableStateOf(false)}
+    var draftName by rememberSaveable {mutableStateOf("")}
+    var noting by rememberSaveable {mutableStateOf(false)}
+    var draftNote by rememberSaveable {mutableStateOf("")}
+    var merging by rememberSaveable {mutableStateOf(false)}
+    var pending by remember {mutableStateOf<Pair<SavedPlace,SavedPlaceMergePlan>?>(null)}
+    var failure by remember {mutableStateOf<Int?>(null)}
+    var working by remember {mutableStateOf(false)}
+    fun run(error:Int,after:()->Unit={},block:suspend ()->Unit) {
+        if(working) return
+        working=true;failure=null
+        scope.launch {try {block();after()} catch(e:Exception) {if(e is CancellationException) throw e;failure=if(e is SavedPlacesChanged) R.string.saved_changed else error} finally {working=false}}
+    }
     val now=remember {Instant.now()}
     val rhythm=remember(visits) {visits?.let {PlaceRhythm(it,now,zone)}}
     val ink=placeInk(place.id)
+    PlaceDetailDialogs(graph,place,places,noting,draftNote,{draftNote=it},{noting=false},merging,{merging=false},pending,{pending=it},{error,after,block->run(error,after,block)})
     Column(Modifier.fillMaxSize().background(wd.surface).verticalScroll(rememberScrollState()).semantics {testTagsAsResourceId=true}.testTag("place-detail")) {
         Row(Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal=12.dp,vertical=8.dp),verticalAlignment=Alignment.CenterVertically) {
             WdBackChip(stringResource(R.string.shell_places),back,Modifier.testTag("place-detail-back"))
             Spacer(Modifier.weight(1f))
-            WdExtendedFab(stringResource(R.string.place_detail_edit),Icons.Outlined.Edit,edit,Modifier.testTag("place-detail-edit"))
+            if(unsaved) WdExtendedFab(stringResource(R.string.saved_save_place),Icons.Outlined.Add,{run(R.string.place_detail_save_error,onSaved) {graph.savedPlaces.save(place,null)}},Modifier.testTag("place-detail-save"))
+            else WdExtendedFab(stringResource(R.string.place_detail_edit),Icons.Outlined.Edit,edit,Modifier.testTag("place-detail-edit"))
         }
         // A still sketch of the match radius in the place's ink; the journal map shows the real streets.
         PlaceRadiusSketch(ink,place.radius,Modifier.padding(horizontal=16.dp).fillMaxWidth().height(180.dp))
         Column(Modifier.padding(start=20.dp,end=20.dp,top=20.dp),verticalArrangement=Arrangement.spacedBy(4.dp)) {
-            Text(stringResource(R.string.place_detail_kind).uppercase(),style=WdType.caption2.copy(letterSpacing=0.127.em),color=wd.textMuted)
+            Text(if(unsaved) stringResource(R.string.saved_unsaved_label).uppercase() else place.kind?.let {stringResource(it.label).uppercase()} ?: stringResource(R.string.place_detail_kind).uppercase(),style=WdType.caption2.copy(letterSpacing=0.127.em),color=wd.textMuted)
             Text(place.name,style=WdType.pageTitle.copy(fontSize=34.sp,lineHeight=40.sp),color=wd.textPrimary,modifier=Modifier.semantics {heading()})
             place.address?.let {Text(it,style=MaterialTheme.typography.bodyMedium,color=wd.textMuted)}
             Text(stringResource(R.string.place_detail_radius,place.radius.toInt()),style=WdType.caption2,color=wd.textMuted)
+            if(!place.notes.isNullOrBlank()) Text(place.notes.orEmpty(),Modifier.padding(top=8.dp).testTag("place-notes"),style=MaterialTheme.typography.bodyMedium,color=wd.textPrimary)
+        }
+        if(!unsaved) {
+            Row(Modifier.padding(horizontal=16.dp).padding(top=12.dp).horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+                WdChip(stringResource(R.string.place_detail_rename),false,{draftName=place.name;renaming=true},Modifier.heightIn(min=44.dp).testTag("place-rename"),enabled=!working)
+                WdChip(stringResource(if(place.notes.isNullOrBlank()) R.string.place_detail_add_note else R.string.place_detail_edit_note),false,{draftNote=place.notes.orEmpty();noting=true},Modifier.heightIn(min=44.dp).testTag("place-note"),enabled=!working)
+                if(places.size>1) WdChip(stringResource(R.string.place_detail_merge),false,{merging=true},Modifier.heightIn(min=44.dp).testTag("place-merge"),enabled=!working)
+            }
+            if(renaming) Row(Modifier.padding(horizontal=16.dp).padding(top=8.dp),horizontalArrangement=Arrangement.spacedBy(8.dp),verticalAlignment=Alignment.CenterVertically) {
+                OutlinedTextField(draftName,{draftName=it},singleLine=true,colors=wdTextFieldColors(),modifier=Modifier.weight(1f).testTag("place-rename-field"))
+                TextButton(enabled=draftName.isNotBlank() && !working,onClick={run(R.string.place_detail_save_error,{renaming=false}) {graph.savedPlaces.save(place.copy(name=draftName.trim()),place)}},modifier=Modifier.testTag("place-rename-save")) {Text(stringResource(R.string.visit_save))}
+                TextButton(onClick={renaming=false}) {Text(stringResource(R.string.visit_cancel),color=wd.textMuted)}
+            }
+            failure?.let {Text(stringResource(it),Modifier.padding(horizontal=20.dp,vertical=8.dp).testTag("place-detail-error"),style=MaterialTheme.typography.bodyMedium,color=wd.inkRust)}
         }
         val value=rhythm
         if(value==null) WdLoading() else {
@@ -193,6 +232,30 @@ internal class PlaceRhythm(visits:List<Visit>,now:Instant,private val zone:ZoneI
             }
         }
     }
+}
+
+/** Note editor and merge flow for [PlaceDetailScreen]. */
+@Composable private fun PlaceDetailDialogs(graph:AppGraph,place:SavedPlace,places:List<SavedPlace>,noting:Boolean,draftNote:String,setNote:(String)->Unit,closeNote:()->Unit,
+    merging:Boolean,closeMerge:()->Unit,pending:Pair<SavedPlace,SavedPlaceMergePlan>?,setPending:(Pair<SavedPlace,SavedPlaceMergePlan>?)->Unit,run:(Int,()->Unit,suspend ()->Unit)->Unit) {
+    if(noting) WorkspaceAlertDialog(onDismissRequest=closeNote,title={Text(stringResource(if(place.notes.isNullOrBlank()) R.string.place_detail_add_note else R.string.place_detail_edit_note),style=WdType.title2)},
+        text={OutlinedTextField(draftNote,setNote,minLines=3,colors=wdTextFieldColors(),modifier=Modifier.fillMaxWidth().testTag("place-note-field"))},
+        confirmButton={TextButton(modifier=Modifier.testTag("place-note-save"),onClick={run(R.string.place_detail_save_error,closeNote) {graph.savedPlaces.save(place.copy(notes=draftNote.trim().ifEmpty {null}),place)}}) {Text(stringResource(R.string.visit_save),fontWeight=FontWeight.SemiBold)}},
+        dismissButton={TextButton(onClick=closeNote) {Text(stringResource(R.string.visit_cancel),color=wd.textMuted)}})
+    if(merging && pending==null) WorkspaceAlertDialog(onDismissRequest=closeMerge,title={Text(stringResource(R.string.place_detail_merge_pick),style=WdType.title2)},
+        text={Column(Modifier.verticalScroll(rememberScrollState())) {
+            places.filter {it.id!=place.id}.sortedBy {it.name.lowercase()}.forEach {other->
+                Text(other.name,Modifier.fillMaxWidth().clickable(role=Role.Button) {
+                    run(R.string.place_detail_merge_error,{}) {
+                        val visits=graph.history.dao.rangeVisits(Instant.EPOCH,Instant.now().plusSeconds(86_400)).map {it.value}
+                        setPending(other to SavedPlaceMergePlan.build(place,other,places,visits))
+                    }
+                }.heightIn(min=48.dp).padding(vertical=12.dp).testTag("place-merge-${other.id}"),style=MaterialTheme.typography.bodyLarge,color=wd.textPrimary)
+            }
+        }},confirmButton={},dismissButton={TextButton(onClick=closeMerge) {Text(stringResource(R.string.visit_cancel),color=wd.textMuted)}})
+    pending?.let {(other,plan)->WorkspaceAlertDialog(onDismissRequest={setPending(null);closeMerge()},title={Text(stringResource(R.string.place_detail_merge_confirm_title,plan.removedName,plan.keptName),style=WdType.title2)},
+        text={Text(stringResource(R.string.place_detail_merge_confirm_body,plan.movedVisitIds.size,plan.keptName,plan.removedName),color=wd.textPrimary)},
+        confirmButton={TextButton(modifier=Modifier.testTag("place-merge-confirm"),onClick={run(R.string.place_detail_merge_error,{setPending(null);closeMerge()}) {graph.savedPlaces.merge(place,other)}}) {Text(stringResource(R.string.place_detail_merge_action),color=wd.inkRust,fontWeight=FontWeight.SemiBold)}},
+        dismissButton={TextButton(onClick={setPending(null);closeMerge()}) {Text(stringResource(R.string.visit_cancel),color=wd.textMuted)}})}
 }
 
 @Composable private fun PlaceFigure(value:String,label:String,modifier:Modifier) {

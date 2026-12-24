@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -47,6 +48,8 @@ import kotlinx.coroutines.*
     var lat by rememberSaveable {mutableStateOf(place?.coordinate?.latitude?.toString().orEmpty())}
     var lon by rememberSaveable {mutableStateOf(place?.coordinate?.longitude?.toString().orEmpty())}
     var radius by rememberSaveable {mutableStateOf((place?.radius ?: 150.0).toString())}
+    var kind by rememberSaveable {mutableStateOf(place?.kind?.wire)}
+    var notes by rememberSaveable {mutableStateOf(place?.notes.orEmpty())}
     var choosingLocation by rememberSaveable {mutableStateOf(false)}
     var error by remember {mutableStateOf<Int?>(null)}
     // Save is pinned below the scrolling fields, so an error is scrolled into view; each failed Save pulses again.
@@ -59,7 +62,8 @@ import kotlinx.coroutines.*
     var discarding by rememberSaveable {mutableStateOf(false)}
     val scope=rememberCoroutineScope()
     val dirty=name!=place?.name.orEmpty() || address!=place?.address.orEmpty() || lat!=place?.coordinate?.latitude?.toString().orEmpty() ||
-        lon!=place?.coordinate?.longitude?.toString().orEmpty() || radius!=(place?.radius ?: 150.0).toString()
+        lon!=place?.coordinate?.longitude?.toString().orEmpty() || radius!=(place?.radius ?: 150.0).toString() ||
+        kind!=place?.kind?.wire || notes!=place?.notes.orEmpty()
     fun cancel() {if(!busy) {if(dirty) discarding=true else dismiss()}}
     if(choosingLocation) {
         val coordinate=try {Coordinate(lat.trim().replace(',','.').toDouble(),lon.trim().replace(',','.').toDouble())} catch(_:IllegalArgumentException) {null}
@@ -86,6 +90,11 @@ import kotlinx.coroutines.*
                         OutlinedTextField(name,{name=it},label={Text(stringResource(R.string.visit_name))},enabled=!busy,shape=fieldShape,colors=wdTextFieldColors(),textStyle=WdType.serifBody,modifier=Modifier.fillMaxWidth().testTag("saved-name"))
                         OutlinedTextField(address,{address=it},label={Text(stringResource(R.string.visit_address))},enabled=!busy,shape=fieldShape,colors=wdTextFieldColors(),modifier=Modifier.fillMaxWidth().testTag("saved-address"))
                     }
+                    WdSectionHeader(stringResource(R.string.saved_editor_kind))
+                    Row(Modifier.padding(horizontal=16.dp).horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+                        SavedPlaceKind.entries.forEach {option->WdChip(stringResource(option.label),kind==option.wire,{kind=if(kind==option.wire) null else option.wire},Modifier.heightIn(min=44.dp).testTag("saved-kind-${option.wire}"),enabled=!busy,icon=option.icon())}
+                    }
+                    OutlinedTextField(notes,{notes=it},label={Text(stringResource(R.string.saved_editor_notes))},enabled=!busy,shape=fieldShape,colors=wdTextFieldColors(),minLines=2,modifier=Modifier.padding(horizontal=16.dp,vertical=10.dp).fillMaxWidth().testTag("saved-notes"))
                     WdSectionHeader(stringResource(R.string.redesign_places_section_location))
                     Column(Modifier.padding(horizontal=16.dp),verticalArrangement=Arrangement.spacedBy(10.dp)) {
                         WdButton(stringResource(R.string.visit_choose_location),{focus.clearFocus();keyboard?.hide();choosingLocation=true},enabled=!busy,icon=Icons.Outlined.Map)
@@ -108,7 +117,7 @@ import kotlinx.coroutines.*
                 Box(Modifier.fillMaxWidth().background(wd.surface).padding(horizontal=16.dp,vertical=12.dp)) {
                     key(ticket) {WdButton(stringResource(R.string.visit_save),onClick={
                         if(!actions.allows(ticket) || busy) return@WdButton
-                        val candidate=try {SavedPlace(id=draftId,name=name.trim(),coordinate=Coordinate(lat.trim().replace(',','.').toDouble(),lon.trim().replace(',','.').toDouble()),address=address.ifBlank {null},radius=radius.trim().replace(',','.').toDouble())}
+                        val candidate=try {SavedPlace(id=draftId,name=name.trim(),coordinate=Coordinate(lat.trim().replace(',','.').toDouble(),lon.trim().replace(',','.').toDouble()),address=address.ifBlank {null},radius=radius.trim().replace(',','.').toDouble(),kind=SavedPlaceKind.fromWire(kind),notes=notes.ifBlank {null})}
                             catch(_:IllegalArgumentException) {error=R.string.saved_editor_invalid;errorPulse++;return@WdButton}
                         busy=true;error=null
                         scope.launch {try {save(candidate);dismiss()} catch(e:Exception) {if(e is CancellationException) throw e;error=if(e is SavedPlacesChanged) R.string.saved_changed else R.string.saved_editor_save_error;errorPulse++} finally {busy=false}}
