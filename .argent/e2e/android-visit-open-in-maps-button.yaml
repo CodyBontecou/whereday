@@ -1,6 +1,6 @@
 # Android visit editor: opening an existing visit shows the "Open visit in Maps" arrow button in the editor header,
 # and creating a new visit does not (iOS parity, #485). The geo: intent's data URI is pinned by the instrumented test
-# VisitOpenInMapsTest; this test checks what a person sees, and taps the arrow once (a maps app or chooser opens; Back returns).
+# VisitOpenInMapsTest; this test checks what a person sees, and taps the arrow once (a maps app or chooser takes over).
 # Layout note: this covers the phone dialog; the inline inspector (wide windows) shares the same header action slot.
 # Prerequisites: the disposable QA package com.bontecou.whereday.mapqa (never com.bontecou.whereday) on an English
 # Android emulator with the mapQa build installed (`./gradlew :app:installMapQa`, as the sibling mapqa flows assume).
