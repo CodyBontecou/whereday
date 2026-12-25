@@ -15,7 +15,7 @@ on:
         required: false
         type: string
       hosted:
-        description: 'Run on GitHub-hosted macOS instead of the Mac mini (only if the mini runner is down)'
+        description: 'Run on GitHub-hosted macOS instead of our Macs (it falls back to hosted by itself when no runner is online)'
         required: false
         default: false
         type: boolean
@@ -35,14 +35,57 @@ env:
   EXPORT_OPTIONS: .asc/ExportOptions.plist
 
 jobs:
+  # Our Macs first (any runner labelled whereday-mac: the mini, later the MacBook); GitHub-hosted macOS
+  # only for fork PRs and Dependabot runs (outside code never runs on our Macs) and as a last
+  # resort when none of our runners is online. Without the CI_RUNNER_TOKEN secret it can't see
+  # the runners and picks our Macs. The fork check here is not the security boundary: a fork's
+  # pull_request run uses the fork's copy of this file. "Require approval for all external
+  # contributors" (already set) is.
+  pick-runner:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      macos: ${{ steps.pick.outputs.macos }}
+      where: ${{ steps.pick.outputs.where }}
+    steps:
+      - name: Choose our Macs or hosted macOS
+        id: pick
+        env:
+          RUNNER_TOKEN: ${{ secrets.CI_RUNNER_TOKEN }}
+          SAME_REPO: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
+          ACTOR: ${{ github.actor }}
+        run: |
+          set -uo pipefail
+          label=whereday-mac
+          hosted='"macos-latest"'
+          mac="[\"self-hosted\",\"macOS\",\"$label\"]"
+          pick() {
+            echo "macos=$1" >> "$GITHUB_OUTPUT"
+            echo "where=$2" >> "$GITHUB_OUTPUT"
+            echo "macOS jobs run on: $2 ($3)"
+            exit 0
+          }
+          [ "$SAME_REPO" = true ] || pick "$hosted" hosted "pull request from a fork"
+          case "$ACTOR" in dependabot*) pick "$hosted" hosted "Dependabot run" ;; esac
+          [ -n "$RUNNER_TOKEN" ] || pick "$mac" mac "no CI_RUNNER_TOKEN, so our Macs by default"
+          online=$(curl -fsS --max-time 20 \
+            -H "Authorization: Bearer $RUNNER_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/runners?per_page=100" |
+            jq --arg l "$label" '[.runners[] | select(.status == "online") | select(any(.labels[]; .name == $l))] | length') \
+            || pick "$mac" mac "could not list runners, so our Macs by default"
+          [ "${online:-0}" -gt 0 ] && pick "$mac" mac "$online runner(s) online"
+          pick "$hosted" hosted "no runner online"
+
   deploy:
     name: Archive and upload to App Store Connect
-    # The Mac mini's whereday runner (ci-runner account, Xcode 27.3): hosted macOS arm64 ran out of
-    # capacity on 2026-12-21 and cancelled jobs it never started. This workflow only runs on a
-    # published release or a manual dispatch (never on pull requests, so fork code never reaches the
-    # mini). A manual run can still pick hosted macOS with `hosted: true`.
-    runs-on: ${{ (github.event_name == 'workflow_dispatch' && inputs.hosted) && 'macos-latest' || fromJSON('["self-hosted","whereday-mini"]') }}
-    # On the mini the job may first wait for a shared CI slot; archive and upload have their own limits.
+    # Our Macs' whereday runners (ci-runner account, Xcode 27.3; see pick-runner): hosted macOS arm64 ran
+    # out of capacity on 2026-12-21 and cancelled jobs it never started. This workflow only runs on a
+    # published release or a manual dispatch (never on pull requests, so fork code never reaches our
+    # Macs). Hosted macOS runs it when none of our runners is online, or by hand with `hosted: true`.
+    needs: pick-runner
+    runs-on: ${{ (github.event_name == 'workflow_dispatch' && inputs.hosted) && 'macos-latest' || fromJSON(needs.pick-runner.outputs.macos) }}
+    # On our Macs the job may first wait for a shared CI slot; archive and upload have their own limits.
     timeout-minutes: 150
     # App Store Connect API key lives on this environment (deployment refs: main and v* tags).
     environment: app-store
@@ -60,7 +103,7 @@ jobs:
         if: runner.environment == 'self-hosted'
         run: |
           "$HOME/ci-hooks/select-xcode.sh" 27.3
-          echo "WHEREDAY_RELEASE_DERIVED=$HOME/ci-derived/whereday-deploy-asc" >> "$GITHUB_ENV"
+          echo "WHEREDAY_RELEASE_DERIVED=$HOME/ci-derived/$RUNNER_NAME/whereday-deploy-asc" >> "$GITHUB_ENV"
 
       - name: Show Xcode version
         run: xcodebuild -version
