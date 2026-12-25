@@ -26,7 +26,7 @@ private fun ComponentActivity.requireQaPackage() = check(packageName.endsWith(".
 
 /** One text node per line, so e2e checks match single lines. */
 private fun ComponentActivity.showText(text:String) {
-    val column=android.widget.LinearLayout(this).apply {orientation=android.widget.LinearLayout.VERTICAL;setPadding(24,96,24,24)}
+    val column=android.widget.LinearLayout(this).apply {orientation=android.widget.LinearLayout.VERTICAL;setPadding(24,200,24,24)}
     text.lines().filter {it.isNotBlank()}.forEach {line->column.addView(TextView(this).apply {this.text=line.trim();textSize=11f;typeface=Typeface.MONOSPACE})}
     setContentView(ScrollView(this).apply {addView(column)})
 }

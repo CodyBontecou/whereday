@@ -40,8 +40,10 @@ steps:
   - await: { visible: { text: { matches: '.*"travelMode": "drive".*' } } }
   - await: { visible: { text: { matches: '.*"travelModeSource": "manual".*' } } }
   - await: { visible: { text: { matches: '.*,drive,manual$' } } }
+  - scroll-to: { target: { text: 'travel_mode: "drive"' }, direction: down }
   - await: { visible: { text: 'travel_mode: "drive"' } }
   - await: { visible: { text: 'travel_mode_source: "manual"' } }
+  - scroll-to: { target: { text: '| Mode | Drive |' }, direction: down }
   - await: { visible: { text: '| Mode | Drive |' } }
   - echo: Back in the app, choose Automatic on the same outing; the exports say automatic with no mode.
   - launch: com.bontecou.whereday.mapqa
@@ -65,5 +67,6 @@ steps:
   - await: { visible: { text: 'format markdown' }, timeout: 60000 }
   - await: { visible: { text: { matches: '.*"travelModeSource": "automatic".*' } } }
   - await: { visible: { text: { matches: '.*,automatic$' } } }
+  - scroll-to: { target: { text: 'travel_mode_source: "automatic"' }, direction: down }
   - await: { visible: { text: 'travel_mode_source: "automatic"' } }
   - await: { hidden: { text: 'travel_mode: "drive"' } }

@@ -21,6 +21,7 @@ steps:
   - await: { visible: { id: map-open-timeline } }
   - tap: { id: map-open-timeline }
   - await: { visible: { id: timeline-content } }
+  - scroll-to: { target: { id: today-move-demo-outing }, direction: down }
   - await: { visible: { id: today-move-demo-outing }, timeout: 20000 }
   - await: { idle: true }
   - echo: Long-press the outing row; the menu lists Automatic and all seven modes.
@@ -45,6 +46,7 @@ steps:
   - tap: { id: map-day-peek }
   - await: { visible: { id: map-open-timeline } }
   - tap: { id: map-open-timeline }
+  - scroll-to: { target: { id: today-move-demo-outing }, direction: down }
   - await: { visible: { id: today-move-demo-outing }, timeout: 20000 }
   - await: { visible: { text: { matches: '^· Bike · .*' } } }
   - echo: Choose Automatic; the mode leaves the row.
