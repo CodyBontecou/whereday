@@ -1,6 +1,6 @@
 {
   "locale": "bn",
-  "defaultSourceSha256": "9fb75191b484fcb5508bd660df264d4711695f88988ad2171f49ef85a7072585",
+  "defaultSourceSha256": "1bcd173a2da76bfb76e285f23cad4eea9953a30a1ff6fcecf3add49916548b33",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -594,6 +594,8 @@
     "listening_footer": "কোনো অ্যাকাউন্ট নেই। আপনি কোথায় ছিলেন তার কোনো সার্ভার কপি নেই। রেকর্ডিং চলার সময় একটি চলমান নোটিফিকেশন দেখায়।",
     "listening_journal": "আপনার জার্নাল",
     "listening_journal_where": "শুধু এই ফোনে",
+    "listening_save_battery": "স্থির থাকলে ব্যাটারি বাঁচান",
+    "listening_save_battery_body": "এক জায়গায় ৫ মিনিট থাকলে GPS বিরতি নেয়; নড়াচড়া করলে আবার চালু হয়",
     "listening_mode_visits_body": "শুধু যেখানে আপনি থাকেন, ব্যালান্সড-পাওয়ার লোকেশন দিয়ে এবং থামাগুলোর মাঝে কোনো রুট ছাড়া।",
     "listening_place_names": "জায়গার নাম",
     "listening_place_names_body": "নেটওয়ার্ক জিওকোডিং একটি মানচিত্র পরিষেবাকে জিজ্ঞেস করে",

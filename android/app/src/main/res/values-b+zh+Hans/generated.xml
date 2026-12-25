@@ -573,6 +573,8 @@
     <string name="listening_place_names">地点名称</string>
     <string name="listening_place_names_body">网络地理编码会向地图服务查询</string>
     <string name="listening_remember">要记住多少内容？</string>
+    <string name="listening_save_battery">静止时省电</string>
+    <string name="listening_save_battery_body">在同一地点停留 5 分钟后暂停 GPS；移动时会重新启动</string>
     <string name="listening_sends">Webhook 和自动导出</string>
     <string name="listening_status_off">当前未在记录</string>
     <string name="listening_status_on">正在记录地点和路线</string>

@@ -1,6 +1,9 @@
 import Foundation
 import SwiftData
 
+/// The app's Atlas widget refresh lives in a UIKit/ActivityKit file; these host-only checks have no widget.
+enum AtlasWidgetPublisher { static func requestRefresh() {} }
+
 /// `generate`: seed synthetic SwiftData models, write the actual iOS single-file and multipart backups, print them.
 /// `verify <dir>`: restore every Android-written backup file in <dir> through the public TimelineImportService
 /// preview/commit path and print the restored journal re-exported as an iOS backup.
