@@ -1,6 +1,6 @@
 {
   "locale": "ar",
-  "defaultSourceSha256": "dcbc60dcb7a550c5e1d41063f19755b8718a0090e7c65f7dc3f79c88ee9fab89",
+  "defaultSourceSha256": "7e466ecbb449bb7a02346a3f771652c554ef38060f91cf5e8bfb9fba06ae43cd",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -2538,6 +2538,30 @@
     "map_home_layer_visits_help_min": "توقفات أطول من %1$d د، ملوّنة حسب المكان",
     "map_home_layer_shortest_stop": "أقصر توقف",
     "map_home_layer_any_length": "أي مدة",
-    "map_home_layer_minutes": "%1$d د"
+    "map_home_layer_minutes": "%1$d د",
+    "saved_editor_kind": "النوع",
+    "saved_editor_notes": "ملحوظات",
+    "saved_kind_home": "المنزل",
+    "saved_kind_work": "العمل",
+    "saved_kind_cafe": "مقهى",
+    "saved_kind_gym": "نادٍ رياضي",
+    "saved_kind_other": "أخرى",
+    "saved_sort_most_visited": "الأكثر زيارة",
+    "saved_sort_recent": "الأحدث",
+    "saved_sort_unnamed": "بلا اسم · %1$d",
+    "saved_sort_alphabetical": "أ–ي",
+    "saved_unsaved_visits": "%1$d زيارة",
+    "saved_unsaved_label": "غير محفوظ",
+    "saved_save_place": "حفظ المكان",
+    "place_detail_rename": "إعادة تسمية",
+    "place_detail_add_note": "إضافة ملاحظة",
+    "place_detail_edit_note": "تعديل الملاحظة",
+    "place_detail_merge": "دمج…",
+    "place_detail_merge_action": "دمج",
+    "place_detail_merge_pick": "أي مكان تريد دمجه في هذا المكان؟",
+    "place_detail_merge_confirm_title": "دمج “%1$s” في “%2$s”؟",
+    "place_detail_merge_error": "تعذّر دمج هذين المكانين. حاول مرة أخرى.",
+    "place_detail_save_error": "تعذّر حفظ التغيير. حاول مرة أخرى.",
+    "place_detail_merge_confirm_body": "الزيارات التي ستنضم إلى “%2$s”: %1$d. سيُحذف “%3$s”. لا يمكن التراجع عن هذا."
   }
 }

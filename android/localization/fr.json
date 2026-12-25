@@ -1,6 +1,6 @@
 {
   "locale": "fr",
-  "defaultSourceSha256": "dcbc60dcb7a550c5e1d41063f19755b8718a0090e7c65f7dc3f79c88ee9fab89",
+  "defaultSourceSha256": "7e466ecbb449bb7a02346a3f771652c554ef38060f91cf5e8bfb9fba06ae43cd",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -2352,6 +2352,30 @@
     "map_home_layer_visits_help_min": "Arrêts de plus de %1$d min, colorés par lieu",
     "map_home_layer_shortest_stop": "Arrêt le plus court",
     "map_home_layer_any_length": "Toute durée",
-    "map_home_layer_minutes": "%1$d min"
+    "map_home_layer_minutes": "%1$d min",
+    "saved_editor_kind": "Type",
+    "saved_editor_notes": "Notes",
+    "saved_kind_home": "Maison",
+    "saved_kind_work": "Travail",
+    "saved_kind_cafe": "Café",
+    "saved_kind_gym": "Salle de sport",
+    "saved_kind_other": "Autre",
+    "saved_sort_most_visited": "Les plus visités",
+    "saved_sort_recent": "Récents",
+    "saved_sort_unnamed": "Sans nom · %1$d",
+    "saved_sort_alphabetical": "A–Z",
+    "saved_unsaved_visits": "%1$d visites",
+    "saved_unsaved_label": "Non enregistré",
+    "saved_save_place": "Enregistrer le lieu",
+    "place_detail_rename": "Renommer",
+    "place_detail_add_note": "Ajouter une note",
+    "place_detail_edit_note": "Modifier la note",
+    "place_detail_merge": "Fusionner…",
+    "place_detail_merge_action": "Fusionner",
+    "place_detail_merge_pick": "Quel lieu fusionner dans celui-ci ?",
+    "place_detail_merge_confirm_title": "Fusionner « %1$s » dans « %2$s » ?",
+    "place_detail_merge_error": "Impossible de fusionner ces lieux. Réessayez.",
+    "place_detail_save_error": "Impossible d’enregistrer la modification. Réessayez.",
+    "place_detail_merge_confirm_body": "Visites transférées vers « %2$s » : %1$d. « %3$s » sera supprimé. Cette action est irréversible."
   }
 }

@@ -52,7 +52,12 @@ data class Visit(
     } ?: this
 }
 
-data class SavedPlace(val id: String = UUID.randomUUID().toString(), val name: String, val coordinate: Coordinate, val address: String? = null, val radius: Double = 150.0) {
+/** What a saved place is to the user; wire values match iOS `SavedPlaceKind.rawValue`. */
+enum class SavedPlaceKind(val wire:String) {
+    home("home"),work("work"),cafe("cafe"),gym("gym"),other("other");
+    companion object {fun fromWire(value:String?):SavedPlaceKind? = entries.firstOrNull {it.wire==value}}
+}
+data class SavedPlace(val id: String = UUID.randomUUID().toString(), val name: String, val coordinate: Coordinate, val address: String? = null, val radius: Double = 150.0, val kind: SavedPlaceKind? = null, val notes: String? = null) {
     init { require(name.isNotBlank()); require(radius in 25.0..10_000.0) }
 }
 data class RecordingSession(val id: String = UUID.randomUUID().toString(), val startedAt: Instant, val endedAt: Instant? = null, val name: String? = null, val notes: String? = null)

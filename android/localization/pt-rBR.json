@@ -1,7 +1,7 @@
 {
   "locale": "pt-rBR",
   "catalogLocale": "pt-BR",
-  "defaultSourceSha256": "dcbc60dcb7a550c5e1d41063f19755b8718a0090e7c65f7dc3f79c88ee9fab89",
+  "defaultSourceSha256": "7e466ecbb449bb7a02346a3f771652c554ef38060f91cf5e8bfb9fba06ae43cd",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -2353,6 +2353,30 @@
     "map_home_layer_visits_help_min": "Paradas com mais de %1$d min, com a cor do lugar",
     "map_home_layer_shortest_stop": "Parada mais curta",
     "map_home_layer_any_length": "Qualquer duração",
-    "map_home_layer_minutes": "%1$d min"
+    "map_home_layer_minutes": "%1$d min",
+    "saved_editor_kind": "Tipo",
+    "saved_editor_notes": "Notas",
+    "saved_kind_home": "Casa",
+    "saved_kind_work": "Trabalho",
+    "saved_kind_cafe": "Café",
+    "saved_kind_gym": "Academia",
+    "saved_kind_other": "Outro",
+    "saved_sort_most_visited": "Mais visitados",
+    "saved_sort_recent": "Recentes",
+    "saved_sort_unnamed": "Sem nome · %1$d",
+    "saved_sort_alphabetical": "A–Z",
+    "saved_unsaved_visits": "%1$d visitas",
+    "saved_unsaved_label": "Não salvo",
+    "saved_save_place": "Salvar lugar",
+    "place_detail_rename": "Renomear",
+    "place_detail_add_note": "Adicionar nota",
+    "place_detail_edit_note": "Editar nota",
+    "place_detail_merge": "Mesclar…",
+    "place_detail_merge_action": "Mesclar",
+    "place_detail_merge_pick": "Qual lugar mesclar com este?",
+    "place_detail_merge_confirm_title": "Mesclar “%1$s” com “%2$s”?",
+    "place_detail_merge_error": "Não foi possível mesclar estes lugares. Tente novamente.",
+    "place_detail_save_error": "Não foi possível salvar a alteração. Tente novamente.",
+    "place_detail_merge_confirm_body": "Visitas que passam para “%2$s”: %1$d. “%3$s” será excluído. Isso não pode ser desfeito."
   }
 }

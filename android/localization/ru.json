@@ -1,6 +1,6 @@
 {
   "locale": "ru",
-  "defaultSourceSha256": "dcbc60dcb7a550c5e1d41063f19755b8718a0090e7c65f7dc3f79c88ee9fab89",
+  "defaultSourceSha256": "7e466ecbb449bb7a02346a3f771652c554ef38060f91cf5e8bfb9fba06ae43cd",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -2414,6 +2414,30 @@
     "map_home_layer_visits_help_min": "Остановки дольше %1$d мин, цветом места",
     "map_home_layer_shortest_stop": "Самая короткая остановка",
     "map_home_layer_any_length": "Любая длина",
-    "map_home_layer_minutes": "%1$d мин"
+    "map_home_layer_minutes": "%1$d мин",
+    "saved_editor_kind": "Тип",
+    "saved_editor_notes": "Заметки",
+    "saved_kind_home": "Дом",
+    "saved_kind_work": "Работа",
+    "saved_kind_cafe": "Кафе",
+    "saved_kind_gym": "Спортзал",
+    "saved_kind_other": "Другое",
+    "saved_sort_most_visited": "Чаще всего",
+    "saved_sort_recent": "Недавние",
+    "saved_sort_unnamed": "Без названия · %1$d",
+    "saved_sort_alphabetical": "А–Я",
+    "saved_unsaved_visits": "Посещений: %1$d",
+    "saved_unsaved_label": "Не сохранено",
+    "saved_save_place": "Сохранить место",
+    "place_detail_rename": "Переименовать",
+    "place_detail_add_note": "Добавить заметку",
+    "place_detail_edit_note": "Изменить заметку",
+    "place_detail_merge": "Объединить…",
+    "place_detail_merge_action": "Объединить",
+    "place_detail_merge_pick": "Какое место объединить с этим?",
+    "place_detail_merge_confirm_title": "Объединить «%1$s» с «%2$s»?",
+    "place_detail_merge_error": "Не удалось объединить эти места. Попробуйте ещё раз.",
+    "place_detail_save_error": "Не удалось сохранить изменение. Попробуйте ещё раз.",
+    "place_detail_merge_confirm_body": "Посещений перейдёт в «%2$s»: %1$d. Место «%3$s» будет удалено. Это нельзя отменить."
   }
 }
