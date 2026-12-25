@@ -3157,21 +3157,21 @@
       "zone": "America/Havana"
     },
     {
-      "fromMillis": 1794114000000,
+      "fromMillis": 1794110400000,
       "preset": "today",
       "reference": "2026-11-08T06:30:00.000Z",
       "untilMillis": 1794119400001,
       "zone": "America/Havana"
     },
     {
-      "fromMillis": 1794027600000,
+      "fromMillis": 1794024000000,
       "preset": "yesterday",
       "reference": "2026-11-08T06:30:00.000Z",
-      "untilMillis": 1794114000000,
+      "untilMillis": 1794110400000,
       "zone": "America/Havana"
     },
     {
-      "fromMillis": 1793595600000,
+      "fromMillis": 1793592000000,
       "preset": "sevenDays",
       "reference": "2026-11-08T06:30:00.000Z",
       "untilMillis": 1794119400001,
