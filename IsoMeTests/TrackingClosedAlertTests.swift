@@ -16,6 +16,14 @@ final class TrackingClosedAlertTests: XCTestCase {
         XCTAssertFalse(TrackingClosedAlert.shouldSend(isRecording: true, defaults: defaults))
     }
 
+    func testAsksPermissionOnlyInTheOpenAppWithTheAlertOn() {
+        let defaults = makeIsolatedDefaults()
+        XCTAssertTrue(TrackingClosedAlert.shouldAskPermission(isAppActive: true, defaults: defaults))
+        XCTAssertFalse(TrackingClosedAlert.shouldAskPermission(isAppActive: false, defaults: defaults))
+        defaults.set(false, forKey: TrackingClosedAlert.enabledKey)
+        XCTAssertFalse(TrackingClosedAlert.shouldAskPermission(isAppActive: true, defaults: defaults))
+    }
+
     func testRequestFiresOnceAfterTheProcessEnds() throws {
         let request = TrackingClosedAlert.makeRequest()
         XCTAssertEqual(request.identifier, TrackingClosedAlert.requestIdentifier)

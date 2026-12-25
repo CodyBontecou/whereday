@@ -28,6 +28,13 @@ enum TrackingClosedAlert {
         isRecording && isEnabled(defaults: defaults)
     }
 
+    /// Starting to record is when the alert starts to matter, so that's when notifications are asked for; iOS
+    /// shows its alert only once. Starts from Siri, Shortcuts or Apple Watch can happen in the background,
+    /// where nobody would see why it's asking.
+    static func shouldAskPermission(isAppActive: Bool, defaults: UserDefaults = .standard) -> Bool {
+        isAppActive && isEnabled(defaults: defaults)
+    }
+
     static func makeRequest() -> UNNotificationRequest {
         let content = UNMutableNotificationContent()
         content.title = String(localized: "Whereday stopped recording")

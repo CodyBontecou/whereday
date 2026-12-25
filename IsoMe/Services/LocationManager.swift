@@ -4,6 +4,7 @@ import SwiftData
 import Combine
 import ActivityKit
 import WidgetKit
+import UIKit
 
 extension Notification.Name {
     static let trackingAccessRequired = Notification.Name("trackingAccessRequired")
@@ -400,6 +401,11 @@ final class LocationManager: NSObject, ObservableObject {
 
         scheduleStopTrackingTimer()
         syncDataToWatch()
+        if reason == .user, !wasTracking, Self.shared === self,
+           TrackingClosedAlert.shouldAskPermission(isAppActive: UIApplication.shared.applicationState == .active) {
+            // Location access is already granted here, so the two system alerts never stack.
+            Task { await RecapReminderScheduler.shared.requestAuthorizationIfUndetermined() }
+        }
         if isTrackingEnabled, !wasTracking, reason != .relaunch, Self.shared === self, let id = activeRecordingSessionID {
             SharedRecordingControl.shared.publish(isRecording: true, sessionID: id,
                 startedAt: trackingStartTime ?? Date())
