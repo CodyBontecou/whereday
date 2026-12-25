@@ -7,6 +7,7 @@ struct IsoMeWidgetBundle: WidgetBundle {
     var body: some Widget {
         TimelineStripWidget()
         DayDialWidget()
+        AtlasWidget()
         IsoMeLiveActivity()
     }
 }
@@ -381,6 +382,138 @@ struct DayDialWidgetView: View {
     }
 }
 
+// MARK: - Atlas
+
+/// Country inks, in the Atlas tab's order (home first). Mirrors `CountryAtlas.inks`, which lives in the app target.
+extension WidgetTE {
+    static let countryInks: [Color] = [
+        adaptive(0x1E2B45, 0xC9D3EC),
+        adaptive(0xC2462A, 0xF0805F),
+        adaptive(0xB7862B, 0xE0B565),
+        adaptive(0x5E7F5A, 0x9DC097),
+        adaptive(0x7A86A8, 0x8E9BC2),
+        adaptive(0x7D4E6B, 0xC99BB9),
+        adaptive(0x3E7C7D, 0x86C3C1),
+        adaptive(0x8A5A3B, 0xD3A27E),
+        adaptive(0x6E7232, 0xC4C77F),
+        adaptive(0xB0546A, 0xE995A8),
+        adaptive(0x2F5D4E, 0x7FB6A1),
+        adaptive(0x4B4F8F, 0xA2A6E2)
+    ]
+}
+
+struct AtlasEntry: TimelineEntry {
+    let date: Date
+    let snapshot: AtlasWidgetSnapshot?
+
+    /// Ink index per day for the last 30 days, oldest first; nil where nothing was recorded.
+    var squares: [Int?] { snapshot?.squares(now: date) ?? Array(repeating: nil, count: AtlasWidgetSnapshot.squareCount) }
+    var hasData: Bool { (snapshot?.recordedDayCount ?? 0) > 0 }
+}
+
+struct AtlasProvider: TimelineProvider {
+    func placeholder(in context: Context) -> AtlasEntry {
+        AtlasEntry(date: Date(), snapshot: nil)
+    }
+
+    func getSnapshot(in context: Context, completion: @escaping (AtlasEntry) -> Void) {
+        completion(AtlasEntry(date: Date(), snapshot: AtlasWidgetSnapshot.load()))
+    }
+
+    func getTimeline(in context: Context, completion: @escaping (Timeline<AtlasEntry>) -> Void) {
+        let snapshot = AtlasWidgetSnapshot.load()
+        let now = Date()
+        // The squares slide at midnight; the app reloads the timeline when country days change.
+        let nextMidnight = Calendar.current.nextDate(after: now, matching: DateComponents(hour: 0, minute: 0), matchingPolicy: .nextTime)
+            ?? now.addingTimeInterval(3600)
+        completion(Timeline(entries: [AtlasEntry(date: now, snapshot: snapshot)], policy: .after(nextMidnight)))
+    }
+}
+
+struct AtlasWidget: Widget {
+    var body: some WidgetConfiguration {
+        StaticConfiguration(kind: AtlasWidgetSnapshot.widgetKind, provider: AtlasProvider()) { entry in
+            AtlasWidgetView(entry: entry)
+                .widgetURL(URL(string: "whereday://atlas"))
+                .containerBackground(WidgetTE.surface, for: .widget)
+        }
+        .configurationDisplayName("Atlas")
+        .description("The last 30 days by country, and this year's countries and days.")
+        .supportedFamilies([.systemMedium])
+    }
+}
+
+struct AtlasWidgetView: View {
+    let entry: AtlasEntry
+
+    private var year: String {
+        // Not grouped like a number: "2026", not "2,026".
+        String(entry.snapshot?.year ?? Calendar.current.component(.year, from: entry.date))
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            if entry.hasData, let snapshot = entry.snapshot {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("\(snapshot.countryCount) countries")
+                        .font(WidgetTE.editorial(.title2))
+                        .foregroundStyle(WidgetTE.textPrimary)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                    Text("\(snapshot.recordedDayCount) days recorded in \(year)")
+                        .font(WidgetTE.mono(size: 10, relativeTo: .caption2))
+                        .foregroundStyle(WidgetTE.textMuted)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                }
+            } else {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("No country days yet")
+                        .font(WidgetTE.editorial(.title3))
+                        .foregroundStyle(WidgetTE.textPrimary)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                    Text("Record a day to fill the Atlas.")
+                        .font(WidgetTE.mono(size: 10, relativeTo: .caption2))
+                        .foregroundStyle(WidgetTE.textMuted)
+                        .lineLimit(2)
+                }
+            }
+
+            Spacer(minLength: 0)
+
+            squares
+                .accessibilityHidden(true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(accessibilitySummary)
+    }
+
+    private var accessibilitySummary: String {
+        guard entry.hasData, let snapshot = entry.snapshot else { return String(localized: "No country days yet") }
+        return "\(String(localized: "\(snapshot.countryCount) countries")), \(String(localized: "\(snapshot.recordedDayCount) days recorded in \(year)"))"
+    }
+
+    /// 30 squares in two rows of 15, oldest first, today last.
+    private var squares: some View {
+        let inks = entry.squares
+        let columns = 15
+        return VStack(spacing: 3) {
+            ForEach(0..<(inks.count / columns), id: \.self) { row in
+                HStack(spacing: 3) {
+                    ForEach(0..<columns, id: \.self) { column in
+                        let ink = inks[row * columns + column]
+                        RoundedRectangle(cornerRadius: 3, style: .continuous)
+                            .fill(ink.map { WidgetTE.countryInks[$0 % WidgetTE.countryInks.count] } ?? WidgetTE.dialTrack)
+                            .aspectRatio(1, contentMode: .fit)
+                    }
+                }
+            }
+        }
+    }
+}
+
 // MARK: - Previews
 
 private extension TodayWidgetSnapshot {
@@ -412,4 +545,26 @@ private extension TodayWidgetSnapshot {
     DayDialWidget()
 } timeline: {
     TodayEntry(date: .now, snapshot: .preview)
+}
+
+#Preview("Atlas", as: .systemMedium) {
+    AtlasWidget()
+} timeline: {
+    AtlasEntry(date: .now, snapshot: AtlasWidgetSnapshot(
+        year: 2026,
+        days: (0..<30).filter { $0 % 7 != 3 }.map { offset in
+            .init(day: CountryDayCalculatorPreview.id(daysAgo: offset), inkIndex: offset < 9 ? 1 : 0)
+        },
+        countryCount: 4,
+        recordedDayCount: 190
+    ))
+    AtlasEntry(date: .now, snapshot: nil)
+}
+
+private enum CountryDayCalculatorPreview {
+    static func id(daysAgo: Int) -> String {
+        let date = Calendar.current.date(byAdding: .day, value: -daysAgo, to: .now) ?? .now
+        let parts = Calendar.current.dateComponents([.year, .month, .day], from: date)
+        return String(format: "%04d-%02d-%02d", parts.year ?? 0, parts.month ?? 0, parts.day ?? 0)
+    }
 }

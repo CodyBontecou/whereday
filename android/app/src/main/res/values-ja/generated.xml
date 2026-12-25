@@ -1880,6 +1880,8 @@
     <string name="visit_longitude">経度</string>
     <string name="visit_name">名前</string>
     <string name="visit_notes">メモ</string>
+    <string name="visit_open_in_maps">マップで訪問を開く</string>
+    <string name="visit_open_in_maps_failed">この訪問を開ける地図アプリが見つかりません。</string>
     <string name="visit_overlap_conflict">%1$s（%2$s–%3$s）はこの立ち寄りの時間内にあるため、短縮できません。時刻を確認するか、保存して両方の訪問を残してください。</string>
     <string name="visit_overlap_message">この時間は %1$s への訪問と重なっています。時刻を確認するか、両方の訪問を保存してください。</string>
     <string name="visit_overlap_now">今</string>

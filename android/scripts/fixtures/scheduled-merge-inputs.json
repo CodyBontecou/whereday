@@ -130,5 +130,11 @@
     "format": "owntracks",
     "existing": "[{\"tst\":1.0},{\"tst\":1e3},{\"tst\":-0.0}]",
     "incoming": "[{\"tst\":1},{\"tst\":1000},{\"tst\":0}]"
+  },
+  {
+    "name": "json-arrival-before-new-id",
+    "format": "json",
+    "existing": "{\"visits\":[{\"arrivedAt\":\"2026-05-04T08:00:00Z\",\"name\":\"before ids\"}]}",
+    "incoming": "{\"visits\":[{\"id\":\"one\",\"arrivedAt\":\"2026-05-04T08:00:00Z\",\"name\":\"with id\"},{\"id\":\"two\",\"arrivedAt\":\"2026-05-04T11:00:00Z\"}]}"
   }
 ]

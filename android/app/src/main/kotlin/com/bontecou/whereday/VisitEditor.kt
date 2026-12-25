@@ -51,7 +51,9 @@ private data class ReusablePlaceReview(val candidate:SavedPlace,val existing:Lis
 
 @Composable internal fun VisitEditor(graph:AppGraph,visit:Visit?,dismiss:()->Unit,save:suspend (Visit,SavedPlaceReuseSave?,Boolean,Boolean)->Unit,delete:(suspend ()->Unit)?,mode:ManualVisitMode=ManualVisitMode.past,nearbyLookup:PlaceLookupService=graph.placeLookup,nearbyAvailable:Boolean=com.bontecou.whereday.platform.GeoapifyPlaceLookup.available,currentLocationSource:CurrentVisitLocationSource=graph.currentVisitLocation,seed:VisitLinkSeed?=null,onShowOnMap:((Visit)->Unit)?=null,inline:Boolean=false,inlineBackLabel:Int=R.string.common_back,
     /** New stops only: saves while trimming overlapped stays in one transaction, as iOS ManualVisitSheet does. Null keeps both visits on overlap review. */
-    trimOverlaps:(suspend (Visit,SavedPlaceReuseSave?)->Unit)?=null) {
+    trimOverlaps:(suspend (Visit,SavedPlaceReuseSave?)->Unit)?=null,
+    /** Hands the maps intent to the system; false when no app handles it. Tests replace it to capture the intent. */
+    launchMaps:((android.content.Intent)->Boolean)?=null) {
     BlockVisitLinks()
     val context=LocalContext.current
     fun failure(error:Exception,fallback:Int)=context.getString(when(error) {is VisitChanged->R.string.visit_error_changed;is SavedPlacesChanged->R.string.visit_error_places_changed;else->fallback})
@@ -322,6 +324,14 @@ private data class ReusablePlaceReview(val candidate:SavedPlace,val existing:Lis
     },dismissButton={
         if(inline) WdButton(stringResource(R.string.visit_cancel),::cancel,enabled=!busy)
         else TextButton(enabled=!busy,onClick=::cancel) {Text(stringResource(R.string.visit_cancel))}
+    },headerAction={
+        // iOS shows this arrow in the detail header of an existing visit.
+        val point=if(visit!=null) runCatching {Coordinate(latitude.trim().replace(',','.').toDouble(),longitude.trim().replace(',','.').toDouble())}.getOrNull() else null
+        if(point!=null) WdIconButton(Icons.Outlined.ArrowOutward,stringResource(R.string.visit_open_in_maps),{
+            val intent=VisitMapOpener.intent(point.latitude,point.longitude,name.trim().ifEmpty {address.trim()})
+            val opened=launchMaps?.invoke(intent) ?: VisitMapOpener.launch(context,intent)
+            if(!opened) android.widget.Toast.makeText(context,R.string.visit_open_in_maps_failed,android.widget.Toast.LENGTH_SHORT).show()
+        },Modifier.testTag("visit-open-in-maps"))
     })
     fun selectBusiness(suggestion:NearbyPlaceSuggestion) {
         val coordinate=runCatching {Coordinate(latitude.trim().replace(',','.').toDouble(),longitude.trim().replace(',','.').toDouble())}.getOrNull()

@@ -26,7 +26,7 @@ class JsonLocationParityTest(private val name:String,private val fixture:JsonObj
         fun JsonObject.text(key:String)=get(key)?.takeUnless {it.isJsonNull}?.asString
         fun JsonObject.number(key:String)=get(key)?.takeUnless {it.isJsonNull}?.asDouble
         val visits=fixture["visits"].asJsonArray.map {entry->val v=entry.asJsonObject
-            Visit(coordinate=Coordinate(v["latitude"].asDouble,v["longitude"].asDouble),arrivedAt=Instant.parse(v["arrivedAt"].asString),departedAt=v.text("departedAt")?.let(Instant::parse),name=v.text("name"),address=v.text("address"),notes=v.text("notes"),
+            Visit(id="8e0c7c1d-3e1b-4c33-9a41-6d3c1b2a0001",coordinate=Coordinate(v["latitude"].asDouble,v["longitude"].asDouble),arrivedAt=Instant.parse(v["arrivedAt"].asString),departedAt=v.text("departedAt")?.let(Instant::parse),name=v.text("name"),address=v.text("address"),notes=v.text("notes"),
                 source=VisitSource.valueOf(v.text("source") ?: "automatic"),confirmation=Confirmation.valueOf(v.text("confirmation") ?: "unconfirmed"),
                 confirmedAt=v.text("confirmedAt")?.let(Instant::parse),updatedAt=v.text("updatedAt")?.let(Instant::parse),
                 originalCoordinate=v.number("originalLatitude")?.let {Coordinate(it,v.number("originalLongitude")!!)},originalName=v.text("originalName"),originalAddress=v.text("originalAddress"),

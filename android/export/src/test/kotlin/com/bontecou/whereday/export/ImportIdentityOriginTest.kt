@@ -12,7 +12,8 @@ class ImportIdentityOriginTest {
         val visits=listOf(null,at.plusSeconds(3600),at.plusSeconds(7200)).map {end->Visit(coordinate=Coordinate(18.0,-66.0),arrivedAt=at,departedAt=end)}
         var expected:Map<Instant?,String>?=null
         for(format in listOf(ExportFormat.json,ExportFormat.csv,ExportFormat.markdown)) {
-            val text=HistoryExporter.render(format,visits,emptyList(),ExportOptions(zone=ZoneOffset.UTC),locale=Locale.US)
+            // Exports made before visits carried an id.
+            val text=HistoryExporter.render(format,visits,emptyList(),ExportOptions(zone=ZoneOffset.UTC),locale=Locale.US).replace(Regex(""""id"\s*:\s*"[^"]*",?"""),"")
             val parsed=HistoryImporter.parse(text,format,Locale.US,ZoneOffset.UTC).visits
             assertEquals(format.name,3,parsed.map {it.id}.toSet().size)
             val identities=parsed.associate {it.departedAt to it.id}

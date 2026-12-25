@@ -18,9 +18,9 @@ class PlaceProvenanceInteropTest {
         val suggestion=NearbyPlaceSuggestion("synthetic-business","Café QA | 北","Synthetic street",Coordinate(18.0001,-66.0),11.068)
         val cases=mutableListOf<Map<String,Any?>>()
         for(corrected in listOf(false,true)) {
-            val original=Visit("original",origin,at,at.plusSeconds(60),"Detected QA","Original street",
+            val original=Visit("8e0c7c1d-3e1b-4c33-9a41-6d3c1b2a0001",origin,at,at.plusSeconds(60),"Detected QA","Original street",
                 detectedCoordinate=origin,detectedName="Detected QA",detectedAddress="Original street",countryCode="PR")
-            val draft=VisitDraft("original","Typed QA","Typed street","One\nTwo | <note>",origin,at,at.plusSeconds(60)).selectNearby(suggestion,"geoapify")
+            val draft=VisitDraft("8e0c7c1d-3e1b-4c33-9a41-6d3c1b2a0001","Typed QA","Typed street","One\nTwo | <note>",origin,at,at.plusSeconds(60)).selectNearby(suggestion,"geoapify")
             val visit=draft.build(original.takeIf {corrected},at.plusSeconds(120))
             assertEquals("geoapify",visit.placeSource);assertEquals(suggestion.distanceMeters,visit.placeDistanceMeters!!,0.0)
             val options=ExportOptions(kind=DataKind.visits)
