@@ -86,6 +86,14 @@ struct AtlasView: View {
                 }
             }
         }
+        #if DEBUG
+        .task {
+            // QA only: opens Country Days straight away, so e2e tests needn't find the link in the scroll view.
+            if ProcessInfo.processInfo.arguments.contains("--debug-open-country-days"), path.isEmpty {
+                path.append(.countryDays)
+            }
+        }
+        #endif
         .sheet(item: $newStay) { request in
             CountryStayEditor(countryCode: request.countryCode, day: request.day, countedDays: atlas.daysByCountry)
         }

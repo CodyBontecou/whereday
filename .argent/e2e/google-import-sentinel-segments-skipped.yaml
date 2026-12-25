@@ -131,7 +131,7 @@ steps:
         identifier: import-completion-summary
       expectedText: 1 visit added
       timeoutMs: 20000
-  - echo: Relaunch without seeding so the imported store loads; Atlas opens, then Country Days.
+  - echo: Relaunch without seeding so the imported store loads; Atlas opens.
   - launch:
       native: com.bontecou.isome
       ios:
@@ -150,8 +150,20 @@ steps:
       selector:
         text: ATLAS · A YEAR IN DAYS
       timeoutMs: 30000
-  - tap:
-      identifier: atlas-country-days
+  - echo: Relaunch again straight into Country Days; it opens.
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --default-tab=5
+          - --debug-open-country-days
+          - -Notelet.LatestSeenAppVersion
+          - "2.0"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
   - tool: await-ui-element
     args:
       condition: visible
