@@ -36,5 +36,6 @@
         <activity android:name=".TransportModeSettingsDemoActivity" android:exported="true" />
         <activity android:name=".TransportModeExportActivity" android:exported="true" />
         <activity android:name=".TransportModeMigrationActivity" android:exported="true" />
+        <activity android:name=".TransportModeOutingExportActivity" android:exported="true" />
     </application>
 </manifest>

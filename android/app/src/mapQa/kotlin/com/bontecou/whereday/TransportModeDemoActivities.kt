@@ -94,6 +94,25 @@ class TransportModeExportActivity:ComponentActivity() {
     }
 }
 
+/** Exports the seeded "Demo outing" (TransportModeDemoActivity) as JSON, CSV and Markdown, without touching the journal, and shows each file. */
+class TransportModeOutingExportActivity:ComponentActivity() {
+    override fun onCreate(state:Bundle?) {
+        super.onCreate(state)
+        requireQaPackage()
+        showText("Exporting…")
+        val graph=AppGraph.from(this)
+        lifecycleScope.launch {
+            val report=StringBuilder()
+            for(format in listOf(ExportFormat.json,ExportFormat.csv,ExportFormat.markdown)) {
+                val prepared=graph.exports.prepareOuting("demo-outing",format)
+                report.append("format ${format.name}\n").append(prepared.files.single().file.readText()).append('\n')
+                graph.exports.discard(prepared)
+            }
+            showText(report.toString())
+        }
+    }
+}
+
 /** Builds a version 12 database with two outings and their points, opens it with the real Room migrations and shows what survived. */
 class TransportModeMigrationActivity:ComponentActivity() {
     override fun onCreate(state:Bundle?) {
