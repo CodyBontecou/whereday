@@ -1,6 +1,6 @@
 {
   "locale": "hi",
-  "defaultSourceSha256": "9fb75191b484fcb5508bd660df264d4711695f88988ad2171f49ef85a7072585",
+  "defaultSourceSha256": "1bcd173a2da76bfb76e285f23cad4eea9953a30a1ff6fcecf3add49916548b33",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -594,6 +594,8 @@
     "listening_footer": "कोई अकाउंट नहीं। आप कहाँ रहे, इसकी कोई सर्वर कॉपी नहीं। रिकॉर्डिंग चलने के दौरान एक जारी सूचना दिखती है।",
     "listening_journal": "आपका जर्नल",
     "listening_journal_where": "सिर्फ़ यह फ़ोन",
+    "listening_save_battery": "रुके रहने पर बैटरी बचाएँ",
+    "listening_save_battery_body": "एक जगह 5 मिनट रहने पर GPS रुक जाता है; चलने पर फिर चालू हो जाता है",
     "listening_mode_visits_body": "सिर्फ़ जहाँ आप रुकते हैं, संतुलित-पावर स्थान के साथ और पड़ावों के बीच कोई रूट नहीं।",
     "listening_place_names": "जगहों के नाम",
     "listening_place_names_body": "नेटवर्क जियोकोडिंग एक मानचित्र सेवा से पूछती है",
