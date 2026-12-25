@@ -1,6 +1,6 @@
 {
   "locale": "fr",
-  "defaultSourceSha256": "1bcd173a2da76bfb76e285f23cad4eea9953a30a1ff6fcecf3add49916548b33",
+  "defaultSourceSha256": "b5fc8f927439515f2f04a1f0bc8efdfcff8472b1f0acb14deb42be0394d099f4",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -2335,6 +2335,18 @@
       "many": "%d de photos",
       "other": "%d photos"
     },
-    "visit_open_in_maps_failed": "Aucune application de cartes trouvée pour ouvrir cette visite."
+    "visit_open_in_maps_failed": "Aucune application de cartes trouvée pour ouvrir cette visite.",
+    "outing_figure_moving": "En mouvement",
+    "outing_figure_average": "Moy.",
+    "outing_figure_climb": "Dénivelé",
+    "outing_speed_title": "Vitesse",
+    "outing_speed_top": "max %1$d %2$s",
+    "outing_speed_description": "Vitesse pendant la sortie",
+    "outing_speed_description_top": "Vitesse pendant la sortie. Vitesse maximale %1$d %2$s",
+    "outing_moving_hours_minutes": "%1$d h %2$d min",
+    "outing_moving_hours": "%1$d h",
+    "outing_moving_minutes": "%1$d min",
+    "outing_moving_seconds": "%1$d s",
+    "outing_figure_unavailable": "—"
   }
 }

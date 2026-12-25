@@ -1180,7 +1180,11 @@
     <string name="outing_duration_summary">%1$d س %2$d د · %3$s</string>
     <string name="outing_edit">تعديل النزهة</string>
     <string name="outing_export">تصدير النزهة</string>
+    <string name="outing_figure_average">المتوسط</string>
+    <string name="outing_figure_climb">الصعود</string>
     <string name="outing_figure_duration">مدة</string>
+    <string name="outing_figure_moving">وقت الحركة</string>
+    <string name="outing_figure_unavailable">—</string>
     <string name="outing_format">تنسيق ملف النزهة</string>
     <string name="outing_format_explanation">يحتوي JSON وCSV على ملخص النزهة. ويتضمن Markdown أيضًا الزيارات وكل نقاط المسار. تحتوي تنسيقات المسارات على النقاط فقط.</string>
     <plurals name="outing_glitch_count">
@@ -1194,6 +1198,10 @@
     <string name="outing_inferred_explanation">هذه النزهة مستنتجة من فجوات في نقاط مسار مستوردة أو أقدم. تتبع حدودها إعدادات النزهات المستنتجة لديك.</string>
     <string name="outing_linked_visits">الزيارات المرتبطة</string>
     <string name="outing_load_error">تعذّر تحميل هذه النزهة. ربما حُذفت.</string>
+    <string name="outing_moving_hours">%1$d س</string>
+    <string name="outing_moving_hours_minutes">%1$d س %2$d د</string>
+    <string name="outing_moving_minutes">%1$d د</string>
+    <string name="outing_moving_seconds">%1$d ث</string>
     <string name="outing_point_summary">%1$s · %2$s</string>
     <plurals name="outing_sampled">
         <item quantity="zero">الخريطة مأخوذة من عينة؛ تشمل الإحصاءات كل النقاط وعددها %d.</item>
@@ -1206,6 +1214,10 @@
     <string name="outing_save">حفظ النزهة</string>
     <string name="outing_save_error">تعذّر حفظ تغييرات النزهة.</string>
     <string name="outing_show_map">عرض على الخريطة</string>
+    <string name="outing_speed_description">السرعة خلال الخروج</string>
+    <string name="outing_speed_description_top">السرعة خلال الخروج. أعلى سرعة %1$d %2$s</string>
+    <string name="outing_speed_title">السرعة</string>
+    <string name="outing_speed_top">الأعلى %1$d %2$s</string>
     <string name="outing_view_complete">عرض النزهة كاملة</string>
     <string name="paywall_badge_once">لمرة واحدة</string>
     <string name="paywall_badge_trial">%1$d أيام مجانًا</string>
