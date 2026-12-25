@@ -216,7 +216,7 @@ The feature-by-feature free/paid labels below are the August 2026 baseline. They
 
 **PLT-1 Crash capture & recovery** — free: uncaught-exception handler persists crash log to UserDefaults; next launch shows "Previous Crash Detected" alert with copy-to-clipboard.
 
-**PLT-2 Review prompt** — free: `requestReview` after ≥2 distinct use days + a successful file export, once ever, 1 s delayed.
+**PLT-2 Review prompt** — free: `requestReview` about 1 s after a success the person chose, from the second day of use; at most once per version and 120 days apart. Successes: an export, a history import, a purchase, confirming a detected visit, closing a month recap with ≥3 recorded days. Skipped while anything else is on screen; an outing export or a confirmed visit waits for its sheet to close and is forgotten in the background. Never on launch or resume.
 
 **PLT-3 In-app release notes** — free: Notelet-powered "What's new" sheet, versions 1.5.0→1.7.4, video + list items.
 

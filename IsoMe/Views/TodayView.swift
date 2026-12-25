@@ -157,7 +157,7 @@ struct TodayView: View {
         .background(isMapSheet ? Color.clear : TE.surface)
         .background { if !isMapSheet { TE.surface.ignoresSafeArea() } }
         .foregroundStyle(TE.textPrimary)
-        .sheet(item: $inspectedVisit) { visit in
+        .sheet(item: $inspectedVisit, onDismiss: { AppReviewPromptCoordinator.shared.sheetDidClose() }) { visit in
             NavigationStack {
                 VisitDetailView(visit: visit, viewModel: viewModel)
                     .toolbar {

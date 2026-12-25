@@ -6,6 +6,9 @@ private struct AcceptanceFailure: Error, CustomStringConvertible {
     let description: String
 }
 
+/// The app's Atlas widget refresh lives in a UIKit/ActivityKit file; these host-only checks have no widget.
+enum AtlasWidgetPublisher { static func requestRefresh() {} }
+
 @main
 private struct PlaceProvenanceAcceptance {
     @MainActor

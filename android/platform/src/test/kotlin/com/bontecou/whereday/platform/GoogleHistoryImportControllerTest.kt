@@ -18,7 +18,7 @@ class GoogleHistoryImportControllerTest {
     }
     private fun input(text:String)=object:HistoryImportInput {override fun open()=text.byteInputStream()}
     @Test fun reviewReportsGoogleSourceAndDeduplicatesChronologicallyBeforeExplicitSelection():Unit=runBlocking {
-        val visits=listOf(120,60,0).joinToString(",") {second->"""{"startTime":"1970-01-01T00:0${second/60}:00Z","endTime":"1970-01-01T00:10:00Z","visit":{"topCandidate":{"placeLocation":"geo:18,-66"}},"activity":{"start":"geo:18,-66"}}"""}
+        val visits=listOf(120,60,0).joinToString(",") {second->"""{"startTime":"2020-01-01T00:0${second/60}:00Z","endTime":"2020-01-01T00:10:00Z","visit":{"topCandidate":{"placeLocation":"geo:18,-66"}},"activity":{"start":"geo:18,-66"}}"""}
         val target=Target();val controller=HistoryImportController(target,memoryImportWorkspaces())
         try {
             controller.select(input("[$visits]"))!!.join();val state=controller.state.value

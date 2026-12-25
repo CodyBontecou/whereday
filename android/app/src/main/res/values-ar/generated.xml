@@ -653,6 +653,8 @@
     <string name="listening_place_names">أسماء الأماكن</string>
     <string name="listening_place_names_body">يستعلم الترميز الجغرافي عبر الشبكة من خدمة خرائط</string>
     <string name="listening_remember">ما مقدار ما يجب أن يتذكره؟</string>
+    <string name="listening_save_battery">توفير البطارية عند التوقف</string>
+    <string name="listening_save_battery_body">يوقف GPS مؤقتًا بعد 5 دقائق في المكان نفسه، ويعيده التحرك إلى العمل</string>
     <string name="listening_sends">Webhooks والتصدير التلقائي</string>
     <string name="listening_status_off">لا يسجّل الآن</string>
     <string name="listening_status_on">يسجّل الأماكن والمسارات</string>
