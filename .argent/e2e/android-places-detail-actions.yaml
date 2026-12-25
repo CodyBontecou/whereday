@@ -19,12 +19,14 @@ steps:
   - await: { visible: { id: place-rename }, timeout: 10000 }
   - tap: { id: place-rename }
   - await: { visible: { id: place-rename-field }, timeout: 10000 }
+  - tap: { id: place-rename-field }
   - tool: keyboard
     args: { text: " Club" }
   - tap: { id: place-rename-save }
   - await: { visible: { text: Zeta Gym Club }, timeout: 10000 }
   - tap: { id: place-note }
   - await: { visible: { id: place-note-field }, timeout: 10000 }
+  - tap: { id: place-note-field }
   - tool: keyboard
     args: { text: Bring towel }
   - tap: { id: place-note-save }

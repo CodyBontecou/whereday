@@ -43,6 +43,14 @@ class PlacesLibraryTest {
         val merged=SavedPlaceMergePlan.mergedPlace(kept,removed,plan)
         assertEquals(SavedPlaceKind.work,merged.kind);assertEquals("a\n\nb",merged.notes);assertEquals(plan.mergedRadius,merged.radius,0.0)
     }
+    @Test fun mergeRenamesElsewhereOnlyWhenTheUserEnteredTheName() {
+        val kept=SavedPlace("k","Morning cafe",Coordinate(0.0,0.0));val removed=SavedPlace("r","Starbucks",Coordinate(0.0,0.0005))
+        val inside=visit("inside",0.0,0.0005,1,"Starbucks");val custom=visit("custom",0.0,0.0005,2,"Coffee with Ana")
+        val detected=visit("detected",3.0,3.0,3,"Starbucks").copy(placeSource="mapKit");val entered=visit("entered",3.0,3.0,4,"starbucks ").copy(placeSource="userEntered")
+        val plan=SavedPlaceMergePlan.build(kept,removed,listOf(removed),listOf(inside,custom,detected,entered))
+        assertEquals(setOf("inside","custom"),plan.movedVisitIds);assertEquals(setOf("inside","entered"),plan.renamedVisitIds)
+        assertEquals(3,plan.affectedVisitCount)
+    }
     @Test fun mergeRadiusIsCappedAndFlagged() {
         val kept=SavedPlace("k","A",Coordinate(0.0,0.0));val removed=SavedPlace("r","B",Coordinate(0.0,5.0))
         val plan=SavedPlaceMergePlan.build(kept,removed,listOf(kept,removed),emptyList())

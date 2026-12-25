@@ -253,7 +253,7 @@ internal class PlaceRhythm(visits:List<Visit>,now:Instant,private val zone:ZoneI
             }
         }},confirmButton={},dismissButton={TextButton(onClick=closeMerge) {Text(stringResource(R.string.visit_cancel),color=wd.textMuted)}})
     pending?.let {(other,plan)->WorkspaceAlertDialog(onDismissRequest={setPending(null);closeMerge()},title={Text(stringResource(R.string.place_detail_merge_confirm_title,plan.removedName,plan.keptName),style=WdType.title2)},
-        text={Text(stringResource(R.string.place_detail_merge_confirm_body,plan.movedVisitIds.size,plan.keptName,plan.removedName),color=wd.textPrimary)},
+        text={Text(stringResource(R.string.place_detail_merge_confirm_body,plan.affectedVisitCount,plan.keptName,plan.removedName),color=wd.textPrimary)},
         confirmButton={TextButton(modifier=Modifier.semantics {testTagsAsResourceId=true}.testTag("place-merge-confirm"),onClick={run(R.string.place_detail_merge_error,{setPending(null);closeMerge()}) {graph.savedPlaces.merge(place,other)}}) {Text(stringResource(R.string.place_detail_merge_action),color=wd.inkRust,fontWeight=FontWeight.SemiBold)}},
         dismissButton={TextButton(onClick={setPending(null);closeMerge()}) {Text(stringResource(R.string.visit_cancel),color=wd.textMuted)}})}
 }

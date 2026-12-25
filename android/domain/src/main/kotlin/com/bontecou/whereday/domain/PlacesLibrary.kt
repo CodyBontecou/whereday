@@ -63,6 +63,8 @@ class PlacesLibrary(val places:List<SavedPlace>,visits:List<Visit>,private val c
 /** What merging `removed` into `kept` changes (iOS SavedPlaceMergePlan). Visits inside the removed radius join the kept place. */
 data class SavedPlaceMergePlan(val keptId:String,val removedId:String,val keptName:String,val removedName:String,
     val movedVisitIds:Set<String>,val renamedVisitIds:Set<String>,val mergedRadius:Double,val coversRemovedPlace:Boolean) {
+    /** Visits the merge affects, inside the removed place or renamed elsewhere; the confirmation shows this count. */
+    val affectedVisitCount:Int get()=(movedVisitIds+renamedVisitIds).size
     companion object {
         const val maximumRadius=10_000.0
         private fun matches(value:String?,name:String):Boolean {
@@ -72,7 +74,8 @@ data class SavedPlaceMergePlan(val keptId:String,val removedId:String,val keptNa
         fun build(kept:SavedPlace,removed:SavedPlace,places:List<SavedPlace>,visits:List<Visit>):SavedPlaceMergePlan {
             val moved=PlaceVisitIndex(places,visits).visits(removed).map {it.id}.toSet()
             val oldName=removed.name.trim()
-            val renamed=visits.filter {matches(it.name,oldName)}.map {it.id}.toSet()
+            // Elsewhere the same name can belong to another branch, so only a name the user entered follows the merge there.
+            val renamed=visits.filter {matches(it.name,oldName) && (it.placeSource=="userEntered" || it.id in moved)}.map {it.id}.toSet()
             val needed=kept.coordinate.distanceTo(removed.coordinate)+removed.radius
             return SavedPlaceMergePlan(kept.id,removed.id,kept.name.trim(),oldName,moved,renamed,
                 minOf(maximumRadius,maxOf(kept.radius,Math.ceil(needed))),needed<=maximumRadius)
