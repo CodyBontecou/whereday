@@ -72,10 +72,10 @@ steps:
       expectedText: Reminders
   - await: { idle: true }
   - echo: "Settings: tap Reminders (settings-reminders, Off on a seeded install) at
-      (0.5, 0.535); expect Reminders with the frequency list and the Off
+      (0.5, 0.761); expect Reminders with the frequency list and the Off
       preview."
   - tool: gesture-tap
-    args: { x: 0.5, y: 0.535 }
+    args: { x: 0.5, y: 0.761 }
   - tool: await-ui-element
     args:
       condition: visible
