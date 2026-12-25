@@ -79,7 +79,7 @@ class PlacesSortScreenTest {
         show()
         compose.onNodeWithTag("saved-place-${id(3)}").performClick()
         compose.onNodeWithTag("place-rename").performClick()
-        compose.onNodeWithTag("place-rename-field").performTextInput(" Club")
+        compose.onNodeWithTag("place-rename-field").performTextReplacement("Zeta Gym Club")
         compose.onNodeWithTag("place-rename-save").performClick()
         wait {places().any {it.id==id(3) && it.name=="Zeta Gym Club"}}
         compose.onNodeWithTag("place-note").performClick()
