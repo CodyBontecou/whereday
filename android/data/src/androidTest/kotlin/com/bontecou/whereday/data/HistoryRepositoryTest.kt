@@ -51,6 +51,28 @@ class HistoryRepositoryTest {
         assertFalse(repo.dao.recording()!!.requested)
         assertNotNull(repo.dao.observeSessions().first().single().value.endedAt)
     }
+    @Test fun newOutingTakesTheDefaultTransportModeAndHandChoicesOverrideIt() = runBlocking {
+        val fixed=repo.start(0,defaultTravelMode=TravelMode.bike).sessionId!!
+        repo.dao.session(fixed)!!.value.let {assertEquals(TravelMode.bike,it.travelMode);assertEquals(TravelModeSource.defaultSetting,it.travelModeSource)}
+        val chosen=repo.setOutingTravelMode(fixed,TravelMode.other)
+        assertEquals(TravelModeSource.manual,chosen.travelModeSource)
+        assertEquals(chosen,repo.dao.session(fixed)!!.value)
+        repo.setOutingTravelMode(fixed,null).let {assertNull(it.travelMode);assertNull(it.travelModeSource)}
+        clock.now=clock.now.plusSeconds(60);repo.stop()
+        // Automatic leaves the mode to be inferred from GPS speed.
+        val automatic=repo.start(0,defaultTravelMode=null).sessionId!!
+        repo.dao.session(automatic)!!.value.let {assertNull(it.travelMode);assertNull(it.travelModeSource)}
+        // An inferred outing is saved as a stored one over the same span on the first manual choice; Automatic leaves it inferred.
+        val header=InferredOutingHeader("inferred:p1",clock.now.minusSeconds(900),clock.now.minusSeconds(600),PointSummary())
+        val before=repo.dao.observeSessions().first().size
+        repo.setOutingTravelMode(header.id,null,header)
+        assertEquals(before,repo.dao.observeSessions().first().size)
+        val saved=repo.setOutingTravelMode(header.id,TravelMode.transit,header)
+        assertEquals(header.startedAt to header.endedAt,saved.startedAt to saved.endedAt)
+        assertEquals(TravelModeSource.manual,repo.dao.session(saved.id)!!.value.travelModeSource)
+        assertThrows(JournalItemNotFound::class.java) {runBlocking {repo.setOutingTravelMode("missing",TravelMode.walk)}}
+        Unit
+    }
     @Test fun cachedPoorAndDuplicateFixesAreNotStored() = runBlocking {
         repo.start(0)
         val start=clock.now

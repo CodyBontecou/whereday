@@ -1103,6 +1103,8 @@
     <string name="outing_speed_description_top">যাত্রার সময় গতি। সর্বোচ্চ গতি %1$d %2$s</string>
     <string name="outing_speed_title">গতি</string>
     <string name="outing_speed_top">সর্বোচ্চ %1$d %2$s</string>
+    <string name="outing_transport_mode">যাতায়াতের মাধ্যম</string>
+    <string name="outing_transport_mode_error">যাতায়াতের মাধ্যম বদলানো যায়নি। আবার চেষ্টা করুন।</string>
     <string name="outing_view_complete">সম্পূর্ণ আউটিং দেখুন</string>
     <string name="paywall_badge_once">এককালীন</string>
     <string name="paywall_badge_trial">%1$d দিন বিনামূল্যে</string>
@@ -1664,6 +1666,8 @@
     <string name="settings_clearing_help">বর্তমান মোছা শেষ হওয়ার সময় আপনি এই স্ক্রিন ছেড়ে যেতে পারেন। জার্নালের রেকর্ড সরানোর আগে আমদানি ও পাঠানোর কাজ বন্ধ করা হয়।</string>
     <string name="settings_country_days">দেশভিত্তিক দিন</string>
     <string name="settings_dark">ডার্ক</string>
+    <string name="settings_default_travel_mode">ডিফল্ট যাতায়াতের মাধ্যম</string>
+    <string name="settings_default_travel_mode_help">স্বয়ংক্রিয় GPS গতি থেকে মাধ্যম অনুমান করে। অন্য বিকল্পগুলো নতুন আউটিংয়ে প্রযোজ্য; যেকোনো আউটিংয়ের মাধ্যম তার বিবরণ থেকে বদলান।</string>
     <string name="settings_dismiss">খারিজ করুন</string>
     <string name="settings_distance">দূরত্ব ফিল্টার</string>
     <string name="settings_folder_failed">ফোল্ডারের অ্যাক্সেস সংরক্ষণ করা যায়নি। লেখার যোগ্য একটি ফোল্ডার বেছে নিন।</string>
@@ -1916,13 +1920,16 @@
     <string name="trace_so_far">এখন পর্যন্ত %1$s</string>
     <string name="trace_staying">অবস্থান করছেন</string>
     <string name="trace_title">ট্রেস</string>
+    <string name="travel_automatic">স্বয়ংক্রিয়</string>
     <string name="travel_bike">সাইকেল</string>
     <string name="travel_cycling">সাইকেল চালাচ্ছেন</string>
     <string name="travel_drive">ড্রাইভ</string>
     <string name="travel_driving">গাড়ি চালাচ্ছেন</string>
     <string name="travel_fly">ফ্লাইট</string>
     <string name="travel_flying">উড়ছেন</string>
+    <string name="travel_moving">চলমান</string>
     <string name="travel_on_train">ট্রেনে</string>
+    <string name="travel_other">অন্যান্য</string>
     <string name="travel_run">দৌড়</string>
     <string name="travel_running">দৌড়াচ্ছেন</string>
     <string name="travel_transit">ট্রেন</string>

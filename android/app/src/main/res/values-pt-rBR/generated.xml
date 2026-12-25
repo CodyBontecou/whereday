@@ -1133,6 +1133,8 @@
     <string name="outing_speed_description_top">Velocidade durante a saída. Velocidade máxima %1$d %2$s</string>
     <string name="outing_speed_title">Velocidade</string>
     <string name="outing_speed_top">máx. %1$d %2$s</string>
+    <string name="outing_transport_mode">Meio de transporte</string>
+    <string name="outing_transport_mode_error">Não foi possível alterar o meio de transporte. Tente novamente.</string>
     <string name="outing_view_complete">Veja o passeio completo</string>
     <string name="paywall_badge_once">Pagamento único</string>
     <string name="paywall_badge_trial">%1$d dias grátis</string>
@@ -1710,6 +1712,8 @@
     <string name="settings_clearing_help">Você pode sair desta tela enquanto a limpeza atual termina. Importações e envios são interrompidos antes que os registros do diário sejam removidos.</string>
     <string name="settings_country_days">Dias por país</string>
     <string name="settings_dark">Escuro</string>
+    <string name="settings_default_travel_mode">Meio de transporte padrão</string>
+    <string name="settings_default_travel_mode_help">Automático estima o meio pela velocidade do GPS. As outras opções valem para passeios novos; altere o meio de qualquer passeio nos detalhes dele.</string>
     <string name="settings_dismiss">Dispensar</string>
     <string name="settings_distance">Filtro de distância</string>
     <string name="settings_folder_failed">Não foi possível salvar o acesso à pasta. Escolha uma pasta com permissão de gravação.</string>
@@ -1967,13 +1971,16 @@
     <string name="trace_so_far">%1$s até agora</string>
     <string name="trace_staying">Em</string>
     <string name="trace_title">Trajeto</string>
+    <string name="travel_automatic">Automático</string>
     <string name="travel_bike">Bicicleta</string>
     <string name="travel_cycling">Pedalando</string>
     <string name="travel_drive">Carro</string>
     <string name="travel_driving">Dirigindo</string>
     <string name="travel_fly">Voo</string>
     <string name="travel_flying">Voando</string>
+    <string name="travel_moving">Em movimento</string>
     <string name="travel_on_train">No trem</string>
+    <string name="travel_other">Outro</string>
     <string name="travel_run">Corrida</string>
     <string name="travel_running">Correndo</string>
     <string name="travel_transit">Trem</string>

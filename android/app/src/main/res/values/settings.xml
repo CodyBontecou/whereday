@@ -3,6 +3,8 @@
     <string name="settings_distance">Distance filter</string>
     <string name="settings_meters">%1$s m</string>
     <string name="settings_stop_after">Stop after</string>
+    <string name="settings_default_travel_mode">Default transport mode</string>
+    <string name="settings_default_travel_mode_help">Automatic estimates the mode from GPS speed. Other choices apply to new outings; change any outing\'s mode from its details.</string>
     <string name="settings_never">Never</string>
     <string name="settings_hours">%1$s h</string>
     <string name="settings_route_mode">Record points</string>

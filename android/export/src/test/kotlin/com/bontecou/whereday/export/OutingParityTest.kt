@@ -12,7 +12,7 @@ import java.time.Instant
 class OutingParityTest {
     @Test fun summaryJsonAndCsvMatchActualSwiftRendererFixtures()=runBlocking {
         val cases=requireNotNull(javaClass.getResourceAsStream("/ios-outings.json")).bufferedReader().use {JsonParser.parseReader(it).asJsonObject["cases"].asJsonArray}
-        assertEquals(10,cases.size())
+        assertEquals(14,cases.size())
         fun compareJson(label:String,expected:com.google.gson.JsonElement,actual:com.google.gson.JsonObject) {
             val reference=expected.deepCopy().asJsonObject
             for((e,a) in reference["outings"].asJsonArray.zip(actual["outings"].asJsonArray)) {
@@ -28,7 +28,8 @@ class OutingParityTest {
             fun optional(key:String)=c[key]?.takeUnless {it.isJsonNull}?.asString
             val start=Instant.parse(c["start"].asString);val end=optional("end")?.let(Instant::parse);val now=Instant.parse(c["now"].asString)
             val inferred=c["inferred"].asBoolean
-            val session=RecordingSession(c["id"].asString,start,end,if(inferred) null else optional("title"),if(inferred) null else optional("notes"))
+            val session=RecordingSession(c["id"].asString,start,end,if(inferred) null else optional("title"),if(inferred) null else optional("notes"),
+                travelMode=TravelMode.entries.firstOrNull {it.name==optional("travelMode")},travelModeSource=TravelModeSource.entries.firstOrNull {it.name==optional("travelModeSource")})
             val points=c["points"].asJsonArray.mapIndexed {i,p ->p.asJsonObject.let {TrackPoint("p$i",Coordinate(it["lat"].asDouble,it["lon"].asDouble),Instant.parse(it["time"].asString),5.0,outlier=it["outlier"].asBoolean)}}
             val builder=OutingExportSummaryBuilder();points.forEach(builder::add)
             val preliminary=builder.build(session,c["sequence"].asInt,inferred,now,0)

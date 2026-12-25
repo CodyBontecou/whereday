@@ -72,6 +72,7 @@ private data class ClearConfirmation(val id:Long,val attempt:Long)
     val minutes=listOf(0,5,15,30,60,120,240).associate {it.toString() to if(it==0) none else stringResource(R.string.settings_minutes,number.format(it))}
     val geocoding=stringResource(R.string.settings_allow_geocoding)
     val card=Modifier.padding(horizontal=16.dp)
+    val travelLabels=travelModeChoiceLabels()
     LazyColumn(Modifier.fillMaxSize().background(wd.surface).semantics {testTagsAsResourceId=true}.testTag("settings-screen"),state=scroll,contentPadding=PaddingValues(bottom=32.dp)) {
         item("header") {
             if(onBack!=null) SettingsBackHeader(stringResource(R.string.shell_settings),stringResource(R.string.common_back),onBack,backTag="settings-back",eyebrow=stringResource(R.string.redesign_settings_eyebrow))
@@ -86,9 +87,11 @@ private data class ClearConfirmation(val id:Long,val attempt:Long)
             if(routeMode.usesInterval) SettingsChoiceRow("settings-route-interval") {Choice(stringResource(R.string.settings_route_interval),settings.routeSampling.intervalSeconds.toString(),intervals.keys.toList(),editable,labelFor={intervals[it] ?: it}) {key->edit {it.copy(routeSampleIntervalSeconds=key.toInt())}}}
             if(routeMode.usesDistance) SettingsChoiceRow("settings-distance") {Choice(stringResource(if(routeMode==com.bontecou.whereday.domain.RouteSamplingMode.distanceAndTime) R.string.settings_route_moved else R.string.settings_distance),settings.distanceFilter.toString(),meters.keys.toList(),editable,labelFor={meters[it] ?: resources.getString(R.string.settings_meters,number.format(it.toInt()))}) {key->edit {it.copy(distanceFilter=key.toInt())}}}
             SettingsChoiceRow("settings-stop") {Choice(stringResource(R.string.settings_stop_after),settings.stopAfterHours.toString(),hours.keys.toList(),editable,labelFor={hours[it] ?: resources.getString(R.string.settings_hours,number.format(it.toInt()))}) {key->edit {it.copy(stopAfterHours=key.toInt())}}}
+            SettingsChoiceRow("settings-default-travel-mode") {Choice(stringResource(R.string.settings_default_travel_mode),settings.defaultTravelMode,travelModeChoices,editable,labelFor={travelLabels[it] ?: it}) {key->edit {it.copy(defaultTravelMode=key)}}}
             WdNavRow(stringResource(R.string.settings_permissions),icon=Icons.Outlined.LocationOn,divider=false,enabled=!busy,onClick={if(foreground() && !currentClear.busy) actions.permissions()})
         }}
         if(routeMode.usesInterval) item("recording-help") {WdSectionFooter(stringResource(R.string.settings_route_sampling_help))}
+        item("recording-travel-help") {WdSectionFooter(stringResource(R.string.settings_default_travel_mode_help))}
         item("inference") {WdSectionHeader(stringResource(R.string.settings_inferred))}
         item("inference-card") {WdCard(card) {
             SettingsToggle(stringResource(R.string.settings_include_inferred),settings.inferredEnabled,editable,Modifier.testTag("settings-inferred-enabled"),divider=settings.inferredEnabled) {value->edit {it.copy(inferredEnabled=value)}}

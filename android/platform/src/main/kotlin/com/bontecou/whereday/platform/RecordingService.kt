@@ -109,7 +109,7 @@ class RecordingService : Service() {
                 // requested row still owns an open session. The active-runtime branch above
                 // remains idempotent for repeated Start actions.
                 graph.history.markInterrupted(RecordingInterruption.processInterrupted.code)
-                val recording=graph.history.start(settings.stopAfterHours,locationBootCount(this@RecordingService))
+                val recording=graph.history.start(settings.stopAfterHours,locationBootCount(this@RecordingService),settings.defaultTravelModeChoice)
                 startedAt=recording.sessionId?.let {graph.history.dao.session(it)?.value?.startedAt}
                 metric=settings.metric
                 // Each attachment gets its own sampler. A sampling change mid-recording re-attaches

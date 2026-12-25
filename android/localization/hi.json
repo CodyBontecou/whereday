@@ -1,6 +1,6 @@
 {
   "locale": "hi",
-  "defaultSourceSha256": "7e466ecbb449bb7a02346a3f771652c554ef38060f91cf5e8bfb9fba06ae43cd",
+  "defaultSourceSha256": "e1f509b565db6a901ae5922e0bed19cb7edd0ee5646a98c9f1d5c7174c574d52",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -2314,6 +2314,13 @@
     "place_detail_merge_confirm_title": "“%1$s” को “%2$s” में मिलाएँ?",
     "place_detail_merge_error": "इन जगहों को मिलाया नहीं जा सका। फिर से कोशिश करें।",
     "place_detail_save_error": "बदलाव सहेजा नहीं जा सका। फिर से कोशिश करें।",
-    "place_detail_merge_confirm_body": "“%2$s” में जुड़ने वाली विज़िट: %1$d। “%3$s” हटा दी जाएगी। इसे पूर्ववत नहीं किया जा सकता।"
+    "place_detail_merge_confirm_body": "“%2$s” में जुड़ने वाली विज़िट: %1$d। “%3$s” हटा दी जाएगी। इसे पूर्ववत नहीं किया जा सकता।",
+    "travel_moving": "गतिमान",
+    "travel_other": "अन्य",
+    "travel_automatic": "स्वचालित",
+    "outing_transport_mode": "यात्रा का साधन",
+    "settings_default_travel_mode": "डिफ़ॉल्ट यात्रा साधन",
+    "settings_default_travel_mode_help": "स्वचालित GPS गति से साधन का अनुमान लगाता है। अन्य विकल्प नई आउटिंग पर लागू होते हैं; किसी भी आउटिंग का साधन उसके विवरण से बदलें।",
+    "outing_transport_mode_error": "यात्रा का साधन बदला नहीं जा सका। फिर से कोशिश करें।"
   }
 }

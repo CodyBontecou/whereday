@@ -1073,6 +1073,8 @@
     <string name="outing_speed_description_top">外出中の速度。最高速度 %1$d %2$s</string>
     <string name="outing_speed_title">速度</string>
     <string name="outing_speed_top">最高 %1$d %2$s</string>
+    <string name="outing_transport_mode">移動手段</string>
+    <string name="outing_transport_mode_error">移動手段を変更できませんでした。もう一度お試しください。</string>
     <string name="outing_view_complete">完全な外出を表示</string>
     <string name="paywall_badge_once">1回限り</string>
     <string name="paywall_badge_trial">%1$d日間無料</string>
@@ -1618,6 +1620,8 @@
     <string name="settings_clearing_help">現在の消去が完了するまでの間、この画面を離れても構いません。ジャーナルのレコードが削除される前に、インポートと送信の処理は停止されます。</string>
     <string name="settings_country_days">国別の滞在日数</string>
     <string name="settings_dark">ダーク</string>
+    <string name="settings_default_travel_mode">デフォルトの移動手段</string>
+    <string name="settings_default_travel_mode_help">自動ではGPSの速度から移動手段を推定します。その他の選択は新しい外出に適用されます。外出の移動手段は詳細画面から変更できます。</string>
     <string name="settings_dismiss">閉じる</string>
     <string name="settings_distance">距離フィルター</string>
     <string name="settings_folder_failed">フォルダへのアクセスを保存できませんでした。書き込み可能なフォルダを選択してください。</string>
@@ -1865,13 +1869,16 @@
     <string name="trace_so_far">ここまで %1$s</string>
     <string name="trace_staying">滞在中</string>
     <string name="trace_title">軌跡</string>
+    <string name="travel_automatic">自動</string>
     <string name="travel_bike">自転車</string>
     <string name="travel_cycling">サイクリング</string>
     <string name="travel_drive">車</string>
     <string name="travel_driving">運転中</string>
     <string name="travel_fly">飛行機</string>
     <string name="travel_flying">飛行中</string>
+    <string name="travel_moving">移動中</string>
     <string name="travel_on_train">電車で移動中</string>
+    <string name="travel_other">その他</string>
     <string name="travel_run">ラン</string>
     <string name="travel_running">ランニング</string>
     <string name="travel_transit">電車</string>

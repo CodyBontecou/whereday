@@ -268,7 +268,7 @@ interface HistoryDao {
 
 @Database(entities = [PointRow::class, VisitRow::class, SessionRow::class, PlaceRow::class, StayRow::class,
     RecordingRow::class, VisitMonitoringRow::class, DwellRow::class, PhotoRow::class, PhotoAssetRow::class, ExportRunRow::class, OutboxRow::class,
-    CountryLookupRow::class, CountryAnalysisRow::class, WebhookPolicyRow::class, WebhookBatchRow::class, WebhookPointRow::class], views=[VisiblePhotoAsset::class], version = 13, exportSchema = true)
+    CountryLookupRow::class, CountryAnalysisRow::class, WebhookPolicyRow::class, WebhookBatchRow::class, WebhookPointRow::class], views=[VisiblePhotoAsset::class], version = 14, exportSchema = true)
 @TypeConverters(HistoryConverters::class)
 abstract class HistoryDatabase : RoomDatabase() {
     private var driverBacked=false
@@ -357,11 +357,16 @@ abstract class HistoryDatabase : RoomDatabase() {
             override fun migrate(db:SupportSQLiteDatabase) {statements.forEach {db.execSQL(it)}}
             override fun migrate(connection:SQLiteConnection) {statements.forEach {connection.execSQL(it)}}
         }
+        val MIGRATION_13_14 = object : Migration(13,14) {
+            private val statements=listOf("ALTER TABLE sessions ADD COLUMN value_travelMode TEXT","ALTER TABLE sessions ADD COLUMN value_travelModeSource TEXT")
+            override fun migrate(db:SupportSQLiteDatabase) {statements.forEach {db.execSQL(it)}}
+            override fun migrate(connection:SQLiteConnection) {statements.forEach {connection.execSQL(it)}}
+        }
         @Volatile private var instance: HistoryDatabase? = null
         fun create(context:Context,name:String?="whereday.db",driver:androidx.sqlite.SQLiteDriver=BundledSQLiteDriver()):HistoryDatabase {
             val builder=if(name==null) Room.inMemoryDatabaseBuilder(context.applicationContext,HistoryDatabase::class.java) else Room.databaseBuilder(context.applicationContext,HistoryDatabase::class.java,name)
             return builder.setDriver(driver).setJournalMode(JournalMode.WRITE_AHEAD_LOGGING)
-                .addMigrations(MIGRATION_1_2,MIGRATION_2_3,MIGRATION_3_4,MIGRATION_4_5,MIGRATION_5_6,MIGRATION_6_7,MIGRATION_7_8,MIGRATION_8_9,MIGRATION_9_10,MIGRATION_10_11,MIGRATION_11_12,MIGRATION_12_13).build().also {it.driverBacked=true}
+                .addMigrations(MIGRATION_1_2,MIGRATION_2_3,MIGRATION_3_4,MIGRATION_4_5,MIGRATION_5_6,MIGRATION_6_7,MIGRATION_7_8,MIGRATION_8_9,MIGRATION_9_10,MIGRATION_10_11,MIGRATION_11_12,MIGRATION_12_13,MIGRATION_13_14).build().also {it.driverBacked=true}
         }
         fun open(context: Context): HistoryDatabase = instance ?: synchronized(this) {
             instance ?: create(context).also { instance = it }

@@ -1,6 +1,6 @@
 {
   "locale": "ja",
-  "defaultSourceSha256": "7e466ecbb449bb7a02346a3f771652c554ef38060f91cf5e8bfb9fba06ae43cd",
+  "defaultSourceSha256": "e1f509b565db6a901ae5922e0bed19cb7edd0ee5646a98c9f1d5c7174c574d52",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -2252,6 +2252,13 @@
     "place_detail_merge_confirm_title": "「%1$s」を「%2$s」に統合しますか？",
     "place_detail_merge_error": "これらの場所を統合できませんでした。もう一度お試しください。",
     "place_detail_save_error": "変更を保存できませんでした。もう一度お試しください。",
-    "place_detail_merge_confirm_body": "%1$d件の訪問が「%2$s」に移り、「%3$s」は削除されます。この操作は取り消せません。"
+    "place_detail_merge_confirm_body": "%1$d件の訪問が「%2$s」に移り、「%3$s」は削除されます。この操作は取り消せません。",
+    "travel_moving": "移動中",
+    "travel_other": "その他",
+    "travel_automatic": "自動",
+    "outing_transport_mode": "移動手段",
+    "settings_default_travel_mode": "デフォルトの移動手段",
+    "settings_default_travel_mode_help": "自動ではGPSの速度から移動手段を推定します。その他の選択は新しい外出に適用されます。外出の移動手段は詳細画面から変更できます。",
+    "outing_transport_mode_error": "移動手段を変更できませんでした。もう一度お試しください。"
   }
 }

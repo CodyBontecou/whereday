@@ -1,6 +1,6 @@
 {
   "locale": "pl",
-  "defaultSourceSha256": "7e466ecbb449bb7a02346a3f771652c554ef38060f91cf5e8bfb9fba06ae43cd",
+  "defaultSourceSha256": "e1f509b565db6a901ae5922e0bed19cb7edd0ee5646a98c9f1d5c7174c574d52",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -2438,6 +2438,13 @@
     "place_detail_merge_confirm_title": "Scalić „%1$s” z „%2$s”?",
     "place_detail_merge_error": "Nie udało się scalić tych miejsc. Spróbuj ponownie.",
     "place_detail_save_error": "Nie udało się zapisać zmiany. Spróbuj ponownie.",
-    "place_detail_merge_confirm_body": "Wizyty przenoszone do „%2$s”: %1$d. Miejsce „%3$s” zostanie usunięte. Tej operacji nie można cofnąć."
+    "place_detail_merge_confirm_body": "Wizyty przenoszone do „%2$s”: %1$d. Miejsce „%3$s” zostanie usunięte. Tej operacji nie można cofnąć.",
+    "travel_moving": "W ruchu",
+    "travel_other": "Inne",
+    "travel_automatic": "Automatyczny",
+    "outing_transport_mode": "Środek transportu",
+    "settings_default_travel_mode": "Domyślny środek transportu",
+    "settings_default_travel_mode_help": "Tryb automatyczny określa środek transportu na podstawie prędkości GPS. Pozostałe opcje dotyczą nowych podróży; środek dowolnej podróży zmienisz w jej szczegółach.",
+    "outing_transport_mode_error": "Nie udało się zmienić środka transportu. Spróbuj ponownie."
   }
 }

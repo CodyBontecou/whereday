@@ -1103,6 +1103,8 @@
     <string name="outing_speed_description_top">Velocidad durante la salida. Velocidad máxima %1$d %2$s</string>
     <string name="outing_speed_title">Velocidad</string>
     <string name="outing_speed_top">máx. %1$d %2$s</string>
+    <string name="outing_transport_mode">Medio de transporte</string>
+    <string name="outing_transport_mode_error">No se pudo cambiar el medio de transporte. Inténtalo de nuevo.</string>
     <string name="outing_view_complete">Ver salida completa</string>
     <string name="paywall_badge_once">Pago único</string>
     <string name="paywall_badge_trial">%1$d días gratis</string>
@@ -1664,6 +1666,8 @@
     <string name="settings_clearing_help">Puedes salir de esta pantalla mientras termina el borrado. Las tareas de importación y envío se detienen antes de eliminar los registros del diario.</string>
     <string name="settings_country_days">Días por país</string>
     <string name="settings_dark">Oscuro</string>
+    <string name="settings_default_travel_mode">Medio de transporte predeterminado</string>
+    <string name="settings_default_travel_mode_help">Automático estima el medio a partir de la velocidad GPS. Las demás opciones se aplican a las salidas nuevas; cambia el medio de cualquier salida desde sus detalles.</string>
     <string name="settings_dismiss">Cerrar</string>
     <string name="settings_distance">Filtro de distancia</string>
     <string name="settings_folder_failed">No se pudo guardar el acceso a la carpeta. Elige una carpeta en la que se pueda escribir.</string>
@@ -1916,13 +1920,16 @@
     <string name="trace_so_far">%1$s hasta ahora</string>
     <string name="trace_staying">Estás en</string>
     <string name="trace_title">Recorrido</string>
+    <string name="travel_automatic">Automático</string>
     <string name="travel_bike">Bici</string>
     <string name="travel_cycling">En bici</string>
     <string name="travel_drive">Coche</string>
     <string name="travel_driving">Conduciendo</string>
     <string name="travel_fly">Vuelo</string>
     <string name="travel_flying">Volando</string>
+    <string name="travel_moving">En movimiento</string>
     <string name="travel_on_train">En tren</string>
+    <string name="travel_other">Otro</string>
     <string name="travel_run">Corriendo</string>
     <string name="travel_running">Corriendo</string>
     <string name="travel_transit">Tren</string>

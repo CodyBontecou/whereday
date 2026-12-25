@@ -42,7 +42,7 @@ class OutingMarkdownFilesTest {
                 val db=HistoryDatabase.create(context,null);val files=ExportFiles(configured,db) {}
                 try {
                     val start=Instant.parse(c["start"].asString);val end=c.text("end")?.let(Instant::parse)
-                    db.history().put(SessionRow(RecordingSession(c["id"].asString,start,end,c.text("title"),c.text("notes"))))
+                    db.history().put(SessionRow(RecordingSession(c["id"].asString,start,end,c.text("title"),c.text("notes"),travelMode=TravelMode.entries.firstOrNull {it.name==c.text("travelMode")},travelModeSource=TravelModeSource.entries.firstOrNull {it.name==c.text("travelModeSource")})))
                     history.points.forEach {db.history().put(PointRow(it,c["id"].asString))};history.visits.forEach {db.history().put(VisitRow(it))}
                     val prepared=files.prepareOuting(c["id"].asString,ExportFormat.markdown,ExportOptions(zone=zone),sequence=c["sequence"].asInt,generatedAt=Instant.parse(c["now"].asString))
                     assertEquals(name,c["expected"].asString,prepared.files.single().file.readText())

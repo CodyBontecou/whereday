@@ -1073,6 +1073,8 @@
     <string name="outing_speed_description_top">行程中的速度。最高速度 %1$d %2$s</string>
     <string name="outing_speed_title">速度</string>
     <string name="outing_speed_top">最高 %1$d %2$s</string>
+    <string name="outing_transport_mode">出行方式</string>
+    <string name="outing_transport_mode_error">无法更改出行方式。请重试。</string>
     <string name="outing_view_complete">查看完整的郊游</string>
     <string name="paywall_badge_once">一次性</string>
     <string name="paywall_badge_trial">免费 %1$d 天</string>
@@ -1618,6 +1620,8 @@
     <string name="settings_clearing_help">当前清除完成期间，你可以离开此屏幕。在移除日志记录之前，导入和交付任务会先停止。</string>
     <string name="settings_country_days">国家天数</string>
     <string name="settings_dark">深色</string>
+    <string name="settings_default_travel_mode">默认出行方式</string>
+    <string name="settings_default_travel_mode_help">“自动”会根据 GPS 速度推断出行方式。其他选项适用于新的出行；可在任意出行的详情中更改其方式。</string>
     <string name="settings_dismiss">关闭</string>
     <string name="settings_distance">距离过滤器</string>
     <string name="settings_folder_failed">无法保存文件夹访问权限。请选择一个可写入的文件夹。</string>
@@ -1865,13 +1869,16 @@
     <string name="trace_so_far">目前已 %1$s</string>
     <string name="trace_staying">停留于</string>
     <string name="trace_title">轨迹</string>
+    <string name="travel_automatic">自动</string>
     <string name="travel_bike">骑行</string>
     <string name="travel_cycling">骑行中</string>
     <string name="travel_drive">驾车</string>
     <string name="travel_driving">驾车中</string>
     <string name="travel_fly">飞行</string>
     <string name="travel_flying">飞行中</string>
+    <string name="travel_moving">移动中</string>
     <string name="travel_on_train">乘火车中</string>
+    <string name="travel_other">其他</string>
     <string name="travel_run">跑步</string>
     <string name="travel_running">跑步中</string>
     <string name="travel_transit">火车</string>

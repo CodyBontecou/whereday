@@ -1103,6 +1103,8 @@
     <string name="outing_speed_description_top">यात्रा के दौरान गति। अधिकतम गति %1$d %2$s</string>
     <string name="outing_speed_title">गति</string>
     <string name="outing_speed_top">अधिकतम %1$d %2$s</string>
+    <string name="outing_transport_mode">यात्रा का साधन</string>
+    <string name="outing_transport_mode_error">यात्रा का साधन बदला नहीं जा सका। फिर से कोशिश करें।</string>
     <string name="outing_view_complete">पूरी सैर देखें</string>
     <string name="paywall_badge_once">एक बार</string>
     <string name="paywall_badge_trial">%1$d दिन मुफ़्त</string>
@@ -1664,6 +1666,8 @@
     <string name="settings_clearing_help">वर्तमान सफ़ाई पूरी होने तक आप यह स्क्रीन छोड़ सकते हैं। जर्नल रिकॉर्ड हटाने से पहले आयात और डिलीवरी का काम रोक दिया जाता है।</string>
     <string name="settings_country_days">देशों में दिन</string>
     <string name="settings_dark">डार्क</string>
+    <string name="settings_default_travel_mode">डिफ़ॉल्ट यात्रा साधन</string>
+    <string name="settings_default_travel_mode_help">स्वचालित GPS गति से साधन का अनुमान लगाता है। अन्य विकल्प नई आउटिंग पर लागू होते हैं; किसी भी आउटिंग का साधन उसके विवरण से बदलें।</string>
     <string name="settings_dismiss">ख़ारिज करें</string>
     <string name="settings_distance">दूरी फ़िल्टर</string>
     <string name="settings_folder_failed">फ़ोल्डर एक्सेस सहेजा नहीं जा सका। लिखने योग्य फ़ोल्डर चुनें।</string>
@@ -1916,13 +1920,16 @@
     <string name="trace_so_far">अब तक %1$s</string>
     <string name="trace_staying">यहाँ ठहरे</string>
     <string name="trace_title">ट्रेस</string>
+    <string name="travel_automatic">स्वचालित</string>
     <string name="travel_bike">साइकिल</string>
     <string name="travel_cycling">साइकिल चला रहे</string>
     <string name="travel_drive">ड्राइव</string>
     <string name="travel_driving">ड्राइव कर रहे</string>
     <string name="travel_fly">उड़ान</string>
     <string name="travel_flying">उड़ान में</string>
+    <string name="travel_moving">गतिमान</string>
     <string name="travel_on_train">ट्रेन में</string>
+    <string name="travel_other">अन्य</string>
     <string name="travel_run">दौड़</string>
     <string name="travel_running">दौड़ रहे</string>
     <string name="travel_transit">ट्रेन</string>

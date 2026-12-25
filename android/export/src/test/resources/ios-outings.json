@@ -4,14 +4,13 @@
     "IsoMe/Models/RecordingSession.swift": "99f205a21706c4fba218d12dfad7e20dfe322f98f74caa52a33a964fa4d5c122",
     "IsoMe/Models/LocationPoint.swift": "f6a1a3a6074c33d0a83e812b88bb7a8662b2da9616f385c7e7fe090e0c426d7a",
     "Shared/DistanceFormatter.swift": "ddab8fd1b203a724acd09edbfa925d3c781315348c88a4c6f4bd1e07b1e3a022",
-    "android/scripts/fixtures/OutingFixtures.swift": "90cd471b722dda95bc8557d49008870cae8e19f9331ce098bd7661013427a284",
-    "android/scripts/fixtures/outing-inputs.json": "af1e4a6f001d67131fb6f13377a3d4a8fe9ca16937306ed844f6d55c64d864b9",
-    "android/scripts/travel_mode_fixture_filter.py": "63a63c0c985cbd653d024b7c27df3c24e6baf1b9ce7a216754b7c5547960a69e"
+    "android/scripts/fixtures/OutingFixtures.swift": "86943b90def6a3db6bd7c1b0e6d340e375719cc2fa280e34545aa8b43c6350f9",
+    "android/scripts/fixtures/outing-inputs.json": "7f1af0ee9f7f6c6b83fc1b96784c6233f1d8c85ee16d7b65232f2f07d0de5d24"
   },
   "cases": [
     {
       "end": "2020-02-29T12:01:00.000Z",
-      "expectedCSV": "id,title,sequence_number,started_at,ended_at,effective_end_at,duration_seconds,distance_meters,average_speed_mps,point_count,outlier_count,visit_count,is_inferred,is_active,notes,start_latitude,start_longitude,end_latitude,end_longitude\nouting,Outing 3,3,2020-02-29T12:00:00.000Z,2020-02-29T12:01:00.000Z,2020-02-29T12:01:00.000Z,60,0.00,,0,0,2,false,false,,,,,\n",
+      "expectedCSV": "id,title,sequence_number,started_at,ended_at,effective_end_at,duration_seconds,distance_meters,average_speed_mps,point_count,outlier_count,visit_count,is_inferred,is_active,notes,start_latitude,start_longitude,end_latitude,end_longitude,travel_mode,travel_mode_source\nouting,Outing 3,3,2020-02-29T12:00:00.000Z,2020-02-29T12:01:00.000Z,2020-02-29T12:01:00.000Z,60,0.00,,0,0,2,false,false,,,,,,,automatic\n",
       "expectedJSON": {
         "outings": [
           {
@@ -27,12 +26,13 @@
             "sequenceNumber": 3,
             "startedAt": "2020-02-29T12:00:00.000Z",
             "title": "Outing 3",
+            "travelModeSource": "automatic",
             "visitCount": 2
           }
         ],
         "totalOutings": 1
       },
-      "expectedPairCSV": "id,title,sequence_number,started_at,ended_at,effective_end_at,duration_seconds,distance_meters,average_speed_mps,point_count,outlier_count,visit_count,is_inferred,is_active,notes,start_latitude,start_longitude,end_latitude,end_longitude\nearlier,Outing 1,1,2020-02-29T11:00:00.000Z,2020-02-29T11:01:40.000Z,2020-02-29T11:01:40.000Z,100,0.00,,0,0,0,true,false,,,,,\nouting,Outing 3,3,2020-02-29T12:00:00.000Z,2020-02-29T12:01:00.000Z,2020-02-29T12:01:00.000Z,60,0.00,,0,0,2,false,false,,,,,\n",
+      "expectedPairCSV": "id,title,sequence_number,started_at,ended_at,effective_end_at,duration_seconds,distance_meters,average_speed_mps,point_count,outlier_count,visit_count,is_inferred,is_active,notes,start_latitude,start_longitude,end_latitude,end_longitude,travel_mode,travel_mode_source\nearlier,Outing 1,1,2020-02-29T11:00:00.000Z,2020-02-29T11:01:40.000Z,2020-02-29T11:01:40.000Z,100,0.00,,0,0,0,true,false,,,,,,,automatic\nouting,Outing 3,3,2020-02-29T12:00:00.000Z,2020-02-29T12:01:00.000Z,2020-02-29T12:01:00.000Z,60,0.00,,0,0,2,false,false,,,,,,,automatic\n",
       "expectedPairJSON": {
         "outings": [
           {
@@ -48,6 +48,7 @@
             "sequenceNumber": 1,
             "startedAt": "2020-02-29T11:00:00.000Z",
             "title": "Outing 1",
+            "travelModeSource": "automatic",
             "visitCount": 0
           },
           {
@@ -63,6 +64,7 @@
             "sequenceNumber": 3,
             "startedAt": "2020-02-29T12:00:00.000Z",
             "title": "Outing 3",
+            "travelModeSource": "automatic",
             "visitCount": 2
           }
         ],
@@ -84,7 +86,7 @@
     },
     {
       "end": "2020-02-29T12:01:00.000Z",
-      "expectedCSV": "id,title,sequence_number,started_at,ended_at,effective_end_at,duration_seconds,distance_meters,average_speed_mps,point_count,outlier_count,visit_count,is_inferred,is_active,notes,start_latitude,start_longitude,end_latitude,end_longitude\nouting,\"Café, \"\"quoted\"\" | café\",3,2020-02-29T12:00:00.000Z,2020-02-29T12:01:00.000Z,2020-02-29T12:01:00.000Z,60,0.00,,0,0,2,false,false,\"First line\nSecond line\",,,,\n",
+      "expectedCSV": "id,title,sequence_number,started_at,ended_at,effective_end_at,duration_seconds,distance_meters,average_speed_mps,point_count,outlier_count,visit_count,is_inferred,is_active,notes,start_latitude,start_longitude,end_latitude,end_longitude,travel_mode,travel_mode_source\nouting,\"Café, \"\"quoted\"\" | café\",3,2020-02-29T12:00:00.000Z,2020-02-29T12:01:00.000Z,2020-02-29T12:01:00.000Z,60,0.00,,0,0,2,false,false,\"First line\nSecond line\",,,,,,automatic\n",
       "expectedJSON": {
         "outings": [
           {
@@ -101,12 +103,13 @@
             "sequenceNumber": 3,
             "startedAt": "2020-02-29T12:00:00.000Z",
             "title": "Café, \"quoted\" | café",
+            "travelModeSource": "automatic",
             "visitCount": 2
           }
         ],
         "totalOutings": 1
       },
-      "expectedPairCSV": "id,title,sequence_number,started_at,ended_at,effective_end_at,duration_seconds,distance_meters,average_speed_mps,point_count,outlier_count,visit_count,is_inferred,is_active,notes,start_latitude,start_longitude,end_latitude,end_longitude\nearlier,Outing 1,1,2020-02-29T11:00:00.000Z,2020-02-29T11:01:40.000Z,2020-02-29T11:01:40.000Z,100,0.00,,0,0,0,true,false,,,,,\nouting,\"Café, \"\"quoted\"\" | café\",3,2020-02-29T12:00:00.000Z,2020-02-29T12:01:00.000Z,2020-02-29T12:01:00.000Z,60,0.00,,0,0,2,false,false,\"First line\nSecond line\",,,,\n",
+      "expectedPairCSV": "id,title,sequence_number,started_at,ended_at,effective_end_at,duration_seconds,distance_meters,average_speed_mps,point_count,outlier_count,visit_count,is_inferred,is_active,notes,start_latitude,start_longitude,end_latitude,end_longitude,travel_mode,travel_mode_source\nearlier,Outing 1,1,2020-02-29T11:00:00.000Z,2020-02-29T11:01:40.000Z,2020-02-29T11:01:40.000Z,100,0.00,,0,0,0,true,false,,,,,,,automatic\nouting,\"Café, \"\"quoted\"\" | café\",3,2020-02-29T12:00:00.000Z,2020-02-29T12:01:00.000Z,2020-02-29T12:01:00.000Z,60,0.00,,0,0,2,false,false,\"First line\nSecond line\",,,,,,automatic\n",
       "expectedPairJSON": {
         "outings": [
           {
@@ -122,6 +125,7 @@
             "sequenceNumber": 1,
             "startedAt": "2020-02-29T11:00:00.000Z",
             "title": "Outing 1",
+            "travelModeSource": "automatic",
             "visitCount": 0
           },
           {
@@ -138,6 +142,7 @@
             "sequenceNumber": 3,
             "startedAt": "2020-02-29T12:00:00.000Z",
             "title": "Café, \"quoted\" | café",
+            "travelModeSource": "automatic",
             "visitCount": 2
           }
         ],
@@ -161,7 +166,7 @@
     },
     {
       "end": null,
-      "expectedCSV": "id,title,sequence_number,started_at,ended_at,effective_end_at,duration_seconds,distance_meters,average_speed_mps,point_count,outlier_count,visit_count,is_inferred,is_active,notes,start_latitude,start_longitude,end_latitude,end_longitude\nouting,Outing 3,3,2020-02-29T12:00:00.000Z,,2020-02-29T13:00:00.000Z,3600,0.00,,0,0,0,false,true,,,,,\n",
+      "expectedCSV": "id,title,sequence_number,started_at,ended_at,effective_end_at,duration_seconds,distance_meters,average_speed_mps,point_count,outlier_count,visit_count,is_inferred,is_active,notes,start_latitude,start_longitude,end_latitude,end_longitude,travel_mode,travel_mode_source\nouting,Outing 3,3,2020-02-29T12:00:00.000Z,,2020-02-29T13:00:00.000Z,3600,0.00,,0,0,0,false,true,,,,,,,automatic\n",
       "expectedJSON": {
         "outings": [
           {
@@ -176,12 +181,13 @@
             "sequenceNumber": 3,
             "startedAt": "2020-02-29T12:00:00.000Z",
             "title": "Outing 3",
+            "travelModeSource": "automatic",
             "visitCount": 0
           }
         ],
         "totalOutings": 1
       },
-      "expectedPairCSV": "id,title,sequence_number,started_at,ended_at,effective_end_at,duration_seconds,distance_meters,average_speed_mps,point_count,outlier_count,visit_count,is_inferred,is_active,notes,start_latitude,start_longitude,end_latitude,end_longitude\nearlier,Outing 1,1,2020-02-29T11:00:00.000Z,2020-02-29T11:01:40.000Z,2020-02-29T11:01:40.000Z,100,0.00,,0,0,0,true,false,,,,,\nouting,Outing 3,3,2020-02-29T12:00:00.000Z,,2020-02-29T13:00:00.000Z,3600,0.00,,0,0,0,false,true,,,,,\n",
+      "expectedPairCSV": "id,title,sequence_number,started_at,ended_at,effective_end_at,duration_seconds,distance_meters,average_speed_mps,point_count,outlier_count,visit_count,is_inferred,is_active,notes,start_latitude,start_longitude,end_latitude,end_longitude,travel_mode,travel_mode_source\nearlier,Outing 1,1,2020-02-29T11:00:00.000Z,2020-02-29T11:01:40.000Z,2020-02-29T11:01:40.000Z,100,0.00,,0,0,0,true,false,,,,,,,automatic\nouting,Outing 3,3,2020-02-29T12:00:00.000Z,,2020-02-29T13:00:00.000Z,3600,0.00,,0,0,0,false,true,,,,,,,automatic\n",
       "expectedPairJSON": {
         "outings": [
           {
@@ -197,6 +203,7 @@
             "sequenceNumber": 1,
             "startedAt": "2020-02-29T11:00:00.000Z",
             "title": "Outing 1",
+            "travelModeSource": "automatic",
             "visitCount": 0
           },
           {
@@ -211,6 +218,7 @@
             "sequenceNumber": 3,
             "startedAt": "2020-02-29T12:00:00.000Z",
             "title": "Outing 3",
+            "travelModeSource": "automatic",
             "visitCount": 0
           }
         ],
@@ -227,7 +235,7 @@
     },
     {
       "end": null,
-      "expectedCSV": "id,title,sequence_number,started_at,ended_at,effective_end_at,duration_seconds,distance_meters,average_speed_mps,point_count,outlier_count,visit_count,is_inferred,is_active,notes,start_latitude,start_longitude,end_latitude,end_longitude\nouting,Outing 3,3,2020-02-29T12:00:00.000Z,,2020-02-29T12:00:03.250Z,3,0.00,,2,1,1,false,true,,0.0,0.0,0.0,0.0\n",
+      "expectedCSV": "id,title,sequence_number,started_at,ended_at,effective_end_at,duration_seconds,distance_meters,average_speed_mps,point_count,outlier_count,visit_count,is_inferred,is_active,notes,start_latitude,start_longitude,end_latitude,end_longitude,travel_mode,travel_mode_source\nouting,Outing 3,3,2020-02-29T12:00:00.000Z,,2020-02-29T12:00:03.250Z,3,0.00,,2,1,1,false,true,,0.0,0.0,0.0,0.0,,automatic\n",
       "expectedJSON": {
         "outings": [
           {
@@ -246,12 +254,13 @@
             "startLatitude": 0,
             "startLongitude": 0,
             "title": "Outing 3",
+            "travelModeSource": "automatic",
             "visitCount": 1
           }
         ],
         "totalOutings": 1
       },
-      "expectedPairCSV": "id,title,sequence_number,started_at,ended_at,effective_end_at,duration_seconds,distance_meters,average_speed_mps,point_count,outlier_count,visit_count,is_inferred,is_active,notes,start_latitude,start_longitude,end_latitude,end_longitude\nearlier,Outing 1,1,2020-02-29T11:00:00.000Z,2020-02-29T11:01:40.000Z,2020-02-29T11:01:40.000Z,100,0.00,,0,0,0,true,false,,,,,\nouting,Outing 3,3,2020-02-29T12:00:00.000Z,,2020-02-29T12:00:03.250Z,3,0.00,,2,1,1,false,true,,0.0,0.0,0.0,0.0\n",
+      "expectedPairCSV": "id,title,sequence_number,started_at,ended_at,effective_end_at,duration_seconds,distance_meters,average_speed_mps,point_count,outlier_count,visit_count,is_inferred,is_active,notes,start_latitude,start_longitude,end_latitude,end_longitude,travel_mode,travel_mode_source\nearlier,Outing 1,1,2020-02-29T11:00:00.000Z,2020-02-29T11:01:40.000Z,2020-02-29T11:01:40.000Z,100,0.00,,0,0,0,true,false,,,,,,,automatic\nouting,Outing 3,3,2020-02-29T12:00:00.000Z,,2020-02-29T12:00:03.250Z,3,0.00,,2,1,1,false,true,,0.0,0.0,0.0,0.0,,automatic\n",
       "expectedPairJSON": {
         "outings": [
           {
@@ -267,6 +276,7 @@
             "sequenceNumber": 1,
             "startedAt": "2020-02-29T11:00:00.000Z",
             "title": "Outing 1",
+            "travelModeSource": "automatic",
             "visitCount": 0
           },
           {
@@ -285,6 +295,7 @@
             "startLatitude": 0,
             "startLongitude": 0,
             "title": "Outing 3",
+            "travelModeSource": "automatic",
             "visitCount": 1
           }
         ],
@@ -319,7 +330,7 @@
     },
     {
       "end": "2020-02-29T12:01:00.000Z",
-      "expectedCSV": "id,title,sequence_number,started_at,ended_at,effective_end_at,duration_seconds,distance_meters,average_speed_mps,point_count,outlier_count,visit_count,is_inferred,is_active,notes,start_latitude,start_longitude,end_latitude,end_longitude\nouting,Outing 3,3,2020-02-29T12:00:00.000Z,2020-02-29T12:01:00.000Z,2020-02-29T12:01:00.000Z,60,0.00,,2,1,2,true,false,,0.0,0.0,0.0,0.0\n",
+      "expectedCSV": "id,title,sequence_number,started_at,ended_at,effective_end_at,duration_seconds,distance_meters,average_speed_mps,point_count,outlier_count,visit_count,is_inferred,is_active,notes,start_latitude,start_longitude,end_latitude,end_longitude,travel_mode,travel_mode_source\nouting,Outing 3,3,2020-02-29T12:00:00.000Z,2020-02-29T12:01:00.000Z,2020-02-29T12:01:00.000Z,60,0.00,,2,1,2,true,false,,0.0,0.0,0.0,0.0,,automatic\n",
       "expectedJSON": {
         "outings": [
           {
@@ -339,12 +350,13 @@
             "startLatitude": 0,
             "startLongitude": 0,
             "title": "Outing 3",
+            "travelModeSource": "automatic",
             "visitCount": 2
           }
         ],
         "totalOutings": 1
       },
-      "expectedPairCSV": "id,title,sequence_number,started_at,ended_at,effective_end_at,duration_seconds,distance_meters,average_speed_mps,point_count,outlier_count,visit_count,is_inferred,is_active,notes,start_latitude,start_longitude,end_latitude,end_longitude\nearlier,Outing 1,1,2020-02-29T11:00:00.000Z,2020-02-29T11:01:40.000Z,2020-02-29T11:01:40.000Z,100,0.00,,0,0,0,true,false,,,,,\nouting,Outing 3,3,2020-02-29T12:00:00.000Z,2020-02-29T12:01:00.000Z,2020-02-29T12:01:00.000Z,60,0.00,,2,1,2,true,false,,0.0,0.0,0.0,0.0\n",
+      "expectedPairCSV": "id,title,sequence_number,started_at,ended_at,effective_end_at,duration_seconds,distance_meters,average_speed_mps,point_count,outlier_count,visit_count,is_inferred,is_active,notes,start_latitude,start_longitude,end_latitude,end_longitude,travel_mode,travel_mode_source\nearlier,Outing 1,1,2020-02-29T11:00:00.000Z,2020-02-29T11:01:40.000Z,2020-02-29T11:01:40.000Z,100,0.00,,0,0,0,true,false,,,,,,,automatic\nouting,Outing 3,3,2020-02-29T12:00:00.000Z,2020-02-29T12:01:00.000Z,2020-02-29T12:01:00.000Z,60,0.00,,2,1,2,true,false,,0.0,0.0,0.0,0.0,,automatic\n",
       "expectedPairJSON": {
         "outings": [
           {
@@ -360,6 +372,7 @@
             "sequenceNumber": 1,
             "startedAt": "2020-02-29T11:00:00.000Z",
             "title": "Outing 1",
+            "travelModeSource": "automatic",
             "visitCount": 0
           },
           {
@@ -379,6 +392,7 @@
             "startLatitude": 0,
             "startLongitude": 0,
             "title": "Outing 3",
+            "travelModeSource": "automatic",
             "visitCount": 2
           }
         ],
@@ -415,7 +429,7 @@
     },
     {
       "end": "2020-02-29T12:00:00.000Z",
-      "expectedCSV": "id,title,sequence_number,started_at,ended_at,effective_end_at,duration_seconds,distance_meters,average_speed_mps,point_count,outlier_count,visit_count,is_inferred,is_active,notes,start_latitude,start_longitude,end_latitude,end_longitude\nouting,Outing 3,3,2020-02-29T12:00:00.000Z,2020-02-29T12:00:00.000Z,2020-02-29T12:00:00.000Z,0,0.00,,1,0,1,false,false,,0.0,0.0,0.0,0.0\n",
+      "expectedCSV": "id,title,sequence_number,started_at,ended_at,effective_end_at,duration_seconds,distance_meters,average_speed_mps,point_count,outlier_count,visit_count,is_inferred,is_active,notes,start_latitude,start_longitude,end_latitude,end_longitude,travel_mode,travel_mode_source\nouting,Outing 3,3,2020-02-29T12:00:00.000Z,2020-02-29T12:00:00.000Z,2020-02-29T12:00:00.000Z,0,0.00,,1,0,1,false,false,,0.0,0.0,0.0,0.0,,automatic\n",
       "expectedJSON": {
         "outings": [
           {
@@ -435,12 +449,13 @@
             "startLatitude": 0,
             "startLongitude": 0,
             "title": "Outing 3",
+            "travelModeSource": "automatic",
             "visitCount": 1
           }
         ],
         "totalOutings": 1
       },
-      "expectedPairCSV": "id,title,sequence_number,started_at,ended_at,effective_end_at,duration_seconds,distance_meters,average_speed_mps,point_count,outlier_count,visit_count,is_inferred,is_active,notes,start_latitude,start_longitude,end_latitude,end_longitude\nearlier,Outing 1,1,2020-02-29T11:00:00.000Z,2020-02-29T11:01:40.000Z,2020-02-29T11:01:40.000Z,100,0.00,,0,0,0,true,false,,,,,\nouting,Outing 3,3,2020-02-29T12:00:00.000Z,2020-02-29T12:00:00.000Z,2020-02-29T12:00:00.000Z,0,0.00,,1,0,1,false,false,,0.0,0.0,0.0,0.0\n",
+      "expectedPairCSV": "id,title,sequence_number,started_at,ended_at,effective_end_at,duration_seconds,distance_meters,average_speed_mps,point_count,outlier_count,visit_count,is_inferred,is_active,notes,start_latitude,start_longitude,end_latitude,end_longitude,travel_mode,travel_mode_source\nearlier,Outing 1,1,2020-02-29T11:00:00.000Z,2020-02-29T11:01:40.000Z,2020-02-29T11:01:40.000Z,100,0.00,,0,0,0,true,false,,,,,,,automatic\nouting,Outing 3,3,2020-02-29T12:00:00.000Z,2020-02-29T12:00:00.000Z,2020-02-29T12:00:00.000Z,0,0.00,,1,0,1,false,false,,0.0,0.0,0.0,0.0,,automatic\n",
       "expectedPairJSON": {
         "outings": [
           {
@@ -456,6 +471,7 @@
             "sequenceNumber": 1,
             "startedAt": "2020-02-29T11:00:00.000Z",
             "title": "Outing 1",
+            "travelModeSource": "automatic",
             "visitCount": 0
           },
           {
@@ -475,6 +491,7 @@
             "startLatitude": 0,
             "startLongitude": 0,
             "title": "Outing 3",
+            "travelModeSource": "automatic",
             "visitCount": 1
           }
         ],
@@ -505,7 +522,7 @@
     },
     {
       "end": "2020-02-29T12:01:00.000Z",
-      "expectedCSV": "id,title,sequence_number,started_at,ended_at,effective_end_at,duration_seconds,distance_meters,average_speed_mps,point_count,outlier_count,visit_count,is_inferred,is_active,notes,start_latitude,start_longitude,end_latitude,end_longitude\nouting,Outing 3,3,2020-02-29T12:00:00.000Z,2020-02-29T12:01:00.000Z,2020-02-29T12:01:00.000Z,60,391.48,6.525,3,0,0,false,false,,18.4655,-66.1057,18.4675,-66.1067\n",
+      "expectedCSV": "id,title,sequence_number,started_at,ended_at,effective_end_at,duration_seconds,distance_meters,average_speed_mps,point_count,outlier_count,visit_count,is_inferred,is_active,notes,start_latitude,start_longitude,end_latitude,end_longitude,travel_mode,travel_mode_source\nouting,Outing 3,3,2020-02-29T12:00:00.000Z,2020-02-29T12:01:00.000Z,2020-02-29T12:01:00.000Z,60,391.48,6.525,3,0,0,false,false,,18.4655,-66.1057,18.4675,-66.1067,drive,automatic\n",
       "expectedJSON": {
         "outings": [
           {
@@ -526,12 +543,14 @@
             "startLatitude": 18.4655,
             "startLongitude": -66.1057,
             "title": "Outing 3",
+            "travelMode": "drive",
+            "travelModeSource": "automatic",
             "visitCount": 0
           }
         ],
         "totalOutings": 1
       },
-      "expectedPairCSV": "id,title,sequence_number,started_at,ended_at,effective_end_at,duration_seconds,distance_meters,average_speed_mps,point_count,outlier_count,visit_count,is_inferred,is_active,notes,start_latitude,start_longitude,end_latitude,end_longitude\nearlier,Outing 1,1,2020-02-29T11:00:00.000Z,2020-02-29T11:01:40.000Z,2020-02-29T11:01:40.000Z,100,0.00,,0,0,0,true,false,,,,,\nouting,Outing 3,3,2020-02-29T12:00:00.000Z,2020-02-29T12:01:00.000Z,2020-02-29T12:01:00.000Z,60,391.48,6.525,3,0,0,false,false,,18.4655,-66.1057,18.4675,-66.1067\n",
+      "expectedPairCSV": "id,title,sequence_number,started_at,ended_at,effective_end_at,duration_seconds,distance_meters,average_speed_mps,point_count,outlier_count,visit_count,is_inferred,is_active,notes,start_latitude,start_longitude,end_latitude,end_longitude,travel_mode,travel_mode_source\nearlier,Outing 1,1,2020-02-29T11:00:00.000Z,2020-02-29T11:01:40.000Z,2020-02-29T11:01:40.000Z,100,0.00,,0,0,0,true,false,,,,,,,automatic\nouting,Outing 3,3,2020-02-29T12:00:00.000Z,2020-02-29T12:01:00.000Z,2020-02-29T12:01:00.000Z,60,391.48,6.525,3,0,0,false,false,,18.4655,-66.1057,18.4675,-66.1067,drive,automatic\n",
       "expectedPairJSON": {
         "outings": [
           {
@@ -547,6 +566,7 @@
             "sequenceNumber": 1,
             "startedAt": "2020-02-29T11:00:00.000Z",
             "title": "Outing 1",
+            "travelModeSource": "automatic",
             "visitCount": 0
           },
           {
@@ -567,6 +587,8 @@
             "startLatitude": 18.4655,
             "startLongitude": -66.1057,
             "title": "Outing 3",
+            "travelMode": "drive",
+            "travelModeSource": "automatic",
             "visitCount": 0
           }
         ],
@@ -602,7 +624,7 @@
     },
     {
       "end": "2020-02-29T12:01:00.000Z",
-      "expectedCSV": "id,title,sequence_number,started_at,ended_at,effective_end_at,duration_seconds,distance_meters,average_speed_mps,point_count,outlier_count,visit_count,is_inferred,is_active,notes,start_latitude,start_longitude,end_latitude,end_longitude\nouting,Outing 3,3,2020-02-29T12:00:00.000Z,2020-02-29T12:01:00.000Z,2020-02-29T12:01:00.000Z,60,245.28,4.088,3,1,0,false,false,,18.4655,-66.1057,18.4675,-66.1067\n",
+      "expectedCSV": "id,title,sequence_number,started_at,ended_at,effective_end_at,duration_seconds,distance_meters,average_speed_mps,point_count,outlier_count,visit_count,is_inferred,is_active,notes,start_latitude,start_longitude,end_latitude,end_longitude,travel_mode,travel_mode_source\nouting,Outing 3,3,2020-02-29T12:00:00.000Z,2020-02-29T12:01:00.000Z,2020-02-29T12:01:00.000Z,60,245.28,4.088,3,1,0,false,false,,18.4655,-66.1057,18.4675,-66.1067,bike,automatic\n",
       "expectedJSON": {
         "outings": [
           {
@@ -623,12 +645,14 @@
             "startLatitude": 18.4655,
             "startLongitude": -66.1057,
             "title": "Outing 3",
+            "travelMode": "bike",
+            "travelModeSource": "automatic",
             "visitCount": 0
           }
         ],
         "totalOutings": 1
       },
-      "expectedPairCSV": "id,title,sequence_number,started_at,ended_at,effective_end_at,duration_seconds,distance_meters,average_speed_mps,point_count,outlier_count,visit_count,is_inferred,is_active,notes,start_latitude,start_longitude,end_latitude,end_longitude\nearlier,Outing 1,1,2020-02-29T11:00:00.000Z,2020-02-29T11:01:40.000Z,2020-02-29T11:01:40.000Z,100,0.00,,0,0,0,true,false,,,,,\nouting,Outing 3,3,2020-02-29T12:00:00.000Z,2020-02-29T12:01:00.000Z,2020-02-29T12:01:00.000Z,60,245.28,4.088,3,1,0,false,false,,18.4655,-66.1057,18.4675,-66.1067\n",
+      "expectedPairCSV": "id,title,sequence_number,started_at,ended_at,effective_end_at,duration_seconds,distance_meters,average_speed_mps,point_count,outlier_count,visit_count,is_inferred,is_active,notes,start_latitude,start_longitude,end_latitude,end_longitude,travel_mode,travel_mode_source\nearlier,Outing 1,1,2020-02-29T11:00:00.000Z,2020-02-29T11:01:40.000Z,2020-02-29T11:01:40.000Z,100,0.00,,0,0,0,true,false,,,,,,,automatic\nouting,Outing 3,3,2020-02-29T12:00:00.000Z,2020-02-29T12:01:00.000Z,2020-02-29T12:01:00.000Z,60,245.28,4.088,3,1,0,false,false,,18.4655,-66.1057,18.4675,-66.1067,bike,automatic\n",
       "expectedPairJSON": {
         "outings": [
           {
@@ -644,6 +668,7 @@
             "sequenceNumber": 1,
             "startedAt": "2020-02-29T11:00:00.000Z",
             "title": "Outing 1",
+            "travelModeSource": "automatic",
             "visitCount": 0
           },
           {
@@ -664,6 +689,8 @@
             "startLatitude": 18.4655,
             "startLongitude": -66.1057,
             "title": "Outing 3",
+            "travelMode": "bike",
+            "travelModeSource": "automatic",
             "visitCount": 0
           }
         ],
@@ -699,7 +726,7 @@
     },
     {
       "end": "2020-02-29T12:01:00.000Z",
-      "expectedCSV": "id,title,sequence_number,started_at,ended_at,effective_end_at,duration_seconds,distance_meters,average_speed_mps,point_count,outlier_count,visit_count,is_inferred,is_active,notes,start_latitude,start_longitude,end_latitude,end_longitude\nouting,Outing 3,3,2020-02-29T12:00:00.000Z,2020-02-29T12:01:00.000Z,2020-02-29T12:01:00.000Z,60,391.48,6.525,3,3,0,false,false,,18.4655,-66.1057,18.4675,-66.1067\n",
+      "expectedCSV": "id,title,sequence_number,started_at,ended_at,effective_end_at,duration_seconds,distance_meters,average_speed_mps,point_count,outlier_count,visit_count,is_inferred,is_active,notes,start_latitude,start_longitude,end_latitude,end_longitude,travel_mode,travel_mode_source\nouting,Outing 3,3,2020-02-29T12:00:00.000Z,2020-02-29T12:01:00.000Z,2020-02-29T12:01:00.000Z,60,391.48,6.525,3,3,0,false,false,,18.4655,-66.1057,18.4675,-66.1067,drive,automatic\n",
       "expectedJSON": {
         "outings": [
           {
@@ -720,12 +747,14 @@
             "startLatitude": 18.4655,
             "startLongitude": -66.1057,
             "title": "Outing 3",
+            "travelMode": "drive",
+            "travelModeSource": "automatic",
             "visitCount": 0
           }
         ],
         "totalOutings": 1
       },
-      "expectedPairCSV": "id,title,sequence_number,started_at,ended_at,effective_end_at,duration_seconds,distance_meters,average_speed_mps,point_count,outlier_count,visit_count,is_inferred,is_active,notes,start_latitude,start_longitude,end_latitude,end_longitude\nearlier,Outing 1,1,2020-02-29T11:00:00.000Z,2020-02-29T11:01:40.000Z,2020-02-29T11:01:40.000Z,100,0.00,,0,0,0,true,false,,,,,\nouting,Outing 3,3,2020-02-29T12:00:00.000Z,2020-02-29T12:01:00.000Z,2020-02-29T12:01:00.000Z,60,391.48,6.525,3,3,0,false,false,,18.4655,-66.1057,18.4675,-66.1067\n",
+      "expectedPairCSV": "id,title,sequence_number,started_at,ended_at,effective_end_at,duration_seconds,distance_meters,average_speed_mps,point_count,outlier_count,visit_count,is_inferred,is_active,notes,start_latitude,start_longitude,end_latitude,end_longitude,travel_mode,travel_mode_source\nearlier,Outing 1,1,2020-02-29T11:00:00.000Z,2020-02-29T11:01:40.000Z,2020-02-29T11:01:40.000Z,100,0.00,,0,0,0,true,false,,,,,,,automatic\nouting,Outing 3,3,2020-02-29T12:00:00.000Z,2020-02-29T12:01:00.000Z,2020-02-29T12:01:00.000Z,60,391.48,6.525,3,3,0,false,false,,18.4655,-66.1057,18.4675,-66.1067,drive,automatic\n",
       "expectedPairJSON": {
         "outings": [
           {
@@ -741,6 +770,7 @@
             "sequenceNumber": 1,
             "startedAt": "2020-02-29T11:00:00.000Z",
             "title": "Outing 1",
+            "travelModeSource": "automatic",
             "visitCount": 0
           },
           {
@@ -761,6 +791,8 @@
             "startLatitude": 18.4655,
             "startLongitude": -66.1057,
             "title": "Outing 3",
+            "travelMode": "drive",
+            "travelModeSource": "automatic",
             "visitCount": 0
           }
         ],
@@ -796,7 +828,7 @@
     },
     {
       "end": "2020-02-29T12:01:00.000Z",
-      "expectedCSV": "id,title,sequence_number,started_at,ended_at,effective_end_at,duration_seconds,distance_meters,average_speed_mps,point_count,outlier_count,visit_count,is_inferred,is_active,notes,start_latitude,start_longitude,end_latitude,end_longitude\nouting,Outing 3,3,2020-02-29T12:00:00.000Z,2020-02-29T12:01:00.000Z,2020-02-29T12:01:00.000Z,60,405.49,6.758,3,0,0,false,false,,0.0,179.999,0.002,-179.998\n",
+      "expectedCSV": "id,title,sequence_number,started_at,ended_at,effective_end_at,duration_seconds,distance_meters,average_speed_mps,point_count,outlier_count,visit_count,is_inferred,is_active,notes,start_latitude,start_longitude,end_latitude,end_longitude,travel_mode,travel_mode_source\nouting,Outing 3,3,2020-02-29T12:00:00.000Z,2020-02-29T12:01:00.000Z,2020-02-29T12:01:00.000Z,60,405.49,6.758,3,0,0,false,false,,0.0,179.999,0.002,-179.998,drive,automatic\n",
       "expectedJSON": {
         "outings": [
           {
@@ -817,12 +849,14 @@
             "startLatitude": 0,
             "startLongitude": 179.999,
             "title": "Outing 3",
+            "travelMode": "drive",
+            "travelModeSource": "automatic",
             "visitCount": 0
           }
         ],
         "totalOutings": 1
       },
-      "expectedPairCSV": "id,title,sequence_number,started_at,ended_at,effective_end_at,duration_seconds,distance_meters,average_speed_mps,point_count,outlier_count,visit_count,is_inferred,is_active,notes,start_latitude,start_longitude,end_latitude,end_longitude\nearlier,Outing 1,1,2020-02-29T11:00:00.000Z,2020-02-29T11:01:40.000Z,2020-02-29T11:01:40.000Z,100,0.00,,0,0,0,true,false,,,,,\nouting,Outing 3,3,2020-02-29T12:00:00.000Z,2020-02-29T12:01:00.000Z,2020-02-29T12:01:00.000Z,60,405.49,6.758,3,0,0,false,false,,0.0,179.999,0.002,-179.998\n",
+      "expectedPairCSV": "id,title,sequence_number,started_at,ended_at,effective_end_at,duration_seconds,distance_meters,average_speed_mps,point_count,outlier_count,visit_count,is_inferred,is_active,notes,start_latitude,start_longitude,end_latitude,end_longitude,travel_mode,travel_mode_source\nearlier,Outing 1,1,2020-02-29T11:00:00.000Z,2020-02-29T11:01:40.000Z,2020-02-29T11:01:40.000Z,100,0.00,,0,0,0,true,false,,,,,,,automatic\nouting,Outing 3,3,2020-02-29T12:00:00.000Z,2020-02-29T12:01:00.000Z,2020-02-29T12:01:00.000Z,60,405.49,6.758,3,0,0,false,false,,0.0,179.999,0.002,-179.998,drive,automatic\n",
       "expectedPairJSON": {
         "outings": [
           {
@@ -838,6 +872,7 @@
             "sequenceNumber": 1,
             "startedAt": "2020-02-29T11:00:00.000Z",
             "title": "Outing 1",
+            "travelModeSource": "automatic",
             "visitCount": 0
           },
           {
@@ -858,6 +893,8 @@
             "startLatitude": 0,
             "startLongitude": 179.999,
             "title": "Outing 3",
+            "travelMode": "drive",
+            "travelModeSource": "automatic",
             "visitCount": 0
           }
         ],
@@ -885,6 +922,401 @@
           "lon": -179.998,
           "outlier": false,
           "time": "2020-02-29T12:00:40.000Z"
+        }
+      ],
+      "sequence": 3,
+      "start": "2020-02-29T12:00:00.000Z",
+      "visits": []
+    },
+    {
+      "end": "2020-02-29T12:01:00.000Z",
+      "expectedCSV": "id,title,sequence_number,started_at,ended_at,effective_end_at,duration_seconds,distance_meters,average_speed_mps,point_count,outlier_count,visit_count,is_inferred,is_active,notes,start_latitude,start_longitude,end_latitude,end_longitude,travel_mode,travel_mode_source\nouting,Outing 3,3,2020-02-29T12:00:00.000Z,2020-02-29T12:01:00.000Z,2020-02-29T12:01:00.000Z,60,796.94,13.282,3,0,0,false,false,,18.4655,-66.1057,18.4727,-66.1057,bike,manual\n",
+      "expectedJSON": {
+        "outings": [
+          {
+            "averageSpeedMetersPerSecond": 13.28229357798964,
+            "distanceMeters": 796.9376146793784,
+            "durationSeconds": 60,
+            "effectiveEndAt": "2020-02-29T12:01:00.000Z",
+            "endedAt": "2020-02-29T12:01:00.000Z",
+            "endLatitude": 18.4727,
+            "endLongitude": -66.1057,
+            "id": "outing",
+            "isActive": false,
+            "isInferred": false,
+            "outlierCount": 0,
+            "pointCount": 3,
+            "sequenceNumber": 3,
+            "startedAt": "2020-02-29T12:00:00.000Z",
+            "startLatitude": 18.4655,
+            "startLongitude": -66.1057,
+            "title": "Outing 3",
+            "travelMode": "bike",
+            "travelModeSource": "manual",
+            "visitCount": 0
+          }
+        ],
+        "totalOutings": 1
+      },
+      "expectedPairCSV": "id,title,sequence_number,started_at,ended_at,effective_end_at,duration_seconds,distance_meters,average_speed_mps,point_count,outlier_count,visit_count,is_inferred,is_active,notes,start_latitude,start_longitude,end_latitude,end_longitude,travel_mode,travel_mode_source\nearlier,Outing 1,1,2020-02-29T11:00:00.000Z,2020-02-29T11:01:40.000Z,2020-02-29T11:01:40.000Z,100,0.00,,0,0,0,true,false,,,,,,,automatic\nouting,Outing 3,3,2020-02-29T12:00:00.000Z,2020-02-29T12:01:00.000Z,2020-02-29T12:01:00.000Z,60,796.94,13.282,3,0,0,false,false,,18.4655,-66.1057,18.4727,-66.1057,bike,manual\n",
+      "expectedPairJSON": {
+        "outings": [
+          {
+            "distanceMeters": 0,
+            "durationSeconds": 100,
+            "effectiveEndAt": "2020-02-29T11:01:40.000Z",
+            "endedAt": "2020-02-29T11:01:40.000Z",
+            "id": "earlier",
+            "isActive": false,
+            "isInferred": true,
+            "outlierCount": 0,
+            "pointCount": 0,
+            "sequenceNumber": 1,
+            "startedAt": "2020-02-29T11:00:00.000Z",
+            "title": "Outing 1",
+            "travelModeSource": "automatic",
+            "visitCount": 0
+          },
+          {
+            "averageSpeedMetersPerSecond": 13.28229357798964,
+            "distanceMeters": 796.9376146793784,
+            "durationSeconds": 60,
+            "effectiveEndAt": "2020-02-29T12:01:00.000Z",
+            "endedAt": "2020-02-29T12:01:00.000Z",
+            "endLatitude": 18.4727,
+            "endLongitude": -66.1057,
+            "id": "outing",
+            "isActive": false,
+            "isInferred": false,
+            "outlierCount": 0,
+            "pointCount": 3,
+            "sequenceNumber": 3,
+            "startedAt": "2020-02-29T12:00:00.000Z",
+            "startLatitude": 18.4655,
+            "startLongitude": -66.1057,
+            "title": "Outing 3",
+            "travelMode": "bike",
+            "travelModeSource": "manual",
+            "visitCount": 0
+          }
+        ],
+        "totalOutings": 2
+      },
+      "id": "outing",
+      "inferred": false,
+      "name": "travel-manual-bike",
+      "now": "2020-02-29T13:00:00.000Z",
+      "points": [
+        {
+          "lat": 18.4655,
+          "lon": -66.1057,
+          "outlier": false,
+          "time": "2020-02-29T12:00:00.000Z"
+        },
+        {
+          "lat": 18.4691,
+          "lon": -66.1057,
+          "outlier": false,
+          "time": "2020-02-29T12:00:20.000Z"
+        },
+        {
+          "lat": 18.4727,
+          "lon": -66.1057,
+          "outlier": false,
+          "time": "2020-02-29T12:00:40.000Z"
+        }
+      ],
+      "sequence": 3,
+      "start": "2020-02-29T12:00:00.000Z",
+      "travelMode": "bike",
+      "travelModeSource": "manual",
+      "visits": []
+    },
+    {
+      "end": "2020-02-29T12:01:00.000Z",
+      "expectedCSV": "id,title,sequence_number,started_at,ended_at,effective_end_at,duration_seconds,distance_meters,average_speed_mps,point_count,outlier_count,visit_count,is_inferred,is_active,notes,start_latitude,start_longitude,end_latitude,end_longitude,travel_mode,travel_mode_source\nouting,Outing 3,3,2020-02-29T12:00:00.000Z,2020-02-29T12:01:00.000Z,2020-02-29T12:01:00.000Z,60,0.00,,0,0,0,false,false,,,,,,other,default\n",
+      "expectedJSON": {
+        "outings": [
+          {
+            "distanceMeters": 0,
+            "durationSeconds": 60,
+            "effectiveEndAt": "2020-02-29T12:01:00.000Z",
+            "endedAt": "2020-02-29T12:01:00.000Z",
+            "id": "outing",
+            "isActive": false,
+            "isInferred": false,
+            "outlierCount": 0,
+            "pointCount": 0,
+            "sequenceNumber": 3,
+            "startedAt": "2020-02-29T12:00:00.000Z",
+            "title": "Outing 3",
+            "travelMode": "other",
+            "travelModeSource": "default",
+            "visitCount": 0
+          }
+        ],
+        "totalOutings": 1
+      },
+      "expectedPairCSV": "id,title,sequence_number,started_at,ended_at,effective_end_at,duration_seconds,distance_meters,average_speed_mps,point_count,outlier_count,visit_count,is_inferred,is_active,notes,start_latitude,start_longitude,end_latitude,end_longitude,travel_mode,travel_mode_source\nearlier,Outing 1,1,2020-02-29T11:00:00.000Z,2020-02-29T11:01:40.000Z,2020-02-29T11:01:40.000Z,100,0.00,,0,0,0,true,false,,,,,,,automatic\nouting,Outing 3,3,2020-02-29T12:00:00.000Z,2020-02-29T12:01:00.000Z,2020-02-29T12:01:00.000Z,60,0.00,,0,0,0,false,false,,,,,,other,default\n",
+      "expectedPairJSON": {
+        "outings": [
+          {
+            "distanceMeters": 0,
+            "durationSeconds": 100,
+            "effectiveEndAt": "2020-02-29T11:01:40.000Z",
+            "endedAt": "2020-02-29T11:01:40.000Z",
+            "id": "earlier",
+            "isActive": false,
+            "isInferred": true,
+            "outlierCount": 0,
+            "pointCount": 0,
+            "sequenceNumber": 1,
+            "startedAt": "2020-02-29T11:00:00.000Z",
+            "title": "Outing 1",
+            "travelModeSource": "automatic",
+            "visitCount": 0
+          },
+          {
+            "distanceMeters": 0,
+            "durationSeconds": 60,
+            "effectiveEndAt": "2020-02-29T12:01:00.000Z",
+            "endedAt": "2020-02-29T12:01:00.000Z",
+            "id": "outing",
+            "isActive": false,
+            "isInferred": false,
+            "outlierCount": 0,
+            "pointCount": 0,
+            "sequenceNumber": 3,
+            "startedAt": "2020-02-29T12:00:00.000Z",
+            "title": "Outing 3",
+            "travelMode": "other",
+            "travelModeSource": "default",
+            "visitCount": 0
+          }
+        ],
+        "totalOutings": 2
+      },
+      "id": "outing",
+      "inferred": false,
+      "name": "travel-default-other",
+      "now": "2020-02-29T13:00:00.000Z",
+      "points": [],
+      "sequence": 3,
+      "start": "2020-02-29T12:00:00.000Z",
+      "travelMode": "other",
+      "travelModeSource": "defaultSetting",
+      "visits": []
+    },
+    {
+      "end": "2020-02-29T12:01:00.000Z",
+      "expectedCSV": "id,title,sequence_number,started_at,ended_at,effective_end_at,duration_seconds,distance_meters,average_speed_mps,point_count,outlier_count,visit_count,is_inferred,is_active,notes,start_latitude,start_longitude,end_latitude,end_longitude,travel_mode,travel_mode_source\nouting,Outing 3,3,2020-02-29T12:00:00.000Z,2020-02-29T12:01:00.000Z,2020-02-29T12:01:00.000Z,60,56.45,0.941,4,0,0,false,false,,18.4655,-66.1057,18.46601,-66.1057,drive,automatic\n",
+      "expectedJSON": {
+        "outings": [
+          {
+            "averageSpeedMetersPerSecond": 0.9408291284445103,
+            "distanceMeters": 56.449747706670614,
+            "durationSeconds": 60,
+            "effectiveEndAt": "2020-02-29T12:01:00.000Z",
+            "endedAt": "2020-02-29T12:01:00.000Z",
+            "endLatitude": 18.46601,
+            "endLongitude": -66.1057,
+            "id": "outing",
+            "isActive": false,
+            "isInferred": false,
+            "outlierCount": 0,
+            "pointCount": 4,
+            "sequenceNumber": 3,
+            "startedAt": "2020-02-29T12:00:00.000Z",
+            "startLatitude": 18.4655,
+            "startLongitude": -66.1057,
+            "title": "Outing 3",
+            "travelMode": "drive",
+            "travelModeSource": "automatic",
+            "visitCount": 0
+          }
+        ],
+        "totalOutings": 1
+      },
+      "expectedPairCSV": "id,title,sequence_number,started_at,ended_at,effective_end_at,duration_seconds,distance_meters,average_speed_mps,point_count,outlier_count,visit_count,is_inferred,is_active,notes,start_latitude,start_longitude,end_latitude,end_longitude,travel_mode,travel_mode_source\nearlier,Outing 1,1,2020-02-29T11:00:00.000Z,2020-02-29T11:01:40.000Z,2020-02-29T11:01:40.000Z,100,0.00,,0,0,0,true,false,,,,,,,automatic\nouting,Outing 3,3,2020-02-29T12:00:00.000Z,2020-02-29T12:01:00.000Z,2020-02-29T12:01:00.000Z,60,56.45,0.941,4,0,0,false,false,,18.4655,-66.1057,18.46601,-66.1057,drive,automatic\n",
+      "expectedPairJSON": {
+        "outings": [
+          {
+            "distanceMeters": 0,
+            "durationSeconds": 100,
+            "effectiveEndAt": "2020-02-29T11:01:40.000Z",
+            "endedAt": "2020-02-29T11:01:40.000Z",
+            "id": "earlier",
+            "isActive": false,
+            "isInferred": true,
+            "outlierCount": 0,
+            "pointCount": 0,
+            "sequenceNumber": 1,
+            "startedAt": "2020-02-29T11:00:00.000Z",
+            "title": "Outing 1",
+            "travelModeSource": "automatic",
+            "visitCount": 0
+          },
+          {
+            "averageSpeedMetersPerSecond": 0.9408291284445103,
+            "distanceMeters": 56.449747706670614,
+            "durationSeconds": 60,
+            "effectiveEndAt": "2020-02-29T12:01:00.000Z",
+            "endedAt": "2020-02-29T12:01:00.000Z",
+            "endLatitude": 18.46601,
+            "endLongitude": -66.1057,
+            "id": "outing",
+            "isActive": false,
+            "isInferred": false,
+            "outlierCount": 0,
+            "pointCount": 4,
+            "sequenceNumber": 3,
+            "startedAt": "2020-02-29T12:00:00.000Z",
+            "startLatitude": 18.4655,
+            "startLongitude": -66.1057,
+            "title": "Outing 3",
+            "travelMode": "drive",
+            "travelModeSource": "automatic",
+            "visitCount": 0
+          }
+        ],
+        "totalOutings": 2
+      },
+      "id": "outing",
+      "inferred": false,
+      "name": "travel-inferred-drive",
+      "now": "2020-02-29T13:00:00.000Z",
+      "points": [
+        {
+          "lat": 18.4655,
+          "lon": -66.1057,
+          "outlier": false,
+          "time": "2020-02-29T12:00:00.000Z"
+        },
+        {
+          "lat": 18.46567,
+          "lon": -66.1057,
+          "outlier": false,
+          "time": "2020-02-29T12:00:02.000Z"
+        },
+        {
+          "lat": 18.46584,
+          "lon": -66.1057,
+          "outlier": false,
+          "time": "2020-02-29T12:00:04.000Z"
+        },
+        {
+          "lat": 18.46601,
+          "lon": -66.1057,
+          "outlier": false,
+          "time": "2020-02-29T12:00:06.000Z"
+        }
+      ],
+      "sequence": 3,
+      "start": "2020-02-29T12:00:00.000Z",
+      "visits": []
+    },
+    {
+      "end": "2020-02-29T12:01:00.000Z",
+      "expectedCSV": "id,title,sequence_number,started_at,ended_at,effective_end_at,duration_seconds,distance_meters,average_speed_mps,point_count,outlier_count,visit_count,is_inferred,is_active,notes,start_latitude,start_longitude,end_latitude,end_longitude,travel_mode,travel_mode_source\nouting,Outing 3,3,2020-02-29T12:00:00.000Z,2020-02-29T12:01:00.000Z,2020-02-29T12:01:00.000Z,60,29.89,0.498,4,0,0,false,false,,18.4655,-66.1057,18.46577,-66.1057,bike,automatic\n",
+      "expectedJSON": {
+        "outings": [
+          {
+            "averageSpeedMetersPerSecond": 0.49808600917534884,
+            "distanceMeters": 29.88516055052093,
+            "durationSeconds": 60,
+            "effectiveEndAt": "2020-02-29T12:01:00.000Z",
+            "endedAt": "2020-02-29T12:01:00.000Z",
+            "endLatitude": 18.46577,
+            "endLongitude": -66.1057,
+            "id": "outing",
+            "isActive": false,
+            "isInferred": false,
+            "outlierCount": 0,
+            "pointCount": 4,
+            "sequenceNumber": 3,
+            "startedAt": "2020-02-29T12:00:00.000Z",
+            "startLatitude": 18.4655,
+            "startLongitude": -66.1057,
+            "title": "Outing 3",
+            "travelMode": "bike",
+            "travelModeSource": "automatic",
+            "visitCount": 0
+          }
+        ],
+        "totalOutings": 1
+      },
+      "expectedPairCSV": "id,title,sequence_number,started_at,ended_at,effective_end_at,duration_seconds,distance_meters,average_speed_mps,point_count,outlier_count,visit_count,is_inferred,is_active,notes,start_latitude,start_longitude,end_latitude,end_longitude,travel_mode,travel_mode_source\nearlier,Outing 1,1,2020-02-29T11:00:00.000Z,2020-02-29T11:01:40.000Z,2020-02-29T11:01:40.000Z,100,0.00,,0,0,0,true,false,,,,,,,automatic\nouting,Outing 3,3,2020-02-29T12:00:00.000Z,2020-02-29T12:01:00.000Z,2020-02-29T12:01:00.000Z,60,29.89,0.498,4,0,0,false,false,,18.4655,-66.1057,18.46577,-66.1057,bike,automatic\n",
+      "expectedPairJSON": {
+        "outings": [
+          {
+            "distanceMeters": 0,
+            "durationSeconds": 100,
+            "effectiveEndAt": "2020-02-29T11:01:40.000Z",
+            "endedAt": "2020-02-29T11:01:40.000Z",
+            "id": "earlier",
+            "isActive": false,
+            "isInferred": true,
+            "outlierCount": 0,
+            "pointCount": 0,
+            "sequenceNumber": 1,
+            "startedAt": "2020-02-29T11:00:00.000Z",
+            "title": "Outing 1",
+            "travelModeSource": "automatic",
+            "visitCount": 0
+          },
+          {
+            "averageSpeedMetersPerSecond": 0.49808600917534884,
+            "distanceMeters": 29.88516055052093,
+            "durationSeconds": 60,
+            "effectiveEndAt": "2020-02-29T12:01:00.000Z",
+            "endedAt": "2020-02-29T12:01:00.000Z",
+            "endLatitude": 18.46577,
+            "endLongitude": -66.1057,
+            "id": "outing",
+            "isActive": false,
+            "isInferred": false,
+            "outlierCount": 0,
+            "pointCount": 4,
+            "sequenceNumber": 3,
+            "startedAt": "2020-02-29T12:00:00.000Z",
+            "startLatitude": 18.4655,
+            "startLongitude": -66.1057,
+            "title": "Outing 3",
+            "travelMode": "bike",
+            "travelModeSource": "automatic",
+            "visitCount": 0
+          }
+        ],
+        "totalOutings": 2
+      },
+      "id": "outing",
+      "inferred": false,
+      "name": "travel-inferred-bike",
+      "now": "2020-02-29T13:00:00.000Z",
+      "points": [
+        {
+          "lat": 18.4655,
+          "lon": -66.1057,
+          "outlier": false,
+          "time": "2020-02-29T12:00:00.000Z"
+        },
+        {
+          "lat": 18.46559,
+          "lon": -66.1057,
+          "outlier": false,
+          "time": "2020-02-29T12:00:02.000Z"
+        },
+        {
+          "lat": 18.46568,
+          "lon": -66.1057,
+          "outlier": false,
+          "time": "2020-02-29T12:00:04.000Z"
+        },
+        {
+          "lat": 18.46577,
+          "lon": -66.1057,
+          "outlier": false,
+          "time": "2020-02-29T12:00:06.000Z"
         }
       ],
       "sequence": 3,

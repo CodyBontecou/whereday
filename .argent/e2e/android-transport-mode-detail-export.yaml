@@ -1,0 +1,72 @@
+# android-transport-mode-detail-export: the Transport mode menu on the outing details changes the mode, and the outing's JSON, CSV and
+# Markdown exports show the chosen mode and its source ("manual"); choosing Automatic clears it and the exports say source "automatic".
+# Prerequisites: the disposable QA package com.bontecou.whereday.mapqa (never com.bontecou.whereday) installed from the mapQa build on an
+# English Android emulator. TransportModeDemoActivity (mapQa-only) clears this package's journal, skips onboarding and seeds one finished
+# slow outing, "Demo outing", today (so no mode is inferred). TransportModeOutingExportActivity (mapQa-only) exports it in all three formats
+# and shows the files without touching the journal. Not within an hour after midnight (the outing starts 40 minutes ago).
+# Side effects (QA package only): empties its journal; the seeded outing ends with no stored transport mode.
+version: 1
+requires:
+  platform: android
+steps:
+  - launch: com.bontecou.whereday.mapqa
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+      activity: com.bontecou.whereday.mapqa/com.bontecou.whereday.TransportModeDemoActivity
+  - await: { visible: { id: map-day-peek }, timeout: 30000 }
+  - tap: { id: map-day-peek }
+  - await: { visible: { id: map-open-timeline } }
+  - tap: { id: map-open-timeline }
+  - await: { visible: { id: timeline-content } }
+  - scroll-to: { target: { id: today-move-demo-outing }, direction: down }
+  - await: { visible: { id: today-move-demo-outing }, timeout: 20000 }
+  - tap: { id: today-move-demo-outing }
+  - await: { visible: { id: outing-detail-content }, timeout: 20000 }
+  - scroll-to: { target: { id: outing-travel-mode }, direction: down }
+  - await: { visible: { text: Transport mode } }
+  - echo: The outing has no stored mode (Automatic). Open the menu and choose Drive; the menu value changes.
+  - tap: { text: { matches: '^Automatic$' } }
+  - await: { visible: { text: { matches: '^Flight$' } } }
+  - tap: { text: { matches: '^Drive$' } }
+  - await: { hidden: { text: { matches: '^Flight$' } } }
+  - await: { visible: { text: { matches: '^Drive$' } } }
+  - echo: The exports carry Drive and the source manual.
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+      activity: com.bontecou.whereday.mapqa/com.bontecou.whereday.TransportModeOutingExportActivity
+  - await: { visible: { text: 'format markdown' }, timeout: 60000 }
+  - await: { visible: { text: { matches: '.*"travelMode": "drive".*' } } }
+  - await: { visible: { text: { matches: '.*"travelModeSource": "manual".*' } } }
+  - await: { visible: { text: { matches: '.*,drive,manual$' } } }
+  - scroll-to: { target: { text: 'travel_mode: "drive"' }, direction: down }
+  - await: { visible: { text: 'travel_mode: "drive"' } }
+  - await: { visible: { text: 'travel_mode_source: "manual"' } }
+  - scroll-to: { target: { text: '| Mode | Drive |' }, direction: down }
+  - await: { visible: { text: '| Mode | Drive |' } }
+  - echo: Back in the app, choose Automatic on the same outing; the exports say automatic with no mode.
+  - launch: com.bontecou.whereday.mapqa
+  - await: { visible: { id: map-day-peek }, timeout: 30000 }
+  - tap: { id: map-day-peek }
+  - await: { visible: { id: map-open-timeline } }
+  - tap: { id: map-open-timeline }
+  - scroll-to: { target: { id: today-move-demo-outing }, direction: down }
+  - await: { visible: { id: today-move-demo-outing }, timeout: 20000 }
+  - tap: { id: today-move-demo-outing }
+  - await: { visible: { id: outing-detail-content }, timeout: 20000 }
+  - scroll-to: { target: { id: outing-travel-mode }, direction: down }
+  - tap: { text: { matches: '^Drive$' } }
+  - await: { visible: { text: { matches: '^Flight$' } } }
+  - tap: { text: { matches: '^Automatic$' } }
+  - await: { hidden: { text: { matches: '^Flight$' } } }
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+      activity: com.bontecou.whereday.mapqa/com.bontecou.whereday.TransportModeOutingExportActivity
+  - await: { visible: { text: 'format markdown' }, timeout: 60000 }
+  - await: { visible: { text: { matches: '.*"travelModeSource": "automatic".*' } } }
+  - await: { visible: { text: { matches: '.*,automatic$' } } }
+  - scroll-to: { target: { text: 'travel_mode_source: "automatic"' }, direction: down }
+  - await: { visible: { text: 'travel_mode_source: "automatic"' } }
+  - await: { hidden: { text: 'travel_mode: "drive"' } }

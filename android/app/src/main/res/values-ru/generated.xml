@@ -1163,6 +1163,8 @@
     <string name="outing_speed_description_top">Скорость на маршруте. Максимальная скорость %1$d %2$s</string>
     <string name="outing_speed_title">Скорость</string>
     <string name="outing_speed_top">макс. %1$d %2$s</string>
+    <string name="outing_transport_mode">Способ передвижения</string>
+    <string name="outing_transport_mode_error">Не удалось изменить способ передвижения. Попробуйте ещё раз.</string>
     <string name="outing_view_complete">Посмотреть полную экскурсию</string>
     <string name="paywall_badge_once">Разово</string>
     <string name="paywall_badge_trial">%1$d дн. бесплатно</string>
@@ -1756,6 +1758,8 @@
     <string name="settings_clearing_help">Можно покинуть этот экран, пока удаление завершается. Импорт и отправка останавливаются до удаления записей журнала.</string>
     <string name="settings_country_days">Дни в странах</string>
     <string name="settings_dark">Тёмное</string>
+    <string name="settings_default_travel_mode">Способ передвижения по умолчанию</string>
+    <string name="settings_default_travel_mode_help">Автоматический режим определяет способ по скорости GPS. Остальные варианты применяются к новым прогулкам; способ любой прогулки можно изменить в её подробностях.</string>
     <string name="settings_dismiss">Закрыть</string>
     <string name="settings_distance">Фильтр расстояния</string>
     <string name="settings_folder_failed">Не удалось сохранить доступ к папке. Выберите папку, доступную для записи.</string>
@@ -2018,13 +2022,16 @@
     <string name="trace_so_far">%1$s до этого момента</string>
     <string name="trace_staying">Здесь</string>
     <string name="trace_title">След</string>
+    <string name="travel_automatic">Автоматический</string>
     <string name="travel_bike">Велосипед</string>
     <string name="travel_cycling">На велосипеде</string>
     <string name="travel_drive">Авто</string>
     <string name="travel_driving">За рулём</string>
     <string name="travel_fly">Перелёт</string>
     <string name="travel_flying">В полёте</string>
+    <string name="travel_moving">В движении</string>
     <string name="travel_on_train">В поезде</string>
+    <string name="travel_other">Другое</string>
     <string name="travel_run">Бег</string>
     <string name="travel_running">Бегом</string>
     <string name="travel_transit">Поезд</string>

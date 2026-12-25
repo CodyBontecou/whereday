@@ -1163,6 +1163,8 @@
     <string name="outing_speed_description_top">Prędkość podczas wyjścia. Prędkość maksymalna %1$d %2$s</string>
     <string name="outing_speed_title">Prędkość</string>
     <string name="outing_speed_top">maks. %1$d %2$s</string>
+    <string name="outing_transport_mode">Środek transportu</string>
+    <string name="outing_transport_mode_error">Nie udało się zmienić środka transportu. Spróbuj ponownie.</string>
     <string name="outing_view_complete">Zobacz całą wycieczkę</string>
     <string name="paywall_badge_once">Jednorazowo</string>
     <string name="paywall_badge_trial">%1$d dni za darmo</string>
@@ -1756,6 +1758,8 @@
     <string name="settings_clearing_help">Możesz opuścić ten ekran, zanim bieżące czyszczenie się zakończy. Importy i dostarczanie są zatrzymywane przed usunięciem rekordów dziennika.</string>
     <string name="settings_country_days">Dni w krajach</string>
     <string name="settings_dark">Ciemny</string>
+    <string name="settings_default_travel_mode">Domyślny środek transportu</string>
+    <string name="settings_default_travel_mode_help">Tryb automatyczny określa środek transportu na podstawie prędkości GPS. Pozostałe opcje dotyczą nowych podróży; środek dowolnej podróży zmienisz w jej szczegółach.</string>
     <string name="settings_dismiss">Zamknij</string>
     <string name="settings_distance">Filtr odległości</string>
     <string name="settings_folder_failed">Nie udało się zapisać dostępu do folderu. Wybierz folder z możliwością zapisu.</string>
@@ -2018,13 +2022,16 @@
     <string name="trace_so_far">Dotąd: %1$s</string>
     <string name="trace_staying">Pobyt w</string>
     <string name="trace_title">Ślad</string>
+    <string name="travel_automatic">Automatyczny</string>
     <string name="travel_bike">Rower</string>
     <string name="travel_cycling">Rowerem</string>
     <string name="travel_drive">Auto</string>
     <string name="travel_driving">Autem</string>
     <string name="travel_fly">Lot</string>
     <string name="travel_flying">Samolotem</string>
+    <string name="travel_moving">W ruchu</string>
     <string name="travel_on_train">Pociągiem</string>
+    <string name="travel_other">Inne</string>
     <string name="travel_run">Bieg</string>
     <string name="travel_running">Biegiem</string>
     <string name="travel_transit">Pociąg</string>

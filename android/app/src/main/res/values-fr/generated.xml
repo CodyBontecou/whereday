@@ -1133,6 +1133,8 @@
     <string name="outing_speed_description_top">Vitesse pendant la sortie. Vitesse maximale %1$d %2$s</string>
     <string name="outing_speed_title">Vitesse</string>
     <string name="outing_speed_top">max %1$d %2$s</string>
+    <string name="outing_transport_mode">Mode de transport</string>
+    <string name="outing_transport_mode_error">Impossible de changer le mode de transport. Réessayez.</string>
     <string name="outing_view_complete">Voir la sortie complète</string>
     <string name="paywall_badge_once">Paiement unique</string>
     <string name="paywall_badge_trial">%1$d jours gratuits</string>
@@ -1710,6 +1712,8 @@
     <string name="settings_clearing_help">Vous pouvez quitter cet écran pendant que l’effacement en cours se termine. Les imports et envois sont arrêtés avant la suppression des enregistrements du journal.</string>
     <string name="settings_country_days">Jours par pays</string>
     <string name="settings_dark">Sombre</string>
+    <string name="settings_default_travel_mode">Mode de transport par défaut</string>
+    <string name="settings_default_travel_mode_help">Automatique estime le mode à partir de la vitesse GPS. Les autres choix s’appliquent aux nouvelles sorties ; modifiez le mode de n’importe quelle sortie depuis ses détails.</string>
     <string name="settings_dismiss">Ignorer</string>
     <string name="settings_distance">Filtre de distance</string>
     <string name="settings_folder_failed">Impossible d’enregistrer l’accès au dossier. Choisissez un dossier accessible en écriture.</string>
@@ -1967,13 +1971,16 @@
     <string name="trace_so_far">%1$s jusqu’ici</string>
     <string name="trace_staying">Sur place à</string>
     <string name="trace_title">Tracé</string>
+    <string name="travel_automatic">Automatique</string>
     <string name="travel_bike">Vélo</string>
     <string name="travel_cycling">À vélo</string>
     <string name="travel_drive">Voiture</string>
     <string name="travel_driving">En voiture</string>
     <string name="travel_fly">Avion</string>
     <string name="travel_flying">En avion</string>
+    <string name="travel_moving">En déplacement</string>
     <string name="travel_on_train">En train</string>
+    <string name="travel_other">Autre</string>
     <string name="travel_run">Course</string>
     <string name="travel_running">Course à pied</string>
     <string name="travel_transit">Train</string>

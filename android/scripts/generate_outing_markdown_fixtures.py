@@ -2,13 +2,12 @@
 """Compile actual Swift outing Markdown pages/tables and model summary helpers."""
 from pathlib import Path
 import argparse,hashlib,json,re,subprocess,tempfile
-from travel_mode_fixture_filter import without_travel_markdown
 root=Path(__file__).resolve().parents[2]
 export=root/'IsoMe/Utilities/ExportService.swift';session=root/'IsoMe/Models/RecordingSession.swift';point=root/'IsoMe/Models/LocationPoint.swift';visit=root/'IsoMe/Models/Visit.swift';travel=root/'Shared/DistanceFormatter.swift'
 harness=root/'android/scripts/fixtures/OutingMarkdownFixtures.swift';inputs=root/'android/scripts/fixtures/outing-markdown-inputs.json';output=root/'android/export/src/test/resources/ios-outing-markdown.json'
 native_output=root/'android/platform/src/androidTest/assets/ios-outing-markdown.json'
 def native_cases(cases):return [c for c in cases if c['name']=='rich-default-single' or (c['name'].startswith('locale-') and c['shape']=='single')]
-provenance={str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in [export,session,point,visit,travel,harness,inputs,Path(__file__).resolve(),root/'android/scripts/travel_mode_fixture_filter.py']}
+provenance={str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in [export,session,point,visit,travel,harness,inputs,Path(__file__).resolve()]}
 parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--check-source',action='store_true');args=parser.parse_args()
 if args.check_source:
     if json.loads(output.read_text())['provenance']!=provenance:raise SystemExit('Outing Markdown references are stale; regenerate on macOS')
@@ -40,8 +39,8 @@ with tempfile.TemporaryDirectory(prefix='whereday-outing-markdown-') as director
         subset=work/'inputs.json';subset.write_text(json.dumps([c for c in originals if context(c)==(zone,locale)]))
         for c in json.loads(subprocess.run([str(binary),str(subset),'-AppleLocale',locale],check=True,capture_output=True,text=True).stdout):by_name[c['name']]=c
     cases=[by_name[c['name']] for c in originals]
-for c in cases:c['expected']=without_travel_markdown(re.sub(r'(?m)^\*\*Export Date:\*\* .*$', '**Export Date:** <GENERATED>',c['expected']))
-output.write_text(json.dumps({'provenance':provenance,'normalization':'Generated bulk export dates are normalized and iOS-only travel mode output is removed; all other outing data and locale display remain.','cases':cases},ensure_ascii=False,indent=2)+'\n')
+for c in cases:c['expected']=re.sub(r'(?m)^\*\*Export Date:\*\* .*$', '**Export Date:** <GENERATED>',c['expected'])
+output.write_text(json.dumps({'provenance':provenance,'normalization':'Generated bulk export dates are normalized; travel mode output is kept as Swift wrote it, and all other outing data and locale display remain.','cases':cases},ensure_ascii=False,indent=2)+'\n')
 native_output.parent.mkdir(parents=True,exist_ok=True)
 native_output.write_text(json.dumps(native_cases(cases),ensure_ascii=False,indent=2)+'\n')
 print('Generated',len(cases),'actual Swift outing Markdown fixtures and',len(native_cases(cases)),'native real-file references')

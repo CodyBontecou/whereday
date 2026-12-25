@@ -1223,6 +1223,8 @@
     <string name="outing_speed_description_top">السرعة خلال الخروج. أعلى سرعة %1$d %2$s</string>
     <string name="outing_speed_title">السرعة</string>
     <string name="outing_speed_top">الأعلى %1$d %2$s</string>
+    <string name="outing_transport_mode">وسيلة التنقل</string>
+    <string name="outing_transport_mode_error">تعذّر تغيير وسيلة التنقل. حاول مرة أخرى.</string>
     <string name="outing_view_complete">عرض النزهة كاملة</string>
     <string name="paywall_badge_once">لمرة واحدة</string>
     <string name="paywall_badge_trial">%1$d أيام مجانًا</string>
@@ -1848,6 +1850,8 @@
     <string name="settings_clearing_help">يمكنك مغادرة هذه الشاشة ريثما ينتهي المسح الحالي. يتوقف عمل الاستيراد والتسليم قبل إزالة سجلات اليوميات.</string>
     <string name="settings_country_days">أيام الدول</string>
     <string name="settings_dark">داكن</string>
+    <string name="settings_default_travel_mode">وسيلة التنقل الافتراضية</string>
+    <string name="settings_default_travel_mode_help">يقدّر الوضع التلقائي وسيلة التنقل من سرعة GPS. تنطبق الخيارات الأخرى على النزهات الجديدة؛ ويمكنك تغيير وسيلة أي نزهة من تفاصيلها.</string>
     <string name="settings_dismiss">إغلاق</string>
     <string name="settings_distance">مرشح المسافة</string>
     <string name="settings_folder_failed">تعذّر حفظ الوصول إلى المجلد. اختر مجلدًا قابلًا للكتابة.</string>
@@ -2120,13 +2124,16 @@
     <string name="trace_so_far">%1$s حتى الآن</string>
     <string name="trace_staying">يمكث في</string>
     <string name="trace_title">الأثر</string>
+    <string name="travel_automatic">تلقائي</string>
     <string name="travel_bike">دراجة</string>
     <string name="travel_cycling">بالدراجة</string>
     <string name="travel_drive">قيادة</string>
     <string name="travel_driving">بالسيارة</string>
     <string name="travel_fly">طيران</string>
     <string name="travel_flying">في الطائرة</string>
+    <string name="travel_moving">يتحرك</string>
     <string name="travel_on_train">في القطار</string>
+    <string name="travel_other">أخرى</string>
     <string name="travel_run">جري</string>
     <string name="travel_running">جريًا</string>
     <string name="travel_transit">قطار</string>
