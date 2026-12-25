@@ -130,11 +130,16 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
             completionHandler([])
             return
         }
+        if notification.request.identifier == TrackingClosedAlert.requestIdentifier {
+            // Reopened before it fired.
+            completionHandler([])
+            return
+        }
         completionHandler([.banner, .sound])
     }
 
     func applicationWillTerminate(_ application: UIApplication) {
-        // Save any pending data before termination
-        print("App will terminate - saving state")
+        // Swiped away in the App Switcher: say so if that just ended a recording.
+        TrackingClosedAlert.appWillTerminate(isRecording: LocationManager.shared?.isRecordingForHandoff ?? false)
     }
 }
