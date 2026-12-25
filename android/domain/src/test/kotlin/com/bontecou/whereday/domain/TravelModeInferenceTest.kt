@@ -23,6 +23,16 @@ class TravelModeInferenceTest {
     @Test fun aSingleFastJumpDoesNotMakeAWalkADrive() {
         assertEquals(TravelMode.walk,route(Triple(40,0.00025,20L),Triple(1,0.0036,20L),Triple(10,0.00025,20L)).build())
     }
+    /** One ten-minute tracking gap covers several chart buckets; the speed drawn across it (isFilled) is no evidence of a drive. */
+    @Test fun aFastGapBetweenSparseFixesDoesNotMakeASlowOutingADrive() {
+        val points=mutableListOf(TrackPoint("p0",Coordinate(18.0,-66.0),start,5.0))
+        fun leg(count:Int,dLat:Double,step:Long)=repeat(count) {val last=points.last();points+=TrackPoint("p${points.size}",Coordinate(last.coordinate.latitude+dLat,-66.0),last.time.plusSeconds(step),5.0)}
+        leg(60,0.00033,30);leg(1,0.076,600);leg(60,0.00033,30)
+        val fast=RouteMetrics.from(points).speedSamples.filter {it.metersPerSecond>12.5}
+        assertTrue(fast.size>=5);assertEquals(1,fast.count {!it.isFilled})
+        val mode=InferredTravelModeBuilder().also {builder->points.forEach(builder::add)}.build()
+        assertNotNull(mode);assertNotEquals(TravelMode.drive,mode)
+    }
     @Test fun outliersAreIgnoredWhileGoodFixesExist() {
         assertEquals(TravelMode.walk,route(Triple(20,0.00025,20L),outlierAt=5).build())
     }

@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 13,
-    "identityHash": "699fd75cce97c89a42bea9ff84f9cce4",
+    "identityHash": "97232d62cbbb19cd365c60cc2a64b667",
     "entities": [
       {
         "tableName": "points",
@@ -272,7 +272,7 @@
       },
       {
         "tableName": "sessions",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`value_id` TEXT NOT NULL, `value_startedAt` INTEGER NOT NULL, `value_endedAt` INTEGER, `value_name` TEXT, `value_notes` TEXT, `value_travelMode` TEXT, `value_travelModeSource` TEXT, PRIMARY KEY(`value_id`))",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`value_id` TEXT NOT NULL, `value_startedAt` INTEGER NOT NULL, `value_endedAt` INTEGER, `value_name` TEXT, `value_notes` TEXT, PRIMARY KEY(`value_id`))",
         "fields": [
           {
             "fieldPath": "value.id",
@@ -300,16 +300,6 @@
             "fieldPath": "value.notes",
             "columnName": "value_notes",
             "affinity": "TEXT"
-          },
-          {
-            "fieldPath": "value.travelMode",
-            "columnName": "value_travelMode",
-            "affinity": "TEXT"
-          },
-          {
-            "fieldPath": "value.travelModeSource",
-            "columnName": "value_travelModeSource",
-            "affinity": "TEXT"
           }
         ],
         "primaryKey": {
@@ -332,7 +322,7 @@
       },
       {
         "tableName": "places",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`value_id` TEXT NOT NULL, `value_name` TEXT NOT NULL, `value_coordinate` TEXT NOT NULL, `value_address` TEXT, `value_radius` REAL NOT NULL, PRIMARY KEY(`value_id`))",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`value_id` TEXT NOT NULL, `value_name` TEXT NOT NULL, `value_coordinate` TEXT NOT NULL, `value_address` TEXT, `value_radius` REAL NOT NULL, `value_kind` TEXT, `value_notes` TEXT, PRIMARY KEY(`value_id`))",
         "fields": [
           {
             "fieldPath": "value.id",
@@ -362,6 +352,16 @@
             "columnName": "value_radius",
             "affinity": "REAL",
             "notNull": true
+          },
+          {
+            "fieldPath": "value.kind",
+            "columnName": "value_kind",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "value.notes",
+            "columnName": "value_notes",
+            "affinity": "TEXT"
           }
         ],
         "primaryKey": {
@@ -1207,7 +1207,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '699fd75cce97c89a42bea9ff84f9cce4')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '97232d62cbbb19cd365c60cc2a64b667')"
     ]
   }
 }

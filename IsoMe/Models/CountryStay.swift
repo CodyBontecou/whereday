@@ -102,7 +102,8 @@ enum CountryDayCalculator {
         calendar.timeZone = TimeZone(secondsFromGMT: 0)!
         var result: [String] = []
         var cursor = start
-        while cursor <= end {
+        // Stored records may carry placeholder dates; never walk more than ~100 years.
+        while cursor <= end, result.count < 36_600 {
             result.append(dayIdentifier(cursor, timeZone: calendar.timeZone))
             guard let next = calendar.date(byAdding: .day, value: 1, to: cursor) else { break }
             cursor = next

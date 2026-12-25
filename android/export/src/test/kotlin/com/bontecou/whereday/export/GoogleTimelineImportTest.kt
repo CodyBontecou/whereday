@@ -54,8 +54,15 @@ class GoogleTimelineImportTest {
             assertTrue(canceled is CancellationException);assertTrue(root.listFiles()!!.isEmpty())
         } finally {root.deleteRecursively()}
     }
+    @Test fun sentinelDatesAreRejectedAndInWindowDatesKept() {
+        fun segment(start:String,end:String)="""{"startTime":"$start","endTime":"$end","visit":{"topCandidate":{"placeLocation":"geo:37.7,-122.4"}}}"""
+        val device=HistoryImporter.parse("["+listOf(segment("2020-01-01T10:00:00Z","2020-01-01T11:00:00Z"),segment("1970-01-01T00:00:00Z","2020-01-01T11:00:00Z"),segment("2020-01-01T10:00:00Z","9999-12-31T23:59:59Z")).joinToString(",")+"]",ExportFormat.json)
+        assertEquals(1,device.visits.size);assertEquals(2,device.rejected)
+        val raw=HistoryImporter.parse("""{"locations":[{"latitudeE7":377000000,"longitudeE7":-1224000000,"timestampMs":"1577836800000"},{"latitudeE7":377000000,"longitudeE7":-1224000000,"timestampMs":"0"},{"latitudeE7":377000000,"longitudeE7":-1224000000,"timestampMs":"631152000000"},{"latitudeE7":377000000,"longitudeE7":-1224000000,"timestampMs":"631151999000"}]}""",ExportFormat.json)
+        assertEquals(2,raw.points.size);assertEquals(2,raw.rejected)
+    }
     @Test fun unknownFieldsCannotAllocateUnboundedMetadataAndKnownFieldsRemainBounded() {
-        val point="\"latitudeE7\":0,\"longitudeE7\":0,\"timestampMs\":0"
+        val point="\"latitudeE7\":0,\"longitudeE7\":0,\"timestampMs\":1577836800000"
         val unknown="x".repeat(ImportRecordLimits.textCharacters+1)
         val accepted=HistoryImporter.parse("{\"locations\":[{$point,\"unused\":\"$unknown\"}]}",ExportFormat.json)
         assertEquals(1,accepted.points.size)

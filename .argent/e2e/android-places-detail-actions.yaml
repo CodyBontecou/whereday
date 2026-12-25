@@ -1,0 +1,57 @@
+# Android Places: on a place's detail, Rename, Add note, a kind from the editor and Merge… work; after a merge the removed
+# place is gone, and the rename and note persist after relaunch (iOS parity, #482).
+# Prerequisites: the disposable QA package com.bontecou.whereday.mapqa on an English Android emulator, freshly installed.
+# DemoPlacesActivity (mapQa-only) skips onboarding and replaces the journal with four saved places (Demo Home, Beta Cafe 3 visits,
+# Zeta Gym 2 visits, Alpha Studio 1 visit 150 m from the gym) plus "Corner Bakery", a spot visited 3 times that matches no place.
+# Side effects (QA package only): renames Zeta Gym, sets its note and kind, and merges Alpha Studio into it.
+version: 1
+requires:
+  platform: android
+steps:
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+      activity: com.bontecou.whereday.DemoPlacesActivity
+  - await: { visible: { id: navigation-places }, timeout: 30000 }
+  - tap: { id: navigation-places }
+  - await: { visible: { id: saved-place-00000000-0000-0000-0000-000000000003 }, timeout: 15000 }
+  - tap: { id: saved-place-00000000-0000-0000-0000-000000000003 }
+  - await: { visible: { id: place-rename }, timeout: 10000 }
+  - tap: { id: place-rename }
+  - await: { visible: { id: place-rename-field }, timeout: 10000 }
+  - tap: { id: place-rename-field }
+  - tool: keyboard
+    args: { text: " Club" }
+  - tap: { id: place-rename-save }
+  - await: { visible: { text: Zeta Gym Club }, timeout: 10000 }
+  - tap: { id: place-note }
+  - await: { visible: { id: place-note-field }, timeout: 10000 }
+  - tap: { id: place-note-field }
+  - tool: keyboard
+    args: { text: Bring towel }
+  - tap: { id: place-note-save }
+  - await: { visible: { id: place-notes }, timeout: 10000 }
+  - assert: { text: { in: { id: place-notes }, equals: Bring towel } }
+  - echo: Set a kind in the editor; the detail's eyebrow shows it.
+  - tap: { id: place-detail-edit }
+  - await: { visible: { id: saved-kind-work }, timeout: 10000 }
+  - tap: { id: saved-kind-work }
+  - tap: { id: saved-editor-save }
+  - await: { visible: { text: WORK }, timeout: 15000 }
+  - echo: Merge Alpha Studio into this place and confirm.
+  - tap: { id: place-merge }
+  - await: { visible: { id: place-merge-00000000-0000-0000-0000-000000000004 }, timeout: 10000 }
+  - tap: { id: place-merge-00000000-0000-0000-0000-000000000004 }
+  - await: { visible: { id: place-merge-confirm }, timeout: 10000 }
+  - tap: { id: place-merge-confirm }
+  - await: { hidden: { id: place-merge-confirm }, timeout: 10000 }
+  - tap: { id: place-detail-back }
+  - await: { visible: { id: saved-places-sort }, timeout: 10000 }
+  - await: { hidden: { id: saved-place-00000000-0000-0000-0000-000000000004 }, timeout: 10000 }
+  - echo: Relaunch the app itself (not the seeder); the changes persist.
+  - launch: com.bontecou.whereday.mapqa
+  - await: { visible: { id: navigation-places }, timeout: 30000 }
+  - tap: { id: navigation-places }
+  - tap: { id: saved-place-00000000-0000-0000-0000-000000000003 }
+  - await: { visible: { text: Zeta Gym Club }, timeout: 10000 }
+  - assert: { text: { in: { id: place-notes }, equals: Bring towel } }

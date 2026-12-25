@@ -1,0 +1,32 @@
+# Android outing detail (#481): at a 1.5x font scale with imperial units the four figures (Distance, Moving, Avg, Climb) all stay on screen in two columns and read mph and ft, with the chart label "top 5 mph".
+# Prerequisites: the disposable QA package com.bontecou.whereday.mapqa (never com.bontecou.whereday) on an English
+# Android emulator, freshly installed from the mapQa build. A mapQa-only Demo*Activity skips onboarding and replaces the
+# journal with one synthetic outing today (not within ~20 minutes after midnight); every run starts from the same state.
+# Side effects (QA package only): replaces the QA package's history; the imperial variant stores a QA-only 1.5x font scale
+# and imperial units, and the other variants reset both.
+# Install first: `./gradlew :app:assembleMapQa` then `adb install -r app/build/outputs/apk/mapQa/app-mapQa.apk` from this branch. The runner does
+# not install apps; an older mapQa APK fails step 1 with "Activity class {...mapqa/...Demo*Activity} does not exist".
+version: 1
+requires:
+  platform: android
+steps:
+  - echo: Same outing, imperial units at a 1.5x font scale.
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+      activity: com.bontecou.whereday.DemoOutingMetricsImperialLargeActivity
+  - await: { visible: { id: map-day-peek }, timeout: 30000 }
+  - tap: { id: map-day-peek }
+  - await: { visible: { id: map-open-timeline }, timeout: 15000 }
+  - tap: { id: map-open-timeline }
+  - scroll-to: { target: { id: today-move-demo-outing-moving } }
+  - tap: { id: today-move-demo-outing-moving }
+  - scroll-to: { target: { id: outing-route-metrics } }
+  - await: { visible: { text: DISTANCE }, timeout: 10000 }
+  - await: { visible: { text: MOVING }, timeout: 10000 }
+  - await: { visible: { text: AVG }, timeout: 10000 }
+  - await: { visible: { text: CLIMB }, timeout: 10000 }
+  - await: { visible: { text: { matches: ".*5 mph.*" } }, timeout: 10000 }
+  - await: { visible: { text: { matches: ".*\\+\\d+ ft.*" } }, timeout: 10000 }
+  - scroll-to: { target: { id: outing-speed-chart } }
+  - await: { visible: { text: { matches: "top 5 mph" } }, timeout: 10000 }

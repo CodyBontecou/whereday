@@ -11,16 +11,16 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import java.io.File
 
-/** Builds a version 12 database from the exported 12.json schema, opens it with the real migrations, and checks nothing was lost. */
+/** Builds a version 13 database from the exported 13.json schema, opens it with the real migrations, and checks nothing was lost. */
 @RunWith(AndroidJUnit4::class)
-class HistoryMigration12To13Test {
+class HistoryMigration13To14Test {
     @Test fun upgradingKeepsOutingsAndPointsAndAddsNullTravelModeColumns()=runBlocking<Unit> {
         val instrumentation=InstrumentationRegistry.getInstrumentation()
         val context=instrumentation.targetContext
-        val name="migration-12-13.db"
+        val name="migration-13-14.db"
         val file=context.getDatabasePath(name).also {it.parentFile?.mkdirs()}
         listOf("","-wal","-shm","-journal").forEach {File(file.path+it).delete()}
-        val schema=instrumentation.context.assets.open("com.bontecou.whereday.data.HistoryDatabase/12.json").bufferedReader().use {JsonParser.parseReader(it).asJsonObject}.getAsJsonObject("database")
+        val schema=instrumentation.context.assets.open("com.bontecou.whereday.data.HistoryDatabase/13.json").bufferedReader().use {JsonParser.parseReader(it).asJsonObject}.getAsJsonObject("database")
         android.database.sqlite.SQLiteDatabase.openOrCreateDatabase(file,null).use {old->
             for(entity in schema.getAsJsonArray("entities").map {it.asJsonObject}) {
                 old.execSQL(entity["createSql"].asString.replace("\${TABLE_NAME}",entity["tableName"].asString))
@@ -33,7 +33,7 @@ class HistoryMigration12To13Test {
                 old.insertOrThrow("sessions",null,ContentValues().apply {put("value_id",id);put("value_startedAt",t0+n*3_600_000L);put("value_endedAt",t0+n*3_600_000L+600_000L);put("value_name",title)})
                 (0..2).forEach {i->old.insertOrThrow("points",null,ContentValues().apply {put("sessionId",id);put("value_id","$id-$i");put("value_coordinate","18.4655|-66.1057");put("value_time",t0+n*3_600_000L+i*60_000L);put("value_accuracy",5.0);put("value_outlier",0)})}
             }
-            old.version=12
+            old.version=13
         }
         val db=HistoryDatabase.create(context,name)
         try {

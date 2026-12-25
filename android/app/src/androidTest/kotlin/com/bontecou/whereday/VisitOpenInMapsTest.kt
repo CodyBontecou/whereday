@@ -7,9 +7,12 @@ import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import com.bontecou.whereday.domain.Coordinate
+import com.bontecou.whereday.domain.Visit
 import org.junit.*
 import org.junit.Assert.*
 import org.junit.runner.RunWith
+import com.bontecou.whereday.domain.*
 
 @RunWith(AndroidJUnit4::class)
 class VisitOpenInMapsTest {

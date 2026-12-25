@@ -71,7 +71,19 @@ data class MapLayerSettings(val path:Boolean=true,
     /** Street tiles from the online provider show by default; Layers turns them off, and that choice is remembered. */
     val online:Boolean=true,
     /** Off by default: a movement is an origin-to-destination arc. On draws the recorded GPS route (iOS mapLayer.fullRoutes). */
-    val fullRoutes:Boolean=false) {
+    val fullRoutes:Boolean=false,
+    /** iOS mapMinimumStayMinutes: finished stops shorter than this are left off the map; 0 shows every stop. */
+    val minimumStayMinutes:Int=0) {
+    companion object {
+        val minimumStayOptions=listOf(0,5,10,15,30)
+        fun normalizedMinimumStay(value:Int?):Int=if(value in minimumStayOptions) value!! else 0
+    }
+    /** Ongoing stays always show; only a finished stop shorter than the minimum is dropped (iOS filteredVisits). */
+    fun filterVisits(visits:List<com.bontecou.whereday.domain.Visit>):List<com.bontecou.whereday.domain.Visit> {
+        if(minimumStayMinutes<=0) return visits
+        val minimum=java.time.Duration.ofMinutes(minimumStayMinutes.toLong())
+        return visits.filter {v->v.departedAt?.let {java.time.Duration.between(v.arrivedAt,it)>=minimum} ?: true}
+    }
     fun layers(outliers:Boolean)=com.bontecou.whereday.domain.MapLayers(path,points,visits,endpoints,outliers)
 }
 class AppPreferences internal constructor(private val store:DataStore<Preferences>,private val beforeRoadPolicyChange:(String)->Unit={}) {
@@ -112,6 +124,7 @@ class AppPreferences internal constructor(private val store:DataStore<Preference
         val mapSuggestions=booleanPreferencesKey("showVisitSuggestions")
         val mapOnline=booleanPreferencesKey("map_online_tiles")
         val mapFullRoutes=booleanPreferencesKey("mapLayer.fullRoutes")
+        val mapMinimumStay=intPreferencesKey("mapMinimumStayMinutes")
         val routeMode=stringPreferencesKey("route_sampling_mode")
         val routeInterval=intPreferencesKey("route_sample_interval_seconds")
         val onboardingIntents=stringSetPreferencesKey("onboarding_intents")
@@ -125,7 +138,7 @@ class AppPreferences internal constructor(private val store:DataStore<Preference
     }
     private fun read(p: Preferences) = AppSettings(p[Keys.onboarded] ?: false, p[Keys.appearance] ?: "system", p[Keys.metric] ?: true, p[Keys.distance] ?: 5, p[Keys.hours] ?: 0, p[Keys.geocoding] ?: true, p[Keys.folder],
         p[Keys.inferred] ?: true,p[Keys.inferredGap] ?: 30,p[Keys.inferredDuration] ?: 0,p[Keys.inferredPoints] ?: 1,p[Keys.exports],p[Keys.outliers] ?: false,p[Keys.photoEpoch].orEmpty(),p[Keys.photos] ?: false,p[Keys.photoImages] ?: true,p[Keys.photoLocations] ?: false,p[Keys.autoPhotos] ?: false,p[Keys.roadDisplay] ?: false,p[Keys.roadRevision].orEmpty(),p[Keys.photoDots] ?: false,p[Keys.accessGate] ?: false,
-        MapLayerSettings(p[Keys.mapPath] ?: true,p[Keys.mapPoints] ?: false,p[Keys.mapVisits] ?: true,p[Keys.mapEndpoints] ?: true,p[Keys.mapStraight] ?: false,p[Keys.mapLive] ?: true,p[Keys.mapSuggestions] ?: false,p[Keys.mapOnline] ?: true,p[Keys.mapFullRoutes] ?: false),
+        MapLayerSettings(p[Keys.mapPath] ?: true,p[Keys.mapPoints] ?: false,p[Keys.mapVisits] ?: true,p[Keys.mapEndpoints] ?: true,p[Keys.mapStraight] ?: false,p[Keys.mapLive] ?: true,p[Keys.mapSuggestions] ?: false,p[Keys.mapOnline] ?: true,p[Keys.mapFullRoutes] ?: false,MapLayerSettings.normalizedMinimumStay(p[Keys.mapMinimumStay])),
         com.bontecou.whereday.domain.RouteSamplingMode.fromKey(p[Keys.routeMode]).key,p[Keys.routeInterval]?.takeIf {it in com.bontecou.whereday.domain.RouteSamplingPolicy.INTERVAL_OPTIONS} ?: com.bontecou.whereday.domain.RouteSamplingPolicy.DEFAULT_INTERVAL_SECONDS,
         p[Keys.onboardingIntents],p[Keys.recapFrequency],p[Keys.recapMinute]?.takeIf {it in 0 until 24*60} ?: com.bontecou.whereday.domain.RecapSettings.DEFAULT_MINUTE,
         p[Keys.recapQuiet] ?: true,p[Keys.recapNames] ?: false,p[Keys.dismissedPhotoVisits].orEmpty(),p[Keys.saveBatteryWhenStill] ?: false,
@@ -171,7 +184,7 @@ class AppPreferences internal constructor(private val store:DataStore<Preference
         p[Keys.recapMinute]=value.recapMinute;p[Keys.recapQuiet]=value.recapSkipQuiet;p[Keys.recapNames]=value.recapPlaceNames
         value.map.let {map->
             p[Keys.mapPath]=map.path;p[Keys.mapPoints]=map.points;p[Keys.mapVisits]=map.visits;p[Keys.mapEndpoints]=map.endpoints
-            p[Keys.mapStraight]=map.straightGaps;p[Keys.mapLive]=map.liveSession;p[Keys.mapSuggestions]=map.visitSuggestions;p[Keys.mapOnline]=map.online;p[Keys.mapFullRoutes]=map.fullRoutes
+            p[Keys.mapStraight]=map.straightGaps;p[Keys.mapLive]=map.liveSession;p[Keys.mapSuggestions]=map.visitSuggestions;p[Keys.mapOnline]=map.online;p[Keys.mapFullRoutes]=map.fullRoutes;p[Keys.mapMinimumStay]=MapLayerSettings.normalizedMinimumStay(map.minimumStayMinutes)
         }
     } }
 }

@@ -229,6 +229,41 @@ final class TravelModeTests: XCTestCase {
         XCTAssertEqual(metrics.inferredTravelMode, .walk)
     }
 
+    /// Fixes further apart than a chart bucket used to leave empty buckets, drawn as stops.
+    func testSparseFixesOnASteadyWalkShowNoFalseStops() {
+        let metrics = RouteMetrics(points: straightPoints(count: 41, metersPerSecond: 1.2, interval: 30))
+        XCTAssertEqual(metrics.speedSamples.count, 48)
+        XCTAssertTrue(metrics.speedSamples.contains(where: \.isFilled))
+        for sample in metrics.speedSamples {
+            XCTAssertEqual(sample.metersPerSecond, 1.2, accuracy: 0.02)
+        }
+    }
+
+    /// A real pause between two sparse fixes still reads as a stop.
+    func testAPauseBetweenSparseFixesStaysAStop() {
+        let before = straightPoints(count: 21, metersPerSecond: 1.2, interval: 30)
+        let after = straightPoints(count: 21, metersPerSecond: 1.2, interval: 30, start: base.addingTimeInterval(600 + 480)).map { point in
+            LocationPoint(latitude: point.latitude, longitude: point.longitude + before.last!.longitude,
+                          timestamp: point.timestamp, horizontalAccuracy: 5)
+        }
+        let samples = RouteMetrics(points: before + after).speedSamples
+        let paused = samples.filter { $0.date > base.addingTimeInterval(640) && $0.date < base.addingTimeInterval(1040) }
+        XCTAssertFalse(paused.isEmpty)
+        XCTAssertTrue(paused.allSatisfy { $0.metersPerSecond == 0 })
+        XCTAssertTrue(samples.filter { $0.date < base.addingTimeInterval(560) }.allSatisfy { $0.metersPerSecond > 1 })
+    }
+
+    /// With sparse fixes one GPS jump spans many buckets; the filled ones don't count towards a drive.
+    func testAGPSJumpAcrossFilledBucketsIsNotSustainedSpeed() {
+        var points = straightPoints(count: 16, metersPerSecond: 1.2, interval: 120)
+        points[8] = LocationPoint(latitude: points[8].latitude + 0.02, longitude: points[8].longitude,
+                                  timestamp: points[8].timestamp, horizontalAccuracy: 5)
+        let metrics = RouteMetrics(points: points)
+        XCTAssertGreaterThanOrEqual(metrics.speedSamples.filter { $0.metersPerSecond > RouteMetrics.motorizedSpeedThreshold }.count,
+                                    RouteMetrics.minimumMotorizedBuckets, "The chart shows the jump over several buckets")
+        XCTAssertFalse(metrics.hasSustainedMotorizedSpeed)
+    }
+
     /// A brief fast descent on a long ride stays a ride.
     func testShortFastDescentKeepsABikeABike() {
         let ride = straightPoints(count: 360, metersPerSecond: 6)

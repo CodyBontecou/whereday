@@ -1,5 +1,5 @@
 # android-transport-mode-v12-migration: a version 12 database (built from Room's exported 12.json schema) with two outings and their points
-# opens through the real v12 -> v13 migration with every outing and point intact, no travel mode on either outing, and the migrated
+# opens through the real v12 -> v13 -> v14 migrations with every outing and point intact, no travel mode on either outing, and the migrated
 # outing exporting as JSON with travelModeSource "automatic".
 # Prerequisites: the disposable QA package com.bontecou.whereday.mapqa (never com.bontecou.whereday) installed from the mapQa build on an
 # English Android emulator. TransportModeMigrationActivity (mapQa-only) writes the old database into the app's own container as
@@ -15,7 +15,7 @@ steps:
     args:
       bundleId: com.bontecou.whereday.mapqa
       activity: com.bontecou.whereday.mapqa/com.bontecou.whereday.TransportModeMigrationActivity
-  - await: { visible: { text: 'v12 -> v13 migration' }, timeout: 60000 }
+  - await: { visible: { text: 'v12 -> v14 migration' }, timeout: 60000 }
   - await: { visible: { text: 'sessions=2 points=6' } }
   - await: { visible: { text: 'session old-a name=Morning walk travelMode=null source=null' } }
   - await: { visible: { text: 'session old-b name=Evening ride travelMode=null source=null' } }
