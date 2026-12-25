@@ -1,6 +1,6 @@
 {
   "locale": "fr",
-  "defaultSourceSha256": "9fb75191b484fcb5508bd660df264d4711695f88988ad2171f49ef85a7072585",
+  "defaultSourceSha256": "b5fc8f927439515f2f04a1f0bc8efdfcff8472b1f0acb14deb42be0394d099f4",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -609,6 +609,8 @@
     "listening_footer": "Pas de compte. Aucune copie serveur de vos déplacements. L’enregistrement affiche une notification permanente pendant qu’il est actif.",
     "listening_journal": "Votre journal",
     "listening_journal_where": "Ce téléphone uniquement",
+    "listening_save_battery": "Économiser la batterie à l’arrêt",
+    "listening_save_battery_body": "Met le GPS en pause après 5 min au même endroit ; il reprend dès que vous bougez",
     "listening_mode_visits_body": "Uniquement les lieux où vous restez, avec une localisation économe en énergie et sans trajet entre les arrêts.",
     "listening_place_names": "Noms de lieux",
     "listening_place_names_body": "Le géocodage réseau interroge un service de cartographie",
@@ -2333,6 +2335,18 @@
       "many": "%d de photos",
       "other": "%d photos"
     },
-    "visit_open_in_maps_failed": "Aucune application de cartes trouvée pour ouvrir cette visite."
+    "visit_open_in_maps_failed": "Aucune application de cartes trouvée pour ouvrir cette visite.",
+    "outing_figure_moving": "En mouvement",
+    "outing_figure_average": "Moy.",
+    "outing_figure_climb": "Dénivelé",
+    "outing_speed_title": "Vitesse",
+    "outing_speed_top": "max %1$d %2$s",
+    "outing_speed_description": "Vitesse pendant la sortie",
+    "outing_speed_description_top": "Vitesse pendant la sortie. Vitesse maximale %1$d %2$s",
+    "outing_moving_hours_minutes": "%1$d h %2$d min",
+    "outing_moving_hours": "%1$d h",
+    "outing_moving_minutes": "%1$d min",
+    "outing_moving_seconds": "%1$d s",
+    "outing_figure_unavailable": "—"
   }
 }

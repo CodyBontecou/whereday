@@ -621,6 +621,8 @@
     <string name="listening_place_names">Nazwy miejsc</string>
     <string name="listening_place_names_body">Geokodowanie sieciowe pyta usługę map</string>
     <string name="listening_remember">Ile ma zapamiętywać?</string>
+    <string name="listening_save_battery">Oszczędzaj baterię w bezruchu</string>
+    <string name="listening_save_battery_body">Wstrzymuje GPS po 5 min w jednym miejscu; ruch włącza go ponownie</string>
     <string name="listening_sends">Webhooki i automatyczne eksporty</string>
     <string name="listening_status_off">Rejestrowanie wyłączone</string>
     <string name="listening_status_on">Rejestrowanie miejsc i tras</string>
@@ -1122,7 +1124,11 @@
     <string name="outing_duration_summary">%1$d h %2$d min · %3$s</string>
     <string name="outing_edit">Edytuj podróż</string>
     <string name="outing_export">Eksportuj podróż</string>
+    <string name="outing_figure_average">Śr.</string>
+    <string name="outing_figure_climb">Podejście</string>
     <string name="outing_figure_duration">Czas trwania</string>
+    <string name="outing_figure_moving">W ruchu</string>
+    <string name="outing_figure_unavailable">—</string>
     <string name="outing_format">Format pliku podróży</string>
     <string name="outing_format_explanation">JSON i CSV zawierają podsumowanie podróży. Markdown zawiera też wizyty i każdy punkt trasy. Formaty tras zawierają tylko punkty.</string>
     <plurals name="outing_glitch_count">
@@ -1134,6 +1140,10 @@
     <string name="outing_inferred_explanation">Ta podróż została wywnioskowana z luk w zaimportowanych lub starszych punktach trasy. Jej granice są zgodne z ustawieniami wywnioskowanych podróży.</string>
     <string name="outing_linked_visits">Powiązane wizyty</string>
     <string name="outing_load_error">Nie udało się wczytać tej podróży. Mogła zostać usunięta.</string>
+    <string name="outing_moving_hours">%1$d godz.</string>
+    <string name="outing_moving_hours_minutes">%1$d godz. %2$d min</string>
+    <string name="outing_moving_minutes">%1$d min</string>
+    <string name="outing_moving_seconds">%1$d s</string>
     <string name="outing_point_summary">%1$s · %2$s</string>
     <plurals name="outing_sampled">
         <item quantity="one">Mapa pokazuje próbkę; statystyki obejmują pełny %d punkt.</item>
@@ -1144,6 +1154,10 @@
     <string name="outing_save">Zapisz podróż</string>
     <string name="outing_save_error">Nie udało się zapisać zmian podróży.</string>
     <string name="outing_show_map">Pokaż na mapie</string>
+    <string name="outing_speed_description">Prędkość podczas wyjścia</string>
+    <string name="outing_speed_description_top">Prędkość podczas wyjścia. Prędkość maksymalna %1$d %2$s</string>
+    <string name="outing_speed_title">Prędkość</string>
+    <string name="outing_speed_top">maks. %1$d %2$s</string>
     <string name="outing_view_complete">Zobacz całą wycieczkę</string>
     <string name="paywall_badge_once">Jednorazowo</string>
     <string name="paywall_badge_trial">%1$d dni za darmo</string>

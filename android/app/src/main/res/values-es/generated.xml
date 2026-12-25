@@ -589,6 +589,8 @@
     <string name="listening_place_names">Nombres de lugares</string>
     <string name="listening_place_names_body">La geocodificación en red consulta un servicio de mapas</string>
     <string name="listening_remember">¿Cuánto debe recordar?</string>
+    <string name="listening_save_battery">Ahorrar batería al estar quieto</string>
+    <string name="listening_save_battery_body">Pausa el GPS tras 5 min en un mismo lugar; al moverte se reactiva</string>
     <string name="listening_sends">Webhooks y exportaciones automáticas</string>
     <string name="listening_status_off">Sin grabar ahora mismo</string>
     <string name="listening_status_on">Grabando lugares y rutas</string>
@@ -1066,7 +1068,11 @@
     <string name="outing_duration_summary">%1$d h %2$d min · %3$s</string>
     <string name="outing_edit">Editar salida</string>
     <string name="outing_export">Exportar salida</string>
+    <string name="outing_figure_average">Media</string>
+    <string name="outing_figure_climb">Desnivel</string>
     <string name="outing_figure_duration">Duración</string>
+    <string name="outing_figure_moving">Movimiento</string>
+    <string name="outing_figure_unavailable">—</string>
     <string name="outing_format">Formato del archivo de la salida</string>
     <string name="outing_format_explanation">JSON y CSV contienen el resumen de la salida. Markdown también incluye las visitas y todos los puntos de la ruta. Los formatos de ruta solo contienen puntos.</string>
     <plurals name="outing_glitch_count">
@@ -1076,6 +1082,10 @@
     <string name="outing_inferred_explanation">Esta salida se infiere a partir de intervalos entre puntos de rutas importadas o antiguas. Sus límites siguen tu configuración de salidas inferidas.</string>
     <string name="outing_linked_visits">Visitas vinculadas</string>
     <string name="outing_load_error">No se pudo cargar esta salida. Es posible que se haya eliminado.</string>
+    <string name="outing_moving_hours">%1$d h</string>
+    <string name="outing_moving_hours_minutes">%1$d h %2$d min</string>
+    <string name="outing_moving_minutes">%1$d min</string>
+    <string name="outing_moving_seconds">%1$d s</string>
     <string name="outing_point_summary">%1$s · %2$s</string>
     <plurals name="outing_sampled">
         <item quantity="one">El mapa está muestreado; las estadísticas incluyen el total de %d punto.</item>
@@ -1084,6 +1094,10 @@
     <string name="outing_save">Guardar salida</string>
     <string name="outing_save_error">No se pudieron guardar los cambios de la salida.</string>
     <string name="outing_show_map">Mostrar en el mapa</string>
+    <string name="outing_speed_description">Velocidad durante la salida</string>
+    <string name="outing_speed_description_top">Velocidad durante la salida. Velocidad máxima %1$d %2$s</string>
+    <string name="outing_speed_title">Velocidad</string>
+    <string name="outing_speed_top">máx. %1$d %2$s</string>
     <string name="outing_view_complete">Ver salida completa</string>
     <string name="paywall_badge_once">Pago único</string>
     <string name="paywall_badge_trial">%1$d días gratis</string>

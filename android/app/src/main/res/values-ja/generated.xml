@@ -573,6 +573,8 @@
     <string name="listening_place_names">場所の名前</string>
     <string name="listening_place_names_body">ネットワークジオコーディングで地図サービスに問い合わせます</string>
     <string name="listening_remember">どのくらい記録しますか？</string>
+    <string name="listening_save_battery">静止中はバッテリーを節約</string>
+    <string name="listening_save_battery_body">同じ場所に 5 分とどまると GPS を休止し、移動すると再開します</string>
     <string name="listening_sends">Webhook と自動エクスポート</string>
     <string name="listening_status_off">現在は記録していません</string>
     <string name="listening_status_on">場所とルートを記録中</string>
@@ -1038,7 +1040,11 @@
     <string name="outing_duration_summary">%1$d時間 %2$d分 · %3$s</string>
     <string name="outing_edit">外出を編集</string>
     <string name="outing_export">外出をエクスポート</string>
+    <string name="outing_figure_average">平均</string>
+    <string name="outing_figure_climb">上り</string>
     <string name="outing_figure_duration">継続時間</string>
+    <string name="outing_figure_moving">移動時間</string>
+    <string name="outing_figure_unavailable">—</string>
     <string name="outing_format">外出のファイル形式</string>
     <string name="outing_format_explanation">JSON と CSV には外出の概要が含まれます。Markdown には訪問とすべてのルートポイントも含まれます。ルート形式にはポイントのみが含まれます。</string>
     <plurals name="outing_glitch_count">
@@ -1047,6 +1053,10 @@
     <string name="outing_inferred_explanation">この外出は、インポートしたルートポイントや古いルートポイントの空白から推定されたものです。範囲は推定外出の設定に従います。</string>
     <string name="outing_linked_visits">関連する訪問</string>
     <string name="outing_load_error">この外出を読み込めませんでした。削除された可能性があります。</string>
+    <string name="outing_moving_hours">%1$d時間</string>
+    <string name="outing_moving_hours_minutes">%1$d時間%2$d分</string>
+    <string name="outing_moving_minutes">%1$d分</string>
+    <string name="outing_moving_seconds">%1$d秒</string>
     <string name="outing_point_summary">%1$s · %2$s</string>
     <plurals name="outing_sampled">
         <item quantity="other">地図は間引いて表示されています。統計には全 %d ポイントが含まれます。</item>
@@ -1054,6 +1064,10 @@
     <string name="outing_save">外出を保存</string>
     <string name="outing_save_error">外出の変更を保存できませんでした。</string>
     <string name="outing_show_map">地図に表示</string>
+    <string name="outing_speed_description">外出中の速度</string>
+    <string name="outing_speed_description_top">外出中の速度。最高速度 %1$d %2$s</string>
+    <string name="outing_speed_title">速度</string>
+    <string name="outing_speed_top">最高 %1$d %2$s</string>
     <string name="outing_view_complete">完全な外出を表示</string>
     <string name="paywall_badge_once">1回限り</string>
     <string name="paywall_badge_trial">%1$d日間無料</string>

@@ -605,6 +605,8 @@
     <string name="listening_place_names">Noms de lieux</string>
     <string name="listening_place_names_body">Le géocodage réseau interroge un service de cartographie</string>
     <string name="listening_remember">Que doit-il retenir ?</string>
+    <string name="listening_save_battery">Économiser la batterie à l’arrêt</string>
+    <string name="listening_save_battery_body">Met le GPS en pause après 5 min au même endroit ; il reprend dès que vous bougez</string>
     <string name="listening_sends">Webhooks et exports automatiques</string>
     <string name="listening_status_off">Aucun enregistrement en ce moment</string>
     <string name="listening_status_on">Enregistrement des lieux et trajets</string>
@@ -1094,7 +1096,11 @@
     <string name="outing_duration_summary">%1$d h %2$d min · %3$s</string>
     <string name="outing_edit">Modifier la sortie</string>
     <string name="outing_export">Exporter la sortie</string>
+    <string name="outing_figure_average">Moy.</string>
+    <string name="outing_figure_climb">Dénivelé</string>
     <string name="outing_figure_duration">Durée</string>
+    <string name="outing_figure_moving">En mouvement</string>
+    <string name="outing_figure_unavailable">—</string>
     <string name="outing_format">Format du fichier de sortie</string>
     <string name="outing_format_explanation">JSON et CSV contiennent le résumé de la sortie. Markdown inclut aussi les visites et chaque point du trajet. Les formats de trajet ne contiennent que des points.</string>
     <plurals name="outing_glitch_count">
@@ -1105,6 +1111,10 @@
     <string name="outing_inferred_explanation">Cette sortie est déduite des écarts entre des points de trajet importés ou anciens. Ses limites suivent vos réglages de sorties déduites.</string>
     <string name="outing_linked_visits">Visites liées</string>
     <string name="outing_load_error">Impossible de charger cette sortie. Elle a peut-être été supprimée.</string>
+    <string name="outing_moving_hours">%1$d h</string>
+    <string name="outing_moving_hours_minutes">%1$d h %2$d min</string>
+    <string name="outing_moving_minutes">%1$d min</string>
+    <string name="outing_moving_seconds">%1$d s</string>
     <string name="outing_point_summary">%1$s · %2$s</string>
     <plurals name="outing_sampled">
         <item quantity="one">La carte est échantillonnée ; les statistiques incluent la totalité, soit %d point.</item>
@@ -1114,6 +1124,10 @@
     <string name="outing_save">Enregistrer la sortie</string>
     <string name="outing_save_error">Impossible d’enregistrer les modifications de la sortie.</string>
     <string name="outing_show_map">Afficher sur la carte</string>
+    <string name="outing_speed_description">Vitesse pendant la sortie</string>
+    <string name="outing_speed_description_top">Vitesse pendant la sortie. Vitesse maximale %1$d %2$s</string>
+    <string name="outing_speed_title">Vitesse</string>
+    <string name="outing_speed_top">max %1$d %2$s</string>
     <string name="outing_view_complete">Voir la sortie complète</string>
     <string name="paywall_badge_once">Paiement unique</string>
     <string name="paywall_badge_trial">%1$d jours gratuits</string>

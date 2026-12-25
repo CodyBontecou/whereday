@@ -25,6 +25,12 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.Lifecycle
 
 class MainActivity : ComponentActivity() {
+    /** QA package only: a demo activity can store a font scale so large-text layouts are testable without system settings. */
+    override fun attachBaseContext(base:android.content.Context) {
+        val scale=if(base.packageName.endsWith(".mapqa")) base.getSharedPreferences("qa-display",android.content.Context.MODE_PRIVATE).getFloat("font_scale",0f) else 0f
+        if(scale<=0f) return super.attachBaseContext(base)
+        super.attachBaseContext(base.createConfigurationContext(android.content.res.Configuration(base.resources.configuration).apply {fontScale=scale}))
+    }
     private val graph by lazy { AppGraph.from(this) }
     private var roadSession:RoadDisplayController.Session?=null
     private val journal by lazy { ViewModelProvider(this,object: ViewModelProvider.Factory {

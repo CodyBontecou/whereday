@@ -1,7 +1,7 @@
 {
   "locale": "pt-rBR",
   "catalogLocale": "pt-BR",
-  "defaultSourceSha256": "9fb75191b484fcb5508bd660df264d4711695f88988ad2171f49ef85a7072585",
+  "defaultSourceSha256": "b5fc8f927439515f2f04a1f0bc8efdfcff8472b1f0acb14deb42be0394d099f4",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -610,6 +610,8 @@
     "listening_footer": "Sem conta. Nenhuma cópia em servidor de onde você esteve. A gravação mostra uma notificação contínua enquanto está ativa.",
     "listening_journal": "Seu diário",
     "listening_journal_where": "Somente neste telefone",
+    "listening_save_battery": "Economizar bateria quando parado",
+    "listening_save_battery_body": "Pausa o GPS após 5 min no mesmo lugar; ao se mover, ele volta a funcionar",
     "listening_mode_visits_body": "Somente onde você fica, com localização de consumo equilibrado e sem trajeto entre paradas.",
     "listening_place_names": "Nomes de lugares",
     "listening_place_names_body": "A geocodificação pela rede consulta um serviço de mapas",
@@ -2334,6 +2336,18 @@
       "many": "%d de fotos",
       "other": "%d fotos"
     },
-    "visit_open_in_maps_failed": "Nenhum app de mapas encontrado para abrir esta visita."
+    "visit_open_in_maps_failed": "Nenhum app de mapas encontrado para abrir esta visita.",
+    "outing_figure_moving": "Em movimento",
+    "outing_figure_average": "Méd.",
+    "outing_figure_climb": "Subida",
+    "outing_speed_title": "Velocidade",
+    "outing_speed_top": "máx. %1$d %2$s",
+    "outing_speed_description": "Velocidade durante a saída",
+    "outing_speed_description_top": "Velocidade durante a saída. Velocidade máxima %1$d %2$s",
+    "outing_moving_hours_minutes": "%1$d h %2$d min",
+    "outing_moving_hours": "%1$d h",
+    "outing_moving_minutes": "%1$d min",
+    "outing_moving_seconds": "%1$d s",
+    "outing_figure_unavailable": "—"
   }
 }

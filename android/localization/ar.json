@@ -1,6 +1,6 @@
 {
   "locale": "ar",
-  "defaultSourceSha256": "9fb75191b484fcb5508bd660df264d4711695f88988ad2171f49ef85a7072585",
+  "defaultSourceSha256": "b5fc8f927439515f2f04a1f0bc8efdfcff8472b1f0acb14deb42be0394d099f4",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -654,6 +654,8 @@
     "listening_footer": "دون حساب. ولا نسخة على أي خادم من الأماكن التي زرتها. يعرض التسجيل إشعارًا مستمرًا أثناء عمله.",
     "listening_journal": "يومياتك",
     "listening_journal_where": "هذا الهاتف فقط",
+    "listening_save_battery": "توفير البطارية عند التوقف",
+    "listening_save_battery_body": "يوقف GPS مؤقتًا بعد 5 دقائق في المكان نفسه، ويعيده التحرك إلى العمل",
     "listening_mode_visits_body": "الأماكن التي تمكث فيها فقط، بموقع متوازن الطاقة ودون مسار بين التوقفات.",
     "listening_place_names": "أسماء الأماكن",
     "listening_place_names_body": "يستعلم الترميز الجغرافي عبر الشبكة من خدمة خرائط",
@@ -2519,6 +2521,18 @@
       "many": "%d صورة",
       "other": "%d صورة"
     },
-    "visit_open_in_maps_failed": "لم يتم العثور على تطبيق خرائط لفتح هذه الزيارة."
+    "visit_open_in_maps_failed": "لم يتم العثور على تطبيق خرائط لفتح هذه الزيارة.",
+    "outing_figure_moving": "وقت الحركة",
+    "outing_figure_average": "المتوسط",
+    "outing_figure_climb": "الصعود",
+    "outing_speed_title": "السرعة",
+    "outing_speed_top": "الأعلى %1$d %2$s",
+    "outing_speed_description": "السرعة خلال الخروج",
+    "outing_speed_description_top": "السرعة خلال الخروج. أعلى سرعة %1$d %2$s",
+    "outing_moving_hours_minutes": "%1$d س %2$d د",
+    "outing_moving_hours": "%1$d س",
+    "outing_moving_minutes": "%1$d د",
+    "outing_moving_seconds": "%1$d ث",
+    "outing_figure_unavailable": "—"
   }
 }

@@ -222,6 +222,65 @@ final class AppReviewPromptCoordinatorTests: XCTestCase {
         XCTAssertEqual(requestCount, 1)
     }
 
+    func testConfirmedVisitWaitsForItsSheetToClose() {
+        for source in [AppReviewPromptSuccess.visitConfirmed, .outingExport] {
+            defaults.removePersistentDomain(forName: suiteName)
+            requestCount = 0
+            let coordinator = makeCoordinator()
+            use(coordinator, day: 1)
+
+            screenIsClear = false
+            succeed(coordinator, source, day: 2)
+            XCTAssertEqual(requestCount, 0, "\(source): nothing over an open sheet")
+            XCTAssertTrue(coordinator.isWaitingForSheetToClose)
+
+            coordinator.sheetDidClose()
+            XCTAssertEqual(requestCount, 0, "\(source): another sheet is still underneath")
+
+            screenIsClear = true
+            coordinator.sheetDidClose()
+            XCTAssertEqual(requestCount, 1, "\(source) should request once its sheet closed")
+
+            coordinator.sheetDidClose()
+            XCTAssertEqual(requestCount, 1)
+        }
+    }
+
+    func testClosingASheetWithoutASuccessNeverRequests() {
+        let coordinator = makeCoordinator()
+        use(coordinator, day: 1)
+        use(coordinator, day: 2)
+        coordinator.sheetDidClose()
+        XCTAssertEqual(requestCount, 0)
+    }
+
+    func testHeldSuccessIsForgottenInTheBackground() {
+        let coordinator = makeCoordinator()
+        use(coordinator, day: 1)
+        screenIsClear = false
+        succeed(coordinator, .visitConfirmed, day: 2)
+
+        coordinator.appDidEnterBackground()
+        screenIsClear = true
+        use(coordinator, day: 3)
+        coordinator.sheetDidClose()
+        XCTAssertEqual(requestCount, 0, "coming back must not prompt")
+
+        succeed(coordinator, .visitConfirmed, day: 3)
+        XCTAssertEqual(requestCount, 1)
+    }
+
+    func testConfirmingOnTheFirstDayIsTooEarly() {
+        let coordinator = makeCoordinator()
+        use(coordinator, day: 1)
+        screenIsClear = false
+        succeed(coordinator, .visitConfirmed, day: 1)
+        XCTAssertFalse(coordinator.isWaitingForSheetToClose)
+        screenIsClear = true
+        coordinator.sheetDidClose()
+        XCTAssertEqual(requestCount, 0)
+    }
+
     func testUnavailableSceneDoesNotRecordAnAttempt() {
         let coordinator = makeCoordinator(requestReview: { false })
         use(coordinator, day: 1)

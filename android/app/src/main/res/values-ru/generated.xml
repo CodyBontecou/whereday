@@ -621,6 +621,8 @@
     <string name="listening_place_names">Названия мест</string>
     <string name="listening_place_names_body">Сетевое геокодирование обращается к картографической службе</string>
     <string name="listening_remember">Сколько запоминать?</string>
+    <string name="listening_save_battery">Экономить заряд без движения</string>
+    <string name="listening_save_battery_body">Приостанавливает GPS после 5 мин на одном месте; при движении он снова включается</string>
     <string name="listening_sends">Вебхуки и автоэкспорт</string>
     <string name="listening_status_off">Сейчас запись не идёт</string>
     <string name="listening_status_on">Запись мест и маршрутов</string>
@@ -1122,7 +1124,11 @@
     <string name="outing_duration_summary">%1$d ч %2$d мин · %3$s</string>
     <string name="outing_edit">Изменить прогулку</string>
     <string name="outing_export">Экспорт прогулки</string>
+    <string name="outing_figure_average">Средн.</string>
+    <string name="outing_figure_climb">Подъём</string>
     <string name="outing_figure_duration">Продолжительность</string>
+    <string name="outing_figure_moving">В движении</string>
+    <string name="outing_figure_unavailable">—</string>
     <string name="outing_format">Формат файла прогулки</string>
     <string name="outing_format_explanation">JSON и CSV содержат сводку прогулки. Markdown также включает посещения и все точки маршрута. Форматы маршрутов содержат только точки.</string>
     <plurals name="outing_glitch_count">
@@ -1134,6 +1140,10 @@
     <string name="outing_inferred_explanation">Эта прогулка определена по разрывам в импортированных или старых точках маршрута. Её границы следуют вашим настройкам предполагаемых прогулок.</string>
     <string name="outing_linked_visits">Связанные посещения</string>
     <string name="outing_load_error">Не удалось загрузить эту прогулку. Возможно, она удалена.</string>
+    <string name="outing_moving_hours">%1$d ч</string>
+    <string name="outing_moving_hours_minutes">%1$d ч %2$d мин</string>
+    <string name="outing_moving_minutes">%1$d мин</string>
+    <string name="outing_moving_seconds">%1$d с</string>
     <string name="outing_point_summary">%1$s · %2$s</string>
     <plurals name="outing_sampled">
         <item quantity="one">На карте показана выборка; статистика включает %d точку.</item>
@@ -1144,6 +1154,10 @@
     <string name="outing_save">Сохранить прогулку</string>
     <string name="outing_save_error">Не удалось сохранить изменения прогулки.</string>
     <string name="outing_show_map">Показать на карте</string>
+    <string name="outing_speed_description">Скорость на маршруте</string>
+    <string name="outing_speed_description_top">Скорость на маршруте. Максимальная скорость %1$d %2$s</string>
+    <string name="outing_speed_title">Скорость</string>
+    <string name="outing_speed_top">макс. %1$d %2$s</string>
     <string name="outing_view_complete">Посмотреть полную экскурсию</string>
     <string name="paywall_badge_once">Разово</string>
     <string name="paywall_badge_trial">%1$d дн. бесплатно</string>

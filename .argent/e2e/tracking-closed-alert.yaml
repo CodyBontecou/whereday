@@ -1,0 +1,112 @@
+# Swiping Whereday away in the App Switcher while it's recording sends "Whereday stopped recording".
+# Opening it reopens the app, still recording, and removes the alert. With Settings › Reminders ›
+# When Whereday is closed off, the same swipe sends nothing.
+#
+# Prerequisites: an iOS pool simulator (iPhone 18 Pro, portrait, English) with a Debug install, location
+# "Always" granted (`xcrun simctl privacy <udid> grant location-always com.bontecou.isome`) and a FIXED
+# simulated location (`xcrun simctl location <udid> set 37.7749,-122.4194`): on a moving route iOS relaunches
+# the app for a significant location change, recording resumes and the alert is withdrawn, as intended.
+# Install after the simulator has finished booting; otherwise SpringBoard can reject every notification from
+# the app ("Source is not authorized"). Notifications may be allowed already or not asked yet, not denied.
+# Side effects (synthetic data only): --seed-screenshot-data replaces all data; notifications are allowed;
+# recording is left on. The switch is turned off by launch argument only, so its saved value doesn't change.
+#
+# Fixed waits: `idle` reads only the app's own tree, so system screens get a short wait instead.
+#
+# Coordinate exceptions: the App Switcher card and Notification Center are system gestures without a
+# selector. The Whereday card is frontmost, so x 0.7 is on it with or without other cards behind it.
+version: 3
+requires:
+  platform: ios
+steps:
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args: ["--seed-screenshot-data", "-isTrackingEnabled", "YES", "-Notelet.LatestSeenAppVersion", "2.0", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+  - await: { visible: { id: main-tab-archive } }
+  - echo: Open Settings › Reminders and allow notifications if iOS hasn't asked yet.
+  - tap: { id: main-tab-archive }
+  - await: { visible: { id: archive-listening-link } }
+  - await: { idle: true }
+  # The Settings gear has no id.
+  - tool: gesture-tap
+    args: { x: 0.885, y: 0.117 }
+  - await: { visible: { id: settings-reminders } }
+  - await: { idle: true }
+  - tap: { id: settings-reminders }
+  - await: { visible: { id: reminders-preview } }
+  - scroll-to: { target: { id: reminders-closed-alert } }
+  - await: { idle: true }
+  - when: { visible: { id: reminders-closed-alert-allow } }
+    steps:
+      - tap: { id: reminders-closed-alert-allow }
+      - tool: await-ui-element
+        args: { condition: visible, selector: { text: Would Like to Send You Notifications } }
+      - await: { idle: true }
+      # Allow, on the SpringBoard alert.
+      - tool: gesture-tap
+        args: { x: 0.684, y: 0.592 }
+      - await: { hidden: { id: reminders-closed-alert-allow } }
+  - echo: Swipe the app away; expect the alert in Notification Center.
+  - tool: button
+    args: { button: appSwitch }
+  - wait: 1500
+  - tool: gesture-swipe
+    args: { fromX: 0.7, fromY: 0.55, toX: 0.7, toY: 0.05, durationMs: 200 }
+  # The alert reaches Notification Center only after its banner has gone.
+  - wait: 9000
+  - tool: button
+    args: { button: home }
+  - wait: 1500
+  - tool: gesture-swipe
+    args: { fromX: 0.2, fromY: 0, toX: 0.2, toY: 0.7, durationMs: 400 }
+  - tool: await-ui-element
+    args: { condition: visible, selector: { text: Whereday stopped recording } }
+  - wait: 3000
+  - echo: Open the alert; expect the app open and recording, and the alert gone.
+  # Swiping right is Open. A tap in the simulator's Notification Center only nudges the card.
+  - tool: gesture-swipe
+    args: { fromX: 0.15, fromY: 0.798, toX: 0.95, toY: 0.798, durationMs: 700 }
+  - wait: 5000
+  # This launch has no -Notelet argument, so What's new can cover the map on a fresh install.
+  - when: { visible: { id: whats-new-continue } }
+    steps:
+      - tap: { id: whats-new-continue }
+      - await: { hidden: { id: whats-new-continue } }
+  - await: { visible: { id: main-tab-archive } }
+  - tool: await-ui-element
+    args: { condition: visible, selector: { text: Stop tracking } }
+  - tool: button
+    args: { button: home }
+  - wait: 1500
+  - tool: gesture-swipe
+    args: { fromX: 0.2, fromY: 0, toX: 0.2, toY: 0.7, durationMs: 400 }
+  - wait: 1500
+  - tool: await-ui-element
+    args: { condition: hidden, selector: { text: Whereday stopped recording } }
+  - echo: With the switch off, the same swipe sends nothing.
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args: ["--seed-screenshot-data", "-isTrackingEnabled", "YES", "-trackingClosedAlert.enabled", "NO", "-Notelet.LatestSeenAppVersion", "2.0", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+  - await: { visible: { id: main-tab-archive } }
+  - tool: button
+    args: { button: appSwitch }
+  - wait: 1500
+  - tool: gesture-swipe
+    args: { fromX: 0.7, fromY: 0.55, toX: 0.7, toY: 0.05, durationMs: 200 }
+  # The alert reaches Notification Center only after its banner has gone.
+  - wait: 9000
+  - tool: button
+    args: { button: home }
+  - wait: 1500
+  - tool: gesture-swipe
+    args: { fromX: 0.2, fromY: 0, toX: 0.2, toY: 0.7, durationMs: 400 }
+  - wait: 1500
+  - tool: await-ui-element
+    args: { condition: hidden, selector: { text: Whereday stopped recording } }
+shutdown:
+  - tool: button
+    args: { button: home }
