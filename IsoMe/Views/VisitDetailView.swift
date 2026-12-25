@@ -755,6 +755,7 @@ struct VisitDetailView: View {
         saveName()
         saveNotes()
         viewModel.confirmVisit(visit)
+        AppReviewPromptCoordinator.shared.recordSuccess(.visitConfirmed)
     }
 
     private func undoCorrection() {

@@ -189,7 +189,7 @@ nonisolated enum AppMilestoneLabels {
         switch source {
         case .countryDaysExport, .folderExport, .obsidianExport, .shareExport, .outingExport: .firstExport
         case .historyImport: .firstImport
-        case .purchase, .backupBeforeClear, .scheduledExport: nil
+        case .purchase, .visitConfirmed, .monthRecap, .backupBeforeClear, .scheduledExport: nil
         }
     }
 
