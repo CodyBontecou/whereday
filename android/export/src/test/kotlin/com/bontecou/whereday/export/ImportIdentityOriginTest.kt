@@ -28,7 +28,7 @@ class ImportIdentityOriginTest {
         HistoryImporter.scanSource({text.reader()},ExportFormat.json,onPoint={ids+=it.id},onIdentity={origins+=it})
         assertEquals(listOf(true,false),origins);assertEquals(supplied,ids.first());assertNotEquals(ids.first(),ids.last())
         origins.clear();ids.clear()
-        val google="""{"locations":[{"id":"$supplied","timestampMs":0,"latLng":"geo:18,-66"}]}"""
+        val google="""{"locations":[{"id":"$supplied","timestampMs":1577836800000,"latLng":"geo:18,-66"}]}"""
         HistoryImporter.scanSource({google.reader()},ExportFormat.json,onPoint={ids+=it.id},onIdentity={origins+=it})
         assertEquals(listOf(false),origins);assertNotEquals(supplied,ids.single())
     }

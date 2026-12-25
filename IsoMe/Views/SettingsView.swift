@@ -93,6 +93,9 @@ struct SettingsView: View {
             // QA only: opens the import review on a synthetic raw Google file, bypassing the system picker.
             if ProcessInfo.processInfo.arguments.contains("--debug-import-google-raw"), importFileSelection == nil {
                 importFileSelection = Self.debugGoogleRawImport()
+            } else if let kind = ProcessInfo.processInfo.arguments.first(where: { $0.hasPrefix("--debug-import-file=") })?
+                .dropFirst("--debug-import-file=".count), importFileSelection == nil {
+                importFileSelection = Self.debugImportFile(kind: String(kind))
             }
         }
         #endif
@@ -1630,6 +1633,39 @@ struct FolderPicker: UIViewControllerRepresentable {
 
 #if DEBUG
 extension SettingsView {
+    /// QA only (`--debug-import-file=device-sentinel|takeout-sentinel|malformed|unrelated`): a synthetic
+    /// file under the app's temp directory. The sentinel files hold one valid 2020 visit plus an
+    /// epoch-zero and a year-9999 segment; the others must be rejected with an error.
+    static func debugImportFile(kind: String) -> ImportFileSelection? {
+        func device(_ start: String, _ end: String) -> [String: Any] {
+            ["startTime": start, "endTime": end,
+             "visit": ["topCandidate": ["placeLocation": "geo:37.7,-122.4", "placeName": "Sample cafe"]]]
+        }
+        func takeout(_ start: String, _ end: String) -> [String: Any] {
+            ["placeVisit": ["location": ["latitudeE7": 377_000_000, "longitudeE7": -1_224_000_000, "name": "Sample cafe"],
+                            "duration": ["startTimestamp": start, "endTimestamp": end]]]
+        }
+        let data: Data?
+        switch kind {
+        case "device-sentinel":
+            data = try? JSONSerialization.data(withJSONObject: ["semanticSegments": [
+                device("2020-01-01T10:00:00Z", "2020-01-01T11:00:00Z"),
+                device("1970-01-01T00:00:00Z", "2020-01-01T11:00:00Z"),
+                device("2020-01-01T10:00:00Z", "9999-12-31T23:59:59Z")]])
+        case "takeout-sentinel":
+            data = try? JSONSerialization.data(withJSONObject: ["timelineObjects": [
+                takeout("2020-01-01T10:00:00Z", "2020-01-01T11:00:00Z"),
+                takeout("1970-01-01T00:00:00Z", "2020-01-01T11:00:00Z"),
+                takeout("2020-01-01T10:00:00Z", "9999-12-31T23:59:59Z")]])
+        case "malformed": data = Data("{\"locations\": [".utf8)
+        case "unrelated": data = try? JSONSerialization.data(withJSONObject: ["unrelated": [1, 2, 3]])
+        default: data = nil
+        }
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("debug-import-\(kind).json")
+        guard let data, (try? data.write(to: url)) != nil else { return nil }
+        return ImportFileSelection(urls: [url])
+    }
+
     /// 12 stationary points over an hour (one inferable visit), written under the app's temp directory.
     static func debugGoogleRawImport() -> ImportFileSelection? {
         let base = 1_577_836_800_000

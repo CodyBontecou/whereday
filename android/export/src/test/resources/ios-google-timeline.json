@@ -1,12 +1,12 @@
 {
   "scope": "Verbatim Swift Google parser and timeline parse validation; legacy Whereday parser stubbed and unused; no storage/UI/network acceptance",
   "provenance": {
-    "IsoMe/Utilities/GoogleTimelineImportService.swift": "ef40fbd7724a839f62327c1afe11d094fb3a6604778705c651f923dae8576406",
+    "IsoMe/Utilities/GoogleTimelineImportService.swift": "07776ca5e08de0d9a85ba3a1456897497397417bc7615c31b436392b4784139a",
     "IsoMe/Utilities/TimelineImportService.swift": "93f1d415575b0ddc83218e6b560ba6da34956278e6f9fe1b717d8a8b5832d846",
     "IsoMe/Utilities/ImportService.swift": "ff38005ce763d12e0788b03df41e682c2e4ea323ee7fa89f5efae2f25bc3fcf8",
     "IsoMe/Utilities/VisitInferenceService.swift": "288caeee87c46a395f511cc152f00046cf765af81e490943037dbc5ca8e9db20",
-    "extractedSha256": "99c20aed1c3a17999ba9f92b8e510e9334cb11b8995b8a2d75ac246af12abe1d",
-    "generatorSha256": "044dad8a1be32a53b1c694ca17c03d5aecfca877ed355d1ce739bf603024fbec"
+    "extractedSha256": "bc85ddf3929afd10add4ae6788513760ea1174ed6939707e064aa830262c8a56",
+    "generatorSha256": "f1938f86955440267efc7d1a714485891265a0e0176f35664f33c76f710e9037"
   },
   "cases": [
     {
@@ -1057,16 +1057,8 @@
       },
       "expected": {
         "inferred": 0,
-        "invalid": 0,
+        "invalid": 1,
         "points": [
-          {
-            "accuracy": -1,
-            "altitude": null,
-            "latitude": 18,
-            "longitude": -66,
-            "speed": null,
-            "time": 0
-          },
           {
             "accuracy": -1,
             "altitude": null,
@@ -1474,6 +1466,151 @@
             "latitude": 37.7,
             "longitude": -122.4,
             "name": "Lunch",
+            "placeSource": "import",
+            "source": "imported"
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "id": "device-window-boundaries",
+        "json": "[{\"startTime\":\"1990-01-01T00:00:00Z\",\"endTime\":\"1990-01-01T01:00:00Z\",\"visit\":{\"topCandidate\":{\"placeLocation\":\"geo:37.7,-122.4\"}},\"activity\":{\"start\":{\"latLng\":\"geo:37.7,-122.4\"},\"end\":{\"latLng\":\"geo:37.701,-122.401\"}}},{\"startTime\":\"1989-12-31T22:00:00Z\",\"endTime\":\"1989-12-31T23:00:00Z\",\"visit\":{\"topCandidate\":{\"placeLocation\":\"geo:37.7,-122.4\"}},\"activity\":{\"start\":{\"latLng\":\"geo:37.7,-122.4\"},\"end\":{\"latLng\":\"geo:37.701,-122.401\"}}},{\"startTime\":\"2025-12-31T22:00:00Z\",\"endTime\":\"2025-12-31T23:00:00Z\",\"visit\":{\"topCandidate\":{\"placeLocation\":\"geo:37.7,-122.4\"}},\"activity\":{\"start\":{\"latLng\":\"geo:37.7,-122.4\"},\"end\":{\"latLng\":\"geo:37.701,-122.401\"}}}]"
+      },
+      "expected": {
+        "inferred": 0,
+        "invalid": 1,
+        "points": [
+          {
+            "accuracy": -1,
+            "altitude": null,
+            "latitude": 37.7,
+            "longitude": -122.4,
+            "speed": null,
+            "time": 631152000000
+          },
+          {
+            "accuracy": -1,
+            "altitude": null,
+            "latitude": 37.701,
+            "longitude": -122.401,
+            "speed": null,
+            "time": 631155600000
+          },
+          {
+            "accuracy": -1,
+            "altitude": null,
+            "latitude": 37.7,
+            "longitude": -122.4,
+            "speed": null,
+            "time": 1767218400000
+          },
+          {
+            "accuracy": -1,
+            "altitude": null,
+            "latitude": 37.701,
+            "longitude": -122.401,
+            "speed": null,
+            "time": 1767222000000
+          }
+        ],
+        "source": "googleDevice",
+        "unsupported": 0,
+        "visits": [
+          {
+            "address": null,
+            "arrival": 631152000000,
+            "departure": 631155600000,
+            "latitude": 37.7,
+            "longitude": -122.4,
+            "name": null,
+            "placeSource": "import",
+            "source": "imported"
+          },
+          {
+            "address": null,
+            "arrival": 1767218400000,
+            "departure": 1767222000000,
+            "latitude": 37.7,
+            "longitude": -122.4,
+            "name": null,
+            "placeSource": "import",
+            "source": "imported"
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "id": "device-sentinel-segments",
+        "json": "[{\"startTime\":\"2020-01-01T00:00:00Z\",\"endTime\":\"2020-01-01T01:00:00Z\",\"visit\":{\"topCandidate\":{\"placeLocation\":\"geo:37.7,-122.4\"}},\"activity\":{\"start\":{\"latLng\":\"geo:37.7,-122.4\"},\"end\":{\"latLng\":\"geo:37.701,-122.401\"}}},{\"startTime\":\"1970-01-01T00:00:00Z\",\"endTime\":\"2020-01-01T01:00:00Z\",\"visit\":{\"topCandidate\":{\"placeLocation\":\"geo:37.7,-122.4\"}},\"activity\":{\"start\":{\"latLng\":\"geo:37.7,-122.4\"},\"end\":{\"latLng\":\"geo:37.701,-122.401\"}}},{\"startTime\":\"2020-01-01T00:00:00Z\",\"endTime\":\"9999-12-31T23:59:59Z\",\"visit\":{\"topCandidate\":{\"placeLocation\":\"geo:37.7,-122.4\"}},\"activity\":{\"start\":{\"latLng\":\"geo:37.7,-122.4\"},\"end\":{\"latLng\":\"geo:37.701,-122.401\"}}}]"
+      },
+      "expected": {
+        "inferred": 0,
+        "invalid": 2,
+        "points": [
+          {
+            "accuracy": -1,
+            "altitude": null,
+            "latitude": 37.7,
+            "longitude": -122.4,
+            "speed": null,
+            "time": 1577836800000
+          },
+          {
+            "accuracy": -1,
+            "altitude": null,
+            "latitude": 37.701,
+            "longitude": -122.401,
+            "speed": null,
+            "time": 1577840400000
+          }
+        ],
+        "source": "googleDevice",
+        "unsupported": 0,
+        "visits": [
+          {
+            "address": null,
+            "arrival": 1577836800000,
+            "departure": 1577840400000,
+            "latitude": 37.7,
+            "longitude": -122.4,
+            "name": null,
+            "placeSource": "import",
+            "source": "imported"
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "id": "semantic-window-boundaries",
+        "json": "{\"timelineObjects\":[{\"placeVisit\":{\"location\":{\"latitudeE7\":377000000,\"longitudeE7\":-1224000000,\"name\":\"Cafe 日本語\",\"address\":\"1 Test Street\"},\"duration\":{\"startTimestamp\":\"1990-01-01T00:00:00Z\",\"endTimestamp\":\"1990-01-01T01:00:00Z\"}}},{\"placeVisit\":{\"location\":{\"latitudeE7\":377000000,\"longitudeE7\":-1224000000,\"name\":\"Cafe 日本語\",\"address\":\"1 Test Street\"},\"duration\":{\"startTimestamp\":\"1989-12-31T22:00:00Z\",\"endTimestamp\":\"1989-12-31T23:00:00Z\"}}},{\"placeVisit\":{\"location\":{\"latitudeE7\":377000000,\"longitudeE7\":-1224000000,\"name\":\"Cafe 日本語\",\"address\":\"1 Test Street\"},\"duration\":{\"startTimestamp\":\"2025-12-31T22:00:00Z\",\"endTimestamp\":\"2025-12-31T23:00:00Z\"}}}]}"
+      },
+      "expected": {
+        "inferred": 0,
+        "invalid": 1,
+        "points": [],
+        "source": "googleSemantic",
+        "unsupported": 0,
+        "visits": [
+          {
+            "address": "1 Test Street",
+            "arrival": 631152000000,
+            "departure": 631155600000,
+            "latitude": 37.7,
+            "longitude": -122.4,
+            "name": "Cafe 日本語",
+            "placeSource": "import",
+            "source": "imported"
+          },
+          {
+            "address": "1 Test Street",
+            "arrival": 1767218400000,
+            "departure": 1767222000000,
+            "latitude": 37.7,
+            "longitude": -122.4,
+            "name": "Cafe 日本語",
             "placeSource": "import",
             "source": "imported"
           }
@@ -1894,6 +2031,52 @@
       },
       "expected": {
         "inferred": 0,
+        "invalid": 1,
+        "points": [
+          {
+            "accuracy": 8,
+            "altitude": null,
+            "latitude": 37.7,
+            "longitude": -122.4,
+            "speed": null,
+            "time": 1577836800000
+          }
+        ],
+        "source": "googleRaw",
+        "unsupported": 0,
+        "visits": []
+      }
+    },
+    {
+      "input": {
+        "id": "date-1989-12-31T23:59:59Z",
+        "json": "{\"locations\":[{\"latitudeE7\":377000000,\"longitudeE7\":-1224000000,\"timestampMs\":\"1577836800000\",\"accuracy\":8},{\"latLng\":\"geo:18,-66\",\"timestamp\":\"1989-12-31T23:59:59Z\"}]}"
+      },
+      "expected": {
+        "inferred": 0,
+        "invalid": 1,
+        "points": [
+          {
+            "accuracy": 8,
+            "altitude": null,
+            "latitude": 37.7,
+            "longitude": -122.4,
+            "speed": null,
+            "time": 1577836800000
+          }
+        ],
+        "source": "googleRaw",
+        "unsupported": 0,
+        "visits": []
+      }
+    },
+    {
+      "input": {
+        "id": "date-1990-01-01T00:00:00Z",
+        "json": "{\"locations\":[{\"latitudeE7\":377000000,\"longitudeE7\":-1224000000,\"timestampMs\":\"1577836800000\",\"accuracy\":8},{\"latLng\":\"geo:18,-66\",\"timestamp\":\"1990-01-01T00:00:00Z\"}]}"
+      },
+      "expected": {
+        "inferred": 0,
         "invalid": 0,
         "points": [
           {
@@ -1902,7 +2085,7 @@
             "latitude": 18,
             "longitude": -66,
             "speed": null,
-            "time": -62135769600000
+            "time": 631152000000
           },
           {
             "accuracy": 8,
@@ -1920,8 +2103,8 @@
     },
     {
       "input": {
-        "id": "date-4001-01-01T00:00:00Z",
-        "json": "{\"locations\":[{\"latitudeE7\":377000000,\"longitudeE7\":-1224000000,\"timestampMs\":\"1577836800000\",\"accuracy\":8},{\"latLng\":\"geo:18,-66\",\"timestamp\":\"4001-01-01T00:00:00Z\"}]}"
+        "id": "date-2025-12-31T23:59:59Z",
+        "json": "{\"locations\":[{\"latitudeE7\":377000000,\"longitudeE7\":-1224000000,\"timestampMs\":\"1577836800000\",\"accuracy\":8},{\"latLng\":\"geo:18,-66\",\"timestamp\":\"2025-12-31T23:59:59Z\"}]}"
       },
       "expected": {
         "inferred": 0,
@@ -1941,7 +2124,30 @@
             "latitude": 18,
             "longitude": -66,
             "speed": null,
-            "time": 64092211200000
+            "time": 1767225599000
+          }
+        ],
+        "source": "googleRaw",
+        "unsupported": 0,
+        "visits": []
+      }
+    },
+    {
+      "input": {
+        "id": "date-4001-01-01T00:00:00Z",
+        "json": "{\"locations\":[{\"latitudeE7\":377000000,\"longitudeE7\":-1224000000,\"timestampMs\":\"1577836800000\",\"accuracy\":8},{\"latLng\":\"geo:18,-66\",\"timestamp\":\"4001-01-01T00:00:00Z\"}]}"
+      },
+      "expected": {
+        "inferred": 0,
+        "invalid": 1,
+        "points": [
+          {
+            "accuracy": 8,
+            "altitude": null,
+            "latitude": 37.7,
+            "longitude": -122.4,
+            "speed": null,
+            "time": 1577836800000
           }
         ],
         "source": "googleRaw",
@@ -1974,8 +2180,31 @@
     },
     {
       "input": {
-        "id": "milliseconds--62135769600000",
-        "json": "{\"locations\":[{\"latitudeE7\":377000000,\"longitudeE7\":-1224000000,\"timestampMs\":\"1577836800000\",\"accuracy\":8},{\"latLng\":\"geo:18,-66\",\"timestampMs\":\"-62135769600000\"}]}"
+        "id": "milliseconds-631151999999",
+        "json": "{\"locations\":[{\"latitudeE7\":377000000,\"longitudeE7\":-1224000000,\"timestampMs\":\"1577836800000\",\"accuracy\":8},{\"latLng\":\"geo:18,-66\",\"timestampMs\":\"631151999999\"}]}"
+      },
+      "expected": {
+        "inferred": 0,
+        "invalid": 1,
+        "points": [
+          {
+            "accuracy": 8,
+            "altitude": null,
+            "latitude": 37.7,
+            "longitude": -122.4,
+            "speed": null,
+            "time": 1577836800000
+          }
+        ],
+        "source": "googleRaw",
+        "unsupported": 0,
+        "visits": []
+      }
+    },
+    {
+      "input": {
+        "id": "milliseconds-631152000000",
+        "json": "{\"locations\":[{\"latitudeE7\":377000000,\"longitudeE7\":-1224000000,\"timestampMs\":\"1577836800000\",\"accuracy\":8},{\"latLng\":\"geo:18,-66\",\"timestampMs\":\"631152000000\"}]}"
       },
       "expected": {
         "inferred": 0,
@@ -1987,8 +2216,31 @@
             "latitude": 18,
             "longitude": -66,
             "speed": null,
-            "time": -62135769600000
+            "time": 631152000000
           },
+          {
+            "accuracy": 8,
+            "altitude": null,
+            "latitude": 37.7,
+            "longitude": -122.4,
+            "speed": null,
+            "time": 1577836800000
+          }
+        ],
+        "source": "googleRaw",
+        "unsupported": 0,
+        "visits": []
+      }
+    },
+    {
+      "input": {
+        "id": "milliseconds--62135769600000",
+        "json": "{\"locations\":[{\"latitudeE7\":377000000,\"longitudeE7\":-1224000000,\"timestampMs\":\"1577836800000\",\"accuracy\":8},{\"latLng\":\"geo:18,-66\",\"timestampMs\":\"-62135769600000\"}]}"
+      },
+      "expected": {
+        "inferred": 0,
+        "invalid": 1,
+        "points": [
           {
             "accuracy": 8,
             "altitude": null,
@@ -2010,7 +2262,7 @@
       },
       "expected": {
         "inferred": 0,
-        "invalid": 0,
+        "invalid": 1,
         "points": [
           {
             "accuracy": 8,
@@ -2019,14 +2271,6 @@
             "longitude": -122.4,
             "speed": null,
             "time": 1577836800000
-          },
-          {
-            "accuracy": -1,
-            "altitude": null,
-            "latitude": 18,
-            "longitude": -66,
-            "speed": null,
-            "time": 64092211200000
           }
         ],
         "source": "googleRaw",
@@ -2041,16 +2285,8 @@
       },
       "expected": {
         "inferred": 0,
-        "invalid": 0,
+        "invalid": 1,
         "points": [
-          {
-            "accuracy": -1,
-            "altitude": null,
-            "latitude": 18,
-            "longitude": -66,
-            "speed": null,
-            "time": -1
-          },
           {
             "accuracy": 8,
             "altitude": null,
@@ -2072,16 +2308,8 @@
       },
       "expected": {
         "inferred": 0,
-        "invalid": 0,
+        "invalid": 1,
         "points": [
-          {
-            "accuracy": -1,
-            "altitude": null,
-            "latitude": 18,
-            "longitude": -66,
-            "speed": null,
-            "time": 0
-          },
           {
             "accuracy": 8,
             "altitude": null,
@@ -2103,16 +2331,8 @@
       },
       "expected": {
         "inferred": 0,
-        "invalid": 0,
+        "invalid": 1,
         "points": [
-          {
-            "accuracy": -1,
-            "altitude": null,
-            "latitude": 18,
-            "longitude": -66,
-            "speed": null,
-            "time": 123
-          },
           {
             "accuracy": 8,
             "altitude": null,
