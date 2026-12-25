@@ -14,8 +14,12 @@ data class RouteMetrics(
     val speedSamples: List<SpeedSample>,
     val topSpeedMetersPerSecond: Double?,
 ) {
-    /** The average speed over one time bucket of the route. */
-    data class SpeedSample(val time: Instant, val metersPerSecond: Double)
+    /**
+     * The average speed over one time bucket of the route. [isFilled] is true when no interval between fixes is centred
+     * in the bucket, so its speed is borrowed from the interval that spans it. Such buckets draw the chart but are no
+     * extra evidence of speed.
+     */
+    data class SpeedSample(val time: Instant, val metersPerSecond: Double, val isFilled: Boolean = false)
 
     val averageMovingSpeed: Double? get() = if (movingSeconds > 0 && distanceMeters > 0) distanceMeters / movingSeconds else null
 
@@ -67,7 +71,10 @@ data class RouteMetrics(
             return total
         }
 
-        /** Average speed per time bucket, so single-fix spikes don't dominate the chart. */
+        /**
+         * Average speed per time bucket, so single-fix spikes don't dominate the chart. When fixes are further apart than
+         * a bucket, the buckets in between take the speed of the interval that spans them: they are not stops.
+         */
         private fun speedSamples(points: List<TrackPoint>): List<SpeedSample> {
             if (points.size < 2) return emptyList()
             val first = points.first()
@@ -87,9 +94,17 @@ data class RouteMetrics(
                 distances[bucket] += previous.coordinate.distanceTo(current.coordinate)
                 times[bucket] += interval
             }
+            var next = 1
             return (0 until bucketCount).map { bucket ->
-                val speed = if (times[bucket] > 0) distances[bucket] / times[bucket] else 0.0
-                SpeedSample(first.time.plusNanos(((bucket + 0.5) * bucketLength * 1e9).toLong()), speed)
+                val center = (bucket + 0.5) * bucketLength
+                val isFilled = times[bucket] <= 0
+                val speed = if (isFilled) {
+                    // The last bucket can be centred past the final fix; it belongs to the last interval.
+                    while (next < points.size - 1 && seconds(first.time, points[next].time) < center) next++
+                    val interval = seconds(points[next - 1].time, points[next].time)
+                    if (interval > 0) points[next - 1].coordinate.distanceTo(points[next].coordinate) / interval else 0.0
+                } else distances[bucket] / times[bucket]
+                SpeedSample(first.time.plusNanos((center * 1e9).toLong()), speed, isFilled)
             }
         }
     }

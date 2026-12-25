@@ -68,6 +68,30 @@ class RouteMetricsTest {
         assertEquals(48, RouteMetrics.from(points).speedSamples.size)
     }
 
+    @Test fun sparseFixesOnASteadyWalkShowNoFalseStops() {
+        // 1200 s => 25 s buckets, but fixes 30 s apart: every sixth bucket holds no interval midpoint.
+        val metrics = RouteMetrics.from((0..40L).map { pt(it * 30, 10.0 + it * 0.0003) })
+        assertEquals(48, metrics.speedSamples.size)
+        assertEquals(8, metrics.speedSamples.count { it.isFilled })
+        metrics.speedSamples.forEach { assertEquals(1.106, it.metersPerSecond, 0.01) }
+    }
+
+    @Test fun aPauseBetweenSparseFixesStaysAStop() {
+        val before = (0..20L).map { pt(it * 30, 10.0 + it * 0.0003) }
+        val after = (0..20L).map { pt(1080 + it * 30, 10.006 + it * 0.0003) }
+        val samples = RouteMetrics.from(before + after).speedSamples
+        val paused = samples.filter { it.time > t0.plusSeconds(640) && it.time < t0.plusSeconds(1040) }
+        assertTrue(paused.isNotEmpty() && paused.all { it.metersPerSecond < 1e-6 })
+        assertTrue(samples.filter { it.time < t0.plusSeconds(560) }.all { it.metersPerSecond > 1 })
+    }
+
+    @Test fun aLastBucketCentredPastTheFinalFixTakesTheLastInterval() {
+        val samples = RouteMetrics.from(listOf(pt(0), pt(10, 10.0001), pt(20, 10.0002), pt(31, 10.0003))).speedSamples
+        assertEquals(3, samples.size)
+        assertTrue(samples[2].isFilled)
+        assertEquals(1.0055, samples[2].metersPerSecond, 1e-3)
+    }
+
     @Test fun fewerThanTwoPointsOrNoElapsedTimeGiveNoSamples() {
         assertTrue(RouteMetrics.from(listOf(pt(0))).speedSamples.isEmpty())
         assertTrue(RouteMetrics.from(listOf(pt(0), pt(0, 10.001))).speedSamples.isEmpty())
@@ -96,6 +120,9 @@ class RouteMetricsTest {
         assertEquals(1.1060776543044892, m.speedSamples[0].metersPerSecond, 1.1060776543044892 * 1e-4)
         assertEquals(0.36869255143482976, m.speedSamples[2].metersPerSecond, 0.36869255143482976 * 1e-4)
         assertEquals(78.958143408177463, m.speedSamples[25].metersPerSecond, 78.958143408177463 * 1e-4)
+        // Every bucket inside the gap takes the gap's own speed; only bucket 25 holds its midpoint.
+        (3..46).forEach { assertEquals(78.958143408177463, m.speedSamples[it].metersPerSecond, 78.958143408177463 * 1e-4) }
+        assertEquals(listOf(1) + ((3..46) - 25), m.speedSamples.indices.filter { m.speedSamples[it].isFilled })
         assertEquals(1.1061116055104843, m.speedSamples[47].metersPerSecond, 1.1061116055104843 * 1e-4)
         assertEquals(7.9166666269302368, Duration.between(t0, m.speedSamples[0].time).toNanos() / 1e9, 1e-3)
     }
@@ -124,7 +151,7 @@ class RouteMetricsTest {
         val m = swiftRoute(Triple(0, 10.0, null), Triple(10, 10.0001, null), Triple(20, 10.0002, null), Triple(30, 10.0004, null), Triple(60, 10.0005, null))
         assertEquals(55.30388271542094, m.distanceMeters, 55.30388271542094 * 1e-4)
         assertEquals(30.0, m.movingSeconds, 0.0)
-        listOf(1.1060776543044892, 1.6591164814665578, 0.0, 0.36869255143482976).forEachIndexed { i, v -> assertEquals(v, m.speedSamples[i].metersPerSecond, v * 1e-4 + 1e-12) }
+        listOf(1.1060776543044892, 1.6591164814665578, 0.36869255143482976, 0.36869255143482976).forEachIndexed { i, v -> assertEquals(v, m.speedSamples[i].metersPerSecond, v * 1e-4 + 1e-12) }
         assertEquals(1.6591164814665578, m.topSpeedMetersPerSecond!!, 1.6591164814665578 * 1e-4)
     }
 
