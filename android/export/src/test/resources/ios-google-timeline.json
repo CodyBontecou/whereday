@@ -2,7 +2,7 @@
   "scope": "Verbatim Swift Google parser and timeline parse validation; legacy Whereday parser stubbed and unused; no storage/UI/network acceptance",
   "provenance": {
     "IsoMe/Utilities/GoogleTimelineImportService.swift": "ef40fbd7724a839f62327c1afe11d094fb3a6604778705c651f923dae8576406",
-    "IsoMe/Utilities/TimelineImportService.swift": "9edc723f76a3ea5e7d075973bc623a84a180dbc0de6612fdbd7cd1ad0dbf77ee",
+    "IsoMe/Utilities/TimelineImportService.swift": "93f1d415575b0ddc83218e6b560ba6da34956278e6f9fe1b717d8a8b5832d846",
     "IsoMe/Utilities/ImportService.swift": "ff38005ce763d12e0788b03df41e682c2e4ea323ee7fa89f5efae2f25bc3fcf8",
     "IsoMe/Utilities/VisitInferenceService.swift": "288caeee87c46a395f511cc152f00046cf765af81e490943037dbc5ca8e9db20",
     "extractedSha256": "99c20aed1c3a17999ba9f92b8e510e9334cb11b8995b8a2d75ac246af12abe1d",

@@ -1,6 +1,6 @@
 {
   "locale": "fr",
-  "defaultSourceSha256": "9fb75191b484fcb5508bd660df264d4711695f88988ad2171f49ef85a7072585",
+  "defaultSourceSha256": "1bcd173a2da76bfb76e285f23cad4eea9953a30a1ff6fcecf3add49916548b33",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -609,6 +609,8 @@
     "listening_footer": "Pas de compte. Aucune copie serveur de vos déplacements. L’enregistrement affiche une notification permanente pendant qu’il est actif.",
     "listening_journal": "Votre journal",
     "listening_journal_where": "Ce téléphone uniquement",
+    "listening_save_battery": "Économiser la batterie à l’arrêt",
+    "listening_save_battery_body": "Met le GPS en pause après 5 min au même endroit ; il reprend dès que vous bougez",
     "listening_mode_visits_body": "Uniquement les lieux où vous restez, avec une localisation économe en énergie et sans trajet entre les arrêts.",
     "listening_place_names": "Noms de lieux",
     "listening_place_names_body": "Le géocodage réseau interroge un service de cartographie",

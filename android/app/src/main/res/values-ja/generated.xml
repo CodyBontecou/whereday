@@ -573,6 +573,8 @@
     <string name="listening_place_names">場所の名前</string>
     <string name="listening_place_names_body">ネットワークジオコーディングで地図サービスに問い合わせます</string>
     <string name="listening_remember">どのくらい記録しますか？</string>
+    <string name="listening_save_battery">静止中はバッテリーを節約</string>
+    <string name="listening_save_battery_body">同じ場所に 5 分とどまると GPS を休止し、移動すると再開します</string>
     <string name="listening_sends">Webhook と自動エクスポート</string>
     <string name="listening_status_off">現在は記録していません</string>
     <string name="listening_status_on">場所とルートを記録中</string>

@@ -99,6 +99,12 @@ struct MonthRecapView: View {
             renderedCard = nil
             renderedCard = render(recap)
         }
+        .onDisappear {
+            // The review moment is the closed recap, not the card itself, and only when it had something to show.
+            if recap.recordedDays >= AppReviewPromptSuccess.minimumRecapDays {
+                AppReviewPromptCoordinator.shared.recordSuccess(.monthRecap)
+            }
+        }
         .tint(TE.accent)
     }
 

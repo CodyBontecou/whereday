@@ -4068,17 +4068,17 @@
   ],
   "runtime": {
     "kind": "macOS Foundation reference",
-    "os": "Version 27.2 (Build 26B123)"
+    "os": "Version 27.2.1 (Build 26B131)"
   },
   "provenance": {
-    "IsoMe/Models/CountryStay.swift": "37d3ac74ed574206c519813013eb12ea00f218d8e8da8fb5be8870cf2f4d927d",
+    "IsoMe/Models/CountryStay.swift": "bc674b521c3b914494faf3d676aa9e79c5d9ae4dcb92ff4f3a0a04ffb6f36acf",
     "IsoMe/Models/Visit.swift": "5fd5a3aa0af0882ebccc8d64850efd0b2167426b7cbb43529e0526f18e4f86c1",
     "IsoMe/Models/LocationPoint.swift": "f6a1a3a6074c33d0a83e812b88bb7a8662b2da9616f385c7e7fe090e0c426d7a",
-    "android/scripts/fixtures/CountryRegions.swift": "c859cdbb863dea200bdbf6a6036a115a96ae263f11d264e2ca7b262909241dac",
+    "android/scripts/fixtures/CountryRegions.swift": "a00680a7f2c757893df4ef38f651791753b4f4db6016c741636e9b5f146eabe7",
     "android/scripts/generate_country_regions.py": "250fd55427d11975916a4e95bed1381fbf98902870a9d853aeb0139e4ca10431",
     "IsoMe/Views/CountryDaysView.swift#CountryStayEditor.countries": "600bfa3d82cff5d6a732bb00b3509e9584cd9c73f94f4f6ddb16921458c32ed5",
     "IsoMe/Views/CountryDaysView.swift#CountrySelectionView.countries": "e1258e1a6b7e46fc582588415e943d225807220347acbf09875006d06e793971",
     "IsoMe/Views/CountryDaysView.swift#CountrySelectionView.matchingCountries": "877af2bc805c43efc6974ac419e34be4faaacbde7eeaabbdda9375862675e93c"
   },
-  "pickerSourceContextSHA256": "22bbbd049d5ef5be95f0c69060fb7fb69df277f9acd92fa3dcab0083dd73c0f2"
+  "pickerSourceContextSHA256": "fda871d0f83a1b9cfb5339bcbdbca525935a4bcb26bb4abe8273a44bb7084a69"
 }
