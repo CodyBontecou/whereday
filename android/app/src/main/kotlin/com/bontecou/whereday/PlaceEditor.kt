@@ -94,7 +94,7 @@ import kotlinx.coroutines.*
                     Row(Modifier.padding(horizontal=16.dp).horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
                         SavedPlaceKind.entries.forEach {option->WdChip(stringResource(option.label),kind==option.wire,{kind=if(kind==option.wire) null else option.wire},Modifier.heightIn(min=44.dp).testTag("saved-kind-${option.wire}"),enabled=!busy,icon=option.icon())}
                     }
-                    OutlinedTextField(notes,{notes=it},label={Text(stringResource(R.string.saved_editor_notes))},enabled=!busy,shape=fieldShape,colors=wdTextFieldColors(),minLines=2,modifier=Modifier.padding(horizontal=16.dp,vertical=10.dp).fillMaxWidth().testTag("saved-notes"))
+                    OutlinedTextField(notes,{notes=it},label={Text(stringResource(R.string.saved_editor_notes))},enabled=!busy,shape=fieldShape,colors=wdTextFieldColors(),minLines=2,modifier=Modifier.padding(horizontal=16.dp,vertical=10.dp).fillMaxWidth())
                     WdSectionHeader(stringResource(R.string.redesign_places_section_location))
                     Column(Modifier.padding(horizontal=16.dp),verticalArrangement=Arrangement.spacedBy(10.dp)) {
                         WdButton(stringResource(R.string.visit_choose_location),{focus.clearFocus();keyboard?.hide();choosingLocation=true},enabled=!busy,icon=Icons.Outlined.Map)
@@ -121,7 +121,7 @@ import kotlinx.coroutines.*
                             catch(_:IllegalArgumentException) {error=R.string.saved_editor_invalid;errorPulse++;return@WdButton}
                         busy=true;error=null
                         scope.launch {try {save(candidate);dismiss()} catch(e:Exception) {if(e is CancellationException) throw e;error=if(e is SavedPlacesChanged) R.string.saved_changed else R.string.saved_editor_save_error;errorPulse++} finally {busy=false}}
-                    },modifier=Modifier.testTag("saved-editor-save"),emphasis=WdEmphasis.primary,enabled=!busy,busy=busy)}
+                    },modifier=Modifier.semantics {testTagsAsResourceId=true}.testTag("saved-editor-save"),emphasis=WdEmphasis.primary,enabled=!busy,busy=busy)}
                 }
             }
         }

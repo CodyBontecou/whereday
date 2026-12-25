@@ -181,7 +181,7 @@ internal class PlaceRhythm(visits:List<Visit>,now:Instant,private val zone:ZoneI
                 TextButton(enabled=draftName.isNotBlank() && !working,onClick={run(R.string.place_detail_save_error,{renaming=false}) {graph.savedPlaces.save(place.copy(name=draftName.trim()),place)}},modifier=Modifier.testTag("place-rename-save")) {Text(stringResource(R.string.visit_save))}
                 TextButton(onClick={renaming=false}) {Text(stringResource(R.string.visit_cancel),color=wd.textMuted)}
             }
-            failure?.let {Text(stringResource(it),Modifier.padding(horizontal=20.dp,vertical=8.dp).testTag("place-detail-error"),style=MaterialTheme.typography.bodyMedium,color=wd.inkRust)}
+            failure?.let {Text(stringResource(it),Modifier.padding(horizontal=20.dp,vertical=8.dp),style=MaterialTheme.typography.bodyMedium,color=wd.inkRust)}
         }
         val value=rhythm
         if(value==null) WdLoading() else {
@@ -238,8 +238,8 @@ internal class PlaceRhythm(visits:List<Visit>,now:Instant,private val zone:ZoneI
 @Composable private fun PlaceDetailDialogs(graph:AppGraph,place:SavedPlace,places:List<SavedPlace>,noting:Boolean,draftNote:String,setNote:(String)->Unit,closeNote:()->Unit,
     merging:Boolean,closeMerge:()->Unit,pending:Pair<SavedPlace,SavedPlaceMergePlan>?,setPending:(Pair<SavedPlace,SavedPlaceMergePlan>?)->Unit,run:(Int,()->Unit,suspend ()->Unit)->Unit) {
     if(noting) WorkspaceAlertDialog(onDismissRequest=closeNote,title={Text(stringResource(if(place.notes.isNullOrBlank()) R.string.place_detail_add_note else R.string.place_detail_edit_note),style=WdType.title2)},
-        text={OutlinedTextField(draftNote,setNote,minLines=3,colors=wdTextFieldColors(),modifier=Modifier.fillMaxWidth().testTag("place-note-field"))},
-        confirmButton={TextButton(modifier=Modifier.testTag("place-note-save"),onClick={run(R.string.place_detail_save_error,closeNote) {graph.savedPlaces.save(place.copy(notes=draftNote.trim().ifEmpty {null}),place)}}) {Text(stringResource(R.string.visit_save),fontWeight=FontWeight.SemiBold)}},
+        text={OutlinedTextField(draftNote,setNote,minLines=3,colors=wdTextFieldColors(),modifier=Modifier.fillMaxWidth().semantics {testTagsAsResourceId=true}.testTag("place-note-field"))},
+        confirmButton={TextButton(modifier=Modifier.semantics {testTagsAsResourceId=true}.testTag("place-note-save"),onClick={run(R.string.place_detail_save_error,closeNote) {graph.savedPlaces.save(place.copy(notes=draftNote.trim().ifEmpty {null}),place)}}) {Text(stringResource(R.string.visit_save),fontWeight=FontWeight.SemiBold)}},
         dismissButton={TextButton(onClick=closeNote) {Text(stringResource(R.string.visit_cancel),color=wd.textMuted)}})
     if(merging && pending==null) WorkspaceAlertDialog(onDismissRequest=closeMerge,title={Text(stringResource(R.string.place_detail_merge_pick),style=WdType.title2)},
         text={Column(Modifier.verticalScroll(rememberScrollState())) {
@@ -249,12 +249,12 @@ internal class PlaceRhythm(visits:List<Visit>,now:Instant,private val zone:ZoneI
                         val visits=graph.history.dao.rangeVisits(Instant.EPOCH,Instant.now().plusSeconds(86_400)).map {it.value}
                         setPending(other to SavedPlaceMergePlan.build(place,other,places,visits))
                     }
-                }.heightIn(min=48.dp).padding(vertical=12.dp).testTag("place-merge-${other.id}"),style=MaterialTheme.typography.bodyLarge,color=wd.textPrimary)
+                }.heightIn(min=48.dp).padding(vertical=12.dp).semantics {testTagsAsResourceId=true}.testTag("place-merge-${other.id}"),style=MaterialTheme.typography.bodyLarge,color=wd.textPrimary)
             }
         }},confirmButton={},dismissButton={TextButton(onClick=closeMerge) {Text(stringResource(R.string.visit_cancel),color=wd.textMuted)}})
     pending?.let {(other,plan)->WorkspaceAlertDialog(onDismissRequest={setPending(null);closeMerge()},title={Text(stringResource(R.string.place_detail_merge_confirm_title,plan.removedName,plan.keptName),style=WdType.title2)},
         text={Text(stringResource(R.string.place_detail_merge_confirm_body,plan.movedVisitIds.size,plan.keptName,plan.removedName),color=wd.textPrimary)},
-        confirmButton={TextButton(modifier=Modifier.testTag("place-merge-confirm"),onClick={run(R.string.place_detail_merge_error,{setPending(null);closeMerge()}) {graph.savedPlaces.merge(place,other)}}) {Text(stringResource(R.string.place_detail_merge_action),color=wd.inkRust,fontWeight=FontWeight.SemiBold)}},
+        confirmButton={TextButton(modifier=Modifier.semantics {testTagsAsResourceId=true}.testTag("place-merge-confirm"),onClick={run(R.string.place_detail_merge_error,{setPending(null);closeMerge()}) {graph.savedPlaces.merge(place,other)}}) {Text(stringResource(R.string.place_detail_merge_action),color=wd.inkRust,fontWeight=FontWeight.SemiBold)}},
         dismissButton={TextButton(onClick={setPending(null);closeMerge()}) {Text(stringResource(R.string.visit_cancel),color=wd.textMuted)}})}
 }
 
