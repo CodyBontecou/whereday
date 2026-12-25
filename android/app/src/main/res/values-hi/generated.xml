@@ -589,6 +589,8 @@
     <string name="listening_place_names">जगहों के नाम</string>
     <string name="listening_place_names_body">नेटवर्क जियोकोडिंग एक मानचित्र सेवा से पूछती है</string>
     <string name="listening_remember">इसे कितना याद रखना चाहिए?</string>
+    <string name="listening_save_battery">रुके रहने पर बैटरी बचाएँ</string>
+    <string name="listening_save_battery_body">एक जगह 5 मिनट रहने पर GPS रुक जाता है; चलने पर फिर चालू हो जाता है</string>
     <string name="listening_sends">वेबहुक और स्वचालित निर्यात</string>
     <string name="listening_status_off">अभी रिकॉर्डिंग नहीं हो रही</string>
     <string name="listening_status_on">जगहें और रूट रिकॉर्ड हो रहे हैं</string>

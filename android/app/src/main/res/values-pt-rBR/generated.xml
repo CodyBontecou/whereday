@@ -605,6 +605,8 @@
     <string name="listening_place_names">Nomes de lugares</string>
     <string name="listening_place_names_body">A geocodificação pela rede consulta um serviço de mapas</string>
     <string name="listening_remember">Quanto ele deve lembrar?</string>
+    <string name="listening_save_battery">Economizar bateria quando parado</string>
+    <string name="listening_save_battery_body">Pausa o GPS após 5 min no mesmo lugar; ao se mover, ele volta a funcionar</string>
     <string name="listening_sends">Webhooks e exportações automáticas</string>
     <string name="listening_status_off">Não está gravando agora</string>
     <string name="listening_status_on">Gravando lugares e trajetos</string>

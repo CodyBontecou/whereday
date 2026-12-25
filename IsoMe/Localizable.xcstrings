@@ -6648,77 +6648,6 @@
         }
       }
     },
-    "Recaps can’t appear until you allow notifications. Opens iOS Settings." : {
-      "comment" : "Row subtitle; tapping opens iOS Settings.",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Recaps can’t appear until you allow notifications. Opens iOS Settings."
-          }
-        },
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "لا يمكن أن تظهر الملخصات حتى تسمح بالإشعارات. يفتح إعدادات iOS."
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "আপনি বিজ্ঞপ্তিগুলিকে অনুমতি না দেওয়া পর্যন্ত রিক্যাপগুলি উপস্থিত হতে পারে না৷ iOS সেটিংস খোলে।"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Los resúmenes no pueden aparecer hasta que permitas las notificaciones. Abre Configuración iOS."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Les récapitulatifs ne peuvent pas apparaître tant que vous n'autorisez pas les notifications. Ouvre les paramètres iOS."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "जब तक आप सूचनाओं की अनुमति नहीं देते तब तक पुनर्कथन प्रदर्शित नहीं हो सकते। iOS सेटिंग्स खोलता है."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "通知を許可するまで要約は表示されません。iOS設定を開きます。"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Podsumowania nie będą się wyświetlać, dopóki nie zezwolisz na powiadomienia. Otwiera Ustawienia iOS."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "As recapitulações não podem aparecer até que você permita as notificações. Abre as configurações iOS."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Резюме не появятся, пока вы не разрешите уведомления. Открывает настройки iOS."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在您允许通知之前，不会显示摘要。打开iOS设置。"
-          }
-        }
-      }
-    },
     "Recording on" : {
       "localizations" : {
         "ar" : {
@@ -188834,6 +188763,503 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "带地理标记的照片会作为图钉显示在你的地图和外出记录中，与 Whereday 记录的内容并列。它们绝不会离开你的照片库。"
+          }
+        }
+      }
+    },
+    "Whereday stopped recording" : {
+      "comment" : "Notification title: the app was swiped away while recording.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whereday stopped recording"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "توقف Whereday عن التسجيل"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whereday রেকর্ড করা বন্ধ করেছে"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whereday dejó de grabar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whereday a arrêté l’enregistrement"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whereday ने रिकॉर्डिंग बंद कर दी"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wheredayの記録が停止しました"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whereday przestał rejestrować"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Whereday parou de gravar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whereday остановил запись"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whereday 已停止记录"
+          }
+        }
+      }
+    },
+    "The app was closed, so your day isn’t being recorded. Tap to open it and keep going." : {
+      "comment" : "Notification body: the app was swiped away while recording.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The app was closed, so your day isn’t being recorded. Tap to open it and keep going."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم إغلاق التطبيق، لذا لا يتم تسجيل يومك. اضغط لفتحه والمتابعة."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "অ্যাপটি বন্ধ করা হয়েছে, তাই আপনার দিন রেকর্ড হচ্ছে না। চালিয়ে যেতে ট্যাপ করে খুলুন।"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La app se cerró, así que tu día no se está grabando. Toca para abrirla y continuar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’app a été fermée, votre journée n’est donc plus enregistrée. Touchez pour l’ouvrir et continuer."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ऐप बंद कर दिया गया, इसलिए आपका दिन रिकॉर्ड नहीं हो रहा है। इसे खोलकर जारी रखने के लिए टैप करें।"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アプリが閉じられたため、今日の記録が止まっています。タップして開くと再開します。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aplikacja została zamknięta, więc Twój dzień nie jest rejestrowany. Stuknij, aby ją otworzyć i kontynuować."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O app foi fechado, então seu dia não está sendo gravado. Toque para abrir e continuar."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Приложение закрыто, поэтому ваш день не записывается. Нажмите, чтобы открыть его и продолжить."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App 已关闭，因此你的一天没有被记录。轻点打开即可继续。"
+          }
+        }
+      }
+    },
+    "When Whereday is closed" : {
+      "comment" : "Toggle title: alert when the app is swiped away while recording.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When Whereday is closed"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عند إغلاق Whereday"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whereday বন্ধ করা হলে"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuando se cierra Whereday"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quand Whereday est fermé"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whereday बंद होने पर"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wheredayを閉じたとき"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Po zamknięciu Whereday"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quando o Whereday é fechado"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "При закрытии Whereday"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whereday 被关闭时"
+          }
+        }
+      }
+    },
+    "Swiping the app away stops recording. Get an alert so you can reopen it." : {
+      "comment" : "Toggle subtitle.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Swiping the app away stops recording. Get an alert so you can reopen it."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إزالة التطبيق بالسحب توقف التسجيل. احصل على تنبيه لتتمكن من إعادة فتحه."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "অ্যাপটি সোয়াইপ করে সরালে রেকর্ডিং বন্ধ হয়। আবার খোলার জন্য একটি সতর্কতা পান।"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si deslizas la app para cerrarla, se detiene la grabación. Recibe un aviso para volver a abrirla."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fermer l’app en la balayant arrête l’enregistrement. Recevez une alerte pour la rouvrir."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ऐप को स्वाइप करके हटाने से रिकॉर्डिंग रुक जाती है। इसे फिर से खोलने के लिए अलर्ट पाएँ।"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アプリをスワイプして閉じると記録が止まります。開き直せるように通知します。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zamknięcie aplikacji przesunięciem zatrzymuje rejestrowanie. Otrzymasz alert, aby otworzyć ją ponownie."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deslizar o app para fechá-lo interrompe a gravação. Receba um alerta para reabri-lo."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Если смахнуть приложение, запись остановится. Вы получите уведомление, чтобы открыть его снова."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "划掉 App 会停止记录。接收提醒，以便重新打开。"
+          }
+        }
+      }
+    },
+    "Allow notifications" : {
+      "comment" : "Row title; tapping shows the iOS permission alert.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow notifications"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "السماح بالإشعارات"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "বিজ্ঞপ্তির অনুমতি দিন"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitir notificaciones"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autoriser les notifications"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सूचनाओं की अनुमति दें"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通知を許可"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zezwól na powiadomienia"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitir notificações"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разрешить уведомления"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允许通知"
+          }
+        }
+      }
+    },
+    "This alert can’t appear until you do." : {
+      "comment" : "Row subtitle under Allow notifications.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This alert can’t appear until you do."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يمكن أن يظهر هذا التنبيه قبل ذلك."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "অনুমতি না দেওয়া পর্যন্ত এই সতর্কতা দেখানো যাবে না।"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este aviso no puede aparecer hasta que lo hagas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette alerte ne peut pas apparaître sans cette autorisation."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अनुमति देने तक यह अलर्ट नहीं दिख सकता।"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "許可するまでこの通知は表示されません。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bez tego ten alert nie może się pojawić."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este alerta não pode aparecer até que você permita."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Без этого уведомление не появится."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允许后此提醒才会显示。"
+          }
+        }
+      }
+    },
+    "Reminders can’t appear until you allow notifications. Opens iOS Settings." : {
+      "comment" : "Row subtitle; tapping opens iOS Settings.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reminders can’t appear until you allow notifications. Opens iOS Settings."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يمكن أن تظهر التذكيرات حتى تسمح بالإشعارات. يفتح إعدادات iOS."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "আপনি বিজ্ঞপ্তির অনুমতি না দেওয়া পর্যন্ত রিমাইন্ডার দেখানো যাবে না। iOS সেটিংস খোলে।"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los recordatorios no pueden aparecer hasta que permitas las notificaciones. Abre Ajustes de iOS."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les rappels ne peuvent pas apparaître tant que vous n’autorisez pas les notifications. Ouvre les réglages iOS."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जब तक आप सूचनाओं की अनुमति नहीं देते, रिमाइंडर नहीं दिख सकते। iOS सेटिंग्स खोलता है।"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通知を許可するまでリマインダーは表示されません。iOSの設定を開きます。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przypomnienia nie będą się wyświetlać, dopóki nie zezwolisz na powiadomienia. Otwiera Ustawienia iOS."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os lembretes não podem aparecer até que você permita as notificações. Abre os Ajustes do iOS."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Напоминания не появятся, пока вы не разрешите уведомления. Открывает настройки iOS."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在你允许通知之前，提醒无法显示。打开 iOS 设置。"
           }
         }
       }

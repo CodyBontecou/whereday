@@ -12,6 +12,7 @@ import com.bontecou.whereday.domain.Visit
 import org.junit.*
 import org.junit.Assert.*
 import org.junit.runner.RunWith
+import com.bontecou.whereday.domain.*
 
 @RunWith(AndroidJUnit4::class)
 class VisitOpenInMapsTest {

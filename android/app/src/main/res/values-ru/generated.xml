@@ -621,6 +621,8 @@
     <string name="listening_place_names">Названия мест</string>
     <string name="listening_place_names_body">Сетевое геокодирование обращается к картографической службе</string>
     <string name="listening_remember">Сколько запоминать?</string>
+    <string name="listening_save_battery">Экономить заряд без движения</string>
+    <string name="listening_save_battery_body">Приостанавливает GPS после 5 мин на одном месте; при движении он снова включается</string>
     <string name="listening_sends">Вебхуки и автоэкспорт</string>
     <string name="listening_status_off">Сейчас запись не идёт</string>
     <string name="listening_status_on">Запись мест и маршрутов</string>

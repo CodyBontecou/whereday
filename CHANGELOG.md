@@ -27,6 +27,8 @@ to the IsoMe target's resources; English is the fallback.
 
 ### Added
 - On Android, you can now open a saved visit in your maps app right from its details.
+- On iPhone, a new Atlas widget shows your last 30 days in country colors, plus your countries and days recorded this year.
+- On Android, turn on "Save battery when still" to let GPS rest while you stay in one place and pick back up when you move.
 
 ## [2.0.5] - 2026-12-17
 
