@@ -594,6 +594,8 @@
     "listening_footer": "কোনো অ্যাকাউন্ট নেই। আপনি কোথায় ছিলেন তার কোনো সার্ভার কপি নেই। রেকর্ডিং চলার সময় একটি চলমান নোটিফিকেশন দেখায়।",
     "listening_journal": "আপনার জার্নাল",
     "listening_journal_where": "শুধু এই ফোনে",
+    "listening_save_battery": "স্থির থাকলে ব্যাটারি বাঁচান",
+    "listening_save_battery_body": "এক জায়গায় ৫ মিনিট থাকলে GPS বিরতি নেয়; নড়াচড়া করলে আবার চালু হয়",
     "listening_mode_visits_body": "শুধু যেখানে আপনি থাকেন, ব্যালান্সড-পাওয়ার লোকেশন দিয়ে এবং থামাগুলোর মাঝে কোনো রুট ছাড়া।",
     "listening_place_names": "জায়গার নাম",
     "listening_place_names_body": "নেটওয়ার্ক জিওকোডিং একটি মানচিত্র পরিষেবাকে জিজ্ঞেস করে",
@@ -2271,6 +2273,7 @@
       "one": "%d টি ছবি",
       "other": "%d টি ছবি"
     },
+    "visit_open_in_maps_failed": "এই ভিজিটটি খোলার জন্য কোনো ম্যাপ অ্যাপ পাওয়া যায়নি।",
     "outing_figure_moving": "চলমান সময়",
     "outing_figure_average": "গড়",
     "outing_figure_climb": "চড়াই",
@@ -2282,9 +2285,6 @@
     "outing_moving_hours": "%1$d ঘ",
     "outing_moving_minutes": "%1$d মি",
     "outing_moving_seconds": "%1$d সে",
-    "outing_figure_unavailable": "—",
-    "visit_open_in_maps_failed": "এই ভিজিটটি খোলার জন্য কোনো ম্যাপ অ্যাপ পাওয়া যায়নি।",
-    "listening_save_battery": "স্থির থাকলে ব্যাটারি বাঁচান",
-    "listening_save_battery_body": "একই জায়গায় ৫ মিনিট থাকলে GPS বিশ্রামে যায়; নড়াচড়া করলে আবার চালু হয়"
+    "outing_figure_unavailable": "—"
   }
 }

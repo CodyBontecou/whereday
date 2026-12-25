@@ -622,7 +622,7 @@
     <string name="listening_place_names_body">Geokodowanie sieciowe pyta usługę map</string>
     <string name="listening_remember">Ile ma zapamiętywać?</string>
     <string name="listening_save_battery">Oszczędzaj baterię w bezruchu</string>
-    <string name="listening_save_battery_body">Usypia GPS po 5 min w jednym miejscu; ruch ponownie go wybudza</string>
+    <string name="listening_save_battery_body">Wstrzymuje GPS po 5 min w jednym miejscu; ruch włącza go ponownie</string>
     <string name="listening_sends">Webhooki i automatyczne eksporty</string>
     <string name="listening_status_off">Rejestrowanie wyłączone</string>
     <string name="listening_status_on">Rejestrowanie miejsc i tras</string>

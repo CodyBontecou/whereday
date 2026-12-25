@@ -580,6 +580,8 @@
     "listening_footer": "无需账户。服务器上没有你去过哪里的副本。记录运行期间会显示一条持续通知。",
     "listening_journal": "你的日志",
     "listening_journal_where": "仅限此手机",
+    "listening_save_battery": "静止时省电",
+    "listening_save_battery_body": "在同一地点停留 5 分钟后暂停 GPS；移动时会重新启动",
     "listening_mode_visits_body": "仅记录你停留的地方，使用省电的平衡定位，不记录停留之间的路线。",
     "listening_place_names": "地点名称",
     "listening_place_names_body": "网络地理编码会向地图服务查询",
@@ -2210,6 +2212,7 @@
     "photo_suggestions_photos": {
       "other": "%d 张照片"
     },
+    "visit_open_in_maps_failed": "未找到可打开此到访的地图应用。",
     "outing_figure_moving": "移动时间",
     "outing_figure_average": "平均",
     "outing_figure_climb": "爬升",
@@ -2221,9 +2224,6 @@
     "outing_moving_hours": "%1$d小时",
     "outing_moving_minutes": "%1$d分",
     "outing_moving_seconds": "%1$d秒",
-    "outing_figure_unavailable": "—",
-    "visit_open_in_maps_failed": "未找到可打开此到访的地图应用。",
-    "listening_save_battery": "静止时节省电量",
-    "listening_save_battery_body": "在同一地点停留5分钟后让GPS休眠；开始移动后会再次唤醒"
+    "outing_figure_unavailable": "—"
   }
 }

@@ -598,6 +598,8 @@
     "listening_footer": "Sin cuenta. Sin copia en servidores de dónde has estado. La grabación muestra una notificación continua mientras funciona.",
     "listening_journal": "Tu diario",
     "listening_journal_where": "Solo en este teléfono",
+    "listening_save_battery": "Ahorrar batería al estar quieto",
+    "listening_save_battery_body": "Pausa el GPS tras 5 min en un mismo lugar; al moverte se reactiva",
     "listening_mode_visits_body": "Solo dónde te quedas, con ubicación de bajo consumo y sin la ruta entre paradas.",
     "listening_place_names": "Nombres de lugares",
     "listening_place_names_body": "La geocodificación en red consulta un servicio de mapas",
@@ -2271,6 +2273,7 @@
       "one": "%d foto",
       "other": "%d fotos"
     },
+    "visit_open_in_maps_failed": "No se encontró ninguna aplicación de mapas para abrir esta visita.",
     "outing_figure_moving": "Movimiento",
     "outing_figure_average": "Media",
     "outing_figure_climb": "Desnivel",
@@ -2282,9 +2285,6 @@
     "outing_moving_hours": "%1$d h",
     "outing_moving_minutes": "%1$d min",
     "outing_moving_seconds": "%1$d s",
-    "outing_figure_unavailable": "—",
-    "visit_open_in_maps_failed": "No se encontró ninguna aplicación de mapas para abrir esta visita.",
-    "listening_save_battery": "Ahorrar batería cuando estás quieto",
-    "listening_save_battery_body": "Reposa el GPS tras 5 min en un mismo lugar; al moverte se reactiva"
+    "outing_figure_unavailable": "—"
   }
 }

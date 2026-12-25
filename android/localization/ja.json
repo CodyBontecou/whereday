@@ -579,6 +579,8 @@
     "listening_footer": "アカウントは不要です。訪れた場所のコピーがサーバーに置かれることはありません。記録中は、実行中であることを示す通知が表示されます。",
     "listening_journal": "あなたの記録",
     "listening_journal_where": "このスマートフォンのみ",
+    "listening_save_battery": "静止中はバッテリーを節約",
+    "listening_save_battery_body": "同じ場所に 5 分とどまると GPS を休止し、移動すると再開します",
     "listening_mode_visits_body": "省電力のバランスモードの位置情報で、滞在した場所だけを記録します。立ち寄り先の間のルートは記録しません。",
     "listening_place_names": "場所の名前",
     "listening_place_names_body": "ネットワークジオコーディングで地図サービスに問い合わせます",
@@ -2209,6 +2211,7 @@
     "photo_suggestions_photos": {
       "other": "写真%d枚"
     },
+    "visit_open_in_maps_failed": "この訪問を開ける地図アプリが見つかりません。",
     "outing_figure_moving": "移動時間",
     "outing_figure_average": "平均",
     "outing_figure_climb": "上り",
@@ -2220,9 +2223,6 @@
     "outing_moving_hours": "%1$d時間",
     "outing_moving_minutes": "%1$d分",
     "outing_moving_seconds": "%1$d秒",
-    "outing_figure_unavailable": "—",
-    "visit_open_in_maps_failed": "この訪問を開ける地図アプリが見つかりません。",
-    "listening_save_battery": "静止中はバッテリーを節約",
-    "listening_save_battery_body": "同じ場所に5分いるとGPSを休止し、動き出すと再開します"
+    "outing_figure_unavailable": "—"
   }
 }

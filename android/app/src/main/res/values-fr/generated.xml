@@ -606,7 +606,7 @@
     <string name="listening_place_names_body">Le géocodage réseau interroge un service de cartographie</string>
     <string name="listening_remember">Que doit-il retenir ?</string>
     <string name="listening_save_battery">Économiser la batterie à l’arrêt</string>
-    <string name="listening_save_battery_body">Met le GPS au repos après 5 min au même endroit ; il se réveille dès que vous bougez</string>
+    <string name="listening_save_battery_body">Met le GPS en pause après 5 min au même endroit ; il reprend dès que vous bougez</string>
     <string name="listening_sends">Webhooks et exports automatiques</string>
     <string name="listening_status_off">Aucun enregistrement en ce moment</string>
     <string name="listening_status_on">Enregistrement des lieux et trajets</string>

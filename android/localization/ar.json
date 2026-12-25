@@ -654,6 +654,8 @@
     "listening_footer": "دون حساب. ولا نسخة على أي خادم من الأماكن التي زرتها. يعرض التسجيل إشعارًا مستمرًا أثناء عمله.",
     "listening_journal": "يومياتك",
     "listening_journal_where": "هذا الهاتف فقط",
+    "listening_save_battery": "توفير البطارية عند التوقف",
+    "listening_save_battery_body": "يوقف GPS مؤقتًا بعد 5 دقائق في المكان نفسه، ويعيده التحرك إلى العمل",
     "listening_mode_visits_body": "الأماكن التي تمكث فيها فقط، بموقع متوازن الطاقة ودون مسار بين التوقفات.",
     "listening_place_names": "أسماء الأماكن",
     "listening_place_names_body": "يستعلم الترميز الجغرافي عبر الشبكة من خدمة خرائط",
@@ -2519,6 +2521,7 @@
       "many": "%d صورة",
       "other": "%d صورة"
     },
+    "visit_open_in_maps_failed": "لم يتم العثور على تطبيق خرائط لفتح هذه الزيارة.",
     "outing_figure_moving": "وقت الحركة",
     "outing_figure_average": "المتوسط",
     "outing_figure_climb": "الصعود",
@@ -2530,9 +2533,6 @@
     "outing_moving_hours": "%1$d س",
     "outing_moving_minutes": "%1$d د",
     "outing_moving_seconds": "%1$d ث",
-    "outing_figure_unavailable": "—",
-    "visit_open_in_maps_failed": "لم يتم العثور على تطبيق خرائط لفتح هذه الزيارة.",
-    "listening_save_battery": "توفير البطارية عند الثبات",
-    "listening_save_battery_body": "يوقف GPS بعد 5 دقائق في المكان نفسه، ويعمل مجددًا عند الحركة"
+    "outing_figure_unavailable": "—"
   }
 }

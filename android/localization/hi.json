@@ -594,6 +594,8 @@
     "listening_footer": "कोई अकाउंट नहीं। आप कहाँ रहे, इसकी कोई सर्वर कॉपी नहीं। रिकॉर्डिंग चलने के दौरान एक जारी सूचना दिखती है।",
     "listening_journal": "आपका जर्नल",
     "listening_journal_where": "सिर्फ़ यह फ़ोन",
+    "listening_save_battery": "रुके रहने पर बैटरी बचाएँ",
+    "listening_save_battery_body": "एक जगह 5 मिनट रहने पर GPS रुक जाता है; चलने पर फिर चालू हो जाता है",
     "listening_mode_visits_body": "सिर्फ़ जहाँ आप रुकते हैं, संतुलित-पावर स्थान के साथ और पड़ावों के बीच कोई रूट नहीं।",
     "listening_place_names": "जगहों के नाम",
     "listening_place_names_body": "नेटवर्क जियोकोडिंग एक मानचित्र सेवा से पूछती है",
@@ -2271,6 +2273,7 @@
       "one": "%d तस्वीर",
       "other": "%d तस्वीरें"
     },
+    "visit_open_in_maps_failed": "इस विज़िट को खोलने के लिए कोई मैप ऐप नहीं मिला।",
     "outing_figure_moving": "गतिमान समय",
     "outing_figure_average": "औसत",
     "outing_figure_climb": "चढ़ाई",
@@ -2282,9 +2285,6 @@
     "outing_moving_hours": "%1$d घं",
     "outing_moving_minutes": "%1$d मि",
     "outing_moving_seconds": "%1$d से",
-    "outing_figure_unavailable": "—",
-    "visit_open_in_maps_failed": "इस विज़िट को खोलने के लिए कोई मैप ऐप नहीं मिला।",
-    "listening_save_battery": "स्थिर रहने पर बैटरी बचाएँ",
-    "listening_save_battery_body": "एक ही जगह 5 मिनट रहने पर GPS को आराम देता है; चलने पर फिर चालू हो जाता है"
+    "outing_figure_unavailable": "—"
   }
 }

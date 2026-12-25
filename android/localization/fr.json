@@ -609,6 +609,8 @@
     "listening_footer": "Pas de compte. Aucune copie serveur de vos déplacements. L’enregistrement affiche une notification permanente pendant qu’il est actif.",
     "listening_journal": "Votre journal",
     "listening_journal_where": "Ce téléphone uniquement",
+    "listening_save_battery": "Économiser la batterie à l’arrêt",
+    "listening_save_battery_body": "Met le GPS en pause après 5 min au même endroit ; il reprend dès que vous bougez",
     "listening_mode_visits_body": "Uniquement les lieux où vous restez, avec une localisation économe en énergie et sans trajet entre les arrêts.",
     "listening_place_names": "Noms de lieux",
     "listening_place_names_body": "Le géocodage réseau interroge un service de cartographie",
@@ -2333,6 +2335,7 @@
       "many": "%d de photos",
       "other": "%d photos"
     },
+    "visit_open_in_maps_failed": "Aucune application de cartes trouvée pour ouvrir cette visite.",
     "outing_figure_moving": "En mouvement",
     "outing_figure_average": "Moy.",
     "outing_figure_climb": "Dénivelé",
@@ -2344,9 +2347,6 @@
     "outing_moving_hours": "%1$d h",
     "outing_moving_minutes": "%1$d min",
     "outing_moving_seconds": "%1$d s",
-    "outing_figure_unavailable": "—",
-    "visit_open_in_maps_failed": "Aucune application de cartes trouvée pour ouvrir cette visite.",
-    "listening_save_battery": "Économiser la batterie à l’arrêt",
-    "listening_save_battery_body": "Met le GPS au repos après 5 min au même endroit ; il se réveille dès que vous bougez"
+    "outing_figure_unavailable": "—"
   }
 }

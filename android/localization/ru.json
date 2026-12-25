@@ -624,6 +624,8 @@
     "listening_footer": "Без аккаунта. Никаких копий ваших перемещений на сервере. Во время записи отображается постоянное уведомление.",
     "listening_journal": "Ваш журнал",
     "listening_journal_where": "Только на этом телефоне",
+    "listening_save_battery": "Экономить заряд без движения",
+    "listening_save_battery_body": "Приостанавливает GPS после 5 мин на одном месте; при движении он снова включается",
     "listening_mode_visits_body": "Только места, где вы задерживаетесь: энергосберегающее определение местоположения, без маршрута между остановками.",
     "listening_place_names": "Названия мест",
     "listening_place_names_body": "Сетевое геокодирование обращается к картографической службе",
@@ -2395,6 +2397,7 @@
       "many": "%d фото",
       "other": "%d фото"
     },
+    "visit_open_in_maps_failed": "Не найдено приложение карт, чтобы открыть это посещение.",
     "outing_figure_moving": "В движении",
     "outing_figure_average": "Средн.",
     "outing_figure_climb": "Подъём",
@@ -2406,9 +2409,6 @@
     "outing_moving_hours": "%1$d ч",
     "outing_moving_minutes": "%1$d мин",
     "outing_moving_seconds": "%1$d с",
-    "outing_figure_unavailable": "—",
-    "visit_open_in_maps_failed": "Не найдено приложение карт, чтобы открыть это посещение.",
-    "listening_save_battery": "Экономить заряд в покое",
-    "listening_save_battery_body": "Отключает GPS после 5 мин на одном месте; при движении включается снова"
+    "outing_figure_unavailable": "—"
   }
 }

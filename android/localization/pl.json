@@ -624,6 +624,8 @@
     "listening_footer": "Bez konta. Bez kopii Twoich lokalizacji na serwerze. Podczas rejestrowania widoczne jest stałe powiadomienie.",
     "listening_journal": "Twój dziennik",
     "listening_journal_where": "Tylko ten telefon",
+    "listening_save_battery": "Oszczędzaj baterię w bezruchu",
+    "listening_save_battery_body": "Wstrzymuje GPS po 5 min w jednym miejscu; ruch włącza go ponownie",
     "listening_mode_visits_body": "Tylko miejsca, w których przebywasz, z lokalizacją oszczędzającą energię i bez tras między postojami.",
     "listening_place_names": "Nazwy miejsc",
     "listening_place_names_body": "Geokodowanie sieciowe pyta usługę map",
@@ -2395,6 +2397,7 @@
       "many": "%d zdjęć",
       "other": "%d zdjęcia"
     },
+    "visit_open_in_maps_failed": "Nie znaleziono aplikacji map, w której można otworzyć tę wizytę.",
     "outing_figure_moving": "W ruchu",
     "outing_figure_average": "Śr.",
     "outing_figure_climb": "Podejście",
@@ -2406,9 +2409,6 @@
     "outing_moving_hours": "%1$d godz.",
     "outing_moving_minutes": "%1$d min",
     "outing_moving_seconds": "%1$d s",
-    "outing_figure_unavailable": "—",
-    "visit_open_in_maps_failed": "Nie znaleziono aplikacji map, w której można otworzyć tę wizytę.",
-    "listening_save_battery": "Oszczędzaj baterię w bezruchu",
-    "listening_save_battery_body": "Usypia GPS po 5 min w jednym miejscu; ruch ponownie go wybudza"
+    "outing_figure_unavailable": "—"
   }
 }
