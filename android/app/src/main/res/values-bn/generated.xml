@@ -1068,7 +1068,11 @@
     <string name="outing_duration_summary">%1$d ঘ %2$d মি · %3$s</string>
     <string name="outing_edit">আউটিং সম্পাদনা করুন</string>
     <string name="outing_export">আউটিং রপ্তানি করুন</string>
+    <string name="outing_figure_average">গড়</string>
+    <string name="outing_figure_climb">চড়াই</string>
     <string name="outing_figure_duration">সময়কাল</string>
+    <string name="outing_figure_moving">চলমান সময়</string>
+    <string name="outing_figure_unavailable">—</string>
     <string name="outing_format">আউটিং ফাইলের ফরম্যাট</string>
     <string name="outing_format_explanation">JSON ও CSV-তে আউটিংয়ের সারাংশ থাকে। Markdown-এ ভিজিট ও প্রতিটি রুট পয়েন্টও থাকে। রুট ফরম্যাটে শুধু পয়েন্ট থাকে।</string>
     <plurals name="outing_glitch_count">
@@ -1078,6 +1082,10 @@
     <string name="outing_inferred_explanation">এই আউটিং আমদানি করা বা পুরোনো রুট পয়েন্টের ফাঁক থেকে অনুমান করা। এর সীমানা আপনার অনুমিত-আউটিং সেটিংস অনুসরণ করে।</string>
     <string name="outing_linked_visits">সংযুক্ত ভিজিট</string>
     <string name="outing_load_error">এই আউটিং লোড করা যায়নি। এটি হয়তো মুছে ফেলা হয়েছে।</string>
+    <string name="outing_moving_hours">%1$d ঘ</string>
+    <string name="outing_moving_hours_minutes">%1$d ঘ %2$d মি</string>
+    <string name="outing_moving_minutes">%1$d মি</string>
+    <string name="outing_moving_seconds">%1$d সে</string>
     <string name="outing_point_summary">%1$s · %2$s</string>
     <plurals name="outing_sampled">
         <item quantity="one">মানচিত্রটি নমুনাভিত্তিক; পরিসংখ্যানে সম্পূর্ণ %d টি পয়েন্ট অন্তর্ভুক্ত।</item>
@@ -1086,6 +1094,10 @@
     <string name="outing_save">আউটিং সংরক্ষণ করুন</string>
     <string name="outing_save_error">আপনার আউটিংয়ের পরিবর্তন সংরক্ষণ করা যায়নি।</string>
     <string name="outing_show_map">মানচিত্রে দেখান</string>
+    <string name="outing_speed_description">যাত্রার সময় গতি</string>
+    <string name="outing_speed_description_top">যাত্রার সময় গতি। সর্বোচ্চ গতি %1$d %2$s</string>
+    <string name="outing_speed_title">গতি</string>
+    <string name="outing_speed_top">সর্বোচ্চ %1$d %2$s</string>
     <string name="outing_view_complete">সম্পূর্ণ আউটিং দেখুন</string>
     <string name="paywall_badge_once">এককালীন</string>
     <string name="paywall_badge_trial">%1$d দিন বিনামূল্যে</string>

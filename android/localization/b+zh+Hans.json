@@ -1,7 +1,7 @@
 {
   "locale": "b+zh+Hans",
   "catalogLocale": "zh-Hans",
-  "defaultSourceSha256": "1bcd173a2da76bfb76e285f23cad4eea9953a30a1ff6fcecf3add49916548b33",
+  "defaultSourceSha256": "b5fc8f927439515f2f04a1f0bc8efdfcff8472b1f0acb14deb42be0394d099f4",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -2212,6 +2212,18 @@
     "photo_suggestions_photos": {
       "other": "%d 张照片"
     },
-    "visit_open_in_maps_failed": "未找到可打开此到访的地图应用。"
+    "visit_open_in_maps_failed": "未找到可打开此到访的地图应用。",
+    "outing_figure_moving": "移动时间",
+    "outing_figure_average": "平均",
+    "outing_figure_climb": "爬升",
+    "outing_speed_title": "速度",
+    "outing_speed_top": "最高 %1$d %2$s",
+    "outing_speed_description": "行程中的速度",
+    "outing_speed_description_top": "行程中的速度。最高速度 %1$d %2$s",
+    "outing_moving_hours_minutes": "%1$d小时%2$d分",
+    "outing_moving_hours": "%1$d小时",
+    "outing_moving_minutes": "%1$d分",
+    "outing_moving_seconds": "%1$d秒",
+    "outing_figure_unavailable": "—"
   }
 }
