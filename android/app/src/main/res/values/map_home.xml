@@ -53,6 +53,11 @@
     <string name="map_home_days_title">Days in this range</string>
     <string name="map_home_layers_kicker">What the map shows</string>
     <string name="map_home_layer_visits">Visits</string>
+    <string name="map_home_layer_visits_help_any">Every stop, coloured by place</string>
+    <string name="map_home_layer_visits_help_min">Stops longer than %1$d min, coloured by place</string>
+    <string name="map_home_layer_shortest_stop">Shortest stop</string>
+    <string name="map_home_layer_any_length">Any length</string>
+    <string name="map_home_layer_minutes">%1$d min</string>
     <string name="map_home_layer_visits_help">Stops longer than 5 min, coloured by place</string>
     <string name="map_home_layer_path">Travel path</string>
     <string name="map_home_layer_path_help">Your trail for the chosen days</string>

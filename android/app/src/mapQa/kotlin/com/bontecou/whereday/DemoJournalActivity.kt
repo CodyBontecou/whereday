@@ -22,6 +22,8 @@ open class DemoJournalActivity:androidx.activity.ComponentActivity() {
     protected open val googleImport:String? get()=intent.getStringExtra("google_import")
     /** Subclass: seed the Places library fixture (see [seedPlaces]) instead of the San Francisco week. */
     protected open val placesDemo:Boolean get()=false
+    /** Subclasses seed only today's four stops of different lengths (see [seedShortStops]). */
+    protected open val shortStops:Boolean get()=false
     override fun onCreate(state:android.os.Bundle?) {
         super.onCreate(state)
         check(packageName.endsWith(".mapqa")) {"Demo data is for the disposable QA package only"}
@@ -29,6 +31,7 @@ open class DemoJournalActivity:androidx.activity.ComponentActivity() {
         lifecycleScope.launch {
             graph.journalClear.clear().join()
             if(placesDemo) withContext(Dispatchers.IO) {seedPlaces(graph)}
+            else if(shortStops) withContext(Dispatchers.IO) {seedShortStops(graph)}
             else if(!(intent.getBooleanExtra("clear",false) || googleImport!=null)) withContext(Dispatchers.IO) {seed(graph)}
             graph.preferences.update {it.copy(onboarded=true,accessGateCleared=true,networkGeocoding=false,inferredEnabled=false,
                 map=MapLayerSettings(online=intent.getBooleanExtra("online",true),visitSuggestions=intent.getBooleanExtra("suggestions",false)))}
@@ -96,6 +99,14 @@ open class DemoJournalActivity:androidx.activity.ComponentActivity() {
     private val park=Stop("Dolores Park",Coordinate(37.7596,-122.4269))
     private val market=Stop("Bi-Rite Market",Coordinate(37.7616,-122.4256))
 
+    /** Today, from midnight: Home 40 min, a quick 8 min stop, a 12 min stop, then the Mission Office, still ongoing. */
+    private suspend fun seedShortStops(graph:AppGraph) {
+        val today=LocalDate.now(ZoneId.systemDefault()).atStartOfDay(ZoneId.systemDefault()).toInstant()
+        fun m(minutes:Long)=today.plus(Duration.ofMinutes(minutes))
+        var serial=0
+        day(graph,listOf(Triple(home,m(0),m(40)),Triple(ferry,m(41),m(49)),Triple(tartine,m(50),m(62)),Triple(office,m(63),null)),{"demo-$it-${serial++}"})
+    }
+
     private suspend fun seed(graph:AppGraph) {
         val zone=ZoneId.systemDefault()
         val now=Instant.now()
@@ -152,6 +163,8 @@ open class DemoJournalActivity:androidx.activity.ComponentActivity() {
     private fun jitter(c:Coordinate,i:Int,size:Double)=Coordinate(c.latitude+sin(i*1.7)*size,c.longitude+cos(i*2.3)*size)
 }
 
+/** QA-only: today holds four stops (40 min, 8 min, 12 min and one ongoing) for the Layers "Shortest stop" test. */
+class DemoShortStopActivity:DemoJournalActivity() {override val shortStops get()=true}
 /** QA-only: empty journal, then the Google import review on a synthetic raw file with a 30-minute stationary cluster. */
 class DemoGoogleRawDwellActivity:DemoJournalActivity() {override val googleImport:String get()="raw-dwell"}
 /** QA-only: empty journal, then the Google import review on a synthetic raw file with no dwell. */
