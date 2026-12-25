@@ -54,54 +54,9 @@ jobs:
         with:
           category: /language:${{ matrix.language }}
 
-  # Our Macs first (any runner labelled whereday-mac: the mini, later the MacBook); GitHub-hosted macOS
-  # only for fork PRs and Dependabot runs (outside code never runs on our Macs) and as a last
-  # resort when none of our runners is online. Without the CI_RUNNER_TOKEN secret it can't see
-  # the runners and picks our Macs. The fork check here is not the security boundary: a fork's
-  # pull_request run uses the fork's copy of this file. "Require approval for all external
-  # contributors" (already set) is.
-  pick-runner:
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    outputs:
-      macos: ${{ steps.pick.outputs.macos }}
-      where: ${{ steps.pick.outputs.where }}
-    steps:
-      - name: Choose our Macs or hosted macOS
-        id: pick
-        env:
-          RUNNER_TOKEN: ${{ secrets.CI_RUNNER_TOKEN }}
-          SAME_REPO: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
-          ACTOR: ${{ github.actor }}
-        run: |
-          set -uo pipefail
-          label=whereday-mac
-          hosted='"macos-latest"'
-          mac="[\"self-hosted\",\"macOS\",\"$label\"]"
-          pick() {
-            echo "macos=$1" >> "$GITHUB_OUTPUT"
-            echo "where=$2" >> "$GITHUB_OUTPUT"
-            echo "macOS jobs run on: $2 ($3)"
-            exit 0
-          }
-          [ "$SAME_REPO" = true ] || pick "$hosted" hosted "pull request from a fork"
-          case "$ACTOR" in dependabot*) pick "$hosted" hosted "Dependabot run" ;; esac
-          [ -n "$RUNNER_TOKEN" ] || pick "$mac" mac "no CI_RUNNER_TOKEN, so our Macs by default"
-          online=$(curl -fsS --max-time 20 \
-            -H "Authorization: Bearer $RUNNER_TOKEN" \
-            -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/runners?per_page=100" |
-            jq --arg l "$label" '[.runners[] | select(.status == "online") | select(any(.labels[]; .name == $l))] | length') \
-            || pick "$mac" mac "could not list runners, so our Macs by default"
-          [ "${online:-0}" -gt 0 ] && pick "$mac" mac "$online runner(s) online"
-          pick "$hosted" hosted "no runner online"
-
   analyze-nightly:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-    needs: pick-runner
-    # Swift on our Macs (see pick-runner; hosted macos-latest only as a last resort), java-kotlin on Ubuntu.
-    runs-on: ${{ matrix.language == 'swift' && fromJSON(needs.pick-runner.outputs.macos) || matrix.os }}
+    runs-on: ${{ matrix.os }}
     # Swift: the IsoMe build under CodeQL's tracer (the XCTest job's build alone is most of its 30 minutes).
     timeout-minutes: ${{ matrix.language == 'swift' && 120 || 60 }}
     permissions:
@@ -112,6 +67,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          # Swift stays on hosted macOS: on our Macs (macOS 27) CodeQL 2.27.7's tracer, injected into every
+          # process, is refused for system binaries such as git, so database creation fails (screentime.md
+          # run 51863035488, 2026-12-25).
           - language: swift
             os: macos-latest
           - language: java-kotlin
@@ -138,11 +96,7 @@ jobs:
         working-directory: android
         run: sdkmanager 'platforms;android-36' 'build-tools;35.0.0' "ndk;$(python3 scripts/verify_native_provenance.py --print-ndk-version)"
 
-      # swift: Xcode 27.3 on our Macs (no sudo; exports DEVELOPER_DIR), as in xcodebuild-tests.yml; hosted runs use
-      # the image's default Xcode.
-      - name: Select Xcode 27.3 (our Macs)
-        if: matrix.language == 'swift' && runner.environment == 'self-hosted'
-        run: '"$HOME/ci-hooks/select-xcode.sh" 27.3'
+      # swift: the runner's default Xcode, as in xcodebuild-tests.yml.
       - name: Show Xcode version
         if: matrix.language == 'swift'
         run: xcodebuild -version
@@ -153,14 +107,12 @@ jobs:
           build-mode: manual
 
       # The XCTest workflow's project, scheme and configuration (scripts/test-ios.sh), as a build for any simulator
-      # without signing: CodeQL needs the compilation, not a runnable app. A fresh DerivedData in the job's temp
-      # folder, so a persistent folder on our Macs never skips compiling under the tracer.
+      # without signing: CodeQL needs the compilation, not a runnable app.
       - name: Build IsoMe (iOS Simulator)
         if: matrix.language == 'swift'
         run: >-
           xcodebuild build -project IsoMe.xcodeproj -scheme IsoMe -configuration Debug
           -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO
-          -derivedDataPath "$RUNNER_TEMP/codeql-derived"
 
       # The debug variants of every Android module (the app pulls in the JVM modules). A fresh runner has no build
       # output and the build cache is off, so every Kotlin/Java source compiles under the tracer.
@@ -176,7 +128,7 @@ jobs:
   # Scheduled runs only: a manual dispatch has someone watching it.
   report:
     name: Report nightly result
-    needs: [analyze-pr, pick-runner, analyze-nightly]
+    needs: [analyze-pr, analyze-nightly]
     if: always() && github.event_name == 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 5
