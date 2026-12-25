@@ -13,6 +13,7 @@
         <activity android:name=".DemoJournalActivity" android:exported="true" />
         <activity android:name=".DemoMyselfStagingActivity" android:exported="true" />
         <activity android:name=".DemoMyselfPlanEndedActivity" android:exported="true" />
+        <activity android:name=".DemoShortStopActivity" android:exported="true" />
         <activity android:name=".DemoStationaryRecordingActivity" android:exported="true" />
         <activity android:name=".DemoStationaryHoldActivity" android:exported="true" />
         <activity android:name=".DemoGoogleRawDwellActivity" android:exported="true" />

@@ -122,7 +122,7 @@ internal val LocalTabBarHidden=compositionLocalOf<MutableState<Boolean>?> {null}
     val replayAvailable=window!=null && (if(showOutliers) window.summary.count else window.summary.count-window.summary.outlierCount)>=2
 
     Box(Modifier.fillMaxSize().background(colors.surface).semantics {testTagsAsResourceId=true}) {
-        JournalMap(window?.points.orEmpty(),window?.visits.orEmpty(),Modifier.fillMaxSize(),endpoints=window?.endpoints ?: RouteEndpoints(),showOutliers=showOutliers,onOutliers=onOutliers,
+        JournalMap(window?.points.orEmpty(),layers.filterVisits(window?.visits.orEmpty()),Modifier.fillMaxSize(),endpoints=window?.endpoints ?: RouteEndpoints(),showOutliers=showOutliers,onOutliers=onOutliers,
             onVisitSelected={visit->
                 // With the shared inspector already open, another visit queues there (it waits for an explicit close).
                 if(visitInspectionActive && onVisitOpened!=null) {onVisitOpened(visit);return@JournalMap}

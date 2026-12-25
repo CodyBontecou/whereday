@@ -1,6 +1,6 @@
 {
   "locale": "ru",
-  "defaultSourceSha256": "0feeeb396977b9297c0883cb3181aafa952bad9bbcab77339808683b334c39de",
+  "defaultSourceSha256": "cede1d950301341c9d7cfe8a5a862fbef83ec0efbda977cd7a7beda9f2a4e079",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -2544,6 +2544,11 @@
     "outing_moving_hours": "%1$d ч",
     "outing_moving_minutes": "%1$d мин",
     "outing_moving_seconds": "%1$d с",
-    "outing_figure_unavailable": "—"
+    "outing_figure_unavailable": "—",
+    "map_home_layer_visits_help_any": "Каждая остановка, цветом места",
+    "map_home_layer_visits_help_min": "Остановки дольше %1$d мин, цветом места",
+    "map_home_layer_shortest_stop": "Самая короткая остановка",
+    "map_home_layer_any_length": "Любая длина",
+    "map_home_layer_minutes": "%1$d мин"
   }
 }

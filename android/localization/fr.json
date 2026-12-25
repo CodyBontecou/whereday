@@ -1,6 +1,6 @@
 {
   "locale": "fr",
-  "defaultSourceSha256": "0feeeb396977b9297c0883cb3181aafa952bad9bbcab77339808683b334c39de",
+  "defaultSourceSha256": "cede1d950301341c9d7cfe8a5a862fbef83ec0efbda977cd7a7beda9f2a4e079",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -2478,6 +2478,11 @@
     "outing_moving_hours": "%1$d h",
     "outing_moving_minutes": "%1$d min",
     "outing_moving_seconds": "%1$d s",
-    "outing_figure_unavailable": "—"
+    "outing_figure_unavailable": "—",
+    "map_home_layer_visits_help_any": "Chaque arrêt, coloré par lieu",
+    "map_home_layer_visits_help_min": "Arrêts de plus de %1$d min, colorés par lieu",
+    "map_home_layer_shortest_stop": "Arrêt le plus court",
+    "map_home_layer_any_length": "Toute durée",
+    "map_home_layer_minutes": "%1$d min"
   }
 }
