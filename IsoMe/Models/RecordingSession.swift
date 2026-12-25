@@ -462,6 +462,9 @@ struct RouteMetrics {
     struct SpeedSample: Identifiable {
         let date: Date
         let metersPerSecond: Double
+        /// True when no interval between fixes is centred in this bucket, so its speed is borrowed from
+        /// the interval that spans it. Such buckets draw the chart but are no extra evidence of speed.
+        let isFilled: Bool
         var id: Date { date }
     }
 
@@ -531,7 +534,7 @@ struct RouteMetrics {
     /// Whether enough of the route was covered faster than anyone walks, runs or cycles.
     var hasSustainedMotorizedSpeed: Bool {
         guard !speedSamples.isEmpty else { return false }
-        let fast = speedSamples.filter { $0.metersPerSecond > Self.motorizedSpeedThreshold }.count
+        let fast = speedSamples.filter { !$0.isFilled && $0.metersPerSecond > Self.motorizedSpeedThreshold }.count
         return fast >= Self.minimumMotorizedBuckets
             && Double(fast) / Double(speedSamples.count) >= Self.minimumMotorizedShare
     }
@@ -561,7 +564,9 @@ struct RouteMetrics {
         return total
     }
 
-    /// Average speed per time bucket, so single-fix spikes don't dominate the chart.
+    /// Average speed per time bucket, so single-fix spikes don't dominate the chart. When fixes are further
+    /// apart than a bucket, the buckets in between take the speed of the interval that spans them: they are
+    /// not stops.
     private static func speedSamples(for points: [LocationPoint]) -> [SpeedSample] {
         guard let first = points.first, let last = points.last, points.count > 1 else { return [] }
         let duration = last.timestamp.timeIntervalSince(first.timestamp)
@@ -580,12 +585,20 @@ struct RouteMetrics {
             distances[bucket] += previous.distance(to: current)
             times[bucket] += interval
         }
+        var next = 1
         return (0..<bucketCount).map { bucket in
-            let speed = times[bucket] > 0 ? distances[bucket] / times[bucket] : 0
-            return SpeedSample(
-                date: first.timestamp.addingTimeInterval((Double(bucket) + 0.5) * bucketLength),
-                metersPerSecond: speed
-            )
+            let center = (Double(bucket) + 0.5) * bucketLength
+            let isFilled = times[bucket] <= 0
+            let speed: Double
+            if isFilled {
+                // The last bucket can be centred past the final fix; it belongs to the last interval.
+                while next < points.count - 1, points[next].timestamp.timeIntervalSince(first.timestamp) < center { next += 1 }
+                let interval = points[next].timestamp.timeIntervalSince(points[next - 1].timestamp)
+                speed = interval > 0 ? points[next - 1].distance(to: points[next]) / interval : 0
+            } else {
+                speed = distances[bucket] / times[bucket]
+            }
+            return SpeedSample(date: first.timestamp.addingTimeInterval(center), metersPerSecond: speed, isFilled: isFilled)
         }
     }
 }

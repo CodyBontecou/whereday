@@ -396,7 +396,7 @@ struct LocationMapView: View {
         .onChange(of: canPresentVisitRoute) { _, ready in
             if ready { openManualVisitRoute() }
         }
-        .sheet(item: $deepLinkedVisit) { visit in
+        .sheet(item: $deepLinkedVisit, onDismiss: { AppReviewPromptCoordinator.shared.sheetDidClose() }) { visit in
             NavigationStack { VisitDetailView(visit: visit, viewModel: viewModel) }
         }
         .sheet(item: $calendarDraft) { draft in
@@ -459,7 +459,7 @@ struct LocationMapView: View {
             if id != dismissedFocusedVisitID { dismissedFocusedVisitID = nil }
             focusCompanionVisit()
         }
-        .sheet(item: selectedVisitSheet) { visit in
+        .sheet(item: selectedVisitSheet, onDismiss: { AppReviewPromptCoordinator.shared.sheetDidClose() }) { visit in
             VisitQuickView(visit: visit, viewModel: viewModel, candidates: presentation == .home ? visitCandidates : nil)
                 .presentationDetents([.medium, .large])
                 // The map stays live above the sheet, so its numbered pins can be tapped too.
@@ -1741,7 +1741,10 @@ struct LocationMapView: View {
             visit: visit,
             monthVisitOrdinal: monthVisitOrdinal(for: visit),
             photoCount: photos(for: visit).count,
-            onConfirm: { viewModel.confirmVisit(visit) },
+            onConfirm: {
+                viewModel.confirmVisit(visit)
+                AppReviewPromptCoordinator.shared.recordSuccess(.visitConfirmed)
+            },
             onDetails: { deepLinkedVisit = visit },
             onPhotos: { openPhotos(for: visit) },
             onClose: closeInspector,

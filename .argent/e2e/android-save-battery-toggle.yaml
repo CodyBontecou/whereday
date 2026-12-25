@@ -1,0 +1,65 @@
+# Android "Save battery when still" setting (iOS parity, #483): How Whereday listens has the toggle row with its subtitle;
+# turning it off during a recording keeps recording and brings the route request back at once ("GPS back on." in the
+# activity log); the choice is still off after the app restarts.
+# The location provider is scripted (QaScriptedLocation, QA package only) and the phone never leaves, so the recording
+# is resting when the switch is turned off; the real fused request and the 100 m geofence need a device and are not covered.
+# Prerequisites: the disposable QA package com.bontecou.whereday.mapqa (never com.bontecou.whereday), freshly installed
+# with `./gradlew :app:installMapQa`, on an English Android emulator.
+# DemoStationaryHoldActivity (mapQa-only) skips onboarding, empties the journal, turns the setting on and starts the recording.
+# Side effects (QA package only): clears its journal, grants it location, leaves the setting off and the recording stopped.
+version: 3
+requires:
+  platform: android
+steps:
+  - echo: Grant location so the recording service may start.
+  - tool: settings-permissions
+    args: { action: grant, permission: location, bundleId: com.bontecou.whereday.mapqa }
+  - echo: Seed an onboarded app with the setting on and start the scripted recording that never moves.
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+      activity: com.bontecou.whereday.DemoStationaryHoldActivity
+  - await: { visible: { id: map-header-title }, timeout: 30000 }
+  - await: { visible: { id: map-recording-status }, timeout: 30000 }
+  - echo: Open How Whereday listens. The row and its subtitle are there, switched on, while recording.
+  - tap: { id: navigation-archive }
+  - await: { visible: { id: archive-settings } }
+  - tap: { id: archive-settings }
+  - await: { visible: { id: settings-screen } }
+  - tap: { id: settings-listening }
+  - await: { visible: { id: listening-screen } }
+  - await: { visible: { text: Recording places and routes }, timeout: 10000 }
+  - scroll-to: { target: { id: listening-save-battery } }
+  - await: { visible: { text: Save battery when still } }
+  - await: { visible: { text: Rests the GPS after 5 min in one place; moving wakes it again } }
+  - await: { visible: { id: listening-save-battery, checked: true } }
+  - echo: Turning it off during the recording keeps recording.
+  - tap: { id: listening-save-battery }
+  - await: { visible: { id: listening-save-battery, checked: false } }
+  - echo: The map still shows the recording.
+  - tap: { text: Back }
+  - tap: { text: Back }
+  - await: { visible: { id: navigation-map } }
+  - tap: { id: navigation-map }
+  - await: { visible: { id: map-recording-status, text: { matches: "RECORDING.*" } }, timeout: 10000 }
+  - echo: The activity log shows the GPS resting, then back on at once.
+  - tap: { id: navigation-archive }
+  - await: { visible: { id: archive-settings } }
+  - tap: { id: archive-settings }
+  - await: { visible: { id: settings-screen } }
+  - scroll-to: { target: { text: Support and about } }
+  - tap: { text: Support and about }
+  - tap: { text: View activity logs }
+  - await: { visible: { text: "GPS resting." }, timeout: 30000 }
+  - await: { visible: { text: "GPS back on." }, timeout: 10000 }
+  - echo: Restart the app (not the seeder); the setting is still off.
+  - tool: restart-app
+    args: { bundleId: com.bontecou.whereday.mapqa }
+  - await: { visible: { id: map-header-title }, timeout: 30000 }
+  - tap: { id: navigation-archive }
+  - await: { visible: { id: archive-settings } }
+  - tap: { id: archive-settings }
+  - await: { visible: { id: settings-screen } }
+  - tap: { id: settings-listening }
+  - scroll-to: { target: { id: listening-save-battery } }
+  - await: { visible: { id: listening-save-battery, checked: false } }

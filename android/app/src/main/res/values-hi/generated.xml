@@ -642,6 +642,8 @@
     <string name="listening_place_names">जगहों के नाम</string>
     <string name="listening_place_names_body">नेटवर्क जियोकोडिंग एक मानचित्र सेवा से पूछती है</string>
     <string name="listening_remember">इसे कितना याद रखना चाहिए?</string>
+    <string name="listening_save_battery">रुके रहने पर बैटरी बचाएँ</string>
+    <string name="listening_save_battery_body">एक जगह 5 मिनट रहने पर GPS रुक जाता है; चलने पर फिर चालू हो जाता है</string>
     <string name="listening_sends">वेबहुक और स्वचालित निर्यात</string>
     <string name="listening_status_off">अभी रिकॉर्डिंग नहीं हो रही</string>
     <string name="listening_status_on">जगहें और रूट रिकॉर्ड हो रहे हैं</string>
@@ -1192,7 +1194,11 @@
     <string name="outing_duration_summary">%1$d घं %2$d मि · %3$s</string>
     <string name="outing_edit">आउटिंग बदलें</string>
     <string name="outing_export">आउटिंग निर्यात करें</string>
+    <string name="outing_figure_average">औसत</string>
+    <string name="outing_figure_climb">चढ़ाई</string>
     <string name="outing_figure_duration">अवधि</string>
+    <string name="outing_figure_moving">गतिमान समय</string>
+    <string name="outing_figure_unavailable">—</string>
     <string name="outing_format">आउटिंग फ़ाइल फ़ॉर्मेट</string>
     <string name="outing_format_explanation">JSON और CSV में आउटिंग का सारांश होता है। Markdown में विज़िट और हर रूट पॉइंट भी शामिल होते हैं। रूट फ़ॉर्मेट में केवल पॉइंट होते हैं।</string>
     <plurals name="outing_glitch_count">
@@ -1202,6 +1208,10 @@
     <string name="outing_inferred_explanation">यह आउटिंग आयात किए गए या पुराने रूट पॉइंट के अंतराल से अनुमानित है। इसकी सीमाएँ आपकी अनुमानित-आउटिंग सेटिंग्स के अनुसार होती हैं।</string>
     <string name="outing_linked_visits">जुड़ी विज़िट</string>
     <string name="outing_load_error">यह आउटिंग लोड नहीं हो सकी। शायद इसे हटा दिया गया है।</string>
+    <string name="outing_moving_hours">%1$d घं</string>
+    <string name="outing_moving_hours_minutes">%1$d घं %2$d मि</string>
+    <string name="outing_moving_minutes">%1$d मि</string>
+    <string name="outing_moving_seconds">%1$d से</string>
     <string name="outing_point_summary">%1$s · %2$s</string>
     <plurals name="outing_sampled">
         <item quantity="one">मानचित्र नमूना है; आँकड़ों में पूरा %d पॉइंट शामिल है।</item>
@@ -1210,6 +1220,10 @@
     <string name="outing_save">आउटिंग सहेजें</string>
     <string name="outing_save_error">आपके आउटिंग बदलाव सहेजे नहीं जा सके।</string>
     <string name="outing_show_map">मानचित्र पर दिखाएँ</string>
+    <string name="outing_speed_description">यात्रा के दौरान गति</string>
+    <string name="outing_speed_description_top">यात्रा के दौरान गति। अधिकतम गति %1$d %2$s</string>
+    <string name="outing_speed_title">गति</string>
+    <string name="outing_speed_top">अधिकतम %1$d %2$s</string>
     <string name="outing_view_complete">पूरी सैर देखें</string>
     <string name="paywall_badge_once">एक बार</string>
     <string name="paywall_badge_trial">%1$d दिन मुफ़्त</string>
@@ -2058,6 +2072,8 @@
     <string name="visit_longitude">देशांतर</string>
     <string name="visit_name">नाम</string>
     <string name="visit_notes">टिप्पणियाँ</string>
+    <string name="visit_open_in_maps">मानचित्र में विज़िट खोलें</string>
+    <string name="visit_open_in_maps_failed">इस विज़िट को खोलने के लिए कोई मैप ऐप नहीं मिला।</string>
     <string name="visit_overlap_conflict">%1$s (%2$s–%3$s) इस पड़ाव के अंदर आता है, इसलिए इसे छोटा नहीं किया जा सकता। समय जाँचें, या दोनों विज़िट रखने के लिए सहेजें।</string>
     <string name="visit_overlap_message">ये समय %1$s की आपकी विज़िट से टकराते हैं। समय की समीक्षा करें या दोनों विज़िट सहेजें।</string>
     <string name="visit_overlap_now">अभी</string>

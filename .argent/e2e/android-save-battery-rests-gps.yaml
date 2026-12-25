@@ -1,0 +1,45 @@
+# Android "Save battery when still" (iOS parity, #483): during a recording with the setting on, a phone held within 50 m
+# for over 5 minutes of fix time makes the activity log say "GPS resting."; a fix more than 50 m away then logs
+# "GPS back on." and route points keep being saved after the move.
+# The location provider is scripted (QaScriptedLocation, QA package only): one fix a second, the first five stamped 75 s apart
+# (a 5-minute dwell), at one spot, then 200 m away about 15 s after the GPS rests. The detector, the request switch, the history writes
+# and the log are the app's own code; the real fused request and the 100 m geofence need a device and are not covered here.
+# Prerequisites: the disposable QA package com.bontecou.whereday.mapqa (never com.bontecou.whereday), freshly installed
+# with `./gradlew :app:installMapQa`, on an English Android emulator.
+# DemoStationaryRecordingActivity (mapQa-only) skips onboarding, empties the journal, turns the setting on and starts the recording.
+# Side effects (QA package only): clears its journal, grants it location, leaves a scripted recording running.
+version: 1
+requires:
+  platform: android
+steps:
+  - echo: Grant location so the recording service may start.
+  - tool: settings-permissions
+    args: { action: grant, permission: location, bundleId: com.bontecou.whereday.mapqa }
+  - echo: Seed an onboarded app with the setting on and start the scripted recording.
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+      activity: com.bontecou.whereday.DemoStationaryRecordingActivity
+  - await: { visible: { id: map-header-title }, timeout: 30000 }
+  - await: { idle: true }
+  - echo: Open Settings, then Support, then the activity logs.
+  - tap: { id: navigation-archive }
+  - await: { visible: { id: archive-settings } }
+  - tap: { id: archive-settings }
+  - await: { visible: { id: settings-screen } }
+  - scroll-to: { target: { text: Support and about } }
+  - tap: { text: Support and about }
+  - await: { visible: { text: View activity logs }, timeout: 10000 }
+  - tap: { text: View activity logs }
+  - await: { visible: { id: activity-logs-screen }, timeout: 10000 }
+  - echo: Still for over 5 minutes of fix time, the GPS rests.
+  - await: { visible: { text: "GPS resting." }, timeout: 60000 }
+  - echo: A fix 200 m away wakes it again.
+  - await: { visible: { text: "GPS back on." }, timeout: 90000 }
+  - echo: Back on the map, the live path keeps growing after the move (at most 16 fixes come before the move, so 25 means points saved since).
+  - tap: { text: Back }
+  - tap: { text: Back }
+  - tap: { text: Back }
+  - await: { visible: { id: navigation-map }, timeout: 10000 }
+  - tap: { id: navigation-map }
+  - await: { visible: { text: { matches: ".*of (2[5-9]|[3-9][0-9]|[0-9]{3,}) points shown.*" } }, timeout: 60000 }

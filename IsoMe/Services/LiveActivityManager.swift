@@ -2,6 +2,7 @@ import ActivityKit
 import Foundation
 import CoreLocation
 import UIKit
+import SwiftData
 import WidgetKit
 
 /// Manages the Live Activity for location tracking
@@ -302,6 +303,119 @@ extension LiveActivityManager {
             distanceMeters: snapshot.distanceMeters,
             usesMetricDistanceUnits: snapshot.usesMetricDistanceUnits,
             recordedDayCount: snapshot.recordedDayCount
+        )
+    }
+}
+
+// MARK: - Atlas widget snapshot
+
+extension LiveActivityManager {
+    /// The Atlas widget's snapshot for the year of `now`. `summaries` need only cover the current
+    /// year and the 30-day window (which can reach into last year), so the store is never read in
+    /// full. Inks follow the order of `summaries` with Home first, like the Atlas tab's Year range.
+    nonisolated static func atlasWidgetSnapshot(
+        summaries: [CountryDaySummary],
+        homeCountryCode: String?,
+        now: Date = Date(),
+        timeZone: TimeZone = .current
+    ) -> AtlasWidgetSnapshot {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = timeZone
+        let year = calendar.component(.year, from: now)
+        let window = CountryAtlas(summaries: summaries, homeCountryCode: homeCountryCode)
+        let yearAtlas = CountryAtlas(summaries: summaries, year: year, homeCountryCode: homeCountryCode)
+        var recent: [AtlasWidgetSnapshot.Day] = []
+        for offset in (0..<AtlasWidgetSnapshot.squareCount).reversed() {
+            guard let date = calendar.date(byAdding: .day, value: -offset, to: now) else { continue }
+            let id = CountryDayCalculator.dayIdentifier(date, timeZone: timeZone)
+            if let code = window.countriesByDay[id]?.first?.countryCode {
+                recent.append(.init(day: id, inkIndex: window.inkIndex(for: code)))
+            }
+        }
+        return AtlasWidgetSnapshot(
+            year: year,
+            days: recent,
+            countryCount: yearAtlas.summaries.count,
+            recordedDayCount: yearAtlas.countriesByDay.count
+        )
+    }
+
+    /// Saves the Atlas snapshot and reloads the widget when it changed.
+    nonisolated static func publishAtlasWidgetSnapshot(_ snapshot: AtlasWidgetSnapshot) {
+        guard snapshot != AtlasWidgetSnapshot.load() else { return }
+        snapshot.save()
+        WidgetCenter.shared.reloadTimelines(ofKind: AtlasWidgetSnapshot.widgetKind)
+    }
+}
+
+/// The one path that refreshes the Atlas widget: call `requestRefresh()` wherever country days can change.
+/// It reads only this year's (and the last 30 days') visits, points and stays on a background
+/// context, off the main actor, writes the snapshot to the App Group and reloads the widget when it changed.
+/// Requests within a couple of seconds share one run.
+actor AtlasWidgetPublisher {
+    static let shared = AtlasWidgetPublisher()
+    private static let coalesceDelay: Duration = .seconds(2)
+    private var scheduled = false
+    private var needsAnotherRun = false
+    private var container: ModelContainer?
+
+    nonisolated static func requestRefresh() {
+        Task { await shared.schedule() }
+    }
+
+    /// Refreshes on launch, foreground, background and the app's visit-change notifications.
+    func startObserving(container: ModelContainer) {
+        guard self.container == nil else { return }
+        self.container = container
+        let names: [Notification.Name] = [.manualVisitsChanged, .watchLocationDataImported, .appDidBecomeActive, .appDidEnterBackground]
+        for name in names {
+            NotificationCenter.default.addObserver(forName: name, object: nil, queue: nil) { _ in
+                AtlasWidgetPublisher.requestRefresh()
+            }
+        }
+        schedule()
+    }
+
+    private func schedule() {
+        guard container != nil else { return }
+        if scheduled {
+            needsAnotherRun = true
+            return
+        }
+        scheduled = true
+        Task { await run() }
+    }
+
+    private func run() async {
+        repeat {
+            needsAnotherRun = false
+            try? await Task.sleep(for: Self.coalesceDelay)
+            if let container { Self.publishNow(container: container) }
+        } while needsAnotherRun
+        scheduled = false
+    }
+
+    nonisolated static func publishNow(container: ModelContainer, now: Date = Date(), timeZone: TimeZone = .current) {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = timeZone
+        let yearStart = calendar.date(from: DateComponents(year: calendar.component(.year, from: now), month: 1, day: 1)) ?? now
+        let windowStart = calendar.date(byAdding: .day, value: -(AtlasWidgetSnapshot.squareCount + 1), to: now) ?? now
+        // A day before the earliest day covers time-zone differences between a record and this device.
+        let start = (calendar.date(byAdding: .day, value: -1, to: min(yearStart, windowStart)) ?? min(yearStart, windowStart))
+        let firstDay = CountryDayCalculator.dayIdentifier(start, timeZone: timeZone)
+        let context = ModelContext(container)
+        let visits = (try? context.fetch(FetchDescriptor<Visit>(predicate: #Predicate {
+            $0.countryCode != nil && ($0.departedAt == nil || $0.departedAt! >= start)
+        }))) ?? []
+        let points = (try? context.fetch(FetchDescriptor<LocationPoint>(predicate: #Predicate {
+            $0.countryCode != nil && !$0.isOutlier && $0.timestamp >= start
+        }))) ?? []
+        let stays = (try? context.fetch(FetchDescriptor<CountryStay>(predicate: #Predicate { $0.lastDay >= firstDay }))) ?? []
+        let homes = (try? context.fetch(FetchDescriptor<SavedPlace>(predicate: #Predicate { $0.kindRaw == "home" }))) ?? []
+        let summaries = CountryDayCalculator.summaries(visits: visits, points: points, stays: stays, firstDay: firstDay, now: now)
+        let home = CountryAtlas.homeCountryCode(homePlaces: homes, visits: visits, points: points)
+        LiveActivityManager.publishAtlasWidgetSnapshot(
+            LiveActivityManager.atlasWidgetSnapshot(summaries: summaries, homeCountryCode: home, now: now, timeZone: timeZone)
         )
     }
 }

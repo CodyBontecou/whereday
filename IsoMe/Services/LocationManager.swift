@@ -17,6 +17,7 @@ final class LocationManager: NSObject, ObservableObject {
 
     private let locationManager = CLLocationManager()
     private var modelContext: ModelContext?
+    private var atlasWidgetPublishedAt: Date?
 
     // Published state
     @Published var authorizationStatus: CLAuthorizationStatus = .notDetermined
@@ -1310,6 +1311,7 @@ final class LocationManager: NSObject, ObservableObject {
             visit.geocodingCompleted = true
 
             try modelContext?.save()
+            AtlasWidgetPublisher.requestRefresh()
         } catch {
             // Mark as completed even on error to avoid retrying too often
             visit.geocodingCompleted = true
@@ -1413,7 +1415,18 @@ final class LocationManager: NSObject, ObservableObject {
             recordedDayCount: recordedDayNumber()
         )
 
+        publishAtlasWidgetSnapshotIfDue()
+
         WidgetCenter.shared.reloadAllTimelines()
+    }
+
+    /// Asks the Atlas widget helper to refresh, at most every 10 minutes while tracking;
+    /// other country-day changes call `AtlasWidgetPublisher.requestRefresh()` themselves.
+    private func publishAtlasWidgetSnapshotIfDue(now: Date = Date()) {
+        if let last = atlasWidgetPublishedAt, now.timeIntervalSince(last) < 600, last <= now,
+           Calendar.current.isDate(last, inSameDayAs: now) { return }
+        atlasWidgetPublishedAt = now
+        AtlasWidgetPublisher.requestRefresh()
     }
 
     func refreshDistanceUnitPreference() {

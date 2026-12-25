@@ -288,6 +288,7 @@ actor TimelineImportService {
             try Task.checkCancellation()
             // One save is intentional: an error/cancellation cannot leave half an import.
             try context.save()
+            AtlasWidgetPublisher.requestRefresh()
         } catch {
             context.rollback()
             throw error

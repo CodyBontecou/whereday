@@ -157,3 +157,32 @@ open class DemoMyselfStagingActivity:DemoJournalActivity() {
 
 /** As [DemoMyselfStagingActivity], with the staging test purchase ended: sends fail with "your Whereday plan isn't active". */
 class DemoMyselfPlanEndedActivity:DemoMyselfStagingActivity() {override val planEnded=true}
+
+/** QA-only: onboarded, empty journal, "Save battery when still" on and a recording started against a scripted provider
+ *  (see [com.bontecou.whereday.platform.QaScriptedLocation]): still for over 5 minutes of fix time, then 200 m away. */
+open class DemoStationaryRecordingActivity:androidx.activity.ComponentActivity() {
+    protected open val moveAfterRest get()=true
+    override fun onCreate(state:android.os.Bundle?) {
+        super.onCreate(state)
+        check(packageName.endsWith(".mapqa")) {"Demo data is for the disposable QA package only"}
+        val graph=AppGraph.from(this)
+        lifecycleScope.launch {
+            // Stop any recording left by an earlier run so its service starts again with the scripted provider.
+            com.bontecou.whereday.platform.RecordingService.stop(this@DemoStationaryRecordingActivity)
+            graph.journalClear.clear().join()
+            graph.preferences.update {it.copy(onboarded=true,accessGateCleared=true,networkGeocoding=false,inferredEnabled=false,saveBatteryWhenStill=true)}
+            com.bontecou.whereday.platform.QaScriptedLocation.moveAfterRest=moveAfterRest
+            com.bontecou.whereday.platform.QaScriptedLocation.enabled=true
+            com.bontecou.whereday.platform.ActivityLog.process.clear()
+            kotlinx.coroutines.delay(1_000)
+            com.bontecou.whereday.platform.RecordingService.start(this@DemoStationaryRecordingActivity)
+            startActivity(android.content.Intent(this@DemoStationaryRecordingActivity,MainActivity::class.java).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK or android.content.Intent.FLAG_ACTIVITY_CLEAR_TASK))
+            finish()
+        }
+    }
+}
+
+/** Same, but the scripted phone never leaves, so the recording stays resting. */
+class DemoStationaryHoldActivity:DemoStationaryRecordingActivity() {
+    override val moveAfterRest get()=false
+}

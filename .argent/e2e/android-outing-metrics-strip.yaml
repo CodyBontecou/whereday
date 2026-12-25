@@ -1,0 +1,30 @@
+# Android outing detail (#481): a seeded 20-minute walk with a climb shows the four-figure strip (Distance, Moving about 20m, Avg about 8 km/h, Climb +N m) and the SPEED chart labelled "top 8 km/h".
+# Prerequisites: the disposable QA package com.bontecou.whereday.mapqa (never com.bontecou.whereday) on an English
+# Android emulator, freshly installed from the mapQa build. A mapQa-only Demo*Activity skips onboarding and replaces the
+# journal with one synthetic outing today (not within ~20 minutes after midnight); every run starts from the same state.
+# Side effects (QA package only): replaces the QA package's history; the imperial variant stores a QA-only 1.5x font scale
+# and imperial units, and the other variants reset both.
+# Install first: `./gradlew :app:assembleMapQa` then `adb install -r app/build/outputs/apk/mapQa/app-mapQa.apk` from this branch. The runner does
+# not install apps; an older mapQa APK fails step 1 with "Activity class {...mapqa/...Demo*Activity} does not exist".
+version: 1
+requires:
+  platform: android
+steps:
+  - echo: Walking outing, metric units.
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+      activity: com.bontecou.whereday.DemoOutingMetricsActivity
+  - await: { visible: { id: map-day-peek }, timeout: 30000 }
+  - tap: { id: map-day-peek }
+  - await: { visible: { id: map-open-timeline }, timeout: 15000 }
+  - tap: { id: map-open-timeline }
+  - scroll-to: { target: { id: today-move-demo-outing-moving } }
+  - tap: { id: today-move-demo-outing-moving }
+  - scroll-to: { target: { id: outing-route-metrics } }
+  - await: { visible: { text: { matches: ".*20m.*" } }, timeout: 10000 }
+  - await: { visible: { text: { matches: ".*8 km/h.*" } }, timeout: 10000 }
+  - await: { visible: { text: { matches: ".*\\+\\d+ m.*" } }, timeout: 10000 }
+  - scroll-to: { target: { id: outing-speed-chart } }
+  - await: { visible: { text: { matches: "top 8 km/h" } }, timeout: 10000 }
+  - await: { visible: { id: outing-speed-times }, timeout: 10000 }

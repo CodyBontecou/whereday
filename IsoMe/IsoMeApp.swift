@@ -61,6 +61,11 @@ struct IsoMeApp: App {
                     handleDeepLink(url)
                 }
                 .task {
+                    // Country days change without a location update; keep the Atlas widget current.
+                    guard AppModelStore.openFailure == nil else { return }
+                    await AtlasWidgetPublisher.shared.startObserving(container: sharedModelContainer)
+                }
+                .task {
                     // Anonymous setup counts: region rule, then whatever the last session left queued.
                     await AppMilestoneRecorder.shared.start()
                 }
@@ -88,6 +93,7 @@ struct IsoMeApp: App {
             case .background:
                 // Reaching the background on its own means this launch didn't die.
                 LaunchGuard.confirmLaunch()
+                AppReviewPromptCoordinator.shared.appDidEnterBackground()
                 NotificationCenter.default.post(name: .appDidEnterBackground, object: nil)
                 DailyExportScheduler.shared.scheduleNextBackgroundRun()
                 RecapReminderScheduler.shared.noteBackground()
@@ -113,6 +119,8 @@ struct IsoMeApp: App {
             manualVisitRouter.open(url)
         case "stop":
             NotificationCenter.default.post(name: .stopTracking, object: nil)
+        case "atlas":
+            if let tab = MainTabOpenRequest.tab(forHost: url.host) { MainTabOpenRequest.shared.open(tab) }
         default:
             break
         }
@@ -147,6 +155,10 @@ enum AppReviewPromptSuccess: String, CaseIterable {
     case outingExport
     case historyImport
     case purchase
+    /// "Confirm" on a detected visit: the app placed the person correctly. Correcting a wrong place never counts.
+    case visitConfirmed
+    /// Closing a month recap that had enough recorded days to be worth reading.
+    case monthRecap
     /// The backup Settings makes right before Clear All Data: a destructive confirmation follows.
     case backupBeforeClear
     /// Scheduled exports, including the manual Run Now of a schedule.
@@ -154,12 +166,25 @@ enum AppReviewPromptSuccess: String, CaseIterable {
 
     var qualifies: Bool {
         switch self {
-        case .countryDaysExport, .folderExport, .obsidianExport, .shareExport, .outingExport, .historyImport, .purchase:
+        case .countryDaysExport, .folderExport, .obsidianExport, .shareExport, .outingExport, .historyImport, .purchase,
+             .visitConfirmed, .monthRecap:
             return true
         case .backupBeforeClear, .scheduledExport:
             return false
         }
     }
+
+    /// These finish inside a sheet that stays open (the visit sheet, the timeline), so the request waits
+    /// for that sheet to close instead of being skipped.
+    var waitsForSheetToClose: Bool {
+        switch self {
+        case .outingExport, .visitConfirmed: true
+        default: false
+        }
+    }
+
+    /// A recap of fewer recorded days than this isn't a success worth asking about.
+    static let minimumRecapDays = 3
 }
 
 /// Asks for an App Store review right after a success, never on launch or resume.
@@ -167,7 +192,8 @@ enum AppReviewPromptSuccess: String, CaseIterable {
 /// Rules: use on at least two distinct days, a qualifying success, at most once per app version and
 /// 120 days apart. The request waits about a second for the success toast and is skipped unless
 /// the screen is clear (onboarding done, no paywall, sheet, alert or system prompt, app active).
-/// A skipped request isn't retried; the next success can try again.
+/// A skipped request isn't retried; the next success can try again. The one exception: a success inside a
+/// sheet that stays open is held until that sheet closes, and forgotten when the app leaves the foreground.
 @MainActor
 final class AppReviewPromptCoordinator {
     static let shared = AppReviewPromptCoordinator()
@@ -192,6 +218,8 @@ final class AppReviewPromptCoordinator {
     private let canPresent: @MainActor () -> Bool
     private let requestReview: @MainActor () -> Bool
     private var isReviewRequestScheduled = false
+    private var scheduledRequestMayWait = false
+    private(set) var isWaitingForSheetToClose = false
 
     init(
         defaults: UserDefaults = .standard,
@@ -224,7 +252,22 @@ final class AppReviewPromptCoordinator {
         AppMilestoneRecorder.shared.recordSuccess(source)
         guard source.qualifies else { return }
         recordUseDay(on: date ?? now())
-        scheduleReviewRequest()
+        scheduleReviewRequest(mayWait: source.waitsForSheetToClose)
+    }
+
+    /// Call when a sheet where a success can happen has closed. Asks only if one is being held.
+    func sheetDidClose() {
+        // Closed within the delay: the request already on its way sees the clear screen by itself.
+        guard isWaitingForSheetToClose else { return }
+        isWaitingForSheetToClose = false
+        // Still held if another sheet is underneath (a visit opened from the timeline).
+        scheduleReviewRequest(mayWait: true)
+    }
+
+    /// The moment has passed: returning to the app must never bring up a request.
+    func appDidEnterBackground() {
+        isWaitingForSheetToClose = false
+        scheduledRequestMayWait = false
     }
 
     var recordedUseDayCount: Int { usedDayIDs.count }
@@ -276,8 +319,10 @@ final class AppReviewPromptCoordinator {
         )
     }
 
-    private func scheduleReviewRequest() {
-        guard isEligible(at: now()), !isReviewRequestScheduled else { return }
+    private func scheduleReviewRequest(mayWait: Bool) {
+        guard isEligible(at: now()) else { return }
+        if mayWait { scheduledRequestMayWait = true }
+        guard !isReviewRequestScheduled else { return }
 
         isReviewRequestScheduled = true
         if reviewRequestDelay <= 0 {
@@ -293,9 +338,16 @@ final class AppReviewPromptCoordinator {
 
     private func performScheduledReviewRequest() {
         isReviewRequestScheduled = false
+        let mayWait = scheduledRequestMayWait
+        scheduledRequestMayWait = false
         let date = now()
-        guard isEligible(at: date), canPresent() else { return }
+        guard isEligible(at: date) else { return }
+        guard canPresent() else {
+            isWaitingForSheetToClose = mayWait
+            return
+        }
 
+        isWaitingForSheetToClose = false
         if requestReview() {
             defaults.set(appVersion, forKey: DefaultsKey.lastRequestedVersion)
             defaults.set(date, forKey: DefaultsKey.lastRequestDate)

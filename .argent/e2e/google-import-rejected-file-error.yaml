@@ -1,0 +1,109 @@
+# Importing a malformed or unrelated JSON file shows an error and saves nothing; a relaunch afterwards opens
+# normally (#490).
+# --debug-import-file=<kind> (Debug builds only) opens Settings' import review on a synthetic file
+# written to the app's temp directory, so no system file picker is involved. --seed-screenshot-data
+# skips onboarding. The "sentinel" files hold one valid 2020 visit plus an epoch-zero and a year-9999
+# segment (#490: such dates once made day-by-day loops hang the app).
+#
+# Coordinate taps: the import controls are only reachable by recorded points (see
+# google-raw-import-infers-visits.yaml). On a fresh install iOS may ask for notification permission
+# over the map; the tap at (0.316, 0.593) answers Don't Allow, and lands on empty map when no prompt shows.
+#
+# Prerequisites: an iOS simulator with a Debug install, portrait, English.
+# Side effects (synthetic data only): --seed-screenshot-data replaces all data with the synthetic
+# screenshot days; the test then imports one synthetic visit.
+version: 1
+requires:
+  platform: ios
+steps:
+  - echo: Open the import review for the malformed file; it must fail.
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --seed-screenshot-data
+          - --debug-import-file=malformed
+          - -Notelet.LatestSeenAppVersion
+          - "2.0"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - await: { idle: true }
+  - tap: { x: 0.316, y: 0.593 }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: map-peek-card
+      timeoutMs: 20000
+  - tap: { x: 0.838, y: 0.922 }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: archive-listening-link
+      timeoutMs: 10000
+  - tap: { x: 0.885, y: 0.117 }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: IMPORT FAILED · NOTHING WAS SAVED
+      timeoutMs: 10000
+  - echo: Open the import review for the unrelated file; it must fail.
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --seed-screenshot-data
+          - --debug-import-file=unrelated
+          - -Notelet.LatestSeenAppVersion
+          - "2.0"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - await: { idle: true }
+  - tap: { x: 0.316, y: 0.593 }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: map-peek-card
+      timeoutMs: 20000
+  - tap: { x: 0.838, y: 0.922 }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: archive-listening-link
+      timeoutMs: 10000
+  - tap: { x: 0.885, y: 0.117 }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: IMPORT FAILED · NOTHING WAS SAVED
+      timeoutMs: 10000
+  - echo: Relaunch without seeding; the app opens normally on Atlas.
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --default-tab=5
+          - -Notelet.LatestSeenAppVersion
+          - "2.0"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: ATLAS · A YEAR IN DAYS
+      timeoutMs: 30000

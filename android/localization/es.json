@@ -1,6 +1,6 @@
 {
   "locale": "es",
-  "defaultSourceSha256": "c59ac42268b71900ff94bfc4aa41b6ea0ea8b08a183eb087607ab3c3e7ebc48a",
+  "defaultSourceSha256": "0feeeb396977b9297c0883cb3181aafa952bad9bbcab77339808683b334c39de",
   "catalog": {
     "common_continue": "Continue",
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
@@ -20,7 +20,8 @@
     "shell_map": "Map",
     "shell_settings": "Settings",
     "shell_timeline": "Timeline",
-    "whats_new_pause": "Pause"
+    "whats_new_pause": "Pause",
+    "visit_open_in_maps": "Open visit in Maps"
   },
   "translations": {
     "active_recording_map_description": "La ruta rojiza muestra solo la grabación actual, independientemente de las fechas seleccionadas. Su bandera de inicio y su marcador actual son independientes de los marcadores del intervalo de fechas.",
@@ -2396,6 +2397,21 @@
     "myself_stop_sending": "DEJAR DE ENVIAR A MYSELF.MD",
     "myself_stop_title": "¿Dejar de enviar a myself.md?",
     "paywall_myself_body": "Envía tus lugares a tu propia nube y explóralos en la web.",
-    "paywall_myself_title": "myself.md incluido"
+    "paywall_myself_title": "myself.md incluido",
+    "listening_save_battery": "Ahorrar batería al estar quieto",
+    "listening_save_battery_body": "Pausa el GPS tras 5 min en un mismo lugar; al moverte se reactiva",
+    "visit_open_in_maps_failed": "No se encontró ninguna aplicación de mapas para abrir esta visita.",
+    "outing_figure_moving": "Movimiento",
+    "outing_figure_average": "Media",
+    "outing_figure_climb": "Desnivel",
+    "outing_speed_title": "Velocidad",
+    "outing_speed_top": "máx. %1$d %2$s",
+    "outing_speed_description": "Velocidad durante la salida",
+    "outing_speed_description_top": "Velocidad durante la salida. Velocidad máxima %1$d %2$s",
+    "outing_moving_hours_minutes": "%1$d h %2$d min",
+    "outing_moving_hours": "%1$d h",
+    "outing_moving_minutes": "%1$d min",
+    "outing_moving_seconds": "%1$d s",
+    "outing_figure_unavailable": "—"
   }
 }

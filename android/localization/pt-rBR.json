@@ -1,7 +1,7 @@
 {
   "locale": "pt-rBR",
   "catalogLocale": "pt-BR",
-  "defaultSourceSha256": "c59ac42268b71900ff94bfc4aa41b6ea0ea8b08a183eb087607ab3c3e7ebc48a",
+  "defaultSourceSha256": "0feeeb396977b9297c0883cb3181aafa952bad9bbcab77339808683b334c39de",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -16,7 +16,8 @@
     "recording_preset_routes": "Places + routes",
     "recording_preset_routes_body": "Notes stops and records route points about every 25 m. Continues until you pause.",
     "recording_preset_routes_summary": "Stops and route points about every 25 m.",
-    "whats_new_pause": "Pause"
+    "whats_new_pause": "Pause",
+    "visit_open_in_maps": "Open visit in Maps"
   },
   "translations": {
     "active_recording_map_description": "O trajeto cor de ferrugem mostra apenas a gravação atual, independentemente das datas selecionadas. A bandeira de início e o marcador atual são separados dos marcadores do período.",
@@ -2463,6 +2464,21 @@
     "myself_stop_sending": "PARAR DE ENVIAR AO MYSELF.MD",
     "myself_stop_title": "Parar de enviar ao myself.md?",
     "paywall_myself_body": "Envie seus lugares para sua própria nuvem e explore-os na web.",
-    "paywall_myself_title": "myself.md incluído"
+    "paywall_myself_title": "myself.md incluído",
+    "listening_save_battery": "Economizar bateria quando parado",
+    "listening_save_battery_body": "Pausa o GPS após 5 min no mesmo lugar; ao se mover, ele volta a funcionar",
+    "visit_open_in_maps_failed": "Nenhum app de mapas encontrado para abrir esta visita.",
+    "outing_figure_moving": "Em movimento",
+    "outing_figure_average": "Méd.",
+    "outing_figure_climb": "Subida",
+    "outing_speed_title": "Velocidade",
+    "outing_speed_top": "máx. %1$d %2$s",
+    "outing_speed_description": "Velocidade durante a saída",
+    "outing_speed_description_top": "Velocidade durante a saída. Velocidade máxima %1$d %2$s",
+    "outing_moving_hours_minutes": "%1$d h %2$d min",
+    "outing_moving_hours": "%1$d h",
+    "outing_moving_minutes": "%1$d min",
+    "outing_moving_seconds": "%1$d s",
+    "outing_figure_unavailable": "—"
   }
 }

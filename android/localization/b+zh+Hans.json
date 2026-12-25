@@ -1,7 +1,7 @@
 {
   "locale": "b+zh+Hans",
   "catalogLocale": "zh-Hans",
-  "defaultSourceSha256": "c59ac42268b71900ff94bfc4aa41b6ea0ea8b08a183eb087607ab3c3e7ebc48a",
+  "defaultSourceSha256": "0feeeb396977b9297c0883cb3181aafa952bad9bbcab77339808683b334c39de",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -16,7 +16,8 @@
     "recording_preset_routes": "Places + routes",
     "recording_preset_routes_body": "Notes stops and records route points about every 25 m. Continues until you pause.",
     "recording_preset_routes_summary": "Stops and route points about every 25 m.",
-    "whats_new_pause": "Pause"
+    "whats_new_pause": "Pause",
+    "visit_open_in_maps": "Open visit in Maps"
   },
   "translations": {
     "active_recording_map_description": "锈红色路线仅显示当前记录，与所选日期无关。其起点旗标和当前位置标记独立于日期范围标记。",
@@ -2331,6 +2332,21 @@
     "myself_stop_sending": "停止发送到 MYSELF.MD",
     "myself_stop_title": "停止发送到 myself.md？",
     "paywall_myself_body": "把你的地点发送到你自己的云端，在网页上浏览。",
-    "paywall_myself_title": "含 myself.md"
+    "paywall_myself_title": "含 myself.md",
+    "listening_save_battery": "静止时省电",
+    "listening_save_battery_body": "在同一地点停留 5 分钟后暂停 GPS；移动时会重新启动",
+    "visit_open_in_maps_failed": "未找到可打开此到访的地图应用。",
+    "outing_figure_moving": "移动时间",
+    "outing_figure_average": "平均",
+    "outing_figure_climb": "爬升",
+    "outing_speed_title": "速度",
+    "outing_speed_top": "最高 %1$d %2$s",
+    "outing_speed_description": "行程中的速度",
+    "outing_speed_description_top": "行程中的速度。最高速度 %1$d %2$s",
+    "outing_moving_hours_minutes": "%1$d小时%2$d分",
+    "outing_moving_hours": "%1$d小时",
+    "outing_moving_minutes": "%1$d分",
+    "outing_moving_seconds": "%1$d秒",
+    "outing_figure_unavailable": "—"
   }
 }
