@@ -31,7 +31,7 @@ class GoogleTimelineImportBudgetTest {
     }
     @Test fun googleByteAndRowCapsFailBeforeAnyReviewCanBeAccepted() {
         fun oversized()=Chunks(sequence {
-            yield("{\"locations\":[{\"latLng\":\"geo:18,-66\",\"timestampMs\":0}],\"unused\":\"")
+            yield("{\"locations\":[{\"latLng\":\"geo:18,-66\",\"timestampMs\":1577836800000}],\"unused\":\"")
             repeat(51*1024) {yield("x".repeat(1024))};yield("\"}")
         }.iterator())
         assertTrue(runCatching {HistoryImporter.scanSource(::oversized,ExportFormat.json)}.exceptionOrNull() is IllegalArgumentException)

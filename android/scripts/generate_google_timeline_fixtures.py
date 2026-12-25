@@ -46,12 +46,17 @@ def cases():
     add('device-object',{'semanticSegments':[segment]});add('device-array',[segment])
     add('device-string-location',[{'startTime':'2020-01-01T00:00:00Z','endTime':'2020-01-01T01:00:00Z','visit':{'topCandidate':{'placeLocation':'geo:37.7,-122.4'}}}])
     add('device-unsupported',[segment,{'startTime':'2020-01-01T00:00:00Z','endTime':'2020-01-01T01:00:00Z','unknown':True}])
+    def window(start,end):return {'startTime':start,'endTime':end,'visit':{'topCandidate':{'placeLocation':'geo:37.7,-122.4'}},'activity':{'start':{'latLng':'geo:37.7,-122.4'},'end':{'latLng':'geo:37.701,-122.401'}}}
+    add('device-window-boundaries',[window('1990-01-01T00:00:00Z','1990-01-01T01:00:00Z'),window('1989-12-31T22:00:00Z','1989-12-31T23:00:00Z'),window('2025-12-31T22:00:00Z','2025-12-31T23:00:00Z')])
+    add('device-sentinel-segments',[window('2020-01-01T00:00:00Z','2020-01-01T01:00:00Z'),window('1970-01-01T00:00:00Z','2020-01-01T01:00:00Z'),window('2020-01-01T00:00:00Z','9999-12-31T23:59:59Z')])
+    def timed(start,end):return {'placeVisit':{'location':location,'duration':{'startTimestamp':start,'endTimestamp':end}}}
+    add('semantic-window-boundaries',{'timelineObjects':[timed('1990-01-01T00:00:00Z','1990-01-01T01:00:00Z'),timed('1989-12-31T22:00:00Z','1989-12-31T23:00:00Z'),timed('2025-12-31T22:00:00Z','2025-12-31T23:00:00Z')]})
     add('device-reversed',[segment,dict(segment,endTime='2019-12-31T23:00:00Z')])
     add('root-priority',{'semanticSegments':[segment],'timelineObjects':[{'activitySegment':activity}],'locations':[good],'visits':[{}]})
     add('semantic-priority',{'semanticSegments':[segment],'timelineObjects':[{'activitySegment':activity}]})
-    for value in ['2020-01-01T00:00:00Z','2020-01-01T00:00:00.123456789Z','2020-01-01T00:00:00+02:00','2020-01-01T00:00:00+02','2020-01-01T00:00:00Ztail','2020-01-01t00:00:00z','2020-02-30T00:00:00Z','2020-01-01T24:00:00Z','2016-12-31T23:59:60Z','0001-01-01T00:00:00Z','4001-01-01T00:00:00Z','4002-01-01T00:00:00Z']:
+    for value in ['2020-01-01T00:00:00Z','2020-01-01T00:00:00.123456789Z','2020-01-01T00:00:00+02:00','2020-01-01T00:00:00+02','2020-01-01T00:00:00Ztail','2020-01-01t00:00:00z','2020-02-30T00:00:00Z','2020-01-01T24:00:00Z','2016-12-31T23:59:60Z','0001-01-01T00:00:00Z','1989-12-31T23:59:59Z','1990-01-01T00:00:00Z','2025-12-31T23:59:59Z','4001-01-01T00:00:00Z','4002-01-01T00:00:00Z']:
         add('date-'+value,{'locations':[good,{'latLng':'geo:18,-66','timestamp':value}]})
-    for value in ['-62135769600000','64092211200000','-1','0','123.456','1577836800123.456','1e300']:
+    for value in ['631151999999','631152000000','-62135769600000','64092211200000','-1','0','123.456','1577836800123.456','1e300']:
         add('milliseconds-'+value,{'locations':[good,{'latLng':'geo:18,-66','timestampMs':value}]})
     for name,root in [('empty',{'locations':[]}),('bad-array',{'locations':'bad'}),('empty-device',[]),('unsupported',{'unrelated':[]})]:add(name,root)
     out.append({'id':'malformed-known-unicode','json':'{"locations":[{"latLng":"geo:18,-66","timestampMs":0,"name":"\\ud800"}]}'})
