@@ -95,6 +95,7 @@ struct CountryDaysView: View {
                 guard let stay = stayToDelete else { return }
                 modelContext.delete(stay)
                 do { try modelContext.save() } catch { errorMessage = error.localizedDescription }
+                AtlasWidgetPublisher.requestRefresh()
                 stayToDelete = nil
             }
         }

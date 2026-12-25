@@ -98,6 +98,7 @@ final class CountryDayResolver: ObservableObject {
                 message = String(localized: "Identified \(resolved) of \(completed) locations. Unavailable lookups can be retried after an hour.")
             }
         } catch {
+            AtlasWidgetPublisher.requestRefresh()
             if cancelled || Task.isCancelled {
                 message = String(localized: "Analysis stopped. Completed results are saved; analyze again to continue.")
             } else if !networkAllowed {
