@@ -4,6 +4,7 @@ import androidx.activity.ComponentActivity
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -33,7 +34,7 @@ class PlacesSortScreenTest {
             listOf(SavedPlace(id(1),"Demo Home",Coordinate(37.70,-122.40),radius=100.0,kind=SavedPlaceKind.home),SavedPlace(id(2),"Beta Cafe",Coordinate(37.71,-122.41),radius=100.0,kind=SavedPlaceKind.cafe),
                 SavedPlace(id(3),"Zeta Gym",Coordinate(37.72,-122.42),radius=100.0),SavedPlace(id(4),"Alpha Studio",Coordinate(37.7210,-122.4210),radius=100.0)).forEach {dao.put(PlaceRow(it))}
             var n=0
-            fun visits(lat:Double,lon:Double,name:String,days:List<Long>) = days.forEach {d->val a=now.minus(Duration.ofDays(d));dao.put(VisitRow(Visit("sort-${n++}",Coordinate(lat,lon),a,a.plusSeconds(3600),name=name)))}
+            suspend fun visits(lat:Double,lon:Double,name:String,days:List<Long>) = days.forEach {d->val a=now.minus(Duration.ofDays(d));dao.put(VisitRow(Visit("sort-${n++}",Coordinate(lat,lon),a,a.plusSeconds(3600),name=name)))}
             visits(37.70,-122.40,"Demo Home",listOf(3));visits(37.71,-122.41,"Beta Cafe",listOf(10,9,8));visits(37.72,-122.42,"Zeta Gym",listOf(2,1));visits(37.7210,-122.4210,"Alpha Studio",listOf(4))
             if(withBakery) visits(37.75,-122.45,"Corner Bakery",listOf(7,6,5))
         }

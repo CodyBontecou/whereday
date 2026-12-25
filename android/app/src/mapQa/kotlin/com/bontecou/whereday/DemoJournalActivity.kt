@@ -77,7 +77,7 @@ open class DemoJournalActivity:androidx.activity.ComponentActivity() {
         listOf(place(1,"Demo Home",SavedPlaceKind.home,37.7000,-122.4000),place(2,"Beta Cafe",SavedPlaceKind.cafe,37.7100,-122.4100),
             place(3,"Zeta Gym",SavedPlaceKind.gym,37.7200,-122.4200),place(4,"Alpha Studio",null,37.7210,-122.4210)).forEach {dao.put(PlaceRow(it))}
         var serial=0
-        fun visits(name:String,lat:Double,lon:Double,daysBack:List<Long>) = daysBack.forEach {days->
+        suspend fun visits(name:String,lat:Double,lon:Double,daysBack:List<Long>) = daysBack.forEach {days->
             val arrived=now.minus(Duration.ofDays(days))
             dao.put(VisitRow(Visit("demo-places-${serial++}",Coordinate(lat,lon),arrived,arrived.plus(Duration.ofHours(1)),name=name,source=VisitSource.automatic,confirmation=Confirmation.confirmed)))
         }
