@@ -43,6 +43,7 @@ The feature-by-feature free/paid labels below are the August 2026 baseline. They
 - Stop ends the active outing, ends Live Activity, syncs watch snapshot.
 - Options: distance filter **5/10/25/50/100/200 m (default 5)**; auto-stop **Never/1h/2h/4h/8h/12h (default Never)** — safety-net timer stops tracking at deadline.
 - Background launch from location events supported (`AppDelegate`, `UIBackgroundModes: location`).
+- Swiping the app away while recording sends one local notification asking to reopen it and ends the Live Activity (`TrackingClosedAlert`; `trackingClosedAlert.enabled`, **default on**, Settings → Reminders). It needs notification permission, and iOS gives no callback for a suspended app (GPS resting with "Save battery when still"), a crash or a system kill.
 
 **TRK-2 Visit detection (CLVisit)** — free · iOS
 - Arrival closes older open visits and creates a `Visit`; departure matched to an open visit by scored distance/arrival-time (match window **150 m / 15 min**, checked against current + detected + original coordinates).

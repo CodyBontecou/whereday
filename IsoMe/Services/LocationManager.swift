@@ -373,6 +373,8 @@ final class LocationManager: NSObject, ObservableObject {
         isTrackingEnabled = true
         defaults.set(true, forKey: "isTrackingEnabled")
         logTrackingStart(reason: reason, wasTracking: wasTracking)
+        // Includes a background relaunch by iOS after the app was swiped away.
+        if Self.shared === self { TrackingClosedAlert.clear() }
 
         if trackingStartTime == nil {
             trackingStartTime = Date()
