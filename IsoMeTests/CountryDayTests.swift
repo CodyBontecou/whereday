@@ -23,6 +23,24 @@ final class CountryDayTests: XCTestCase {
         return visit
     }
 
+    /// A store that already holds a sentinel-dated visit (from an earlier import) must still load.
+    func testStoredSentinelDatedVisitDoesNotHangAtlasOrCountryDays() throws {
+        let container = try ModelContainer(for: Visit.self, LocationPoint.self, RecordingSession.self,
+                                           SavedPlace.self, PhotoMoment.self, CountryStay.self,
+                                           configurations: ModelConfiguration(isStoredInMemoryOnly: true))
+        let bad = visit("1970-01-01T00:00:00Z", "9999-12-31T00:00:00Z")
+        container.mainContext.insert(bad)
+        container.mainContext.insert(visit("2026-10-01T12:00:00Z", "2026-10-02T10:00:00Z"))
+        try container.mainContext.save()
+        let visits = try ModelContext(container).fetch(FetchDescriptor<Visit>())
+        XCTAssertEqual(visits.count, 2)
+        let summaries = CountryDayCalculator.summaries(visits: visits, points: [], stays: [], now: now)
+        XCTAssertFalse(summaries.isEmpty)
+        let atlas = CountryAtlas(summaries: summaries)
+        XCTAssertLessThanOrEqual(atlas.gapCount(through: "2026-10-12", year: nil), 36_600)
+        XCTAssertLessThanOrEqual(CountryDayCalculator.inclusiveDays(from: "0001-01-01", through: "9999-12-31").count, 36_600)
+    }
+
     func testAtlasWidgetSnapshotCountsThisYearAndInksLast30Days() throws {
         let utc = TimeZone(secondsFromGMT: 0)!
         func days(_ code: String, _ ids: [String]) -> CountryDaySummary {

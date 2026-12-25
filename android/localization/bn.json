@@ -1,6 +1,6 @@
 {
   "locale": "bn",
-  "defaultSourceSha256": "1bcd173a2da76bfb76e285f23cad4eea9953a30a1ff6fcecf3add49916548b33",
+  "defaultSourceSha256": "b5fc8f927439515f2f04a1f0bc8efdfcff8472b1f0acb14deb42be0394d099f4",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -2273,6 +2273,18 @@
       "one": "%d টি ছবি",
       "other": "%d টি ছবি"
     },
-    "visit_open_in_maps_failed": "এই ভিজিটটি খোলার জন্য কোনো ম্যাপ অ্যাপ পাওয়া যায়নি।"
+    "visit_open_in_maps_failed": "এই ভিজিটটি খোলার জন্য কোনো ম্যাপ অ্যাপ পাওয়া যায়নি।",
+    "outing_figure_moving": "চলমান সময়",
+    "outing_figure_average": "গড়",
+    "outing_figure_climb": "চড়াই",
+    "outing_speed_title": "গতি",
+    "outing_speed_top": "সর্বোচ্চ %1$d %2$s",
+    "outing_speed_description": "যাত্রার সময় গতি",
+    "outing_speed_description_top": "যাত্রার সময় গতি। সর্বোচ্চ গতি %1$d %2$s",
+    "outing_moving_hours_minutes": "%1$d ঘ %2$d মি",
+    "outing_moving_hours": "%1$d ঘ",
+    "outing_moving_minutes": "%1$d মি",
+    "outing_moving_seconds": "%1$d সে",
+    "outing_figure_unavailable": "—"
   }
 }

@@ -1,7 +1,17 @@
 package com.bontecou.whereday
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import kotlin.math.roundToLong
 import androidx.compose.foundation.background
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -30,6 +40,7 @@ import java.util.Locale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
+import androidx.compose.ui.semantics.testTag as semanticsTestTag
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bontecou.whereday.domain.*
@@ -127,6 +138,7 @@ private sealed interface OutingState {
                             style=WdType.caption,color=wd.textMuted,modifier=Modifier.testTag("outing-point-summary"))
                     }
                 }
+                OutingRouteMetrics(detail.routeMetrics,detail.summary.distanceMeters,session.startedAt,session.endedAt ?: java.time.Instant.now(),metric,locale)
                 if(detail.summary.count>detail.points.size) Text(resources.getQuantityString(R.plurals.outing_sampled,detail.summary.count.coerceAtMost(Int.MAX_VALUE.toLong()).toInt(),detail.summary.count),style=WdType.caption2,color=wd.textMuted)
                 session.notes?.takeIf { it.isNotBlank() }?.let {
                     OutingSectionLabel(stringResource(R.string.timeline_redesign_notes))
@@ -211,5 +223,71 @@ private sealed interface OutingState {
     Column(modifier,verticalArrangement=Arrangement.spacedBy(2.dp)) {
         Text(value,style=WdType.figure.copy(fontSize=24.sp),color=wd.textPrimary,maxLines=1)
         Text(label.uppercase(),style=WdType.caption2.copy(fontSize=10.sp,letterSpacing=0.1.em),color=wd.textMuted,maxLines=2)
+    }
+}
+
+private fun movingTimeText(resources:android.content.res.Resources,seconds:Double):String {
+    val t=OutingMetricsFormat.movingTime(seconds)
+    return when {
+        t.hours>0 && t.minutes==0 -> resources.getString(R.string.outing_moving_hours,t.hours)
+        t.hours>0 -> resources.getString(R.string.outing_moving_hours_minutes,t.hours,t.minutes)
+        t.minutes>0 -> resources.getString(R.string.outing_moving_minutes,t.minutes)
+        else -> resources.getString(R.string.outing_moving_seconds,t.seconds)
+    }
+}
+
+/** Distance, moving time, average moving speed and climb, then the speed chart (parity with the iOS route header). */
+@Composable private fun OutingRouteMetrics(metrics:RouteMetrics?,distanceMeters:Double,start:java.time.Instant,end:java.time.Instant,metric:Boolean,locale:Locale) {
+    val resources=LocalContext.current.resources
+    val unit=OutingMetricsFormat.speedUnit(metric)
+    val none=stringResource(R.string.outing_figure_unavailable)
+    val figures=listOf(
+        todayDistance(distanceMeters,metric,locale) to stringResource(R.string.timeline_redesign_distance),
+        (metrics?.let {movingTimeText(resources,it.movingSeconds)} ?: none) to stringResource(R.string.outing_figure_moving),
+        (metrics?.averageMovingSpeed?.let {OutingMetricsFormat.speedText(it,metric,locale)} ?: none) to stringResource(R.string.outing_figure_average),
+        (metrics?.climbMeters?.let {OutingMetricsFormat.climbText(it,metric,locale)} ?: none) to stringResource(R.string.outing_figure_climb),
+    )
+    val columns=OutingMetricsFormat.columns(LocalDensity.current.fontScale)
+    Column(Modifier.testTag("outing-route-metrics")) {
+        WdDivider()
+        figures.chunked(columns).forEach {row->
+            Row(Modifier.fillMaxWidth().padding(vertical=12.dp)) {
+                row.forEachIndexed {i,(value,label)->
+                    Box(Modifier.weight(1f).padding(start=if(i==0) 0.dp else 14.dp).semantics(mergeDescendants=true) {}) {OutingFigure(value,label)}
+                }
+            }
+        }
+        WdDivider()
+    }
+    if(metrics!=null && OutingMetricsFormat.showsChart(metrics)) {
+        val topLabel=OutingMetricsFormat.topSpeed(metrics,metric)
+        val factor=OutingMetricsFormat.speedFactor(metric)
+        val clock=remember(locale) {java.time.format.DateTimeFormatter.ofLocalizedTime(java.time.format.FormatStyle.SHORT).withLocale(locale).withZone(java.time.ZoneId.systemDefault())}
+        val middle=start.plusMillis(java.time.Duration.between(start,end).toMillis()/2)
+        val line=wd.placeInks[1];val description=if(topLabel!=null) stringResource(R.string.outing_speed_description_top,topLabel,unit) else stringResource(R.string.outing_speed_description)
+        Column(Modifier.testTag("outing-speed-chart"),verticalArrangement=Arrangement.spacedBy(6.dp)) {
+            Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween) {
+                Text(stringResource(R.string.outing_speed_title).uppercase(),style=WdType.caption2.copy(letterSpacing=0.14.em),color=wd.textMuted,modifier=Modifier.semantics {heading()})
+                if(topLabel!=null) Text(stringResource(R.string.outing_speed_top,topLabel,unit),style=WdType.caption2,color=wd.textMuted)
+            }
+            val spanMillis=java.time.Duration.between(start,end).toMillis().coerceAtLeast(1).toDouble()
+            val peak=((metrics.topSpeedMetersPerSecond ?: 1.0)*factor*1.1).coerceAtLeast(1.0)
+            Canvas(Modifier.fillMaxWidth().height(48.dp).semantics {contentDescription=description}) {
+                val stroke=2.dp.toPx()
+                val coordinates=metrics.speedSamples.map {s->
+                    val x=(java.time.Duration.between(start,s.time).toMillis()/spanMillis).coerceIn(0.0,1.0).toFloat()*size.width
+                    val y=size.height-(s.metersPerSecond*factor/peak).toFloat().coerceIn(0f,1f)*size.height
+                    Offset(x,y.coerceIn(stroke/2,size.height-stroke/2))
+                }
+                val path=Path().apply {
+                    moveTo(coordinates[0].x,coordinates[0].y)
+                    coordinates.drop(1).forEach {lineTo(it.x,it.y)}
+                }
+                drawPath(path,line,style=Stroke(width=stroke,cap=StrokeCap.Round,join=StrokeJoin.Round))
+            }
+            Row(Modifier.fillMaxWidth().clearAndSetSemantics {semanticsTestTag="outing-speed-times"},horizontalArrangement=Arrangement.SpaceBetween) {
+                listOf(start,middle,end).forEach {Text(clock.format(it),style=WdType.caption2.copy(fontSize=10.sp),color=wd.textMuted)}
+            }
+        }
     }
 }

@@ -265,7 +265,7 @@ private struct MainTabView: View {
                 selectedTab = MainTab.archive.rawValue
             }
         }
-        .sheet(isPresented: $showsTimeline) {
+        .sheet(isPresented: $showsTimeline, onDismiss: { AppReviewPromptCoordinator.shared.sheetDidClose() }) {
             timelineWorkspace
                 .presentationDragIndicator(.visible)
         }
@@ -662,7 +662,7 @@ private struct DuoMapWorkspace: View {
                 coverInspector = inspectedVisit
             }
         }
-        .sheet(item: $coverInspector) { visit in
+        .sheet(item: $coverInspector, onDismiss: { AppReviewPromptCoordinator.shared.sheetDidClose() }) { visit in
             NavigationStack {
                 VisitDetailView(visit: visit, viewModel: viewModel)
                     .toolbar {
