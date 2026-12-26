@@ -113,7 +113,7 @@ Whereday for Android (Android 10 and later, on Google Play) is a location journa
 - Import: a Google Timeline JSON export (“Import a Google Timeline or Whereday backup” in onboarding).
 - Export: GPX, CSV, JSON, Markdown and KML. See [what a GPX file is](https://whereday.com/blog/what-is-a-gpx-file/).
 - Storage: your journal stays on the device, and Android cloud backup is turned off for its data. The [privacy page](https://whereday.com/privacy#android) lists the few network requests it makes.
-- Comparing apps? See [Google Timeline alternatives](https://whereday.com/compare/google-timeline-alternatives-iphone/).
+- Comparing apps? See [location history apps for Android](https://whereday.com/compare/location-history-apps-android/).
 - Price: on Android, Google Play offers Weekly $2.99 or Yearly $29.99 with a 7-day free trial, or Lifetime $49.99. Family plans are App Store only.
 
 The honest limit: Whereday records from the day you start tracking. It can import a Google Timeline export, but it can’t read Google’s on-device Timeline directly, and it can’t recover earlier places. To look up a past day on iPhone, see [where you were on a specific date](https://whereday.com/blog/iphone-location-history-by-date/).

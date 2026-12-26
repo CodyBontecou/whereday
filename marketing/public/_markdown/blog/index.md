@@ -63,6 +63,8 @@ Google Timeline already offers device history and encrypted backup. See where Wh
 
 [Read the comparison](https://whereday.com/compare/google-maps-timeline/)
 
+On Android? [Compare location history apps for Android](https://whereday.com/compare/location-history-apps-android/).
+
 Step by step · 1 of 3
 
 ## Find and check your history.

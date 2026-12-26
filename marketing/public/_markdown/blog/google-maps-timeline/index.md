@@ -55,7 +55,7 @@ Causes and whether the data can come back
 | New phone, backup not turned on or not imported | Only if an encrypted backup exists: in Timeline, tap the cloud icon, choose the old device and import. Without one, no.
 | Data never moved to a device, or the old phone was reset or Maps data cleared | Only from a backup or export. Google says a reset deletes Timeline data on that device.
 
-Step-by-step checks: [iPhone](https://whereday.com/blog/google-maps-timeline-iphone/#empty) and [Android](https://whereday.com/blog/android-location-history/#timeline-empty).
+Step-by-step checks: [iPhone](https://whereday.com/blog/google-maps-timeline-iphone/#empty) and [Android](https://whereday.com/blog/android-location-history/#timeline-empty). Choosing an Android app to keep your own record? See [location history apps for Android, compared](https://whereday.com/compare/location-history-apps-android/).
 
 ## How do you back up and export what you have?
 

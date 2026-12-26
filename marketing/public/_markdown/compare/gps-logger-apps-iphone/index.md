@@ -30,7 +30,7 @@ In this post
 - A workout or hiking tracker records one session with distance, pace and a map. Apple Watch workouts are in this group; Apple doesn’t document a GPX export of a workout route. See [Apple Watch location history](https://whereday.com/blog/apple-watch-location-history/).
 - A journal records all day and infers visits and places from the points. See [location history apps for iPhone](https://whereday.com/compare/location-history-apps-iphone/) for that job.
 
-Searching “GPS logger app” mostly returns Android apps. GPSLogger by mendhak and BasicAirData GPS Logger are Android apps, so they are not in the table. If you are on Android, read [Android location history](https://whereday.com/blog/android-location-history/). This page is for iPhone only.
+Searching “GPS logger app” mostly returns Android apps. GPSLogger by mendhak and BasicAirData GPS Logger are Android apps, so they are not in the table. If you are on Android, read [location history apps for Android, compared](https://whereday.com/compare/location-history-apps-android/); for opening and exporting Google Timeline, see [Android location history](https://whereday.com/blog/android-location-history/). This page is for iPhone only.
 
 A GPX file stores tracks, routes and waypoints as XML; the format is defined by the [GPX 1.1 schema](https://www.topografix.com/gpx.asp). New to it? Read [what a GPX file is](https://whereday.com/blog/what-is-a-gpx-file/).
 
