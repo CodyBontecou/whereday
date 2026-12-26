@@ -1,4 +1,4 @@
-Whereday keeps a private location history of the places you visit and the routes you travel, and opens straight onto a timeline map of your day. Use it as a GPS tracker, a travel log and a location journal, with everything kept on your phone.
+Whereday keeps a private location history of the places you visit and the routes you travel, and opens straight onto a timeline map of your day. Use it as a daily location log, a GPS tracker and a travel journal, with everything kept on your phone.
 
 YOUR DAY ON A MAP
 • Open straight onto today on a full-screen map, with every stop and route
@@ -6,6 +6,7 @@ YOUR DAY ON A MAP
 • Pull up the day sheet for the day's story, with a 24-hour dial of your stops and moves
 • Replay any day on the map at 1×, 10× or 60×
 • See the photos you took along the way, right on the map
+• Record without a network connection, and turn the street map off to view your routes offline
 
 YOUR LOCATION JOURNAL
 • Browse a year in days in Atlas, colored by country, with a monthly recap
@@ -18,13 +19,14 @@ COUNTRY DAYS
 • Add manual stays for dates you didn't record
 • Export your country days as CSV
 
-IMPORT AND EXPORT
+IMPORT, EXPORT AND BACKUP
 • Bring in your Google Timeline export, or Whereday JSON, CSV and Markdown files, and review them before anything is saved
 • Build an export as a sentence, save it as a recipe, and repeat it every night
-• Export as JSON, CSV, Markdown, GPX, KML, GeoJSON, OwnTracks or Overland
+• Export your location history as JSON, CSV, Markdown, GPX, KML, GeoJSON, OwnTracks or Overland
+• Back up your whole journal to a file, and restore it on Android or iPhone
 
 PLANS
-Choose a plan to start recording: Weekly or Yearly, with a 7-day free trial for new subscribers, or Lifetime, a one-time purchase. Every plan includes exports. Subscriptions renew automatically until canceled; manage or cancel them in Google Play. Deleting the app or buying Lifetime does not cancel a subscription.
+Choose a plan to start recording: Weekly or Yearly, with a 7-day free trial for new subscribers, or Lifetime, a one-time purchase. Every plan includes exports and backups. Subscriptions renew automatically until canceled; manage or cancel them in Google Play. Deleting the app or buying Lifetime does not cancel a subscription.
 
 Ending a subscription does not delete your records; they stay on your device.
 
