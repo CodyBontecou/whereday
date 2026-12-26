@@ -27,6 +27,11 @@ class ExportRecipeTest {
         assertEquals(ExportDatePreset.last7Days,weekly.selection.datePreset);assertFalse(weekly.selection.splitDays);assertEquals("Whereday - {day} {date} - {type}",weekly.selection.filename)
         assertNotEquals(daily.id,weekly.id)
     }
+    @Test fun exampleFilesAreNamedAsOnIos() {
+        val (daily,weekly)=ExportRecipe.examples("Daily note","Weekly GPX").map {it.selection}
+        fun path(s:ExportSelection)=FilenamePlanner.path(s.filename,s.format,LocalDate.parse("2026-03-11"),type=s.options.kind.name,now=now,zone=zone)
+        assertEquals("Whereday/Daily Track - 2026-03-11.md",path(daily));assertEquals("Whereday - Wednesday 2026-03-11 - points.gpx",path(weekly))
+    }
     @Test fun unknownFieldsAreIgnoredAndMissingOnesTakeDefaults() {
         val recipe=ExportRecipe("a","Trip",custom)
         assertEquals(listOf(recipe),ExportRecipeCodec.decode(edited(recipe) {it.addProperty("destination","files");it.getAsJsonObject("selection").addProperty("future",true)}))
