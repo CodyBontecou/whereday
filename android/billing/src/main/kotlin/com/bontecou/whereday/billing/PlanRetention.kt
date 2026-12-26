@@ -81,4 +81,24 @@ object LifetimeCancelPrompt {
     }
     /** The launch notice appears once; [alreadyShown] is remembered by the caller. */
     fun showNoticeAtLaunch(state:BillingState,subscriptionId:String,alreadyShown:Boolean):Boolean = !alreadyShown && needed(state,subscriptionId)
+
+    /** Lifetime is the verified product granting access. */
+    fun ownsLifetime(state:BillingState):Boolean =
+        state.access==AccessState.active && state.products.any {it.plan==StorePlan.lifetime && it.id==state.activeProductId}
+    /** A subscription is still set to renew, so buying Lifetime now would not stop the charges: warn first. */
+    fun warnBeforeLifetime(state:BillingState):Boolean =
+        state.enforced && !ownsLifetime(state) && (state.autoRenewing || (state.renewalKnown && state.subscriptionRenewing))
+    /** Lifetime owners are never offered a subscription: they would be paying for what they already own. */
+    fun offerable(state:BillingState):List<StoreProduct> = if(ownsLifetime(state)) state.products.filter {!it.isSubscription} else state.products
+}
+
+/** Emits on [requests] right after a verified Lifetime purchase or restore while a subscription still renews: open Play's page. */
+class LifetimeCancelRequests(private val state:()->BillingState,private val subscriptionId:String) {
+    private val flow=kotlinx.coroutines.flow.MutableSharedFlow<Unit>(extraBufferCapacity=1)
+    val requests:kotlinx.coroutines.flow.SharedFlow<Unit> get()=flow
+    fun afterVerifiedAcquisition():Boolean {
+        val needed=LifetimeCancelPrompt.needed(state(),subscriptionId)
+        if(needed) flow.tryEmit(Unit)
+        return needed
+    }
 }

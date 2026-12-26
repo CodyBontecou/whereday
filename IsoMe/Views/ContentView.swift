@@ -13,7 +13,7 @@ struct ContentView: View {
     @State private var startsOnArchive = false
     @ObservedObject private var storeManager = StoreManager.shared
     @AppStorage("lifetimeSubscriptionNoticeShown") private var lifetimeNoticeShown = false
-    @State private var showLifetimeNotice = false
+    @State private var lifetimeNotice = StoreManager.LifetimeLaunchNotice()
     @State private var showCancelSubscription = false
     @State private var showingTrackingPaywall = false
     @State private var showingTrackingPausedNotice = false
@@ -82,9 +82,10 @@ struct ContentView: View {
             }
         }
         .onChange(of: storeManager.lifetimeWithRenewingSubscription, initial: true) { _, renewing in
-            if StoreManager.shouldShowLifetimeNotice(renewing: renewing, alreadyShown: lifetimeNoticeShown) { lifetimeNoticeShown = true; showLifetimeNotice = true }
+            lifetimeNotice.evaluate(renewing: renewing, shown: &lifetimeNoticeShown)
         }
-        .alert("You still have a subscription", isPresented: $showLifetimeNotice) {
+        .alert("You still have a subscription", isPresented: Binding(
+            get: { lifetimeNotice.isPresented }, set: { if !$0 { lifetimeNotice.dismiss() } })) {
             Button("Cancel subscription") { showCancelSubscription = true }
             Button("Not now", role: .cancel) {}
         } message: {

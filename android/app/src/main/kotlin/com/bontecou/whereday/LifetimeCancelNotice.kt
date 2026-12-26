@@ -9,7 +9,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.res.stringResource
+import com.bontecou.whereday.billing.BillingState
 import com.bontecou.whereday.billing.LifetimeCancelPrompt
 import com.bontecou.whereday.platform.PurchaseController
 
@@ -29,15 +32,24 @@ internal class LifetimeCancelNoticeStore(context:Context) {
     val live by purchases.state.collectAsState()
     val state=rememberSubscriptionPresentation(live,com.bontecou.whereday.billing.PlanHistory()).billing
     val store=remember {LifetimeCancelNoticeStore(context)}
+    LifetimeCancelNoticeHost(state,purchases.subscriptionId,store,purchases.cancelSubscriptionRequests) {runCatching {uri.openUri(purchases.manageUri())}}
+}
+
+/** The notice's behaviour on a given billing state: shown once at launch, and replaced by [openPlay] right after a purchase. */
+@Composable internal fun LifetimeCancelNoticeHost(state:BillingState,subscriptionId:String,store:LifetimeCancelNoticeStore,
+    requests:kotlinx.coroutines.flow.Flow<Unit>,openPlay:()->Unit) {
     var notice by remember {mutableStateOf(false)}
-    fun openPlay() {runCatching {uri.openUri(purchases.manageUri())}}
-    LaunchedEffect(Unit) {purchases.cancelSubscriptionRequests.collect {store.shown=true;notice=false;openPlay()}}
+    LaunchedEffect(Unit) {requests.collect {store.shown=true;notice=false;openPlay()}}
     LaunchedEffect(state.access,state.activeProductId,state.subscriptionRenewing,state.renewalKnown) {
-        if(LifetimeCancelPrompt.showNoticeAtLaunch(state,purchases.subscriptionId,store.shown)) {store.shown=true;notice=true}
+        if(LifetimeCancelPrompt.showNoticeAtLaunch(state,subscriptionId,store.shown)) {store.shown=true;notice=true}
     }
-    if(notice) AlertDialog(onDismissRequest={notice=false},
+    if(notice) LifetimeCancelNoticeDialog({notice=false;openPlay()},{notice=false})
+}
+
+@Composable internal fun LifetimeCancelNoticeDialog(onManage:()->Unit,onDismiss:()->Unit) {
+    AlertDialog(onDismissRequest=onDismiss,
         text={Text(stringResource(R.string.subscription_lifetime_also_renewing))},
-        confirmButton={TextButton({notice=false;openPlay()},Modifier.testTag("lifetime-cancel-notice-manage")) {Text(stringResource(R.string.subscription_manage_play))}},
-        dismissButton={TextButton({notice=false},Modifier.testTag("lifetime-cancel-notice-dismiss")) {Text(stringResource(R.string.onboarding_not_now))}},
-        modifier=Modifier.testTag("lifetime-cancel-notice"))
+        confirmButton={TextButton(onManage,Modifier.testTag("lifetime-cancel-notice-manage")) {Text(stringResource(R.string.subscription_manage_play))}},
+        dismissButton={TextButton(onDismiss,Modifier.testTag("lifetime-cancel-notice-dismiss")) {Text(stringResource(R.string.onboarding_not_now))}},
+        modifier=Modifier.semantics {testTagsAsResourceId=true}.testTag("lifetime-cancel-notice"))
 }

@@ -47,9 +47,10 @@ class RemotePurchaseVerifier(context:Context,private val configuration:PurchaseC
             addProperty("challengeId",challengeId);addProperty("publicKey",publicKey);addProperty("packageName",packageName)
             addProperty("productId",purchase.productId);addProperty("purchaseToken",purchase.token)
             addProperty("signature",identity.sign(message));addProperty("integrityToken",attestation)
+            purchase.renewingSubscriptionToken?.let { addProperty("subscriptionPurchaseToken",it) }
         })
         when(response["status"]?.asString) {
-            "active" -> PurchaseVerification.Active(response["lease"].asString)
+            "active" -> PurchaseVerification.Active(response["lease"].asString,response["subscriptionCancel"]?.asString=="canceled")
             "pending" -> PurchaseVerification.Pending
             "revoked" -> PurchaseVerification.Revoked
             else -> throw IOException("Purchase verification unavailable")

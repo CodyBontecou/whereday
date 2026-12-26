@@ -1,0 +1,49 @@
+# iOS: a Lifetime owner whose subscription still renews gets a one-time launch notice with "Cancel subscription" and
+# "Not now"; "Not now" dismisses it and it does not come back on the next launch (#387).
+# The Debug-only launch argument --seed-lifetime-renewing puts StoreManager in that state (Lifetime owned, subscription
+# renewing) without an App Store purchase; -hasCompletedOnboarding YES skips onboarding.
+# Prerequisites: a Debug build of com.bontecou.isome built from this branch and freshly installed on an iOS pool simulator (iPhone 18 Pro, portrait, English).
+# The first launch resets the "shown" flag itself (--reset-lifetime-notice), so the test also passes on a rerun.
+# Side effects (simulator only): sets the lifetimeSubscriptionNoticeShown default.
+version: 1
+requires:
+  platform: ios
+steps:
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --seed-lifetime-renewing
+          - -hasCompletedOnboarding
+          - "YES"
+          - --reset-lifetime-notice
+          - -Notelet.LatestSeenAppVersion
+          - "2.0"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - await: { visible: { text: You still have a subscription }, timeout: 20000 }
+  - assert: { visible: { text: Cancel subscription } }
+  - assert: { visible: { text: Not now } }
+  - tap: { text: Not now }
+  - await: { idle: true }
+  - await: { hidden: { text: You still have a subscription }, timeout: 10000 }
+  - echo: Relaunch; the notice must not come back (one-time).
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --seed-lifetime-renewing
+          - -hasCompletedOnboarding
+          - "YES"
+          - -Notelet.LatestSeenAppVersion
+          - "2.0"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - await: { idle: true }
+  - assert: { hidden: { text: You still have a subscription } }

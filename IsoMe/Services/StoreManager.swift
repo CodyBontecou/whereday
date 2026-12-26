@@ -148,6 +148,14 @@ final class StoreManager: ObservableObject {
     }
     /// A subscription (not Lifetime) grants access and will renew: buying Lifetime now would not stop the charges.
     var subscriptionWillRenew: Bool { activePurchaseOption?.isSubscription == true && willAutoRenew == true }
+    /// The paywall asks before a Lifetime purchase while a subscription still renews.
+    func shouldWarnBeforeBuying(_ option: IsoMePurchaseOption) -> Bool {
+        Self.shouldWarnBeforeBuying(option, unlockedProductID: unlockedProductID, willAutoRenew: willAutoRenew)
+    }
+    nonisolated static func shouldWarnBeforeBuying(_ option: IsoMePurchaseOption, unlockedProductID: String?, willAutoRenew: Bool?) -> Bool {
+        let owned = IsoMePurchaseOption.allCases.first { $0.productID == unlockedProductID }
+        return !option.isSubscription && owned?.isSubscription == true && willAutoRenew == true
+    }
     var isIndividualUnlocked: Bool { activePurchaseOption?.isFamilyPlan == false }
     var isFamilyUnlocked: Bool { activePurchaseOption?.isFamilyPlan == true }
     var canBuyFamilyUpgrade: Bool { Self.canBuyFamilyUpgrade(unlockedProductID: unlockedProductID) }
@@ -175,9 +183,22 @@ final class StoreManager: ObservableObject {
         )
         hasPurchasedBefore = defaults.bool(forKey: "tracking.hasPurchased.v1")
         #if DEBUG
+        // e2e: forget that the launch notice was shown (a launch-argument override would also hide the app's own writes).
+        if ProcessInfo.processInfo.arguments.contains("--reset-lifetime-notice") {
+            defaults.removeObject(forKey: "lifetimeSubscriptionNoticeShown")
+        }
         if !forceStoreKit && !ProcessInfo.processInfo.arguments.contains("--use-storekit") {
             let args = ProcessInfo.processInfo.arguments
-            if args.contains("--review-subscriber-paywall") || args.contains("--review-subscriber-ending-paywall") {
+            if ProcessInfo.processInfo.arguments.contains("--fake-store") {
+                // A yearly subscriber whose plan renews; purchases are simulated (see `purchase`) so e2e needs no App Store.
+                fakeStore = true
+                applyEntitlement(productID: IsoMePurchaseOption.individualYearly.productID)
+                willAutoRenew = true
+            } else if ProcessInfo.processInfo.arguments.contains("--seed-lifetime-renewing") {
+                // Lifetime owned while a subscription still renews: exercises the launch notice without a purchase.
+                applyEntitlement(productID: Self.individualProductID)
+                lifetimeWithRenewingSubscription = true
+            } else if args.contains("--review-subscriber-paywall") || args.contains("--review-subscriber-ending-paywall") {
                 // Debug-only fixture for e2e: an Individual Yearly subscriber, renewing or (ending) with auto-renew off.
                 applyEntitlement(productID: IsoMePurchaseOption.individualYearly.productID)
                 trackingExpiration = Date().addingTimeInterval(30 * 86_400)
@@ -210,6 +231,10 @@ final class StoreManager: ObservableObject {
     }
 
     func product(for option: IsoMePurchaseOption) -> Product? { productsByID[option.productID] }
+    /// Whether the paywall offers `option`: the App Store returned it (a Debug `--fake-store` run offers every plan).
+    func isOffered(_ option: IsoMePurchaseOption) -> Bool { fakeStore || product(for: option) != nil }
+    /// Debug-only: `--fake-store` simulates a subscriber buying Lifetime without the App Store.
+    private(set) var fakeStore = false
 
     func loadProducts() async {
         guard !isLoadingProducts else { return }
@@ -251,6 +276,9 @@ final class StoreManager: ObservableObject {
             purchaseError = String(localized: "Family Upgrade requires an Individual Lifetime purchase.")
             return .failed(.notEligible)
         }
+        #if DEBUG
+        if fakeStore { return simulatePurchase(option) }
+        #endif
         purchasingOption = option
         purchaseError = nil
         defer { purchasingOption = nil }
@@ -293,6 +321,15 @@ final class StoreManager: ObservableObject {
             return .failed(.storeError)
         }
     }
+
+    #if DEBUG
+    /// The subscription seeded by `--fake-store` keeps renewing after a Lifetime purchase, as it does in the App Store.
+    private func simulatePurchase(_ option: IsoMePurchaseOption) -> StorePurchaseOutcome {
+        applyEntitlement(productID: option.productID)
+        lifetimeWithRenewingSubscription = !option.isSubscription
+        return .succeeded
+    }
+    #endif
 
     /// Schedules the reminder a deferred trial purchase kept back, asking for notification permission then.
     func scheduleDeferredTrialReminder() async {
@@ -443,6 +480,24 @@ final class StoreManager: ObservableObject {
     }
     /// The launch notice about a renewing subscription appears once.
     nonisolated static func shouldShowLifetimeNotice(renewing: Bool, alreadyShown: Bool) -> Bool { renewing && !alreadyShown }
+    /// The launch notice's presentation state: it opens at most once per install, closing it never reopens it, and
+    /// re-evaluating (the view's `onChange(initial:)`, a refresh) after that is a no-op.
+    struct LifetimeLaunchNotice: Equatable {
+        private(set) var isPresented = false
+        /// `shown` is the persisted flag; it is set the moment the notice opens.
+        mutating func evaluate(renewing: Bool, shown: inout Bool) {
+            guard StoreManager.shouldShowLifetimeNotice(renewing: renewing, alreadyShown: shown) else { return }
+            shown = true
+            isPresented = true
+        }
+        mutating func dismiss() { isPresented = false }
+    }
+    /// The "shown" flag the launch notice reads once the paywall's purchase or restore finishes. While the work runs the
+    /// paywall holds it true so the notice stays quiet. It keeps that only when the paywall itself sends the person to the
+    /// cancel page (success with a renewing subscription); otherwise the earlier value returns and the notice may still appear.
+    nonisolated static func launchNoticeFlagAfterPaywall(previous: Bool, succeeded: Bool, renewingAfter: Bool) -> Bool {
+        succeeded && renewingAfter ? true : previous
+    }
     /// Lifetime owners are never offered a subscription: they would be paying for what they already own.
     nonisolated static func offerableOptions(_ options: [IsoMePurchaseOption], unlockedProductID: String?) -> [IsoMePurchaseOption] {
         let ownsLifetime = IsoMePurchaseOption.allCases.first { $0.productID == unlockedProductID }?.isSubscription == false

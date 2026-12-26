@@ -12,13 +12,15 @@ data class StoreProduct(val id: String,val plan: StorePlan,val formattedPrice: S
     val isSubscription get()=plan!=StorePlan.lifetime
 }
 enum class StorePurchaseState { purchased, pending }
-data class StorePurchase(val token: String,val productId: String,val state: StorePurchaseState,val autoRenewing: Boolean=false) {
+/** [renewingSubscriptionToken]: on a Lifetime purchase, the token of a subscription that still auto-renews, so the verifier can cancel it. */
+data class StorePurchase(val token: String,val productId: String,val state: StorePurchaseState,val autoRenewing: Boolean=false,val renewingSubscriptionToken: String?=null) {
     override fun toString()="StorePurchase(productId=$productId, state=$state, token=<redacted>)"
 }
 data class StoreSnapshot(val products: List<StoreProduct>,val purchases: List<StorePurchase>)
 interface PurchaseStore { suspend fun snapshot(): StoreSnapshot }
 sealed interface PurchaseVerification {
-    data class Active(val signedLease: String):PurchaseVerification
+    /** [subscriptionCanceled]: the verifier cancelled the renewing subscription (paid-through access stays), so no cancel prompt is needed. */
+    data class Active(val signedLease: String,val subscriptionCanceled: Boolean=false):PurchaseVerification
     data object Pending:PurchaseVerification
     data object Revoked:PurchaseVerification
 }
@@ -92,7 +94,9 @@ class BillingSession(private val productIds: List<String>,private val configured
                 return@withLock if(owned.isNotEmpty()) BillingRefreshResult.pending else BillingRefreshResult.notFound
             }
             if(grant!=null && (grant?.purchaseTokenHash!=sha256(purchased.token.toByteArray()) || grant?.product!=purchased.productId)) clearGrant()
-            when(val result=verifier.verify(purchased)) {
+            val renewingSubscription=owned.firstOrNull { it.state==StorePurchaseState.purchased && it.autoRenewing && it.productId!=productIds.first() }
+            val toVerify=if(purchased.productId==productIds.first() && renewingSubscription!=null) purchased.copy(renewingSubscriptionToken=renewingSubscription.token) else purchased
+            when(val result=verifier.verify(toVerify)) {
                 is PurchaseVerification.Active -> {
                     val checked=leaseVerifier().verify(result.signedLease)
                     val now=clock.instant()
@@ -102,6 +106,8 @@ class BillingSession(private val productIds: List<String>,private val configured
                     cache.save(CachedGrant(result.signedLease,now))
                     grant=checked;signed=result.signedLease;lastSeen=now
                     mutable.value=mutable.value.copy(access=AccessState.active,notice=BillingNotice.verified,unverifiedPurchase=false,activeProductId=checked.product,autoRenewing=purchased.autoRenewing,activePurchaseHash=checked.purchaseTokenHash)
+                    // Play's snapshot above predates the server-side cancel; trust the verifier's answer, else the in-app prompt stays the fallback.
+                    if(result.subscriptionCanceled) mutable.value=mutable.value.copy(subscriptionRenewing=false)
                     BillingRefreshResult.verified
                 }
                 PurchaseVerification.Pending -> { clearGrant(); mutable.value=mutable.value.copy(access=AccessState.pending,notice=BillingNotice.pendingVerification,unverifiedPurchase=false);BillingRefreshResult.pending }

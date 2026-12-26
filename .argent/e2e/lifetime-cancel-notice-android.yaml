@@ -1,0 +1,34 @@
+# Android: a Lifetime owner whose Play subscription still renews gets a one-time notice with "Manage in Google Play" and
+# "Not now" on the real app (#387); after "Not now" it is gone and does not come back. No demo activity: this launches the
+# onboarded mapQa app like qa-subscription-page-passing-states.yaml and sets the synthetic `lifetime-renewing` billing
+# fixture through the mapQa shell-only provider (scripts/qa-subscription-lifetime-renewing.mjs); the real LifetimeCancelNotice
+# in WheredayApp reacts to it. Opening Play leaves the app, so "Manage" is covered by LifetimeCancelFlowTest, not here.
+# Prerequisites: the disposable QA package com.bontecou.whereday.mapqa (never com.bontecou.whereday) built from this branch,
+# English, data cleared before a rerun so the notice is unseen (`adb shell pm clear com.bontecou.whereday.mapqa`); an adb device reachable (ANDROID_SERIAL when several).
+# Side effects (QA package only): the lifetime_cancel_notice "shown" preference. The last step clears the fixture.
+version: 2
+requires:
+  platform: android
+steps:
+  - echo: Onboard the QA package first (DemoJournalActivity marks onboarding complete, as android-map-movement-arcs.yaml relies on), then start the real app.
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+      activity: com.bontecou.whereday.DemoJournalActivity
+  - await: { idle: true, timeout: 15000 }
+  - launch: com.bontecou.whereday.mapqa
+  - await: { visible: { id: map-header-title }, timeout: 15000 }
+  - await: { idle: true }
+  - script: { path: scripts/qa-subscription-lifetime-renewing.mjs }
+  - await: { visible: { id: lifetime-cancel-notice }, timeout: 15000 }
+  - assert: { visible: { id: lifetime-cancel-notice-manage } }
+  - assert: { visible: { id: lifetime-cancel-notice-dismiss } }
+  - tap: { id: lifetime-cancel-notice-dismiss }
+  - await: { hidden: { id: lifetime-cancel-notice } }
+  - echo: Switch the fixture away and back; the notice is one-time and must not return.
+  - script: { path: scripts/qa-subscription-none.mjs }
+  - await: { idle: true }
+  - script: { path: scripts/qa-subscription-lifetime-renewing.mjs }
+  - await: { idle: true }
+  - assert: { hidden: { id: lifetime-cancel-notice } }
+  - script: { path: scripts/qa-subscription-clear.mjs }
