@@ -29,6 +29,16 @@ to the IsoMe target's resources; English is the fallback.
 - On Android, you can now open a saved visit in your maps app right from its details.
 - On iPhone, a new Atlas widget shows your last 30 days in country colors, plus your countries and days recorded this year.
 - On Android, turn on "Save battery when still" to let GPS rest while you stay in one place and pick back up when you move.
+- On Android, save your favorite export setups as named recipes, then load or delete them whenever you like.
+- On Android, give your places a type such as home, work, café or gym, and add notes to them.
+- On Android, merge places, sort them by most visited, recent or A–Z, and see frequent spots you haven't saved yet.
+- On Android, outing details now show your moving time, climb and a speed chart.
+- On Android, change how you traveled on an outing, set a default in Settings, and include it in your exports.
+- On Android, hide short stops on the map with the new "Shortest stop" filter.
+
+### Fixed
+- Google Timeline files containing impossible placeholder dates should no longer freeze or crash the app; those entries are now skipped.
+- On Android, tapping the Atlas widget now takes you straight to the Atlas tab.
 
 ## [2.0.5] - 2026-12-17
 
