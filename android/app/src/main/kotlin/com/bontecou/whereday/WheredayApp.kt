@@ -158,7 +158,7 @@ internal fun WheredayApp(graph: AppGraph, journal: JournalViewModel, onRecord: (
         // The map's day, visit and replay sheets take the floating tab bar's place while open.
         val tabBarHidden=remember {mutableStateOf(false)}
         LaunchedEffect(launcherAction) {
-            launcherAction?.let(MainTabs::destination)?.let {go(it);onLauncherActionHandled()}
+            launcherAction?.let(MainTabs::destination)?.let {go(it);recapOpen=false;onLauncherActionHandled()}
         }
         val wdTabs=MainTabs.rail.map {WdTab(it.id,androidx.compose.ui.res.stringResource(it.title),it.icon,it.selectedIcon)}
         var paired by remember {mutableStateOf(false)}

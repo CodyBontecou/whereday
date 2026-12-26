@@ -36,7 +36,7 @@
             <intent-filter><action android:name="com.bontecou.whereday.automation.RUN" /><category android:name="android.intent.category.DEFAULT" /></intent-filter>
         </activity>
         <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTop">
-            <intent-filter><action android:name="android.intent.action.VIEW" /><category android:name="android.intent.category.DEFAULT" /><category android:name="android.intent.category.BROWSABLE" /><data android:scheme="isome" /><data android:scheme="whereday" /><data android:host="check-in" /><data android:host="log-visit" /><data android:host="visit" /></intent-filter>
+            <intent-filter><action android:name="android.intent.action.VIEW" /><category android:name="android.intent.category.DEFAULT" /><category android:name="android.intent.category.BROWSABLE" /><data android:scheme="isome" /><data android:scheme="whereday" /><data android:host="check-in" /><data android:host="log-visit" /><data android:host="visit" /><data android:host="atlas" /></intent-filter>
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
             <intent-filter><action android:name="android.intent.action.VIEW" /><category android:name="android.intent.category.DEFAULT" /><category android:name="android.intent.category.BROWSABLE" /><data android:scheme="isome" /><data android:scheme="whereday" /><data android:host="stop" /></intent-filter>
         </activity>
