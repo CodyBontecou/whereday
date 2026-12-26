@@ -179,7 +179,7 @@ private sealed interface OutingState {
                 }
                 Text(stringResource(R.string.outing_format_explanation),style=WdType.caption2,color=wd.textMuted)
                 HistoryFileActions(graph,stringResource(R.string.outing_export),!busy && exportSettings.ready && !exportSettings.saving && exportSettings.error==null) {
-                    val selection=exportSettings.selection
+                    val selection=exportSettings.selection.resolved()
                     graph.exports.prepareOuting(id,selection.format,selection.options,selection.filename,sequence,inferredHeader,day=slice?.day)
                 }
                 exportSettings.failure?.let {Text(exportSettingsText(it),style=MaterialTheme.typography.bodyMedium,color=wd.inkRust)}

@@ -18,6 +18,15 @@
     <string name="archive_recipe_single">全部放在一个文件中</string>
     <string name="archive_recipe_split">每天一个文件</string>
     <string name="archive_recipe_split_outing">每次出行一个文件</string>
+    <string name="archive_recipes_delete">删除配方</string>
+    <string name="archive_recipes_error">无法更新已保存的配方。请重试。</string>
+    <string name="archive_recipes_example_daily">每日笔记</string>
+    <string name="archive_recipes_example_weekly">每周 GPX</string>
+    <string name="archive_recipes_full">最多可保留 %1$s 个配方。请删除一个后再保存新的配方。</string>
+    <string name="archive_recipes_save">+ 保存此配方</string>
+    <string name="archive_recipes_save_body">已保存的配方会显示在句子上方。轻点一个即可载入其选项。</string>
+    <string name="archive_recipes_save_label">保存此配方</string>
+    <string name="archive_recipes_save_title">保存配方</string>
     <string name="atlas_add_stay">添加停留</string>
     <string name="atlas_all_countries">所有国家</string>
     <string name="atlas_all_years">所有年份</string>

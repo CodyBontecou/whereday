@@ -18,6 +18,15 @@
     <string name="archive_recipe_single">सब एक फ़ाइल में</string>
     <string name="archive_recipe_split">हर दिन की एक फ़ाइल</string>
     <string name="archive_recipe_split_outing">हर आउटिंग की एक फ़ाइल</string>
+    <string name="archive_recipes_delete">रेसिपी हटाएँ</string>
+    <string name="archive_recipes_error">सहेजी गई रेसिपी अपडेट नहीं हो सकीं। फिर से कोशिश करें।</string>
+    <string name="archive_recipes_example_daily">दैनिक नोट</string>
+    <string name="archive_recipes_example_weekly">साप्ताहिक GPX</string>
+    <string name="archive_recipes_full">आप अधिकतम %1$s रेसिपी रख सकते हैं। दूसरी सहेजने के लिए एक हटाएँ।</string>
+    <string name="archive_recipes_save">+ इसे सहेजें</string>
+    <string name="archive_recipes_save_body">सहेजी गई रेसिपी वाक्य के ऊपर दिखती हैं। उसके विकल्प लोड करने के लिए किसी पर टैप करें।</string>
+    <string name="archive_recipes_save_label">यह रेसिपी सहेजें</string>
+    <string name="archive_recipes_save_title">रेसिपी सहेजें</string>
     <string name="atlas_add_stay">ठहराव जोड़ें</string>
     <string name="atlas_all_countries">सभी देश</string>
     <string name="atlas_all_years">सभी साल</string>

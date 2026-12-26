@@ -1,6 +1,6 @@
 {
   "locale": "es",
-  "defaultSourceSha256": "e1f509b565db6a901ae5922e0bed19cb7edd0ee5646a98c9f1d5c7174c574d52",
+  "defaultSourceSha256": "f5cd4abacd811be180e5f17681bd58e68a54232812f13da234e95adc9d52f3b6",
   "catalog": {
     "common_continue": "Continue",
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
@@ -2321,6 +2321,15 @@
     "outing_transport_mode": "Medio de transporte",
     "settings_default_travel_mode": "Medio de transporte predeterminado",
     "settings_default_travel_mode_help": "Automático estima el medio a partir de la velocidad GPS. Las demás opciones se aplican a las salidas nuevas; cambia el medio de cualquier salida desde sus detalles.",
-    "outing_transport_mode_error": "No se pudo cambiar el medio de transporte. Inténtalo de nuevo."
+    "outing_transport_mode_error": "No se pudo cambiar el medio de transporte. Inténtalo de nuevo.",
+    "archive_recipes_save": "+ Guardar",
+    "archive_recipes_save_label": "Guardar esta receta",
+    "archive_recipes_save_title": "Guardar receta",
+    "archive_recipes_save_body": "Las recetas guardadas aparecen encima de la frase. Toca una para cargar sus opciones.",
+    "archive_recipes_delete": "Eliminar receta",
+    "archive_recipes_example_daily": "Nota diaria",
+    "archive_recipes_example_weekly": "GPX semanal",
+    "archive_recipes_full": "Puedes guardar hasta %1$s recetas. Elimina una para guardar otra.",
+    "archive_recipes_error": "No se han podido actualizar las recetas guardadas. Inténtalo de nuevo."
   }
 }

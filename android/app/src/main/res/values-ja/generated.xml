@@ -18,6 +18,15 @@
     <string name="archive_recipe_single">すべて1ファイル</string>
     <string name="archive_recipe_split">1日1ファイル</string>
     <string name="archive_recipe_split_outing">1外出1ファイル</string>
+    <string name="archive_recipes_delete">レシピを削除</string>
+    <string name="archive_recipes_error">保存したレシピを更新できませんでした。もう一度お試しください。</string>
+    <string name="archive_recipes_example_daily">デイリーノート</string>
+    <string name="archive_recipes_example_weekly">毎週のGPX</string>
+    <string name="archive_recipes_full">保存できるレシピは%1$s件までです。別のレシピを保存するには1件削除してください。</string>
+    <string name="archive_recipes_save">+ これを保存</string>
+    <string name="archive_recipes_save_body">保存したレシピは文の上に表示されます。タップすると選択内容を読み込みます。</string>
+    <string name="archive_recipes_save_label">このレシピを保存</string>
+    <string name="archive_recipes_save_title">レシピを保存</string>
     <string name="atlas_add_stay">滞在を追加</string>
     <string name="atlas_all_countries">すべての国</string>
     <string name="atlas_all_years">すべての年</string>

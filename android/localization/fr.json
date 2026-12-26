@@ -1,6 +1,6 @@
 {
   "locale": "fr",
-  "defaultSourceSha256": "e1f509b565db6a901ae5922e0bed19cb7edd0ee5646a98c9f1d5c7174c574d52",
+  "defaultSourceSha256": "f5cd4abacd811be180e5f17681bd58e68a54232812f13da234e95adc9d52f3b6",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -2383,6 +2383,15 @@
     "outing_transport_mode": "Mode de transport",
     "settings_default_travel_mode": "Mode de transport par défaut",
     "settings_default_travel_mode_help": "Automatique estime le mode à partir de la vitesse GPS. Les autres choix s’appliquent aux nouvelles sorties ; modifiez le mode de n’importe quelle sortie depuis ses détails.",
-    "outing_transport_mode_error": "Impossible de changer le mode de transport. Réessayez."
+    "outing_transport_mode_error": "Impossible de changer le mode de transport. Réessayez.",
+    "archive_recipes_save": "+ Enregistrer",
+    "archive_recipes_save_label": "Enregistrer cette recette",
+    "archive_recipes_save_title": "Enregistrer la recette",
+    "archive_recipes_save_body": "Les recettes enregistrées apparaissent au-dessus de la phrase. Touchez-en une pour charger ses choix.",
+    "archive_recipes_delete": "Supprimer la recette",
+    "archive_recipes_example_daily": "Note du jour",
+    "archive_recipes_example_weekly": "GPX hebdomadaire",
+    "archive_recipes_full": "Vous pouvez conserver jusqu’à %1$s recettes. Supprimez-en une pour en enregistrer une autre.",
+    "archive_recipes_error": "Impossible de mettre à jour les recettes enregistrées. Réessayez."
   }
 }

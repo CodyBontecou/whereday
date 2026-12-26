@@ -1,6 +1,6 @@
 {
   "locale": "bn",
-  "defaultSourceSha256": "e1f509b565db6a901ae5922e0bed19cb7edd0ee5646a98c9f1d5c7174c574d52",
+  "defaultSourceSha256": "f5cd4abacd811be180e5f17681bd58e68a54232812f13da234e95adc9d52f3b6",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -2321,6 +2321,15 @@
     "outing_transport_mode": "যাতায়াতের মাধ্যম",
     "settings_default_travel_mode": "ডিফল্ট যাতায়াতের মাধ্যম",
     "settings_default_travel_mode_help": "স্বয়ংক্রিয় GPS গতি থেকে মাধ্যম অনুমান করে। অন্য বিকল্পগুলো নতুন আউটিংয়ে প্রযোজ্য; যেকোনো আউটিংয়ের মাধ্যম তার বিবরণ থেকে বদলান।",
-    "outing_transport_mode_error": "যাতায়াতের মাধ্যম বদলানো যায়নি। আবার চেষ্টা করুন।"
+    "outing_transport_mode_error": "যাতায়াতের মাধ্যম বদলানো যায়নি। আবার চেষ্টা করুন।",
+    "archive_recipes_save": "+ এটি সংরক্ষণ করুন",
+    "archive_recipes_save_label": "এই রেসিপি সংরক্ষণ করুন",
+    "archive_recipes_save_title": "রেসিপি সংরক্ষণ করুন",
+    "archive_recipes_save_body": "সংরক্ষিত রেসিপি বাক্যের ওপরে দেখা যায়। কোনোটির পছন্দগুলো লোড করতে সেটিতে ট্যাপ করুন।",
+    "archive_recipes_delete": "রেসিপি মুছুন",
+    "archive_recipes_example_daily": "দৈনিক নোট",
+    "archive_recipes_example_weekly": "সাপ্তাহিক GPX",
+    "archive_recipes_full": "আপনি সর্বোচ্চ %1$sটি রেসিপি রাখতে পারেন। আরেকটি সংরক্ষণ করতে একটি মুছুন।",
+    "archive_recipes_error": "সংরক্ষিত রেসিপি আপডেট করা যায়নি। আবার চেষ্টা করুন।"
   }
 }

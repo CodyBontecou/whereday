@@ -1,6 +1,6 @@
 {
   "locale": "hi",
-  "defaultSourceSha256": "e1f509b565db6a901ae5922e0bed19cb7edd0ee5646a98c9f1d5c7174c574d52",
+  "defaultSourceSha256": "f5cd4abacd811be180e5f17681bd58e68a54232812f13da234e95adc9d52f3b6",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -2321,6 +2321,15 @@
     "outing_transport_mode": "यात्रा का साधन",
     "settings_default_travel_mode": "डिफ़ॉल्ट यात्रा साधन",
     "settings_default_travel_mode_help": "स्वचालित GPS गति से साधन का अनुमान लगाता है। अन्य विकल्प नई आउटिंग पर लागू होते हैं; किसी भी आउटिंग का साधन उसके विवरण से बदलें।",
-    "outing_transport_mode_error": "यात्रा का साधन बदला नहीं जा सका। फिर से कोशिश करें।"
+    "outing_transport_mode_error": "यात्रा का साधन बदला नहीं जा सका। फिर से कोशिश करें।",
+    "archive_recipes_save": "+ इसे सहेजें",
+    "archive_recipes_save_label": "यह रेसिपी सहेजें",
+    "archive_recipes_save_title": "रेसिपी सहेजें",
+    "archive_recipes_save_body": "सहेजी गई रेसिपी वाक्य के ऊपर दिखती हैं। उसके विकल्प लोड करने के लिए किसी पर टैप करें।",
+    "archive_recipes_delete": "रेसिपी हटाएँ",
+    "archive_recipes_example_daily": "दैनिक नोट",
+    "archive_recipes_example_weekly": "साप्ताहिक GPX",
+    "archive_recipes_full": "आप अधिकतम %1$s रेसिपी रख सकते हैं। दूसरी सहेजने के लिए एक हटाएँ।",
+    "archive_recipes_error": "सहेजी गई रेसिपी अपडेट नहीं हो सकीं। फिर से कोशिश करें।"
   }
 }

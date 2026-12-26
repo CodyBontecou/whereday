@@ -40,7 +40,11 @@ data class AppSettings(val onboarded: Boolean = false, val appearance: String = 
     /** Settings › How Whereday listens › Save battery when still (iOS saveBatteryWhenStill). */
     val saveBatteryWhenStill:Boolean=false,
     /** Settings › Recording › Default transport mode: a [com.bontecou.whereday.domain.TravelMode] name, or "automatic" (iOS defaultTravelMode). */
-    val defaultTravelMode:String=AUTOMATIC_TRAVEL_MODE) {
+    val defaultTravelMode:String=AUTOMATIC_TRAVEL_MODE,
+    /** Archive's saved export recipes as JSON (iOS exportSavedRecipes). */
+    val exportRecipes:String?=null,
+    /** Set once the example recipes were added, so deleted examples stay deleted (iOS exportSeededExampleRecipes). */
+    val exportRecipesSeeded:Boolean=false) {
     /** The mode new outings start with; null (Automatic) keeps inferring it from GPS speed. */
     val defaultTravelModeChoice get()=com.bontecou.whereday.domain.TravelMode.entries.firstOrNull {it.name==defaultTravelMode}
     /** The evening recap as the scheduler reads it; an unset frequency is Off. */
@@ -135,6 +139,8 @@ class AppPreferences internal constructor(private val store:DataStore<Preference
         val dismissedPhotoVisits=stringSetPreferencesKey("dismissed_photo_visit_suggestions")
         val saveBatteryWhenStill=booleanPreferencesKey("saveBatteryWhenStill")
         val defaultTravelMode=stringPreferencesKey("defaultTravelMode")
+        val exportRecipes=stringPreferencesKey("export_recipes_v1")
+        val exportRecipesSeeded=booleanPreferencesKey("export_recipes_seeded")
     }
     private fun read(p: Preferences) = AppSettings(p[Keys.onboarded] ?: false, p[Keys.appearance] ?: "system", p[Keys.metric] ?: true, p[Keys.distance] ?: 5, p[Keys.hours] ?: 0, p[Keys.geocoding] ?: true, p[Keys.folder],
         p[Keys.inferred] ?: true,p[Keys.inferredGap] ?: 30,p[Keys.inferredDuration] ?: 0,p[Keys.inferredPoints] ?: 1,p[Keys.exports],p[Keys.outliers] ?: false,p[Keys.photoEpoch].orEmpty(),p[Keys.photos] ?: false,p[Keys.photoImages] ?: true,p[Keys.photoLocations] ?: false,p[Keys.autoPhotos] ?: false,p[Keys.roadDisplay] ?: false,p[Keys.roadRevision].orEmpty(),p[Keys.photoDots] ?: false,p[Keys.accessGate] ?: false,
@@ -142,7 +148,8 @@ class AppPreferences internal constructor(private val store:DataStore<Preference
         com.bontecou.whereday.domain.RouteSamplingMode.fromKey(p[Keys.routeMode]).key,p[Keys.routeInterval]?.takeIf {it in com.bontecou.whereday.domain.RouteSamplingPolicy.INTERVAL_OPTIONS} ?: com.bontecou.whereday.domain.RouteSamplingPolicy.DEFAULT_INTERVAL_SECONDS,
         p[Keys.onboardingIntents],p[Keys.recapFrequency],p[Keys.recapMinute]?.takeIf {it in 0 until 24*60} ?: com.bontecou.whereday.domain.RecapSettings.DEFAULT_MINUTE,
         p[Keys.recapQuiet] ?: true,p[Keys.recapNames] ?: false,p[Keys.dismissedPhotoVisits].orEmpty(),p[Keys.saveBatteryWhenStill] ?: false,
-        p[Keys.defaultTravelMode]?.takeIf {stored->com.bontecou.whereday.domain.TravelMode.entries.any {it.name==stored}} ?: AUTOMATIC_TRAVEL_MODE)
+        p[Keys.defaultTravelMode]?.takeIf {stored->com.bontecou.whereday.domain.TravelMode.entries.any {it.name==stored}} ?: AUTOMATIC_TRAVEL_MODE,
+        p[Keys.exportRecipes],p[Keys.exportRecipesSeeded] ?: false)
     val settings = store.data.map(::read)
     suspend fun update(transform: (AppSettings) -> AppSettings) { store.edit { p ->
         val previous=read(p)
@@ -168,6 +175,9 @@ class AppPreferences internal constructor(private val store:DataStore<Preference
         value.exportFolder?.let { p[Keys.folder] = it } ?: p.remove(Keys.folder)
         require(value.exportConfiguration==null || value.exportConfiguration.length<=16_384)
         value.exportConfiguration?.let {p[Keys.exports]=it} ?: p.remove(Keys.exports)
+        require(value.exportRecipes==null || value.exportRecipes.length<=1_048_576)
+        value.exportRecipes?.let {p[Keys.exportRecipes]=it} ?: p.remove(Keys.exportRecipes)
+        p[Keys.exportRecipesSeeded]=value.exportRecipesSeeded
         // Revision ownership belongs to this atomic edit, never to a caller's copied snapshot.
         if(value.networkGeocoding!=previous.networkGeocoding || value.roadDisplayEnabled!=previous.roadDisplayEnabled) {
             val revision=java.util.UUID.randomUUID().toString()

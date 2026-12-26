@@ -18,6 +18,15 @@
     <string name="archive_recipe_single">tudo em um arquivo</string>
     <string name="archive_recipe_split">um arquivo por dia</string>
     <string name="archive_recipe_split_outing">um arquivo por saída</string>
+    <string name="archive_recipes_delete">Excluir receita</string>
+    <string name="archive_recipes_error">Não foi possível atualizar as receitas salvas. Tente novamente.</string>
+    <string name="archive_recipes_example_daily">Nota diária</string>
+    <string name="archive_recipes_example_weekly">GPX semanal</string>
+    <string name="archive_recipes_full">Você pode manter até %1$s receitas. Exclua uma para salvar outra.</string>
+    <string name="archive_recipes_save">+ Salvar esta</string>
+    <string name="archive_recipes_save_body">As receitas salvas aparecem acima da frase. Toque em uma para carregar as escolhas dela.</string>
+    <string name="archive_recipes_save_label">Salvar esta receita</string>
+    <string name="archive_recipes_save_title">Salvar receita</string>
     <string name="atlas_add_stay">Adicionar estadia</string>
     <string name="atlas_all_countries">Todos os países</string>
     <string name="atlas_all_years">Todos os anos</string>
