@@ -67,6 +67,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          # Swift stays on hosted macOS: on our Macs (macOS 27) CodeQL 2.27.7's tracer, injected into every
+          # process, is refused for system binaries such as git, so database creation fails (screentime.md
+          # run 51863035488, 2026-12-25).
           - language: swift
             os: macos-latest
           - language: java-kotlin

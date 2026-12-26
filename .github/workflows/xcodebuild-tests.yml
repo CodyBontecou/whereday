@@ -12,13 +12,54 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Our Macs first (any runner labelled whereday-mac: the mini, later the MacBook); GitHub-hosted macOS
+  # only for fork PRs and Dependabot runs (outside code never runs on our Macs) and as a last
+  # resort when none of our runners is online. Without the CI_RUNNER_TOKEN secret it can't see
+  # the runners and picks our Macs. The fork check here is not the security boundary: a fork's
+  # pull_request run uses the fork's copy of this file. "Require approval for all external
+  # contributors" (already set) is.
+  pick-runner:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      macos: ${{ steps.pick.outputs.macos }}
+      where: ${{ steps.pick.outputs.where }}
+    steps:
+      - name: Choose our Macs or hosted macOS
+        id: pick
+        env:
+          RUNNER_TOKEN: ${{ secrets.CI_RUNNER_TOKEN }}
+          SAME_REPO: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
+          ACTOR: ${{ github.actor }}
+        run: |
+          set -uo pipefail
+          label=whereday-mac
+          hosted='"macos-26"'
+          mac="[\"self-hosted\",\"macOS\",\"$label\"]"
+          pick() {
+            echo "macos=$1" >> "$GITHUB_OUTPUT"
+            echo "where=$2" >> "$GITHUB_OUTPUT"
+            echo "macOS jobs run on: $2 ($3)"
+            exit 0
+          }
+          [ "$SAME_REPO" = true ] || pick "$hosted" hosted "pull request from a fork"
+          case "$ACTOR" in dependabot*) pick "$hosted" hosted "Dependabot run" ;; esac
+          [ -n "$RUNNER_TOKEN" ] || pick "$mac" mac "no CI_RUNNER_TOKEN, so our Macs by default"
+          online=$(curl -fsS --max-time 20 \
+            -H "Authorization: Bearer $RUNNER_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/runners?per_page=100" |
+            jq --arg l "$label" '[.runners[] | select(.status == "online") | select(any(.labels[]; .name == $l))] | length') \
+            || pick "$mac" mac "could not list runners, so our Macs by default"
+          [ "${online:-0}" -gt 0 ] && pick "$mac" mac "$online runner(s) online"
+          pick "$hosted" hosted "no runner online"
+
   test:
     name: IsoMe XCTest
-    # Same-repo PRs and manual runs use the Mac mini runner: hosted macOS queues for hours at
-    # times. This repo is public, so PRs from forks stay on hosted macOS and never run code
-    # on the mini.
-    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON('["self-hosted","whereday-mini"]') || 'macos-26' }}
-    # On the mini the job may first wait for a CI slot and a simulator slot.
+    # Our Macs (see pick-runner); hosted macOS-26 for forks, Dependabot, or when no runner is online.
+    needs: pick-runner
+    runs-on: ${{ fromJSON(needs.pick-runner.outputs.macos) }}
+    # On our Macs the job may first wait for a CI slot and a simulator slot.
     timeout-minutes: 150
 
     steps:
@@ -31,7 +72,7 @@ jobs:
         if: runner.environment == 'self-hosted'
         run: |
           "$HOME/ci-hooks/select-xcode.sh" 27.3
-          echo "WHEREDAY_DERIVED=$HOME/ci-derived/whereday-xcodebuild-tests" >> "$GITHUB_ENV"
+          echo "WHEREDAY_DERIVED=$HOME/ci-derived/$RUNNER_NAME/whereday-xcodebuild-tests" >> "$GITHUB_ENV"
 
       - name: Show Xcode version
         run: xcodebuild -version
