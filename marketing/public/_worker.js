@@ -57,6 +57,7 @@ const pages = {
   "/compare/google-timeline-alternatives-iphone/": "/_markdown/compare/google-timeline-alternatives-iphone/index.md",
   "/compare/gps-logger-apps-iphone/": "/_markdown/compare/gps-logger-apps-iphone/index.md",
   "/compare/": "/_markdown/compare/index.md",
+  "/compare/location-history-apps-android/": "/_markdown/compare/location-history-apps-android/index.md",
   "/compare/location-history-apps-iphone/": "/_markdown/compare/location-history-apps-iphone/index.md",
   "/compare/polarsteps-alternatives/": "/_markdown/compare/polarsteps-alternatives/index.md",
   "/compare/travel-journal-apps-iphone/": "/_markdown/compare/travel-journal-apps-iphone/index.md",
