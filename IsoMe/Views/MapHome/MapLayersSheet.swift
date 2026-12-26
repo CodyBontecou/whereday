@@ -21,6 +21,7 @@ struct MapLayersSheet: View {
 
     @AppStorage(MapLayerPreferences.visitsKey) private var visits = true
     @AppStorage(MapLayerPreferences.travelPathKey) private var travelPath = true
+    @AppStorage(MapLayerPreferences.fullRoutesKey) private var fullRoutes = false
     @AppStorage(MapLayerPreferences.snapToRoadsKey) private var snapToRoads = true
     @AppStorage(MapLayerPreferences.straightGapsKey) private var straightGaps = false
     @AppStorage(MapLayerPreferences.pointMarkersKey) private var gpsPoints = false
@@ -60,6 +61,7 @@ struct MapLayersSheet: View {
                         help: .travelPath, isOn: $travelPath, subHelps: [.roadMatchedPath, .straightLinePathGaps])
                     if travelPath {
                         subRow {
+                            subChip("Full routes", isOn: $fullRoutes, help: .fullRoutes, identifier: "layers.fullRoutes")
                             subChip("Match roads", isOn: $snapToRoads, help: .roadMatchedPath)
                             subChip("Show straight gaps", isOn: $straightGaps, help: .straightLinePathGaps)
                         }
@@ -197,7 +199,7 @@ struct MapLayersSheet: View {
             .padding(.bottom, 10)
     }
 
-    private func subChip(_ title: LocalizedStringKey, isOn: Binding<Bool>, help: LayerToggleHelp) -> some View {
+    private func subChip(_ title: LocalizedStringKey, isOn: Binding<Bool>, help: LayerToggleHelp, identifier: String? = nil) -> some View {
         Button { isOn.wrappedValue.toggle() } label: {
             HStack(spacing: 6) {
                 Image(systemName: isOn.wrappedValue ? "checkmark" : "plus")
@@ -219,6 +221,8 @@ struct MapLayersSheet: View {
         .buttonStyle(.plain)
         .accessibilityAddTraits(isOn.wrappedValue ? .isSelected : [])
         .accessibilityHint(Text(help.message))
+        .accessibilityIdentifier(identifier ?? "")
+        .accessibilityValue(identifier == nil ? "" : (isOn.wrappedValue ? "On" : "Off"))
         .onLongPressGesture { activeHelp = help }
     }
 
