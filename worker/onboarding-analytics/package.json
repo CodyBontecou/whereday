@@ -11,7 +11,7 @@
     "dry-run": "wrangler deploy --dry-run --outdir ../../build/onboarding-analytics-worker"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^4.20260516.0",
+    "@cloudflare/workers-types": "^5.20261217.1",
     "typescript": "^7.0.2",
     "wrangler": "^4.173.1"
   },
