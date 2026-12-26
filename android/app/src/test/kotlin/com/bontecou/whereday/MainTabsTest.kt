@@ -40,6 +40,21 @@ class MainTabsTest {
         assertNull(MainTabs.destination(LauncherAction.stop))
     }
 
+    @Test fun theAtlasWidgetAndLinkOpenTheAtlasTab() {
+        assertEquals(MainTabs.Destination(MainTab.atlas),MainTabs.destination(LauncherAction.atlas))
+        assertEquals(LauncherAction.atlas,LauncherAction.fromAction(LauncherAction.atlas.action))
+        // A request held during onboarding survives recreation by its id.
+        assertEquals(LauncherAction.atlas,LauncherAction.restore(LauncherAction.atlas.id))
+        assertEquals(LauncherAction.atlas,LauncherAction.fromLink("whereday","atlas"))
+        assertEquals(LauncherAction.atlas,LauncherAction.fromLink("isome","atlas"))
+        for((scheme,host) in listOf("https" to "atlas","whereday" to "stop","whereday" to "export","whereday" to null,null to null))
+            assertNull(LauncherAction.fromLink(scheme,host))
+    }
+
+    @Test fun atlasIsNotPublishedAsALauncherShortcut() {
+        assertEquals(listOf(LauncherAction.start,LauncherAction.stop,LauncherAction.timeline,LauncherAction.export),LauncherAction.shortcuts)
+    }
+
     @Test fun linksAndClearsLandWhereTheyDidBefore() {
         assertEquals(MainTabs.Destination(MainTab.map),MainTabs.visitLink)
         // After a journal clear the app returns to Settings: behind Archive on the bar, the Settings tab on the rail.

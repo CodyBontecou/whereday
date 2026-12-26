@@ -175,7 +175,7 @@ class MainActivity : ComponentActivity() {
         if(WhatsNewDebug.handle(this,intent)) return
         // Debug/mapQa only: QA forces the setup-counts region rule and starts from a fresh install state.
         if(BuildConfig.DEBUG) intent?.getStringExtra(MILESTONES_REGION_EXTRA)?.let(com.bontecou.whereday.platform.milestones.RegionRule::fromWire)?.let {graph.milestones.applyTestRegion(it)}
-        LauncherAction.fromAction(intent?.action)?.let {
+        (LauncherAction.fromAction(intent?.action) ?: LauncherAction.fromLink(intent?.data?.scheme,intent?.data?.host))?.let {
             launcherAction=it
             // Recreation restores only pending UI; keep the original Intent identity.
             return

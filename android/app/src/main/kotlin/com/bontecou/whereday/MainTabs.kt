@@ -47,10 +47,11 @@ internal object MainTabs {
     /** When the rail closes back into the bar with Settings selected, the bar falls back to Archive, as on iOS. */
     fun onBar(tab:MainTab):MainTab = if(tab==MainTab.settings) MainTab.archive else tab
 
-    /** The tab a launcher shortcut opens. Recording actions stay where they are. */
+    /** The tab a launcher shortcut or widget opens. Recording actions stay where they are. */
     fun destination(action:LauncherAction):Destination? = when(action) {
         LauncherAction.timeline->Destination(MainTab.map,timeline=true)
         LauncherAction.export->Destination(MainTab.archive)
+        LauncherAction.atlas->Destination(MainTab.atlas)
         LauncherAction.start,LauncherAction.stop->null
     }
     /** Visit links and the manual-visit router always land on the map, with the timeline closed. */
