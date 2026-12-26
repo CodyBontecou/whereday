@@ -2,7 +2,7 @@
 - [Compare](https://whereday.com/compare/)
 - Location history apps for Android
 
-Practical iPhone guides
+Practical Android guides
 
 # Location history apps for Android, compared
 

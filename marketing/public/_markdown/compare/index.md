@@ -1,7 +1,7 @@
 - [Whereday](https://whereday.com/)
 - Compare
 
-iPhone location journals
+Location journals for iPhone and Android
 
 # Choose how you keep your location history.
 

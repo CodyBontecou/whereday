@@ -44,6 +44,7 @@ PAGES = [
     },
     {
         "path": "/compare/",
+        "eyebrow": "Location journals for iPhone and Android",
         "title": "Compare Location Journals for iPhone and Android — Whereday",
         "headline": "Choose how you keep your location history.",
         "description": "Compare Whereday with Google Timeline and other location history apps on iPhone and Android: accounts, recording, backups, exports, and the limits of moving an existing archive.",
@@ -185,6 +186,7 @@ PAGES.append({
 })
 PAGES.append({
     "path": "/compare/location-history-apps-android/", "section": "Compare", "section_path": "/compare/",
+    "eyebrow": "Practical Android guides",
     "breadcrumb": "Location history apps for Android", "type": "BlogPosting",
     "title": "Location History Apps for Android: Google Timeline Alternatives — Whereday",
     "headline": "Location history apps for Android, compared",
@@ -1552,7 +1554,7 @@ def render(page):
   <main id="main">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><ol>{nav_crumbs}</ol></nav>
     {'<article aria-labelledby="article-title">' if is_article else ''}
-    <header><p class="eyebrow">{'Practical iPhone guides' if is_article else 'iPhone location journals'}</p><h1 id="article-title">{escape(page["headline"])}</h1><p class="lede">{escape(page["lede"])}</p><p class="byline">By <a href="https://isolated.tech">Cody Bontecou</a>, Whereday’s developer · Reviewed <time datetime="{modified}">{reviewed_label}</time></p>{store_notice}</header>
+    <header><p class="eyebrow">{page.get('eyebrow') or ('Practical iPhone guides' if is_article else 'iPhone location journals')}</p><h1 id="article-title">{escape(page["headline"])}</h1><p class="lede">{escape(page["lede"])}</p><p class="byline">By <a href="https://isolated.tech">Cody Bontecou</a>, Whereday’s developer · Reviewed <time datetime="{modified}">{reviewed_label}</time></p>{store_notice}</header>
     {content}
     {'</article>' if is_article else ''}
     {related_navigation(path)}
