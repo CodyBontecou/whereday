@@ -46,7 +46,7 @@ class LauncherShortcutsTest {
         val manager=requireNotNull(context.getSystemService(ShortcutManager::class.java))
         LauncherShortcuts.publish(context)
         val items=manager.dynamicShortcuts
-        assertEquals(LauncherAction.entries.take(manager.maxShortcutCountPerActivity).map {it.id}.toSet(),items.map {it.id}.toSet())
+        assertEquals(LauncherAction.shortcuts.take(manager.maxShortcutCountPerActivity).map {it.id}.toSet(),items.map {it.id}.toSet())
         for(item in items) {
             val intent=requireNotNull(item.intent)
             assertEquals(context.packageName,intent.component?.packageName)
