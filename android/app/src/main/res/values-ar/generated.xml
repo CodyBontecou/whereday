@@ -18,6 +18,15 @@
     <string name="archive_recipe_single">الكل في ملف واحد</string>
     <string name="archive_recipe_split">ملف لكل يوم</string>
     <string name="archive_recipe_split_outing">ملف لكل نزهة</string>
+    <string name="archive_recipes_delete">حذف الوصفة</string>
+    <string name="archive_recipes_error">تعذّر تحديث الوصفات المحفوظة. حاول مرة أخرى.</string>
+    <string name="archive_recipes_example_daily">ملاحظة يومية</string>
+    <string name="archive_recipes_example_weekly">GPX أسبوعي</string>
+    <string name="archive_recipes_full">يمكنك الاحتفاظ بعدد من الوصفات يصل إلى %1$s. احذف واحدة لحفظ أخرى.</string>
+    <string name="archive_recipes_save">+ احفظ هذه</string>
+    <string name="archive_recipes_save_body">تظهر الوصفات المحفوظة فوق الجملة. اضغط إحداها لتحميل اختياراتها.</string>
+    <string name="archive_recipes_save_label">احفظ هذه الوصفة</string>
+    <string name="archive_recipes_save_title">حفظ الوصفة</string>
     <string name="atlas_add_stay">أضف إقامة</string>
     <string name="atlas_all_countries">كل الدول</string>
     <string name="atlas_all_years">كل السنوات</string>

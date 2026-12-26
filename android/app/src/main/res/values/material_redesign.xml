@@ -175,6 +175,15 @@
     <string name="archive_recipe_split_outing">one file per outing</string>
     <string name="archive_recipe_single">all in one file</string>
     <string name="archive_recipe_hint">Tap any underlined word to change it</string>
+    <string name="archive_recipes_save">+ Save this</string>
+    <string name="archive_recipes_save_label">Save this recipe</string>
+    <string name="archive_recipes_save_title">Save recipe</string>
+    <string name="archive_recipes_save_body">Saved recipes appear above the sentence. Tap one to load its choices.</string>
+    <string name="archive_recipes_delete">Delete recipe</string>
+    <string name="archive_recipes_example_daily">Daily note</string>
+    <string name="archive_recipes_example_weekly">Weekly GPX</string>
+    <string name="archive_recipes_full">You can keep up to %1$s recipes. Delete one to save another.</string>
+    <string name="archive_recipes_error">Saved recipes could not be updated. Try again.</string>
 
     <!-- Settings plan card -->
     <string name="settings_plan_kicker">Whereday plan</string>

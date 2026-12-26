@@ -18,6 +18,15 @@
     <string name="archive_recipe_single">всё в одном файле</string>
     <string name="archive_recipe_split">по файлу на день</string>
     <string name="archive_recipe_split_outing">по файлу на выход</string>
+    <string name="archive_recipes_delete">Удалить рецепт</string>
+    <string name="archive_recipes_error">Не удалось обновить сохранённые рецепты. Повторите попытку.</string>
+    <string name="archive_recipes_example_daily">Ежедневная заметка</string>
+    <string name="archive_recipes_example_weekly">GPX за неделю</string>
+    <string name="archive_recipes_full">Можно хранить не более %1$s рецептов. Удалите один, чтобы сохранить другой.</string>
+    <string name="archive_recipes_save">+ Сохранить</string>
+    <string name="archive_recipes_save_body">Сохранённые рецепты появляются над фразой. Коснитесь рецепта, чтобы загрузить его параметры.</string>
+    <string name="archive_recipes_save_label">Сохранить этот рецепт</string>
+    <string name="archive_recipes_save_title">Сохранить рецепт</string>
     <string name="atlas_add_stay">Добавить пребывание</string>
     <string name="atlas_all_countries">Все страны</string>
     <string name="atlas_all_years">Все годы</string>

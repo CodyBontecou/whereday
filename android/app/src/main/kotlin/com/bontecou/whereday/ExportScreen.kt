@@ -50,10 +50,13 @@ import com.bontecou.whereday.export.*
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.map
 import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
 import com.bontecou.whereday.domain.InferenceRules
 import androidx.compose.ui.res.pluralStringResource
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import java.util.concurrent.atomic.AtomicBoolean
 
@@ -81,7 +84,11 @@ private data class ExportPreviewResult(val request:ExportPreviewRequest,val text
     val loadedSettings by graph.preferences.settings.collectAsStateWithLifecycle(initialValue=null)
     val settings=loadedSettings ?: AppSettings()
     val saved by graph.exportSettings.state.collectAsStateWithLifecycle()
-    val selection=saved.selection
+    val screenLifecycle=LocalLifecycleOwner.current.lifecycle
+    // A rolling range ("This month") follows the calendar while Archive stays open.
+    var today by remember {mutableStateOf(LocalDate.now() to ZoneId.systemDefault())}
+    LaunchedEffect(screenLifecycle) {screenLifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {while(true) {today=LocalDate.now() to ZoneId.systemDefault();delay(30_000)}}}
+    val selection=remember(saved.selection,today) {saved.selection.resolved()}
     val format=selection.format
     val options=selection.options
     val kind=options.kind
@@ -89,6 +96,14 @@ private data class ExportPreviewResult(val request:ExportPreviewRequest,val text
     val splitDays=selection.splitDays
     val extraFormats=selection.additionalFormats
     val ready=saved.ready && !saved.saving && saved.error==null && loadedSettings!=null
+    val recipes by graph.exportSettings.recipes.collectAsStateWithLifecycle()
+    var recipesFailed by remember {mutableStateOf(false)}
+    val dailyExample=stringResource(R.string.archive_recipes_example_daily)
+    val weeklyExample=stringResource(R.string.archive_recipes_example_weekly)
+    fun editRecipes(change:suspend ()->Unit) {scope.launch {
+        recipesFailed=try {change();false} catch(e:Exception) {if(e is CancellationException) throw e;true}
+    }}
+    LaunchedEffect(Unit) {editRecipes {graph.exportSettings.seedRecipes(ExportRecipe.examples(dailyExample,weeklyExample))}}
     var advanced by rememberSaveable { mutableStateOf(false) }
     val picker by graph.exportPicker.state.collectAsStateWithLifecycle()
     val pending=picker.request?.takeIf {it.active}
@@ -105,7 +120,7 @@ private data class ExportPreviewResult(val request:ExportPreviewRequest,val text
     var operation by remember {mutableStateOf<ExportUiOperation?>(null)}
     val busy=operation!=null
     val canEdit=saved.ready && saved.failure==null && loadedSettings!=null && !busy
-    val lifecycle=LocalLifecycleOwner.current.lifecycle
+    val lifecycle=screenLifecycle
     val active=remember {AtomicBoolean(true)}
     val request=ExportPreviewRequest(format,options,selection.outings,settings.inferenceRules.takeIf {settings.inferredEnabled},com.bontecou.whereday.platform.AndroidHistoryLocale.capture(context).toLanguageTag())
     val latestRequest=rememberUpdatedState(request)
@@ -197,6 +212,17 @@ private data class ExportPreviewResult(val request:ExportPreviewRequest,val text
             WdPageHeader(stringResource(R.string.export_title),eyebrow=stringResource(R.string.export_redesign_eyebrow)) {
                 if(onSettings!=null) Spacer(Modifier.size(44.dp).onGloballyPositioned {gearSlotY=it.positionInRoot().y})
             }
+            recipes?.let {list->
+                val names=(listOf(format)+extraFormats.sortedBy {it.ordinal}).distinct().map(::recipeFormatName)
+                val locale=LocalConfiguration.current.locales[0]
+                val range=exportRangeText(options,selection.datePreset).replaceFirstChar {it.titlecase(locale)}
+                ArchiveRecipeChips(list,list.firstOrNull {it.selection.sameExport(selection)}?.id,
+                    suggestedName=android.icu.text.ListFormatter.getInstance(locale).format(names)+", "+range,enabled=canEdit,
+                    onApply={graph.exportSettings.update(it.selection.resolved())},
+                    onSave={name->editRecipes {graph.exportSettings.saveRecipe(name,selection)}},
+                    onDelete={recipe->editRecipes {graph.exportSettings.deleteRecipe(recipe.id)}},Modifier.padding(top=4.dp))
+            }
+            if(recipesFailed) ExportCallout(stringResource(R.string.archive_recipes_error),Modifier.exportInset().padding(top=4.dp),textModifier=Modifier.testTag("archive-recipes-error"),warning=true)
             // The Archive board's sentence: each underlined word cycles one recipe choice; the full form follows below.
             run {
                 val dataChoices=DataKind.entries.map {it.name}+"outings"
@@ -212,6 +238,8 @@ private data class ExportPreviewResult(val request:ExportPreviewRequest,val text
                     RecipeToken(stringResource(if(!splitDays) R.string.archive_recipe_single else if(selection.outings) R.string.archive_recipe_split_outing else R.string.archive_recipe_split),"recipe-split") {graph.exportSettings.update(selection.copy(splitDays=!splitDays))},
                 ),enabled=canEdit,Modifier.exportInset().padding(top=8.dp))
             }
+            // The sentence doesn't name the dates, so a recipe that narrows them says so here.
+            if(options.from!=ExportOptions.allDatesStart || options.until!=Instant.MAX) Text(exportRangeText(options,selection.datePreset),Modifier.padding(horizontal=24.dp).padding(top=10.dp).testTag("archive-recipe-range"),style=WdType.caption,color=wd.textPrimary)
             count?.let {stored->Text(pluralStringResource(R.plurals.export_stored_points,stored.coerceAtMost(Int.MAX_VALUE.toLong()).toInt(),number.format(stored)),Modifier.padding(horizontal=24.dp).padding(top=6.dp).testTag("export-history-count"),style=WdType.caption,color=wd.textMuted)}
             if(history==ArchiveHistory.empty) ExportCallout(stringResource(R.string.export_redesign_empty_body),Modifier.exportInset().padding(top=16.dp),title=stringResource(R.string.export_redesign_empty_title))
             // A build without Play billing has nothing to sell and nothing locked, so it shows no plan card.
@@ -280,7 +308,11 @@ private data class ExportPreviewResult(val request:ExportPreviewRequest,val text
                 }
             }
             if(advanced) {
-                ExportFilters(options,{graph.exportSettings.update(selection.copy(options=it))},kind,outings=selection.outings,enabled=canEdit,settingsReady=loadedSettings!=null && saved.ready)
+                ExportFilters(options,{next->
+                    // Choosing other dates ends a rolling range; every other filter keeps it.
+                    val rolls=next.from==options.from && next.until==options.until
+                    graph.exportSettings.update(selection.copy(options=next,datePreset=selection.datePreset.takeIf {rolls}))
+                },kind,outings=selection.outings,enabled=canEdit,settingsReady=loadedSettings!=null && saved.ready,datePreset=selection.datePreset)
                 val presets=mapOf("readable" to FilenamePlanner.readablePattern,"compact" to FilenamePlanner.compactPattern,"folders" to FilenamePlanner.datedFoldersPattern)
                 val presetLabels=mapOf("readable" to stringResource(R.string.export_filename_readable),"compact" to stringResource(R.string.export_filename_compact),"folders" to stringResource(R.string.export_filename_folders),"custom" to stringResource(R.string.export_filename_custom))
                 WdSectionHeader(stringResource(R.string.export_redesign_section_files))

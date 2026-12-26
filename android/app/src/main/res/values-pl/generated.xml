@@ -18,6 +18,15 @@
     <string name="archive_recipe_single">wszystko w jednym pliku</string>
     <string name="archive_recipe_split">jeden plik na dzień</string>
     <string name="archive_recipe_split_outing">jeden plik na wyjście</string>
+    <string name="archive_recipes_delete">Usuń szablon</string>
+    <string name="archive_recipes_error">Nie udało się zaktualizować zapisanych szablonów. Spróbuj ponownie.</string>
+    <string name="archive_recipes_example_daily">Notatka dzienna</string>
+    <string name="archive_recipes_example_weekly">Tygodniowy GPX</string>
+    <string name="archive_recipes_full">Możesz zachować maksymalnie %1$s szablonów. Usuń jeden, aby zapisać kolejny.</string>
+    <string name="archive_recipes_save">+ Zapisz</string>
+    <string name="archive_recipes_save_body">Zapisane szablony pojawiają się nad zdaniem. Dotknij jednego, aby wczytać jego ustawienia.</string>
+    <string name="archive_recipes_save_label">Zapisz ten szablon</string>
+    <string name="archive_recipes_save_title">Zapisz szablon</string>
     <string name="atlas_add_stay">Dodaj pobyt</string>
     <string name="atlas_all_countries">Wszystkie kraje</string>
     <string name="atlas_all_years">Wszystkie lata</string>

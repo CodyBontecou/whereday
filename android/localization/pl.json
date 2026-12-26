@@ -1,6 +1,6 @@
 {
   "locale": "pl",
-  "defaultSourceSha256": "e1f509b565db6a901ae5922e0bed19cb7edd0ee5646a98c9f1d5c7174c574d52",
+  "defaultSourceSha256": "f5cd4abacd811be180e5f17681bd58e68a54232812f13da234e95adc9d52f3b6",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -2445,6 +2445,15 @@
     "outing_transport_mode": "Środek transportu",
     "settings_default_travel_mode": "Domyślny środek transportu",
     "settings_default_travel_mode_help": "Tryb automatyczny określa środek transportu na podstawie prędkości GPS. Pozostałe opcje dotyczą nowych podróży; środek dowolnej podróży zmienisz w jej szczegółach.",
-    "outing_transport_mode_error": "Nie udało się zmienić środka transportu. Spróbuj ponownie."
+    "outing_transport_mode_error": "Nie udało się zmienić środka transportu. Spróbuj ponownie.",
+    "archive_recipes_save": "+ Zapisz",
+    "archive_recipes_save_label": "Zapisz ten szablon",
+    "archive_recipes_save_title": "Zapisz szablon",
+    "archive_recipes_save_body": "Zapisane szablony pojawiają się nad zdaniem. Dotknij jednego, aby wczytać jego ustawienia.",
+    "archive_recipes_delete": "Usuń szablon",
+    "archive_recipes_example_daily": "Notatka dzienna",
+    "archive_recipes_example_weekly": "Tygodniowy GPX",
+    "archive_recipes_full": "Możesz zachować maksymalnie %1$s szablonów. Usuń jeden, aby zapisać kolejny.",
+    "archive_recipes_error": "Nie udało się zaktualizować zapisanych szablonów. Spróbuj ponownie."
   }
 }
