@@ -50,8 +50,10 @@ New visits are reverse-geocoded to a name and address automatically, unless you'
 
 Tracking settings and defaults
 | Setting | Options | Default | What it does
-| Distance filter | 5 / 10 / 25 / 50 / 100 / 200 m | 5 m | Movement threshold requested for location updates. Larger values may reduce point density and detail; high-accuracy GPS remains active.
+| Distance filter | 5 / 10 / 25 / 50 / 100 / 200 m | 5 m | Movement threshold requested for location updates. Larger values may reduce point density and detail. A larger distance filter on its own does not rest the GPS; Save battery when still or a time interval of 1 minute or more does.
+| Record points | By distance / By time / Distance + time | By distance | With an interval of 1 minute or more, GPS rests between points.
 | Stop after | Never / 1 / 2 / 4 / 8 / 12 h | Never | Automatically ends tracking after this long, so a forgotten session can't run all day.
+| Save battery when still | On / Off | Off | Rests the GPS after 5 minutes in one place; moving wakes it again.
 | Location names | On / Off | On | Whether coordinates are sent to Apple's geocoding service to name visits.
 | Live Activity | On / Off | On | Lock screen / Dynamic Island status while tracking.
 | Units | Metric / US | Metric | Applies everywhere: app, widgets, Live Activity, watch.

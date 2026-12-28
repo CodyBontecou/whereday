@@ -120,8 +120,10 @@ BODIES["tracking"] = """
 <table>
 <caption>Tracking settings and defaults</caption>
 <tr><th scope="col">Setting</th><th scope="col">Options</th><th scope="col">Default</th><th scope="col">What it does</th></tr>
-<tr><td><strong>Distance filter</strong></td><td>5 / 10 / 25 / 50 / 100 / 200 m</td><td>5 m</td><td>Movement threshold requested for location updates. Larger values may reduce point density and detail; high-accuracy GPS remains active.</td></tr>
+<tr><td><strong>Distance filter</strong></td><td>5 / 10 / 25 / 50 / 100 / 200 m</td><td>5 m</td><td>Movement threshold requested for location updates. Larger values may reduce point density and detail. A larger distance filter on its own does not rest the GPS; Save battery when still or a time interval of 1 minute or more does.</td></tr>
+<tr><td><strong>Record points</strong></td><td>By distance / By time / Distance + time</td><td>By distance</td><td>With an interval of 1 minute or more, GPS rests between points.</td></tr>
 <tr><td><strong>Stop after</strong></td><td>Never / 1 / 2 / 4 / 8 / 12 h</td><td>Never</td><td>Automatically ends tracking after this long, so a forgotten session can't run all day.</td></tr>
+<tr><td><strong>Save battery when still</strong></td><td>On / Off</td><td>Off</td><td>Rests the GPS after 5 minutes in one place; moving wakes it again.</td></tr>
 <tr><td><strong>Location names</strong></td><td>On / Off</td><td>On</td><td>Whether coordinates are sent to Apple's geocoding service to name visits.</td></tr>
 <tr><td><strong>Live Activity</strong></td><td>On / Off</td><td>On</td><td>Lock screen / Dynamic Island status while tracking.</td></tr>
 <tr><td><strong>Units</strong></td><td>Metric / US</td><td>Metric</td><td>Applies everywhere: app, widgets, Live Activity, watch.</td></tr>
