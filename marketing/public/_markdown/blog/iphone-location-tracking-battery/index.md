@@ -6,13 +6,13 @@ Practical iPhone guides
 
 # How to manage battery use while recording iPhone routes
 
-Check whether recording is still running, review iPhone’s battery report, and compare one setting at a time. A larger distance filter still uses high-accuracy GPS.
+Check whether recording is still running, review iPhone’s battery report, and compare one setting at a time. A larger distance filter on its own does not rest the GPS; Save battery when still or a time interval does.
 
 By [Cody Bontecou](https://isolated.tech), Whereday’s developer · Reviewed October 30, 2026
 
 ## Check the recording before changing settings
 
-If Whereday uses more battery than you expected, first check whether a recording is still running. Tap Stop when the trip is finished, then confirm the app has left its recording state. In Whereday, Start enables detailed GPS recording, visit monitoring, and significant location changes together. There is no separate visits-only recording mode.
+If Whereday uses more battery than you expected, first check whether a recording is still running. Tap Stop when the trip is finished, then confirm the app has left its recording state. In Whereday, Start enables detailed GPS recording, visit monitoring, and significant location changes together. There is no separate visits-only recording mode on iPhone, but the optional Save battery when still setting and a time-based Record points interval can rest the GPS.
 
 This guide explains the controls you can change and how to compare the result on your own phone. It does not promise a number of recording hours or a percentage saving. From version 1.8, new users need an eligible trial, subscription, or Lifetime purchase to track. Existing users keep free tracking and prior purchase rights. Supported import and Export Preview are free. New users from 1.8 retain exports after tracking access expires; existing free users keep their previous export-unlock requirement.
 
@@ -35,13 +35,15 @@ Note the recording duration, starting and ending charge, screen use, and whether
 What each control changes in Whereday
 | Control | What changes | What to check
 | Stop recording | Ends the active recording and stops its GPS, visit, and significant-change monitoring. | Confirm the tracking state changed. Future movement will not be captured by that stopped session.
-| Distance filter | Changes the movement threshold requested for location updates. Options are 5, 10, 25, 50, 100, and 200 meters. | Larger values can mean fewer points and less route detail. They do not switch off high-accuracy GPS.
+| Distance filter | Changes the movement threshold requested for location updates. Options are 5, 10, 25, 50, 100, and 200 meters. | Larger values can mean fewer points and less route detail. A larger distance filter on its own does not rest the GPS.
 | Stop after | Adds an automatic stopping timer: 1, 2, 4, 8, or 12 hours, or Never. | Choose enough time for the intended route, and still check the final recording state.
+| Save battery when still | On / Off (default Off). Rests the GPS after 5 minutes in one place; moving wakes it again. | Check that a stop is still recorded as one visit and that the route resumes when you move.
+| Record points | By distance / By time / Distance + time (default By distance). With an interval of 1 minute or more, GPS rests between points. | Longer intervals mean fewer route points; check the route shape on a short trip.
 | Location names | Controls sending coordinates to Apple’s geocoding service to name visits. | Turning names off does not stop GPS recording or create a visits-only mode.
 
 Find these options under Settings → Location tracking. For a longer outing, you could try a 25 or 50 meter distance filter on a short, familiar route before using it for a full day. That is a starting point for comparison, not a measured battery recommendation.
 
-Whereday continues to request its best location accuracy while recording at any of these filter settings. Apple recommends matching accuracy and distance thresholds to the task because location acquisition consumes energy; changing the threshold does not guarantee a particular saving. See [Apple’s location-efficiency guidance](https://developer.apple.com/documentation/xcode/accessing-the-device-s-location-efficiently).
+A larger distance filter on its own does not rest the GPS; Save battery when still or a time interval of 1 minute or more does. Apple recommends matching accuracy and distance thresholds to the task because location acquisition consumes energy; changing the threshold does not guarantee a particular saving. See [Apple’s location-efficiency guidance](https://developer.apple.com/documentation/xcode/accessing-the-device-s-location-efficiently).
 
 Use Stop after as a fallback for a forgotten session. If the timer expires during an outing, the remaining movement will not be recorded. It is not a substitute for checking that the session ended when you wanted it to.
 
@@ -69,7 +71,7 @@ Keep existing records while diagnosing a problem. Reinstalling or deleting histo
 
 ### Can I record only visits to save battery?
 
-Whereday currently starts GPS, visits, and significant-change monitoring together. The distance filter changes update spacing; it does not create an independent passive mode.
+There is no visits-only mode on iPhone: Whereday starts GPS, visits, and significant-change monitoring together. To use less GPS, turn on Save battery when still (off by default), which rests the GPS after 5 minutes in one place, or set Record points to a time interval of 1 minute or more. A larger distance filter on its own does not rest the GPS.
 
 ### Does turning off the Live Activity stop recording?
 
