@@ -55,7 +55,7 @@ If you already have a legacy Takeout ZIP, extract it first and select individual
 
 Google structures supported by the 1.8 importer
 | Export | What Whereday can read
-| Classic Location History | A `locations` array with coordinates and timestamps. Imports points without inventing visits.
+| Classic Location History | A `locations` array with coordinates and timestamps. Imports points, and infers visits where points stayed within about 120 m for 15 minutes or more (Whereday 2.0.5 or later).
 | Legacy Semantic Timeline | `timelineObjects` with supported place visits and timed activity paths.
 | Device Timeline | `semanticSegments` or an iOS root array containing supported visits, activities, and timed paths.
 
@@ -65,7 +65,7 @@ Each file is limited to 50 MiB and 250,000 visits plus points. A large archive n
 
 - Open Settings → Data Import → Import File and select one JSON file.
 - Review its detected format and date range, new visits and points, duplicates, and skipped entries.
-- Choose visits, points, or both. Raw location points cannot supply inferred visits.
+- Choose visits, points, or both. Raw location files have no visits of their own; the ones shown are inferred. Turn visits off to import points only.
 - Cancel if the result is not what you expected. Preparation and cancellation do not save records.
 - Choose Import Selected Records only when the selected counts match what you want to add.
 
@@ -120,7 +120,7 @@ Want the history in an app that keeps it on your phone? Import it into Whereday 
 - Check the size and record-count limits.
 - A valid JSON extension does not establish a supported Google structure.
 - Retain the source file if coordinates or timestamps are missing. Do not invent records merely to make it import.
-- Raw-point archives do not create visits. Unsupported activity details may not transfer.
+- Raw-point archives produce only inferred visits, and none where points are too sparse. Unsupported activity details may not transfer.
 
 For choosing a recorder, read [the Google Timeline comparison](https://whereday.com/compare/google-maps-timeline/). For retaining Whereday records afterwards, use the [backup guide](https://whereday.com/blog/back-up-iphone-location-history/). A GPX route file and a restorable journal copy serve different tasks.
 
