@@ -22,15 +22,18 @@ Back to
 
 ## Install and open
 
-Whereday is a free download on the App Store. There is no account to create and nothing to sign up for — the first thing you see is a five-step introduction.
+Whereday is a free download on the App Store. There is no account to create and nothing to sign up for — the first thing you see is a short introduction.
 
 ## The onboarding steps
 
-- Welcome — a short overview of what Whereday records and where it keeps it.
-- Core features — visit timeline, route recording, and exports at a glance.
-- Permission setup — Whereday asks for While Using location access first, then offers Always. Always is what enables automatic visit detection while the app is in the background; you can decline and still use manual tracking. If permission is denied, the app links you straight to iOS Settings.
-- Connect Photos (optional) — you can enable photo moments now or skip entirely. Skipping changes nothing else.
-- You're all set — optionally tick Start tracking immediately and Whereday begins recording the moment onboarding finishes.
+- Choose what to remember — pick what Whereday should remember.
+- Pick a recording detail — Places, Routes or Every step.
+- Allow location — Whereday asks for While Using location access first, then offers Always. Always is what enables automatic visit detection while the app is in the background; you can decline and still use manual tracking. If permission is denied, the app links you straight to iOS Settings.
+- Save your first place — add somewhere you go often.
+- Fill earlier pages (optional) — add photos or import a Google Timeline or Whereday backup. Skipping changes nothing else.
+- Live Activity (optional) — choose whether to show the Live Activity.
+- Export samples — see sample export files.
+- Start your day — begin recording. New users choose a plan here: weekly and yearly include a 7-day free trial when eligible, or buy Lifetime.
 
 ## After onboarding
 
@@ -44,9 +47,9 @@ You land on the Map: a map of today with your route, your visits, and a day card
 
 Where is my data? On your iPhone only. See the [Privacy & your data](https://whereday.com/docs/privacy-data/) guide for the complete picture of storage, network requests, and deletion.
 
-## Replay the intro
+## Replay the welcome
 
-Settings → Replay onboarding shows the introduction again at any time.
+Settings → Replay the welcome shows the introduction again at any time.
 
 [Next →Visits, routes & battery](https://whereday.com/docs/tracking/)
 
