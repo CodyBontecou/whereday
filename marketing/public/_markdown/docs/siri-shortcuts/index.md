@@ -2,7 +2,7 @@
 
 # Siri & Shortcuts for iPhone location tracking
 
-Build shortcuts for recording, reading your journal, renaming stops, and exporting files. Choose the dates and data you need, then check the result before adding an automation.
+Build shortcuts for recording, manual check-ins, reading your journal, renaming stops, and exporting files. Choose the dates and data you need, then check the result before adding an automation.
 
 Platform
 
