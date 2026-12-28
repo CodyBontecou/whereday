@@ -22,7 +22,7 @@ Back to
 
 ## Find Whereday actions in Shortcuts
 
-Open Apple’s Shortcuts app, create a shortcut, and search for Whereday when adding an action. The verified Whereday 1.7.16 release defines twelve actions. Nine have built-in Siri phrases; the three additional read actions can be added to a custom shortcut. Use the action names below when an older recipe shows different labels.
+Open Apple’s Shortcuts app, create a shortcut, and search for Whereday when adding an action. Whereday defines fourteen actions. Ten have built-in Siri phrases; the other four can be added to a custom shortcut. Use the action names below when an older recipe shows different labels.
 
 Set up location permission in Whereday before using Start Tracking. These actions are designed to run without opening Whereday, but iOS can still require interaction or permission. Test a shortcut manually before relying on an automation.
 
@@ -36,6 +36,8 @@ Recording controls and snapshot values
 | Today’s Distance | Returns today’s distance from the latest shared app snapshot. | “How far have I gone with Whereday”
 | Today’s Tracking Duration | Returns elapsed time for the current active recording, or zero when stopped. It is not a sum of every session today. | “Whereday tracking duration”
 | Today’s Visits | Returns today’s visit count from the latest shared app snapshot. | “How many visits today in Whereday”
+| Check In | Starts a manual visit at a saved place, coordinates or your current location. Needs tracking access. | “Check in with Whereday”
+| Check Out | Finishes an open manual visit; choose one if several are open. | Add to a custom shortcut.
 
 ## Read and rename saved records
 
@@ -47,7 +49,7 @@ Journal actions for a custom shortcut
 | Rename Visit | A saved Visit and a nonempty Name. Returns the renamed visit. | “Rename a visit in Whereday”
 | Rename Movement | A saved Movement and a nonempty Name. Returns the renamed outing. | “Rename a movement in Whereday”
 
-For a rename workflow, get the visits or movements, choose the intended result, and pass it to the matching rename action. Check the date and item before running: renaming changes the saved journal. These actions do not create missing GPS points or visits.
+For a rename workflow, get the visits or movements, choose the intended result, and pass it to the matching rename action. Check the date and item before running: renaming changes the saved journal. The read and rename actions do not create GPS points or visits.
 
 ## Export a chosen date range
 
@@ -79,7 +81,7 @@ This recipe follows the released action’s parameters and Apple’s documented 
 - If a file was returned but is missing from Files, check the following Save File action and destination. Export Data does not itself configure a recurring vault sync.
 - For Whereday’s own folder scheduler, use the separate [automatic export reference](https://whereday.com/docs/automatic-exports/). For missing journal entries, use the [recording checklist](https://whereday.com/blog/missing-location-history-iphone/).
 
-Reviewed October 26, 2026 against the released Whereday 1.7.16 action definitions. Siri wording and the Shortcuts editor can vary by language and iOS version.
+Reviewed December 28, 2026 against the current Whereday action definitions, including Check In and Check Out added in 1.7.17. Siri wording and the Shortcuts editor can vary by language and iOS version.
 
 [← PreviousWebhooks & self-hosting](https://whereday.com/docs/webhooks/) [Next →Record Apple Watch GPS routes without your iPhone](https://whereday.com/docs/apple-watch/)
 
