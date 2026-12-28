@@ -36,6 +36,12 @@ to the IsoMe target's resources; English is the fallback.
 - On Android, change how you traveled on an outing, set a default in Settings, and include it in your exports.
 - On Android, hide short stops on the map with the new "Shortest stop" filter.
 
+### Changed
+- Site out of date: Getting started describes the old five-step introduction, which the app replaced
+- Site out of date: Shortcuts guide lists twelve actions and none that add visits; the app also has Check In and Check Out
+- Site out of date: Google Timeline guide says raw location files never create visits; the importer now infers them
+- Site out of date: Battery and tracking guides say no setting rests the GPS; the app now has 'Save battery when still' an
+
 ### Fixed
 - Google Timeline files containing impossible placeholder dates should no longer freeze or crash the app; those entries are now skipped.
 - On Android, tapping the Atlas widget now takes you straight to the Atlas tab.
