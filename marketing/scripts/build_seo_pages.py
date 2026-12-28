@@ -115,7 +115,7 @@ PAGES = [
         "title": "iPhone GPS Tracking and Battery Use: Whereday Settings",
         "headline": "How to manage battery use while recording iPhone routes",
         "description": "Check iPhone battery activity, choose Whereday distance filters and auto-stop settings, and compare route detail without assuming a guaranteed battery saving.",
-        "lede": "Check whether recording is still running, review iPhone’s battery report, and compare one setting at a time. A larger distance filter still uses high-accuracy GPS.",
+        "lede": "Check whether recording is still running, review iPhone’s battery report, and compare one setting at a time. A larger distance filter on its own does not rest the GPS; Save battery when still or a time interval does.",
         "source": "iphone-location-tracking-battery.html",
     },
     {
