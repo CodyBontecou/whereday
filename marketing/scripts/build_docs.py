@@ -44,8 +44,8 @@ GUIDES = [
      "The optional webhook feature posts your data, in your chosen format, to a server you control. Off by default, fully configurable, and nothing is sent until you set it up.",
      "iOS 17+", 4, None),
     ("siri-shortcuts", "Siri & Shortcuts for iPhone location tracking",
-     "Start and stop tracking, read saved visits, rename outings, and export a chosen date range with Whereday Shortcuts actions.",
-     "Build shortcuts for recording, reading your journal, renaming stops, and exporting files. Choose the dates and data you need, then check the result before adding an automation.",
+     "Start and stop tracking, check in and out of visits, read saved visits, rename outings, and export a chosen date range with Whereday Shortcuts actions.",
+     "Build shortcuts for recording, manual check-ins, reading your journal, renaming stops, and exporting files. Choose the dates and data you need, then check the result before adding an automation.",
      "iOS 17+", 5, None),
     ("apple-watch", "Record Apple Watch GPS routes without your iPhone",
      "Record on Apple Watch, check transfer status, and verify the phone copy with a checked offline-queue example.",
@@ -435,7 +435,7 @@ BODIES["webhooks"] = """
 
 BODIES["siri-shortcuts"] = """
 <h2>Find Whereday actions in Shortcuts</h2>
-<p>Open Apple’s Shortcuts app, create a shortcut, and search for Whereday when adding an action. The verified Whereday 1.7.16 release defines twelve actions. Nine have built-in Siri phrases; the three additional read actions can be added to a custom shortcut. Use the action names below when an older recipe shows different labels.</p>
+<p>Open Apple’s Shortcuts app, create a shortcut, and search for Whereday when adding an action. Whereday defines fourteen actions. Ten have built-in Siri phrases; the other four can be added to a custom shortcut. Use the action names below when an older recipe shows different labels.</p>
 <p>Set up location permission in Whereday before using <strong>Start Tracking</strong>. These actions are designed to run without opening Whereday, but iOS can still require interaction or permission. Test a shortcut manually before relying on an automation.</p>
 
 <h2>Recording and today’s stats</h2>
@@ -449,6 +449,8 @@ BODIES["siri-shortcuts"] = """
 <tr><th scope="row">Today’s Distance</th><td>Returns today’s distance from the latest shared app snapshot.</td><td>“How far have I gone with Whereday”</td></tr>
 <tr><th scope="row">Today’s Tracking Duration</th><td>Returns elapsed time for the current active recording, or zero when stopped. It is not a sum of every session today.</td><td>“Whereday tracking duration”</td></tr>
 <tr><th scope="row">Today’s Visits</th><td>Returns today’s visit count from the latest shared app snapshot.</td><td>“How many visits today in Whereday”</td></tr>
+<tr><th scope="row">Check In</th><td>Starts a manual visit at a saved place, coordinates or your current location. Needs tracking access.</td><td>“Check in with Whereday”</td></tr>
+<tr><th scope="row">Check Out</th><td>Finishes an open manual visit; choose one if several are open.</td><td>Add to a custom shortcut.</td></tr>
 </table>
 </div>
 
@@ -464,7 +466,7 @@ BODIES["siri-shortcuts"] = """
 <tr><th scope="row">Rename Movement</th><td>A saved Movement and a nonempty Name. Returns the renamed outing.</td><td>“Rename a movement in Whereday”</td></tr>
 </table>
 </div>
-<p>For a rename workflow, get the visits or movements, choose the intended result, and pass it to the matching rename action. Check the date and item before running: renaming changes the saved journal. These actions do not create missing GPS points or visits.</p>
+<p>For a rename workflow, get the visits or movements, choose the intended result, and pass it to the matching rename action. Check the date and item before running: renaming changes the saved journal. The read and rename actions do not create GPS points or visits.</p>
 
 <h2 id="export-data">Export a chosen date range</h2>
 <p><strong>Export Data</strong> is the single configurable export action in this release. It returns a file for the next Shortcuts action. Its built-in Siri phrases include “Export Whereday data” and “Export data from Whereday”.</p>
@@ -495,7 +497,7 @@ BODIES["siri-shortcuts"] = """
 <li>If a file was returned but is missing from Files, check the following Save File action and destination. Export Data does not itself configure a recurring vault sync.</li>
 <li>For Whereday’s own folder scheduler, use the separate <a href="/docs/automatic-exports/">automatic export reference</a>. For missing journal entries, use the <a href="/blog/missing-location-history-iphone/">recording checklist</a>.</li>
 </ul>
-<p>Reviewed October 26, 2026 against the released Whereday 1.7.16 action definitions. Siri wording and the Shortcuts editor can vary by language and iOS version.</p>
+<p>Reviewed December 28, 2026 against the current Whereday action definitions, including Check In and Check Out added in 1.7.17. Siri wording and the Shortcuts editor can vary by language and iOS version.</p>
 """
 
 BODIES["apple-watch"] = """

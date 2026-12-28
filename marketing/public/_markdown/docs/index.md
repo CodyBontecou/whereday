@@ -72,7 +72,7 @@ Configure optional delivery and verify your receiver’s payload and authenticat
 
 ## Siri & Shortcuts for iPhone location tracking
 
-Start and stop tracking, read saved visits, rename outings, and export a chosen date range with Whereday Shortcuts actions.
+Start and stop tracking, check in and out of visits, read saved visits, rename outings, and export a chosen date range with Whereday Shortcuts actions.
 
 ](https://whereday.com/docs/siri-shortcuts/) [ Guide 10
 
