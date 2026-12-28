@@ -68,7 +68,7 @@ class RoadDisplayController(private val provider:RoadDirections?,settings:Flow<A
         internal var closed=false
         internal var epoch=Any()
         internal val service=RoadDisplayService(RoadDirections {a,b,mode->dispatch(this,a,b,mode)},elapsedMillis=elapsedMillis,minimumRequestIntervalMillis=0)
-        fun foreground()=synchronized(monitor) {
+        fun foreground():Unit=synchronized(monitor) {
             if(closed) return
             if(!foreground) {foreground=true;epoch=Any()}
             refreshLocked()
