@@ -41,6 +41,13 @@ to the IsoMe target's resources; English is the fallback.
 - Site out of date: Shortcuts guide lists twelve actions and none that add visits; the app also has Check In and Check Out
 - Site out of date: Google Timeline guide says raw location files never create visits; the importer now infers them
 - Site out of date: Battery and tracking guides say no setting rests the GPS; the app now has 'Save battery when still' an
+- Bump the github-actions-minor-patch group across 1 directory with 3 updates
+- Bump the gradle-minor-patch group across 1 directory with 19 updates
+- Bump actions/setup-python from 5.6.0 to 7.1.0
+- Bump vitest from 4.1.12 to 5.1.2 in /worker/scheduled-notifications
+- Bump vitest from 4.1.12 to 5.1.2 in /worker/play-purchase-verifier
+- Bump @cloudflare/workers-types from 4.20260527.1 to 5.20261223.1 in /worker/onboarding-analytics
+- Bump the npm-minor-patch group across 3 directories with 3 updates
 
 ### Fixed
 - Google Timeline files containing impossible placeholder dates should no longer freeze or crash the app; those entries are now skipped.
