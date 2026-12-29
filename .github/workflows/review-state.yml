@@ -18,7 +18,8 @@ jobs:
   track-review-state:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    # No App Store Connect credentials here: the webhook dispatch carries version and platform.
+    # Uses version/platform from the dispatch when valid; otherwise looks them up with a pinned, checksum-verified
+    # asc CLI. ASC secrets reach only the lookup step; INTERNAL_RELEASE_API_TOKEN only the record step.
     environment: app-store
     env:
       ASCV_ID: ${{ github.event.client_payload.appStoreVersionId }}
@@ -29,8 +30,8 @@ jobs:
       PAYLOAD_VERSION: ${{ github.event.client_payload.version }}
       PAYLOAD_PLATFORM: ${{ github.event.client_payload.platform }}
     steps:
-      - name: Resolve App Store version
-        id: version
+      - name: Check dispatch
+        id: dispatch
         run: |
           if [[ -z "$ASCV_ID" || -z "$REVIEW_STATE" || -z "$EVENT_TIMESTAMP" ]]; then
             echo "::error::Dispatch is missing appStoreVersionId, state, or eventTimestamp"
@@ -40,28 +41,95 @@ jobs:
             echo "::error::Dispatch App Store ID '$PAYLOAD_APP_STORE_ID' does not match '$ASC_APP_ID'"
             exit 1
           fi
-          # These values are written to GITHUB_OUTPUT below; a newline would let the payload set other outputs.
-          if [[ "$PAYLOAD_VERSION$PAYLOAD_PLATFORM" == *$'\n'* ]]; then
-            echo "::error::Dispatch fields must be single-line"
-            exit 1
-          fi
           VERSION="$PAYLOAD_VERSION"
           PLATFORM="$PAYLOAD_PLATFORM"
           [[ "$PLATFORM" == "MACOS" ]] && PLATFORM=MAC_OS
-          if [[ ! "$VERSION" =~ ^[0-9]+(\.[0-9]+){1,2}$ ]]; then
-            echo "::error::Dispatch is missing a valid version"
+          # Values are written to GITHUB_OUTPUT: single-line only, and both must be valid to be used.
+          if [[ "$VERSION$PLATFORM" != *$'\n'* && "$VERSION" =~ ^[0-9]+(\.[0-9]+){1,2}$ && ( "$PLATFORM" == IOS || "$PLATFORM" == MAC_OS ) ]]; then
+            {
+              echo "version=$VERSION"
+              echo "platform=$PLATFORM"
+              echo "resolved=true"
+            } >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Dispatch has no valid version/platform; looking them up with asc"
+            echo "resolved=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install asc CLI (pinned, checksum verified)
+        if: steps.dispatch.outputs.resolved != 'true'
+        env:
+          # Exact release asset and its SHA-256, committed here. Update both together after reviewing a new release.
+          ASC_CLI_VERSION: 'REPLACE_WITH_PINNED_VERSION'
+          ASC_CLI_SHA256_LINUX_AMD64: '0000000000000000000000000000000000000000000000000000000000000000'
+          ASC_CLI_SHA256_LINUX_ARM64: '0000000000000000000000000000000000000000000000000000000000000000'
+        run: |
+          set -euo pipefail
+          case "$(uname -s)-$(uname -m)" in
+            Linux-x86_64) ARCH=amd64; EXPECTED="$ASC_CLI_SHA256_LINUX_AMD64" ;;
+            Linux-aarch64|Linux-arm64) ARCH=arm64; EXPECTED="$ASC_CLI_SHA256_LINUX_ARM64" ;;
+            *) echo "::error::Unsupported runner: $(uname -s)-$(uname -m)"; exit 1 ;;
+          esac
+          if [[ "$ASC_CLI_VERSION" == REPLACE_* || "$EXPECTED" =~ ^0+$ ]]; then
+            echo "::error::asc CLI pin is not configured: set ASC_CLI_VERSION and its SHA-256 digests in this workflow"
+            exit 1
+          fi
+          DIR="$RUNNER_TEMP/asc-bin"
+          mkdir -p "$DIR"
+          ASSET="asc_${ASC_CLI_VERSION}_linux_${ARCH}"
+          curl -fsSL --retry 3 --max-time 120 -o "$DIR/$ASSET" \
+            "https://github.com/rudrankriyam/App-Store-Connect-CLI/releases/download/${ASC_CLI_VERSION}/${ASSET}"
+          (cd "$DIR" && printf '%s  %s\n' "$EXPECTED" "$ASSET" | sha256sum --check --strict -)
+          install -m 0755 "$DIR/$ASSET" "$DIR/asc"
+          rm -f "$DIR/$ASSET"
+          echo "$DIR" >> "$GITHUB_PATH"
+
+      - name: Look up App Store version
+        if: steps.dispatch.outputs.resolved != 'true'
+        id: lookup
+        env:
+          ASC_KEY_ID_SECRET: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID_SECRET: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_API_KEY_P8: ${{ secrets.ASC_API_KEY_P8 }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$ASC_KEY_ID_SECRET" || -z "$ASC_ISSUER_ID_SECRET" || -z "$ASC_API_KEY_P8" ]]; then
+            echo "::error::Missing ASC_KEY_ID, ASC_ISSUER_ID, or ASC_API_KEY_P8 repository secret"
+            exit 1
+          fi
+          ASC_KEY_DIR="$RUNNER_TEMP/.asc-keys"
+          mkdir -p "$ASC_KEY_DIR"
+          chmod 700 "$ASC_KEY_DIR"
+          ASC_KEY_PATH="$ASC_KEY_DIR/AuthKey_${ASC_KEY_ID_SECRET}.p8"
+          (umask 077; if ! printf '%s' "$ASC_API_KEY_P8" | base64 --decode > "$ASC_KEY_PATH" 2>/dev/null; then
+            printf '%s' "$ASC_API_KEY_P8" > "$ASC_KEY_PATH"
+          fi)
+          chmod 600 "$ASC_KEY_PATH"
+          # Credentials are set for this step's asc call only, not exported through GITHUB_ENV.
+          V_JSON=$(ASC_KEY_ID="$ASC_KEY_ID_SECRET" ASC_ISSUER_ID="$ASC_ISSUER_ID_SECRET" \
+            ASC_PRIVATE_KEY_PATH="$ASC_KEY_PATH" ASC_BYPASS_KEYCHAIN=1 \
+            asc versions view --version-id "$ASCV_ID" --output json)
+          VERSION=$(printf '%s' "$V_JSON" | jq -r '.versionString // .attributes.versionString // .data.attributes.versionString // empty')
+          PLATFORM=$(printf '%s' "$V_JSON" | jq -r '.platform // .attributes.platform // .data.attributes.platform // empty')
+          [[ "$PLATFORM" == "MACOS" ]] && PLATFORM=MAC_OS
+          if [[ "$VERSION$PLATFORM" == *$'\n'* || ! "$VERSION" =~ ^[0-9]+(\.[0-9]+){1,2}$ ]]; then
+            echo "::error::asc versions view returned an unexpected version"
             exit 1
           fi
           case "$PLATFORM" in IOS|MAC_OS) ;; *) echo "::error::Unsupported platform: ${PLATFORM:-missing}"; exit 1 ;; esac
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "platform=$PLATFORM" >> "$GITHUB_OUTPUT"
 
+      - name: Remove App Store Connect key
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/.asc-keys" "$RUNNER_TEMP/asc-bin"
+
       - name: Record review transition
         env:
           INTERNAL_REVIEW_STATE_API_URL: ${{ vars.INTERNAL_REVIEW_STATE_API_URL }}
           INTERNAL_RELEASE_API_TOKEN: ${{ secrets.INTERNAL_RELEASE_API_TOKEN }}
-          VERSION: ${{ steps.version.outputs.version }}
-          PLATFORM: ${{ steps.version.outputs.platform }}
+          VERSION: ${{ steps.dispatch.outputs.version || steps.lookup.outputs.version }}
+          PLATFORM: ${{ steps.dispatch.outputs.platform || steps.lookup.outputs.platform }}
         run: |
           if [[ -z "$INTERNAL_REVIEW_STATE_API_URL" || -z "$INTERNAL_RELEASE_API_TOKEN" ]]; then
             echo "::error::INTERNAL_REVIEW_STATE_API_URL and INTERNAL_RELEASE_API_TOKEN are required"
