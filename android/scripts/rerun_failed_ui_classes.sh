@@ -49,6 +49,12 @@ else
   echo "::warning::Retrying failed UI classes once: $classes"
   rerun=(-Pandroid.testInstrumentationRunnerArguments.class="$classes")
 fi
+# A stopped run skips its cleanup and Gradle's uninstall. Reinstalling over it keeps the app's data and its language,
+# so a stop inside a Spanish test would fail most of the rerun. Start from a fresh installation instead.
+timeout 120 adb wait-for-device
+for package in com.bontecou.whereday.mapqa com.bontecou.whereday.mapqa.test; do
+  if adb shell pm list packages | tr -d '\r' | grep -qx "package:$package"; then adb uninstall "$package"; fi
+done
 bash scripts/quiet_test_emulator.sh
 ./gradlew :app:connectedMapQaAndroidTest "${rerun[@]}" \
   -Pandroid.testInstrumentationRunnerArguments.timeout_msec=600000 --no-daemon
