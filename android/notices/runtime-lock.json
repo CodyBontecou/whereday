@@ -338,10 +338,10 @@
       "pomSha256": "4c9d8cc805fd0a939d20914e64a2efe5feb98c65199edf01fcf2cc5b69affe7e",
       "artifacts": []
     },
-    "androidx.documentfile:documentfile:1.0.1": {
-      "pomSha256": "7a11bf7829b9bcad5caf98b957f8ec15662ec5dab07ba2433331f7c476c6baac",
+    "androidx.documentfile:documentfile:1.1.0": {
+      "pomSha256": "f3d68f5cc51f74d5415eefa617b5e6539aa89a941525762940a812e78415e4a8",
       "artifacts": [
-        "9c53d24ce55e7836b44e5a85b3f6fa006fdf8742d4a1a80d8d432deea66108d1"
+        "684e0ffcb21a660c939d1bb814521f42c4bd74816f4a117291fe6a101cf3a822"
       ]
     },
     "androidx.emoji2:emoji2:1.4.0": {
@@ -510,40 +510,40 @@
         "d502141fcce902430f62b674c32aecd0f75262e7ee2cd15c74adb617cd13130a"
       ]
     },
-    "androidx.room:room-common-jvm:2.8.4": {
-      "pomSha256": "1c8f5bd00eacfc4be791390ad0d953aaee07644a91425490de790245d36a73b7",
+    "androidx.room:room-common-jvm:2.8.5": {
+      "pomSha256": "ade6667dad5e05dc5b3aca95a6ba417f4ad10cabf657b1d5065ba8e4d515b0b0",
       "artifacts": [
         "dc7b4e1a75a790f29c97afd5516b8bf8002d9b6e83e295bc569b33566f3b1ec0"
       ]
     },
-    "androidx.room:room-common:2.8.4": {
-      "pomSha256": "681e3f6fd5308843aefbbb474dd3638ffd685d1ad8f7fa96b8559e5ea5ef202c",
+    "androidx.room:room-common:2.8.5": {
+      "pomSha256": "74d2d936b97a34c53f1823435394c947779de5760c18c5e4e4794e6d687860b4",
       "artifacts": []
     },
-    "androidx.room:room-ktx:2.8.4": {
-      "pomSha256": "98d08b944bfe947e4e3e3ae666473a8db19ae86e1ad5636d2904b6cc80bc80e4",
+    "androidx.room:room-ktx:2.8.5": {
+      "pomSha256": "c5288abf46069a2268ad61f193fbdfba0377a116fe1df8c298bcf9aa22326f77",
       "artifacts": [
-        "f604fde53e259759633467c11bd3d8a36cc24d6ddb88894c96cddc5a0cf1f83d"
+        "9eddc00f8a23a169b7fbbcec72600f3580e15c92fc4fcdbf48fae6ee69247033"
       ]
     },
-    "androidx.room:room-paging-android:2.8.4": {
-      "pomSha256": "ed334cb6d9bf0e7858b6e8e7fa8cc462e54d7ba26bad9484f3fa9fc6cf4fbc21",
+    "androidx.room:room-paging-android:2.8.5": {
+      "pomSha256": "79b5227ecd11364f09446b5ebdd9778b35ba1734838f476f23227f8bfdb3e240",
       "artifacts": [
-        "a459735434922d92eec7808054393a5b1e7950e04f0d77d027b43be9021b51d5"
+        "0da30b817d832427e7627bca12b74842df8dfca93ab810511d2c4202026120c2"
       ]
     },
-    "androidx.room:room-paging:2.8.4": {
-      "pomSha256": "d6f601d54724096c65c2460db893711c6da6a7749761ebfea9fa352f7eec1160",
+    "androidx.room:room-paging:2.8.5": {
+      "pomSha256": "4ebc918e5918883e3263dc1038a0a4fc7b8844646d1c1f955567ae1783f729cc",
       "artifacts": []
     },
-    "androidx.room:room-runtime-android:2.8.4": {
-      "pomSha256": "80a198f43bb65bd7b0edfa19ee2c26e144bf379141c30be3a071a47a157b65e7",
+    "androidx.room:room-runtime-android:2.8.5": {
+      "pomSha256": "da0d9ea1349dbf668496b7afff90ae8078155e5a884ea1583dbcfa156f2a0595",
       "artifacts": [
-        "3293575082024fa0a92b081c4e2d0609f14b5c109635ec227bc509db141a4e20"
+        "ab6f951f6e7b63ed419eaf740b34dbe51560532f78289fd9c5dadabf46401dba"
       ]
     },
-    "androidx.room:room-runtime:2.8.4": {
-      "pomSha256": "61b13fd132369dd7c3fb9d0b3076ceefa8e57ec699a8e03fb87aecb81cedd99b",
+    "androidx.room:room-runtime:2.8.5": {
+      "pomSha256": "0f13072c552ae6171780ecfb746bee061769fc17ca215455d548dc3384553b37",
       "artifacts": []
     },
     "androidx.savedstate:savedstate-android:1.3.0": {
@@ -642,22 +642,22 @@
         "3c3061966f012fc22f2e99701f683e82e732435ae2f2a1d5b2f99d82bb7b8864"
       ]
     },
-    "androidx.work:work-runtime-ktx:2.10.0": {
-      "pomSha256": "127377f175877ec97282f98dd23e71e3c1f7ec949aa0c2d02a450db4dd0584bd",
+    "androidx.work:work-runtime-ktx:2.12.0": {
+      "pomSha256": "f19d2d7fceb36ce076f9777e9924cc0643da62918bfbb8e4aa71a72f799a289a",
       "artifacts": [
-        "8273692ccc17094d746cafd04b679f259cbf501b2ea8475e349fba24ed3976b9"
+        "3289cd418c15179fd0a4e61c4985a691dd9004e3394baba39969f808ae362d78"
       ]
     },
-    "androidx.work:work-runtime:2.10.0": {
-      "pomSha256": "1aecc515671afc84b5ff5b28d5895efb443dddab49dd5cc7400976a1cfc510c9",
+    "androidx.work:work-runtime:2.12.0": {
+      "pomSha256": "68544d4ed7062252edc5cbc2540b3e071a31ab045baea017c6684c150d357379",
       "artifacts": [
-        "2ee10cd3345a7e6e37d50898fd0ebdd91e4a59267aa928effa8e507dae85c88b"
+        "a967c776d2c2ff9a7a541679d2fb51cefdc78d4010fcf68f3fdd4c57c29e89dc"
       ]
     },
-    "com.android.billingclient:billing:9.1.0": {
-      "pomSha256": "99b89f5001a3df1971e5c5b8c3742f1c5197848a64c8105bbc81b4fa6299a545",
+    "com.android.billingclient:billing:9.2.1": {
+      "pomSha256": "726289711d62f2372f881b3e82e3f3a81d25302cfe836fb0eaf6c31ff58b7977",
       "artifacts": [
-        "d28286d4e4c18725510980de01211d9b72501e7146d96817fa0c9999af9b0d22"
+        "6b337b7c7231ac09fa0eb60d7dba45d4f33f1912875192d2a5ec282c136ddbbb"
       ]
     },
     "com.esri.geometry:esri-geometry-api:2.2.4": {
@@ -690,10 +690,10 @@
         "cb9353ef1791ae17097d878ca711e25a9c32cec9042adc49b00cadfee1a7290b"
       ]
     },
-    "com.google.android.gms:play-services-base:18.5.0": {
-      "pomSha256": "2570b515c2717af386c890e97f644782e3f86da7b677a4ff1036147e7ea622a4",
+    "com.google.android.gms:play-services-base:18.9.0": {
+      "pomSha256": "90deac635270f027af44aa3bcc640b2f8935159f686acbcffc76d2217534d82f",
       "artifacts": [
-        "59a5c0c2da12311d75d965ce1f419498536b1a167fb28ff7dfc2dfd9cefa4157"
+        "a071d2f2b09a81182db7b10fe62f5ce24ec8646529400ff1423f9be1178c2cb5"
       ]
     },
     "com.google.android.gms:play-services-basement:18.9.0": {
@@ -702,16 +702,16 @@
         "c6ed7236b1b3ce0296b508a5c0a09108fd52d83559d35cad2639505cd04ab255"
       ]
     },
-    "com.google.android.gms:play-services-location:21.0.1": {
-      "pomSha256": "8ae68d07bd09884e86dd279442f7e88a4c41662f2fea9cb31efa0623a48483ac",
+    "com.google.android.gms:play-services-location:21.4.0": {
+      "pomSha256": "3168197ae80bb5076cb6d60c8be8a10988cc8834a77cb4a45acb699c389115c1",
       "artifacts": [
-        "bc89f1a6118965216b45439e7e9360a6f2054654e4823354768e7884fb3b6b0c"
+        "d01c5cbb18c46309b1980535acd7b9d49062537a0c666ab2946c9aabc6b4dcbd"
       ]
     },
-    "com.google.android.gms:play-services-tasks:18.2.0": {
-      "pomSha256": "6b99c48a895d155e58abcee66cc22146db83abd5d84caf6c8f7a2aea9b1bcd21",
+    "com.google.android.gms:play-services-tasks:18.4.0": {
+      "pomSha256": "5e2631340ca2a8b85fe4a928fd7f272aa13527c75654b21232c14763c14f0eb3",
       "artifacts": [
-        "7f2aaa8f502068eaf54356ca92aec04271d6e7c416c52c45c0d23440fcbd1654"
+        "e3f7666ca0532142ab7c0c3f4e2dbf34113d590c3542845ce03ce79ea6b83d29"
       ]
     },
     "com.google.android.play:core-common:2.0.4": {
@@ -720,10 +720,10 @@
         "36400824014fc61d9379b13dd1ab13f6514847fb04347c0fdfe618bace78f3ed"
       ]
     },
-    "com.google.android.play:integrity:1.6.0": {
-      "pomSha256": "a85716bce77406e4338a6952181088be0571b31799545209c2aa0504edb08d4d",
+    "com.google.android.play:integrity:1.7.0": {
+      "pomSha256": "e398023545531f1a6c80aa170d5340279d8bb17af3bc670a0ed115f4e6cbf8fd",
       "artifacts": [
-        "e6a0a877245b1f8c59aeccfa6c2b9bc07a7e44b551e3a372ce091533976b5188"
+        "b6bd5b7e589635bdf8d25ac6375f444cff1e77964b771da382c51cd2986b54cd"
       ]
     },
     "com.google.android.play:review:2.0.2": {
@@ -732,16 +732,16 @@
         "1602026678231dba0f7482d1244e45ff83d9ff22fc8b6d6be8961228ac7a32dd"
       ]
     },
-    "com.google.code.gson:gson:2.13.2": {
-      "pomSha256": "3aa06aa7c0f9af092961a42d09578e4324be146348a0ee6ed47857f7c2677b76",
+    "com.google.code.gson:gson:2.15.0": {
+      "pomSha256": "426bc968a4e521865a58dd17a60389fed6195a1c357e3eb8bcb7cae31387bcae",
       "artifacts": [
-        "dd0ce1b55a3ed2080cb70f9c655850cda86c206862310009dcb5e5c95265a5e0"
+        "96d3dd843dc2911de01cdabcd50064cb9e860353102a0a78c96fd833d396fc7d"
       ]
     },
-    "com.google.errorprone:error_prone_annotations:2.41.0": {
-      "pomSha256": "a151df1e2e0b48618d8b06a180748a29b3abb39b1b2396f6a1c879a727488c6e",
+    "com.google.errorprone:error_prone_annotations:2.50.0": {
+      "pomSha256": "71a0680d277324bab46bec4b00f6f111c1b794a931d0d8cda79bcb9246982f92",
       "artifacts": [
-        "a56e782b5b50811ac204073a355a21d915a2107fce13ec711331ad036f660fcc"
+        "4667724877f1d37a689202da191e23efa7657c62eef93ccdac406eccfe5cdd0a"
       ]
     },
     "com.google.firebase:firebase-encoders-json:18.0.0": {
@@ -796,8 +796,8 @@
         "91c77044a50c481636c32d916fd89c9118a72195390452c81065080f957de7ff"
       ]
     },
-    "org.jetbrains.kotlin:kotlin-stdlib-common:2.2.20": {
-      "pomSha256": "fd789cb32e2410ecc683b8739f7b75003d09da33330c3f8a65c269db6b2f6c75",
+    "org.jetbrains.kotlin:kotlin-stdlib-common:2.5.0": {
+      "pomSha256": "5c115eace44cb28b2299a5391c880563ceedf0a24f40a7513083bda00771eba9",
       "artifacts": []
     },
     "org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.21": {
@@ -812,10 +812,10 @@
         "3db752a30074f06ee6c57984aa6f27da44f4d2bbc7f5442651f6988f1cb2b7d7"
       ]
     },
-    "org.jetbrains.kotlin:kotlin-stdlib:2.2.20": {
-      "pomSha256": "4a8b086e6431bcf623637f52b2ff192e1adb913838742e5c0eea70a8dee429c4",
+    "org.jetbrains.kotlin:kotlin-stdlib:2.5.0": {
+      "pomSha256": "973b92508b62cc1571f5aad582a8e1c0702b7fc327ff06c40ba488e0272cb292",
       "artifacts": [
-        "8836ccffd3585fadda9901244b20d42901d2f3cd581058d8434e2ffabcf3a3e7"
+        "6163cdd7e635d01bf9f0329f9b4e7f67bb46454497c235e82d129fee470183a7"
       ]
     },
     "org.jetbrains.kotlinx:atomicfu-jvm:0.28.0": {
@@ -828,24 +828,24 @@
       "pomSha256": "c9ba01ef3e6899d42cf070d59ba39d572fc5863bf296c729a99722c0647df6ca",
       "artifacts": []
     },
-    "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2": {
-      "pomSha256": "b92d3672e7f9e8f4c4e2ab187c3e31fecc506496396f4a5f27ee1c957a42b319",
+    "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0": {
+      "pomSha256": "224567420d3e0ed5fef40f789fded45dfd51b162319e28d77d3c9a8dec4821b8",
       "artifacts": [
-        "e713f1f874244115a07571065cffa0f24f5e78300e9720fea16de3af1d75fd41"
+        "c2cb206d27017c7d1bf5ff179787397543d13748dbabb0d7237e1585e0b29044"
       ]
     },
-    "org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.10.2": {
-      "pomSha256": "faf0c6538e53ddc0499a63664d8e763c216580b2e18e722ccbdf1b431a6afe26",
+    "org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.11.0": {
+      "pomSha256": "f65860bce58a2bfadf05fdc516d38333421f0e387fef87e24449c0394c80d254",
       "artifacts": []
     },
-    "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.10.2": {
-      "pomSha256": "658f576b96c832e7382406adb197d64d8e2e97de10e96dfa3700decfa2a60def",
+    "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.11.0": {
+      "pomSha256": "dd54b97aa3fab91fc24f5df2916c22be9429a339d2f45b7ff092332f6c19dc39",
       "artifacts": [
-        "5ca175b38df331fd64155b35cd8cae1251fa9ee369709b36d42e0a288ccce3fd"
+        "d1d75aa01dffbb4d1c520e67e4c4e7f5f6174718e7cb4632412503f2f0e604fa"
       ]
     },
-    "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2": {
-      "pomSha256": "519da5400096f3462a4dae80783ad050413d4bc81ec7ae53fae76aef0ccbed4c",
+    "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0": {
+      "pomSha256": "41b6e78c1b0d11bc99de795390df9e4ece64dc113f482d6e308f1b7a421c1d30",
       "artifacts": []
     },
     "org.jetbrains.kotlinx:kotlinx-serialization-bom:1.7.3": {
