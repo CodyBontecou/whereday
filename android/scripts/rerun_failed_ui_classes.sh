@@ -2,16 +2,18 @@
 # Re-run, once, only the instrumented UI classes that failed in the last :app:connectedMapQaAndroidTest run.
 # The nightly suite (~600 Compose tests on a 2-core hosted emulator) has rare timing flakes. A class that
 # fails again here is a real failure and fails the job; a class that passes is reported as flaky.
-# When the app process dies mid-run, the tests queued behind it never ran, so the whole shard runs again.
+# When a run stops early (so far always adb losing the hosted emulator), the tests queued behind that point never
+# ran, so the whole shard runs again.
 # Needs UI_CLASSES and UI_SHARD, the selection the first attempt used.
 set -euo pipefail
 results=app/build/outputs/androidTest-results/connected/mapQa
 mkdir -p build/reports/app-qa-snapshots
 rm -rf build/reports/app-qa-snapshots/default-first-attempt
 cp -R "$results" build/reports/app-qa-snapshots/default-first-attempt
-# Why the app process ended (crash, low memory, killed by the system) is only in the device logs.
+# Why a run stopped (lost emulator connection, app crash, killed by the system) is only in the device logs.
 adb logcat -d -b crash > build/reports/app-qa-snapshots/default-first-attempt/device-crash-log.txt || true
 adb logcat -d -b events -s am_crash am_anr am_kill am_proc_died am_low_memory killinfo > build/reports/app-qa-snapshots/default-first-attempt/device-process-log.txt || true
+adb logcat -d -b main,system -s adbd init > build/reports/app-qa-snapshots/default-first-attempt/device-adb-log.txt || true
 selection=$(python3 - "$results" <<'PY'
 import glob, sys, xml.etree.ElementTree as ET
 failed = set()
@@ -40,7 +42,7 @@ if [ "$count" -gt 5 ]; then
   exit 1
 fi
 if [ "$state" = interrupted ]; then
-  echo "::warning::The app process ended before every test had run (failed so far: ${classes:-none}); running shard $UI_SHARD again."
+  echo "::warning::The run stopped before every test had run (failed so far: ${classes:-none}); running shard $UI_SHARD again."
   rerun=(-Pandroid.testInstrumentationRunnerArguments.class="$UI_CLASSES"
     -Pandroid.testInstrumentationRunnerArguments.numShards=3 -Pandroid.testInstrumentationRunnerArguments.shardIndex="$UI_SHARD")
 else
