@@ -247,3 +247,12 @@ struct MapLayersSheet: View {
         }
     }
 }
+
+extension LayerToggleHelp {
+    // Kept outside MapView.swift's LayerToggleHelp: the Android date-sheet provenance hashes that file's fragment.
+    static let fullRoutes = LayerToggleHelp(
+        id: "full-routes",
+        title: "Full routes",
+        message: "Each movement is drawn as a simple arc from where it began to where it ended. Turn this on to draw the full recorded GPS route instead."
+    )
+}

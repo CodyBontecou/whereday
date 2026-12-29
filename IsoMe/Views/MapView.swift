@@ -4728,12 +4728,6 @@ struct LayerToggleHelp: Identifiable, Equatable {
         message: "Draws your GPS trail for the selected date range. Turn it off to focus on visits, pins, or the live session."
     )
 
-    static let fullRoutes = LayerToggleHelp(
-        id: "full-routes",
-        title: "Full routes",
-        message: "Each movement is drawn as a simple arc from where it began to where it ended. Turn this on to draw the full recorded GPS route instead."
-    )
-
     static let photoMarkers = LayerToggleHelp(
         id: "photo-markers",
         title: "Photo markers",
