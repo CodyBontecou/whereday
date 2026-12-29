@@ -4,8 +4,10 @@ import pathlib
 import re
 import sys
 
-SHELLS = r"(?:sudo\s+(?:-\S+\s+)*)?(?:env\s+\S+=\S+\s+)*(?:\S*/)?(?:ba|z|da|k|a)?sh|python3?|perl|ruby|node"
-PIPE = re.compile(r"\b(?:curl|wget)\b[^\n]*\|\s*(?:" + SHELLS + r")\b")
+SHELLS = r"(?:sudo\s+(?:-\S+\s+)*)?(?:env\s+\S+=\S+\s+)*(?:\S*/)?(?:ba|z|da|k|a)?sh"
+# Interpreters only count when they read the script from stdin (no arguments, or `-`).
+INTERP = r"(?:python3?|perl|ruby|node)(?=\s*(?:-\s*)?(?:$|[;&|)]))"
+PIPE = re.compile(r"\b(?:curl|wget)\b[^\n]*\|\s*(?:(?:" + SHELLS + r")\b|" + INTERP + r")")
 PROCSUB = re.compile(r"\b(?:ba|z)?sh\b[^\n]*<\(\s*(?:curl|wget)\b")
 SUBST = re.compile(r"\b(?:ba|z)?sh\s+-c\s+[\"']?\$\(\s*(?:curl|wget)\b")
 

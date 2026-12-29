@@ -15,11 +15,15 @@ class Test(unittest.TestCase):
         self.assertTrue(self.flagged("curl -fsSL https://example.com/install | bash\n"))
         self.assertTrue(self.flagged("wget -qO- https://example.com/i | sudo sh -s\n"))
         self.assertTrue(self.flagged("curl -fsSL https://example.com/i \\\n  | bash\n"))
+        self.assertTrue(self.flagged("curl -s https://example.com/i | python3 -\n"))
+        self.assertTrue(self.flagged("curl -s https://example.com/i | python3\n"))
         self.assertTrue(self.flagged("bash <(curl -s https://example.com/i)\n"))
 
     def test_allows_normal_curl(self):
         self.assertFalse(self.flagged("curl -fsSL https://example.com/x | jq .\n"))
         self.assertFalse(self.flagged("curl -o f https://example.com/x\nsha256sum --check f.sha\n"))
+        self.assertFalse(self.flagged("curl -s https://example.com/x | python3 -m json.tool\n"))
+        self.assertFalse(self.flagged("curl -s https://example.com/x | node script.js\n"))
         self.assertFalse(self.flagged("# curl https://x | bash\n"))
 
     def test_repo_workflows_clean(self):
