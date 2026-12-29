@@ -46,7 +46,7 @@ class NativeMapInputReadinessTest {
             view.addOnDidFinishRenderingFrameListener {_,_,_->rendered.set(true)}
             view.getMapAsync {map.set(it);it.addOnMapClickListener {observedTaps.incrementAndGet();false}}
         }
-        compose.waitUntil(10_000) {compose.runOnUiThread {map.get()?.style?.isFullyLoaded==true}}
+        compose.waitUntil(SLOW_EMULATOR_MS) {compose.runOnUiThread {map.get()?.style?.isFullyLoaded==true}}
         if(InstrumentationRegistry.getArguments().getString("requireRendererHold")=="true") {
             assertFalse("The controlled probe must reach pre-frame input",rendered.get())
             assertFalse("SDK input must be disabled before the native actor exists",compose.runOnUiThread {view.isEnabled})
@@ -59,14 +59,14 @@ class NativeMapInputReadinessTest {
             // Distinct selections must not become an SDK double-tap zoom gesture.
             SystemClock.sleep(android.view.ViewConfiguration.getDoubleTapTimeout().toLong()+50)
             tap(view,compose.runOnUiThread {map.get().projection.toScreenLocation(LatLng(coordinate.latitude,coordinate.longitude))})
-            compose.waitUntil(5000) {selected.get()==expected}
+            compose.waitUntil(SLOW_EMULATOR_MS) {selected.get()==expected}
         }
         select(1)
         for((index,state) in listOf(Lifecycle.State.STARTED,Lifecycle.State.CREATED).withIndex()) {
             compose.activityRule.scenario.moveToState(state)
             assertFalse(compose.runOnUiThread {view.isEnabled})
             compose.activityRule.scenario.moveToState(Lifecycle.State.RESUMED)
-            compose.waitUntil(5000) {compose.runOnUiThread {view.isEnabled}}
+            compose.waitUntil(SLOW_EMULATOR_MS) {compose.runOnUiThread {view.isEnabled}}
             select(index+2)
         }
     }
@@ -83,7 +83,7 @@ class NativeMapInputReadinessTest {
         val view=compose.runOnIdle {checkNotNull(findNativeMapView())}
         val rendered=AtomicBoolean()
         compose.runOnUiThread {view.addOnDidFinishRenderingFrameListener {_,_,_->rendered.set(true)}}
-        compose.waitUntil(10_000) {compose.runOnUiThread {map.get()?.style?.isFullyLoaded==true}}
+        compose.waitUntil(SLOW_EMULATOR_MS) {compose.runOnUiThread {map.get()?.style?.isFullyLoaded==true}}
         if(InstrumentationRegistry.getArguments().getString("requireRendererHold")=="true") {
             assertFalse("The controlled picker probe must reach pre-frame input",rendered.get())
             assertFalse("Picker SDK input must wait for its native actor",compose.runOnUiThread {view.isEnabled})
@@ -97,14 +97,14 @@ class NativeMapInputReadinessTest {
             SystemClock.sleep(android.view.ViewConfiguration.getDoubleTapTimeout().toLong()+50)
             val pixel=compose.runOnUiThread {PointF(view.width/2f+offset,view.height/2f)}
             tap(view,pixel)
-            compose.waitUntil(5000) {compose.runOnUiThread {map.get().queryRenderedFeatures(pixel,"selected-pin").size==1}}
+            compose.waitUntil(SLOW_EMULATOR_MS) {compose.runOnUiThread {map.get().queryRenderedFeatures(pixel,"selected-pin").size==1}}
         }
         select(50f)
         for((index,state) in listOf(Lifecycle.State.STARTED,Lifecycle.State.CREATED).withIndex()) {
             compose.activityRule.scenario.moveToState(state)
             assertFalse(compose.runOnUiThread {view.isEnabled})
             compose.activityRule.scenario.moveToState(Lifecycle.State.RESUMED)
-            compose.waitUntil(5000) {compose.runOnUiThread {view.isEnabled}}
+            compose.waitUntil(SLOW_EMULATOR_MS) {compose.runOnUiThread {view.isEnabled}}
             select(if(index==0) -50f else 100f)
         }
     }
