@@ -25,9 +25,11 @@ steps:
   - tap: { id: visit-name }
   - tool: keyboard
     args: { text: Bump check }
+  - scroll-to: { target: { id: visit-latitude } }
   - tap: { id: visit-latitude }
   - tool: keyboard
     args: { text: "37.7955" }
+  - scroll-to: { target: { id: visit-longitude } }
   - tap: { id: visit-longitude }
   - tool: keyboard
     args: { text: "-122.3937" }
