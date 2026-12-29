@@ -67,7 +67,7 @@ android {
     sourceSets.getByName("mapQa").assets.srcDir(layout.buildDirectory.dir("generated/runtime-notices/debug").get().asFile)
     sourceSets.getByName("scrawl") {
         assets.srcDir(layout.buildDirectory.dir("generated/runtime-notices/debug").get().asFile)
-        java.srcDir("src/debug/kotlin")
+        kotlin.srcDir("src/debug/kotlin")
         manifest.srcFile("src/scrawl/AndroidManifest.xml")
     }
 }

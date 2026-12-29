@@ -796,8 +796,8 @@
         "91c77044a50c481636c32d916fd89c9118a72195390452c81065080f957de7ff"
       ]
     },
-    "org.jetbrains.kotlin:kotlin-stdlib-common:2.5.0": {
-      "pomSha256": "5c115eace44cb28b2299a5391c880563ceedf0a24f40a7513083bda00771eba9",
+    "org.jetbrains.kotlin:kotlin-stdlib-common:2.4.21": {
+      "pomSha256": "60202e87f3805501876594c34ada636b7d337a462516edc138428a6ce1296c15",
       "artifacts": []
     },
     "org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.21": {
@@ -812,10 +812,10 @@
         "3db752a30074f06ee6c57984aa6f27da44f4d2bbc7f5442651f6988f1cb2b7d7"
       ]
     },
-    "org.jetbrains.kotlin:kotlin-stdlib:2.5.0": {
-      "pomSha256": "973b92508b62cc1571f5aad582a8e1c0702b7fc327ff06c40ba488e0272cb292",
+    "org.jetbrains.kotlin:kotlin-stdlib:2.4.21": {
+      "pomSha256": "b92b23ec9c444b2578b9852447565efc72c24b3ea77b4c3bf4e644f685eeef07",
       "artifacts": [
-        "6163cdd7e635d01bf9f0329f9b4e7f67bb46454497c235e82d129fee470183a7"
+        "bd8250210584cb659847dce9cda660f8e9906e5def7fbebcea93dc6dcb6a88a3"
       ]
     },
     "org.jetbrains.kotlinx:atomicfu-jvm:0.28.0": {

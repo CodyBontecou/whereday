@@ -36,3 +36,8 @@ updates:
     groups:
       gradle-minor-patch:
         update-types: [minor, patch]
+    # The nightly CodeQL scan cannot build Kotlin 2.4.30 or later. Raise this once CodeQL supports it:
+    # https://codeql.github.com/docs/codeql-overview/supported-languages-and-frameworks/
+    ignore:
+      - dependency-name: "org.jetbrains.kotlin*"
+        versions: [">=2.4.30"]
