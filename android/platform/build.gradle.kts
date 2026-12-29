@@ -10,8 +10,9 @@ android {
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
     sourceSets.getByName("main").assets.srcDir(layout.buildDirectory.dir("generated/geography-assets").get().asFile)
     // Run the same provider-free transport regressions on the JVM and Android runtime.
-    sourceSets.getByName("test").java.srcDir("src/sharedTest/kotlin")
-    sourceSets.getByName("androidTest").java.srcDir("src/sharedTest/kotlin")
+    // AGP 9 compiles .kt files only from kotlin source directories; from java.srcDir they are skipped without a warning.
+    sourceSets.getByName("test").kotlin.srcDir("src/sharedTest/kotlin")
+    sourceSets.getByName("androidTest").kotlin.srcDir("src/sharedTest/kotlin")
     // AGP 9 runs library unit tests at compileSdk (36), which Robolectric only supports on Java 21; the other tests here pin SDK 35.
     testOptions { targetSdk = 35; unitTests.isIncludeAndroidResources = true }
     buildFeatures { buildConfig=true }
@@ -23,7 +24,7 @@ android {
         getByName("debug") { buildConfigField("boolean","PLAY_REVIEW_AVAILABLE",reviewOverride ?: "false") }
         getByName("release") { buildConfigField("boolean","PLAY_REVIEW_AVAILABLE",reviewOverride ?: "true") }
     }
-    sourceSets.getByName("testRelease").java.srcDir("src/testRelease/kotlin")
+    sourceSets.getByName("testRelease").kotlin.srcDir("src/testRelease/kotlin")
     defaultConfig {
         buildConfigField("String","PURCHASE_PRODUCT_ID",configString(providers.gradleProperty("whereday.purchaseProductId").getOrElse("whereday_export_lifetime")))
         buildConfigField("String","SUBSCRIPTION_PRODUCT_ID",configString(providers.gradleProperty("whereday.subscriptionProductId").getOrElse("whereday_individual")))

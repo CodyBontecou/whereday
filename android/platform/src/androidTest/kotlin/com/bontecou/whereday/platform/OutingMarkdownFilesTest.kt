@@ -30,7 +30,7 @@ class OutingMarkdownFilesTest {
                 fun transform(array:JsonArray,names:Map<String,String>,visit:Boolean)=JsonArray().apply {array.forEach {raw->
                     val row=raw.asJsonObject.deepCopy()
                     names.forEach {(old,new)->row.remove(old)?.let {row.add(new,it)}}
-                    if(visit) {if(!row.has("source")) row.addProperty("source","automatic")}
+                    if(visit) {row.addProperty("id","8e0c7c1d-3e1b-4c33-9a41-6d3c1b2a0001");if(!row.has("source")) row.addProperty("source","automatic")}
                     else if(!row.has("horizontalAccuracy")) row.addProperty("horizontalAccuracy",5.0)
                     add(row)
                 }}

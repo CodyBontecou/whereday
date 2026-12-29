@@ -1,7 +1,8 @@
 [versions]
 agp = "9.5.3"
 ndk = "27.0.12077973"
-kotlin = "2.5.0"
+# CodeQL has to support this version, or the nightly security scan cannot build (see .github/dependabot.yml).
+kotlin = "2.4.21"
 ksp = "2.3.16"
 compose = "2025.06.01"
 room = "2.8.5"
