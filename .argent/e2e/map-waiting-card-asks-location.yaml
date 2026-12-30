@@ -13,6 +13,14 @@ version: 1
 requires:
   platform: ios
 steps:
+  - echo: "Bootstrap: open the app once and reset its location permission, so a grant left by an
+      earlier test on the same simulator can't leak in (the reset ends that run)."
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+  - tool: settings-permissions
+    args: { action: reset, permission: location, bundleId: com.bontecou.isome }
   - launch:
       native: com.bontecou.isome
       ios:
