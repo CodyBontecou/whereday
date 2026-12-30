@@ -144,7 +144,7 @@ final class LocationManager: NSObject, ObservableObject {
     ///   - defaults: Storage for `isTrackingEnabled`, `activeRecordingSessionID`, `stopAfterHours`,
     ///     `distanceFilter`, `isLiveActivityEnabled`, and the preferences this manager reads.
     ///   - registersAsShared: Whether this instance becomes `LocationManager.shared`. Tests pass `false`
-    ///     so a test manager never replaces the host app's.
+    ///     so a test manager never replaces the host app's, and never hears from the device's Core Location.
     ///   - recordingWidgetDefaults: Where the Recording widget reads its snapshot.
     init(defaults: UserDefaults = .standard, registersAsShared: Bool = true,
          recordingWidgetDefaults: UserDefaults? = UserDefaults(suiteName: RecordingWidgetSnapshot.appGroupIdentifier)) {
@@ -159,7 +159,9 @@ final class LocationManager: NSObject, ObservableObject {
                 self?.applySharedRecordingIntent(intent) ?? false
             }
         }
-        locationManager.delegate = self
+        // A test manager only gets the fixes its test hands it: with location allowed on the simulator, the
+        // device's own fixes and permission callbacks would otherwise start tracking and mix in.
+        if registersAsShared { locationManager.delegate = self }
         locationManager.allowsBackgroundLocationUpdates = true
         locationManager.pausesLocationUpdatesAutomatically = false
         locationManager.desiredAccuracy = kCLLocationAccuracyBest
