@@ -19,6 +19,10 @@ steps:
       native: com.bontecou.isome
       ios:
         app: com.bontecou.isome
+  - echo: "Stay open past the launch guard's 10 s settle delay, so this launch counts as finished
+      (two unfinished launches in a row pause recording and show a notice)."
+  - tool: await-screen-idle
+    args: { minStableMs: 10000, timeoutMs: 15000 }
   - tool: settings-permissions
     args: { action: reset, permission: location, bundleId: com.bontecou.isome }
   - launch:
