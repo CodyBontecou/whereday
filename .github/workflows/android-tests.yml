@@ -85,7 +85,7 @@ jobs:
       - name: Put the runner's Android command-line tools on PATH
         run: echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
       - name: Install compile SDK
-        run: sdkmanager 'platforms;android-36' 'build-tools;35.0.0' "ndk;$(python3 scripts/verify_native_provenance.py --print-ndk-version)"
+        run: sdkmanager 'platforms;android-37.0' 'build-tools;35.0.0' "ndk;$(python3 scripts/verify_native_provenance.py --print-ndk-version)"
       - name: Verify domains, formats and Android build
         run: ./gradlew :domain:test :export:test :export:streamingImportBudgetTest :export:googleTimelineImportBudgetTest :export:streamingGpxBudgetTest :export:streamingKmlBudgetTest :export:streamingJsonLocationBudgetTest :export:streamingMarkdownBudgetTest :billing:test :platform:testDebugUnitTest :geography:test :geography-assets:test :app:testDebugUnitTest :app:lintDebug :app:assembleDebug --no-daemon
       # CI retries a failed JVM test once (android/build.gradle.kts); list the ones that passed only on retry.
