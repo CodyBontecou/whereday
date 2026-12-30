@@ -137,14 +137,19 @@ final class LocationManager: NSObject, ObservableObject {
     /// Where tracking state and preferences persist. The app uses `.standard`; tests pass a suite of their own
     /// so they never touch the host app's `isTrackingEnabled` or `activeRecordingSessionID`.
     private let defaults: UserDefaults
+    /// Where the Recording widget's snapshot goes: the App Group, except in tests.
+    private let recordingWidgetDefaults: UserDefaults?
 
     /// - Parameters:
     ///   - defaults: Storage for `isTrackingEnabled`, `activeRecordingSessionID`, `stopAfterHours`,
     ///     `distanceFilter`, `isLiveActivityEnabled`, and the preferences this manager reads.
     ///   - registersAsShared: Whether this instance becomes `LocationManager.shared`. Tests pass `false`
     ///     so a test manager never replaces the host app's.
-    init(defaults: UserDefaults = .standard, registersAsShared: Bool = true) {
+    ///   - recordingWidgetDefaults: Where the Recording widget reads its snapshot.
+    init(defaults: UserDefaults = .standard, registersAsShared: Bool = true,
+         recordingWidgetDefaults: UserDefaults? = UserDefaults(suiteName: RecordingWidgetSnapshot.appGroupIdentifier)) {
         self.defaults = defaults
+        self.recordingWidgetDefaults = recordingWidgetDefaults
         super.init()
         if registersAsShared {
             Self.shared = self
@@ -235,6 +240,7 @@ final class LocationManager: NSObject, ObservableObject {
         self.modelContext = context
         reconcileOpenVisits()
         reconcileRecordingSessions()
+        publishRecordingWidgetSnapshot()
         if Self.shared === self { SharedRecordingControl.shared.flush() }
     }
 
@@ -1364,6 +1370,8 @@ final class LocationManager: NSObject, ObservableObject {
     func syncDataToWatch() {
         guard let context = modelContext else { return }
 
+        publishRecordingWidgetSnapshot()
+
         // Get today's date range
         let calendar = Calendar.current
         let startOfToday = calendar.startOfDay(for: Date())
@@ -1420,6 +1428,16 @@ final class LocationManager: NSObject, ObservableObject {
         WidgetCenter.shared.reloadAllTimelines()
     }
 
+    /// Tells the Recording widget whether recording is on and since when. Waits for the journal, which
+    /// knows when a recording resumed at launch really started.
+    func publishRecordingWidgetSnapshot() {
+        guard modelContext != nil else { return }
+        // With location turned off nothing is recorded, although tracking resumes once it's allowed again.
+        let isRecording = isTrackingEnabled && hasLocationPermission
+        RecordingWidgetSnapshot(isRecording: isRecording, startedAt: isRecording ? trackingStartTime : nil)
+            .publish(to: recordingWidgetDefaults)
+    }
+
     /// Asks the Atlas widget helper to refresh, at most every 10 minutes while tracking;
     /// other country-day changes call `AtlasWidgetPublisher.requestRefresh()` themselves.
     private func publishAtlasWidgetSnapshotIfDue(now: Date = Date()) {
@@ -1450,6 +1468,7 @@ extension LocationManager: CLLocationManagerDelegate {
 
             if previousStatus != authorizationStatus || previousAccuracy != accuracyAuthorization {
                 Self.logAuthorizationChange(status: authorizationStatus, accuracy: accuracyAuthorization)
+                publishRecordingWidgetSnapshot()
             }
 
             if Self.shared === self { SharedRecordingControl.shared.flush() }

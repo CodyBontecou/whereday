@@ -1,0 +1,56 @@
+# The Recording Home Screen widget's links (whereday://recording/start and /stop, set with widgetURL) ask first
+# and only then start or stop recording: Cancel changes nothing, the question goes on top of an open sheet
+# without closing it, and asking for what is already so says so. The test sends the exact URLs a widget tap
+# sends; the widget itself is not driven here (the springboard cannot be driven reliably on the runner).
+#
+# Prerequisites: an iOS simulator with a Debug install of Whereday, location "Always" granted
+# (`xcrun simctl privacy <udid> grant location-always com.bontecou.isome`), notifications already answered and
+# whereday:// links already allowed (see the coordinate exceptions in atlas-widget-link-opens-atlas).
+# Side effects: --seed-screenshot-data replaces all data with synthetic sample days; recording ends off.
+version: 3
+requires:
+  platform: ios
+steps:
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args: ["--seed-screenshot-data", "--disable-debug-gestures", "-Notelet.LatestSeenAppVersion", "99", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+  - await: { visible: { id: main-tab-map } }
+  - await: { visible: { text: Start tracking } }
+  - echo: Over an open sheet, Cancel leaves the sheet and recording as they were.
+  - tap: { id: square.3.layers.3d }
+  - await: { visible: { text: Shortest stop } }
+  - tool: open-url
+    args: { url: "whereday://recording/start" }
+  - await: { visible: { text: "Start recording?" } }
+  - await: { idle: true }
+  - tap: { text: Cancel }
+  - await: { hidden: { text: "Start recording?" } }
+  - await: { visible: { text: Shortest stop } }
+  - tap: { text: Done }
+  - await: { visible: { text: Start tracking } }
+  - echo: Stop while nothing is recording says so.
+  - tool: open-url
+    args: { url: "whereday://recording/stop" }
+  - await: { visible: { text: Recording is stopped } }
+  - await: { idle: true }
+  - tap: { text: Done }
+  - echo: Start, confirmed.
+  - tool: open-url
+    args: { url: "whereday://recording/start" }
+  - await: { visible: { text: "Start recording?" } }
+  - await: { idle: true }
+  - tap: { text: Start recording, role: button }
+  - await: { visible: { text: Stop tracking } }
+  - echo: Stop, confirmed.
+  - tool: open-url
+    args: { url: "whereday://recording/stop" }
+  - await: { visible: { text: "Stop recording?" } }
+  - await: { idle: true }
+  - tap: { text: Stop recording, role: button }
+  - await: { visible: { text: Start tracking } }
+shutdown:
+  - when: { visible: { text: Stop tracking } }
+    steps:
+      - tap: { text: Stop tracking }

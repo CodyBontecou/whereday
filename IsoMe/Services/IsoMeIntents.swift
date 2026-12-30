@@ -114,6 +114,7 @@ enum TrackingIntentSupport {
             let context = IntentSupport.makeContext()
             LocationManager.closePersistedRecordingSessions(in: context)
             UserDefaults.standard.set(false, forKey: "isTrackingEnabled")
+            RecordingWidgetSnapshot.stopped.publish()
             await LiveActivityManager.shared.endAllActivities()
         }
     }
