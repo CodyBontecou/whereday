@@ -191,16 +191,11 @@ private data class ExportPreviewResult(val request:ExportPreviewRequest,val text
         }
     }
     val deliverable=!busy && ready && picker.loaded && !picker.busy && pending==null
-    // Without a plan the pinned buttons show a lock and open the plans, rather than failing with a notice far down the page.
-    val locked=exportDeliveryLocked(purchase)
-    var plans by rememberSaveable {mutableStateOf(false)}
     val buy:(com.bontecou.whereday.billing.StorePlan)->Unit={plan->
         val activity=generateSequence(context) {(it as? android.content.ContextWrapper)?.baseContext}.filterIsInstance<android.app.Activity>().firstOrNull()
         if(activity!=null) graph.purchases.purchase(activity,plan,com.bontecou.whereday.platform.PurchaseSource.export)
     }
     val restore:()->Unit={graph.purchases.restore(com.bontecou.whereday.platform.PurchaseSource.export)}
-    if(plans) PaywallDialog(purchase,checkout,buy,restore,dismiss={plans=false},entry=PaywallEntry.export,source=com.bontecou.whereday.platform.PurchaseSource.export)
-    fun deliverOrUnlock(destination:String) {if(locked) {notice=null;plans=true} else deliver(destination)}
     val stacked=LocalDensity.current.fontScale>=1.3f
     Column(Modifier.fillMaxSize().background(wd.surface).semantics {testTagsAsResourceId=true}.testTag("export-screen")) {
         // Settings lives behind Archive beside the phone tab bar (iOS ExportView's toolbar gear). The gear holds its place in the
@@ -280,9 +275,9 @@ private data class ExportPreviewResult(val request:ExportPreviewRequest,val text
             WdSectionFooter(stringResource(if(selection.outings) R.string.export_preview_outings_help else R.string.export_preview_history_help))
             WdSectionHeader(stringResource(R.string.export_redesign_section_send))
             ExportCard {
-                WdNavRow(stringResource(R.string.export_delivery_export_folder),icon=Icons.Outlined.Folder,divider=false,enabled=deliverable && settings.exportFolder!=null) {deliverOrUnlock("folder")}
+                WdNavRow(stringResource(R.string.export_delivery_export_folder),icon=Icons.Outlined.Folder,divider=false,enabled=deliverable && settings.exportFolder!=null) {deliver("folder")}
             }
-            WdSectionFooter(stringResource(if(purchase.enforced) R.string.export_delivery_folder_plan_policy else R.string.export_delivery_folder_policy_free))
+            WdSectionFooter(stringResource(R.string.export_delivery_folder_policy_free))
             picker.notice?.let {ExportCallout(exportDeliveryText(it,savedFiles),Modifier.exportInset().padding(top=12.dp),warning=it.isFailure)}
             if(pending!=null) {
                 ExportCallout(stringResource(R.string.export_delivery_pending_help),Modifier.exportInset().padding(top=12.dp),title=stringResource(R.string.export_delivery_pending,pending.displayName)) {
@@ -349,15 +344,11 @@ private data class ExportPreviewResult(val request:ExportPreviewRequest,val text
             WdDivider()
             Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal=16.dp).padding(top=12.dp,bottom=10.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
                 notice?.let {ExportCallout(exportDeliveryText(it,savedFiles),textModifier=Modifier.testTag("export-delivery-notice"),warning=it.isFailure)}
-                if(locked) Row(Modifier.fillMaxWidth().testTag("export-locked"),horizontalArrangement=Arrangement.spacedBy(8.dp),verticalAlignment=Alignment.CenterVertically) {
-                    Icon(Icons.Outlined.Lock,null,Modifier.size(16.dp),tint=wd.textMuted)
-                    Text(stringResource(R.string.export_delivery_locked),Modifier.weight(1f),style=WdType.caption,color=wd.textMuted)
-                }
                 if(operation==ExportUiOperation.delivery || picker.busy) ExportProgress()
                 progress?.let {Text(stringResource(R.string.export_delivery_progress,number.format(it.visits),number.format(it.points)),style=WdType.caption,color=wd.textMuted)}
                 if(operation==ExportUiOperation.delivery && exportJob?.isActive==true) ExportLink(stringResource(R.string.export_delivery_cancel_preparation),{exportJob?.cancel()},Modifier.testTag("export-cancel-operation"))
-                val save:@Composable (Modifier)->Unit={WdButton(stringResource(R.string.export_delivery_save_export_as),{deliverOrUnlock("save")},it.testTag("export-save-as"),enabled=deliverable && !splitDays && (extraFormats+format).size==1,icon=if(locked) Icons.Outlined.Lock else null)}
-                val share:@Composable (Modifier)->Unit={WdButton(stringResource(R.string.export_delivery_share_export),{deliverOrUnlock("share")},it.testTag("export-share"),emphasis=WdEmphasis.primary,enabled=deliverable,busy=operation==ExportUiOperation.delivery,icon=if(locked) Icons.Outlined.Lock else Icons.Outlined.IosShare)}
+                val save:@Composable (Modifier)->Unit={WdButton(stringResource(R.string.export_delivery_save_export_as),{deliver("save")},it.testTag("export-save-as"),enabled=deliverable && !splitDays && (extraFormats+format).size==1,icon=null)}
+                val share:@Composable (Modifier)->Unit={WdButton(stringResource(R.string.export_delivery_share_export),{deliver("share")},it.testTag("export-share"),emphasis=WdEmphasis.primary,enabled=deliverable,busy=operation==ExportUiOperation.delivery,icon=Icons.Outlined.IosShare)}
                 if(stacked) {share(Modifier);save(Modifier)}
                 else Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp),verticalAlignment=Alignment.CenterVertically) {save(Modifier.weight(1f));share(Modifier.weight(1f))}
             }

@@ -16,7 +16,7 @@ TU DIARIO DE UBICACIONES
 • Exporta en JSON, CSV, Markdown, GPX, KML, GeoJSON, OwnTracks u Overland
 
 PLANES
-Elige un plan para empezar a grabar: Semanal o Anual, con una prueba gratuita de 7 días para nuevos suscriptores, o De por vida, una compra única. Todos los planes incluyen exportaciones. Las suscripciones se renuevan automáticamente hasta que las canceles; gestiónalas o cancélalas en Google Play. Eliminar la app o comprar De por vida no cancela una suscripción.
+Elige un plan para empezar a grabar: Semanal o Anual, con una prueba gratuita de 7 días para nuevos suscriptores, o De por vida, una compra única. Solo necesitas un plan para grabar. Exportar y hacer copias de seguridad de tus registros es siempre gratis. Las suscripciones se renuevan automáticamente hasta que las canceles; gestiónalas o cancélalas en Google Play. Eliminar la app o comprar De por vida no cancela una suscripción.
 
 Finalizar una suscripción no elimina tus registros; se quedan en tu dispositivo.
 

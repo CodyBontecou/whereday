@@ -16,7 +16,7 @@ SEU DIÁRIO DE LOCALIZAÇÃO
 • Exporte em JSON, CSV, Markdown, GPX, KML, GeoJSON, OwnTracks ou Overland
 
 PLANOS
-Escolha um plano para começar a gravar: Semanal ou Anual, com um teste grátis de 7 dias para novos assinantes, ou Vitalício, uma compra única. Todos os planos incluem exportações. As assinaturas são renovadas automaticamente até serem canceladas; gerencie ou cancele no Google Play. Excluir o app ou comprar o Vitalício não cancela uma assinatura.
+Escolha um plano para começar a gravar: Semanal ou Anual, com um teste grátis de 7 dias para novos assinantes, ou Vitalício, uma compra única. Você só precisa de um plano para gravar. Exportar e fazer backup dos seus registros é sempre grátis. As assinaturas são renovadas automaticamente até serem canceladas; gerencie ou cancele no Google Play. Excluir o app ou comprar o Vitalício não cancela uma assinatura.
 
 Encerrar uma assinatura não exclui seus registros; eles continuam no seu dispositivo.
 

@@ -36,12 +36,7 @@ import java.time.format.FormatStyle
  * confirmation, it also offers the way back to erasing once the backup is delivered.
  */
 @Composable internal fun BackupScreen(graph:AppGraph,beforeClear:Boolean,back:()->Unit,continueToClear:()->Unit) {
-    val purchase by graph.purchases.state.collectAsStateWithLifecycle()
-    val checkout by graph.purchases.checkoutInFlight.collectAsStateWithLifecycle()
     val clear by graph.journalClear.state.collectAsStateWithLifecycle()
-    val activity=androidx.activity.compose.LocalActivity.current
-    var plans by rememberSaveable {mutableStateOf(false)}
-    val locked=exportDeliveryLocked(purchase)
     Column(Modifier.fillMaxSize().background(wd.surface).semantics {testTagsAsResourceId=true}.testTag("backup-screen")
         .verticalScroll(rememberScrollState()).padding(bottom=32.dp)) {
         SettingsBackHeader(stringResource(R.string.backup_title),stringResource(R.string.common_back),back,backTag="backup-back",eyebrow=stringResource(R.string.redesign_settings_eyebrow))
@@ -52,16 +47,11 @@ import java.time.format.FormatStyle
             ExportBody(stringResource(R.string.backup_parts_help))
             ExportBody(stringResource(R.string.backup_photos_help))
             Spacer(Modifier.height(4.dp))
-            if(locked) {
-                ExportCallout(stringResource(R.string.backup_locked),textModifier=Modifier.testTag("backup-locked"),warning=true)
-                WdButton(stringResource(R.string.backup_plans),{plans=true},Modifier.testTag("backup-plans"),emphasis=WdEmphasis.primary,icon=Icons.Outlined.Lock)
-            } else HistoryFileActions(graph,stringResource(R.string.backup_create),!clear.blocked) {graph.exports.prepareBackup()}
+            HistoryFileActions(graph,stringResource(R.string.backup_create),!clear.blocked) {graph.exports.prepareBackup()}
             if(beforeClear) WdButton(stringResource(R.string.backup_continue_clear),continueToClear,Modifier.testTag("backup-continue-clear"),
                 emphasis=WdEmphasis.destructive,enabled=!clear.busy,icon=Icons.Outlined.DeleteOutline)
         }
     }
-    if(plans) PaywallDialog(purchase,checkout,{plan->if(activity!=null) graph.purchases.purchase(activity,plan,PurchaseSource.export)},
-        {graph.purchases.restore(PurchaseSource.export)},{plans=false},entry=PaywallEntry.export,source=PurchaseSource.export)
 }
 
 @Composable private fun backupFailureText(failure:BackupRestoreFailure?)=stringResource(when(failure) {

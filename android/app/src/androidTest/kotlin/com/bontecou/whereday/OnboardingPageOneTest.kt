@@ -131,9 +131,8 @@ class OnboardingPageOneTest {
         compose.onNodeWithTag("onboarding-format-json").performClick()
         compose.onNode(hasTestTag("onboarding-format-json") and isSelected(),useUnmergedTree=true).assertIsDisplayed()
         compose.onNode(hasTestTag("onboarding-format-markdown") and isNotSelected(),useUnmergedTree=true).assertIsDisplayed()
-        // Without a plan-selling offer the note leaves out the plan sentence.
+        // Exports never need a plan, so the note has no plan sentence.
         compose.onNodeWithText(target.getString(R.string.onboarding_export_note_free),substring=true).assertExists()
-        compose.onNodeWithText(target.getString(R.string.onboarding_export_note),substring=true).assertDoesNotExist()
     }
     @Test fun eveningRecapNeedsNotificationsAndIsPartOfTheDecision() {
         val decisions=mutableListOf<OnboardingDecision>()

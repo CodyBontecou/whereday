@@ -34,7 +34,7 @@ class BillingSessionTest {
     private fun session(cache:Cache,store:suspend ()->StoreSnapshot,verify:suspend (StorePurchase)->PurchaseVerification,configured:Boolean=true)=BillingSession(listOf("lifetime","individual"),configured,object:PurchaseStore { override suspend fun snapshot()=store() },object:PurchaseVerifier { override suspend fun verify(purchase:StorePurchase)=verify(purchase) },::checker,cache,clock)
     private fun owned(purchase:StorePurchase=this.purchase)=StoreSnapshot(listOf(StoreProduct("lifetime",StorePlan.lifetime,"localized fixture price")),listOf(purchase))
     private suspend fun denied(session:BillingSession) {
-        try { session.requireAccess(Capability.fileExport);fail("Expected locked paid feature") } catch(expected:IllegalStateException) { }
+        try { session.requireAccess(Capability.recording);fail("Expected locked recording") } catch(expected:IllegalStateException) { }
     }
 
     @Test fun signedDeviceProductAndPackageBindingsRejectTamperingAndOverlongLeases() {
@@ -66,20 +66,32 @@ class BillingSessionTest {
         }
         assertTrue(disabled.state.value.unlocked);assertNull(disabled.state.value.notice)
     }
-    @Test fun configuredBuildsWithoutAGrantKeepExportLocked()=runBlocking {
+    @Test fun configuredBuildsWithoutAGrantKeepOnlyTrackingLocked()=runBlocking {
         val none=session(Cache(),{StoreSnapshot(emptyList(),emptyList())},{fail("No purchase to verify");PurchaseVerification.Revoked})
         assertFalse(none.state.value.unlocked)
         assertEquals(BillingRefreshResult.notFound,none.refresh());assertEquals(AccessState.free,none.state.value.access);assertFalse(none.state.value.unlocked)
-        listOf(Capability.fileExport,Capability.scheduledExport,Capability.webhook,Capability.recording).forEach { capability ->
-            assertFalse(none.hasAccess(capability))
-            try { none.requireAccess(capability);fail("Expected locked $capability") } catch(_:VerifiedAccessRequired) { }
-            try { none.requireAccessWithRefresh(capability);fail("Expected locked $capability") } catch(_:VerifiedAccessRequired) { }
-        }
+        // Recording is the only capability that needs a plan.
+        assertFalse(none.hasAccess(Capability.recording))
+        try { none.requireAccess(Capability.recording);fail("Expected locked recording") } catch(_:VerifiedAccessRequired) { }
+        try { none.requireAccessWithRefresh(Capability.recording);fail("Expected locked recording") } catch(_:VerifiedAccessRequired) { }
         assertEquals(BillingNotice.verificationFailed,none.state.value.notice)
-        // Imports and previews stay free with billing configured.
-        none.requireAccess(Capability.historyImport);none.requireAccess(Capability.preview)
+        // Everything else works without a plan, with billing configured and no verified grant.
+        Capability.entries.filter {it!=Capability.recording}.forEach {capability->
+            assertTrue("$capability",none.hasAccess(capability));none.requireAccess(capability);none.requireAccessWithRefresh(capability)
+        }
         val verified=session(Cache(),{owned()},{PurchaseVerification.Active(lease())})
-        verified.refresh();assertTrue(verified.state.value.unlocked);verified.requireAccess(Capability.fileExport)
+        verified.refresh();assertTrue(verified.state.value.unlocked);verified.requireAccess(Capability.recording)
+    }
+    @Test fun exportsOfRecordedDataWorkOfflineAfterThePlanEndsWithoutAnyPurchaseCheck()=runBlocking {
+        // An expired cached lease and no network: tracking is refused, but export, scheduled export and webhooks need no Play or verifier call.
+        val cache=Cache();cache.value=CachedGrant(lease(),clock.now);clock.now=clock.now.plusSeconds(8*86400)
+        var calls=0
+        val expired=session(cache,{calls++;throw IOException("fixture offline")},{calls++;throw IOException("fixture offline")})
+        listOf(Capability.fileExport,Capability.scheduledExport,Capability.webhook).forEach {capability->
+            expired.requireAccess(capability);expired.requireAccessWithRefresh(capability);assertTrue(expired.hasAccess(capability))
+        }
+        assertEquals(0,calls);assertEquals(AccessState.checking,expired.state.value.access)
+        assertFalse(expired.hasAccess(Capability.recording));denied(expired)
     }
     @Test fun storePurchasedStateRequiresServerSignatureBeforeGrantingAccess()=runBlocking {
         val cache=Cache()
@@ -128,7 +140,7 @@ class BillingSessionTest {
         val cache=Cache();cache.value=CachedGrant(lease(),clock.now)
         val offline=session(cache,{ throw IOException("fixture offline") },{ PurchaseVerification.Revoked })
         clock.now=clock.now.plusSeconds(2*86400)
-        assertEquals(BillingRefreshResult.failed,offline.refresh());offline.requireAccess(Capability.webhook);assertEquals(AccessState.active,offline.state.value.access)
+        assertEquals(BillingRefreshResult.failed,offline.refresh());offline.requireAccess(Capability.recording);assertEquals(AccessState.active,offline.state.value.access)
         clock.now=clock.now.minusSeconds(600);denied(offline)
         assertEquals(BillingNotice.verificationFailed,offline.state.value.notice)
         clock.now=clock.now.plusSeconds(8*86400);denied(offline)
@@ -210,9 +222,9 @@ class BillingSessionTest {
     @Test fun coldScheduledAccessUsesValidCacheAndRenewsExpiredLeaseOnce()=runBlocking {
         val cache=Cache();cache.value=CachedGrant(lease(),clock.now);var queries=0;var checks=0
         val session=session(cache,{queries++;owned()},{checks++;PurchaseVerification.Active(lease())})
-        session.requireAccessWithRefresh(Capability.scheduledExport);assertEquals(0,queries)
+        session.requireAccessWithRefresh(Capability.recording);assertEquals(0,queries)
         clock.now=clock.now.plusSeconds(8*86400)
-        awaitAll(async {session.requireAccessWithRefresh(Capability.scheduledExport)},async {session.requireAccessWithRefresh(Capability.fileExport)})
+        awaitAll(async {session.requireAccessWithRefresh(Capability.recording)},async {session.requireAccessWithRefresh(Capability.recording)})
         assertEquals(1,queries);assertEquals(1,checks);assertEquals(AccessState.active,session.state.value.access)
         assertEquals(clock.now,cache.value!!.lastSeen)
     }
@@ -220,7 +232,7 @@ class BillingSessionTest {
         val cache=Cache();cache.value=CachedGrant(lease(),clock.now);clock.now=clock.now.plusSeconds(8*86400)
         val started=CompletableDeferred<Unit>();val finish=CompletableDeferred<Unit>()
         val session=session(cache,{started.complete(Unit);finish.await();throw IOException("offline fixture")},{PurchaseVerification.Revoked})
-        val refresh=async {try {session.requireAccessWithRefresh(Capability.scheduledExport);false} catch(_:IllegalStateException) {true}}
+        val refresh=async {try {session.requireAccessWithRefresh(Capability.recording);false} catch(_:IllegalStateException) {true}}
         started.await()
         withTimeout(1000) {session.requireAccessWithRefresh(Capability.historyImport);session.requireAccessWithRefresh(Capability.preview)}
         finish.complete(Unit);assertTrue(refresh.await());denied(session)
@@ -228,11 +240,11 @@ class BillingSessionTest {
     @Test fun backgroundRenewalHonorsRevocationAndUnconfiguredBuildsNeverQueryStore()=runBlocking {
         val cache=Cache();cache.value=CachedGrant(lease(),clock.now);clock.now=clock.now.plusSeconds(8*86400)
         val revoked=session(cache,{owned()},{PurchaseVerification.Revoked})
-        try {revoked.requireAccessWithRefresh(Capability.scheduledExport);fail()} catch(_:IllegalStateException) {}
+        try {revoked.requireAccessWithRefresh(Capability.recording);fail()} catch(_:IllegalStateException) {}
         assertNull(cache.value)
-        // Unconfigured builds open scheduled exports without ever asking Play.
+        // Unconfigured builds open recording without ever asking Play.
         val disabled=session(Cache(),{fail("Unconfigured builds must not query Play");owned()},{PurchaseVerification.Revoked},false)
-        disabled.requireAccessWithRefresh(Capability.scheduledExport)
+        disabled.requireAccessWithRefresh(Capability.recording)
     }
     @Test fun explicitEmptyRestoreHasFeedbackWithoutChangingTheFreePolicy()=runBlocking {
         val current=session(Cache(),{StoreSnapshot(emptyList(),emptyList())},{fail("No purchase to verify");PurchaseVerification.Revoked})
