@@ -53,14 +53,21 @@ class VisitOverlapFlowTest {
             },null,mode=ManualVisitMode.current)
         }}
     }
-    /** Closes the IME after text entry and waits until it is gone, so the editor has stopped resizing before the next scroll or tap. */
+    private fun imeShown():Boolean {
+        var shown=false
+        compose.runOnUiThread {shown=androidx.core.view.ViewCompat.getRootWindowInsets(compose.activity.window.decorView)?.isVisible(androidx.core.view.WindowInsetsCompat.Type.ime())==true}
+        return shown
+    }
+    /**
+     * performTextReplacement focuses the field, and the IME only starts opening a few hundred ms later (measured on the API 35
+     * emulator: not visible right after the call, visible 0.3-0.6 s later). The editor uses imePadding(), so Save and Check out
+     * move when it opens. Wait for it to be up first (a check for "hidden" would pass before it ever appears), then close it
+     * and wait until the editor has stopped resizing.
+     */
     private fun settleKeyboard() {
+        compose.waitUntil(10_000) {imeShown()}
         androidx.test.espresso.Espresso.closeSoftKeyboard()
-        compose.waitUntil(10_000) {
-            var shown=true
-            compose.runOnUiThread {shown=androidx.core.view.ViewCompat.getRootWindowInsets(compose.activity.window.decorView)?.isVisible(androidx.core.view.WindowInsetsCompat.Type.ime())==true}
-            !shown
-        }
+        compose.waitUntil(10_000) {!imeShown()}
         compose.waitForIdle()
     }
     private fun fill() {
