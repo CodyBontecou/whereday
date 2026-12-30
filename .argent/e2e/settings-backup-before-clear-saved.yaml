@@ -1,0 +1,61 @@
+# Settings > Clear all data > Export everything first, then really saving the file (#608): confirming the
+# Files picker closes the backup screen and brings back the Clear all data confirmation, and the journal
+# is still intact (132 visits, 111 points) before and after that confirmation is canceled.
+# Prerequisites: an iOS simulator with a Debug install, portrait, English.
+# Side effects (synthetic data only): the notification prompt is answered Don't Allow;
+# --seed-screenshot-data replaces all data with the synthetic screenshot days. "Whereday Backup.json"
+# is saved to the simulator's Files app, replacing the copy from an earlier run. Nothing is erased.
+version: 3
+requires:
+  platform: ios
+steps:
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --seed-screenshot-data
+          - --default-tab=2
+          - -Notelet.LatestSeenAppVersion
+          - "2.0"
+          - -recapReminder.frequency
+          - "off"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - echo: The unit tests can leave the system notification prompt over the app. Answer Don't Allow;
+      with no prompt the block is skipped.
+  - await: { exists: { id: gearshape }, timeout: 20000 }
+  - await: { idle: true, timeout: 20000 }
+  - when: { visible: { text: Would Like to Send You Notifications } }
+    steps:
+      - tap: { text: { equals: Don’t Allow } }
+      - await: { hidden: { text: Would Like to Send You Notifications } }
+  - await: { visible: { id: gearshape }, timeout: 20000 }
+  - tap: { id: gearshape }
+  - scroll-to: { target: { text: "Clear all data…" } }
+  - tap: { text: "Clear all data…" }
+  - await: { visible: { text: Export everything first } }
+  - await: { idle: true }
+  - tap: { text: Export everything first }
+  - await: { visible: { id: backup-ready, text: Backup ready }, timeout: 20000 }
+  - assert: { visible: { text: Whereday Backup.json } }
+  - tap: { id: backup-save }
+  - await: { visible: { id: DOCPicker.actionButton }, timeout: 20000 }
+  - await: { idle: true }
+  - tap: { id: DOCPicker.actionButton }
+  - echo: Files asks before replacing a copy saved by an earlier run.
+  - when: { visible: { text: { equals: Replace } } }
+    steps:
+      - tap: { text: { equals: Replace } }
+  - await: { visible: { text: Erase all data }, timeout: 15000 }
+  - assert: { hidden: { id: backup-ready } }
+  - assert: { visible: { text: "132, VISITS" } }
+  - assert: { visible: { text: "111, POINTS" } }
+  - await: { idle: true }
+  - tap: { text: { equals: Cancel } }
+  - await: { hidden: { text: Erase all data } }
+  - assert: { visible: { id: settings-backup } }
+  - assert: { visible: { text: "132, VISITS" } }
+  - assert: { visible: { text: "111, POINTS" } }

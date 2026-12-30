@@ -1,0 +1,48 @@
+# Settings > Clear all data > Export everything first (#608): it makes the same backup on the same
+# screen as Back up journal, starting right away. Cancel closes it without erasing anything.
+# Prerequisites: an iOS simulator with a Debug install, portrait, English.
+# Side effects (synthetic data only): the notification prompt is answered Don't Allow;
+# --seed-screenshot-data replaces all data with the synthetic
+# screenshot days. Nothing is erased or saved to Files.
+version: 3
+requires:
+  platform: ios
+steps:
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --seed-screenshot-data
+          - --default-tab=2
+          - -Notelet.LatestSeenAppVersion
+          - "2.0"
+          - -recapReminder.frequency
+          - "off"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - echo: The unit tests can leave the system notification prompt over the app. Answer Don't Allow;
+      with no prompt the block is skipped.
+  - await: { exists: { id: gearshape }, timeout: 20000 }
+  - await: { idle: true, timeout: 20000 }
+  - when: { visible: { text: Would Like to Send You Notifications } }
+    steps:
+      - tap: { text: { equals: Don’t Allow } }
+      - await: { hidden: { text: Would Like to Send You Notifications } }
+  - await: { visible: { id: gearshape }, timeout: 20000 }
+  - tap: { id: gearshape }
+  - scroll-to: { target: { text: "Clear all data…" } }
+  - tap: { text: "Clear all data…" }
+  - await: { visible: { text: Export everything first } }
+  - await: { idle: true }
+  - tap: { text: Export everything first }
+  - await: { visible: { id: backup-ready, text: Backup ready }, timeout: 20000 }
+  - assert: { visible: { text: Whereday Backup.json } }
+  - await: { idle: true }
+  - tap: { text: { equals: Cancel } }
+  - await: { hidden: { id: backup-ready } }
+  - assert: { visible: { id: settings-backup } }
+  - assert: { visible: { text: "132, VISITS" } }
+  - assert: { visible: { text: "111, POINTS" } }

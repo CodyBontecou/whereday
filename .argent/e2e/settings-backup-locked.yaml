@@ -1,0 +1,57 @@
+# Settings > Back up journal without export access (#608): the counts still show, creating a backup is
+# replaced by "See plans", and that opens the normal plan screen.
+# --use-storekit turns off the Debug build's automatic unlock and the legacy cohort launch value stands for
+# someone with preserved free tracking, the only people whose export is locked.
+# Prerequisites: an iOS simulator with a Debug install and no Whereday purchase, portrait, English.
+# Side effects (synthetic data only): the notification prompt is answered Don't Allow;
+# --seed-screenshot-data replaces all data with the synthetic
+# screenshot days. Nothing is bought.
+version: 3
+requires:
+  platform: ios
+steps:
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --seed-screenshot-data
+          - --use-storekit
+          - -tracking.cohort.legacy.v1
+          - "YES"
+          - --default-tab=2
+          - -Notelet.LatestSeenAppVersion
+          - "2.0"
+          - -recapReminder.frequency
+          - "off"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - echo: The unit tests can leave the system notification prompt over the app. Answer Don't Allow;
+      with no prompt the block is skipped.
+  - await: { exists: { id: gearshape }, timeout: 20000 }
+  - await: { idle: true, timeout: 20000 }
+  - when: { visible: { text: Would Like to Send You Notifications } }
+    steps:
+      - tap: { text: { equals: Don’t Allow } }
+      - await: { hidden: { text: Would Like to Send You Notifications } }
+  - await:
+      visible:
+        id: gearshape
+      timeout: 20000
+  - tap:
+      id: gearshape
+  - scroll-to:
+      target:
+        id: settings-backup
+      direction: down
+  - tap:
+      id: settings-backup
+  - await: { visible: { id: backup-plans } }
+  - assert: { visible: { id: backup-locked } }
+  - assert: { visible: { id: backup-count-visits, text: "132" } }
+  - assert: { hidden: { id: backup-create } }
+  - tap: { id: backup-plans }
+  - await: { hidden: { id: backup-plans }, timeout: 10000 }
+  - await: { visible: { text: Restore }, timeout: 10000 }
