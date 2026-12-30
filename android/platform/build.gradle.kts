@@ -57,7 +57,7 @@ dependencies {
     implementation("com.google.android.play:integrity:1.7.0")
     implementation("com.google.android.play:review:2.0.2")
     implementation(libs.gson)
-    implementation("com.squareup.okhttp3:okhttp:4.12.0")
+    implementation("com.squareup.okhttp3:okhttp:5.5.1")
     implementation("androidx.exifinterface:exifinterface:1.4.2")
     androidTestImplementation("androidx.test.ext:junit:1.2.1")
     androidTestImplementation("androidx.test:runner:1.6.2")
