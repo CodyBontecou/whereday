@@ -1,0 +1,64 @@
+# Settings > Back up journal (#608): the row opens the backup screen, which shows the record counts,
+# creates "Whereday Backup.json" and hands it to the system Files picker. Canceling the picker keeps
+# the finished backup ready to share or save.
+# Prerequisites: an iOS simulator with a Debug install, portrait, English.
+# Side effects (synthetic data only): --seed-screenshot-data replaces all data with the synthetic
+# screenshot days. Nothing is saved to Files.
+version: 3
+requires:
+  platform: ios
+steps:
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --seed-screenshot-data
+          - --default-tab=2
+          - -Notelet.LatestSeenAppVersion
+          - "2.0"
+          - -recapReminder.frequency
+          - "off"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - await:
+      visible:
+        id: gearshape
+      timeout: 20000
+  - tap:
+      id: gearshape
+  - scroll-to:
+      target:
+        id: settings-backup
+      direction: down
+  - tap:
+      id: settings-backup
+  - await:
+      visible:
+        text: "132"
+        id: backup-count-visits
+  - tap:
+      id: backup-create
+  - await:
+      visible:
+        text: Whereday Backup.json
+      timeout: 20000
+  - scroll-to:
+      target:
+        id: backup-save
+      direction: down
+  - tap:
+      id: backup-save
+  - await:
+      visible:
+        id: DOCPicker.actionButton
+      timeout: 20000
+  - tap:
+      text:
+        equals: Cancel
+  - await:
+      visible:
+        text: Backup ready
+        id: backup-ready

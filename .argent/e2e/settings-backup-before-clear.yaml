@@ -1,0 +1,37 @@
+# Settings > Clear all data > Export everything first (#608): it makes the same backup on the same
+# screen as Back up journal, starting right away. Cancel closes it without erasing anything.
+# Prerequisites: an iOS simulator with a Debug install, portrait, English.
+# Side effects (synthetic data only): --seed-screenshot-data replaces all data with the synthetic
+# screenshot days. Nothing is erased or saved to Files.
+version: 3
+requires:
+  platform: ios
+steps:
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --seed-screenshot-data
+          - --default-tab=2
+          - -Notelet.LatestSeenAppVersion
+          - "2.0"
+          - -recapReminder.frequency
+          - "off"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - await: { visible: { id: gearshape }, timeout: 20000 }
+  - tap: { id: gearshape }
+  - scroll-to: { target: { text: "Clear all data…" } }
+  - tap: { text: "Clear all data…" }
+  - await: { visible: { text: Export everything first } }
+  - await: { idle: true }
+  - tap: { text: Export everything first }
+  - await: { visible: { id: backup-ready, text: Backup ready }, timeout: 20000 }
+  - assert: { visible: { text: Whereday Backup.json } }
+  - await: { idle: true }
+  - tap: { text: { equals: Cancel } }
+  - await: { hidden: { id: backup-ready } }
+  - assert: { visible: { id: settings-backup } }
