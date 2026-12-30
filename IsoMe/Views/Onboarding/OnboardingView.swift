@@ -44,6 +44,14 @@ extension RecordingDetail {
 /// stops all recording after 2 hours, so only a deliberate tap chooses it.
 enum OnboardingRecordingDetailRule {
     static func preselected(for intents: Set<OnboardingIntent>) -> RecordingDetail { .routes }
+
+    enum TrialDoneMessage: Equatable { case allowLocation, everyStepStops, recordingStarts }
+
+    /// What the "You're in" screen says about recording.
+    static func trialDoneMessage(detail: RecordingDetail, hasLocationPermission: Bool) -> TrialDoneMessage {
+        if !hasLocationPermission { return .allowLocation }
+        return detail == .everyStep ? .everyStepStops : .recordingStarts
+    }
 }
 
 /// First run, "Page One": learn to read a page, then write the first line of yours.
@@ -1035,11 +1043,12 @@ struct OnboardingView: View {
     }
 
     private var trialDoneMessage: LocalizedStringKey {
-        if !locationManager.hasLocationPermission {
-            return "Allow location in iPhone Settings and Whereday starts writing your days."
+        switch OnboardingRecordingDetailRule.trialDoneMessage(
+            detail: recordingDetail, hasLocationPermission: locationManager.hasLocationPermission) {
+        case .allowLocation: "Allow location in iPhone Settings and Whereday starts writing your days."
+        case .everyStepStops: Self.everyStepStartNote
+        case .recordingStarts: "Recording starts now. Go about your day; Whereday writes it down."
         }
-        return recordingDetail == .everyStep ? Self.everyStepStartNote
-            : "Recording starts now. Go about your day; Whereday writes it down."
     }
 
     static let everyStepStartNote: LocalizedStringKey =

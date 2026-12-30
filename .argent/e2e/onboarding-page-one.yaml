@@ -3,8 +3,7 @@
 #
 # Prerequisites (set before the run; the test does not change them):
 #   - Whereday debug build installed; location permission "Always" is granted by the test itself (bootstrap steps).
-#   - Simulator location set to a fixed synthetic point, e.g.
-#     `xcrun simctl location <udid> set 37.3349,-122.0090`.
+#   - No simulated GPS fix is needed: the stamp step is skipped, so no place is saved.
 #   - A fresh install: notifications must not have been asked yet, because the run answers
 #     the system notification alert (a SpringBoard alert the runner's `when:` cannot see,
 #     so it is not optional). To replay twice, reinstall the app (and re-grant location)
@@ -152,22 +151,12 @@ steps:
     args:
       condition: visible
       selector:
-        identifier: onboarding-place-home
+        identifier: onboarding-step-5
       timeoutMs: 25000
-  - echo: "The stamp pin pulses (Reduce Motion off), so idle may warn that the screen
-      never held still; the next tap is gated on onboarding-place-home above."
   - await: { idle: true }
-  - echo: "Stamp: tap the Home chip at (0.151, 0.645); expect the primary to read
-      Save “Home”."
-  - tool: gesture-tap
-    args: { x: 0.151, y: 0.645 }
-  - tool: await-ui-element
-    args:
-      condition: visible
-      selector:
-        text: Save “Home”
-  - echo: "Stamp: tap Save “Home” at (0.5, 0.912) (creates a SavedPlace at the
-      simulated fix); expect the backfill heatmap."
+  - echo: "Stamp: the sandbox has no simulated GPS fix, so no place can be stamped. Tap the
+      primary at (0.5, 0.912) (Skip for now while waiting, Continue after the wait); expect the
+      backfill heatmap. With a fix set, the same tap skips the stamp."
   - tool: gesture-tap
     args: { x: 0.5, y: 0.912 }
   - tool: await-ui-element
@@ -177,14 +166,14 @@ steps:
         identifier: onboarding-heatmap
   - await: { idle: true }
   - echo: "Backfill: leave photos off and tap Skip — start fresh at (0.5, 0.917);
-      expect the glance screen titled Leaving Home."
+      expect the glance screen titled Recording route."
   - tool: gesture-tap
     args: { x: 0.5, y: 0.917 }
   - tool: await-ui-element
     args:
       condition: visible
       selector:
-        text: Leaving Home
+        text: Recording route
   - await: { idle: true }
   - echo: "Glance: tap the primary at (0.5, 0.855) (Show Live Activity, or Continue
       where Live Activities are off); expect the export screen with GPX
@@ -204,7 +193,7 @@ steps:
     args:
       condition: visible
       selector:
-        text: Home · since this morning
+        text: Your first place · since this morning
   - await: { idle: true }
   - echo: "Start my day: keep Evening recap on and tap Start my day at (0.5,
       0.912). iOS then asks for notifications (fresh install); Allow at (0.684,
@@ -232,7 +221,7 @@ steps:
     args:
       condition: hidden
       selector:
-        text: Home · since this morning
+        text: Your first place · since this morning
   - echo: "Map: recording is on, and Places + routes has no auto-stop (no AUTO-OFF countdown)."
   - tool: await-ui-element
     args:

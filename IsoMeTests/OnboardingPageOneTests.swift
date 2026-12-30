@@ -142,4 +142,12 @@ final class OnboardingPageOneTests: XCTestCase {
     func testEveryStepStillAutoStopsAfterTwoHours() {
         XCTAssertEqual(RecordingDetail.everyStep.stopAfterHours, 2)
     }
+
+    func testYoureInScreenWarnsOnlyWhenEveryStepIsRecording() {
+        typealias Rule = OnboardingRecordingDetailRule
+        XCTAssertEqual(Rule.trialDoneMessage(detail: .everyStep, hasLocationPermission: true), .everyStepStops)
+        XCTAssertEqual(Rule.trialDoneMessage(detail: .routes, hasLocationPermission: true), .recordingStarts)
+        XCTAssertEqual(Rule.trialDoneMessage(detail: .places, hasLocationPermission: true), .recordingStarts)
+        XCTAssertEqual(Rule.trialDoneMessage(detail: .everyStep, hasLocationPermission: false), .allowLocation)
+    }
 }

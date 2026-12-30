@@ -2,11 +2,11 @@
 # the Start my day screen says recording stops after 2 hours, and the map shows the auto-off
 # countdown (#610). The same path with Places + routes is onboarding-page-one.yaml.
 # Prerequisites: Whereday debug build on an iOS pool simulator (iPhone 18 Pro, portrait,
-# default text size, English), freshly installed (notifications never asked) and the simulator
-# location set to a fixed synthetic point (`xcrun simctl location <udid> set 37.3349,-122.0090`).
+# default text size, English), freshly installed (notifications never asked). No simulated GPS
+# fix is needed: the stamp step is skipped.
 # The test grants location Always itself (bootstrap steps). The Debug build has the development
 # unlock, so recording access is in place and the last step is Start my day.
-# Side effects (synthetic data only): saves a SavedPlace "Home", persists onboardingIntents,
+# Side effects (synthetic data only): persists onboardingIntents,
 # applies the Every step preset (5 m, auto-stop after 2 hours), starts tracking, turns the
 # evening recap on and answers the notification alert.
 # Coordinates as in onboarding-page-one.yaml (402x874 pt iPhone 18 Pro, portrait).
@@ -189,22 +189,12 @@ steps:
     args:
       condition: visible
       selector:
-        identifier: onboarding-place-home
+        identifier: onboarding-step-5
       timeoutMs: 25000
-  - echo: "The stamp pin pulses (Reduce Motion off), so idle may warn that the screen
-      never held still; the next tap is gated on onboarding-place-home above."
   - await: { idle: true }
-  - echo: "Stamp: tap the Home chip at (0.151, 0.645); expect the primary to read
-      Save “Home”."
-  - tool: gesture-tap
-    args: { x: 0.151, y: 0.645 }
-  - tool: await-ui-element
-    args:
-      condition: visible
-      selector:
-        text: Save “Home”
-  - echo: "Stamp: tap Save “Home” at (0.5, 0.912) (creates a SavedPlace at the
-      simulated fix); expect the backfill heatmap."
+  - echo: "Stamp: the sandbox has no simulated GPS fix, so no place can be stamped. Tap the
+      primary at (0.5, 0.912) (Skip for now while waiting, Continue after the wait); expect the
+      backfill heatmap. With a fix set, the same tap skips the stamp."
   - tool: gesture-tap
     args: { x: 0.5, y: 0.912 }
   - tool: await-ui-element
@@ -214,14 +204,14 @@ steps:
         identifier: onboarding-heatmap
   - await: { idle: true }
   - echo: "Backfill: leave photos off and tap Skip — start fresh at (0.5, 0.917);
-      expect the glance screen titled Leaving Home."
+      expect the glance screen titled Recording route."
   - tool: gesture-tap
     args: { x: 0.5, y: 0.917 }
   - tool: await-ui-element
     args:
       condition: visible
       selector:
-        text: Leaving Home
+        text: Recording route
   - await: { idle: true }
   - echo: "Glance: tap the primary at (0.5, 0.855) (Show Live Activity, or Continue
       where Live Activities are off); expect the export screen with GPX
@@ -241,7 +231,7 @@ steps:
     args:
       condition: visible
       selector:
-        text: Home · since this morning
+        text: Your first place · since this morning
   - await: { idle: true }
   - echo: "Start my day: the Every step note is shown."
   - tool: await-ui-element
@@ -275,7 +265,7 @@ steps:
     args:
       condition: hidden
       selector:
-        text: Home · since this morning
+        text: Your first place · since this morning
   - echo: "Map: recording is on, with the 2-hour auto-off countdown."
   - tool: await-ui-element
     args:
