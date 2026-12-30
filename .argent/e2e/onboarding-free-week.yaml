@@ -37,12 +37,27 @@ version: 1
 requires:
   platform: ios
 steps:
+  - echo: "Bootstrap: the app is already installed and has launched once (the StoreKit session
+      host), so the cohort is new; grant location Always now (the grant ends that run)."
   - launch:
       native: com.bontecou.isome
       ios:
         app: com.bontecou.isome
         args:
           - --use-storekit
+  - echo: "Stay open past the launch guard's 10 s settle delay so this launch counts as finished."
+  - tool: await-screen-idle
+    args: { minStableMs: 10000, timeoutMs: 15000 }
+  - tool: settings-permissions
+    args: { action: grant, permission: location-always, bundleId: com.bontecou.isome }
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --use-storekit
+          - -hasCompletedOnboarding
+          - NO
           - --onboarding-page=0
           - -onboardingIntents
           - days

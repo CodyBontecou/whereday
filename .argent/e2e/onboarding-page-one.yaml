@@ -2,8 +2,7 @@
 # portrait, default text size, English).
 #
 # Prerequisites (set before the run; the test does not change them):
-#   - Whereday debug build installed; location permission "Always" pre-granted
-#     (argent settings-permissions grant location-always, or simctl privacy grant).
+#   - Whereday debug build installed; location permission "Always" is granted by the test itself (bootstrap steps).
 #   - Simulator location set to a fixed synthetic point, e.g.
 #     `xcrun simctl location <udid> set 37.3349,-122.0090`.
 #   - A fresh install: notifications must not have been asked yet, because the run answers
@@ -38,6 +37,14 @@ version: 1
 requires:
   platform: ios
 steps:
+  - echo: "Bootstrap: open the fresh install once so the app exists on the device, then grant
+      location Always (the grant ends that run), so the real launch below finds it already allowed."
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+  - tool: settings-permissions
+    args: { action: grant, permission: location-always, bundleId: com.bontecou.isome }
   - launch:
       native: com.bontecou.isome
       ios:
@@ -226,3 +233,15 @@ steps:
       condition: hidden
       selector:
         text: Home · since this morning
+  - echo: "Map: recording is on, and Places + routes has no auto-stop (no AUTO-OFF countdown)."
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Stop tracking
+      timeoutMs: 15000
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        text: AUTO-OFF IN
