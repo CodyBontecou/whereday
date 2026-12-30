@@ -1,0 +1,67 @@
+# android-visit-overlap-keyboard-save: logging a visit and tapping Save straight after typing, while the on-screen keyboard is
+# closing and the editor is still resizing, reaches the Save button, twice in a row (issue #594: the flaky taps in
+# VisitOverlapFlowTest). The overlap review itself needs date-picker input and stays covered by the instrumentation class
+# (`connectedMapQaAndroidTest` with VisitOverlapFlowTest); this test covers the keyboard-then-Save part of the app flow.
+# Prerequisites: the disposable QA package com.bontecou.whereday.mapqa (never com.bontecou.whereday) on an English Android
+# emulator with the mapQa build installed (`./gradlew :app:installMapQa`). DemoPlacesActivity (mapQa-only) clears the journal,
+# skips onboarding and seeds a synthetic places library, so every run starts from the same state on a fresh install.
+# Side effects (QA package only): replaces the QA package's history with the synthetic demo and adds two visits named "Keyboard one" and "Keyboard two".
+version: 1
+requires:
+  platform: android
+steps:
+  - echo: Seed the synthetic journal and open today's timeline.
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+      activity: com.bontecou.whereday.DemoPlacesActivity
+  - await: { visible: { id: map-header-title }, timeout: 30000 }
+  - await: { idle: true }
+  - await: { visible: { id: map-day-peek }, timeout: 15000 }
+  - tap: { id: map-day-peek }
+  - tap: { id: map-open-timeline }
+  - await: { visible: { id: today-log-stop-header }, timeout: 15000 }
+
+  - echo: First visit - tap Save right after typing (Enter closes the keyboard while the editor is still resizing).
+  - tap: { id: today-log-stop-header }
+  - await: { visible: { id: visit-editor-fields }, timeout: 10000 }
+  - tap: { id: visit-name }
+  - tool: keyboard
+    args: { text: Keyboard one }
+  - scroll-to: { target: { id: visit-latitude } }
+  - tap: { id: visit-latitude }
+  - tool: keyboard
+    args: { text: "37.7955" }
+  - scroll-to: { target: { id: visit-longitude } }
+  - tap: { id: visit-longitude }
+  - tool: keyboard
+    args: { text: "-122.3937" }
+  - tool: keyboard
+    args: { key: enter }
+  - tap: { text: Save }
+  - await: { hidden: { id: visit-editor-fields }, timeout: 15000 }
+  - scroll-to: { target: { text: Keyboard one } }
+  - await: { visible: { text: Keyboard one }, timeout: 15000 }
+
+  - echo: Second visit, same way - Save lands and the editor closes.
+  - scroll-to: { target: { id: today-log-stop-header }, direction: up }
+  - tap: { id: today-log-stop-header }
+  - await: { visible: { id: visit-editor-fields }, timeout: 10000 }
+  - tap: { id: visit-name }
+  - tool: keyboard
+    args: { text: Keyboard two }
+  - scroll-to: { target: { id: visit-latitude } }
+  - tap: { id: visit-latitude }
+  - tool: keyboard
+    args: { text: "37.7955" }
+  - scroll-to: { target: { id: visit-longitude } }
+  - tap: { id: visit-longitude }
+  - tool: keyboard
+    args: { text: "-122.3937" }
+  - tool: keyboard
+    args: { key: enter }
+  - tap: { text: Save }
+  - await: { hidden: { id: visit-editor-fields }, timeout: 15000 }
+  - scroll-to: { target: { text: Keyboard two } }
+  - await: { visible: { text: Keyboard two }, timeout: 15000 }
+  - assert: { visible: { text: Keyboard one } }
