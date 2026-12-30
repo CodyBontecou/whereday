@@ -30,7 +30,7 @@ class OutingMarkdownFilesTest {
                 fun transform(array:JsonArray,names:Map<String,String>,visit:Boolean)=JsonArray().apply {array.forEach {raw->
                     val row=raw.asJsonObject.deepCopy()
                     names.forEach {(old,new)->row.remove(old)?.let {row.add(new,it)}}
-                    if(visit) {if(!row.has("source")) row.addProperty("source","automatic")}
+                    if(visit) {row.addProperty("id","8e0c7c1d-3e1b-4c33-9a41-6d3c1b2a000${size()+1}");if(!row.has("source")) row.addProperty("source","automatic")}
                     else if(!row.has("horizontalAccuracy")) row.addProperty("horizontalAccuracy",5.0)
                     add(row)
                 }}
@@ -42,10 +42,12 @@ class OutingMarkdownFilesTest {
                 val db=HistoryDatabase.create(context,null);val files=ExportFiles(configured,db) {}
                 try {
                     val start=Instant.parse(c["start"].asString);val end=c.text("end")?.let(Instant::parse)
-                    db.history().put(SessionRow(RecordingSession(c["id"].asString,start,end,c.text("title"),c.text("notes"))))
+                    db.history().put(SessionRow(RecordingSession(c["id"].asString,start,end,c.text("title"),c.text("notes"),travelMode=TravelMode.entries.firstOrNull {it.name==c.text("travelMode")},travelModeSource=TravelModeSource.entries.firstOrNull {it.name==c.text("travelModeSource")})))
                     history.points.forEach {db.history().put(PointRow(it,c["id"].asString))};history.visits.forEach {db.history().put(VisitRow(it))}
                     val prepared=files.prepareOuting(c["id"].asString,ExportFormat.markdown,ExportOptions(zone=zone),sequence=c["sequence"].asInt,generatedAt=Instant.parse(c["now"].asString))
-                    assertEquals(name,c["expected"].asString,prepared.files.single().file.readText())
+                    // The Swift sample gives every visit the same id; Room needs distinct ones, so compare with the shared id.
+                    val text=prepared.files.single().file.readText().replace(Regex("8E0C7C1D-3E1B-4C33-9A41-6D3C1B2A000[1-9]"),"8E0C7C1D-3E1B-4C33-9A41-6D3C1B2A0001")
+                    assertEquals(name,c["expected"].asString,text)
                     assertEquals(3L,prepared.files.single().counts.visits);assertEquals(1L,prepared.files.single().counts.points)
                     files.discard(prepared);checked++
                 } finally {files.clearCache();db.close()}

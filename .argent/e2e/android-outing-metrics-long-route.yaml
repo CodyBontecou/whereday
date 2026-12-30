@@ -1,0 +1,27 @@
+# Android outing detail (#481): an outing of 3,000 fixes (above the 2,500-point display sample) opens promptly and shows a
+# non-zero Moving time and average speed, measured from every fix rather than the sample.
+# Prerequisites: the disposable QA package com.bontecou.whereday.mapqa (never com.bontecou.whereday) on an English
+# Android emulator, freshly installed. The mapQa-only DemoOutingLongActivity skips onboarding and replaces the journal with
+# one synthetic outing today (3,000 fixes one second apart, 50 minutes; not within ~1 hour after midnight).
+# Side effects (QA package only): replaces the QA package's history.
+# Install first: `./gradlew :app:assembleMapQa` then `adb install -r app/build/outputs/apk/mapQa/app-mapQa.apk` from this branch. The runner does
+# not install apps; an older mapQa APK fails step 1 with "Activity class {...mapqa/...Demo*Activity} does not exist".
+version: 1
+requires:
+  platform: android
+steps:
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+      activity: com.bontecou.whereday.DemoOutingLongActivity
+  - await: { visible: { id: map-day-peek }, timeout: 30000 }
+  - tap: { id: map-day-peek }
+  - await: { visible: { id: map-open-timeline }, timeout: 15000 }
+  - tap: { id: map-open-timeline }
+  - scroll-to: { target: { id: today-move-demo-outing-long } }
+  - tap: { id: today-move-demo-outing-long }
+  - scroll-to: { target: { id: outing-route-metrics } }
+  - echo: 2,999 one-second intervals at 1.1 m/s are all moving - 49m, averaging 4 km/h.
+  - await: { visible: { text: { matches: ".*49m.*" } }, timeout: 10000 }
+  - await: { visible: { text: { matches: ".*4 km/h.*" } }, timeout: 10000 }
+  - scroll-to: { target: { id: outing-speed-chart } }

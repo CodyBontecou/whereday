@@ -2696,5 +2696,61 @@
     "shape": "pair",
     "locale": "ar_EG",
     "localeTag": "ar-EG"
+  },
+  {
+    "name": "travel-manual-bike-single",
+    "id": "outing",
+    "sequence": 3,
+    "start": "2020-02-29T12:00:00.000Z",
+    "end": "2020-02-29T12:01:00.000Z",
+    "now": "2020-02-29T13:00:00.000Z",
+    "inferred": false,
+    "points": [],
+    "visits": [],
+    "shape": "single",
+    "travelMode": "bike",
+    "travelModeSource": "manual"
+  },
+  {
+    "name": "travel-manual-bike-pair",
+    "id": "outing",
+    "sequence": 3,
+    "start": "2020-02-29T12:00:00.000Z",
+    "end": "2020-02-29T12:01:00.000Z",
+    "now": "2020-02-29T13:00:00.000Z",
+    "inferred": false,
+    "points": [],
+    "visits": [],
+    "shape": "pair",
+    "travelMode": "bike",
+    "travelModeSource": "manual"
+  },
+  {
+    "name": "travel-default-other-single",
+    "id": "outing",
+    "sequence": 3,
+    "start": "2020-02-29T12:00:00.000Z",
+    "end": "2020-02-29T12:01:00.000Z",
+    "now": "2020-02-29T13:00:00.000Z",
+    "inferred": false,
+    "points": [],
+    "visits": [],
+    "shape": "single",
+    "travelMode": "other",
+    "travelModeSource": "defaultSetting"
+  },
+  {
+    "name": "travel-default-other-pair",
+    "id": "outing",
+    "sequence": 3,
+    "start": "2020-02-29T12:00:00.000Z",
+    "end": "2020-02-29T12:01:00.000Z",
+    "now": "2020-02-29T13:00:00.000Z",
+    "inferred": false,
+    "points": [],
+    "visits": [],
+    "shape": "pair",
+    "travelMode": "other",
+    "travelModeSource": "defaultSetting"
   }
 ]

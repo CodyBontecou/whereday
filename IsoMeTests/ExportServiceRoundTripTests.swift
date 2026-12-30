@@ -132,6 +132,7 @@ final class ExportServiceRoundTripTests: XCTestCase {
             options.format = format
             let output = try ExportService.render(visits: [visit], points: [], options: options).data
             let text = String(decoding: output, as: UTF8.self)
+            XCTAssertTrue(text.contains(visit.id.uuidString), "\(format)")
             XCTAssertTrue(text.contains("originalLatitude"), "\(format)")
             XCTAssertTrue(text.contains("detectedLatitude"), "\(format)")
             XCTAssertTrue(text.contains("corrected"), "\(format)")

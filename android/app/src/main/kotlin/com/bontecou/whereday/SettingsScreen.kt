@@ -79,7 +79,8 @@ internal enum class SettingsDestination {whatsNew,listening,support,countries,li
                 {try {context.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,Uri.parse("package:${context.packageName}")))} catch(_:Exception) {graph.settingsActions.reportFailure(SettingsFailure.permissions)}},
                 {value->graph.settingsActions.update {it.copy(networkGeocoding=value)}},
                 // The same settings write as the Settings pickers; a running recording picks the new policy up right away.
-                {preset->graph.settingsActions.update {it.applying(preset)}})
+                {preset->graph.settingsActions.update {it.applying(preset)}},
+                {value->graph.settingsActions.update {it.copy(saveBatteryWhenStill=value)}})
             return
         }
         SettingsDestination.reminders->{RemindersScreen(graph,settings.recap,settings.metric,back);return}

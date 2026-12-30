@@ -51,6 +51,7 @@
       "@type": "SoftwareApplication",
       "@id": "https://whereday.com/#app",
       "name": "Whereday",
+      "alternateName": ["iso.me"],
       "url": "https://whereday.com/",
       "downloadUrl": ["https://apps.apple.com/app/id6761960794", "https://play.google.com/store/apps/details?id=com.bontecou.whereday"],
       "operatingSystem": "iOS, watchOS, Android",
@@ -104,6 +105,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "On your phone. Whereday has no account and no location server, so your history never reaches us."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Whereday the same app as iso.me?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. iso.me was renamed Whereday in October 2026. It is the same app on the same App Store listing, and existing users kept their history, settings and purchases."
           }
         },
         {
@@ -216,6 +225,7 @@
     .hero h1 { font-size: clamp(46px, 6.6vw, 96px); line-height: 0.98; letter-spacing: -2px; }
     .hero h1 em, .closer h2 em { color: var(--accent); font-weight: 300; }
     .hero-lede { margin: 0; max-width: 520px; font-size: 19px; color: var(--text-3); }
+    .hero-note { margin: -16px 0 0; font-size: 15px; color: var(--mute); }
     .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
     .store-badges { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
     .closer .store-badges { justify-content: center; }
@@ -503,6 +513,7 @@ nav.top.shared-navigation { background: rgba(243, 239, 230, 0.9); border-bottom-
         <p class="kicker quiet">On-device location tracking</p>
         <h1>Your location history, <em>kept on your phone.</em></h1>
         <p class="hero-lede">Continuous GPS capture that never leaves your device. Export it anytime as GPX, CSV, GeoJSON or JSON.</p>
+        <p class="hero-note">Formerly iso.me: same app, same App Store listing.</p>
         <div class="store-badges">
           <a class="store-badge" data-placement="hero" href="https://apps.apple.com/app/apple-store/id6761960794?pt=126424970&amp;ct=seo-home&amp;mt=8"><img src="/assets/store-badges/download-on-app-store.svg" width="120" height="40" alt="Download Whereday on the App Store"></a>
           <a class="store-badge store-badge-google" data-placement="hero" href="https://play.google.com/store/apps/details?id=com.bontecou.whereday"><img src="/assets/store-badges/get-it-on-google-play.png" width="646" height="250" alt="Get Whereday on Google Play"></a>
@@ -1512,6 +1523,7 @@ nav.top.shared-navigation { background: rgba(243, 239, 230, 0.9); border-bottom-
       <div class="faq-list">
         <h2>QUESTIONS</h2>
         <details><summary><span>Where is my location data stored?</span><span class="plus" aria-hidden="true">+</span></summary><p>On your phone. Whereday has no account and no location server, so your history never reaches us.</p></details>
+        <details><summary><span>Is Whereday the same app as iso.me?</span><span class="plus" aria-hidden="true">+</span></summary><p>Yes. iso.me was renamed Whereday in October 2026. It is the same app on the same App Store listing, and existing users kept their history, settings and purchases.</p></details>
         <details><summary><span>Does Whereday track continuously in the background?</span><span class="plus" aria-hidden="true">+</span></summary><p>Yes, while tracking is on. Whereday logs visits and GPS points in the background. Accuracy, distance filters and auto-stop timers keep battery use in check.</p></details>
         <details><summary><span>How do I export my location history?</span><span class="plus" aria-hidden="true">+</span></summary><p>Export any date range as GPX, GeoJSON, KML, CSV, JSON, Markdown, OwnTracks or Overland. Auto Export can save a dated file to a folder daily, or as often as hourly. See the <a href="/docs/export-import/">export reference</a>.</p></details>
         <details><summary><span>Can I import my Google Timeline?</span><span class="plus" aria-hidden="true">+</span></summary><p>Yes, for free. Whereday imports supported Google Timeline JSON, plus Whereday JSON, CSV and Markdown files. Keep your original archive as well. <a href="/blog/import-google-timeline-iphone/">Follow the import steps</a>.</p></details>

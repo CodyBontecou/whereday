@@ -106,6 +106,10 @@ Reviewed October 26, 2026 against the source used for App Store 1.7.16 build 46,
 
 ## Read next
 
+- [Not sure which kind of app?](https://whereday.com/compare/travel-tracker-apps/)
+
+Travel trackers sorted by job: routes, tick-offs, day counts or always-on history.
+
 - [Applying for Irish citizenship?](https://whereday.com/blog/irish-citizenship-reckonable-residence/)
 
 Count 1,826 days and the 70-day limit.

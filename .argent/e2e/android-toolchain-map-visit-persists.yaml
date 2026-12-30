@@ -1,0 +1,51 @@
+# Android dependency bump smoke test (Kotlin 2.5, KSP/Room 2.8.5, coroutines 1.11, play-services-location 21.4): the mapQa app
+# launches, the map home renders, a visit logged from the timeline is saved to the Room database and still shows after the app
+# is force-stopped and relaunched.
+# Prerequisites: the disposable QA package com.bontecou.whereday.mapqa (never com.bontecou.whereday) on an English Android
+# emulator with the mapQa build installed (`./gradlew :app:installMapQa`). DemoPlacesActivity (mapQa-only) clears the journal, skips onboarding and seeds a
+# synthetic places library with visits on earlier days (none today, so the new visit never overlaps one), so every run starts from the same state on a fresh install.
+# Side effects (QA package only): replaces the QA package's history with the synthetic places demo and adds one visit named "Bump check".
+version: 1
+requires:
+  platform: android
+steps:
+  - echo: Seed the synthetic journal and open the map home (onboarding is skipped).
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+      activity: com.bontecou.whereday.DemoPlacesActivity
+  - await: { visible: { id: map-header-title }, timeout: 30000 }
+  - await: { idle: true }
+  - echo: Open today's timeline and log a new visit with a name and coordinates.
+  - tap: { id: map-day-peek }
+  - tap: { id: map-open-timeline }
+  - await: { visible: { id: today-log-stop-header }, timeout: 15000 }
+  - tap: { id: today-log-stop-header }
+  - await: { visible: { id: visit-editor-fields }, timeout: 10000 }
+  - tap: { id: visit-name }
+  - tool: keyboard
+    args: { text: Bump check }
+  - tool: keyboard
+    args: { key: enter }
+  - tap: { id: visit-latitude }
+  - tool: keyboard
+    args: { text: "37.7955" }
+  - tool: keyboard
+    args: { key: enter }
+  - tap: { id: visit-longitude }
+  - tool: keyboard
+    args: { text: "-122.3937" }
+  - tap: { text: Save }
+  - await: { hidden: { id: visit-editor-fields }, timeout: 15000 }
+  - scroll-to: { target: { text: Bump check } }
+  - await: { visible: { text: Bump check }, timeout: 15000 }
+  - echo: Force-stop and relaunch the app itself (not the seeder); the visit is still in the history.
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+  - await: { visible: { id: map-header-title }, timeout: 30000 }
+  - await: { idle: true }
+  - tap: { id: map-day-peek }
+  - tap: { id: map-open-timeline }
+  - scroll-to: { target: { text: Bump check } }
+  - await: { visible: { text: Bump check }, timeout: 15000 }

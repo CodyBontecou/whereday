@@ -7,7 +7,9 @@ import java.time.ZoneId
 
 /** How a stretch of movement was most likely travelled, from average speed alone (iOS TravelMode). */
 enum class TravelMode {
-    walk, run, bike, drive, transit, fly;
+    walk, run, bike, drive, transit, fly,
+    /** Only ever chosen by the person (a boat, a ferry, a horse); never inferred. */
+    other;
     companion object {
         fun infer(metersPerSecond:Double):TravelMode? {
             if(!metersPerSecond.isFinite() || metersPerSecond<=0.3) return null

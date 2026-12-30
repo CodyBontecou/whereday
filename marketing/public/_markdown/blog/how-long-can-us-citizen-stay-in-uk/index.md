@@ -51,7 +51,7 @@ No page cited here sets a “180 days in 12 months” rule for visitors to the U
 - The risk is the pattern. No single stay may exceed 6 months and the pattern can still look like living in the UK.
 - Planning many visits? Read the visitor rules on gov.uk and ask the Home Office or an immigration lawyer.
 
-Side trips to Europe use a different clock: Schengen days are counted separately from UK days (see the [Schengen calculator](https://whereday.com/tools/schengen-calculator/)). The Schengen 90-in-180 rule is covered in [how long a US citizen can stay in Europe](https://whereday.com/blog/how-long-can-us-citizen-stay-in-europe/). For the same question elsewhere, see [Canada](https://whereday.com/blog/how-long-can-us-citizen-stay-in-canada/), [Mexico](https://whereday.com/blog/how-long-can-us-citizen-stay-in-mexico/) and [Europe](https://whereday.com/blog/how-long-can-us-citizen-stay-in-europe/).
+Side trips to Europe use a different clock: Schengen days are counted separately from UK days (see the [Schengen calculator](https://whereday.com/tools/schengen-calculator/); Ireland is also outside Schengen and has its own 90-day rule, see [the Ireland guide](https://whereday.com/blog/how-long-can-us-citizen-stay-in-ireland/)). The Schengen 90-in-180 rule is covered in [how long a US citizen can stay in Europe](https://whereday.com/blog/how-long-can-us-citizen-stay-in-europe/). For the same question elsewhere, see [Canada](https://whereday.com/blog/how-long-can-us-citizen-stay-in-canada/), [Mexico](https://whereday.com/blog/how-long-can-us-citizen-stay-in-mexico/) and [Europe](https://whereday.com/blog/how-long-can-us-citizen-stay-in-europe/).
 
 ## Why keep your own dates?
 
@@ -99,6 +99,10 @@ Whereday records which country you were in each day on your iPhone, and you can 
 [Download free for iPhone](https://apps.apple.com/app/id6761960794)
 
 ## Read next
+
+- [Heading to Ireland too?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-ireland/)
+
+90 days at most, set by the stamp; a separate clock from Schengen and the UK.
 
 - [Count your days](https://whereday.com/tools/country-days-calculator/)
 

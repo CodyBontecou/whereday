@@ -40,7 +40,7 @@ The isolated provider-identity regression includes one real document-picker sele
 ANDROID_SERIAL=SERIAL ./gradlew :platform:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.bontecou.whereday.platform.PhotoIdentityTest
 ```
 
-The project pins Gradle 8.11.1 with its official distribution checksum, AGP 8.9.1, Kotlin 2.1.20 and a compatible Compose BOM. Compile and target SDK are 36; minimum SDK is 29. Dependency upgrades and API 29 device validation remain release-hardening work.
+The project pins Gradle 9.9.4 with its official distribution checksum, AGP 9.5.3 (with its built-in Kotlin), Kotlin 2.4.21 and a compatible Compose BOM. Compile and target SDK are 36; minimum SDK is 29. Dependency upgrades and API 29 device validation remain release-hardening work.
 
 Schedule goldens are generated from the current iOS interval source and the clean ExportAutomationKit checkout at the iOS project's pinned revision. JVM tests compare 5,880 daily/interval cases without requiring Swift. CI checks source hashes and the package pin:
 
@@ -681,7 +681,7 @@ The committed 369-byte synthetic preference fixture was generated in an isolated
 
 The version catalog pins the NDK used for native stripping. `scripts/verify_native_provenance.py` checks selected POM/artifact identities against the notice lock, then proves every packaged APK/AAB native file matches a direct AAR JNI input or its exact pinned NDK stripped output. CI retains source/tool/output hashes and rejects unknown or altered native files. Nested Compose inspection code and prefab duplicates are distinguished from the four actual native runtime components. This is package correspondence, separately from the existing 16 KiB alignment check.
 
-The published MapLibre 13.4.1 AAR identifies the Vulkan backend and the source revision used by the notice pins. Nine additional designated vendor originals and the full Vulkan Headers Apache terms are accessible through Software notices. See [native source review](notices/NATIVE_SOURCE_REVIEW.md) for the exact source associations and remaining individual-file/toolchain/legal limits; packaging coverage does not certify legal completeness or upstream binary reproducibility.
+The published MapLibre 13.8.1 AAR identifies the Vulkan backend and the source revision used by the notice pins. Nine additional designated vendor originals and the full Vulkan Headers Apache terms are accessible through Software notices. See [native source review](notices/NATIVE_SOURCE_REVIEW.md) for the exact source associations and remaining individual-file/toolchain/legal limits; packaging coverage does not certify legal completeness or upstream binary reproducibility.
 
 
 ### Photo dot mode and current-source reconciliation
@@ -796,6 +796,8 @@ Both `isome` and `whereday` support these review-only routes:
 - `isome://check-in?name=Coffee%20Shop&latitude=18&longitude=-66` opens an ongoing manual-visit draft.
 - `whereday://log-visit?name=Past%20visit&latitude=18&longitude=-66&arrival=2026-10-31T12:30:00Z&departure=2026-10-31T13:30:00Z` opens a past-visit draft.
 - `isome://visit/123e4567-e89b-12d3-a456-426614174000` opens that stored visit for review/editing.
+
+`whereday://atlas` (and `isome://atlas`) opens the Atlas tab, like a tap on the Atlas widget. It changes nothing else.
 
 Use valid percent-encoded URLs. Check-in permits name, paired latitude/longitude and arrival. Past visits additionally permit departure; arrival/departure must both be supplied or both omitted. Unknown/duplicate parameters, user information, ports, fragments, invalid coordinates, future dates and malformed UUIDs fail validation. Plus signs remain literal. Android bounds URLs to 8,192 UTF-16 code units. Missing past times default to the presentation time and one hour earlier; an unspecified check-in arrival defaults to presentation time. Missing coordinates remain empty until the user chooses a place. Receiving a visit link never saves a row, starts tracking, requests a location fix or grants automation scopes. Save, optional overlap admission and stale-record checks use the ordinary editor. The legacy `isome://stop` and `whereday://stop` routes retain their explicit recording-stop behavior.
 

@@ -187,12 +187,12 @@ class PhotoPlaceArchive private constructor(private val directory:File,private v
         if(nearest==null) {
             val center=coordinate(vector)
             // Match the source builder's initial source cell, then reindex its spherical centroid after joins.
-            db.execSQL("INSERT INTO places VALUES(?,1,?,?,?,?,?,?,?,?,?,?,?,?,NULL)",arrayOf(id,photo.takenAt.toEpochMilli(),photo.takenAt.toEpochMilli(),photo.uri,photo.uri,vector[0],vector[1],vector[2],center.latitude,center.longitude,cell[0],cell[1],cell[2]))
+            db.execSQL("INSERT INTO places VALUES(?,1,?,?,?,?,?,?,?,?,?,?,?,?,NULL)",arrayOf<Any?>(id,photo.takenAt.toEpochMilli(),photo.takenAt.toEpochMilli(),photo.uri,photo.uri,vector[0],vector[1],vector[2],center.latitude,center.longitude,cell[0],cell[1],cell[2]))
         } else {
             val sum=DoubleArray(3) {oldVector[it]+vector[it]};val center=coordinate(sum);val nextCell=cell(center,thresholdMeters)
-            db.execSQL("UPDATE places SET photo_count=photo_count+1,last_time=?,last_uri=?,x=?,y=?,z=?,lat=?,lon=?,cx=?,cy=?,cz=? WHERE id=?",arrayOf(photo.takenAt.toEpochMilli(),photo.uri,sum[0],sum[1],sum[2],center.latitude,center.longitude,nextCell[0],nextCell[1],nextCell[2],id))
+            db.execSQL("UPDATE places SET photo_count=photo_count+1,last_time=?,last_uri=?,x=?,y=?,z=?,lat=?,lon=?,cx=?,cy=?,cz=? WHERE id=?",arrayOf<Any?>(photo.takenAt.toEpochMilli(),photo.uri,sum[0],sum[1],sum[2],center.latitude,center.longitude,nextCell[0],nextCell[1],nextCell[2],id))
         }
-        db.execSQL("INSERT INTO photos(place,uri,time,lat,lon,source) VALUES(?,?,?,?,?,?)",arrayOf(id,photo.uri,photo.takenAt.toEpochMilli(),photo.coordinate.latitude,photo.coordinate.longitude,photo.source.wireValue))
+        db.execSQL("INSERT INTO photos(place,uri,time,lat,lon,source) VALUES(?,?,?,?,?,?)",arrayOf<Any?>(id,photo.uri,photo.takenAt.toEpochMilli(),photo.coordinate.latitude,photo.coordinate.longitude,photo.source.wireValue))
         return id
     }
 
@@ -211,9 +211,9 @@ class PhotoPlaceArchive private constructor(private val directory:File,private v
                     for(place in page) {
                         checkpoint()
                         val key=if(count<=maximum) "place:${place.id}" else if(width>=360) "area:0:0" else "area:${floor((place.coordinate.latitude+90)/width).toLong()}:${floor((place.coordinate.longitude+180)/width).toLong()}"
-                        db.execSQL("UPDATE places SET area=? WHERE id=?",arrayOf(key,place.id))
-                        db.execSQL("INSERT OR IGNORE INTO areas VALUES(?,?,0,0,?,?)",arrayOf(key,place.id,place.representativeUri,place.last.toEpochMilli()))
-                        db.execSQL("UPDATE areas SET place_count=place_count+1,photo_count=photo_count+?,representative_uri=CASE WHEN last_time<? OR (last_time=? AND representative_uri<?) THEN ? ELSE representative_uri END,last_time=MAX(last_time,?) WHERE id=?",arrayOf(place.photoCount,place.last.toEpochMilli(),place.last.toEpochMilli(),place.representativeUri,place.representativeUri,place.last.toEpochMilli(),key))
+                        db.execSQL("UPDATE places SET area=? WHERE id=?",arrayOf<Any?>(key,place.id))
+                        db.execSQL("INSERT OR IGNORE INTO areas VALUES(?,?,0,0,?,?)",arrayOf<Any?>(key,place.id,place.representativeUri,place.last.toEpochMilli()))
+                        db.execSQL("UPDATE areas SET place_count=place_count+1,photo_count=photo_count+?,representative_uri=CASE WHEN last_time<? OR (last_time=? AND representative_uri<?) THEN ? ELSE representative_uri END,last_time=MAX(last_time,?) WHERE id=?",arrayOf<Any?>(place.photoCount,place.last.toEpochMilli(),place.last.toEpochMilli(),place.representativeUri,place.representativeUri,place.last.toEpochMilli(),key))
                     }
                     after=page.last().id
                 }

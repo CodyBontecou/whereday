@@ -57,6 +57,7 @@ struct LocationMapView: View {
     @State private var dismissedCurrentPlaceArea: CurrentPlacePromptSuppression?
     // Layers persist between launches (MapLayerPreferences), so the map opens the way it was left.
     @AppStorage(MapLayerPreferences.travelPathKey) private var showTravelPath = true
+    @AppStorage(MapLayerPreferences.fullRoutesKey) private var showFullRoutes = false
     @AppStorage(MapLayerPreferences.pointMarkersKey) private var showPointMarkers = false
     @AppStorage(MapLayerPreferences.startEndKey) private var showStartEndMarkers = true
     @AppStorage(MapLayerPreferences.sessionPathKey) private var showSessionPath = false
@@ -396,7 +397,7 @@ struct LocationMapView: View {
         .onChange(of: canPresentVisitRoute) { _, ready in
             if ready { openManualVisitRoute() }
         }
-        .sheet(item: $deepLinkedVisit) { visit in
+        .sheet(item: $deepLinkedVisit, onDismiss: { AppReviewPromptCoordinator.shared.sheetDidClose() }) { visit in
             NavigationStack { VisitDetailView(visit: visit, viewModel: viewModel) }
         }
         .sheet(item: $calendarDraft) { draft in
@@ -459,7 +460,7 @@ struct LocationMapView: View {
             if id != dismissedFocusedVisitID { dismissedFocusedVisitID = nil }
             focusCompanionVisit()
         }
-        .sheet(item: selectedVisitSheet) { visit in
+        .sheet(item: selectedVisitSheet, onDismiss: { AppReviewPromptCoordinator.shared.sheetDidClose() }) { visit in
             VisitQuickView(visit: visit, viewModel: viewModel, candidates: presentation == .home ? visitCandidates : nil)
                 .presentationDetents([.medium, .large])
                 // The map stays live above the sheet, so its numbered pins can be tapped too.
@@ -1147,7 +1148,11 @@ struct LocationMapView: View {
                         coloredRoute(legs: legs, day: day, upTo: nil, opacity: 0.35)
                         coloredRoute(legs: legs, day: day, upTo: replayIndex, opacity: 1)
                     } else if showTravelPath && filteredPoints.count >= 2 {
-                        coloredRoute(legs: legs, day: day, upTo: nil, opacity: 1)
+                        if MapLayerPreferences.shouldDrawRawRoute(fullRoutes: showFullRoutes) {
+                            coloredRoute(legs: legs, day: day, upTo: nil, opacity: 1)
+                        } else {
+                            movementArcs(legs: legs, day: day)
+                        }
                     }
                 } else if showTravelPath || isRouteReplayEnabled {
                     rangeRoute(day: day)
@@ -1370,6 +1375,7 @@ struct LocationMapView: View {
             )
             .accessibilityLabel("Location map")
             .accessibilityValue(mapAccessibilitySummary)
+            .accessibilityIdentifier("map.canvas")
         }
     }
 
@@ -1490,6 +1496,28 @@ struct LocationMapView: View {
             let upper = run.endIndex - segment.startIndex
             let ink = run.legIndex.map { day.ink(forPlace: legs[$0].destinationKey) } ?? TE.textPrimary
             return RoutePiece(id: "\(segment.id)-\(run.startIndex)", coordinates: Array(segment.coordinates[lower...upper]), ink: ink)
+        }
+    }
+
+    /// Each move between two stops as a curve from its first to its last point.
+    @MapContentBuilder
+    private func movementArcs(legs: [RouteLeg], day: TraceDay) -> some MapContent {
+        let points = filteredPoints
+        let arcs: [RoutePiece] = legs.filter(\.isMove).compactMap { leg in
+            guard leg.startIndex < leg.endIndex, leg.endIndex < points.count else { return nil }
+            return RoutePiece(
+                id: "arc-\(leg.startIndex)-\(leg.endIndex)",
+                coordinates: MovementArc.coordinates(from: points[leg.startIndex].coordinate, to: points[leg.endIndex].coordinate),
+                ink: day.ink(forPlace: leg.destinationKey)
+            )
+        }
+        ForEach(arcs) { piece in
+            MapPolyline(coordinates: piece.coordinates)
+                .stroke(TE.surface, style: Self.casingStroke)
+        }
+        ForEach(arcs) { piece in
+            MapPolyline(coordinates: piece.coordinates)
+                .stroke(piece.ink, style: Self.pathStroke5)
         }
     }
 
@@ -1741,7 +1769,10 @@ struct LocationMapView: View {
             visit: visit,
             monthVisitOrdinal: monthVisitOrdinal(for: visit),
             photoCount: photos(for: visit).count,
-            onConfirm: { viewModel.confirmVisit(visit) },
+            onConfirm: {
+                viewModel.confirmVisit(visit)
+                AppReviewPromptCoordinator.shared.recordSuccess(.visitConfirmed)
+            },
             onDetails: { deepLinkedVisit = visit },
             onPhotos: { openPhotos(for: visit) },
             onClose: closeInspector,
@@ -2584,6 +2615,11 @@ struct LocationMapView: View {
             parts.append(String(localized: "Showing \(filteredPoints.count) of \(viewModel.mapLocationPointCount) path points"))
         } else {
             parts.append(String(localized: "\(filteredPoints.count) path points"))
+        }
+        if traceDay.isSingleDay, showTravelPath, !isRouteReplayEnabled {
+            // How the day's movements are drawn: arcs by default, the recorded GPS route with Full routes.
+            parts.append(MapLayerPreferences.shouldDrawRawRoute(fullRoutes: showFullRoutes)
+                         ? String(localized: "Movements: recorded routes") : String(localized: "Movements: arcs"))
         }
 
         if showPhotoMarkers {

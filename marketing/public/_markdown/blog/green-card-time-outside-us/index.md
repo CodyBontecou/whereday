@@ -95,7 +95,7 @@ Viewing Country Days and adding manual stays are free. The CSV export follows th
 
 Whereday records the countries you are in each day on your iPhone, and you can export them for the calculators.
 
-[Download free for iPhone](https://apps.apple.com/app/id6761960794)
+[Download free for iPhone](https://apps.apple.com/app/id6761960794) [Get it on Google Play](https://play.google.com/store/apps/details?id=com.bontecou.whereday)
 
 ## Read next
 

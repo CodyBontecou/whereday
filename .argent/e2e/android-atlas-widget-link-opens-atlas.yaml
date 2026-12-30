@@ -1,0 +1,31 @@
+# The Atlas link (whereday://atlas, iOS parity #550) selects the Atlas tab while the app is running, from the map and
+# from an open Month recap. The Android widget's own tap (cold and warm) is covered by AtlasWidgetOpenTest, because
+# adding a widget depends on the launcher.
+# Prerequisites: the disposable QA package com.bontecou.whereday.mapqa (never com.bontecou.whereday) on an English
+# Android phone emulator, and no other installed Whereday package (its link would open a chooser).
+# Side effects (QA package only): DemoJournalActivity replaces the QA package's history with a synthetic journal.
+version: 1
+requires:
+  platform: android
+steps:
+  - echo: Seed the synthetic journal and open the map home.
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+      activity: com.bontecou.whereday.DemoJournalActivity
+  - await: { visible: { id: map-header-title }, timeout: 30000 }
+  - await: { idle: true }
+  - assert: { hidden: { id: atlas-screen } }
+  - echo: Open the Atlas link; the Atlas tab replaces the map.
+  - tool: open-url
+    args:
+      url: whereday://atlas
+  - await: { visible: { id: atlas-screen }, timeout: 15000 }
+  - assert: { hidden: { id: map-header-title } }
+  - echo: Open the Month recap, then the link again; the recap closes and Atlas shows.
+  - tap: { id: atlas-month-recap }
+  - await: { hidden: { id: atlas-screen }, timeout: 10000 }
+  - tool: open-url
+    args:
+      url: whereday://atlas
+  - await: { visible: { id: atlas-screen }, timeout: 15000 }

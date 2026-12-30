@@ -14,6 +14,8 @@ By [Cody Bontecou](https://isolated.tech), Whereday’s developer · Reviewed De
 
 For iPhone location history by date, only two built-in places can jump to a date: Apple Maps Visited Places (iOS 26 or later, where available) and Google Maps Timeline, if it was on.
 
+For every place your iPhone keeps history (not just one date), see [how to check location history on iPhone](https://whereday.com/blog/view-location-history-iphone/).
+
 - Apple Maps: open Maps → Places → Visited Places and filter by date. Apple documents this for iOS 26 and later, where available, and it only has visits if the feature was on and Keep Visits hadn’t removed them.
 - Google Maps: if you used Timeline, tap your profile picture, then Your Timeline, and select the date.
 - If neither was on, rebuild the day from records that carry a real date: photos, workouts, calendar events, receipts and messages. They show where you were probably, not a route.

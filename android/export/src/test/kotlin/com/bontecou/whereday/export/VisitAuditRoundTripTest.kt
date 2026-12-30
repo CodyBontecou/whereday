@@ -46,7 +46,7 @@ class VisitAuditRoundTripTest {
     @Test fun metadataSelectionDoesNotLeakDisabledCoordinateNameOrAddressFields() {
         val options=ExportOptions(kind=DataKind.visits,visitCoordinates=false,visitName=false,visitAddress=false)
         val objectValue=JsonParser.parseString(VisitAudit.json(original,options)).asJsonObject
-        assertEquals(setOf("source","confirmationStatus","confirmedAt","updatedAt","placeSource","placeDistanceMeters"),objectValue.keySet())
+        assertEquals(setOf("id","source","confirmationStatus","confirmedAt","updatedAt","placeSource","placeDistanceMeters"),objectValue.keySet())
         assertEquals("manual",objectValue["source"].asString)
     }
     @Test fun actualSwiftMarkdownImportsRetainTheSelectedAuditPayload() {

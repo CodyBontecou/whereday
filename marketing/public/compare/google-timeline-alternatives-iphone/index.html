@@ -88,6 +88,9 @@ figcaption { max-width: 320px; color: var(--muted); font-size: 14px; line-height
 .closing a:not(.button) { color: #F08A6B; }
 .closing .button { background: var(--paper); border-color: var(--paper); color: var(--ink); }
 .closing .button:hover { background: #ECE6D8; border-color: #ECE6D8; }
+.closing .button + .button { margin: 8px 0 0 8px; }
+.closing .button-outline { background: transparent; color: var(--paper); }
+.closing .button-outline:hover { background: transparent; border-color: #ECE6D8; color: #ECE6D8; }
 .card { padding: 24px; border: 1px solid var(--rule); border-radius: 18px; background: var(--card); }
 .site-footer { border-top: 1px solid var(--rule); }
 .article-toc { padding: 24px; border: 1px solid var(--rule); border-radius: 18px; background: var(--card); margin-top: 24px; }
@@ -265,6 +268,7 @@ nav.top.shared-navigation { background: rgba(243, 239, 230, 0.9); border-bottom-
   <h2 id="short-answer">Short answer: what replaces Google Maps Timeline on iPhone?</h2>
   <p>No app can pull your history out of Google for you, so export it from Google first. Then pick by job: for an on-device diary with portable files and no account, use Whereday (formerly iso.me), which imports Google’s on-device and Takeout JSON, or Arc Timeline 4; for your own server, use Dawarich; or keep using Google Timeline on the phone.</p>
   <p><strong>Disclosure: Whereday publishes this page and is one of the apps compared.</strong> Each app is judged on what someone leaving Timeline needs: which Google export it can read, whether it records visits and routes, whether it has a day view, where the data lives, and what you keep if you stop paying. Every claim about another product links to its own listing or documentation. For family location sharing and Apple’s built-in features, see <a href="/compare/location-history-apps-iphone/">location history apps for iPhone compared</a>.</p>
+  <p>On Android? See <a href="/compare/location-history-apps-android/">location history apps for Android, compared</a>.</p>
   <nav class="article-toc" aria-label="In this post"><strong>In this post</strong><ol><li><a href="#export-first">Step 0: save your Google Timeline</a></li><li><a href="#comparison-table">Comparison table</a></li><li><a href="#whereday">Whereday</a></li><li><a href="#arc-timeline">Arc Timeline 4</a></li><li><a href="#dawarich">Self-hosted with Dawarich</a></li><li><a href="#newer-apps">Newer iPhone timeline apps</a></li><li><a href="#staying-on-google">Staying with Google Maps Timeline</a></li><li><a href="#switch-checklist">How to switch without losing days</a></li><li><a href="#faq">FAQ</a></li><li><a href="#start">Download</a></li></ol></nav>
 </section>
 
@@ -376,7 +380,7 @@ nav.top.shared-navigation { background: rgba(243, 239, 230, 0.9); border-bottom-
     </article>
     <nav class="article-toc" aria-labelledby="read-next-title"><h2 id="read-next-title">Read next</h2><ul><li><a href="/blog/google-maps-timeline/">Is Timeline still available?</a><p>Where to find it on each device, and why it may be empty.</p></li><li><a href="/blog/import-google-timeline-iphone/">Import a Google Timeline export</a><p>Preview visits and points before saving anything.</p></li><li><a href="/compare/google-maps-timeline/">Compare Whereday and Google Timeline</a><p>Recording, storage, backup and export side by side.</p></li></ul></nav>
   </main>
-  <footer class="site-footer"><a class="brand" href="/">Whereday · isolated.tech</a><div class="footer-links"><a href="/blog/">Guides</a><a href="/compare/">Compare</a><a href="/docs/">Docs</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><!--email_off--><a href="mailto:cody.bontecou@gmail.com">Support</a><!--/email_off--></div></footer>
+  <footer class="site-footer"><a class="brand" href="/">Whereday · isolated.tech</a><div class="footer-links"><a href="/blog/">Guides</a><a href="/compare/">Compare</a><a href="/docs/">Docs</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><!--email_off--><a href="mailto:cody.bontecou@gmail.com">Support</a><!--/email_off--><a href="https://apps.apple.com/app/id6761960794">App Store</a><a href="https://play.google.com/store/apps/details?id=com.bontecou.whereday">Google Play</a></div></footer>
   <!-- Cloudflare Web Analytics -->
 <script>
 (function () {

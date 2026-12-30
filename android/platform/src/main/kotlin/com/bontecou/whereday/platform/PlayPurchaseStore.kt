@@ -55,6 +55,19 @@ class PlayPurchaseStore(context:Context,private val lifetimeId:String,private va
             }
         }
     } }
+    /** Reads both product types. Some devices fail one query (often the one-time products); a purchase the other query
+     *  found is still real, so only when nothing was found does the failure surface instead of an empty, "not found" answer. */
+    private suspend fun ownedPurchases():List<Purchase> {
+        val results=listOf(BillingClient.ProductType.SUBS,BillingClient.ProductType.INAPP).map { type ->
+            try { Result.success(owned(type)) } catch(e:TimeoutCancellationException) { Result.failure(e) } catch(e:IllegalStateException) { Result.failure(e) }
+        }
+        val found=results.mapNotNull { it.getOrNull() }.flatten()
+        results.firstOrNull { it.isFailure }?.let { failure ->
+            Log.w(TAG,"Purchase query failed: ${failure.exceptionOrNull()?.message}")
+            if(found.isEmpty()) throw failure.exceptionOrNull()!!
+        }
+        return found
+    }
     private suspend fun acknowledge(token:String):Boolean=withTimeoutOrNull(15_000) { suspendCancellableCoroutine<Boolean> { continuation ->
         client.acknowledgePurchase(AcknowledgePurchaseParams.newBuilder().setPurchaseToken(token).build()) { result ->
             if(continuation.isActive) continuation.resume(result.responseCode==BillingClient.BillingResponseCode.OK)
@@ -67,7 +80,7 @@ class PlayPurchaseStore(context:Context,private val lifetimeId:String,private va
 
     override suspend fun snapshot():StoreSnapshot {
         connect()
-        val purchases=owned(BillingClient.ProductType.INAPP)+owned(BillingClient.ProductType.SUBS)
+        val purchases=ownedPurchases()
         // Before verification, so a purchase the verifier can't confirm yet is not refunded meanwhile.
         acknowledger.acknowledge(purchases.map(::candidate))
         // Catalog failure must not prevent restoring an already-owned product.

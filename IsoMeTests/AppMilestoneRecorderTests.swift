@@ -443,7 +443,7 @@ final class AppMilestoneRecorderTests: XCTestCase {
                 XCTAssertEqual(AppMilestoneLabels.success(source), .firstExport)
             case .historyImport:
                 XCTAssertEqual(AppMilestoneLabels.success(source), .firstImport)
-            case .purchase, .backupBeforeClear, .scheduledExport:
+            case .purchase, .visitConfirmed, .monthRecap, .backupBeforeClear, .scheduledExport:
                 XCTAssertNil(AppMilestoneLabels.success(source))
             }
         }

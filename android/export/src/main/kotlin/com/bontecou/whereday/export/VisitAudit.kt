@@ -1,10 +1,12 @@
 package com.bontecou.whereday.export
 
 import com.bontecou.whereday.domain.Visit
+import java.util.Locale
 
 /** Typed audit fields, ordered and filtered using the current Swift export contract. */
 internal object VisitAudit {
     fun values(visit:Visit,options:ExportOptions):Map<String,Any> = linkedMapOf<String,Any>().apply {
+        put("id",visit.id.uppercase(Locale.ROOT)) // Swift UUID.uuidString is uppercase.
         put("source",visit.source.name);put("confirmationStatus",visit.confirmation.name)
         visit.confirmedAt?.let {put("confirmedAt",XmlExportValues.time.format(it))}
         visit.updatedAt?.let {put("updatedAt",XmlExportValues.time.format(it))}

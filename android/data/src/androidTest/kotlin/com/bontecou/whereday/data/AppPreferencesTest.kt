@@ -26,6 +26,19 @@ class AppPreferencesTest {
         } finally { preferences.update { original } }
     }
 
+    @Test fun defaultTransportModeIsAutomaticUntilChosenAndPersists()=runBlocking {
+        val preferences=AppPreferences(InstrumentationRegistry.getInstrumentation().targetContext)
+        val original=preferences.settings.first()
+        try {
+            preferences.update {it.copy(defaultTravelMode=AUTOMATIC_TRAVEL_MODE)}
+            assertNull(preferences.settings.first().defaultTravelModeChoice)
+            preferences.update {it.copy(defaultTravelMode="other")}
+            assertEquals(com.bontecou.whereday.domain.TravelMode.other,preferences.settings.first().defaultTravelModeChoice)
+            try {preferences.update {it.copy(defaultTravelMode="boat")};fail("Unknown mode saved")} catch(_:IllegalArgumentException) { }
+            assertEquals("other",preferences.settings.first().defaultTravelMode)
+        } finally { preferences.update { original } }
+    }
+
     @Test fun eveningRecapDefaultsOffUntilSetAndPersists()=runBlocking {
         val preferences=AppPreferences(InstrumentationRegistry.getInstrumentation().targetContext)
         val original=preferences.settings.first()

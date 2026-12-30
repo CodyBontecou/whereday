@@ -18,7 +18,7 @@ class GoogleHistoryImportControllerTest {
     }
     private fun input(text:String)=object:HistoryImportInput {override fun open()=text.byteInputStream()}
     @Test fun reviewReportsGoogleSourceAndDeduplicatesChronologicallyBeforeExplicitSelection():Unit=runBlocking {
-        val visits=listOf(120,60,0).joinToString(",") {second->"""{"startTime":"1970-01-01T00:0${second/60}:00Z","endTime":"1970-01-01T00:10:00Z","visit":{"topCandidate":{"placeLocation":"geo:18,-66"}},"activity":{"start":"geo:18,-66"}}"""}
+        val visits=listOf(120,60,0).joinToString(",") {second->"""{"startTime":"2020-01-01T00:0${second/60}:00Z","endTime":"2020-01-01T00:10:00Z","visit":{"topCandidate":{"placeLocation":"geo:18,-66"}},"activity":{"start":"geo:18,-66"}}"""}
         val target=Target();val controller=HistoryImportController(target,memoryImportWorkspaces())
         try {
             controller.select(input("[$visits]"))!!.join();val state=controller.state.value
@@ -33,7 +33,7 @@ class GoogleHistoryImportControllerTest {
     @Test fun repeatedGooglePointsKeepTheFirstPayloadAndDiscardedReviewCannotApply():Unit=runBlocking {
         val target=Target();val controller=HistoryImportController(target,memoryImportWorkspaces())
         try {
-            controller.select(input("""{"locations":[{"latitudeE7":180000000,"longitudeE7":-660000000,"timestampMs":0,"accuracy":5},{"latitudeE7":180000001,"longitudeE7":-660000000,"timestampMs":1,"accuracy":8},{"latitudeE7":180000000,"longitudeE7":-660000000,"timestampMs":0,"accuracy":99}]}"""))!!.join()
+            controller.select(input("""{"locations":[{"latitudeE7":180000000,"longitudeE7":-660000000,"timestampMs":1577836800000,"accuracy":5},{"latitudeE7":180000001,"longitudeE7":-660000000,"timestampMs":1577836800001,"accuracy":8},{"latitudeE7":180000000,"longitudeE7":-660000000,"timestampMs":1577836800000,"accuracy":99}]}"""))!!.join()
             val review=controller.state.value.review!!;assertEquals(1,review.points);assertEquals(2,review.repeated)
             controller.discard();assertNull(controller.commit(review.id,HistoryImportPolicy.keepExisting));assertTrue(target.applied.isEmpty())
         } finally {controller.close()}

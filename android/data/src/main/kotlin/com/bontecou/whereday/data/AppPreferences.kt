@@ -13,6 +13,8 @@ import kotlinx.coroutines.flow.map
  * cleared (which also deletes the journal). It is replaced with fresh settings instead.
  */
 internal val settingsCorruptionHandler=ReplaceFileCorruptionHandler {AppPreferences.recoveredPreferences()}
+/** The stored value of the Automatic default transport mode. */
+const val AUTOMATIC_TRAVEL_MODE="automatic"
 private val Context.preferenceStore by preferencesDataStore("settings",corruptionHandler=settingsCorruptionHandler)
 data class AppSettings(val onboarded: Boolean = false, val appearance: String = "system", val metric: Boolean = true, val distanceFilter: Int = 5, val stopAfterHours: Int = 0, val networkGeocoding: Boolean = true, val exportFolder: String? = null,
     val inferredEnabled: Boolean=true,val inferredGapMinutes: Int=30,val inferredMinimumMinutes: Int=0,val inferredMinimumPoints: Int=1,val exportConfiguration:String?=null,val showOutliers:Boolean=false,val photoEpoch:String="",val showPhotoMarkers:Boolean=false,val showPhotoImages:Boolean=true,val requestPhotoLocations:Boolean=false,val automaticPhotoSync:Boolean=false,
@@ -32,7 +34,19 @@ data class AppSettings(val onboarded: Boolean = false, val appearance: String = 
     val recapMinute:Int=com.bontecou.whereday.domain.RecapSettings.DEFAULT_MINUTE,
     val recapSkipQuiet:Boolean=true,
     /** Place names on the lock screen; counts only when off. */
-    val recapPlaceNames:Boolean=false) {
+    val recapPlaceNames:Boolean=false,
+    /** Ids of Suggested-from-photos stops the person dismissed (iOS dismissedPhotoVisitSuggestions). */
+    val dismissedPhotoVisits:Set<String> = emptySet(),
+    /** Settings › How Whereday listens › Save battery when still (iOS saveBatteryWhenStill). */
+    val saveBatteryWhenStill:Boolean=false,
+    /** Settings › Recording › Default transport mode: a [com.bontecou.whereday.domain.TravelMode] name, or "automatic" (iOS defaultTravelMode). */
+    val defaultTravelMode:String=AUTOMATIC_TRAVEL_MODE,
+    /** Archive's saved export recipes as JSON (iOS exportSavedRecipes). */
+    val exportRecipes:String?=null,
+    /** Set once the example recipes were added, so deleted examples stay deleted (iOS exportSeededExampleRecipes). */
+    val exportRecipesSeeded:Boolean=false) {
+    /** The mode new outings start with; null (Automatic) keeps inferring it from GPS speed. */
+    val defaultTravelModeChoice get()=com.bontecou.whereday.domain.TravelMode.entries.firstOrNull {it.name==defaultTravelMode}
     /** The evening recap as the scheduler reads it; an unset frequency is Off. */
     val recap get()=com.bontecou.whereday.domain.RecapSettings(com.bontecou.whereday.domain.RecapFrequency.fromKey(recapFrequency) ?: com.bontecou.whereday.domain.RecapFrequency.off,
         recapMinute.takeIf {it in 0 until 24*60} ?: com.bontecou.whereday.domain.RecapSettings.DEFAULT_MINUTE,recapSkipQuiet,recapPlaceNames)
@@ -61,7 +75,19 @@ data class MapLayerSettings(val path:Boolean=true,
     /** Street tiles from the online provider show by default; Layers turns them off, and that choice is remembered. */
     val online:Boolean=true,
     /** Off by default: a movement is an origin-to-destination arc. On draws the recorded GPS route (iOS mapLayer.fullRoutes). */
-    val fullRoutes:Boolean=false) {
+    val fullRoutes:Boolean=false,
+    /** iOS mapMinimumStayMinutes: finished stops shorter than this are left off the map; 0 shows every stop. */
+    val minimumStayMinutes:Int=0) {
+    companion object {
+        val minimumStayOptions=listOf(0,5,10,15,30)
+        fun normalizedMinimumStay(value:Int?):Int=if(value in minimumStayOptions) value!! else 0
+    }
+    /** Ongoing stays always show; only a finished stop shorter than the minimum is dropped (iOS filteredVisits). */
+    fun filterVisits(visits:List<com.bontecou.whereday.domain.Visit>):List<com.bontecou.whereday.domain.Visit> {
+        if(minimumStayMinutes<=0) return visits
+        val minimum=java.time.Duration.ofMinutes(minimumStayMinutes.toLong())
+        return visits.filter {v->v.departedAt?.let {java.time.Duration.between(v.arrivedAt,it)>=minimum} ?: true}
+    }
     fun layers(outliers:Boolean)=com.bontecou.whereday.domain.MapLayers(path,points,visits,endpoints,outliers)
 }
 class AppPreferences internal constructor(private val store:DataStore<Preferences>,private val beforeRoadPolicyChange:(String)->Unit={}) {
@@ -102,6 +128,7 @@ class AppPreferences internal constructor(private val store:DataStore<Preference
         val mapSuggestions=booleanPreferencesKey("showVisitSuggestions")
         val mapOnline=booleanPreferencesKey("map_online_tiles")
         val mapFullRoutes=booleanPreferencesKey("mapLayer.fullRoutes")
+        val mapMinimumStay=intPreferencesKey("mapMinimumStayMinutes")
         val routeMode=stringPreferencesKey("route_sampling_mode")
         val routeInterval=intPreferencesKey("route_sample_interval_seconds")
         val onboardingIntents=stringSetPreferencesKey("onboarding_intents")
@@ -109,13 +136,20 @@ class AppPreferences internal constructor(private val store:DataStore<Preference
         val recapMinute=intPreferencesKey("recap_minute")
         val recapQuiet=booleanPreferencesKey("recap_skip_quiet")
         val recapNames=booleanPreferencesKey("recap_place_names")
+        val dismissedPhotoVisits=stringSetPreferencesKey("dismissed_photo_visit_suggestions")
+        val saveBatteryWhenStill=booleanPreferencesKey("saveBatteryWhenStill")
+        val defaultTravelMode=stringPreferencesKey("defaultTravelMode")
+        val exportRecipes=stringPreferencesKey("export_recipes_v1")
+        val exportRecipesSeeded=booleanPreferencesKey("export_recipes_seeded")
     }
     private fun read(p: Preferences) = AppSettings(p[Keys.onboarded] ?: false, p[Keys.appearance] ?: "system", p[Keys.metric] ?: true, p[Keys.distance] ?: 5, p[Keys.hours] ?: 0, p[Keys.geocoding] ?: true, p[Keys.folder],
         p[Keys.inferred] ?: true,p[Keys.inferredGap] ?: 30,p[Keys.inferredDuration] ?: 0,p[Keys.inferredPoints] ?: 1,p[Keys.exports],p[Keys.outliers] ?: false,p[Keys.photoEpoch].orEmpty(),p[Keys.photos] ?: false,p[Keys.photoImages] ?: true,p[Keys.photoLocations] ?: false,p[Keys.autoPhotos] ?: false,p[Keys.roadDisplay] ?: false,p[Keys.roadRevision].orEmpty(),p[Keys.photoDots] ?: false,p[Keys.accessGate] ?: false,
-        MapLayerSettings(p[Keys.mapPath] ?: true,p[Keys.mapPoints] ?: false,p[Keys.mapVisits] ?: true,p[Keys.mapEndpoints] ?: true,p[Keys.mapStraight] ?: false,p[Keys.mapLive] ?: true,p[Keys.mapSuggestions] ?: false,p[Keys.mapOnline] ?: true,p[Keys.mapFullRoutes] ?: false),
+        MapLayerSettings(p[Keys.mapPath] ?: true,p[Keys.mapPoints] ?: false,p[Keys.mapVisits] ?: true,p[Keys.mapEndpoints] ?: true,p[Keys.mapStraight] ?: false,p[Keys.mapLive] ?: true,p[Keys.mapSuggestions] ?: false,p[Keys.mapOnline] ?: true,p[Keys.mapFullRoutes] ?: false,MapLayerSettings.normalizedMinimumStay(p[Keys.mapMinimumStay])),
         com.bontecou.whereday.domain.RouteSamplingMode.fromKey(p[Keys.routeMode]).key,p[Keys.routeInterval]?.takeIf {it in com.bontecou.whereday.domain.RouteSamplingPolicy.INTERVAL_OPTIONS} ?: com.bontecou.whereday.domain.RouteSamplingPolicy.DEFAULT_INTERVAL_SECONDS,
         p[Keys.onboardingIntents],p[Keys.recapFrequency],p[Keys.recapMinute]?.takeIf {it in 0 until 24*60} ?: com.bontecou.whereday.domain.RecapSettings.DEFAULT_MINUTE,
-        p[Keys.recapQuiet] ?: true,p[Keys.recapNames] ?: false)
+        p[Keys.recapQuiet] ?: true,p[Keys.recapNames] ?: false,p[Keys.dismissedPhotoVisits].orEmpty(),p[Keys.saveBatteryWhenStill] ?: false,
+        p[Keys.defaultTravelMode]?.takeIf {stored->com.bontecou.whereday.domain.TravelMode.entries.any {it.name==stored}} ?: AUTOMATIC_TRAVEL_MODE,
+        p[Keys.exportRecipes],p[Keys.exportRecipesSeeded] ?: false)
     val settings = store.data.map(::read)
     suspend fun update(transform: (AppSettings) -> AppSettings) { store.edit { p ->
         val previous=read(p)
@@ -125,6 +159,10 @@ class AppPreferences internal constructor(private val store:DataStore<Preference
         require(value.stopAfterHours in listOf(0, 1, 2, 4, 8, 12))
         require(value.photoEpoch.length<=128)
         p[Keys.photoEpoch]=value.photoEpoch
+        p[Keys.dismissedPhotoVisits]=value.dismissedPhotoVisits
+        p[Keys.saveBatteryWhenStill]=value.saveBatteryWhenStill
+        require(value.defaultTravelMode==AUTOMATIC_TRAVEL_MODE || value.defaultTravelModeChoice!=null)
+        p[Keys.defaultTravelMode]=value.defaultTravelMode
         p[Keys.photos]=value.showPhotoMarkers;p[Keys.photoImages]=value.showPhotoImages;p[Keys.photoLocations]=value.requestPhotoLocations;p[Keys.autoPhotos]=value.automaticPhotoSync
         p[Keys.photoDots]=value.showPhotoDots
         p[Keys.outliers]=value.showOutliers
@@ -137,6 +175,9 @@ class AppPreferences internal constructor(private val store:DataStore<Preference
         value.exportFolder?.let { p[Keys.folder] = it } ?: p.remove(Keys.folder)
         require(value.exportConfiguration==null || value.exportConfiguration.length<=16_384)
         value.exportConfiguration?.let {p[Keys.exports]=it} ?: p.remove(Keys.exports)
+        require(value.exportRecipes==null || value.exportRecipes.length<=1_048_576)
+        value.exportRecipes?.let {p[Keys.exportRecipes]=it} ?: p.remove(Keys.exportRecipes)
+        p[Keys.exportRecipesSeeded]=value.exportRecipesSeeded
         // Revision ownership belongs to this atomic edit, never to a caller's copied snapshot.
         if(value.networkGeocoding!=previous.networkGeocoding || value.roadDisplayEnabled!=previous.roadDisplayEnabled) {
             val revision=java.util.UUID.randomUUID().toString()
@@ -153,7 +194,7 @@ class AppPreferences internal constructor(private val store:DataStore<Preference
         p[Keys.recapMinute]=value.recapMinute;p[Keys.recapQuiet]=value.recapSkipQuiet;p[Keys.recapNames]=value.recapPlaceNames
         value.map.let {map->
             p[Keys.mapPath]=map.path;p[Keys.mapPoints]=map.points;p[Keys.mapVisits]=map.visits;p[Keys.mapEndpoints]=map.endpoints
-            p[Keys.mapStraight]=map.straightGaps;p[Keys.mapLive]=map.liveSession;p[Keys.mapSuggestions]=map.visitSuggestions;p[Keys.mapOnline]=map.online;p[Keys.mapFullRoutes]=map.fullRoutes
+            p[Keys.mapStraight]=map.straightGaps;p[Keys.mapLive]=map.liveSession;p[Keys.mapSuggestions]=map.visitSuggestions;p[Keys.mapOnline]=map.online;p[Keys.mapFullRoutes]=map.fullRoutes;p[Keys.mapMinimumStay]=MapLayerSettings.normalizedMinimumStay(map.minimumStayMinutes)
         }
     } }
 }

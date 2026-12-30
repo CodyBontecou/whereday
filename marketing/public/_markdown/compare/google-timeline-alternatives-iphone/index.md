@@ -16,6 +16,8 @@ No app can pull your history out of Google for you, so export it from Google fir
 
 Disclosure: Whereday publishes this page and is one of the apps compared. Each app is judged on what someone leaving Timeline needs: which Google export it can read, whether it records visits and routes, whether it has a day view, where the data lives, and what you keep if you stop paying. Every claim about another product links to its own listing or documentation. For family location sharing and Apple’s built-in features, see [location history apps for iPhone compared](https://whereday.com/compare/location-history-apps-iphone/).
 
+On Android? See [location history apps for Android, compared](https://whereday.com/compare/location-history-apps-android/).
+
 In this post
 - [Step 0: save your Google Timeline](https://whereday.com/compare/google-timeline-alternatives-iphone/#export-first)
 - [Comparison table](https://whereday.com/compare/google-timeline-alternatives-iphone/#comparison-table)

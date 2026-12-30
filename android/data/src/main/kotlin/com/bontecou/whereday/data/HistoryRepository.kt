@@ -24,13 +24,14 @@ class HistoryRepository(val database: HistoryDatabase, private val clock: Clock 
     private val lock = Mutex()
     private val detector = VisitDetector()
 
-    suspend fun start(stopAfterHours: Int,startedBootCount:Int?=null): RecordingRow = lock.withLock {
+    /** [defaultTravelMode] is the Settings default for a new outing; null (Automatic) leaves the mode inferred. */
+    suspend fun start(stopAfterHours: Int,startedBootCount:Int?=null,defaultTravelMode:TravelMode?=null): RecordingRow = lock.withLock {
         database.writeTransaction {
             val existing = dao.recording()
             if (existing?.requested == true && dao.openSessions().any { it.value.id == existing.sessionId }) return@writeTransaction existing
             val now = clock.instant()
             closeSessions(now)
-            val session = RecordingSession(startedAt = now)
+            val session = RecordingSession(startedAt = now).withDefaultTravelMode(defaultTravelMode)
             dao.put(SessionRow(session))
             RecordingRow(requested = true, sessionId = session.id,startedBootCount=startedBootCount,
                 deadline = stopAfterHours.takeIf { it > 0 }?.let { now.plus(Duration.ofHours(it.toLong())) }).also { dao.put(it) }
@@ -604,10 +605,14 @@ class HistoryRepository(val database: HistoryDatabase, private val clock: Clock 
                 ?: error("This outing has no movement on this day.")
         }
         val range=slice?.window ?: RecordingDayClip.range(session,now)
-        val (points,summary,endpoints)=sampleAndSummarize(range,displayLimit,includeOutliers=false,fallback=true)
+        val route=mutableListOf<TrackPoint>()
+        val (points,summary,endpoints)=sampleAndSummarize(range,displayLimit,includeOutliers=false,fallback=true) {route+=it}
         val visits=dao.rangeVisits(range.from,range.until).map { it.value }.let {all->if(slice==null) all else all.filter(slice::overlapsDay)}
-        OutingDetail(slice?.presented ?: session,points,summary,visits,endpoints=endpoints,slice=slice)
+        OutingDetail(slice?.presented ?: session,points,summary,visits,endpoints=endpoints,slice=slice,routeMetrics=fullRouteMetrics(route,summary))
     }
+
+    /** Metrics over every kept route point (all of them when every fix is a glitch, as the sampler does), never the display sample. */
+    private fun fullRouteMetrics(all: List<TrackPoint>,summary: PointSummary)=RouteMetrics.from(all.filterNot {it.outlier}.ifEmpty {all},summary.distanceMeters)
 
     private suspend fun sampleAndSummarize(range: HistoryRange, limit: Int,includeOutliers:Boolean=true,fallback:Boolean=false,each: (TrackPoint)->Unit={}): Triple<List<TrackPoint>,PointSummary,RouteEndpoints> {
         val goodCount=if(includeOutliers) 0L else dao.rangeGoodPointCount(range.from,range.until)
@@ -654,6 +659,20 @@ class HistoryRepository(val database: HistoryDatabase, private val clock: Clock 
         }
     }
 
+    /**
+     * Sets an outing's mode by hand, or clears it (null) so the mode is inferred from GPS speed again. An inferred outing has no
+     * stored session, so the first mode chosen for it saves one over the same span, as iOS does; Automatic leaves it inferred.
+     */
+    suspend fun setOutingTravelMode(id:String,mode:TravelMode?,inferred:InferredOutingHeader?=null):RecordingSession = lock.withLock {
+        database.writeTransaction {
+            val old=dao.session(id)?.value
+                ?: inferred?.takeIf {it.id==id}?.let {RecordingSession(startedAt=it.startedAt,endedAt=it.endedAt)}
+                ?: throw JournalItemNotFound()
+            if(mode==null && dao.session(id)==null) return@writeTransaction old
+            old.withManualTravelMode(mode).also {dao.put(SessionRow(it))}
+        }
+    }
+
     /** Service shutdown is performed by the caller first when deleting the active outing. */
     suspend fun deleteSession(id: String) = lock.withLock {
         database.writeTransaction {
@@ -682,8 +701,9 @@ class HistoryRepository(val database: HistoryDatabase, private val clock: Clock 
         require(summary.count>0) { "This inferred outing no longer exists" }
         val all=summary.count==summary.outlierCount
         val sampler=UniformPointSampler(if(all) summary.count else summary.count-summary.outlierCount,displayLimit)
-        forEachPoint(range) { if(unassigned(it) && (all || !it.outlier)) sampler.add(it) }
-        OutingDetail(RecordingSession(header.id,header.startedAt,header.endedAt),sampler.points(),summary,dao.rangeVisits(range.from,range.until).map { it.value },inferred=true,endpoints=endpoints.build())
+        val route=mutableListOf<TrackPoint>()
+        forEachPoint(range) { if(unassigned(it) && (all || !it.outlier)) {sampler.add(it);route+=it} }
+        OutingDetail(RecordingSession(header.id,header.startedAt,header.endedAt),sampler.points(),summary,dao.rangeVisits(range.from,range.until).map { it.value },inferred=true,endpoints=endpoints.build(),routeMetrics=fullRouteMetrics(route,summary))
     }
 
     suspend fun deleteInferred(header: InferredOutingHeader) = lock.withLock {

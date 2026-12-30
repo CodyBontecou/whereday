@@ -151,6 +151,7 @@ struct ContentView: View {
                 #if DEBUG
                 if ScreenshotFeatureDemoSeeder.isEnabled {
                     ScreenshotFeatureDemoSeeder.seed(in: modelContext)
+                    AtlasWidgetPublisher.requestRefresh()
                     hasCompletedOnboarding = true
                     viewModel?.loadData()
                     return
@@ -264,7 +265,7 @@ private struct MainTabView: View {
                 selectedTab = MainTab.archive.rawValue
             }
         }
-        .sheet(isPresented: $showsTimeline) {
+        .sheet(isPresented: $showsTimeline, onDismiss: { AppReviewPromptCoordinator.shared.sheetDidClose() }) {
             timelineWorkspace
                 .presentationDragIndicator(.visible)
         }
@@ -277,6 +278,12 @@ private struct MainTabView: View {
         }
         .onReceive(NotificationCenter.default.publisher(for: .manualVisitsChanged)) { _ in
             viewModel.loadData()
+        }
+        .onReceive(MainTabOpenRequest.shared.$pending) { tab in
+            guard let tab else { return }
+            showsTimeline = false
+            selectedTab = tab.rawValue
+            MainTabOpenRequest.shared.consume()
         }
         .onReceive(RecapOpenRequest.shared.$pending) { kind in
             // A tapped evening recap opens the map; MapView picks the range.
@@ -655,7 +662,7 @@ private struct DuoMapWorkspace: View {
                 coverInspector = inspectedVisit
             }
         }
-        .sheet(item: $coverInspector) { visit in
+        .sheet(item: $coverInspector, onDismiss: { AppReviewPromptCoordinator.shared.sheetDidClose() }) { visit in
             NavigationStack {
                 VisitDetailView(visit: visit, viewModel: viewModel)
                     .toolbar {

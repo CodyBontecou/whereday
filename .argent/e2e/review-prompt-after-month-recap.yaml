@@ -1,0 +1,66 @@
+# Closing a month recap with at least three recorded days may bring up the App Store rating sheet.
+#
+# Prerequisites: an iOS simulator (recorded on the pool's iPhone 18 Pro, iOS 27.3) with a Debug
+# install. StoreKit always shows the sheet in Debug simulator builds, never in TestFlight ones.
+# Side effects (synthetic data only): --seed-screenshot-data replaces all data with the synthetic
+# San Francisco screenshot day, and -reviewPromptSeedUseDays clears any earlier request, so the
+# test can be repeated. It ends with Not Now: no rating is given.
+version: 3
+requires:
+  platform: ios
+steps:
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --seed-screenshot-data
+          - -reviewPromptSeedUseDays
+          - "1"
+          - -Notelet.LatestSeenAppVersion
+          - "2.0"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - await:
+      visible:
+        id: main-tab-atlas
+      timeout: 20000
+  - tap:
+      id: main-tab-atlas
+  - scroll-to:
+      target:
+        role: Button
+        text:
+          matches: " recap$"
+      direction: down
+      from:
+        x: 0.5
+        y: 0.7
+  - tap:
+      role: Button
+      text:
+        matches: " recap$"
+  - await:
+      visible:
+        text: Share recap
+      timeout: 15000
+  - tap:
+      role: Button
+      text:
+        equals: Done
+  - await:
+      visible:
+        role: Button
+        text:
+          equals: Not Now
+      timeout: 20000
+  - tap:
+      role: Button
+      text:
+        equals: Not Now
+  - await:
+      hidden:
+        text:
+          equals: Not Now

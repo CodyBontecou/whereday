@@ -5,7 +5,7 @@ import java.time.*
 import java.util.UUID
 import java.util.Locale
 
-data class ImportResult(val visits: List<Visit>, val points: List<TrackPoint>, val errors: List<String> = emptyList(), val rejected:Int=errors.size,val source:HistoryImportSource=HistoryImportSource.whereday,val unsupported:Int=0)
+data class ImportResult(val visits: List<Visit>, val points: List<TrackPoint>, val errors: List<String> = emptyList(), val rejected:Int=errors.size,val source:HistoryImportSource=HistoryImportSource.whereday,val unsupported:Int=0,val inferredVisits:Int=0)
 
 object HistoryImporter {
     fun detect(text:String,checkpoint:()->Unit={}):ExportFormat {
@@ -48,7 +48,7 @@ object HistoryImporter {
     fun parse(text: String, format: ExportFormat,locale:Locale=Locale.getDefault(),zone:ZoneId=ZoneId.systemDefault(),checkpoint:()->Unit={}): ImportResult {
         val visits=mutableListOf<Visit>();val points=mutableListOf<TrackPoint>()
         val scan=scanSource({text.reader()},format,locale,zone,checkpoint,visits::add,points::add)
-        return ImportResult(if(scan.source==HistoryImportSource.whereday) visits else visits.sortedBy {it.arrivedAt},if(scan.source==HistoryImportSource.whereday) points else points.sortedBy {it.time},scan.errors,scan.rejected,scan.source,scan.unsupported)
+        return ImportResult(if(scan.source==HistoryImportSource.whereday) visits else visits.sortedBy {it.arrivedAt},if(scan.source==HistoryImportSource.whereday) points else points.sortedBy {it.time},scan.errors,scan.rejected,scan.source,scan.unsupported,scan.inferredVisits)
     }
     /** Source detection uses a separate caller-owned reader so Google root priority does not
      * depend on JSON property order. Scratch must be a fresh, private, disposable file. */
@@ -58,9 +58,14 @@ object HistoryImporter {
         if(format!=ExportFormat.json) {onSource(HistoryImportSource.whereday);return open().use {scanRecords(it,format,locale,zone,checkpoint,onVisit,onPoint,onIdentity)}}
         val source=open().use {GoogleTimelineReader.source(it,checkpoint)};onSource(source)
         if(source==HistoryImportSource.whereday) return open().use {scanRecords(it,format,locale,zone,checkpoint,onVisit,onPoint,onIdentity)}
-        val output=ImportScanCollector({onIdentity(false);onVisit(it)},{onIdentity(false);onPoint(it)})
+        // Raw-only files get conservative dwell visits; files with real visits are never inferred over.
+        val raw=if(source==HistoryImportSource.googleRaw) VisitInference.Fixes() else null
+        val output=ImportScanCollector({onIdentity(false);onVisit(it)},{onIdentity(false);raw?.add(it);onPoint(it)})
         open().use {GoogleTimelineReader.scan(it,source,output,checkpoint,scratch)}
-        checkpoint();return output.finish().copy(source=source)
+        checkpoint()
+        val inferred=if(raw!=null && output.visitCount==0) VisitInference.infer(raw) else emptyList()
+        inferred.forEach {checkpoint();output.visit(it)}
+        return output.finish(inferred.size).copy(source=source)
     }
     /** Consumes records incrementally without retaining the document or previous records.
      * The caller owns the reader and must stage emissions until the complete scan succeeds.

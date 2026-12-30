@@ -57,7 +57,7 @@ internal val RecordingPreset.listeningBodyRes get()=when(this) {
 /** "How Whereday listens" (iOS ListeningView, the Recording board): what is recording now, how much it keeps,
  *  the recording settings in effect, and what stays on the phone versus what leaves it. Values are the real settings. */
 @Composable internal fun ListeningScreen(settings:AppSettings,active:Boolean,back:()->Unit,onRecord:(()->Unit)?,openVisitsOnly:()->Unit,
-    openSends:()->Unit,openPermissions:()->Unit,setGeocoding:(Boolean)->Unit,choosePreset:(RecordingPreset)->Unit) {
+    openSends:()->Unit,openPermissions:()->Unit,setGeocoding:(Boolean)->Unit,choosePreset:(RecordingPreset)->Unit,setSaveBattery:(Boolean)->Unit={}) {
     BackHandler(onBack=back)
     val number=NumberFormat.getIntegerInstance(LocalConfiguration.current.locales[0])
     Column(Modifier.fillMaxSize().background(wd.surface).semantics {testTagsAsResourceId=true}.testTag("listening-screen")) {
@@ -94,8 +94,9 @@ internal val RecordingPreset.listeningBodyRes get()=when(this) {
                     WdRow {Text(stringResource(R.string.settings_distance),Modifier.weight(1f),style=MaterialTheme.typography.bodyLarge);Text(stringResource(R.string.settings_meters,number.format(settings.distanceFilter)),style=WdType.caption,color=wd.textMuted)}
                 else WdRow {Text(stringResource(R.string.settings_route_mode),Modifier.weight(1f),style=MaterialTheme.typography.bodyLarge)
                     Text(routeSamplingSummary(settings),Modifier.testTag("listening-route-summary"),style=WdType.caption,color=wd.textMuted)}
-                WdRow(divider=false) {Text(stringResource(R.string.settings_stop_after),Modifier.weight(1f),style=MaterialTheme.typography.bodyLarge)
+                WdRow {Text(stringResource(R.string.settings_stop_after),Modifier.weight(1f),style=MaterialTheme.typography.bodyLarge)
                     Text(if(settings.stopAfterHours==0) stringResource(R.string.settings_never) else stringResource(R.string.settings_hours,number.format(settings.stopAfterHours)),style=WdType.caption,color=wd.textMuted)}
+                WdToggleRow(stringResource(R.string.listening_save_battery),settings.saveBatteryWhenStill,setSaveBattery,Modifier.testTag("listening-save-battery"),detail=stringResource(R.string.listening_save_battery_body),divider=false)
             }
             WdSectionHeader(stringResource(R.string.listening_stays_leaves))
             WdCard(Modifier.padding(horizontal=16.dp)) {

@@ -20,7 +20,9 @@ enum AppModelStore {
         PhotoMoment.self,
         SavedPlace.self,
         WatchVisitCommandReceipt.self,
-        CountryStay.self
+        CountryStay.self,
+        Trip.self,
+        Vehicle.self
     ])
 
     struct OpenResult {

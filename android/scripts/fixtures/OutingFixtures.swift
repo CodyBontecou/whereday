@@ -7,7 +7,7 @@ var results:[[String:Any]]=[]
 for input in inputs {
     let start=date(input["start"])!,end=date(input["end"]),now=date(input["now"])!
     let inferred=input["inferred"] as! Bool
-    let stored=inferred ? nil : RecordingSession(startedAt:start,endedAt:end,customName:input["title"] as? String,notes:input["notes"] as? String)
+    let stored=inferred ? nil : RecordingSession(startedAt:start,endedAt:end,customName:input["title"] as? String,notes:input["notes"] as? String,travelModeRawValue:input["travelMode"] as? String,travelModeSourceRawValue:input["travelModeSource"] as? String)
     let points=(input["points"] as! [[String:Any]]).map {p in
         LocationPoint(latitude:p["lat"] as! Double,longitude:p["lon"] as! Double,timestamp:date(p["time"])!,horizontalAccuracy:5,isOutlier:p["outlier"] as! Bool)
     }

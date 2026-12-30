@@ -1,13 +1,25 @@
 - [Whereday](https://whereday.com/)
 - Compare
 
-iPhone location journals
+Location journals for iPhone and Android
 
 # Choose how you keep your location history.
 
 Understand the account, recording, backup, and export choices before changing the way you keep your own visits and routes.
 
 By [Cody Bontecou](https://isolated.tech), Whereday’s developer · Reviewed October 30, 2026
+
+## [Location history apps for Android](https://whereday.com/compare/location-history-apps-android/)
+
+Google Maps Timeline, Whereday, Dawarich, OwnTracks, GPSLogger and BasicAirData GPS Logger, sorted by need: a private journal, your own server or a plain GPX file.
+
+[Compare Android apps](https://whereday.com/compare/location-history-apps-android/)
+
+## [Travel tracker apps for iPhone](https://whereday.com/compare/travel-tracker-apps/)
+
+Polarsteps, FindPenguins, Visited, been, Countries Been, Skratch, Arc Timeline 4 and Whereday, sorted by job: trip routes, tick-off maps, day counts or always-on history.
+
+[Compare travel tracker apps](https://whereday.com/compare/travel-tracker-apps/)
 
 ## [GPS logger apps for iPhone](https://whereday.com/compare/gps-logger-apps-iphone/)
 

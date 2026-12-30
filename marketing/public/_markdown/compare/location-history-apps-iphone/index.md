@@ -16,6 +16,8 @@ iPhone keeps Significant Locations and, in Maps, Visited Places automatically on
 
 Disclosure: Whereday publishes this page and is one of the apps compared. Every app below is judged on the same criteria, and each claim about another product links to its own documentation or App Store listing.
 
+On Android? See [location history apps for Android, compared](https://whereday.com/compare/location-history-apps-android/).
+
 Pick by job: a private journal with files, look at Whereday or Arc Timeline 4; your own server, Dawarich; family members, Life360 or Find My.
 
 In this post

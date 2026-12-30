@@ -19,7 +19,7 @@ class DiskHistoryImportTest {
     private val visit=HistoryImporter.parse(HistoryExporter.render(ExportFormat.json,listOf(Visit(coordinate=point.coordinate,arrivedAt=now,name="Local correction",notes="Keep local note")),emptyList()),ExportFormat.json).visits.single()
     private fun json(visits:List<Visit>,points:List<TrackPoint>):String {
         val root=com.google.gson.JsonParser.parseString(HistoryExporter.render(ExportFormat.json,visits,points)).asJsonObject
-        // Export files omit UUIDs; these source-identity fixtures explicitly supply supported IDs.
+        // Point exports omit UUIDs, and visit exports write them in uppercase; these fixtures supply the stored form.
         root.getAsJsonArray("visits").zip(visits).forEach {(row,value)->row.asJsonObject.addProperty("id",value.id)}
         root.getAsJsonArray("points").zip(points).forEach {(row,value)->row.asJsonObject.addProperty("id",value.id)}
         return root.toString()

@@ -118,6 +118,10 @@ Whereday keeps a dated record of every day you spend in each country, on your ph
 
 ## Read next
 
+- [Heading to Australia?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-australia/)
+
+Up to 3 months per entry on an ETA.
+
 - [Heading to Mexico instead?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-mexico/)
 
 Up to 180 days per entry, the officer’s date and the FMM.

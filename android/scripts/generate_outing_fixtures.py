@@ -6,7 +6,6 @@ import hashlib
 import json
 import subprocess
 import tempfile
-from travel_mode_fixture_filter import without_travel_columns,without_travel_fields
 
 root=Path(__file__).resolve().parents[2]
 export=root/'IsoMe/Utilities/ExportService.swift'
@@ -15,9 +14,8 @@ point=root/'IsoMe/Models/LocationPoint.swift'
 travel=root/'Shared/DistanceFormatter.swift'
 harness=root/'android/scripts/fixtures/OutingFixtures.swift'
 inputs=root/'android/scripts/fixtures/outing-inputs.json'
-filter_module=root/'android/scripts/travel_mode_fixture_filter.py'
 output=root/'android/export/src/test/resources/ios-outings.json'
-provenance={str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in [export,session,point,travel,harness,inputs,filter_module]}
+provenance={str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in [export,session,point,travel,harness,inputs]}
 parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--check-source',action='store_true');args=parser.parse_args()
 if args.check_source:
     if json.loads(output.read_text())['provenance']!=provenance: raise SystemExit('Outing fixture sources changed; regenerate on macOS')
@@ -53,11 +51,5 @@ with tempfile.TemporaryDirectory(prefix='whereday-outings-') as directory:
     source.write_text(selected);main.write_bytes(harness.read_bytes())
     subprocess.run(['swiftc','-module-cache-path',str(work/'modules'),str(source),str(main),'-o',str(binary)],check=True)
     cases=json.loads(subprocess.run([str(binary),str(inputs)],capture_output=True,text=True,check=True).stdout)
-    # iOS-only travel-mode output (PARITY_RECONCILIATION.md, November 18) is removed with checks.
-    for c in cases:
-        for key in ['expectedCSV','expectedPairCSV']:
-            c[key]=without_travel_columns(c[key])
-        for key in ['expectedJSON','expectedPairJSON']:
-            for outing in c[key]['outings']: without_travel_fields(outing)
     output.write_text(json.dumps({'provenance':provenance,'cases':cases},ensure_ascii=False,indent=2)+'\n')
 print(f'Generated {len(cases)} actual iOS outing renderer fixtures')

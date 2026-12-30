@@ -1,0 +1,20 @@
+# Android photo place archive: builds the real archive over seven synthetic geotagged photo rows (two in San Francisco, two in
+# New York, three a few metres apart in London) and queries it. The screen reports photos=7 places=3, place sizes 2,2,3 and
+# three photos listed for the first place. Covers the SQLite rawQuery/execSQL arguments of PhotoPlaceArchive (retyped to
+# arrayOf<Any?> for Kotlin 2.5). DemoPhotoArchiveActivity (mapQa-only) writes the rows itself, so no photo library access,
+# permission or real photo is involved.
+# Prerequisites: the disposable QA package com.bontecou.whereday.mapqa (never com.bontecou.whereday) on an English Android
+# emulator with the mapQa build installed.
+# Side effects (QA package only): empties its journal; the archive is built in the app cache and closed again.
+version: 1
+requires:
+  platform: android
+steps:
+  - echo: Seed the synthetic photo rows, build the archive and show the result.
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+      activity: com.bontecou.whereday.DemoPhotoArchiveActivity
+  - await: { visible: { id: qa-photo-archive-result }, timeout: 30000 }
+  - await: { idle: true }
+  - await: { visible: { text: { matches: "photos=7 places=3 sizes=2,2,3 listed=.*" } }, timeout: 30000 }

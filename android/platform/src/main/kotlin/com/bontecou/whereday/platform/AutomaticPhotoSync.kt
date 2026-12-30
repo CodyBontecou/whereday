@@ -126,7 +126,11 @@ class AutomaticPhotoSync internal constructor(
     }
     suspend fun clearAll()=configure(false)
     private suspend fun handle(command:Command) {when(command) {
-        Command.Options->{val value=options.first();loaded=true;if(isEnabled!=value) {isEnabled=value;if(!isEnabled) {stopWorker();unwatch()}};attempt(false)}
+        Command.Options->{
+            // configure() already applied and attempted its own change; its echo from storage must not scan again.
+            val value=options.first();val news=!loaded || isEnabled!=value;loaded=true
+            if(news) {isEnabled=value;if(!isEnabled) {stopWorker();unwatch()};attempt(false)}
+        }
         is Command.Visible->{val wasVisible=visible;visible=command.value;if(!visible) {stopWorker();unwatch();publish(message=if(isEnabled) "Automatic photo sync resumes when Whereday is open." else null)} else if(!wasVisible) attempt(false)}
         is Command.Range->{if(map!=command.value) {map=command.value;attempt(true)}}
         is Command.Configure->{

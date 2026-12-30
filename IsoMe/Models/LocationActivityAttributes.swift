@@ -184,3 +184,53 @@ struct TodayWidgetSnapshot: Codable, Hashable {
         min(max(date.timeIntervalSince(startOfDay) / 86_400, 0), 1)
     }
 }
+
+// MARK: - Atlas snapshot for the Atlas widget
+
+/// This year's country days for the Atlas Home Screen widget: the last 30 days by country ink,
+/// the year's distinct countries and its recorded days. The app writes it into the App Group;
+/// the widget extension only reads it.
+struct AtlasWidgetSnapshot: Codable, Hashable {
+    struct Day: Codable, Hashable {
+        /// `yyyy-MM-dd`, the Atlas day identifier.
+        var day: String
+        /// Index into the Atlas country inks (home first), stable between the app and the widget.
+        var inkIndex: Int
+    }
+
+    var year: Int
+    /// Recorded days among the last 30, oldest first. Days with no record are absent.
+    var days: [Day]
+    var countryCount: Int
+    var recordedDayCount: Int
+
+    static let appGroupIdentifier = TodayWidgetSnapshot.appGroupIdentifier
+    static let userDefaultsKey = "atlasWidgetSnapshot"
+    static let widgetKind = "WheredayAtlas"
+    /// Days drawn as squares.
+    static let squareCount = 30
+
+    func save(to defaults: UserDefaults? = UserDefaults(suiteName: AtlasWidgetSnapshot.appGroupIdentifier)) {
+        guard let defaults, let encoded = try? JSONEncoder().encode(self) else { return }
+        defaults.set(encoded, forKey: Self.userDefaultsKey)
+    }
+
+    static func load(from defaults: UserDefaults? = UserDefaults(suiteName: AtlasWidgetSnapshot.appGroupIdentifier)) -> AtlasWidgetSnapshot? {
+        guard let defaults,
+              let data = defaults.data(forKey: userDefaultsKey) else { return nil }
+        return try? JSONDecoder().decode(AtlasWidgetSnapshot.self, from: data)
+    }
+
+    /// Ink index (nil for an unrecorded day) for each of the last 30 days ending today, oldest first.
+    func squares(now: Date, timeZone: TimeZone = .current) -> [Int?] {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = timeZone
+        let inkByDay = Dictionary(days.map { ($0.day, $0.inkIndex) }, uniquingKeysWith: { first, _ in first })
+        return (0..<Self.squareCount).reversed().map { offset in
+            guard let date = calendar.date(byAdding: .day, value: -offset, to: now) else { return nil }
+            let parts = calendar.dateComponents([.year, .month, .day], from: date)
+            let id = String(format: "%04d-%02d-%02d", parts.year ?? 0, parts.month ?? 0, parts.day ?? 0)
+            return inkByDay[id]
+        }
+    }
+}

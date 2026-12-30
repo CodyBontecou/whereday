@@ -31,10 +31,10 @@ struct WatchManualVisitView: View {
                         }
                         Text(snapshot.status.generatedAt, style: .relative).font(.caption2).foregroundStyle(.secondary)
                         if snapshot.status.openManualVisitCount > manualVisits.count {
-                            Text("Open iso.me on iPhone to see more visits.").font(.caption2)
+                            Text("Open Whereday on iPhone to see more visits.").font(.caption2)
                         }
                     } else {
-                        Text("Open iso.me on iPhone to refresh places and visits.")
+                        Text("Open Whereday on iPhone to refresh places and visits.")
                     }
                 }
                 Section("Check In") {

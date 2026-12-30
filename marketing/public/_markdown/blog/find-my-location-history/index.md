@@ -73,7 +73,7 @@ What each feature keeps, as Apple documents it
 | Check In (Messages, iOS 17+) | With Full data, the route travelled since the Check In started, shared only if it isn’t completed | Since that Check In started | None | Sent to your chosen contact only when triggered
 | A journal you record yourself (Whereday) | Visits and GPS route points | From the day you start recording | GPX, CSV, JSON, Markdown, GeoJSON, KML and more | On your iPhone, no account
 
-The [Significant Locations and Visited Places guide](https://whereday.com/blog/significant-locations-iphone/) covers the two Maps features in detail, and [how to see your location history on iPhone](https://whereday.com/blog/view-location-history-iphone/) lists every other place a history can live, including Google Maps Timeline.
+The [Significant Locations and Visited Places guide](https://whereday.com/blog/significant-locations-iphone/) covers the two Maps features in detail, and [check your location history on iPhone](https://whereday.com/blog/view-location-history-iphone/) lists every other place a history can live, including Google Maps Timeline.
 
 ## Can you see where someone has been on Find My?
 

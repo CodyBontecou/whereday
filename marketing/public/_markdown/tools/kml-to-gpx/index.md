@@ -141,7 +141,7 @@ Export options in Whereday are described in the [export and import reference](ht
 
 Record routes once and export them as GPX or KML for any date range. Whereday keeps your location history on your iPhone.
 
-[Download free for iPhone](https://apps.apple.com/app/id6761960794)
+[Download free for iPhone](https://apps.apple.com/app/id6761960794) [Get it on Google Play](https://play.google.com/store/apps/details?id=com.bontecou.whereday)
 
 ## Read next
 

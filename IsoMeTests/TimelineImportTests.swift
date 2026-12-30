@@ -103,6 +103,63 @@ final class TimelineImportTests: XCTestCase {
         }
     }
 
+    func testSentinelDatesAreSkippedAndValidSegmentsKept() throws {
+        func segment(_ start: String, _ end: String) -> [String: Any] {
+            ["startTime": start, "endTime": end, "visit": ["topCandidate": ["placeLocation": "geo:37.7,-122.4"]]]
+        }
+        let payload = try TimelineImportService.parse(data: json(["semanticSegments": [
+            segment("2020-01-01T00:00:00Z", "2020-01-01T01:00:00Z"),
+            segment("1970-01-01T00:00:00Z", "2020-01-01T01:00:00Z"),
+            segment("2020-01-01T00:00:00Z", "9999-12-31T23:59:59Z")]]), fileName: "Timeline.json")
+        XCTAssertEqual(payload.visits.count, 1)
+        XCTAssertEqual(payload.invalidRecordCount, 2)
+    }
+
+    /// Full path for #490: import a file with epoch-zero and year-9999 segments, reload the store, then run
+    /// the Country Days and Atlas computations that walk every day of a visit. Must finish quickly.
+    func testSentinelImportThenStoreLoadAndCountryDayAtlasComputationsFinishQuickly() async throws {
+        let device: [String: Any] = ["semanticSegments": [
+            ["startTime": "2020-01-01T10:00:00Z", "endTime": "2020-01-01T11:00:00Z",
+             "visit": ["topCandidate": ["placeLocation": "geo:37.7,-122.4"]]],
+            ["startTime": "1970-01-01T00:00:00Z", "endTime": "2020-01-01T11:00:00Z",
+             "visit": ["topCandidate": ["placeLocation": "geo:37.7,-122.4"]]],
+            ["startTime": "2020-01-01T10:00:00Z", "endTime": "9999-12-31T23:59:59Z",
+             "visit": ["topCandidate": ["placeLocation": "geo:37.7,-122.4"]]]]]
+        let place: [String: Any] = ["latitudeE7": 377_000_000, "longitudeE7": -1_224_000_000, "name": "Cafe"]
+        func placeVisit(_ start: String, _ end: String) -> [String: Any] {
+            ["placeVisit": ["location": place, "duration": ["startTimestamp": start, "endTimestamp": end]]]
+        }
+        let takeout: [String: Any] = ["timelineObjects": [
+            placeVisit("2020-01-01T10:00:00Z", "2020-01-01T11:00:00Z"),
+            placeVisit("1970-01-01T00:00:00Z", "2020-01-01T11:00:00Z"),
+            placeVisit("2020-01-01T10:00:00Z", "9999-12-31T23:59:59Z")]]
+        for (name, root) in [("Timeline.json", device), ("Records.json", takeout)] {
+            let target = try container()
+            let worker = TimelineImportService(container: target)
+            let preview = try await worker.preview(data: json(root), fileName: name)
+            XCTAssertEqual(preview.newVisitCount, 1, name)
+            XCTAssertEqual(preview.payload.invalidRecordCount, 2, name)
+            _ = try await worker.commit(preview, options: ImportOptions(includeVisits: true, includePoints: false))
+            let started = Date()
+            let visits = try ModelContext(target).fetch(FetchDescriptor<Visit>())
+            XCTAssertEqual(visits.count, 1, name)
+            let now = Date(timeIntervalSince1970: 1_800_000_000)
+            for visit in visits { visit.countryCode = "US"; visit.countryTimeZoneIdentifier = "America/Los_Angeles" }
+            let summaries = CountryDayCalculator.summaries(visits: visits, points: [], stays: [], now: now)
+            XCTAssertEqual(summaries.first?.days.count, 1, name)
+            _ = CountryAtlas(summaries: summaries).gapCount(through: "2026-12-25", year: nil)
+            XCTAssertLessThan(Date().timeIntervalSince(started), 5, name)
+        }
+    }
+
+    func testRejectedFilesCarryAUserVisibleMessage() throws {
+        for data in [Data("{".utf8), try json(["unrelated": []])] {
+            XCTAssertThrowsError(try TimelineImportService.parse(data: data, fileName: "file.json")) { error in
+                XCTAssertFalse(error.localizedDescription.isEmpty)
+            }
+        }
+    }
+
     func testIOSDeviceVisitAcceptsStringPlaceLocationAndRejectsReversedTimes() throws {
         let segment: [String: Any] = ["startTime": "2020-01-01T00:00:00Z", "endTime": "2020-01-01T01:00:00Z",
                                      "visit": ["topCandidate": ["placeLocation": "geo:37.7,-122.4"]]]

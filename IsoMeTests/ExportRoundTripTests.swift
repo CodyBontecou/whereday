@@ -247,7 +247,7 @@ final class ExportRoundTripTests: XCTestCase {
 
             switch try XCTUnwrap(properties["kind"] as? String) {
             case "visit":
-                XCTAssertEqual(Set(properties.keys), ["address", "arrivedAt", "departedAt", "durationMinutes", "kind", "locationName", "notes", "source", "confirmationStatus", "detectedLatitude", "detectedLongitude", "detectedLocationName", "detectedAddress"])
+                XCTAssertEqual(Set(properties.keys), ["address", "arrivedAt", "departedAt", "durationMinutes", "id", "kind", "locationName", "notes", "source", "confirmationStatus", "detectedLatitude", "detectedLongitude", "detectedLocationName", "detectedAddress"])
                 visits.append(NormalizedVisit(
                     latitude: coordinates[1],
                     longitude: coordinates[0],
@@ -416,6 +416,7 @@ final class ExportRoundTripTests: XCTestCase {
             "detectedLocationName",
             "detectedLongitude",
             "durationMinutes",
+            "id",
             "latitude",
             "locationName",
             "longitude",

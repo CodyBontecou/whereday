@@ -351,7 +351,7 @@ struct ImportPreviewView: View {
             .accessibilityIdentifier("import-include-visits")
 
             if preview.payload.format == .googleRaw {
-                Text("Raw location history contains points only. Visits are not inferred in this version.")
+                Text("Raw location history has no visits. Visits shown here were inferred from places where points stayed within about 120 m for 15+ minutes. Turn visits off to import points only.")
                     .font(.caption)
                     .foregroundStyle(TE.textMuted)
                     .fixedSize(horizontal: false, vertical: true)

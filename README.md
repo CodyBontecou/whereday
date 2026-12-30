@@ -43,6 +43,13 @@ Automatic background detection of places you arrive at and depart from, powered 
 ### Continuous Tracking
 High-accuracy GPS tracking that records your exact path. Configurable distance filter (5m-200m) and auto-off timer (30 min to never). Tracked points include altitude, speed, and accuracy metadata.
 
+### Smart Start (opt-in, in development)
+Smart Start is off by default. Its policy and session-source types are in `IsoMe/Services/AutoStartPolicy.swift`; Settings, CoreMotion wiring and the background-launch coordinator are still to come. The copy shown to users:
+
+> iso.me can try to start tracking when iOS reports meaningful movement, but iOS may delay or suppress background triggers. Force-quitting the app prevents automatic relaunch until you open it again. Shortcuts automations are the most reliable way to start from CarPlay, workouts, Focus modes, Bluetooth, or NFC.
+
+Native CarPlay and HealthKit workout background execution are future research, not part of the MVP. Use the Start Tracking Shortcuts action from a CarPlay, Workout, Driving Focus, Bluetooth or NFC automation instead. See [docs/smart-start.md](docs/smart-start.md).
+
 ### Save Battery When Still
 Optional (off by default) under Listening → Fine-tune. After 5 minutes within 50 m the continuous GPS rests: with Always access it stops and a 100 m geofence plus visit and significant-change monitoring wake it; with While Using access it drops to coarse updates every 100 m. Leaving the area resumes the normal sampling settings. The stay is still recorded as a visit. It needs no new permissions. See [docs/battery-and-adaptive-tracking.md](docs/battery-and-adaptive-tracking.md).
 
@@ -72,7 +79,7 @@ Google Timeline imports use **Settings > Data Import > Import File**. Select one
 
 Supported Google exports are classic Location History (`locations` with E7 coordinates and millisecond/ISO timestamps), legacy Semantic Timeline (`timelineObjects` with place visits and timed activity paths), and device Timeline (`semanticSegments` or an iOS root array, including `geo:`/degree coordinates and timed paths). On iPhone, [export Timeline data from Google Maps](https://support.google.com/maps/answer/6258979?co=GENIE.Platform%3DiOS&hl=en) and save the JSON to Files. Unzip Takeout archives first and select individual JSON files. Folders and ZIP archives are outside this MVP.
 
-Duplicate detection always skips matches within the file and against stored records. Points match at the same rounded second within 10 meters; visits match within 60 seconds of arrival, 5 minutes of departure, and 100 meters (open visits only match other open visits). Confirmation checks again before saving, preserving existing names, notes, and confirmations. These thresholds are approximate, so review the counts. Raw location history imports points only; this version does not infer visits or invent timestamps for untimed waypoints. Invalid records and unsupported entries are counted in the preview. Each file is limited to 50 MiB and 250,000 visits plus points; larger exports must be split. The pre-erase **Export everything first** backup automatically splits larger journals into numbered JSON files, including all six stored model types. Keep every part together and select all parts in one import to restore the backup. Missing, mixed, duplicate or invalid parts are rejected before anything is saved. Single-file backups remain compatible; multipart backups require an app version that supports backup format 2. Existing Whereday JSON, CSV, and Markdown imports use the same preview, and combined JSON backups preserve both visits and points.
+Duplicate detection always skips matches within the file and against stored records. Points match at the same rounded second within 10 meters; visits match within 60 seconds of arrival, 5 minutes of departure, and 100 meters (open visits only match other open visits). Confirmation checks again before saving, preserving existing names, notes, and confirmations. These thresholds are approximate, so review the counts. Raw location history imports points, and infers visits where points stayed within about 120 meters for 15 minutes or more (you can turn visits off in the preview to import points only); it does not invent timestamps for untimed waypoints. Invalid records and unsupported entries are counted in the preview. Each file is limited to 50 MiB and 250,000 visits plus points; larger exports must be split. The complete backup from **Settings › Back up journal** (also offered as **Export everything first** before clearing all data) automatically splits larger journals into numbered JSON files, including all six stored model types. Keep every part together and select all parts in one import to restore the backup. Missing, mixed, duplicate or invalid parts are rejected before anything is saved. Single-file backups remain compatible; multipart backups require an app version that supports backup format 2. Existing Whereday JSON, CSV, and Markdown imports use the same preview, and combined JSON backups preserve both visits and points.
 
 
 #### Markdown handoff to Obsidian
@@ -218,6 +225,10 @@ The app registers the `isome://` URL scheme. Currently supports:
 Contributions are welcome — bug reports, feature ideas, and pull requests. See [CONTRIBUTING.md](CONTRIBUTING.md) for the full setup guide (Xcode, signing, TestFlight) and a list of [good first issues](https://github.com/CodyBontecou/whereday/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
 
 If you want to chat about the project, design decisions, or what to build next, jump into [GitHub Discussions](https://github.com/CodyBontecou/whereday/discussions).
+
+## Support Whereday
+
+Whereday is open source. If it's useful to you, you can support its development through [GitHub Sponsors](https://github.com/sponsors/CodyBontecou) or [Ko-fi](https://ko-fi.com/codybontecou).
 
 ## License
 

@@ -22,7 +22,8 @@ data class SavedPlaceImportPlan(val entries:List<SavedPlaceImportEntry>,val summ
                 val match=index.nearest(place)
                 if(match==null) {added++;index.insert(place);SavedPlaceImportEntry(place,place.id,SavedPlaceImportAction.add)}
                 else if(policy==SavedPlaceDuplicatePolicy.keepExisting) {skipped++;SavedPlaceImportEntry(place,match.id,SavedPlaceImportAction.skip)}
-                else {updated++;index.insert(place.copy(id=match.id));SavedPlaceImportEntry(place,match.id,SavedPlaceImportAction.update)}
+                else {updated++;val kept=place.copy(kind=match.kind,notes=match.notes) // CSV rows carry no kind or notes, so an update keeps the place's own.
+                    index.insert(kept.copy(id=match.id));SavedPlaceImportEntry(kept,match.id,SavedPlaceImportAction.update)}
             }
             return SavedPlaceImportPlan(entries,SavedPlaceImportSummary(added,updated,skipped))
         }

@@ -47,10 +47,10 @@ class OutingExportTest {
         val nulls=JsonParser.parseString(w.toString()).asJsonObject["outings"].asJsonArray.single().asJsonObject
         assertFalse(nulls.has("endedAt"));assertFalse(nulls.has("notes"));assertFalse(nulls.has("startLatitude"))
     }
-    @Test fun outingCsvHasNineteenColumnsAndEscapesQuotesAndMultilineNotes()=runBlocking {
+    @Test fun outingCsvHasTwentyOneColumnsAndEscapesQuotesAndMultilineNotes()=runBlocking {
         val s=summary(RecordingSession("comma,id",start,start.plusSeconds(60),"Title \"quoted\"","hello,world\nnext"))
         val w=StringWriter();StreamingOutingExporter.write(w,s,source,ExportFormat.csv,generatedAt=start)
-        assertEquals(19,w.toString().lineSequence().first().split(',').size)
+        assertEquals(21,w.toString().lineSequence().first().split(',').size)
         assertTrue(w.toString().contains("\"comma,id\",\"Title \"\"quoted\"\"\",3,"))
         assertTrue(w.toString().contains("\"hello,world\nnext\""));assertFalse(w.toString().contains('\r'))
         // Swift's current Character-based newline check misses a CRLF grapheme. Keep valid CSV here.

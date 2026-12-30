@@ -120,7 +120,7 @@ Visits and route points describe different parts of your day, but they share the
 
 ## Choose a battery tradeoff
 
-Visit monitoring and detailed GPS run together while tracking is on. Stop recording when you finish, or choose an auto-stop timer. High-accuracy GPS uses battery; there is no universal battery-life promise.
+Visit monitoring and detailed GPS run together while tracking is on. Stop recording when you finish, or choose an auto-stop timer. High-accuracy GPS uses battery; there is no universal battery-life promise. The optional Save battery when still setting (off by default) rests the GPS after 5 minutes in one place, and a Record points interval of 1 minute or more rests it between points.
 
 - For a walk or trip, start a route deliberately and stop it when finished.
 - Try a 25–50 meter distance filter for a longer day, then inspect a short test route. A larger filter can reduce detail; choose it for your use case rather than assuming maximum precision is always better.

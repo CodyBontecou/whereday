@@ -275,6 +275,7 @@ struct VisitQuickView: View {
         Button {
             saveName()
             viewModel.confirmVisit(visit)
+            AppReviewPromptCoordinator.shared.recordSuccess(.visitConfirmed)
         } label: {
             actionLabel("Confirm", filled: true)
         }

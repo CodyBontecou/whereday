@@ -74,7 +74,7 @@ A sparse route can come from the chosen distance filter, rejected GPS fixes, or 
 
 If the route is visible in Whereday but absent from a file, choose Points in Export, select the same dates, and review accuracy and glitch filters in Preview. A Visits GPX contains stops rather than the continuous path. Follow the [GPX export walkthrough](https://whereday.com/blog/record-iphone-route-gpx/) for file checks.
 
-If you are changing settings to manage energy use, use the [battery comparison checklist](https://whereday.com/blog/iphone-location-tracking-battery/). A larger distance filter still requests high-accuracy GPS and cannot recreate points from before the change.
+If you are changing settings to manage energy use, use the [battery comparison checklist](https://whereday.com/blog/iphone-location-tracking-battery/). A larger distance filter on its own does not rest the GPS (Save battery when still or a time interval of 1 minute or more does), and no setting can recreate points from before the change.
 
 ## 3. Check visits separately from the path
 

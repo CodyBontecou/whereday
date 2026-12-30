@@ -1,0 +1,45 @@
+# The Atlas Home Screen widget's link (whereday://atlas, set with widgetURL) selects the Atlas tab
+# while the app is running. The test sends the exact URL a widget tap sends; the widget gallery is
+# not driven here (the springboard cannot be driven reliably on the runner).
+# Prerequisites: an iOS simulator with a Debug install of Whereday.
+# Side effects: --seed-screenshot-data replaces all data with synthetic sample days.
+# Coordinate exceptions: the system prompts have no ids. A fresh install asks for notifications
+# (Don't Allow at 0.316, 0.593) and the first whereday:// link asks "Open in Whereday?" (Open at
+# 0.684, 0.542). Where a prompt has already been answered, the tap lands on empty or harmless
+# space (the map; the right of the Atlas legend).
+version: 1
+requires:
+  platform: ios
+steps:
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --seed-screenshot-data
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - echo: Let a first-run notification prompt appear, answer it, then wait for the map.
+  - wait: 6000
+  - tap: { x: 0.316, y: 0.593 }
+  - wait: 1000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: map-range-today
+      timeoutMs: 30000
+  - echo: Send the widget link; the Atlas header must appear.
+  - tool: open-url
+    args:
+      url: whereday://atlas
+  - wait: 1500
+  - tap: { x: 0.684, y: 0.542 }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: atlas-header
+      timeoutMs: 20000

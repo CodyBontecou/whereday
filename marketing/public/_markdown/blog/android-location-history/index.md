@@ -67,7 +67,7 @@ What each Android history source keeps, as Google documents it
 | Web & App Activity | Activity across Google services plus the general area, not precise location | Saved location metadata is deleted after 30 days | None described on Google’s page | Your Google Account
 | A journal you record yourself (Whereday) | Visits and GPS route points | From the day you start recording | GPX, CSV, JSON, Markdown and KML | On your phone, no account
 
-Sources: Google’s [Timeline](https://support.google.com/maps/answer/6258979?co=GENIE.Platform%3DAndroid&hl=en), [Maps history](https://support.google.com/maps/answer/3137804?co=GENIE.Platform%3DAndroid&hl=en) and [location data](https://policies.google.com/technologies/location-data) pages, and [Find Hub help](https://support.google.com/android/answer/3265955?hl=en). Google’s Maps history page says deleting Maps history doesn’t remove Timeline visits. For Maps history on Android, tap your profile picture, then Your data in Maps, then Search Services History.
+Sources: Google’s [Timeline](https://support.google.com/maps/answer/6258979?co=GENIE.Platform%3DAndroid&hl=en), [Maps history](https://support.google.com/maps/answer/3137804?co=GENIE.Platform%3DAndroid&hl=en) and [location data](https://policies.google.com/technologies/location-data) pages, and [Find Hub help](https://support.google.com/android/answer/3265955?hl=en). Google’s Maps history page says deleting Maps history doesn’t remove Timeline visits. For Maps history on Android, tap your profile picture, then Your data in Maps, then Search Services History. To list places you’ve been or see one place’s visits, see [Google Maps visited places](https://whereday.com/blog/google-maps-visited-places/).
 
 ## Timeline empty, missing days or not working
 
@@ -113,7 +113,7 @@ Whereday for Android (Android 10 and later, on Google Play) is a location journa
 - Import: a Google Timeline JSON export (“Import a Google Timeline or Whereday backup” in onboarding).
 - Export: GPX, CSV, JSON, Markdown and KML. See [what a GPX file is](https://whereday.com/blog/what-is-a-gpx-file/).
 - Storage: your journal stays on the device, and Android cloud backup is turned off for its data. The [privacy page](https://whereday.com/privacy#android) lists the few network requests it makes.
-- Comparing apps? See [Google Timeline alternatives](https://whereday.com/compare/google-timeline-alternatives-iphone/).
+- Comparing apps? See [location history apps for Android](https://whereday.com/compare/location-history-apps-android/).
 - Price: on Android, Google Play offers Weekly $2.99 or Yearly $29.99 with a 7-day free trial, or Lifetime $49.99. Family plans are App Store only.
 
 The honest limit: Whereday records from the day you start tracking. It can import a Google Timeline export, but it can’t read Google’s on-device Timeline directly, and it can’t recover earlier places. To look up a past day on iPhone, see [where you were on a specific date](https://whereday.com/blog/iphone-location-history-by-date/).
@@ -173,6 +173,10 @@ Whereday records your own visits and routes on your phone from the day you insta
 Google details checked December 4, 2026 (the absence of a deletion deadline on the Android, iOS and Computer help pages, December 17, 2026) against Google Maps Help (Manage your Google Maps Timeline, Android; Manage your Maps history, Android), Google Account Help (Manage your Timeline data), Google’s location data page, the Find Hub help page, and Google’s December 12, 2023 Timeline announcement. Menus can vary by device and Google can change them. Whereday features follow the Android app and the [privacy page](https://whereday.com/privacy). The screenshot shows Whereday with invented data.
 
 ## Read next
+
+- [See every place you’ve been](https://whereday.com/blog/google-maps-visited-places/)
+
+Places tab, one place’s visits, and why the list is empty.
 
 - [Is Timeline still available?](https://whereday.com/blog/google-maps-timeline/)
 

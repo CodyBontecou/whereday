@@ -5,6 +5,7 @@ struct ExportOptions {
     var includePointAltitude=true,includePointSpeed=true,includePointAccuracy=true,includePointOutlierFlag=true
 }
 struct Visit {
+    let id = UUID(uuidString: "8E0C7C1D-3E1B-4C33-9A41-6D3C1B2A0001")!
     var arrivedAt:Date
     var latitude=0.0,longitude=0.0
     var departedAt:Date?=nil,locationName:String?=nil,customName:String?=nil,address:String?=nil,notes:String?=nil
@@ -25,7 +26,7 @@ var results:[[String:Any]]=[]
 for input in inputs {
     let start=date(input["start"])!,end=date(input["end"]),now=date(input["now"])!
     let inferred=input["inferred"] as! Bool
-    let stored=inferred ? nil : RecordingSession(startedAt:start,endedAt:end,customName:input["title"] as? String,notes:input["notes"] as? String)
+    let stored=inferred ? nil : RecordingSession(startedAt:start,endedAt:end,customName:input["title"] as? String,notes:input["notes"] as? String,travelModeRawValue:input["travelMode"] as? String,travelModeSourceRawValue:input["travelModeSource"] as? String)
     let points=(input["points"] as! [[String:Any]]).map {p in
         LocationPoint(latitude:number(p,"lat")!,longitude:number(p,"lon")!,timestamp:date(p["time"])!,altitude:number(p,"altitude"),speed:number(p,"speed"),horizontalAccuracy:number(p,"accuracy") ?? 5,isOutlier:p["outlier"] as! Bool)
     }

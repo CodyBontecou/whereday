@@ -10,6 +10,9 @@ private func require(_ condition: @autoclosure () -> Bool, _ message: String) th
     if !condition() { throw BackupCheckFailure(description: message) }
 }
 
+/// The app's Atlas widget refresh lives in a UIKit/ActivityKit file; these host-only checks have no widget.
+enum AtlasWidgetPublisher { static func requestRefresh() {} }
+
 @main
 private struct BackupRoundTripAcceptance {
     private static let time = Date(timeIntervalSince1970: 1_780_000_000.125)

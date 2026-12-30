@@ -143,7 +143,7 @@ No. For a PR under 5 years, the period starts on the day you became a PR ([IRCC 
 
 Whereday logs which country you’re in each day on your iPhone, so your 730-day count is ready when you renew your PR card.
 
-[Download free for iPhone](https://apps.apple.com/app/id6761960794)
+[Download free for iPhone](https://apps.apple.com/app/id6761960794) [Get it on Google Play](https://play.google.com/store/apps/details?id=com.bontecou.whereday)
 
 ## Read next
 

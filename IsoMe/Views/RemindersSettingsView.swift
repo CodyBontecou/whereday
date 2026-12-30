@@ -1,11 +1,13 @@
 import SwiftUI
 import UserNotifications
 
-/// Settings › Reminders: the evening recap's frequency, time and privacy, with a preview of the next one.
+/// Settings › Reminders: the evening recap's frequency, time and privacy, with a preview of the next one,
+/// and the alert sent when the app is closed while recording.
 struct RemindersSettingsView: View {
     @ObservedObject private var scheduler = RecapReminderScheduler.shared
     @ObservedObject private var storeManager = StoreManager.shared
     @AppStorage("usesMetricDistanceUnits") private var usesMetricDistanceUnits = true
+    @AppStorage(TrackingClosedAlert.enabledKey) private var closedAlertOn = true
     @Environment(\.openURL) private var openURL
 
     private var settings: RecapReminderSettings { scheduler.settings }
@@ -22,7 +24,7 @@ struct RemindersSettingsView: View {
                     .padding(.horizontal, 16)
                     .padding(.top, 16)
 
-                if !isOff, scheduler.authorizationStatus == .denied {
+                if !isOff || closedAlertOn, scheduler.authorizationStatus == .denied {
                     deniedCard
                         .padding(.horizontal, 16)
                         .padding(.top, 12)
@@ -35,6 +37,10 @@ struct RemindersSettingsView: View {
                 optionsCard
                     .padding(.horizontal, 16)
                     .padding(.top, 12)
+
+                BackPageLabel("RECORDING")
+                closedAlertCard
+                    .padding(.horizontal, 16)
 
                 if let trialEnds = storeManager.activeTrialEnds {
                     trialCard(trialEnds)
@@ -103,7 +109,7 @@ struct RemindersSettingsView: View {
             } label: {
                 BackPageRowLabel(
                     title: Text("Notifications are off for Whereday"),
-                    subtitle: Text("Recaps can’t appear until you allow notifications. Opens iOS Settings."),
+                    subtitle: Text("Reminders can’t appear until you allow notifications. Opens iOS Settings."),
                     accessory: .external,
                     minHeight: 60
                 )
@@ -251,6 +257,33 @@ struct RemindersSettingsView: View {
             settings[keyPath: keyPath]
         } set: { value in
             scheduler.update { $0[keyPath: keyPath] = value }
+        }
+    }
+
+    // MARK: Closed while recording
+
+    private var closedAlertCard: some View {
+        BackPageCard {
+            BackPageToggleRow(title: "When Whereday is closed",
+                              subtitle: "Swiping the app away stops recording. Get an alert so you can reopen it.",
+                              isOn: $closedAlertOn)
+                .accessibilityIdentifier("reminders-closed-alert")
+                .onChange(of: closedAlertOn) { _, isOn in
+                    if isOn { Task { await scheduler.requestAuthorizationIfUndetermined() } }
+                }
+            // On by default, so people who were never asked need a way to be asked.
+            if closedAlertOn, scheduler.authorizationStatus == .notDetermined {
+                BackPageDivider()
+                Button {
+                    Task { await scheduler.requestAuthorizationIfUndetermined() }
+                } label: {
+                    BackPageRowLabel(title: Text("Allow notifications"),
+                                     subtitle: Text("This alert can’t appear until you do."),
+                                     accessory: .none)
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("reminders-closed-alert-allow")
+            }
         }
     }
 

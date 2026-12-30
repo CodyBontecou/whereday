@@ -1,12 +1,14 @@
 package com.bontecou.whereday
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.material.icons.outlined.Info
@@ -58,7 +60,7 @@ import com.bontecou.whereday.platform.AppGraph
 import kotlinx.coroutines.launch
 import java.time.*
 
-@OptIn(ExperimentalLayoutApi::class,ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalLayoutApi::class,ExperimentalMaterial3Api::class,androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable internal fun TimelineScreen(graph: AppGraph, model: JournalViewModel, metric: Boolean, showOnMap: (RecordingSession) -> Unit,onVisitOpened:((Visit)->Unit)?=null,visitInspectionActive:Boolean=false,today:TodayChrome?=null,onClose:(()->Unit)?=null) {
     val day by model.timelineDay.collectAsStateWithLifecycle()
     val state by model.timelineWindow.collectAsStateWithLifecycle()
@@ -74,6 +76,7 @@ import java.time.*
     var selectedDayScoped by rememberSaveable { mutableStateOf(false) }
     var editing by rememberSaveable(stateSaver=VisitEditorVisitSaver) { mutableStateOf<Visit?>(null) }
     var adding by rememberSaveable { mutableStateOf(false) }
+    var suggestingFromPhotos by rememberSaveable { mutableStateOf(false) }
     var openedVisitId by rememberSaveable { mutableStateOf<String?>(null) }
     // Settings saves (an outing's export format) and returning from another activity (the Save picker) restart
     // timelineWindow, which emits Loading first. Keep the last loaded window so an open inferred outing does not flip to
@@ -128,6 +131,17 @@ import java.time.*
         } }
         if(today!=null && isToday) item {
             today.access?.let {RecordingAccessNotice(it,today.onAccessOptions,contentPadding=PaddingValues(start=16.dp,end=16.dp,top=4.dp,bottom=8.dp))}
+        }
+        item("timeline-photo-suggestions") {
+            val shape=RoundedCornerShape(28.dp)
+            Row(Modifier.fillMaxWidth().padding(horizontal=16.dp).padding(top=8.dp).clip(shape).border(1.dp,wd.border,shape).clickable(role=Role.Button) {suggestingFromPhotos=true}
+                .padding(start=20.dp,end=16.dp,top=12.dp,bottom=12.dp).testTag("timeline-photo-suggestions"),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(16.dp)) {
+                Column(Modifier.weight(1f)) {
+                    Text(stringResource(R.string.photo_suggestions_entry_title),style=MaterialTheme.typography.bodyLarge.copy(fontWeight=FontWeight.Medium),color=wd.textPrimary)
+                    Text(stringResource(R.string.photo_suggestions_entry_body),style=MaterialTheme.typography.bodyMedium,color=wd.textMuted)
+                }
+                Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight,null,Modifier.size(24.dp),tint=wd.textPrimary)
+            }
         }
         when(val current=state) {
             WindowState.Loading -> item { WdLoading(Modifier.padding(top=24.dp)) }
@@ -274,9 +288,14 @@ import java.time.*
                         val session=entry.session ?: entry.inferred!!.let { RecordingSession(it.id,it.startedAt,it.endedAt) }
                         val live=session.endedAt==null
                         val label=session.name?.takeIf {it.isNotBlank()} ?: stringResource(if(entry.inferred!=null) R.string.timeline_inferred else R.string.timeline_outing)
-                        val parts=listOfNotNull(label,entry.inferred?.let {distanceText(it.summary.distanceMeters,metric,locale)},
+                        val modeLabel=session.travelMode?.let {travelModeLabel(it)}
+                        val parts=listOfNotNull(label,modeLabel,entry.inferred?.let {distanceText(it.summary.distanceMeters,metric,locale)},
                             if(live) stringResource(R.string.timeline_recording) else journalDuration(session.startedAt,session.endedAt!!))
-                        Row(rowModifier.clickable { selectedDayScoped=entry.session!=null && session.id in partial;selectedSession=session.id }.heightIn(min=32.dp).padding(horizontal=20.dp,vertical=2.dp).testTag("today-move-${session.id}"),
+                        // An outing's transport mode is changed with a long press, as on iOS; an inferred outing is saved as a stored one on the first choice.
+                        var modeMenu by remember(session.id) {mutableStateOf(false)}
+                        val modeScope=rememberCoroutineScope()
+                        val modeAction=stringResource(R.string.outing_transport_mode)
+                        Row(rowModifier.combinedClickable(onLongClick={modeMenu=true},onLongClickLabel=modeAction) { selectedDayScoped=entry.session!=null && session.id in partial;selectedSession=session.id }.heightIn(min=32.dp).padding(horizontal=20.dp,vertical=2.dp).testTag("today-move-${session.id}"),
                             horizontalArrangement=Arrangement.spacedBy(12.dp),verticalAlignment=Alignment.CenterVertically) {
                             Spacer(Modifier.width(journalClockWidth))
                             Box(Modifier.width(14.dp).height(28.dp).drawBehind {
@@ -289,6 +308,15 @@ import java.time.*
                                 Text(parts.drop(1).joinToString(" · ",prefix="· "),style=WdType.caption2,color=if(live) wd.inkRust else wd.textMuted)
                             }
                             Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight,stringResource(R.string.timeline_view_outing),Modifier.size(16.dp),tint=wd.textMuted)
+                            WorkspaceDropdownMenu(modeMenu,{modeMenu=false}) {
+                                travelModeChoices.forEach {choice->
+                                    val selected=(session.travelMode?.name ?: TRAVEL_MODE_AUTOMATIC)==choice
+                                    DropdownMenuItem(text={Text(travelModeChoiceLabel(choice),style=MaterialTheme.typography.bodyLarge.copy(fontWeight=if(selected) FontWeight.SemiBold else FontWeight.Normal),color=wd.textPrimary)},
+                                        trailingIcon=if(selected) {{Icon(Icons.Filled.Check,null,Modifier.size(18.dp),tint=wd.accent)}} else null,
+                                        modifier=Modifier.semantics {testTagsAsResourceId=true}.testTag("today-move-mode-$choice"),
+                                        onClick={modeMenu=false;modeScope.launch {runCatching {graph.history.setOutingTravelMode(session.id,TravelMode.entries.firstOrNull {it.name==choice},entry.inferred)}.onFailure {if(it is kotlinx.coroutines.CancellationException) throw it}}})
+                                }
+                            }
                         }
                     }
                 }
@@ -320,6 +348,7 @@ import java.time.*
             DatePicker(state,colors=DatePickerDefaults.colors(containerColor=wd.containerHigh,selectedDayContainerColor=wd.accent,selectedDayContentColor=wd.surface,todayDateBorderColor=wd.accent,todayContentColor=wd.accent))
         }
     }
+    if(suggestingFromPhotos) PhotoVisitSuggestionsSheet(graph) {suggestingFromPhotos=false}
     if(adding || editing!=null) {
         val expected=editing
         VisitEditor(graph,expected,{adding=false;editing=null},{value,reuse,remember,overlap->graph.history.saveVisit(value,expected,reuse,remember,overlap)},expected?.let {value->{graph.history.deleteVisit(value)}},

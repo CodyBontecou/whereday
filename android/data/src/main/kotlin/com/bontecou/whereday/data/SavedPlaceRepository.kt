@@ -40,7 +40,7 @@ class SavedPlaceRepository(private val database:HistoryDatabase) {
     }
     suspend fun save(place:SavedPlace,expected:SavedPlace?)=withContext(Dispatchers.IO) {
         database.writeTransaction {
-            val normalized=place.copy(name=place.name.trim(),address=place.address?.trim()?.ifEmpty {null})
+            val normalized=place.copy(name=place.name.trim(),address=place.address?.trim()?.ifEmpty {null},notes=place.notes?.takeIf {it.isNotBlank()})
             val existing=database.history().place(place.id)?.value
             if(existing!=normalized) {
                 if(existing!=expected) throw SavedPlacesChanged()
@@ -52,6 +52,20 @@ class SavedPlaceRepository(private val database:HistoryDatabase) {
         database.writeTransaction {
             if(database.history().place(expected.id)?.value!=expected) throw SavedPlacesChanged()
             database.history().deletePlace(expected.id)
+        }
+    }
+    /** Folds `removed` into `kept`: matching visits take the kept name, the kept place absorbs the removed one's details, and the removed place is deleted. */
+    suspend fun merge(kept:SavedPlace,removed:SavedPlace,now:java.time.Instant=java.time.Instant.now()):SavedPlaceMergePlan=withContext(Dispatchers.IO) {
+        require(kept.id!=removed.id)
+        database.writeTransaction {
+            if(database.history().place(kept.id)?.value!=kept || database.history().place(removed.id)?.value!=removed) throw SavedPlacesChanged()
+            val places=database.history().places().map {it.value}
+            val visits=database.history().rangeVisits(java.time.Instant.EPOCH,now.plusSeconds(86_400)).map {it.value}
+            val plan=SavedPlaceMergePlan.build(kept,removed,places,visits)
+            visits.filter {it.id in plan.renamedVisitIds}.forEach {database.history().put(VisitRow(it.copy(name=plan.keptName,updatedAt=now)))}
+            database.history().put(PlaceRow(SavedPlaceMergePlan.mergedPlace(kept,removed,plan)))
+            database.history().deletePlace(removed.id)
+            plan
         }
     }
 }

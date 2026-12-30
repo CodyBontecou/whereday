@@ -50,4 +50,25 @@ class ExportSettingsTest {
             assertNull(reset.error);assertEquals(ExportSelection(),ExportSelectionCodec.decode(preferences.settings.first().exportConfiguration))
         } finally {controller?.close();preferences.update {original}}
     }
+
+    @Test fun recipesSeedOnceAndPersistAcrossControllerRecreation()=runBlocking {
+        val context=InstrumentationRegistry.getInstrumentation().targetContext
+        check(context.packageName!="com.bontecou.whereday")
+        val preferences=AppPreferences(context);val original=preferences.settings.first()
+        var controller:ExportSettingsController?=null
+        try {
+            preferences.update {it.copy(exportConfiguration=null,exportRecipes=null,exportRecipesSeeded=false)}
+            val first=ExportSettingsController(preferences);controller=first
+            val examples=ExportRecipe.examples("Daily note","Weekly GPX")
+            first.seedRecipes(examples);first.seedRecipes(ExportRecipe.examples("Again","Again too"))
+            assertFalse(first.saveRecipe("  ",ExportSelection()))
+            assertTrue(first.saveRecipe(" Mine ",ExportSelection(format=ExportFormat.csv)))
+            first.deleteRecipe(examples[0].id);first.close()
+            val restored=ExportSettingsController(preferences);controller=restored
+            val recipes=withTimeout(5000) {restored.recipes.first {it!=null}}!!
+            assertEquals(listOf("Weekly GPX","Mine"),recipes.map {it.name});assertEquals(examples[1],recipes[0])
+            // Recipes never touch the current selection.
+            assertNull(preferences.settings.first().exportConfiguration)
+        } finally {controller?.close();preferences.update {original}}
+    }
 }

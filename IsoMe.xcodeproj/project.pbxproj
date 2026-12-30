@@ -7,6 +7,15 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		E1A1E000000000000000000E /* MileageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1A1E000000000000000000D /* MileageTests.swift */; };
+		E1A1E000000000000000000C /* MileageReportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1A1E000000000000000000B /* MileageReportService.swift */; };
+		E1A1E000000000000000000A /* MileageReportOptions.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1A1E0000000000000000009 /* MileageReportOptions.swift */; };
+		E1A1E0000000000000000008 /* MileageRateProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1A1E0000000000000000007 /* MileageRateProvider.swift */; };
+		E1A1E0000000000000000006 /* MileageDistanceCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1A1E0000000000000000005 /* MileageDistanceCalculator.swift */; };
+		E1A1E0000000000000000004 /* Vehicle.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1A1E0000000000000000003 /* Vehicle.swift */; };
+		E1A1E0000000000000000002 /* Trip.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1A1E0000000000000000001 /* Trip.swift */; };
+		B7E10A0100000000000000C4 /* AutoStartPolicyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7E10A0100000000000000C3 /* AutoStartPolicyTests.swift */; };
+		B7E10A0100000000000000C2 /* AutoStartPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7E10A0100000000000000C1 /* AutoStartPolicy.swift */; };
 		C4A9E1000000000000000002 /* Changelog.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4A9E1000000000000000001 /* Changelog.swift */; };
 		C4A9E1000000000000000004 /* CHANGELOG.md in Resources */ = {isa = PBXBuildFile; fileRef = C4A9E1000000000000000003 /* CHANGELOG.md */; };
 		C4A9E1000000000000000006 /* ChangelogParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4A9E1000000000000000005 /* ChangelogParserTests.swift */; };
@@ -18,6 +27,7 @@
 		0B0A00000000000000000106 /* OnboardingFreeWeekViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B0A00000000000000000006 /* OnboardingFreeWeekViews.swift */; };
 		0B0A00000000000000000107 /* OnboardingFreeWeekTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B0A00000000000000000007 /* OnboardingFreeWeekTests.swift */; };
 		0C0B00000000000000000104 /* RecapReminderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C0B00000000000000000004 /* RecapReminderTests.swift */; };
+		0C0C00000000000000000104 /* TrackingClosedAlertTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C0C00000000000000000004 /* TrackingClosedAlertTests.swift */; };
 		0D1D00000000000000000102 /* DayDistanceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D1D00000000000000000002 /* DayDistanceTests.swift */; };
 		0B0A00000000000000000108 /* StoreKitQASessionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B0A00000000000000000008 /* StoreKitQASessionTests.swift */; };
 		0B0A00000000000000000F08 /* SwitchToLifetimeStoreKitTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B0A00000000000000000F00 /* SwitchToLifetimeStoreKitTests.swift */; };
@@ -33,9 +43,12 @@
 		B05100000000000000000003 /* PaidTrackingMigration.swift in Sources */ = {isa = PBXBuildFile; fileRef = B05100000000000000000001 /* PaidTrackingMigration.swift */; };
 		FA110004212F000100000004 /* IsoMe.storekit in Resources */ = {isa = PBXBuildFile; fileRef = FA110003212F000000000003 /* IsoMe.storekit */; };
 		75CA00000000000000009902 /* WatchManualVisitTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75CA00000000000000009901 /* WatchManualVisitTests.swift */; };
+		F3DCEC8ADF4641F4AFEBB1BB /* VisitInferenceServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E371E5863464D0AB0D58072 /* VisitInferenceServiceTests.swift */; };
 		F2DCEC8ADF4641F4AFEBB1BA /* TimelineImportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E371E5863464D0AB0D58071 /* TimelineImportTests.swift */; };
 		2CC3A28B9A3146D59DF28C11 /* ImportPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BF3AA76C3AB454B8655127B /* ImportPreviewView.swift */; };
+		6080A1B2C3D4E5F600000004 /* JournalBackupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6080A1B2C3D4E5F600000003 /* JournalBackupView.swift */; };
 		D4F646027F3544B28CA1C8ED /* TimelineImportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EF988D99D664DF8A3F3B0B4 /* TimelineImportService.swift */; };
+		B30F32016A3C45B08E910CC3 /* VisitInferenceService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26C93238ACDE4723BBB542B7 /* VisitInferenceService.swift */; };
 		A30F32016A3C45B08E910CC2 /* GoogleTimelineImportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16C93238ACDE4723BBB542B6 /* GoogleTimelineImportService.swift */; };
 		C0DE05010000000000000002 /* Fixtures in Resources */ = {isa = PBXBuildFile; fileRef = C0DE05010000000000000001 /* Fixtures */; };
 		A0660313000100000000A003 /* PhotoVisitClustererTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0660313000000000000A003 /* PhotoVisitClustererTests.swift */; };
@@ -63,6 +76,7 @@
 		5F000002212F000100000001 /* DailyExportScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F000002212F000000000001 /* DailyExportScheduler.swift */; };
 		0C0B00000000000000000102 /* RecapReminderScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C0B00000000000000000002 /* RecapReminderScheduler.swift */; };
 		0C0B00000000000000000101 /* RecapReminders.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C0B00000000000000000001 /* RecapReminders.swift */; };
+		0C0C00000000000000000101 /* TrackingClosedAlert.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C0C00000000000000000001 /* TrackingClosedAlert.swift */; };
 		5F000005212F000100000001 /* IntervalExportScheduleDateMath.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F000005212F000000000001 /* IntervalExportScheduleDateMath.swift */; };
 		5F000006212F000100000001 /* ScheduledExportMergeStrategies.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F000006212F000000000001 /* ScheduledExportMergeStrategies.swift */; };
 		5F000007212F000100000001 /* IntervalScheduledExportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F000007212F000000000001 /* IntervalScheduledExportTests.swift */; };
@@ -240,7 +254,9 @@
 		F0A73500212F00010000F0A7 /* IBMPlexMono-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F0A70005212F00000000F0A7 /* IBMPlexMono-SemiBold.ttf */; };
 		F0A74500212F00010000F0A7 /* IBMPlexMono-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F0A70005212F00000000F0A7 /* IBMPlexMono-SemiBold.ttf */; };
 		D362A9E546FD488DA87D3E03 /* WheredayBackupService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 393B7133DA6C49FA9333C111 /* WheredayBackupService.swift */; };
+		6080A1B2C3D4E5F600000002 /* JournalBackupService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6080A1B2C3D4E5F600000001 /* JournalBackupService.swift */; };
 		FDFB1C9B057842D2AEAF9F09 /* WheredayBackupTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 644670CB99144980BD7FC378 /* WheredayBackupTests.swift */; };
+		6080A1B2C3D4E5F600000006 /* JournalBackupTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6080A1B2C3D4E5F600000005 /* JournalBackupTests.swift */; };
 		A1B2C3D4E5F60718293A4B5C /* TravelModeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B5D /* TravelModeTests.swift */; };
 		75CA00000000000000000002 /* WatchVisitCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75CA00000000000000000001 /* WatchVisitCommands.swift */; };
 		75CA00000000000000000003 /* WatchVisitCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75CA00000000000000000001 /* WatchVisitCommands.swift */; };
@@ -321,6 +337,15 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		E1A1E000000000000000000D /* MileageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MileageTests.swift; sourceTree = "<group>"; };
+		E1A1E000000000000000000B /* MileageReportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MileageReportService.swift; sourceTree = "<group>"; };
+		E1A1E0000000000000000009 /* MileageReportOptions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MileageReportOptions.swift; sourceTree = "<group>"; };
+		E1A1E0000000000000000007 /* MileageRateProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MileageRateProvider.swift; sourceTree = "<group>"; };
+		E1A1E0000000000000000005 /* MileageDistanceCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MileageDistanceCalculator.swift; sourceTree = "<group>"; };
+		E1A1E0000000000000000003 /* Vehicle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Vehicle.swift; sourceTree = "<group>"; };
+		E1A1E0000000000000000001 /* Trip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Trip.swift; sourceTree = "<group>"; };
+		B7E10A0100000000000000C3 /* AutoStartPolicyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutoStartPolicyTests.swift; sourceTree = "<group>"; };
+		B7E10A0100000000000000C1 /* AutoStartPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutoStartPolicy.swift; sourceTree = "<group>"; };
 		C4A9E1000000000000000001 /* Changelog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Changelog.swift; sourceTree = "<group>"; };
 		C4A9E1000000000000000003 /* CHANGELOG.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = CHANGELOG.md; sourceTree = "<group>"; };
 		C4A9E1000000000000000005 /* ChangelogParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChangelogParserTests.swift; sourceTree = "<group>"; };
@@ -332,6 +357,7 @@
 		0B0A00000000000000000006 /* OnboardingFreeWeekViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Onboarding/OnboardingFreeWeekViews.swift; sourceTree = "<group>"; };
 		0B0A00000000000000000007 /* OnboardingFreeWeekTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingFreeWeekTests.swift; sourceTree = "<group>"; };
 		0C0B00000000000000000004 /* RecapReminderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecapReminderTests.swift; sourceTree = "<group>"; };
+		0C0C00000000000000000004 /* TrackingClosedAlertTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackingClosedAlertTests.swift; sourceTree = "<group>"; };
 		0D1D00000000000000000002 /* DayDistanceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayDistanceTests.swift; sourceTree = "<group>"; };
 		0B0A00000000000000000008 /* StoreKitQASessionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreKitQASessionTests.swift; sourceTree = "<group>"; };
 		0B0A00000000000000000F00 /* SwitchToLifetimeStoreKitTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwitchToLifetimeStoreKitTests.swift; sourceTree = "<group>"; };
@@ -345,9 +371,12 @@
 		CA1E00870000000000000002 /* TEActionContrastTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TEActionContrastTests.swift; sourceTree = "<group>"; };
 		B05100000000000000000001 /* PaidTrackingMigration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaidTrackingMigration.swift; sourceTree = "<group>"; };
 		75CA00000000000000009901 /* WatchManualVisitTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchManualVisitTests.swift; sourceTree = "<group>"; };
+		9E371E5863464D0AB0D58072 /* VisitInferenceServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisitInferenceServiceTests.swift; sourceTree = "<group>"; };
 		8E371E5863464D0AB0D58071 /* TimelineImportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimelineImportTests.swift; sourceTree = "<group>"; };
 		2BF3AA76C3AB454B8655127B /* ImportPreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportPreviewView.swift; sourceTree = "<group>"; };
+		6080A1B2C3D4E5F600000003 /* JournalBackupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalBackupView.swift; sourceTree = "<group>"; };
 		4EF988D99D664DF8A3F3B0B4 /* TimelineImportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimelineImportService.swift; sourceTree = "<group>"; };
+		26C93238ACDE4723BBB542B7 /* VisitInferenceService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisitInferenceService.swift; sourceTree = "<group>"; };
 		16C93238ACDE4723BBB542B6 /* GoogleTimelineImportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoogleTimelineImportService.swift; sourceTree = "<group>"; };
 		C0DE05010000000000000001 /* Fixtures */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Fixtures; sourceTree = "<group>"; };
 		A0660313000000000000A003 /* PhotoVisitClustererTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoVisitClustererTests.swift; sourceTree = "<group>"; };
@@ -373,6 +402,7 @@
 		5F000002212F000000000001 /* DailyExportScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyExportScheduler.swift; sourceTree = "<group>"; };
 		0C0B00000000000000000002 /* RecapReminderScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecapReminderScheduler.swift; sourceTree = "<group>"; };
 		0C0B00000000000000000001 /* RecapReminders.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecapReminders.swift; sourceTree = "<group>"; };
+		0C0C00000000000000000001 /* TrackingClosedAlert.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackingClosedAlert.swift; sourceTree = "<group>"; };
 		5F000005212F000000000001 /* IntervalExportScheduleDateMath.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntervalExportScheduleDateMath.swift; sourceTree = "<group>"; };
 		5F000006212F000000000001 /* ScheduledExportMergeStrategies.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduledExportMergeStrategies.swift; sourceTree = "<group>"; };
 		5F000007212F000000000001 /* IntervalScheduledExportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntervalScheduledExportTests.swift; sourceTree = "<group>"; };
@@ -533,7 +563,9 @@
 		F0A70004212F00000000F0A7 /* IBMPlexMono-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "IBMPlexMono-Medium.ttf"; sourceTree = "<group>"; };
 		F0A70005212F00000000F0A7 /* IBMPlexMono-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "IBMPlexMono-SemiBold.ttf"; sourceTree = "<group>"; };
 		393B7133DA6C49FA9333C111 /* WheredayBackupService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WheredayBackupService.swift; sourceTree = "<group>"; };
+		6080A1B2C3D4E5F600000001 /* JournalBackupService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalBackupService.swift; sourceTree = "<group>"; };
 		644670CB99144980BD7FC378 /* WheredayBackupTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WheredayBackupTests.swift; sourceTree = "<group>"; };
+		6080A1B2C3D4E5F600000005 /* JournalBackupTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalBackupTests.swift; sourceTree = "<group>"; };
 		A1B2C3D4E5F60718293A4B5D /* TravelModeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TravelModeTests.swift; sourceTree = "<group>"; };
 		75CA00000000000000000001 /* WatchVisitCommands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchVisitCommands.swift; sourceTree = "<group>"; };
 		75CA00000000000000000101 /* WatchVisitCommandProcessor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchVisitCommandProcessor.swift; sourceTree = "<group>"; };
@@ -691,6 +723,8 @@
 				C0DE0301212F000000000301 /* CountryStay.swift */,
 				A1000003212F000000000003 /* Visit.swift */,
 				A1000004212F000000000004 /* LocationPoint.swift */,
+				E1A1E0000000000000000003 /* Vehicle.swift */,
+				E1A1E0000000000000000001 /* Trip.swift */,
 				0D1D00000000000000000001 /* DayDistance.swift */,
 				C0DE0001212F000000000001 /* RecordingSession.swift */,
 				C0DE0101212F000000000101 /* PhotoMoment.swift */,
@@ -708,6 +742,9 @@
 				AF000001212F000000000001 /* DailyDistanceTracker.swift */,
 				A1000005212F000000000005 /* LocationManager.swift */,
 				B7E10A0100000000000000A1 /* RouteSampling.swift */,
+				E1A1E0000000000000000007 /* MileageRateProvider.swift */,
+				E1A1E0000000000000000005 /* MileageDistanceCalculator.swift */,
+				B7E10A0100000000000000C1 /* AutoStartPolicy.swift */,
 				A1000006212F000000000006 /* GeocodingService.swift */,
 				D2A10001212F000000000001 /* PlaceSearchService.swift */,
 				C0DE0102212F000000000102 /* PhotoLibraryManager.swift */,
@@ -731,6 +768,7 @@
 				5F000002212F000000000001 /* DailyExportScheduler.swift */,
 				0C0B00000000000000000002 /* RecapReminderScheduler.swift */,
 				0C0B00000000000000000001 /* RecapReminders.swift */,
+				0C0C00000000000000000001 /* TrackingClosedAlert.swift */,
 				5F000005212F000000000001 /* IntervalExportScheduleDateMath.swift */,
 				D6000002212F000000000002 /* DailyExportNotificationScheduler.swift */,
 				D6000001212F000000000001 /* PushRegistrationManager.swift */,
@@ -772,6 +810,7 @@
 				C0DE0002212F000000000002 /* OutingsView.swift */,
 				A100000C212F00000000000C /* SettingsView.swift */,
 				2BF3AA76C3AB454B8655127B /* ImportPreviewView.swift */,
+				6080A1B2C3D4E5F600000003 /* JournalBackupView.swift */,
 				CC1090010000000000000002 /* MyselfClaimView.swift */,
 				CA1E00860000000000000002 /* CalendarEventEditor.swift */,
 				A100000D212F00000000000D /* VisitDetailView.swift */,
@@ -808,11 +847,15 @@
 				85C2471135BE43B5B4736D41 /* SavedPlaceImportService.swift */,
 				1C057B2D2A02472C821730A8 /* SavedPlaceManagement.swift */,
 				A1000007212F000000000007 /* ExportService.swift */,
+				E1A1E000000000000000000B /* MileageReportService.swift */,
+				E1A1E0000000000000000009 /* MileageReportOptions.swift */,
 				E9A100000000000000000001 /* IsoMeExportKitAdapter.swift */,
 				A1000020212F000000000020 /* ImportService.swift */,
 				393B7133DA6C49FA9333C111 /* WheredayBackupService.swift */,
+				6080A1B2C3D4E5F600000001 /* JournalBackupService.swift */,
 				4EF988D99D664DF8A3F3B0B4 /* TimelineImportService.swift */,
 				16C93238ACDE4723BBB542B6 /* GoogleTimelineImportService.swift */,
+				26C93238ACDE4723BBB542B7 /* VisitInferenceService.swift */,
 				5F000001212F000000000001 /* ExportFolderManager.swift */,
 				5F000006212F000000000001 /* ScheduledExportMergeStrategies.swift */,
 				E1000001212F000000000001 /* AppInfo.swift */,
@@ -899,6 +942,7 @@
 				0B0A00000000000000000007 /* OnboardingFreeWeekTests.swift */,
 				CA1029A00000000000000003 /* AppMilestoneRecorderTests.swift */,
 				0C0B00000000000000000004 /* RecapReminderTests.swift */,
+				0C0C00000000000000000004 /* TrackingClosedAlertTests.swift */,
 				0D1D00000000000000000002 /* DayDistanceTests.swift */,
 				0B0A00000000000000000008 /* StoreKitQASessionTests.swift */,
 				0B0A00000000000000000F00 /* SwitchToLifetimeStoreKitTests.swift */,
@@ -909,6 +953,8 @@
 				76A0A8C8D0C96D0243E02089 /* LocationManagerTrackingTests.swift */,
 				A7D1C0DE0000000000000005 /* LaunchRecoveryTests.swift */,
 				B7E10A0100000000000000A3 /* RouteSamplerTests.swift */,
+				E1A1E000000000000000000D /* MileageTests.swift */,
+				B7E10A0100000000000000C3 /* AutoStartPolicyTests.swift */,
 				E6120001212F000000000012 /* ExportServiceRoundTripTests.swift */,
 				F1FE2A7AF0F63FFD8AE276F3 /* SharedLocationDataTests.swift */,
 				8F7F078A773745EF8CE42F37 /* WebhookManagerTests.swift */,
@@ -926,7 +972,9 @@
 				D2A10003212F000000000003 /* RemotePastVisitTests.swift */,
 				5B11700000000000000000A1 /* SplitVisitTests.swift */,
 				8E371E5863464D0AB0D58071 /* TimelineImportTests.swift */,
+				9E371E5863464D0AB0D58072 /* VisitInferenceServiceTests.swift */,
 				644670CB99144980BD7FC378 /* WheredayBackupTests.swift */,
+				6080A1B2C3D4E5F600000005 /* JournalBackupTests.swift */,
 				A1B2C3D4E5F60718293A4B5D /* TravelModeTests.swift */,
 				F8AA00000000000000000002 /* MonthRecapTests.swift */,
 				A0660001212F000000000001 /* PhotoMomentMembershipTests.swift */,
@@ -1234,22 +1282,31 @@
 				BEE50001212F000100000001 /* ReleaseNotes.swift in Sources */,
 				A1000003212F000100000003 /* Visit.swift in Sources */,
 				A1000004212F000100000004 /* LocationPoint.swift in Sources */,
+				E1A1E0000000000000000004 /* Vehicle.swift in Sources */,
+				E1A1E0000000000000000002 /* Trip.swift in Sources */,
 				0D1D00000000000000000101 /* DayDistance.swift in Sources */,
 				C0DE0001212F000100000001 /* RecordingSession.swift in Sources */,
 				C0DE0101212F000100000101 /* PhotoMoment.swift in Sources */,
 				A1000005212F000100000005 /* LocationManager.swift in Sources */,
 				B7E10A0100000000000000A2 /* RouteSampling.swift in Sources */,
+				E1A1E0000000000000000008 /* MileageRateProvider.swift in Sources */,
+				E1A1E0000000000000000006 /* MileageDistanceCalculator.swift in Sources */,
+				B7E10A0100000000000000C2 /* AutoStartPolicy.swift in Sources */,
 				A1000006212F000100000006 /* GeocodingService.swift in Sources */,
 				D2A10001212F000100000001 /* PlaceSearchService.swift in Sources */,
 				C0DE0102212F000100000102 /* PhotoLibraryManager.swift in Sources */,
 				A1000007212F000100000007 /* ExportService.swift in Sources */,
+				E1A1E000000000000000000C /* MileageReportService.swift in Sources */,
+				E1A1E000000000000000000A /* MileageReportOptions.swift in Sources */,
 				E9A100000000000000000002 /* IsoMeExportKitAdapter.swift in Sources */,
 				A1000030212F000100000030 /* ExportOptions.swift in Sources */,
 				A1000031212F000100000031 /* ExportView.swift in Sources */,
 				A1000020212F000100000020 /* ImportService.swift in Sources */,
 				D362A9E546FD488DA87D3E03 /* WheredayBackupService.swift in Sources */,
+				6080A1B2C3D4E5F600000002 /* JournalBackupService.swift in Sources */,
 				D4F646027F3544B28CA1C8ED /* TimelineImportService.swift in Sources */,
 				A30F32016A3C45B08E910CC2 /* GoogleTimelineImportService.swift in Sources */,
+				B30F32016A3C45B08E910CC3 /* VisitInferenceService.swift in Sources */,
 				A1000008212F000100000008 /* LocationViewModel.swift in Sources */,
 				A100000B212F00010000000B /* MapView.swift in Sources */,
 				AE33209E6CDFA1F75C5AE053 /* MapVisitSheet.swift in Sources */,
@@ -1274,6 +1331,7 @@
 				C0DE0002212F000100000002 /* OutingsView.swift in Sources */,
 				A100000C212F00010000000C /* SettingsView.swift in Sources */,
 				2CC3A28B9A3146D59DF28C11 /* ImportPreviewView.swift in Sources */,
+				6080A1B2C3D4E5F600000004 /* JournalBackupView.swift in Sources */,
 				CC1090010000000000000001 /* MyselfClaimView.swift in Sources */,
 				CA1E00860000000000000001 /* CalendarEventEditor.swift in Sources */,
 				A100000D212F00010000000D /* VisitDetailView.swift in Sources */,
@@ -1322,6 +1380,7 @@
 				5F000002212F000100000001 /* DailyExportScheduler.swift in Sources */,
 				0C0B00000000000000000102 /* RecapReminderScheduler.swift in Sources */,
 				0C0B00000000000000000101 /* RecapReminders.swift in Sources */,
+				0C0C00000000000000000101 /* TrackingClosedAlert.swift in Sources */,
 				5F000005212F000100000001 /* IntervalExportScheduleDateMath.swift in Sources */,
 				5F000006212F000100000001 /* ScheduledExportMergeStrategies.swift in Sources */,
 				D6000002212F000100000002 /* DailyExportNotificationScheduler.swift in Sources */,
@@ -1396,6 +1455,7 @@
 				0B0A00000000000000000107 /* OnboardingFreeWeekTests.swift in Sources */,
 				CA1029B00000000000000003 /* AppMilestoneRecorderTests.swift in Sources */,
 				0C0B00000000000000000104 /* RecapReminderTests.swift in Sources */,
+				0C0C00000000000000000104 /* TrackingClosedAlertTests.swift in Sources */,
 				0D1D00000000000000000102 /* DayDistanceTests.swift in Sources */,
 				0B0A00000000000000000108 /* StoreKitQASessionTests.swift in Sources */,
 				0B0A00000000000000000F08 /* SwitchToLifetimeStoreKitTests.swift in Sources */,
@@ -1408,6 +1468,8 @@
 				CB0AF0C284FF821E6D718E7E /* LocationManagerTrackingTests.swift in Sources */,
 				A7D1C0DE0000000000000006 /* LaunchRecoveryTests.swift in Sources */,
 				B7E10A0100000000000000A4 /* RouteSamplerTests.swift in Sources */,
+				E1A1E000000000000000000E /* MileageTests.swift in Sources */,
+				B7E10A0100000000000000C4 /* AutoStartPolicyTests.swift in Sources */,
 				E6120001212F000100000012 /* ExportServiceRoundTripTests.swift in Sources */,
 				F3601C83F23A13A26444AD47 /* SharedLocationDataTests.swift in Sources */,
 				A1178698C9FA49F18135BC6B /* WebhookManagerTests.swift in Sources */,
@@ -1426,7 +1488,9 @@
 				D2A10003212F000100000003 /* RemotePastVisitTests.swift in Sources */,
 				5B11700000000000000000A2 /* SplitVisitTests.swift in Sources */,
 				F2DCEC8ADF4641F4AFEBB1BA /* TimelineImportTests.swift in Sources */,
+				F3DCEC8ADF4641F4AFEBB1BB /* VisitInferenceServiceTests.swift in Sources */,
 				FDFB1C9B057842D2AEAF9F09 /* WheredayBackupTests.swift in Sources */,
+				6080A1B2C3D4E5F600000006 /* JournalBackupTests.swift in Sources */,
 				A1B2C3D4E5F60718293A4B5C /* TravelModeTests.swift in Sources */,
 				F8AA00000000000000000001 /* MonthRecapTests.swift in Sources */,
 				A0660001212F000100000001 /* PhotoMomentMembershipTests.swift in Sources */,

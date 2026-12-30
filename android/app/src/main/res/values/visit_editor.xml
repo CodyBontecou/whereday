@@ -69,4 +69,6 @@
     <string name="visit_overlap_now">now</string>
     <string name="visit_checkout">Check Out</string>
     <string name="visit_checkout_description">Finish this manual visit now. Unsaved edits in this form are not included.</string>
+    <string name="visit_open_in_maps">Open visit in Maps</string>
+    <string name="visit_open_in_maps_failed">No maps app found to open this visit.</string>
 </resources>

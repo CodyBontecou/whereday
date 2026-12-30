@@ -1,0 +1,43 @@
+# Android visit editor: opening an existing visit shows the "Open visit in Maps" arrow button in the editor header,
+# and creating a new visit does not (iOS parity, #485). The geo: intent's data URI is pinned by the instrumented test
+# VisitOpenInMapsTest; this test checks what a person sees, and taps the arrow once (a maps app or chooser takes over).
+# Layout note: this covers the phone dialog; the inline inspector (wide windows) shares the same header action slot.
+# Prerequisites: the disposable QA package com.bontecou.whereday.mapqa (never com.bontecou.whereday) on an English
+# Android emulator with the mapQa build installed (`./gradlew :app:installMapQa`, as the sibling mapqa flows assume).
+# DemoJournalActivity (mapQa-only, declared in src/mapQa/AndroidManifest.xml) skips onboarding and seeds a synthetic
+# San Francisco week, so every run starts from the same state on a fresh install.
+# Side effects (QA package only): replaces the QA package's history with the synthetic week; nothing is saved here.
+version: 1
+requires:
+  platform: android
+steps:
+  - echo: Seed the synthetic journal and open the map home (onboarding is skipped).
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+      activity: com.bontecou.whereday.DemoJournalActivity
+  - await: { visible: { id: map-header-title }, timeout: 30000 }
+  - await: { idle: true }
+  - echo: Open yesterday's timeline (today's stops depend on the time of day) and then the seeded Tartine Manufactory visit.
+  - tap: { id: map-range-yesterday }
+  - await: { idle: true }
+  - tap: { id: map-day-peek }
+  - tap: { id: map-open-timeline }
+  - await: { visible: { text: Tartine Manufactory }, timeout: 15000 }
+  - echo: A new visit (started from the timeline header) has no arrow.
+  - tap: { id: today-log-stop-header }
+  - await: { visible: { text: Cancel }, timeout: 10000 }
+  - await: { idle: true }
+  - assert: { hidden: { text: Edit visit } }
+  - assert: { hidden: { text: Open visit in Maps } }
+  - tap: { text: Cancel }
+  - await: { visible: { text: Tartine Manufactory }, timeout: 10000 }
+  - echo: An existing visit shows the arrow in the header.
+  - tap: { text: Tartine Manufactory }
+  - await: { visible: { text: Edit visit }, timeout: 10000 }
+  - await: { idle: true }
+  - await: { visible: { text: Open visit in Maps }, timeout: 10000 }
+  - echo: Tap the arrow; a maps app (or chooser) takes over the screen instead of the app crashing.
+  - tap: { text: Open visit in Maps }
+  - await: { hidden: { text: Edit visit }, timeout: 15000 }
+  - await: { hidden: { text: Open visit in Maps }, timeout: 5000 }

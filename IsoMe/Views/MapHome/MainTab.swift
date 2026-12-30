@@ -100,3 +100,18 @@ extension EnvironmentValues {
     /// Height the floating tab bar covers at the bottom of a tab drawn under it (the map); 0 elsewhere.
     @Entry var floatingTabBarInset: CGFloat = 0
 }
+
+/// A Home Screen widget tap that opens a tab (`whereday://atlas`). Held until the tab view is on screen.
+@MainActor
+final class MainTabOpenRequest: ObservableObject {
+    static let shared = MainTabOpenRequest()
+    @Published private(set) var pending: MainTab?
+
+    /// The tab a `whereday://` URL host names, for widget links.
+    static func tab(forHost host: String?) -> MainTab? {
+        host == "atlas" ? .atlas : nil
+    }
+
+    func open(_ tab: MainTab) { pending = tab }
+    func consume() { pending = nil }
+}

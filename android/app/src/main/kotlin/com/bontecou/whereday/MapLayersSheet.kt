@@ -5,6 +5,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
@@ -57,7 +58,16 @@ import kotlinx.coroutines.launch
                         contentAlignment=Alignment.Center) {Text(stringResource(R.string.map_home_done),style=MaterialTheme.typography.bodyMedium.copy(fontWeight=FontWeight.SemiBold,fontSize=14.sp),color=colors.surface)}
                 }
                 Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal=20.dp).padding(bottom=30.dp).navigationBarsPadding()) {
-                    LayerRow(Icons.Outlined.Place,R.string.map_home_layer_visits,R.string.map_home_layer_visits_help,settings.visits,"map-layer-visits") {onSettings(settings.copy(visits=it))}
+                    LayerRow(Icons.Outlined.Place,R.string.map_home_layer_visits,R.string.map_home_layer_visits_help,settings.visits,"map-layer-visits",divider=!settings.visits,helpText=if(settings.minimumStayMinutes>0) stringResource(R.string.map_home_layer_visits_help_min,settings.minimumStayMinutes) else stringResource(R.string.map_home_layer_visits_help_any)) {onSettings(settings.copy(visits=it))}
+                    if(settings.visits) {
+                        Text(stringResource(R.string.map_home_layer_shortest_stop),style=MaterialTheme.typography.bodySmall.copy(fontWeight=FontWeight.Medium),color=colors.textMuted,modifier=Modifier.padding(start=48.dp))
+                        Row(Modifier.padding(start=48.dp,bottom=10.dp).horizontalScroll(rememberScrollState()).testTag("map-layer-shortest-stop"),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+                            MapLayerSettings.minimumStayOptions.forEach {minutes->
+                                LayerSubChip(if(minutes==0) stringResource(R.string.map_home_layer_any_length) else stringResource(R.string.map_home_layer_minutes,minutes),settings.minimumStayMinutes==minutes,"map-layer-shortest-stop-$minutes",radio=true) {onSettings(settings.copy(minimumStayMinutes=minutes))}
+                            }
+                        }
+                        LayerDivider()
+                    }
                     LayerRow(Icons.Outlined.Timeline,R.string.map_home_layer_path,R.string.map_home_layer_path_help,settings.path,"map-layer-path") {onSettings(settings.copy(path=it))}
                     Row(Modifier.padding(start=48.dp,bottom=10.dp),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
                         LayerSubChip(stringResource(R.string.map_home_layer_full_routes),settings.fullRoutes,"map-layer-full-routes") {onSettings(settings.copy(fullRoutes=!settings.fullRoutes))}
@@ -104,7 +114,7 @@ import kotlinx.coroutines.launch
     }
 }
 
-@Composable private fun LayerRow(icon:ImageVector,title:Int,help:Int,checked:Boolean,tag:String,enabled:Boolean=true,divider:Boolean=true,change:(Boolean)->Unit) {
+@Composable private fun LayerRow(icon:ImageVector,title:Int,help:Int,checked:Boolean,tag:String,enabled:Boolean=true,divider:Boolean=true,helpText:String?=null,change:(Boolean)->Unit) {
     val colors=wd
     Column {
         Row(Modifier.fillMaxWidth().heightIn(min=56.dp).toggleable(checked,enabled=enabled,role=Role.Switch,onValueChange=change).padding(vertical=10.dp).testTag(tag),
@@ -114,7 +124,7 @@ import kotlinx.coroutines.launch
             }
             Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(2.dp)) {
                 Text(stringResource(title),style=MaterialTheme.typography.bodyLarge.copy(fontWeight=FontWeight.Medium,fontSize=15.sp),color=if(enabled) colors.textPrimary else colors.textMuted)
-                Text(stringResource(help),style=MaterialTheme.typography.bodySmall.copy(fontSize=12.sp,lineHeight=16.sp),color=colors.textMuted)
+                Text(helpText ?: stringResource(help),style=MaterialTheme.typography.bodySmall.copy(fontSize=12.sp,lineHeight=16.sp),color=colors.textMuted)
             }
             Switch(checked,null,enabled=enabled,colors=wdSwitchColors())
         }

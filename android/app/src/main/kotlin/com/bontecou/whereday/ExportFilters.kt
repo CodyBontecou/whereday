@@ -151,7 +151,23 @@ internal fun Modifier.exportInset()=padding(horizontal=16.dp)
     Text(text,modifier.fillMaxWidth(),style=MaterialTheme.typography.bodyMedium,color=wd.textMuted)
 }
 
-@Composable fun ExportFilters(o:ExportOptions,change:(ExportOptions)->Unit,kind:DataKind,outings:Boolean=false,enabled:Boolean=true,settingsReady:Boolean=true) {
+/** The chosen dates in words: a rolling range by its name, anything else by its bounds. */
+@Composable internal fun exportRangeText(o:ExportOptions,preset:ExportDatePreset?):String {
+    val locale=LocalConfiguration.current.locales[0]
+    val date=remember(locale) {DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(locale)}
+    val from=o.from.takeIf {it!=ExportOptions.allDatesStart}?.atZone(o.zone)?.toLocalDate()?.let(date::format)
+    val until=o.until.takeIf {it!=Instant.MAX}?.atZone(o.zone)?.toLocalDate()?.let(date::format)
+    return when {
+        preset==ExportDatePreset.last7Days->stringResource(R.string.map_range_last_7_days)
+        preset==ExportDatePreset.thisMonth->stringResource(R.string.map_range_this_month)
+        from!=null && until!=null->stringResource(R.string.export_between_dates,from,until)
+        from!=null->stringResource(R.string.export_from_date,from)
+        until!=null->stringResource(R.string.export_through_date,until)
+        else->stringResource(R.string.export_all_dates)
+    }
+}
+
+@Composable fun ExportFilters(o:ExportOptions,change:(ExportOptions)->Unit,kind:DataKind,outings:Boolean=false,enabled:Boolean=true,settingsReady:Boolean=true,datePreset:ExportDatePreset?=null) {
     var dates by rememberSaveable(stateSaver=ExportDateDraft.Saver) {mutableStateOf<ExportDateDraft?>(null)}
     val latestOptions by rememberUpdatedState(o)
     val latestChange by rememberUpdatedState(change)
@@ -164,15 +180,9 @@ internal fun Modifier.exportInset()=padding(horizontal=16.dp)
         if(settingsReady && (!enabled || dates?.matches(o)==false)) dates=null
     }
     val locale=LocalConfiguration.current.locales[0]
-    val date=remember(locale) {DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(locale)}
     val integer=remember(locale) {NumberFormat.getIntegerInstance(locale)}
     val decimal=remember(locale) {NumberFormat.getNumberInstance(locale).apply {maximumFractionDigits=340}}
     val any=stringResource(R.string.export_accuracy_any)
-    val today=LocalDate.now(o.zone)
-    val from=o.from.takeIf {it!=ExportOptions.allDatesStart}?.atZone(o.zone)?.toLocalDate()
-    val until=o.until.takeIf {it!=Instant.MAX}?.atZone(o.zone)?.toLocalDate()
-    val first=from ?: minOf(today,until ?: today)
-    val last=until ?: maxOf(today,first)
     dates?.let {request->key(request.id) {
         CustomDateRange(request.first,request.last,{if(dates===request) dates=null},zone=request.zone,enabled=enabled && settingsReady) {a,b->
             if(active.get() && latestEnabled && latestReady && dates===request && lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED)) {
@@ -183,12 +193,7 @@ internal fun Modifier.exportInset()=padding(horizontal=16.dp)
     val ranged=o.from!=ExportOptions.allDatesStart || o.until!=Instant.MAX
     WdSectionHeader(stringResource(R.string.export_date_range))
     ExportCard {
-        WdNavRow(when {
-            o.from==ExportOptions.allDatesStart && o.until==Instant.MAX->stringResource(R.string.export_all_dates)
-            o.until==Instant.MAX->stringResource(R.string.export_from_date,date.format(first))
-            o.from==ExportOptions.allDatesStart->stringResource(R.string.export_through_date,date.format(last))
-            else->stringResource(R.string.export_between_dates,date.format(first),date.format(last))
-        },Modifier.testTag("export-date-range"),icon=Icons.Outlined.DateRange,enabled=enabled && settingsReady) {
+        WdNavRow(exportRangeText(o,datePreset),Modifier.testTag("export-date-range"),icon=Icons.Outlined.DateRange,enabled=enabled && settingsReady) {
             if(active.get() && latestEnabled && latestReady && lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED)) dates=ExportDateDraft.open(latestOptions)
         }
         if(ranged) ExportActionRow(stringResource(R.string.export_reset_dates),{change(o.copy(from=ExportOptions.allDatesStart,until=Instant.MAX))},Modifier.testTag("export-reset-dates"),enabled=enabled)

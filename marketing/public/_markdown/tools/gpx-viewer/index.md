@@ -78,7 +78,7 @@ The web server still receives an ordinary request when you visit the page or loa
 
 ## Need to record your next route?
 
-Whereday records your own visits and GPS points on iPhone and Apple Watch. See the [recording and GPX export guide](https://whereday.com/blog/record-iphone-route-gpx/) for tracking access, permissions, and file-writing requirements. This browser viewer is free and does not require the app.
+Whereday records your own visits and GPS points on iPhone, Apple Watch and Android. See the [recording and GPX export guide](https://whereday.com/blog/record-iphone-route-gpx/) for tracking access, permissions, and file-writing requirements. This browser viewer is free and does not require the app.
 
 ## Read next
 

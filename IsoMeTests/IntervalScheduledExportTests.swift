@@ -394,6 +394,20 @@ final class IntervalScheduledExportTests: XCTestCase {
         XCTAssertEqual(object["exportDate"] as? String, "2026-05-04T12:00:00Z", "scalars refresh from new")
     }
 
+    func testJSONMergeMatchesVisitsExportedBeforeTheyHadIDs() throws {
+        let strategy = JSONArrayMergeStrategy()
+        let existing = """
+        {"visits":[{"arrivedAt":"2026-05-04T08:00:00Z","latitude":37.7}]}
+        """
+        let incoming = """
+        {"visits":[{"id":"A","arrivedAt":"2026-05-04T08:00:00Z","latitude":37.7},{"id":"B","arrivedAt":"2026-05-04T11:00:00Z","latitude":37.8}]}
+        """
+
+        let merged = try strategy.merge(existing: existing, new: incoming, file: plannedFile(content: incoming))
+        let object = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(merged.utf8)) as? [String: Any])
+        XCTAssertEqual((object["visits"] as? [[String: Any]])?.count, 2)
+    }
+
     func testJSONMergeHandlesTopLevelArrays() throws {
         let strategy = JSONArrayMergeStrategy()
         let existing = """

@@ -7,6 +7,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -53,6 +55,7 @@ import java.text.Normalizer
 import java.util.Locale
 
 
+private class PlacesListing(val places:List<SavedPlace>,val suggestions:List<UnsavedPlaceSuggestion>,val allSuggestions:List<UnsavedPlaceSuggestion>)
 private class PlaceReadError(val resource:Int):IllegalArgumentException()
 private data class PlaceReview(val preview:SavedPlaceImportPreview,val existing:List<SavedPlace>,val policy:SavedPlaceDuplicatePolicy,val plan:SavedPlaceImportPlan)
 
@@ -65,6 +68,10 @@ private data class PlaceReview(val preview:SavedPlaceImportPreview,val existing:
     var editing by rememberSaveable(stateSaver=SavedPlaceSnapshot.Saver) {mutableStateOf<SavedPlace?>(null)}
     // Tapping a place opens its detail (the Place board); the editor is one tap further.
     var detailId by rememberSaveable {mutableStateOf<String?>(null)}
+    var sortName by rememberSaveable {mutableStateOf(PlacesFilter.mostVisited.name)}
+    val sort=PlacesFilter.valueOf(sortName)
+    var unsavedId by rememberSaveable {mutableStateOf<String?>(null)}
+    val visitRows by graph.history.dao.observeVisits().collectAsStateWithLifecycle(emptyList())
     var openedVisit by rememberSaveable(stateSaver=VisitEditorVisitSaver) {mutableStateOf<com.bontecou.whereday.domain.Visit?>(null)}
     val importReview=graph.savedPlaceImportReview
     val preview by importReview.preview.collectAsStateWithLifecycle()
@@ -156,15 +163,21 @@ private data class PlaceReview(val preview:SavedPlaceImportPreview,val existing:
         }}) {Text(stringResource(R.string.saved_csv_commit),fontWeight=FontWeight.SemiBold)}},dismissButton={TextButton(onClick={if(busy) job?.cancel() else confirmation=null}) {Text(stringResource(if(busy) R.string.saved_csv_cancel else R.string.visit_cancel),color=wd.textMuted)}})}
         return
     }
-    val filtered by produceState<List<SavedPlace>?>(null,places,query,locale) {
+    val listing by produceState<PlacesListing?>(null,places,visitRows,query,locale,sort) {
         value=null
         value=withContext(Dispatchers.Default) {
             fun searchable(value:String)=savedPlaceSearchKey(value,locale)
             val key=searchable(query.trim());val collator=Collator.getInstance(locale)
-            places.filter {ensureActive();key.isEmpty() || key in searchable(it.name) || key in searchable(it.address.orEmpty())}
-                .sortedWith {a,b->collator.compare(a.name,b.name).takeIf {it!=0} ?: a.id.compareTo(b.id)}
+            val library=PlacesLibrary(places,visitRows.map {it.value},collator::compare)
+            fun hit(name:String,address:String?)=key.isEmpty() || key in searchable(name) || key in searchable(address.orEmpty())
+            val order=library.sorted(if(sort==PlacesFilter.unsaved) PlacesFilter.mostVisited else sort)
+            PlacesListing(order.filter {ensureActive();hit(it.name,it.address)},library.suggestions.filter {hit(it.name,it.address)},library.suggestions)
         }
     }
+    val knownSuggestions=remember {mutableStateListOf<UnsavedPlaceSuggestion>()}
+    listing?.let {if(knownSuggestions.toList()!=it.allSuggestions) {knownSuggestions.clear();knownSuggestions.addAll(it.allSuggestions)}}
+    val filtered=listing?.let {if(sort==PlacesFilter.unsaved) emptyList() else it.places}
+    val shownSuggestions=if(sort==PlacesFilter.unsaved) listing?.suggestions.orEmpty() else emptyList()
     Box(Modifier.fillMaxSize().background(wd.surface)) {
     Column(Modifier.fillMaxSize()) {
     if(back!=null || busy) PlacesBackBar(stringResource(if(busy) R.string.saved_csv_cancel else R.string.saved_back_settings),::leave) else Spacer(Modifier.statusBarsPadding())
@@ -180,6 +193,13 @@ private data class PlaceReview(val preview:SavedPlaceImportPreview,val existing:
             leadingIcon={Icon(Icons.Outlined.Search,null,tint=wd.textMuted)},trailingIcon={
             if(query.isNotEmpty()) TextButton(onClick={query=""}) {Text(stringResource(R.string.visit_saved_clear),style=WdType.caption.copy(fontWeight=FontWeight.SemiBold),color=wd.accent)}
         })}
+        item {Row(Modifier.padding(top=12.dp).horizontalScroll(rememberScrollState()).padding(horizontal=16.dp).testTag("saved-places-sort"),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+            val unnamed=listing?.allSuggestions?.size ?: knownSuggestions.size
+            listOf(PlacesFilter.mostVisited to stringResource(R.string.saved_sort_most_visited),PlacesFilter.recent to stringResource(R.string.saved_sort_recent),
+                PlacesFilter.unsaved to stringResource(R.string.saved_sort_unnamed,unnamed),PlacesFilter.alphabetical to stringResource(R.string.saved_sort_alphabetical))
+                .filter {it.first!=PlacesFilter.unsaved || unnamed>0 || sort==PlacesFilter.unsaved}
+                .forEach {(option,text)->WdChip(text,sort==option,{sortName=option.name},Modifier.heightIn(min=44.dp).testTag("saved-sort-${option.name}"))}
+        }}
         if(!showAddFab) item {Row(Modifier.padding(horizontal=16.dp).padding(top=12.dp),horizontalArrangement=Arrangement.spacedBy(10.dp)) {
             WdButton(stringResource(R.string.saved_add),{adding=true},Modifier.weight(1f),emphasis=WdEmphasis.primary,enabled=!busy,icon=Icons.Outlined.Add)
         }}
@@ -188,6 +208,19 @@ private data class PlaceReview(val preview:SavedPlaceImportPreview,val existing:
         if(busy) item {Column {PlacesProgress();Text(stringResource(R.string.saved_csv_reading),Modifier.padding(horizontal=20.dp,vertical=6.dp),style=WdType.caption,color=wd.textMuted)}}
         val matches=filtered
         if(matches==null) item {PlacesProgress()}
+        else if(sort==PlacesFilter.unsaved) {
+            itemsIndexed(shownSuggestions,key={_,it->"unsaved-${it.id}"}) {index,suggestion->
+                val ink=wd.inkRust
+                Row(Modifier.padding(horizontal=16.dp).settingsSegment(index==0,index==shownSuggestions.lastIndex).clickable(enabled=!busy,role=Role.Button) {unsavedId=suggestion.id}.testTag("unsaved-place-${suggestion.id}")
+                    .heightIn(min=72.dp).padding(start=16.dp,end=20.dp,top=8.dp,bottom=8.dp),horizontalArrangement=Arrangement.spacedBy(16.dp),verticalAlignment=Alignment.CenterVertically) {
+                    Box(Modifier.size(40.dp).clip(CircleShape).background(ink.copy(alpha=0.16f)),contentAlignment=Alignment.Center) {Icon(Icons.Outlined.Place,null,Modifier.size(20.dp),tint=ink)}
+                    Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(2.dp)) {
+                        Text(suggestion.name,style=WdType.title3.copy(fontWeight=FontWeight.Normal,lineHeight=26.sp),color=wd.textPrimary);suggestion.address?.let {Text(it,style=MaterialTheme.typography.bodyMedium,color=wd.textMuted)}
+                    }
+                    Text(stringResource(R.string.saved_unsaved_visits,suggestion.visitCount),style=WdType.caption,color=wd.textMuted)
+                }
+            }
+        }
         else if(matches.isEmpty()) item {
             val blank=query.isBlank()
             WdEmptyState(stringResource(if(blank) R.string.redesign_places_empty_title else R.string.redesign_places_no_match_title),stringResource(if(blank) R.string.saved_empty else R.string.saved_no_match),icon=if(blank) Icons.Outlined.Place else Icons.Outlined.SearchOff)
@@ -199,7 +232,7 @@ private data class PlaceReview(val preview:SavedPlaceImportPreview,val existing:
                 Row(Modifier.padding(horizontal=16.dp).settingsSegment(index==0,index==matches.lastIndex).clickable(enabled=!busy,role=Role.Button) {detailId=place.id}.testTag("saved-place-${place.id}")
                     .heightIn(min=72.dp).padding(start=16.dp,end=20.dp,top=8.dp,bottom=8.dp),horizontalArrangement=Arrangement.spacedBy(16.dp),verticalAlignment=Alignment.CenterVertically) {
                     Box(Modifier.size(40.dp).clip(CircleShape).background(ink.copy(alpha=0.16f)),contentAlignment=Alignment.Center) {
-                        Icon(Icons.Outlined.Place,null,Modifier.size(20.dp),tint=ink)
+                        Icon(place.kind.icon(),place.kind?.let {stringResource(it.label)},Modifier.size(20.dp),tint=ink)
                     }
                     Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(2.dp)) {
                         Text(place.name,style=WdType.title3.copy(fontWeight=FontWeight.Normal,lineHeight=26.sp),color=wd.textPrimary);place.address?.let {Text(it,style=MaterialTheme.typography.bodyMedium,color=wd.textMuted)}
@@ -214,7 +247,11 @@ private data class PlaceReview(val preview:SavedPlaceImportPreview,val existing:
         Modifier.align(Alignment.BottomEnd).padding(16.dp).testTag("saved-places-add"))
     // The place detail covers the library inside the same box, whatever column hosts this screen.
     places.find {it.id==detailId}?.let {place->
-        Box(Modifier.fillMaxSize()) {PlaceDetailScreen(graph,place,{detailId=null},{editing=place}) {openedVisit=it}}
+        Box(Modifier.fillMaxSize()) {PlaceDetailScreen(graph,place,{detailId=null},{editing=place},places=places) {openedVisit=it}}
+    }
+    knownSuggestions.find {it.id==unsavedId}?.let {suggestion->
+        val draft=remember(suggestion.id) {SavedPlace(java.util.UUID.nameUUIDFromBytes(suggestion.id.toByteArray()).toString(),suggestion.name,suggestion.coordinate,suggestion.address)}
+        Box(Modifier.fillMaxSize()) {PlaceDetailScreen(graph,draft,{unsavedId=null},{},places=places,unsaved=true,onSaved={unsavedId=null;detailId=draft.id;sortName=PlacesFilter.mostVisited.name}) {openedVisit=it}}
     }
     }
     openedVisit?.let {visit->key(visit.id) {

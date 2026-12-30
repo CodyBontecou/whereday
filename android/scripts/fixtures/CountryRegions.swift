@@ -1,5 +1,8 @@
 import Foundation
 
+/// The app's Atlas widget refresh lives in a UIKit/ActivityKit file; these host-only checks have no widget.
+enum AtlasWidgetPublisher { static func requestRefresh() {} }
+
 @main
 struct CountryRegionFixtures {
     __PICKER_HELPERS__

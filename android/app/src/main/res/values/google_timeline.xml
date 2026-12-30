@@ -3,6 +3,10 @@
     <string name="history_import_google_semantic">Google Semantic Timeline</string>
     <string name="history_import_google_device">Google Device Timeline</string>
     <string name="history_import_google_existing">Journal matches to keep: %1$d. Repeated file records combined: %2$d. Google imports compare locations and times.</string>
+    <plurals name="history_import_inferred">
+        <item quantity="one">%d visit was inferred from raw location points that stayed within about 120 m for 15+ minutes. Turn visits off to import points only.</item>
+        <item quantity="other">%d visits were inferred from raw location points that stayed within about 120 m for 15+ minutes. Turn visits off to import points only.</item>
+    </plurals>
     <plurals name="history_import_unsupported">
         <item quantity="one">%d unsupported Google record will be skipped. Untimed waypoints are not given invented timestamps.</item>
         <item quantity="other">%d unsupported Google records will be skipped. Untimed waypoints are not given invented timestamps.</item>

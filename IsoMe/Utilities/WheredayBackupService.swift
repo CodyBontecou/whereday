@@ -28,6 +28,22 @@ struct WheredayBackup: Codable, Sendable {
     }
     var recordCount: Int { visits.count + points.count + additionalRecordCount }
 
+    /// Records by type, for the backup screen.
+    struct Counts: Sendable, Equatable {
+        var visits = 0
+        var points = 0
+        var recordingSessions = 0
+        var savedPlaces = 0
+        var photoMoments = 0
+        var countryStays = 0
+
+        var total: Int { visits + points + recordingSessions + savedPlaces + photoMoments + countryStays }
+    }
+    var counts: Counts {
+        Counts(visits: visits.count, points: points.count, recordingSessions: recordingSessions.count,
+               savedPlaces: savedPlaces.count, photoMoments: photoMoments.count, countryStays: countryStays.count)
+    }
+
     struct VisitRecord: Codable, Identifiable, Sendable {
         let id: UUID
         let latitude: Double
@@ -360,15 +376,38 @@ struct WheredayBackup: Codable, Sendable {
 }
 
 enum WheredayBackupService {
+    static func counts(context: ModelContext) throws -> WheredayBackup.Counts {
+        .init(visits: try context.fetchCount(FetchDescriptor<Visit>()),
+              points: try context.fetchCount(FetchDescriptor<LocationPoint>()),
+              recordingSessions: try context.fetchCount(FetchDescriptor<RecordingSession>()),
+              savedPlaces: try context.fetchCount(FetchDescriptor<SavedPlace>()),
+              photoMoments: try context.fetchCount(FetchDescriptor<PhotoMoment>()),
+              countryStays: try context.fetchCount(FetchDescriptor<CountryStay>()))
+    }
+
     /// Fetch from storage, never from a partially loaded view-model cache.
-    private static func snapshot(context: ModelContext) throws -> WheredayBackup {
+    /// `progress` receives the number of records read so far.
+    static func snapshot(context: ModelContext, progress: (Int) -> Void = { _ in }) throws -> WheredayBackup {
+        var completed = 0
+        func read<M: PersistentModel, R>(_ record: (M) -> R) throws -> [R] {
+            try Task.checkCancellation()
+            return try context.fetch(FetchDescriptor<M>()).map { model in
+                if completed.isMultiple(of: 500) {
+                    try Task.checkCancellation()
+                    progress(completed)
+                }
+                completed += 1
+                return record(model)
+            }
+        }
         var backup = WheredayBackup()
-        backup.visits = try context.fetch(FetchDescriptor<Visit>()).map(WheredayBackup.VisitRecord.init)
-        backup.points = try context.fetch(FetchDescriptor<LocationPoint>()).map(WheredayBackup.LocationPointRecord.init)
-        backup.recordingSessions = try context.fetch(FetchDescriptor<RecordingSession>()).map(WheredayBackup.RecordingSessionRecord.init)
-        backup.savedPlaces = try context.fetch(FetchDescriptor<SavedPlace>()).map(WheredayBackup.SavedPlaceRecord.init)
-        backup.photoMoments = try context.fetch(FetchDescriptor<PhotoMoment>()).map(WheredayBackup.PhotoMomentRecord.init)
-        backup.countryStays = try context.fetch(FetchDescriptor<CountryStay>()).map(WheredayBackup.CountryStayRecord.init)
+        backup.visits = try read(WheredayBackup.VisitRecord.init)
+        backup.points = try read(WheredayBackup.LocationPointRecord.init)
+        backup.recordingSessions = try read(WheredayBackup.RecordingSessionRecord.init)
+        backup.savedPlaces = try read(WheredayBackup.SavedPlaceRecord.init)
+        backup.photoMoments = try read(WheredayBackup.PhotoMomentRecord.init)
+        backup.countryStays = try read(WheredayBackup.CountryStayRecord.init)
+        progress(completed)
         try backup.validate()
         return backup
     }
@@ -441,7 +480,8 @@ enum WheredayBackupService {
 
     static func writeFiles(_ backup: WheredayBackup, directory: URL,
                            maximumRecords: Int = ImportPayload.maximumRecordCount,
-                           maximumBytes: Int = ImportPayload.maximumFileSize) throws -> [URL] {
+                           maximumBytes: Int = ImportPayload.maximumFileSize,
+                           write: (Data, URL) throws -> Void = { try $0.write(to: $1, options: .atomic) }) throws -> [URL] {
         precondition(maximumRecords > 0 && maximumRecords <= ImportPayload.maximumRecordCount)
         precondition(maximumBytes > 0 && maximumBytes <= ImportPayload.maximumFileSize)
         try Task.checkCancellation()
@@ -475,7 +515,9 @@ enum WheredayBackupService {
             // Preserve the single-file format, including empty backups.
             if backup.recordCount <= maximumRecords, let data = try? encodeFile(backup), data.count <= maximumBytes {
                 let url = directory.appendingPathComponent("Whereday Backup.json")
-                try data.write(to: url, options: .atomic)
+                try Task.checkCancellation()
+                try write(data, url)
+                try Task.checkCancellation()
                 return [url]
             }
             try plan(0..<backup.recordCount)
@@ -488,9 +530,10 @@ enum WheredayBackupService {
                 let data = try encodeFile(file)
                 guard data.count <= maximumBytes else { throw TimelineImportError.fileTooLarge }
                 let url = directory.appendingPathComponent("Whereday Backup \(index + 1) of \(ranges.count).json")
-                try data.write(to: url, options: .atomic)
+                try write(data, url)
                 urls.append(url)
             }
+            try Task.checkCancellation()
             return urls
         } catch {
             try? FileManager.default.removeItem(at: directory)
@@ -561,6 +604,7 @@ enum WheredayBackupService {
             for record in plan.countryStays { try insert(record.makeModel()) }
             try Task.checkCancellation()
             try context.save()
+            AtlasWidgetPublisher.requestRefresh()
             ImportProgress.post(completed: completed, total: plan.recordCount)
         } catch {
             context.rollback()

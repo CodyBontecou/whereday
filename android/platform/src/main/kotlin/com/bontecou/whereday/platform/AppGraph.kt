@@ -47,6 +47,7 @@ class AppGraph internal constructor(private val context: Context, roadDirections
     val photoPlaces=PhotoPlaceRepository(java.io.File(context.cacheDir,"photo-place-directories"),photos)
     val photoSource=AndroidPhotoSource(context)
     val photoAccess=AndroidPhotoAccess(context.applicationContext)
+    val photoVisitFixes=AndroidPhotoVisitFixes(context.applicationContext)
     val replay=ReplayRepository(java.io.File(context.cacheDir,"route-replay"),history)
     val currentVisitLocation=FusedCurrentVisitLocationSource(context)
     val preferences:AppPreferences = AppPreferences(context.applicationContext) {revision->roadDisplay.invalidatePolicy(revision)}

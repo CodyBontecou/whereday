@@ -19,7 +19,8 @@ class ScheduledMergeRequiresRewrite(cause:Throwable):Exception("Existing JSON co
  */
 object ScheduledExportMerger {
     private val gson=GsonBuilder().disableHtmlEscaping().serializeNulls().create()
-    private val identityKeys=listOf("id","arrivedAt","timestamp","tst","startedAt","started_at")
+    // Visits exported before they carried an id must still match, so arrival comes first.
+    private val identityKeys=listOf("arrivedAt","id","timestamp","tst","startedAt","started_at")
     suspend fun merge(format:ExportFormat,existing:File,incoming:File,output:Writer,identities:MergeIdentityStore) {
         when(format) {
             ExportFormat.csv -> csv(existing,incoming,output)

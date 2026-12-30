@@ -63,6 +63,8 @@ Google Timeline already offers device history and encrypted backup. See where Wh
 
 [Read the comparison](https://whereday.com/compare/google-maps-timeline/)
 
+On Android? [Compare location history apps for Android](https://whereday.com/compare/location-history-apps-android/).
+
 Step by step · 1 of 3
 
 ## Find and check your history.
@@ -86,6 +88,14 @@ Guide
 Where to find Timeline on Android, iPhone and computer, why it is empty, and how to keep a copy.
 
 [Read the Timeline guide](https://whereday.com/blog/google-maps-timeline/)
+
+Guide
+
+### [Google Maps visited places: see everywhere you’ve been](https://whereday.com/blog/google-maps-visited-places/)
+
+Places tab, one place’s visits, why the list is empty, and why a computer can’t show it.
+
+[Read the visited places guide](https://whereday.com/blog/google-maps-visited-places/)
 
 Guide
 
@@ -301,6 +311,22 @@ Up to 6 months per visit, what the ETA changes, why repeat visits matter, and wh
 
 Guide
 
+### [How long can a US citizen stay in Australia?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-australia/)
+
+Up to 3 months each time you enter on an ETA valid for 12 months. How the clock restarts, what Home Affairs says about repeat visits, and how to stay longer.
+
+[Read the guide](https://whereday.com/blog/how-long-can-us-citizen-stay-in-australia/)
+
+Guide
+
+### [How long can a US citizen stay in Ireland?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-ireland/)
+
+Up to 90 days, set by the officer’s stamp. Why Ireland is not Schengen, why the UK is a separate clock, and what extensions cover.
+
+[Read the guide](https://whereday.com/blog/how-long-can-us-citizen-stay-in-ireland/)
+
+Guide
+
 ### [How long can a US citizen stay in Vietnam?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-vietnam/)
 
 Up to 90 days per e-visa entry, the 30-day Phu Quoc exception, why some sites say 30 days, longer-stay options and the 183-day tax rule.
@@ -322,6 +348,14 @@ Guide
 30 days visa-exempt per entry since 15 September 2026, one 30-day extension, why some sites still say 60, longer-stay visas and the 180-day tax test.
 
 [Read the guide](https://whereday.com/blog/how-long-can-us-citizen-stay-in-thailand/)
+
+Guide
+
+### [How long can a US citizen stay in Costa Rica?](https://whereday.com/blog/how-long-can-us-citizen-stay-in-costa-rica/)
+
+No visa and up to 180 days per entry, but the officer’s stamp sets the number: onward ticket, extensions, re-entry and an invented count.
+
+[Read the guide](https://whereday.com/blog/how-long-can-us-citizen-stay-in-costa-rica/)
 
 Guide
 

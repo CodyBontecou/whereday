@@ -4,6 +4,8 @@ On-device location tracking
 
 Continuous GPS capture that never leaves your device. Export it anytime as GPX, CSV, GeoJSON or JSON.
 
+Formerly iso.me: same app, same App Store listing.
+
 [
 
 ![Download Whereday on the App Store](https://whereday.com/assets/store-badges/download-on-app-store.svg)
@@ -252,6 +254,10 @@ No investors, no data business. Support goes straight to the developer.
 Where is my location data stored?
 
 On your phone. Whereday has no account and no location server, so your history never reaches us.
+
+Is Whereday the same app as iso.me?
+
+Yes. iso.me was renamed Whereday in October 2026. It is the same app on the same App Store listing, and existing users kept their history, settings and purchases.
 
 Does Whereday track continuously in the background?
 

@@ -1,0 +1,59 @@
+# android-transport-mode-default-export: with Settings › Recording › Default transport mode set to Bike, a newly started outing exports
+# travelMode "bike" with travelModeSource "default"; with Automatic it exports the speed-inferred mode (drive) with source "automatic".
+# Prerequisites: the disposable QA package com.bontecou.whereday.mapqa (never com.bontecou.whereday) installed from the mapQa build on an
+# English Android emulator. TransportModeSettingsDemoActivity (mapQa-only) clears the journal, skips onboarding and resets the default to
+# Automatic. TransportModeExportActivity (mapQa-only) then starts an outing like the recording service, records a 9 m/s synthetic route
+# (about 12 seconds), stops, and shows the exported JSON.
+# Side effects (QA package only): empties its journal; ends with the default transport mode back on Automatic.
+version: 1
+requires:
+  platform: android
+steps:
+  - launch: com.bontecou.whereday.mapqa
+  - await: { idle: true }
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+      activity: com.bontecou.whereday.mapqa/com.bontecou.whereday.TransportModeSettingsDemoActivity
+  - await: { visible: { id: navigation-archive }, timeout: 30000 }
+  - tap: { id: navigation-archive }
+  - await: { visible: { id: archive-settings } }
+  - tap: { id: archive-settings }
+  - await: { visible: { id: settings-screen } }
+  - await: { idle: true }
+  - echo: The default is Automatic. Set it to Bike.
+  - scroll-to: { target: { text: Default transport mode }, direction: down }
+  - await: { visible: { text: Default transport mode } }
+  - tap: { text: { matches: '^Automatic$' } }
+  - await: { visible: { text: { matches: '^Flight$' } } }
+  - await: { visible: { text: { matches: '^Bike$' } } }
+  - tap: { text: { matches: '^Bike$' } }
+  - await: { hidden: { text: { matches: '^Walk$' } } }
+  - await: { visible: { text: { matches: '^Bike$' } } }
+  - echo: Start an outing with the Bike default; its export says bike / default.
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+      activity: com.bontecou.whereday.mapqa/com.bontecou.whereday.TransportModeExportActivity
+  - await: { visible: { text: 'default=bike' }, timeout: 60000 }
+  - await: { visible: { text: { matches: '.*"travelMode": "bike".*' } } }
+  - await: { visible: { text: { matches: '.*"travelModeSource": "default".*' } } }
+  - echo: Back to Automatic in Settings, start another outing; its export is the speed guess (drive) with source automatic.
+  - launch: com.bontecou.whereday.mapqa
+  - await: { visible: { id: navigation-archive }, timeout: 30000 }
+  - tap: { id: navigation-archive }
+  - await: { visible: { id: archive-settings } }
+  - tap: { id: archive-settings }
+  - await: { visible: { id: settings-screen } }
+  - scroll-to: { target: { text: Default transport mode }, direction: down }
+  - tap: { text: { matches: '^Bike$' } }
+  - await: { visible: { text: { matches: '^Flight$' } } }
+  - tap: { text: { matches: '^Automatic$' } }
+  - await: { hidden: { text: { matches: '^Walk$' } } }
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+      activity: com.bontecou.whereday.mapqa/com.bontecou.whereday.TransportModeExportActivity
+  - await: { visible: { text: 'default=automatic' }, timeout: 60000 }
+  - await: { visible: { text: { matches: '.*"travelMode": "drive".*' } } }
+  - await: { visible: { text: { matches: '.*"travelModeSource": "automatic".*' } } }

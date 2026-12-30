@@ -23,6 +23,44 @@ default), `aspect=W:H`, `duration=M:SS`. Media paths are app bundle resources. T
 in `CHANGELOG.<language>.md` (for example `CHANGELOG.de.md`) next to this file and must be added
 to the IsoMe target's resources; English is the fallback.
 
+## [2.0.7] - 2026-12-30
+
+### Added
+- Turn on "Full routes" in Layers to see the detailed path you took, and Whereday will remember your choice.
+
+### Changed
+- The day map now shows each movement as a clean arc from where you started to where you ended up.
+
+## [2.0.6] - 2026-12-24
+
+### Added
+- On Android, you can now open a saved visit in your maps app right from its details.
+- On iPhone, a new Atlas widget shows your last 30 days in country colors, plus your countries and days recorded this year.
+- On Android, turn on "Save battery when still" to let GPS rest while you stay in one place and pick back up when you move.
+- On Android, save your favorite export setups as named recipes, then load or delete them whenever you like.
+- On Android, give your places a type such as home, work, café or gym, and add notes to them.
+- On Android, merge places, sort them by most visited, recent or A–Z, and see frequent spots you haven't saved yet.
+- On Android, outing details now show your moving time, climb and a speed chart.
+- On Android, change how you traveled on an outing, set a default in Settings, and include it in your exports.
+- On Android, hide short stops on the map with the new "Shortest stop" filter.
+
+### Changed
+- Site out of date: Getting started describes the old five-step introduction, which the app replaced
+- Site out of date: Shortcuts guide lists twelve actions and none that add visits; the app also has Check In and Check Out
+- Site out of date: Google Timeline guide says raw location files never create visits; the importer now infers them
+- Site out of date: Battery and tracking guides say no setting rests the GPS; the app now has 'Save battery when still' an
+- Bump the github-actions-minor-patch group across 1 directory with 3 updates
+- Bump the gradle-minor-patch group across 1 directory with 19 updates
+- Bump actions/setup-python from 5.6.0 to 7.1.0
+- Bump vitest from 4.1.12 to 5.1.2 in /worker/scheduled-notifications
+- Bump vitest from 4.1.12 to 5.1.2 in /worker/play-purchase-verifier
+- Bump @cloudflare/workers-types from 4.20260527.1 to 5.20261223.1 in /worker/onboarding-analytics
+- Bump the npm-minor-patch group across 3 directories with 3 updates
+
+### Fixed
+- Google Timeline files containing impossible placeholder dates should no longer freeze or crash the app; those entries are now skipped.
+- On Android, tapping the Atlas widget now takes you straight to the Atlas tab.
+
 ## [2.0.5] - 2026-12-17
 
 ### Added

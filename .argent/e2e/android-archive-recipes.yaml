@@ -1,0 +1,63 @@
+# Android Archive saved recipes (iOS parity, #548): the first visit offers two examples; tapping "Weekly GPX" loads GPX,
+# route points and the last 7 days and hides "+ Save this"; changing a choice brings it back; a named setup is saved,
+# survives a relaunch, and is deleted from its long-press menu; a deleted example doesn't return.
+# Prerequisites: the disposable QA package com.bontecou.whereday.mapqa (never com.bontecou.whereday) installed from the
+# mapQa build on an English Android emulator. Any earlier state is fine: the test clears the package's data first, because
+# the examples are offered once per install and a run deletes one. DemoJournalActivity (mapQa-only) then skips onboarding
+# and seeds a synthetic week.
+# The suggested name is kept on purpose: focusing a field on a new emulator can open Gboard's one-time stylus tutorial over the
+# dialog. ArchiveRecipesFlowTest covers typing another name and rejecting a blank one.
+# Side effects (QA package only): erases all its data and permissions, then leaves that week, "Weekly GPX" saved and the
+# export set to it.
+version: 3
+requires:
+  platform: android
+steps:
+  - launch: com.bontecou.whereday.mapqa
+  - echo: Start as a fresh install, whatever an earlier run left, then seed the sample week.
+  - tool: clear-app-data
+    args: { bundleId: com.bontecou.whereday.mapqa }
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+      activity: com.bontecou.whereday.DemoJournalActivity
+  - await: { visible: { id: navigation-archive }, timeout: 30000 }
+  - tap: { id: navigation-archive }
+  - echo: Both examples are offered beside "+ Save this".
+  - await: { visible: { text: "Daily note" }, timeout: 10000 }
+  - await: { visible: { text: "Weekly GPX" } }
+  - await: { visible: { id: archive-recipe-save } }
+  - await: { visible: { text: "Export my visits & points as JSON, all in one file." } }
+  - await: { hidden: { id: archive-recipe-range } }
+  - echo: Load Weekly GPX.
+  - tap: { text: "Weekly GPX" }
+  - await: { visible: { id: archive-recipe-range, text: "Last 7 days" }, timeout: 5000 }
+  - await: { visible: { text: "Export my points as GPX, all in one file." } }
+  - await: { hidden: { id: archive-recipe-save }, timeout: 5000 }
+  - echo: Load Daily note, delete it, and keep its choices as a new recipe.
+  - tap: { text: "Daily note" }
+  - await: { visible: { id: archive-recipe-range, text: "This month" }, timeout: 5000 }
+  - await: { visible: { text: "Export my visits & points as Markdown, one file per day." } }
+  - long-press: { text: "Daily note" }
+  - tap: { id: archive-recipe-delete }
+  - await: { hidden: { text: "Daily note" }, timeout: 5000 }
+  - tap: { id: archive-recipe-save }
+  - await: { visible: { id: archive-recipe-name, text: { matches: ".*Markdown, This month.*" } }, timeout: 5000 }
+  - tap: { id: archive-recipe-name-save }
+  - await: { visible: { text: "Markdown, This month" }, timeout: 5000 }
+  - await: { hidden: { id: archive-recipe-save }, timeout: 5000 }
+  - echo: Relaunch; the saved recipe stays and the deleted example doesn't return.
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+  - await: { visible: { id: navigation-archive }, timeout: 30000 }
+  - tap: { id: navigation-archive }
+  - await: { visible: { text: "Markdown, This month" }, timeout: 10000 }
+  - await: { visible: { text: "Weekly GPX" } }
+  - await: { hidden: { text: "Daily note" } }
+  - echo: Delete the saved recipe and load the other one.
+  - long-press: { text: "Markdown, This month" }
+  - tap: { id: archive-recipe-delete }
+  - await: { hidden: { text: "Markdown, This month" }, timeout: 5000 }
+  - tap: { text: "Weekly GPX" }
+  - await: { visible: { id: archive-recipe-range, text: "Last 7 days" }, timeout: 5000 }

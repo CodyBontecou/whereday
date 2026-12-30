@@ -68,11 +68,21 @@ internal fun dayDistance(meters:Double,metric:Boolean,locale:Locale):String = if
 @Composable internal fun travelModeLabel(mode:TravelMode):String = stringResource(when(mode) {
     TravelMode.walk->R.string.travel_walk;TravelMode.run->R.string.travel_run;TravelMode.bike->R.string.travel_bike
     TravelMode.drive->R.string.travel_drive;TravelMode.transit->R.string.travel_transit;TravelMode.fly->R.string.travel_fly
+    TravelMode.other->R.string.travel_other
 })
 @Composable internal fun travelModeActive(mode:TravelMode):String = stringResource(when(mode) {
     TravelMode.walk->R.string.travel_walking;TravelMode.run->R.string.travel_running;TravelMode.bike->R.string.travel_cycling
     TravelMode.drive->R.string.travel_driving;TravelMode.transit->R.string.travel_on_train;TravelMode.fly->R.string.travel_flying
+    TravelMode.other->R.string.travel_moving
 })
+
+/** The Settings and outing choice value for "no fixed mode"; the other values are [TravelMode] names. */
+internal const val TRAVEL_MODE_AUTOMATIC=com.bontecou.whereday.data.AUTOMATIC_TRAVEL_MODE
+internal val travelModeChoices=listOf(TRAVEL_MODE_AUTOMATIC)+TravelMode.entries.map {it.name}
+@Composable internal fun travelModeChoiceLabel(choice:String):String =
+    TravelMode.entries.firstOrNull {it.name==choice}?.let {travelModeLabel(it)} ?: stringResource(R.string.travel_automatic)
+
+@Composable internal fun travelModeChoiceLabels():Map<String,String> = travelModeChoices.associateWith {travelModeChoiceLabel(it)}
 
 /** "Bike · 3.4 km · 28 min". */
 @Composable internal fun dayMoveLabel(move:DayMove,metric:Boolean):String {

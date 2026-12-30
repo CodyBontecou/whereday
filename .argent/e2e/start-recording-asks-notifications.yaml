@@ -1,0 +1,47 @@
+# The first time recording is started in the app, iOS asks to allow notifications (for the alert sent when
+# Whereday is closed while recording). Recording starts either way, and starting again doesn't ask again.
+#
+# Prerequisites: an iOS pool simulator (iPhone 18 Pro, portrait, English) with a FRESH Debug install, made
+# after the simulator finished booting (notifications not asked yet), location "Always" granted
+# (`xcrun simctl privacy <udid> grant location-always com.bontecou.isome`) and a fixed simulated location.
+# Side effects (synthetic data only): --seed-screenshot-data replaces all data; notifications are allowed;
+# recording ends off.
+#
+# Coordinate exception: Allow is a SpringBoard alert.
+version: 3
+requires:
+  platform: ios
+steps:
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args: ["--seed-screenshot-data", "-Notelet.LatestSeenAppVersion", "2.0", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+  - await: { visible: { id: main-tab-map } }
+  - await: { visible: { text: Start tracking } }
+  - await: { idle: true }
+  - echo: Start recording; expect the notification permission alert.
+  - tap: { text: Start tracking }
+  # A freshly booted simulator can take several seconds to show the system alert.
+  - tool: await-ui-element
+    args: { condition: visible, selector: { text: Would Like to Send You Notifications }, timeoutMs: 20000 }
+  - wait: 1500
+  - tool: gesture-tap
+    args: { x: 0.684, y: 0.592 }
+  - tool: await-ui-element
+    args: { condition: hidden, selector: { text: Would Like to Send You Notifications } }
+  - await: { visible: { text: Stop tracking } }
+  - await: { idle: true }
+  - echo: Stop and start again; expect no second alert.
+  - tap: { text: Stop tracking }
+  - await: { visible: { text: Start tracking } }
+  - await: { idle: true }
+  - tap: { text: Start tracking }
+  - await: { visible: { text: Stop tracking } }
+  - wait: 2000
+  - tool: await-ui-element
+    args: { condition: hidden, selector: { text: Would Like to Send You Notifications } }
+shutdown:
+  - when: { visible: { text: Stop tracking } }
+    steps:
+      - tap: { text: Stop tracking }

@@ -1,0 +1,44 @@
+# Android Layers: with Visits on, "Shortest stop" offers Any length, 5, 10, 15 and 30 min. Picking 15 min drops finished
+# stops under 15 minutes from the day map (its accessibility text counts "N visit markers.") and keeps the ongoing stay;
+# the Visits subtitle reads "Stops longer than 15 min, coloured by place"; the choice survives a force-stop and
+# relaunch (iOS parity, #484).
+# Prerequisites: the disposable QA package com.bontecou.whereday.mapqa (never com.bontecou.whereday) on an English
+# Android emulator, freshly installed. DemoShortStopActivity (mapQa-only) skips onboarding, resets the map layers and
+# seeds today with four stops: 40 min, 8 min, 12 min and one ongoing (needs the device clock to be past 01:03).
+# Side effects (QA package only): replaces the QA package's history with that synthetic day; leaves Shortest stop at 15 min.
+version: 1
+requires:
+  platform: android
+steps:
+  - echo: Seed today's four stops and open the map home.
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+      activity: com.bontecou.whereday.DemoShortStopActivity
+  - await: { visible: { id: map-header-title }, timeout: 30000 }
+  - await: { idle: true }
+  - await: { visible: { text: { matches: ".*4 visit markers.*" } }, timeout: 15000 }
+  - echo: Open Layers; every option is offered.
+  - tap: { id: map-layers }
+  - await: { visible: { id: map-layer-shortest-stop }, timeout: 10000 }
+  - await: { visible: { id: map-layer-shortest-stop-0 }, timeout: 5000 }
+  - await: { visible: { id: map-layer-shortest-stop-5 }, timeout: 5000 }
+  - await: { visible: { id: map-layer-shortest-stop-10 }, timeout: 5000 }
+  - await: { visible: { id: map-layer-shortest-stop-15 }, timeout: 5000 }
+  - await: { visible: { id: map-layer-shortest-stop-30 }, timeout: 5000 }
+  - await: { visible: { text: "Every stop, coloured by place" }, timeout: 5000 }
+  - echo: Pick 15 min; the subtitle changes.
+  - tap: { id: map-layer-shortest-stop-15 }
+  - await: { visible: { text: "Stops longer than 15 min, coloured by place" }, timeout: 5000 }
+  - tap: { id: map-layers-done }
+  - echo: The 8 and 12 minute stops are gone; the 40 minute and ongoing stops stay.
+  - await: { visible: { text: { matches: ".*2 visit markers.*" } }, timeout: 10000 }
+  - echo: Relaunch the app itself (not the seeder); the choice is remembered.
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+  - await: { visible: { id: map-header-title }, timeout: 30000 }
+  - await: { idle: true }
+  - await: { visible: { text: { matches: ".*2 visit markers.*" } }, timeout: 15000 }
+  - tap: { id: map-layers }
+  - await: { visible: { text: "Stops longer than 15 min, coloured by place" }, timeout: 10000 }

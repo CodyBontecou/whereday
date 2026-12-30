@@ -1,0 +1,141 @@
+<section aria-labelledby="short-answer">
+  <h2 id="short-answer">Which Android app should replace Google Timeline?</h2>
+  <p>There is no single replacement, because Android apps that keep location history do three different jobs. Pick by what you need: Whereday for a private journal of visits and routes kept on the phone, Google Maps Timeline if you are happy with Google, Dawarich for your own server or web dashboard, and GPSLogger or BasicAirData GPS Logger for a plain GPX file of a trip.</p>
+  <ul>
+    <li><strong>A private journal of visits and routes on the phone, no server:</strong> Whereday.</li>
+    <li><strong>Free, already installed, and you are happy with Google:</strong> Google Maps Timeline.</li>
+    <li><strong>Your own server or a web dashboard:</strong> Dawarich, fed by its own app, OwnTracks or GPSLogger.</li>
+    <li><strong>Just a GPX file of a trip, free and open source:</strong> GPSLogger or BasicAirData GPS Logger.</li>
+  </ul>
+  <p><strong>Disclosure: Whereday publishes this page and is one of the apps compared.</strong> Every claim about another product links to that developer’s own page, or says “Not documented”. We did not test the other apps.</p>
+  <nav class="article-toc" aria-label="In this post"><strong>In this post</strong><ol><li><a href="#three-kinds">Journal, server tracker or GPS logger</a></li><li><a href="#comparison-table">Comparison table</a></li><li><a href="#google-timeline">Google Maps Timeline</a></li><li><a href="#whereday">Whereday</a></li><li><a href="#dawarich">Dawarich</a></li><li><a href="#owntracks">OwnTracks</a></li><li><a href="#gpslogger">GPSLogger</a></li><li><a href="#basicairdata">BasicAirData GPS Logger</a></li><li><a href="#background-limits">Why Android apps stop recording</a></li><li><a href="#switching">Bring your Google Timeline with you</a></li><li><a href="#before-you-commit">Before you commit</a></li><li><a href="#faq">Common questions</a></li></ol></nav>
+</section>
+
+<section aria-labelledby="three-kinds">
+  <h2 id="three-kinds">Journal, server tracker or GPS logger: which kind of app do you need?</h2>
+  <p>Lists of “location history apps” mix up three kinds of app. They answer different questions.</p>
+  <ul>
+    <li><strong>A visit and route journal</strong> records the places you stop and the routes between them and lets you browse them on the phone. Google Maps Timeline and Whereday are in this group.</li>
+    <li><strong>A tracker that sends points to a server</strong> publishes location points to a server you run or pay for, and you look at the history there. OwnTracks and the Dawarich app are in this group, so you need a server or hosted plan behind them.</li>
+    <li><strong>A plain GPS logger</strong> writes points to a file, usually GPX, that you open somewhere else. GPSLogger and BasicAirData GPS Logger are in this group.</li>
+  </ul>
+  <p>Some apps cross over: GPSLogger can also upload to a server such as Dawarich, and Whereday can export files for other tools. For the iPhone equivalents, see <a href="/compare/location-history-apps-iphone/">location history apps for iPhone</a>.</p>
+</section>
+
+<section aria-labelledby="comparison-table">
+  <h2 id="comparison-table">Comparison table</h2>
+  <div class="table-scroll" role="region" aria-label="Android location history apps compared" tabindex="0">
+    <table>
+      <caption>Android location history apps, compared on the same criteria</caption>
+      <thead><tr><th scope="col">App</th><th scope="col">Records visits or points</th><th scope="col">Where data lives</th><th scope="col">Account or server needed</th><th scope="col">Reads a Google Timeline export</th><th scope="col">Export formats</th><th scope="col">Built-in map</th><th scope="col">Price model</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Google Maps Timeline</th><td>Visits and routes, off by default (<a href="https://support.google.com/accounts/answer/14200149">Google</a>)</td><td>Saved on each device, with an optional encrypted backup on Google’s servers (<a href="https://support.google.com/maps/answer/6258979?co=GENIE.Platform%3DAndroid&amp;hl=en">Google</a>)</td><td>Google Account; Google Maps 11.106 or later; not on Android Go</td><td>Not applicable: it is the source of the export</td><td>Export from Android Settings → Location → Location services → Timeline (<a href="https://support.google.com/maps/answer/6258979?co=GENIE.Platform%3DAndroid&amp;hl=en">Google</a>)</td><td>Yes, in Google Maps</td><td>Not documented as a paid product</td></tr>
+        <tr><th scope="row">Whereday (publisher of this page)</th><td>Visits and GPS routes, started by you</td><td>On the phone; Android cloud backup is off for its data (<a href="/privacy#android">privacy</a>)</td><td>No Whereday account, no server</td><td>Yes, with a review before saving</td><td>JSON, CSV, Markdown, GPX, KML, GeoJSON, OwnTracks, Overland</td><td>Yes</td><td>Weekly $2.99, Yearly $29.99 with a 7-day free trial for new subscribers, or Lifetime $49.99, on Google Play</td></tr>
+        <tr><th scope="row">Dawarich</th><td>Official app: records in the background and keeps working offline (<a href="https://dawarich.app/docs/getting-started/track-your-location/">Dawarich</a>)</td><td>Your Dawarich server, hosted or self-hosted</td><td>Yes: a hosted plan or your own server</td><td>Yes: its import page lists Google Timeline JSON (<a href="https://dawarich.app/docs/features/imports/">Dawarich</a>)</td><td>Not documented on the pages cited</td><td>Web dashboard</td><td>Hosted plans, or free self-hosting (<a href="https://dawarich.app/pricing">Dawarich</a>)</td></tr>
+        <tr><th scope="row">OwnTracks</th><td>Points, in four monitoring modes (<a href="https://owntracks.org/booklet/features/android/">OwnTracks</a>)</td><td>An MQTT broker or HTTP URL you set up</td><td>Yes: a server behind it</td><td>Not documented</td><td>Not documented on its Android page</td><td>Its Android page describes no history view</td><td>Not documented</td></tr>
+        <tr><th scope="row">GPSLogger (mendhak)</th><td>Points to files</td><td>Files on the phone, or uploaded to the destinations you set</td><td>No</td><td>Not documented</td><td>GPX, KML, CSV, NMEA (<a href="https://gpslogger.app/">GPSLogger</a>)</td><td>Not documented</td><td>GPLv2 open source; F-Droid and GitHub</td></tr>
+        <tr><th scope="row">BasicAirData GPS Logger</th><td>Points, in foreground and background</td><td>Files in the /GPSLogger folder on the phone</td><td>No</td><td>Not documented</td><td>KML, GPX, TXT (<a href="https://www.basicairdata.eu/projects/android/android-gps-logger/">BasicAirData</a>)</td><td>No integrated map</td><td>Free and open source</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="source-note">Last checked December 26, 2026. Prices change; check each developer’s page.</p>
+</section>
+
+<section aria-labelledby="google-timeline">
+  <h2 id="google-timeline">Is Google Maps Timeline still the easiest option?</h2>
+  <p>It suits you if you already use Google Maps and are comfortable with Google holding an optional encrypted backup. Google says Timeline is off by default, saves visits and routes on each signed-in device, offers an optional encrypted backup, and can auto-delete after 3, 18 or 36 months. You can export from Android Settings. It isn’t available on Android Go devices. Skip it if you want a record outside Google or want to keep days beyond your auto-delete period without exporting by hand.</p>
+  <p>Sources: <a href="https://support.google.com/maps/answer/6258979?co=GENIE.Platform%3DAndroid&amp;hl=en">Google Maps Help (Android)</a> and <a href="https://support.google.com/accounts/answer/14200149">Google Account Help</a>. How to open, back up and export it: <a href="/blog/android-location-history/">Google Maps Timeline on Android</a>. Current status: <a href="/blog/google-maps-timeline/">is Google Maps Timeline still available?</a></p>
+</section>
+
+<section aria-labelledby="whereday">
+  <h2 id="whereday">Whereday: a private journal on the phone</h2>
+  <p>Whereday for Android (Android 10 and later) records visits and GPS routes and keeps them on the phone, with no Whereday account. Android cloud backup is off for its data. It imports a Google Timeline export and shows a review before saving, and it exports JSON, CSV, Markdown, GPX, KML, GeoJSON, OwnTracks and Overland files. You can back up the whole journal to a file and restore it on Android or iPhone (version 2.0.4 and later).</p>
+  <p><strong>Plans on Android:</strong> Weekly $2.99, Yearly $29.99 with a 7-day free trial for new subscribers, or Lifetime $49.99. A plan is needed to record and to export files. Import and preview don’t need one. Ending a subscription doesn’t delete your records.</p>
+  <p><strong>Limits, plainly:</strong></p>
+  <ul>
+    <li>You start recording yourself. It doesn’t begin on its own.</li>
+    <li>An ongoing notification stays visible while it runs.</li>
+    <li>The “Visits only” mode does not restart by itself after a phone restart or force-stop. Open Whereday and start it again.</li>
+    <li>Whereday can’t read Google’s on-device Timeline directly, only an exported file, and it can’t recover days that weren’t recorded.</li>
+  </ul>
+  <p><strong>Who should skip it:</strong> anyone who wants a web dashboard or a free app. Read <a href="/privacy#android">what Whereday does on the network</a>.</p>
+  <p><a class="button" href="https://play.google.com/store/apps/details?id=com.bontecou.whereday">Get it on Google Play</a> <a href="https://apps.apple.com/app/id6761960794">Download free for iPhone</a></p>
+  <figure class="product-example"><img src="/screenshots/android-map-home-480.webp" srcset="/screenshots/android-map-home-480.webp 480w, /screenshots/android-map-home-720.webp 720w, /screenshots/android-map-home.webp 900w" sizes="240px" width="1080" height="2400" alt="Whereday for Android’s map home, with an invented day’s route and range chips" loading="lazy" decoding="async"><figcaption>Whereday for Android’s map home. This illustrative screenshot uses an invented journal, not real location data.</figcaption></figure>
+</section>
+
+<section aria-labelledby="dawarich">
+  <h2 id="dawarich">Dawarich: your own server or a hosted dashboard</h2>
+  <p>Dawarich’s <a href="https://dawarich.app/docs/getting-started/track-your-location/">tracking docs</a> say its official app “records your location in the background, keeps working offline” and uploads points once connectivity returns. The same page lists a separate “independent, community-built Android client”; that is a different app, and the docs we read don’t say whether it records in the background. This page’s statements about background recording apply to the official app only.</p>
+  <p>The <a href="https://dawarich.app/pricing">pricing page</a> lists hosted plans and says you can self-host for free. Its <a href="https://dawarich.app/docs/features/imports/">import page</a> lists Google Timeline JSON among supported files. It suits you if you want a web dashboard and are willing to run or pay for a server. Skip it if you want nothing beyond the phone. See <a href="/integrations/dawarich/">sending Whereday points to Dawarich</a>.</p>
+</section>
+
+<section aria-labelledby="owntracks">
+  <h2 id="owntracks">OwnTracks: publish points to a broker or URL</h2>
+  <p>The <a href="https://owntracks.org/booklet/features/android/">OwnTracks Android page</a> describes MQTT and HTTP modes and four monitoring modes: Move, Significant location change, Manual and Quiet. It says the ongoing notification is required to run in the background. It describes no history view, so you need a server behind it. It suits you if you already run an MQTT broker or HTTP endpoint. Skip it if you want to browse history on the phone.</p>
+</section>
+
+<section aria-labelledby="gpslogger">
+  <h2 id="gpslogger">GPSLogger: files and uploads, from F-Droid or GitHub</h2>
+  <p><a href="https://gpslogger.app/">GPSLogger</a> by mendhak logs to GPX, KML, CSV and NMEA files, and can upload to destinations including Dawarich. It is licensed under GPLv2. Its site says it has been removed from Google Play and moved to F-Droid, so get it from <a href="https://f-droid.org/packages/com.mendhak.gpslogger/">F-Droid</a> or GitHub, not Google Play. It suits you if you want a free open source GPX logger. Skip it if you want a day-by-day journal in the app; its page documents no map.</p>
+</section>
+
+<section aria-labelledby="basicairdata">
+  <h2 id="basicairdata">BasicAirData GPS Logger: a simple track recorder</h2>
+  <p>The <a href="https://www.basicairdata.eu/projects/android/android-gps-logger/">BasicAirData GPS Logger page</a> lists foreground and background recording and export to KML, GPX and TXT. It says the app is free and open source and “has no integrated maps”; you open tracks in an external viewer, such as the <a href="/tools/gpx-viewer/">GPX viewer</a>. It suits you for the occasional trip file. Skip it if you want visits or a journal.</p>
+</section>
+
+<section aria-labelledby="background-limits">
+  <h2 id="background-limits">Why do Android apps stop recording in the background?</h2>
+  <p>Android limits background location. <a href="https://developer.android.com/develop/sensors-and-location/location/background">Android Developers</a> says that on Android 8.0 and higher, an app running in the background can receive location updates only a few times each hour, and that apps needing all-the-time access must justify it. An app that shows an ongoing notification can run in the foreground, which is why OwnTracks and Whereday keep one visible. Phone makers add their own limits: <a href="https://dontkillmyapp.com/">Don’t kill my app</a>, a third-party project, says some manufacturers prefer battery life over apps’ functionality and close them.</p>
+  <p>Settings to check on any app:</p>
+  <ul>
+    <li>Location access set to allow all the time, with precise location on.</li>
+    <li>Notifications allowed, so the ongoing notification is visible.</li>
+    <li>Battery optimization turned off for the app (BasicAirData’s page advises this on Android 6 and later).</li>
+    <li>Your phone maker’s own app-closing or battery settings.</li>
+  </ul>
+  <p>Whereday is subject to the same limits: its “Visits only” mode uses balanced-power location, can be delayed or unavailable when location quality is poor, and has to be restarted by you after a restart or force-stop. We make no battery or reliability claims for any app here.</p>
+</section>
+
+<section aria-labelledby="switching">
+  <h2 id="switching">How do I bring my Google Timeline with me?</h2>
+  <ol>
+    <li>Export your Timeline first, following <a href="/blog/android-location-history/">the Android export steps</a>.</li>
+    <li>Keep the original file somewhere safe.</li>
+    <li>Check it in the <a href="/tools/google-timeline-inspector/">Google Timeline inspector</a>, which runs in your browser. See <a href="/blog/google-timeline-json-formats/">Google Timeline JSON formats</a> if it doesn’t open.</li>
+    <li>Import it into the app you chose, and read the review before saving.</li>
+  </ol>
+</section>
+
+<section aria-labelledby="before-you-commit">
+  <h2 id="before-you-commit">What should I check before I commit to an app?</h2>
+  <ol>
+    <li>Record one short outing.</li>
+    <li>Export it and open the file in the <a href="/tools/gpx-viewer/">GPX viewer</a>.</li>
+    <li>Read the trial terms, and how you cancel in Google Play.</li>
+    <li>Confirm you know how recording restarts after a phone restart.</li>
+  </ol>
+</section>
+
+<section aria-labelledby="faq">
+  <h2 id="faq">Common questions</h2>
+  <h3>Is there an alternative to Google Maps Timeline?</h3>
+  <p>Yes. Whereday keeps visits and routes on the phone, Dawarich keeps them on a server, and GPSLogger and BasicAirData GPS Logger write track files.</p>
+  <h3>Is there a free one?</h3>
+  <p>GPSLogger and BasicAirData GPS Logger are free and open source per their own pages, Google Maps Timeline is part of Google Maps, and Dawarich can be self-hosted for free. Whereday needs a plan to record and export.</p>
+  <h3>Can I import my old Timeline?</h3>
+  <p>Whereday imports an exported Timeline file and shows a review first. Dawarich’s import page lists Google Timeline JSON. Export it first: <a href="/blog/android-location-history/">Android export steps</a>.</p>
+  <h3>Which apps work without a server?</h3>
+  <p>Google Maps Timeline, Whereday, GPSLogger and BasicAirData GPS Logger. Dawarich and OwnTracks need a server behind them.</p>
+  <h3>Can any app recover days before I installed it?</h3>
+  <p>No. An app records only from when it starts. An export of an earlier Timeline can be imported, but it only contains what Google recorded.</p>
+</section>
+
+<section class="closing" aria-labelledby="start-history">
+  <h2 id="start-history">Start a location history you keep yourself.</h2>
+  <p>Whereday records your own visits and routes on your Android phone and exports them as files. Looking for iPhone apps? See <a href="/compare/location-history-apps-iphone/">location history apps for iPhone</a>.</p>
+  <a class="button" href="https://play.google.com/store/apps/details?id=com.bontecou.whereday">Get it on Google Play</a>
+  <p><a href="https://apps.apple.com/app/id6761960794">Download free for iPhone</a></p>
+</section>
+
+<p class="source-note">Competitor details checked December 26, 2026 against the developers’ pages linked above. Menus and prices change. Whereday facts follow the Android app and the <a href="/privacy#android">privacy page</a>. The screenshot shows invented data.</p>

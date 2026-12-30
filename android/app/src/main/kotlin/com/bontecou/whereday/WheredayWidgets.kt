@@ -171,7 +171,7 @@ internal object WheredayWidgets {
     /** 4×1: the last 30 days as country-inked squares beside the year's country and day counts. */
     fun atlas(context:Context,atlas:AtlasYear?):RemoteViews {
         val views=RemoteViews(context.packageName,R.layout.widget_atlas)
-        views.setOnClickPendingIntent(R.id.widget_root,launch(context,null,15))
+        views.setOnClickPendingIntent(R.id.widget_root,launch(context,LauncherAction.atlas,15))
         val locale=context.resources.configuration.locales[0] ?: Locale.getDefault()
         val number=java.text.NumberFormat.getIntegerInstance(locale)
         val countries=atlas?.countries?.size ?: 0

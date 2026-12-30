@@ -97,6 +97,25 @@ final class WheredayBackupTests: XCTestCase {
                        try JSONSerialization.data(withJSONObject: restored, options: .sortedKeys))
     }
 
+    func testBackupWithPre1990DatesStillRestores() async throws {
+        let source = try container()
+        for (index, seconds) in [0.0, 473_385_600].enumerated() { // 1970-01-01, 1985-01-01
+            let start = Date(timeIntervalSince1970: seconds)
+            source.mainContext.insert(Visit(latitude: 37.7, longitude: -122.4, arrivedAt: start,
+                                            departedAt: start.addingTimeInterval(3_600), customName: "Old \(index)"))
+            source.mainContext.insert(LocationPoint(latitude: 37.7, longitude: -122.4, timestamp: start, horizontalAccuracy: 5))
+        }
+        try source.mainContext.save()
+        let data = try WheredayBackupService.export(context: source.mainContext)
+        let target = try container()
+        let worker = TimelineImportService(container: target)
+        let preview = try await worker.preview(data: data, fileName: "backup.json")
+        XCTAssertEqual(preview.newVisitCount, 2)
+        _ = try await worker.commit(preview, options: ImportOptions(includeVisits: true, includePoints: true))
+        XCTAssertEqual(try ModelContext(target).fetchCount(FetchDescriptor<Visit>()), 2)
+        XCTAssertEqual(try ModelContext(target).fetchCount(FetchDescriptor<LocationPoint>()), 2)
+    }
+
     func testBackupWithOnlySavedPlacesAndCountryStaysIsRestorable() async throws {
         let source = try container()
         source.mainContext.insert(SavedPlace(name: "Home", latitude: 0, longitude: 0))

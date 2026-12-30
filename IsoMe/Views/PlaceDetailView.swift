@@ -84,7 +84,7 @@ struct PlaceDetailView: View {
         .sheet(item: $editingDraft) { draft in
             SavedPlaceEditorView(viewModel: viewModel, draft: draft)
         }
-        .sheet(item: $inspectedVisit) { visit in
+        .sheet(item: $inspectedVisit, onDismiss: { AppReviewPromptCoordinator.shared.sheetDidClose() }) { visit in
             NavigationStack {
                 VisitDetailView(visit: visit, viewModel: viewModel)
                     .toolbar {

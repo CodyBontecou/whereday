@@ -86,7 +86,7 @@ data class BackupPointRecord(override val id:UUID,val latitude:Double,val longit
 }
 data class BackupSessionRecord(override val id:UUID,val startedAt:Double,val endedAt:Double?=null,val customName:String?=null,val notes:String?=null,
     val receivedLocationCount:Long?=null,val distanceFilterMeters:Double?=null,val routeSamplingModeRawValue:String?=null,
-    val routeSampleIntervalSeconds:Double?=null):BackupRecord {
+    val routeSampleIntervalSeconds:Double?=null,val travelModeRawValue:String?=null,val travelModeSourceRawValue:String?=null):BackupRecord {
     override val collection get()=BackupCollection.recordingSessions
 }
 data class BackupSavedPlaceRecord(override val id:UUID,val name:String,val latitude:Double,val longitude:Double,val address:String?=null,val radiusMeters:Double,
@@ -313,7 +313,7 @@ object WheredayBackupReader {
             BackupCollection.points->BackupPointRecord(req("id"),req("latitude"),req("longitude"),req("timestamp"),opt("altitude"),opt("speed"),
                 req("horizontalAccuracy"),req("isOutlier"),opt("countryCode"),opt("countryTimeZoneIdentifier"),opt("countryResolutionAttemptedAt"))
             BackupCollection.recordingSessions->BackupSessionRecord(req("id"),req("startedAt"),opt("endedAt"),opt("customName"),opt("notes"),
-                opt("receivedLocationCount"),opt("distanceFilterMeters"),opt("routeSamplingModeRawValue"),opt("routeSampleIntervalSeconds"))
+                opt("receivedLocationCount"),opt("distanceFilterMeters"),opt("routeSamplingModeRawValue"),opt("routeSampleIntervalSeconds"),opt("travelModeRawValue"),opt("travelModeSourceRawValue"))
             BackupCollection.savedPlaces->BackupSavedPlaceRecord(req("id"),req("name"),req("latitude"),req("longitude"),opt("address"),req("radiusMeters"),
                 req("createdAt"),req("updatedAt"),opt("kindRaw"),opt("notes"))
             BackupCollection.photoMoments->BackupPhotoRecord(req("id"),req("assetLocalIdentifier"),req("takenAt"),req("latitude"),req("longitude"),
@@ -335,7 +335,7 @@ object WheredayBackupReader {
             BackupCollection.points to mapOf("id" to u,"latitude" to n,"longitude" to n,"timestamp" to n,"altitude" to n,"speed" to n,"horizontalAccuracy" to n,
                 "isOutlier" to f,"countryCode" to t,"countryTimeZoneIdentifier" to t,"countryResolutionAttemptedAt" to n),
             BackupCollection.recordingSessions to mapOf("id" to u,"startedAt" to n,"endedAt" to n,"customName" to t,"notes" to t,"receivedLocationCount" to i,
-                "distanceFilterMeters" to n,"routeSamplingModeRawValue" to t,"routeSampleIntervalSeconds" to n),
+                "distanceFilterMeters" to n,"routeSamplingModeRawValue" to t,"routeSampleIntervalSeconds" to n,"travelModeRawValue" to t,"travelModeSourceRawValue" to t),
             BackupCollection.savedPlaces to mapOf("id" to u,"name" to t,"latitude" to n,"longitude" to n,"address" to t,"radiusMeters" to n,"createdAt" to n,
                 "updatedAt" to n,"kindRaw" to t,"notes" to t),
             BackupCollection.photoMoments to mapOf("id" to u,"assetLocalIdentifier" to t,"takenAt" to n,"latitude" to n,"longitude" to n,
@@ -496,6 +496,7 @@ class WheredayBackupWriter(private val maximumRecords:Int=WheredayBackupFormat.m
                     put("startedAt",record.startedAt);put("endedAt",record.endedAt);put("customName",record.customName);put("notes",record.notes)
                     put("receivedLocationCount",record.receivedLocationCount);put("distanceFilterMeters",record.distanceFilterMeters)
                     put("routeSamplingModeRawValue",record.routeSamplingModeRawValue);put("routeSampleIntervalSeconds",record.routeSampleIntervalSeconds)
+                    put("travelModeRawValue",record.travelModeRawValue);put("travelModeSourceRawValue",record.travelModeSourceRawValue)
                 }
                 is BackupSavedPlaceRecord->{
                     put("name",record.name);put("latitude",record.latitude);put("longitude",record.longitude);put("address",record.address)

@@ -93,9 +93,9 @@
     <string name="onboarding_stamp_map_empty">Map sketch without a location.</string>
     <string name="onboarding_stamp_error">This place could not be saved. Try again, or skip for now.</string>
 
-    <string name="onboarding_backfill_kicker">Don\'t start on a blank page</string>
-    <string name="onboarding_backfill_title">Fill earlier pages.</string>
-    <string name="onboarding_backfill_body">Your photos already know where you\'ve been. Whereday pins them to days and places. They never leave your phone.</string>
+    <string name="onboarding_backfill_kicker">Photos on your map</string>
+    <string name="onboarding_backfill_title">See your photos on the map.</string>
+    <string name="onboarding_backfill_body">Geotagged photos show up as pins on your map and in outings, next to what Whereday records. They never leave your phone.</string>
     <string name="onboarding_backfill_weeks">Last 12 weeks</string>
     <string name="onboarding_backfill_today">Today only</string>
     <string name="onboarding_backfill_found">Photo days: %1$d</string>

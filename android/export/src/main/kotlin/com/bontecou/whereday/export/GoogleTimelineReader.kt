@@ -207,7 +207,9 @@ internal object GoogleTimelineReader {
         val decimal=java.math.BigDecimal.valueOf(value);val whole=decimal.setScale(0,java.math.RoundingMode.FLOOR).longValueExact()
         return runCatching {Instant.ofEpochSecond(whole,decimal.subtract(java.math.BigDecimal.valueOf(whole)).movePointRight(9).toLong())}.getOrNull()?.takeIf(::validDate)
     }
-    private fun milliseconds(value:JsonElement?)=number(value)?.let {seconds(it/1000)}
+    /** Mirrors Swift GoogleTimelineImportService.validDate(plausibleOnly: true): Google placeholders (epoch zero, year 9999) are rejected. */
+    private fun plausible(at:Instant)=at>=Instant.ofEpochSecond(631_152_000) && at<=Instant.now().plusSeconds(86_400)
+    private fun milliseconds(value:JsonElement?)=number(value)?.let {seconds(it/1000)}?.takeIf(::plausible)
     // Match the selected Foundation ISO parser, including accepted date prefixes,
     // hybrid Gregorian historical dates and normalized day/24:00/leap-second inputs.
     private fun date(value:JsonElement?):Instant?=text(value)?.let {text->runCatching {
@@ -220,7 +222,7 @@ internal object GoogleTimelineReader {
         val calendar=java.util.GregorianCalendar(java.util.SimpleTimeZone(offset,"google-import"),java.util.Locale.ROOT).apply {
             clear();isLenient=true;set(java.util.Calendar.ERA,java.util.GregorianCalendar.AD);set(f[0],f[1]-1,f[2],f[3],f[4],f[5])}
         Instant.ofEpochMilli(calendar.timeInMillis).plusNanos(m.groupValues[7].take(9).padEnd(9,'0').toLong())
-    }.getOrNull()?.takeIf(::validDate)}
+    }.getOrNull()?.takeIf(::validDate)?.takeIf(::plausible)}
     private fun identity(kind:String,coordinate:Coordinate,time:Instant,departure:Instant?=null):String {
         // Arrival/location alone cannot identify two nonmatching visit intervals.
         val interval=departure?.let {":$it"}.orEmpty()

@@ -1,0 +1,23 @@
+<resources>
+    <string name="photo_suggestions_entry_title">Suggested from photos</string>
+    <string name="photo_suggestions_entry_body">Add visits found in your geotagged photos</string>
+    <string name="photo_suggestions_title">Suggested from photos</string>
+    <string name="photo_suggestions_done">Done</string>
+    <string name="photo_suggestions_no_access">Allow Photos access and photo locations to suggest visits from your geotagged photos.</string>
+    <string name="photo_suggestions_allow">Allow photo access</string>
+    <string name="photo_suggestions_range">Showing the last %1$d weeks</string>
+    <string name="photo_suggestions_empty">No suggestions in the last %1$d weeks.</string>
+    <string name="photo_suggestions_loading">Looking through your photos…</string>
+    <string name="photo_suggestions_failed">Could not read your photos. Try again.</string>
+    <string name="photo_suggestions_further_back">Look further back</string>
+    <string name="photo_suggestions_add">Add to Timeline</string>
+    <string name="photo_suggestions_dismiss">Dismiss</string>
+    <string name="photo_suggestions_stop">Photo stop</string>
+    <string name="photo_suggestions_detail">%1$s – %2$s · %3$s</string>
+    <plurals name="photo_suggestions_photos">
+        <item quantity="one">%d photo</item>
+        <item quantity="other">%d photos</item>
+    </plurals>
+    <string name="photo_suggestions_overlap">This stop overlaps a visit already on your timeline.</string>
+    <string name="photo_suggestions_add_failed">Could not add this stop. Try again.</string>
+</resources>

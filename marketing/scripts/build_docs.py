@@ -44,8 +44,8 @@ GUIDES = [
      "The optional webhook feature posts your data, in your chosen format, to a server you control. Off by default, fully configurable, and nothing is sent until you set it up.",
      "iOS 17+", 4, None),
     ("siri-shortcuts", "Siri & Shortcuts for iPhone location tracking",
-     "Start and stop tracking, read saved visits, rename outings, and export a chosen date range with Whereday Shortcuts actions.",
-     "Build shortcuts for recording, reading your journal, renaming stops, and exporting files. Choose the dates and data you need, then check the result before adding an automation.",
+     "Start and stop tracking, check in and out of visits, read saved visits, rename outings, and export a chosen date range with Whereday Shortcuts actions.",
+     "Build shortcuts for recording, manual check-ins, reading your journal, renaming stops, and exporting files. Choose the dates and data you need, then check the result before adding an automation.",
      "iOS 17+", 5, None),
     ("apple-watch", "Record Apple Watch GPS routes without your iPhone",
      "Record on Apple Watch, check transfer status, and verify the phone copy with a checked offline-queue example.",
@@ -61,15 +61,18 @@ BODIES = {}
 
 BODIES["getting-started"] = """
 <h2>Install and open</h2>
-<p>Whereday is a free download on the App Store. There is no account to create and nothing to sign up for — the first thing you see is a five-step introduction.</p>
+<p>Whereday is a free download on the App Store. There is no account to create and nothing to sign up for — the first thing you see is a short introduction.</p>
 
 <h2>The onboarding steps</h2>
 <ol>
-<li><strong>Welcome</strong> — a short overview of what Whereday records and where it keeps it.</li>
-<li><strong>Core features</strong> — visit timeline, route recording, and exports at a glance.</li>
-<li><strong>Permission setup</strong> — Whereday asks for <em>While Using</em> location access first, then offers <em>Always</em>. <strong>Always</strong> is what enables automatic visit detection while the app is in the background; you can decline and still use manual tracking. If permission is denied, the app links you straight to iOS Settings.</li>
-<li><strong>Connect Photos (optional)</strong> — you can enable photo moments now or skip entirely. Skipping changes nothing else.</li>
-<li><strong>You're all set</strong> — optionally tick <em>Start tracking immediately</em> and Whereday begins recording the moment onboarding finishes.</li>
+<li><strong>Choose what to remember</strong> — pick what Whereday should remember.</li>
+<li><strong>Pick a recording detail</strong> — Places, Routes or Every step.</li>
+<li><strong>Allow location</strong> — Whereday asks for <em>While Using</em> location access first, then offers <em>Always</em>. <strong>Always</strong> is what enables automatic visit detection while the app is in the background; you can decline and still use manual tracking. If permission is denied, the app links you straight to iOS Settings.</li>
+<li><strong>Save your first place</strong> — add somewhere you go often.</li>
+<li><strong>Fill earlier pages (optional)</strong> — add photos or import a Google Timeline or Whereday backup. Skipping changes nothing else.</li>
+<li><strong>Live Activity (optional)</strong> — choose whether to show the Live Activity.</li>
+<li><strong>Export samples</strong> — see sample export files.</li>
+<li><strong>Start your day</strong> — begin recording. New users choose a plan here: weekly and yearly include a 7-day free trial when eligible, or buy Lifetime.</li>
 </ol>
 
 <h2>After onboarding</h2>
@@ -84,8 +87,8 @@ BODIES["getting-started"] = """
 
 <div class="callout"><p><strong>Where is my data?</strong> On your iPhone only. See the <a href="/docs/privacy-data/">Privacy &amp; your data</a> guide for the complete picture of storage, network requests, and deletion.</p></div>
 
-<h2>Replay the intro</h2>
-<p>Settings → <em>Replay onboarding</em> shows the introduction again at any time.</p>
+<h2>Replay the welcome</h2>
+<p>Settings → <em>Replay the welcome</em> shows the introduction again at any time.</p>
 """
 
 BODIES["tracking"] = """
@@ -117,8 +120,10 @@ BODIES["tracking"] = """
 <table>
 <caption>Tracking settings and defaults</caption>
 <tr><th scope="col">Setting</th><th scope="col">Options</th><th scope="col">Default</th><th scope="col">What it does</th></tr>
-<tr><td><strong>Distance filter</strong></td><td>5 / 10 / 25 / 50 / 100 / 200 m</td><td>5 m</td><td>Movement threshold requested for location updates. Larger values may reduce point density and detail; high-accuracy GPS remains active.</td></tr>
+<tr><td><strong>Distance filter</strong></td><td>5 / 10 / 25 / 50 / 100 / 200 m</td><td>5 m</td><td>Movement threshold requested for location updates. Larger values may reduce point density and detail. A larger distance filter on its own does not rest the GPS; Save battery when still or a time interval of 1 minute or more does.</td></tr>
+<tr><td><strong>Record points</strong></td><td>By distance / By time / Distance + time</td><td>By distance</td><td>With an interval of 1 minute or more, GPS rests between points.</td></tr>
 <tr><td><strong>Stop after</strong></td><td>Never / 1 / 2 / 4 / 8 / 12 h</td><td>Never</td><td>Automatically ends tracking after this long, so a forgotten session can't run all day.</td></tr>
+<tr><td><strong>Save battery when still</strong></td><td>On / Off</td><td>Off</td><td>Rests the GPS after 5 minutes in one place; moving wakes it again.</td></tr>
 <tr><td><strong>Location names</strong></td><td>On / Off</td><td>On</td><td>Whether coordinates are sent to Apple's geocoding service to name visits.</td></tr>
 <tr><td><strong>Live Activity</strong></td><td>On / Off</td><td>On</td><td>Lock screen / Dynamic Island status while tracking.</td></tr>
 <tr><td><strong>Units</strong></td><td>Metric / US</td><td>Metric</td><td>Applies everywhere: app, widgets, Live Activity, watch.</td></tr>
@@ -430,7 +435,7 @@ BODIES["webhooks"] = """
 
 BODIES["siri-shortcuts"] = """
 <h2>Find Whereday actions in Shortcuts</h2>
-<p>Open Apple’s Shortcuts app, create a shortcut, and search for Whereday when adding an action. The verified Whereday 1.7.16 release defines twelve actions. Nine have built-in Siri phrases; the three additional read actions can be added to a custom shortcut. Use the action names below when an older recipe shows different labels.</p>
+<p>Open Apple’s Shortcuts app, create a shortcut, and search for Whereday when adding an action. Whereday defines fourteen actions. Ten have built-in Siri phrases; the other four can be added to a custom shortcut. Use the action names below when an older recipe shows different labels.</p>
 <p>Set up location permission in Whereday before using <strong>Start Tracking</strong>. These actions are designed to run without opening Whereday, but iOS can still require interaction or permission. Test a shortcut manually before relying on an automation.</p>
 
 <h2>Recording and today’s stats</h2>
@@ -444,6 +449,8 @@ BODIES["siri-shortcuts"] = """
 <tr><th scope="row">Today’s Distance</th><td>Returns today’s distance from the latest shared app snapshot.</td><td>“How far have I gone with Whereday”</td></tr>
 <tr><th scope="row">Today’s Tracking Duration</th><td>Returns elapsed time for the current active recording, or zero when stopped. It is not a sum of every session today.</td><td>“Whereday tracking duration”</td></tr>
 <tr><th scope="row">Today’s Visits</th><td>Returns today’s visit count from the latest shared app snapshot.</td><td>“How many visits today in Whereday”</td></tr>
+<tr><th scope="row">Check In</th><td>Starts a manual visit at a saved place, coordinates or your current location. Needs tracking access.</td><td>“Check in with Whereday”</td></tr>
+<tr><th scope="row">Check Out</th><td>Finishes an open manual visit; choose one if several are open.</td><td>Add to a custom shortcut.</td></tr>
 </table>
 </div>
 
@@ -459,7 +466,7 @@ BODIES["siri-shortcuts"] = """
 <tr><th scope="row">Rename Movement</th><td>A saved Movement and a nonempty Name. Returns the renamed outing.</td><td>“Rename a movement in Whereday”</td></tr>
 </table>
 </div>
-<p>For a rename workflow, get the visits or movements, choose the intended result, and pass it to the matching rename action. Check the date and item before running: renaming changes the saved journal. These actions do not create missing GPS points or visits.</p>
+<p>For a rename workflow, get the visits or movements, choose the intended result, and pass it to the matching rename action. Check the date and item before running: renaming changes the saved journal. The read and rename actions do not create GPS points or visits.</p>
 
 <h2 id="export-data">Export a chosen date range</h2>
 <p><strong>Export Data</strong> is the single configurable export action in this release. It returns a file for the next Shortcuts action. Its built-in Siri phrases include “Export Whereday data” and “Export data from Whereday”.</p>
@@ -490,7 +497,7 @@ BODIES["siri-shortcuts"] = """
 <li>If a file was returned but is missing from Files, check the following Save File action and destination. Export Data does not itself configure a recurring vault sync.</li>
 <li>For Whereday’s own folder scheduler, use the separate <a href="/docs/automatic-exports/">automatic export reference</a>. For missing journal entries, use the <a href="/blog/missing-location-history-iphone/">recording checklist</a>.</li>
 </ul>
-<p>Reviewed October 26, 2026 against the released Whereday 1.7.16 action definitions. Siri wording and the Shortcuts editor can vary by language and iOS version.</p>
+<p>Reviewed December 28, 2026 against the current Whereday action definitions, including Check In and Check Out added in 1.7.17. Siri wording and the Shortcuts editor can vary by language and iOS version.</p>
 """
 
 BODIES["apple-watch"] = """
@@ -682,6 +689,8 @@ __BODY__
         <a href="/docs/">Docs</a>
         <a href="/privacy">Privacy</a>
         <a href="/terms">Terms</a>
+        <a href="https://apps.apple.com/app/id6761960794">App Store</a>
+        <a href="https://play.google.com/store/apps/details?id=com.bontecou.whereday">Google Play</a>
       </div>
     </div>
   </footer>

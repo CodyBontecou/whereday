@@ -237,6 +237,23 @@ class WheredayBackupTest {
         assertNull(records.filterIsInstance<BackupSessionRecord>().single().routeSamplingModeRawValue)
     }
 
+    @Test fun sessionTravelModeSurvivesRestoreAndRewrite() {
+        fun restored(mode:String?,source:String?):Pair<RecordingSession,JsonObject> {
+            val text=mutate(iosSingle) {root->root.rows("recordingSessions").forEach {row->row.asJsonObject.apply {
+                mode?.let {addProperty("travelModeRawValue",it)};source?.let {addProperty("travelModeSourceRawValue",it)}}}}
+            val record=collect(listOf(opener(text))).second.filterIsInstance<BackupSessionRecord>().single()
+            val session=WheredayBackupMapping.session(record)
+            return session to JsonParser.parseString(WheredayBackupWriter.encode(WheredayBackupMapping.record(session))).asJsonObject
+        }
+        restored("bike","defaultSetting").let {(session,json)->
+            assertEquals(TravelMode.bike,session.travelMode);assertEquals(TravelModeSource.defaultSetting,session.travelModeSource)
+            assertEquals("bike",json["travelModeRawValue"].asString);assertEquals("defaultSetting",json["travelModeSourceRawValue"].asString)
+        }
+        // A stored mode without a known source reads as manual, as on iOS; an unknown mode is not stored.
+        restored("other",null).let {(session,json)->assertEquals(TravelModeSource.manual,session.travelModeSource);assertEquals("manual",json["travelModeSourceRawValue"].asString)}
+        restored("boat","manual").let {(session,json)->assertNull(session.travelMode);assertNull(session.travelModeSource);assertFalse(json.has("travelModeRawValue"));assertFalse(json.has("travelModeSourceRawValue"))}
+    }
+
     /** testIncompleteDuplicateAndMixedBackupSets…, testMalformedLastBackupPart… and testMultipartVersionRejects…. */
     @Test fun incompleteDuplicateMixedOrMalformedPartSetsAreRejected():Unit=runBlocking {
         val parts=iosParts.map {it.second}

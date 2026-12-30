@@ -23,6 +23,79 @@ final class CountryDayTests: XCTestCase {
         return visit
     }
 
+    /// A store that already holds a sentinel-dated visit (from an earlier import) must still load.
+    func testStoredSentinelDatedVisitDoesNotHangAtlasOrCountryDays() throws {
+        let container = try ModelContainer(for: Visit.self, LocationPoint.self, RecordingSession.self,
+                                           SavedPlace.self, PhotoMoment.self, CountryStay.self,
+                                           configurations: ModelConfiguration(isStoredInMemoryOnly: true))
+        let bad = visit("1970-01-01T00:00:00Z", "9999-12-31T00:00:00Z")
+        container.mainContext.insert(bad)
+        container.mainContext.insert(visit("2026-10-01T12:00:00Z", "2026-10-02T10:00:00Z"))
+        try container.mainContext.save()
+        let visits = try ModelContext(container).fetch(FetchDescriptor<Visit>())
+        XCTAssertEqual(visits.count, 2)
+        let summaries = CountryDayCalculator.summaries(visits: visits, points: [], stays: [], now: now)
+        XCTAssertFalse(summaries.isEmpty)
+        let atlas = CountryAtlas(summaries: summaries)
+        XCTAssertLessThanOrEqual(atlas.gapCount(through: "2026-10-12", year: nil), 36_600)
+        XCTAssertLessThanOrEqual(CountryDayCalculator.inclusiveDays(from: "0001-01-01", through: "9999-12-31").count, 36_600)
+    }
+
+    func testAtlasWidgetSnapshotCountsThisYearAndInksLast30Days() throws {
+        let utc = TimeZone(secondsFromGMT: 0)!
+        func days(_ code: String, _ ids: [String]) -> CountryDaySummary {
+            CountryDaySummary(countryCode: code, days: ids.map { CountryPresence(countryCode: code, day: $0, recorded: true, manual: false) })
+        }
+        // Last year's day counts for the inks and the squares, not for this year's totals.
+        let allTime = [
+            days("PT", ["2026-10-12", "2026-10-11", "2026-10-01", "2026-03-01", "2025-12-31"]),
+            days("ES", ["2026-10-12", "2026-10-10"]),
+            days("FR", ["2025-06-01"])
+        ]
+        let snapshot = LiveActivityManager.atlasWidgetSnapshot(summaries: allTime, homeCountryCode: nil, now: now, timeZone: utc)
+        XCTAssertEqual(snapshot.year, 2026)
+        XCTAssertEqual(snapshot.countryCount, 2)
+        XCTAssertEqual(snapshot.recordedDayCount, 5)
+        // PT is the all-time first (home) ink; the day shared with ES shows the most-visited country.
+        XCTAssertEqual(snapshot.days.map(\.day), ["2026-10-01", "2026-10-10", "2026-10-11", "2026-10-12"])
+        XCTAssertEqual(snapshot.days.map(\.inkIndex), [0, 1, 0, 0])
+        let squares = snapshot.squares(now: now, timeZone: utc)
+        XCTAssertEqual(squares.count, 30)
+        XCTAssertEqual(squares.last, 0)
+        XCTAssertEqual(squares[squares.count - 3], 1)
+        XCTAssertNil(squares[squares.count - 5])
+        let data = try JSONEncoder().encode(snapshot)
+        XCTAssertEqual(try JSONDecoder().decode(AtlasWidgetSnapshot.self, from: data), snapshot)
+    }
+
+    func testAtlasWidgetSnapshotEmptyStateAndWindowEdges() {
+        let utc = TimeZone(secondsFromGMT: 0)!
+        let empty = LiveActivityManager.atlasWidgetSnapshot(summaries: [], homeCountryCode: nil, now: now, timeZone: utc)
+        XCTAssertEqual(empty.countryCount, 0)
+        XCTAssertEqual(empty.recordedDayCount, 0)
+        XCTAssertTrue(empty.days.isEmpty)
+        XCTAssertEqual(empty.squares(now: now, timeZone: utc), Array(repeating: nil, count: 30))
+
+        // Today and the 30th day back (2026-09-13) are inside the window; 2026-09-12 is not.
+        func summary(_ code: String, _ ids: [String]) -> CountryDaySummary {
+            CountryDaySummary(countryCode: code, days: ids.map { CountryPresence(countryCode: code, day: $0, recorded: true, manual: false) })
+        }
+        let edges = LiveActivityManager.atlasWidgetSnapshot(
+            summaries: [summary("PT", ["2026-10-12", "2026-09-13", "2026-09-12"]), summary("ES", ["2026-09-13"]), summary("DE", ["2025-12-31"])],
+            homeCountryCode: nil, now: now, timeZone: utc)
+        XCTAssertEqual(edges.days.map(\.day), ["2026-09-13", "2026-10-12"])
+        XCTAssertEqual(edges.countryCount, 2, "a country seen only last year is not counted for this year")
+        XCTAssertEqual(edges.recordedDayCount, 3)
+        let squares = edges.squares(now: now, timeZone: utc)
+        XCTAssertNotNil(squares.first!)
+        XCTAssertNotNil(squares.last!)
+    }
+
+    func testWidgetLinkOpensAtlasTab() {
+        XCTAssertEqual(MainTabOpenRequest.tab(forHost: "atlas"), .atlas)
+        XCTAssertNil(MainTabOpenRequest.tab(forHost: "stop"))
+    }
+
     func testDuplicatePointsVisitsAndOverlappingManualStaysCountOnce() {
         let summaries = CountryDayCalculator.summaries(
             visits: [visit("2026-10-01T12:00:00Z", "2026-10-03T10:00:00Z")],

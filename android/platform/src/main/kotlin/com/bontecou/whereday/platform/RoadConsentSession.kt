@@ -35,7 +35,7 @@ class RoadConsentSession(val provider:RoadProviderDisclosure?,private val config
     fun background()=synchronized(monitor) {
         foreground=false;epoch=Any();if(activeEnabling) active?.cancel();mutable.value=mutable.value.copy(review=null)
     }
-    fun review(settings:AppSettings)=synchronized(monitor) {
+    fun review(settings:AppSettings):Unit=synchronized(monitor) {
         if(closed || !foreground || mutable.value.busy || provider==null || !configured() || journal.value.blocked ||
             !settings.networkGeocoding || settings.roadDisplayEnabled) return
         mutable.value=RoadConsentState(review=RoadConsentReview(++sequence,epoch,journal.value.generation,settings.roadAccessRevision))

@@ -88,6 +88,9 @@ figcaption { max-width: 320px; color: var(--muted); font-size: 14px; line-height
 .closing a:not(.button) { color: #F08A6B; }
 .closing .button { background: var(--paper); border-color: var(--paper); color: var(--ink); }
 .closing .button:hover { background: #ECE6D8; border-color: #ECE6D8; }
+.closing .button + .button { margin: 8px 0 0 8px; }
+.closing .button-outline { background: transparent; color: var(--paper); }
+.closing .button-outline:hover { background: transparent; border-color: #ECE6D8; color: #ECE6D8; }
 .card { padding: 24px; border: 1px solid var(--rule); border-radius: 18px; background: var(--card); }
 .site-footer { border-top: 1px solid var(--rule); }
 .article-toc { padding: 24px; border: 1px solid var(--rule); border-radius: 18px; background: var(--card); margin-top: 24px; }
@@ -265,6 +268,7 @@ nav.top.shared-navigation { background: rgba(243, 239, 230, 0.9); border-bottom-
   <h2 id="short-answer">Which iPhone apps record the places you visit automatically?</h2>
   <p>iPhone keeps Significant Locations and, in Maps, Visited Places automatically once they are turned on, but Apple documents no export. Google Maps Timeline logs visits and routes if you turn it on. Apps that log in the background and let you take the data out include Whereday, Arc Timeline 4, Traveled and the third-party “Significant Locations” app. Fog of World records tracks during trips you start.</p>
   <p><strong>Disclosure: Whereday publishes this page and is one of the apps compared.</strong> Every app below is judged on the same criteria, and each claim about another product links to its own documentation or App Store listing.</p>
+  <p>On Android? See <a href="/compare/location-history-apps-android/">location history apps for Android, compared</a>.</p>
   <p>Pick by job: a private journal with files, look at Whereday or Arc Timeline 4; your own server, Dawarich; family members, Life360 or Find My.</p>
   <nav class="article-toc" aria-label="In this post"><strong>In this post</strong><ol><li><a href="#automatic-or-manual">Automatic, trip-based or manual</a></li><li><a href="#how-we-compared">How we compared</a></li><li><a href="#comparison-table">Comparison table</a></li><li><a href="#built-in">Built-in Apple features</a></li><li><a href="#whereday">Whereday</a></li><li><a href="#arc-timeline">Arc Timeline 4</a></li><li><a href="#traveled">Traveled</a></li><li><a href="#significant-locations-app">Significant Locations app</a></li><li><a href="#fog-of-world">Fog of World</a></li><li><a href="#google-maps-timeline">Google Maps Timeline</a></li><li><a href="#self-hosted">Self-hosted</a></li><li><a href="#family-sharing">Family sharing apps</a></li><li><a href="#before-you-commit">Questions to ask before you commit</a></li><li><a href="#switching">Switching</a></li><li><a href="#faq">FAQ</a></li></ol></nav>
 </section>
@@ -412,7 +416,7 @@ nav.top.shared-navigation { background: rgba(243, 239, 230, 0.9); border-bottom-
     </article>
     <nav class="article-toc" aria-labelledby="read-next-title"><h2 id="read-next-title">Read next</h2><ul><li><a href="/blog/view-location-history-iphone/">Find your existing history</a><p>Check Apple Maps, Google Timeline and Whereday before choosing an app.</p></li><li><a href="/docs/export-import/">Check the export formats</a><p>See the files Whereday writes and the files it can import.</p></li></ul></nav>
   </main>
-  <footer class="site-footer"><a class="brand" href="/">Whereday · isolated.tech</a><div class="footer-links"><a href="/blog/">Guides</a><a href="/compare/">Compare</a><a href="/docs/">Docs</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><!--email_off--><a href="mailto:cody.bontecou@gmail.com">Support</a><!--/email_off--></div></footer>
+  <footer class="site-footer"><a class="brand" href="/">Whereday · isolated.tech</a><div class="footer-links"><a href="/blog/">Guides</a><a href="/compare/">Compare</a><a href="/docs/">Docs</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><!--email_off--><a href="mailto:cody.bontecou@gmail.com">Support</a><!--/email_off--><a href="https://apps.apple.com/app/id6761960794">App Store</a><a href="https://play.google.com/store/apps/details?id=com.bontecou.whereday">Google Play</a></div></footer>
   <!-- Cloudflare Web Analytics -->
 <script>
 (function () {

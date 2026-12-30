@@ -134,7 +134,7 @@ Whereday keeps your location history on your iPhone and exports GeoJSON, GPX, KM
 
 Whereday keeps your location history on your iPhone and exports it in the format you need.
 
-[Download free for iPhone](https://apps.apple.com/app/id6761960794)
+[Download free for iPhone](https://apps.apple.com/app/id6761960794) [Get it on Google Play](https://play.google.com/store/apps/details?id=com.bontecou.whereday)
 
 ## Sources
 
