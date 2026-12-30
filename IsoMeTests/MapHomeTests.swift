@@ -412,6 +412,36 @@ final class MapLayerPreferencesTests: XCTestCase {
         XCTAssertFalse(MapLayerPreferences.value(for: MapLayerPreferences.showOutliersKey, in: defaults))
     }
 
+    func testFullRoutesDefaultsOffAndPersists() {
+        XCTAssertFalse(MapLayerPreferences.value(for: MapLayerPreferences.fullRoutesKey, in: defaults))
+        defaults.set(true, forKey: MapLayerPreferences.fullRoutesKey)
+        let reread = UserDefaults(suiteName: suiteName)!
+        XCTAssertTrue(MapLayerPreferences.value(for: MapLayerPreferences.fullRoutesKey, in: reread))
+    }
+
+    func testRawRouteOnlyWhenFullRoutesIsOn() {
+        XCTAssertFalse(MapLayerPreferences.shouldDrawRawRoute(fullRoutes: false))
+        XCTAssertTrue(MapLayerPreferences.shouldDrawRawRoute(fullRoutes: true))
+    }
+
+    func testMovementArcShape() {
+        let a = CLLocationCoordinate2D(latitude: 37.0, longitude: -122.0)
+        let b = CLLocationCoordinate2D(latitude: 37.5, longitude: -121.5)
+        let arc = MovementArc.coordinates(from: a, to: b)
+        XCTAssertEqual(arc.count, 25)
+        XCTAssertEqual(arc.first?.latitude, a.latitude)
+        XCTAssertEqual(arc.first?.longitude, a.longitude)
+        XCTAssertEqual(arc.last?.latitude, b.latitude)
+        XCTAssertEqual(arc.last?.longitude, b.longitude)
+    }
+
+    func testMovementArcWithIdenticalEndpointsHasNoNaN() {
+        let a = CLLocationCoordinate2D(latitude: 37.0, longitude: -122.0)
+        let arc = MovementArc.coordinates(from: a, to: a)
+        XCTAssertEqual(arc.count, 25)
+        XCTAssertTrue(arc.allSatisfy { !$0.latitude.isNaN && !$0.longitude.isNaN })
+    }
+
     func testStoredSwitchesPersist() {
         defaults.set(false, forKey: MapLayerPreferences.visitsKey)
         defaults.set(true, forKey: MapLayerPreferences.pointMarkersKey)
@@ -427,7 +457,7 @@ final class MapLayerPreferencesTests: XCTestCase {
         XCTAssertEqual(MapLayerPreferences.photoImagesKey, PhotoMapMarkerStyle.imagesKey)
         XCTAssertEqual(MapLayerPreferences.photoDotsKey, PhotoMapMarkerStyle.dotsKey)
         XCTAssertEqual(MapLayerPreferences.showOutliersKey, "showOutliers")
-        XCTAssertEqual(Set(MapLayerPreferences.defaults.keys).count, 12)
+        XCTAssertEqual(Set(MapLayerPreferences.defaults.keys).count, 13)
     }
 
     func testPhotoDisplayRoundTripsThroughTheOlderSwitches() {
