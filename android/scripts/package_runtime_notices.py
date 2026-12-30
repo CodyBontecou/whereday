@@ -89,9 +89,9 @@ def package(inventory: Path, source_root: Path, output: Path) -> dict:
                     # the complete companion text, including text outside index slices, is readable.
                     if raw and basename != "third_party_licenses.json":
                         refs.append(ref)
-            if coordinate == "org.maplibre.gl:android-sdk:13.4.1":
-                refs += [document(pinned["maplibre-android-13.4.1.txt"], "MapLibre Native Android"),
-                         document(pinned["maplibre-native-13.4.1.txt"], "MapLibre Native")]
+            if coordinate == "org.maplibre.gl:android-sdk:13.8.1":
+                refs += [document(pinned["maplibre-android-13.8.1.txt"], "MapLibre Native Android"),
+                         document(pinned["maplibre-native-13.8.1.txt"], "MapLibre Native")]
                 # Exact release CMake/vendor attribution sources designate these originals;
                 # the Android aggregate omits them. Keep each complete text separately.
                 for filename, title in (("maplibre-harfbuzz.txt", "HarfBuzz"),

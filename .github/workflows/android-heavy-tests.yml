@@ -69,6 +69,14 @@ jobs:
             ./gradlew :app:connectedMapQaAndroidTest -Pandroid.testInstrumentationRunnerArguments.class="$UI_CLASSES" -Pandroid.testInstrumentationRunnerArguments.numShards=3 -Pandroid.testInstrumentationRunnerArguments.shardIndex="$UI_SHARD" -Pandroid.testInstrumentationRunnerArguments.timeout_msec=600000 || bash scripts/rerun_failed_ui_classes.sh
             mkdir -p build/reports/app-qa-snapshots
             cp -R app/build/outputs/androidTest-results/connected/mapQa build/reports/app-qa-snapshots/default
+      # When adb loses the emulator mid-run, only the adb server's own log on this machine can say why.
+      - name: Save the adb server log
+        if: always()
+        run: |
+          mkdir -p android/build/reports/app-qa-snapshots/adb-server
+          cp /tmp/adb.*.log android/build/reports/app-qa-snapshots/adb-server/ || echo "::warning::No adb server log was found."
+          "$ANDROID_HOME/platform-tools/adb" version > android/build/reports/app-qa-snapshots/adb-server/version.txt || true
+          sudo dmesg | grep -iE 'adb|segfault|out of memory|oom' > android/build/reports/app-qa-snapshots/adb-server/kernel.txt || true
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:

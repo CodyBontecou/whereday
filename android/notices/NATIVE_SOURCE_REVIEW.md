@@ -61,3 +61,14 @@ All hashes above were computed from full raw immutable upstream responses, not n
 - The aggregate already includes the designated FreeType license, expected-lite, Boost and many native-base dependencies. Presence still needs exact-version/copyright comparison and complete relevant individual-file review. HarfBuzz's own COPYING expressly points to potentially additional subdirectory and individual-file notices. Conservatively including its top-level file does not close that review.
 - Compiler-rt, libc++/libc++abi, atomic support and other statically incorporated toolchain pieces remain a separate unresolved source/build correspondence and notice check. Package `DT_NEEDED` entries cannot identify every statically incorporated contribution. The app's local NDK used to strip dependency bytes does not by itself identify upstream publishers' compilation toolchains.
 - This research narrows concrete packaging omissions and distinguishes selected-source evidence from actual shipment. It does not approve all source licensing, legal obligations, toolchain contents, binary reproducibility or release acceptance.
+
+## MapLibre 13.8.1 update (reviewed December 30, 2026)
+
+The tables above were written for 13.4.1 (`18545ca10d296704b2cba675b182ff2c8da24588`). The selected AAR is now `org.maplibre.gl:android-sdk:13.8.1`; its BuildConfig reports `GIT_REVISION=0e98316e4da449236147ed563e61593661fe83f7` and `FLAVOR=vulkan`, which matches the `android-v13.8.1` tag. Compared with the 13.4.1 revision:
+
+- `LICENSE.md`, `platform/android/LICENSE.md` and `vendor/icu/LICENSE` are byte-identical. `sources.json` now points at the new revision with the same digests.
+- The pinned revisions of HarfBuzz, unordered_dense, PMTiles, MapLibre Tile Format, Vulkan-Headers, VulkanMemoryAllocator, glslang and maplibre-native-base (jni.hpp) are unchanged, so their originals still apply. The glslang build rules moved from `vendor/vulkan.cmake` to `vendor/glslang.cmake`; `ENABLE_OPT` stays off.
+- expected-lite, csscolorparser and wagyu changed; their license files are identical. wagyu is now vendored instead of a submodule. SQLite is unchanged.
+- `gulrak/filesystem` is no longer linked or vendored. No dependency was added to `mbgl-core`'s links. The new emdawnwebgpu license belongs to the WebGPU backend, which this Vulkan build does not use.
+
+`androidx.core` 1.20.0 also moves Lifecycle to 2.10.0, SavedState to 1.4.0 and Compose Runtime to 1.9.0. Every changed AndroidX component declares Apache 2.0 and embeds the same license text the app already ships. None contains native libraries. The limits stated above still apply: this is not legal approval.
