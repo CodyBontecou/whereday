@@ -22,17 +22,19 @@ steps:
   - tap: { id: map-open-timeline }
   - await: { visible: { id: today-log-stop-header }, timeout: 15000 }
 
-  - echo: First visit - tap Save right after typing (Enter closes the keyboard while the editor is still resizing).
+  - echo: First visit - tap Save right after typing (Enter after each field closes the keyboard before the next tap).
   - tap: { id: today-log-stop-header }
   - await: { visible: { id: visit-editor-fields }, timeout: 10000 }
   - tap: { id: visit-name }
   - tool: keyboard
     args: { text: Keyboard one }
-  - scroll-to: { target: { id: visit-latitude } }
+  - tool: keyboard
+    args: { key: enter }
   - tap: { id: visit-latitude }
   - tool: keyboard
     args: { text: "37.7955" }
-  - scroll-to: { target: { id: visit-longitude } }
+  - tool: keyboard
+    args: { key: enter }
   - tap: { id: visit-longitude }
   - tool: keyboard
     args: { text: "-122.3937" }
@@ -50,11 +52,13 @@ steps:
   - tap: { id: visit-name }
   - tool: keyboard
     args: { text: Keyboard two }
-  - scroll-to: { target: { id: visit-latitude } }
+  - tool: keyboard
+    args: { key: enter }
   - tap: { id: visit-latitude }
   - tool: keyboard
     args: { text: "37.7955" }
-  - scroll-to: { target: { id: visit-longitude } }
+  - tool: keyboard
+    args: { key: enter }
   - tap: { id: visit-longitude }
   - tool: keyboard
     args: { text: "-122.3937" }
