@@ -22,7 +22,7 @@ class JournalVisitInspectionTest {
     private lateinit var model:JournalViewModel
     private val models=ViewModelStore()
     private val pending=mutableStateOf<VisitLinkRequest?>(null)
-    private val now=Instant.ofEpochMilli(System.currentTimeMillis())
+    private val now=sameDayInspectionNow(Instant.ofEpochMilli(System.currentTimeMillis()))
     private val original=Visit("shared-inspector-qa",Coordinate(18.0,-66.0),now.minusSeconds(3600),now.minusSeconds(1800),
         name="QA shared visit",notes="Original note",source=VisitSource.manual,confirmation=Confirmation.confirmed,confirmedAt=now.minusSeconds(1800))
     @Before fun setup()=runBlocking {
