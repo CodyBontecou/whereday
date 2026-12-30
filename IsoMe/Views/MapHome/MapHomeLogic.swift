@@ -359,6 +359,8 @@ enum MapLayerPreferences {
     static let photoDotsKey = PhotoMapMarkerStyle.dotsKey
     static let suggestionsKey = "showVisitSuggestions" // LocationViewModel.showVisitSuggestionsKey
     static let showOutliersKey = "showOutliers"
+    /// Off by default: a movement is an origin-to-destination arc. On draws the recorded GPS route.
+    static let fullRoutesKey = "mapLayer.fullRoutes"
 
     /// Defaults match the old map, except GPS points: the map home starts uncluttered and Replay shows them.
     static let defaults: [String: Bool] = [
@@ -373,8 +375,12 @@ enum MapLayerPreferences {
         photoImagesKey: true,
         photoDotsKey: false,
         suggestionsKey: false,
-        showOutliersKey: false
+        showOutliersKey: false,
+        fullRoutesKey: false
     ]
+
+    /// The raw GPS polyline is drawn only on request, so gaps in the recording don't make the map look unreliable.
+    static func shouldDrawRawRoute(fullRoutes: Bool) -> Bool { fullRoutes }
 
     static func value(for key: String, in defaults: UserDefaults = .standard) -> Bool {
         if defaults.object(forKey: key) == nil { return Self.defaults[key] ?? false }
@@ -402,6 +408,33 @@ enum PhotoMarkerDisplay: String, CaseIterable, Identifiable {
         case .images: (true, false)
         case .pins: (false, false)
         case .dots: (previousImages, true)
+        }
+    }
+}
+
+// MARK: - Movement arcs
+
+/// A gentle curve from where a movement began to where it ended.
+enum MovementArc {
+    static let pointCount = 25
+
+    static func coordinates(from origin: CLLocationCoordinate2D, to destination: CLLocationCoordinate2D) -> [CLLocationCoordinate2D] {
+        let dLat = destination.latitude - origin.latitude
+        let dLon = destination.longitude - origin.longitude
+        // Control point offset sideways by a fifth of the span; identical endpoints give a zero offset, never NaN.
+        let control = CLLocationCoordinate2D(
+            latitude: (origin.latitude + destination.latitude) / 2 + dLon * 0.2,
+            longitude: (origin.longitude + destination.longitude) / 2 - dLat * 0.2
+        )
+        return (0..<pointCount).map { i in
+            if i == 0 { return origin }
+            if i == pointCount - 1 { return destination }
+            let t = Double(i) / Double(pointCount - 1)
+            let a = (1 - t) * (1 - t), b = 2 * (1 - t) * t, c = t * t
+            return CLLocationCoordinate2D(
+                latitude: a * origin.latitude + b * control.latitude + c * destination.latitude,
+                longitude: a * origin.longitude + b * control.longitude + c * destination.longitude
+            )
         }
     }
 }
