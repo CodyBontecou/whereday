@@ -99,7 +99,9 @@ class OutingLocalizationTest {
     }
     @Test fun mapFocusReceivesTheOriginalSession()=runBlocking {
         seed();var focused:RecordingSession?=null
-        show(map={focused=it});awaitText(session.name!!);action("Mostrar en el mapa")
+        show(map={focused=it});awaitText(session.name!!)
+        // The map and photos above the button are still loading and can move it between the scroll and the tap.
+        for(attempt in 1..3) if(compose.runOnIdle {focused}==null) action("Mostrar en el mapa")
         compose.runOnIdle {assertEquals(session,focused)}
     }
     @Test fun spanishDeleteRequiresConfirmationAndPreservesVisitsAndOtherOutings()=runBlocking {

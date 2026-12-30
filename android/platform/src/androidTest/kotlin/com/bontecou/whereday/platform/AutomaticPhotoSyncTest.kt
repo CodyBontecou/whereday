@@ -34,7 +34,8 @@ class AutomaticPhotoSyncTest {
         controller=AutomaticPhotoSync(enabled,{save(it)},{access},{gps},{changed->watchers.incrementAndGet();callbacks+=changed;Closeable {watchers.decrementAndGet()}},{range},{scan(it)},version={versionChecks.incrementAndGet();stamp},elapsed={elapsed.get()},now={Instant.EPOCH.plusMillis(elapsed.get())},debounceMillis=20,dispatcher=Dispatchers.Default)
     }
     @After fun close()=runBlocking {controller.close();assertEquals(0,watchers.get())}
-    private suspend fun settled(predicate:(AutomaticPhotoState)->Boolean)=withTimeout(5000) {controller.state.first(predicate)}
+    // Polls: predicates also read scans, and a quick scan can end in a state equal to the last one, which a flow never re-emits.
+    private suspend fun settled(predicate:(AutomaticPhotoState)->Boolean)=withTimeout(5000) {while(!predicate(controller.state.value)) delay(5)}
     private suspend fun complete(count:Int)=settled {scans.get()>=count && !it.running && it.lastSuccess!=null}
     @Test fun defaultOffAndNoAccessNeverObserveOrScan():Unit=runBlocking {
         controller.foreground();settled {it.loaded};assertEquals(0,watchers.get());assertEquals(0,scans.get());assertEquals(0,versionChecks.get())
@@ -52,6 +53,7 @@ class AutomaticPhotoSyncTest {
     }
     @Test fun partialResumeAlwaysRefreshesAndRevocationClosesObservation():Unit=runBlocking {
         access=PhotoLibraryAccess.Partial;controller.foreground();controller.configure(true);complete(1)
+        delay(100);assertEquals(1,scans.get())
         controller.background();settled {!it.watching};controller.foreground();complete(2)
         controller.background();settled {!it.watching};access=PhotoLibraryAccess.None;controller.foreground()
         settled {it.message?.contains("Choose photo library access")==true}
