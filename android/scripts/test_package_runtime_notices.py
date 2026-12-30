@@ -67,7 +67,7 @@ class PackageRuntimeNoticesTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'No offline notice'):package(self.inventory,self.sources,self.output)
 
     def test_maplibre_native_vendor_originals_are_not_lost_in_the_aggregate(self):
-        names = ['maplibre-android-13.4.1.txt', 'maplibre-native-13.4.1.txt',
+        names = ['maplibre-android-13.8.1.txt', 'maplibre-native-13.8.1.txt',
                  'maplibre-harfbuzz.txt', 'maplibre-unordered-dense.txt',
                  'maplibre-pmtiles.txt', 'maplibre-icu.txt', 'maplibre-jni-hpp.txt', 'maplibre-tile-format.txt',
                  'maplibre-vulkan-headers.txt', 'maplibre-vulkan-memory-allocator.txt', 'maplibre-glslang.txt']
@@ -77,7 +77,7 @@ class PackageRuntimeNoticesTest(unittest.TestCase):
             (self.upstream/name).write_bytes(raw)
             manifest['files'][name]={'sha256':sha(raw),'bytes':len(raw),'url':'https://example.invalid/not-fetched'}
         (self.sources/'sources.json').write_text(json.dumps(manifest))
-        self.component['coordinate']='org.maplibre.gl:android-sdk:13.4.1'
+        self.component['coordinate']='org.maplibre.gl:android-sdk:13.8.1'
         self.component['pom']['licensesDeclaredHere']=[];self.save()
         catalog=package(self.inventory,self.sources,self.output)
         documents=catalog['entries'][0]['documents']
