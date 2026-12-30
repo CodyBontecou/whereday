@@ -23,6 +23,14 @@ default), `aspect=W:H`, `duration=M:SS`. Media paths are app bundle resources. T
 in `CHANGELOG.<language>.md` (for example `CHANGELOG.de.md`) next to this file and must be added
 to the IsoMe target's resources; English is the fallback.
 
+## [2.0.7] - 2026-12-30
+
+### Added
+- Turn on "Full routes" in Layers to see the detailed path you took, and Whereday will remember your choice.
+
+### Changed
+- The day map now shows each movement as a clean arc from where you started to where you ended up.
+
 ## [2.0.6] - 2026-12-24
 
 ### Added
