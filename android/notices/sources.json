@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "files": {
-    "maplibre-android-13.4.1.txt": {
-      "url": "https://raw.githubusercontent.com/maplibre/maplibre-native/18545ca10d296704b2cba675b182ff2c8da24588/platform/android/LICENSE.md",
+    "maplibre-android-13.8.1.txt": {
+      "url": "https://raw.githubusercontent.com/maplibre/maplibre-native/0e98316e4da449236147ed563e61593661fe83f7/platform/android/LICENSE.md",
       "sha256": "db3cc41e2c79f394a1dddd890c55c263426175029a898d5167820498ddebf152",
       "bytes": 76774
     },
-    "maplibre-native-13.4.1.txt": {
-      "url": "https://raw.githubusercontent.com/maplibre/maplibre-native/18545ca10d296704b2cba675b182ff2c8da24588/LICENSE.md",
+    "maplibre-native-13.8.1.txt": {
+      "url": "https://raw.githubusercontent.com/maplibre/maplibre-native/0e98316e4da449236147ed563e61593661fe83f7/LICENSE.md",
       "sha256": "554cff8b6f6d2e77629e8c6eab769844ab86adc610ca2d60401ba2e0dce3c229",
       "bytes": 1374
     },
@@ -42,7 +42,7 @@
       "bytes": 1713
     },
     "maplibre-icu.txt": {
-      "url": "https://raw.githubusercontent.com/maplibre/maplibre-native/18545ca10d296704b2cba675b182ff2c8da24588/vendor/icu/LICENSE",
+      "url": "https://raw.githubusercontent.com/maplibre/maplibre-native/0e98316e4da449236147ed563e61593661fe83f7/vendor/icu/LICENSE",
       "sha256": "4eac19453ddf356478db3be6b101a6d872d0046cdc8222df1ff5c997dd4b9fbe",
       "bytes": 21000
     },

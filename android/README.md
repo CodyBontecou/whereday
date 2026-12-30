@@ -681,7 +681,7 @@ The committed 369-byte synthetic preference fixture was generated in an isolated
 
 The version catalog pins the NDK used for native stripping. `scripts/verify_native_provenance.py` checks selected POM/artifact identities against the notice lock, then proves every packaged APK/AAB native file matches a direct AAR JNI input or its exact pinned NDK stripped output. CI retains source/tool/output hashes and rejects unknown or altered native files. Nested Compose inspection code and prefab duplicates are distinguished from the four actual native runtime components. This is package correspondence, separately from the existing 16 KiB alignment check.
 
-The published MapLibre 13.4.1 AAR identifies the Vulkan backend and the source revision used by the notice pins. Nine additional designated vendor originals and the full Vulkan Headers Apache terms are accessible through Software notices. See [native source review](notices/NATIVE_SOURCE_REVIEW.md) for the exact source associations and remaining individual-file/toolchain/legal limits; packaging coverage does not certify legal completeness or upstream binary reproducibility.
+The published MapLibre 13.8.1 AAR identifies the Vulkan backend and the source revision used by the notice pins. Nine additional designated vendor originals and the full Vulkan Headers Apache terms are accessible through Software notices. See [native source review](notices/NATIVE_SOURCE_REVIEW.md) for the exact source associations and remaining individual-file/toolchain/legal limits; packaging coverage does not certify legal completeness or upstream binary reproducibility.
 
 
 ### Photo dot mode and current-source reconciliation
