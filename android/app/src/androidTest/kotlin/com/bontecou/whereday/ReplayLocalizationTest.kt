@@ -22,6 +22,9 @@ import java.io.File
 import java.time.Instant
 
 /** Real archives and lifecycle, synthetic records in the disposable QA package only. */
+/** Hosted emulators vary: on a slow one a map screen can take well over 5 s to react. A passing wait returns at once. */
+internal const val SLOW_EMULATOR_MS=30_000L
+
 @SdkSuppress(minSdkVersion=33)
 class ReplayLocalizationTest {
     @get:Rule val compose=createAndroidComposeRule<ComponentActivity>()
@@ -53,11 +56,11 @@ class ReplayLocalizationTest {
     }
     private fun open() {
         compose.onNodeWithText("Reproducir ruta").performClick()
-        compose.waitUntil(10000) {runCatching {compose.onNodeWithTag("replay-progress").assertExists()}.isSuccess}
+        compose.waitUntil(SLOW_EMULATOR_MS) {runCatching {compose.onNodeWithTag("replay-progress").assertExists()}.isSuccess}
     }
-    private fun awaitPoint(index:Int,count:Int) {compose.waitUntil(5000) {runCatching {compose.onNodeWithTag("replay-counter").assertTextEquals("${java.text.NumberFormat.getIntegerInstance(java.util.Locale.forLanguageTag("es")).format(index)} DE ${java.text.NumberFormat.getIntegerInstance(java.util.Locale.forLanguageTag("es")).format(count)} PTS")}.isSuccess}}
+    private fun awaitPoint(index:Int,count:Int) {compose.waitUntil(SLOW_EMULATOR_MS) {runCatching {compose.onNodeWithTag("replay-counter").assertTextEquals("${java.text.NumberFormat.getIntegerInstance(java.util.Locale.forLanguageTag("es")).format(index)} DE ${java.text.NumberFormat.getIntegerInstance(java.util.Locale.forLanguageTag("es")).format(count)} PTS")}.isSuccess}}
     private fun jump(end:Boolean) {compose.onNodeWithTag(if(end) "replay-end" else "replay-start").performScrollTo().performClick()}
-    private fun awaitCacheEmpty() {compose.waitUntil(5000) {cache.listFiles().orEmpty().isEmpty()}}
+    private fun awaitCacheEmpty() {compose.waitUntil(SLOW_EMULATOR_MS) {cache.listFiles().orEmpty().isEmpty()}}
     private fun close() {
         compose.onNodeWithTag("replay-close").performClick()
         compose.onNodeWithTag("route-replay-content").assertDoesNotExist()
@@ -88,7 +91,7 @@ class ReplayLocalizationTest {
         }}
         open();jump(false);awaitPoint(1,3)
         changeOnDispose=true;restoration.emulateSavedInstanceStateRestore()
-        compose.waitUntil(10000) {runCatching {compose.onNodeWithText("El historial ha cambiado. Cierra y vuelve a iniciar la reproducción para cargar la ruta actualizada.").assertExists()}.isSuccess}
+        compose.waitUntil(SLOW_EMULATOR_MS) {runCatching {compose.onNodeWithText("El historial ha cambiado. Cierra y vuelve a iniciar la reproducción para cargar la ruta actualizada.").assertExists()}.isSuccess}
         compose.onNodeWithTag("replay-progress").assertDoesNotExist();awaitCacheEmpty()
         assertEquals(99.0,graph.history.dao.exportFirstPoints(range.from,range.until,null).single {it.value.id=="replay-1"}.value.accuracy,0.0)
         close();open();jump(true);awaitPoint(3,3)
@@ -142,14 +145,14 @@ class ReplayLocalizationTest {
     @Test fun missingOutingHasLocalizedLoadErrorAndCanClose() {
         show(ReplayRequest.Outing("missing"))
         compose.onNodeWithText("Reproducir ruta").performClick()
-        compose.waitUntil(5000) {runCatching {compose.onNodeWithText("No se pudo cargar la reproducción de la ruta. Ciérrala e inténtalo de nuevo.").assertExists()}.isSuccess}
+        compose.waitUntil(SLOW_EMULATOR_MS) {runCatching {compose.onNodeWithText("No se pudo cargar la reproducción de la ruta. Ciérrala e inténtalo de nuevo.").assertExists()}.isSuccess}
         close();compose.onNodeWithTag("route-replay-content").assertDoesNotExist()
     }
     @Test fun changedHistoryClosesOldArchiveAndReopenReadsTheNewRoute()=runBlocking {
         seed();show();open();jump(false);awaitPoint(1,3)
         graph.history.dao.putPoints(listOf(PointRow(point(3).copy(time=at.plusSeconds(100)),null)))
         val message="El historial ha cambiado. Cierra y vuelve a iniciar la reproducción para cargar la ruta actualizada."
-        compose.waitUntil(5000) {runCatching {compose.onNodeWithText(message).assertExists()}.isSuccess}
+        compose.waitUntil(SLOW_EMULATOR_MS) {runCatching {compose.onNodeWithText(message).assertExists()}.isSuccess}
         compose.onNodeWithTag("replay-progress").assertDoesNotExist();awaitCacheEmpty()
         close();open();jump(true);awaitPoint(4,4)
         assertEquals(4L,graph.history.dao.totalPointCount())
@@ -168,7 +171,7 @@ class ReplayLocalizationTest {
         seed();show();open();jump(false);awaitPoint(1,3)
         graph.replay.clearCache()
         jump(true)
-        compose.waitUntil(5000) {runCatching {compose.onNodeWithText("La caché de reproducción no está disponible. Cierra la reproducción e inténtalo de nuevo.").assertExists()}.isSuccess}
+        compose.waitUntil(SLOW_EMULATOR_MS) {runCatching {compose.onNodeWithText("La caché de reproducción no está disponible. Cierra la reproducción e inténtalo de nuevo.").assertExists()}.isSuccess}
         assertEquals(3L,graph.history.dao.totalPointCount());close()
     }
     @Test fun sampledMapCaptionKeepsTheFullReplayCount()=runBlocking {

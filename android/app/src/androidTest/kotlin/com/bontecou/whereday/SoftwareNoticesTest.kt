@@ -56,7 +56,7 @@ class SoftwareNoticesTest {
     }
     @Test fun actualMapLibreNoticeReachesItsFinalTextAndReturnsToTheSameSearch():Unit=runBlocking {
         val repository=SoftwareNoticeRepository(target)
-        val library=repository.catalog().single {it.coordinate=="org.maplibre.gl:android-sdk:13.4.1"}
+        val library=repository.catalog().single {it.coordinate=="org.maplibre.gl:android-sdk:13.8.1"}
         val license=library.documents.single {it.title=="MapLibre Native Android"}
         val original=repository.document(license)
         compose.setContent {content(load=repository::catalog,read=repository::document,dark=true)}
@@ -89,7 +89,7 @@ class SoftwareNoticesTest {
     }
     @Test fun everySupplementalNativeNoticeOpensVerbatimAndReachesItsEnd():Unit=runBlocking {
         val repository=SoftwareNoticeRepository(target)
-        val library=repository.catalog().single {it.coordinate=="org.maplibre.gl:android-sdk:13.4.1"}
+        val library=repository.catalog().single {it.coordinate=="org.maplibre.gl:android-sdk:13.8.1"}
         val titles=listOf("HarfBuzz","unordered_dense","PMTiles","jni.hpp","MapLibre Tile Format",
             "Vulkan Headers","Vulkan Memory Allocator","glslang and SPIRV bundled notices",
             "Apache License, Version 2.0 (Vulkan Headers)","ICU and bundled third-party notices")

@@ -150,24 +150,34 @@
       "pomSha256": "5490cd56c8f34c2bd98c4d65d860de134318e1876e644195a9c4b0389850ae60",
       "artifacts": []
     },
-    "androidx.compose.runtime:runtime-android:1.8.3": {
-      "pomSha256": "ab1d6cc48de4cd6bbd6ae89beee0472bff780ea462f61bd99b00919b19519928",
+    "androidx.compose.runtime:runtime-android:1.9.0": {
+      "pomSha256": "128a25e2a7efd92d799de7ff0ee7125e9d8f86bddb161d820fcaf6deec12f580",
       "artifacts": [
-        "038732e3ef283b8a974b7d79e2eafd91e2d0dd8e123644ecc5096c06ccb515ef"
+        "6a7036a07bd63778a50d224713a503d11e3a7a42259b5c54a8a46da09d2e5ed7"
       ]
     },
-    "androidx.compose.runtime:runtime-saveable-android:1.8.3": {
-      "pomSha256": "d67cb1afd04caa540cb852c415f5c24b9c0b6770bf46076f1dd8e542865670f0",
+    "androidx.compose.runtime:runtime-annotation-android:1.9.0": {
+      "pomSha256": "c2d8cbd8ecbefdfd193cd3dc68a3d03086544354c584b80c8148c97f13068383",
       "artifacts": [
-        "ef81bbff631ffc2903df746bca008f1dee9e32ef923472d46be3e50384b02ea7"
+        "3fba9d6be5307d998403038f6dfaa3fedd924c5618cb45a49f56a5bf6282509d"
       ]
     },
-    "androidx.compose.runtime:runtime-saveable:1.8.3": {
-      "pomSha256": "6227306852a088371b9d77a5f928927a5a2745c1c04e3bdf603358df1c5c2713",
+    "androidx.compose.runtime:runtime-annotation:1.9.0": {
+      "pomSha256": "d158a7ff9aa4d8214e085f9d5c79dd0002a32d1816a023aa9faa26b9c46d83a7",
       "artifacts": []
     },
-    "androidx.compose.runtime:runtime:1.8.3": {
-      "pomSha256": "2099f90dc5ba4ae73dcfb880da1d2b5c4eadb3f47c825065d8cba8452f45f6a5",
+    "androidx.compose.runtime:runtime-saveable-android:1.9.0": {
+      "pomSha256": "d5efd6d272f606ad523ea35b81ec412a80e0aa2062ab31181b0180b7accdaeb0",
+      "artifacts": [
+        "26efa54576534271d65c5bdf93c34ee9c89dbeca345873730b8f1ac923da3faa"
+      ]
+    },
+    "androidx.compose.runtime:runtime-saveable:1.9.0": {
+      "pomSha256": "86a56c70047bedbeb08f23ce86da09dcb477f09f8c5239efa79095e2ece060b3",
+      "artifacts": []
+    },
+    "androidx.compose.runtime:runtime:1.9.0": {
+      "pomSha256": "d2faeb3617a147cbceb07e81dad23cfb01e2fd0889de13b99095900a1a5ed37d",
       "artifacts": []
     },
     "androidx.compose.ui:ui-android:1.8.3": {
@@ -246,10 +256,10 @@
         "0ce067c514a0d1049d1bebdf709e344ed3266fe9744275682937cdcb13334e9e"
       ]
     },
-    "androidx.core:core-ktx:1.16.0": {
-      "pomSha256": "4660cfb606ed89828ba3e10f79b29809ffb677ee5d2346fe9bcb03dfc4b9b645",
+    "androidx.core:core-ktx:1.20.0": {
+      "pomSha256": "0c4681a78031650c0f6efbd6a9cee01902c537e3a98f41c606a9f250bc600992",
       "artifacts": [
-        "1766dbd82f64a12dcd359ecb6f15f3cf35db4d66d22961a7c51b2ffc6468314c"
+        "9b37dab1d25a6bf1e300740bde8772ecfda2d45fdfbc72382b1e0317b4b57b8d"
       ]
     },
     "androidx.core:core-viewtree:1.0.0": {
@@ -258,10 +268,10 @@
         "dc1b678d58ebcf2bfa1587be68ff826694ce3d221251b9ef30d4d4b36297e6de"
       ]
     },
-    "androidx.core:core:1.16.0": {
-      "pomSha256": "074974a1550221af7aa85ded6903c3d84c9bdedf9e6b4ff3b0cb471329b5ac77",
+    "androidx.core:core:1.20.0": {
+      "pomSha256": "40ea41d18447f53584d9cef62b7ad1e7331563e4703cf61009a104277e270b34",
       "artifacts": [
-        "6bf03d39dbe3744acce227d3b697374c3625aae1025fbec8ad9fd7bd58bce431"
+        "b1444c654bc768db71461ec5a9e7665911cf17e3c6818ca4a225057a497f27a7"
       ]
     },
     "androidx.customview:customview-poolingcontainer:1.0.0": {
@@ -374,108 +384,108 @@
         "33193135a64fe21fa2c35eec6688f1a76e512606c0fc83dc1b689e37add7732a"
       ]
     },
-    "androidx.lifecycle:lifecycle-common-java8:2.9.0": {
-      "pomSha256": "cf39cf63ce66ddeb9f3b307d62c1044657acfee1fd9bfe438956cfa27955ef3d",
+    "androidx.lifecycle:lifecycle-common-java8:2.10.0": {
+      "pomSha256": "afaa5d85193a6b108a25f6fa8a8ae3e7b2b0b2b2b7cf53597f72bcb4f5942718",
       "artifacts": [
         "497dd84de9f2fd46324f25f9a3af032d3a23d087e87af515c4b19435f6d6a651"
       ]
     },
-    "androidx.lifecycle:lifecycle-common-jvm:2.9.0": {
-      "pomSha256": "54beadc62da90fbe038dc30ead0605522b3697b61d91f76e4969b60202483cc1",
+    "androidx.lifecycle:lifecycle-common-jvm:2.10.0": {
+      "pomSha256": "ca062b9abb0298b0d40ae10c2d1ca06d4129f5f60efdc5e8c44c6c2b3375d15b",
       "artifacts": [
-        "37d89b2101f074ac6c260917dabb185607645ee200aa3018c7c5bde70edcf184"
+        "15943082d87bcd78830398fa377f2c8b12643de290d0906ed8e49a2d335ddb54"
       ]
     },
-    "androidx.lifecycle:lifecycle-common:2.9.0": {
-      "pomSha256": "68635facb41349b06b869ce8fb2c630edd25a57c97e5ff098bbad15ffcf31ff6",
+    "androidx.lifecycle:lifecycle-common:2.10.0": {
+      "pomSha256": "1004f4df05118b13c2a909846badc66646ed277944706a604e4dd8284d53548b",
       "artifacts": []
     },
-    "androidx.lifecycle:lifecycle-livedata-core-ktx:2.9.0": {
-      "pomSha256": "2377ddd0f460ea0fe4d16657e8f28cb6004b34e5713004f6d0b8d6b45b36a259",
+    "androidx.lifecycle:lifecycle-livedata-core-ktx:2.10.0": {
+      "pomSha256": "d982082c3279eeb9c187d9897665ca9a90d3443f35dadc689261f4b27c72d9ac",
       "artifacts": [
-        "f265a665819e51322b3eea2a6ff2ab90186cadf1787a81dd8bef0ce93c4a600a"
+        "5f18429749a183e19178d8665ae42bf7b6310b50358ae9e0e0cc452afd6e0bc3"
       ]
     },
-    "androidx.lifecycle:lifecycle-livedata-core:2.9.0": {
-      "pomSha256": "20363ac987c763e48870234a0ed8fc7fd9a0597583e7c8b3b8416def7354a271",
+    "androidx.lifecycle:lifecycle-livedata-core:2.10.0": {
+      "pomSha256": "4bed5e91cd2a7c01558320b6a176dbb867fca3c4c697db948e203be45f910d64",
       "artifacts": [
-        "64f96b52c70895807f3020e2e8fa11f3ec2da9c157f62aae21a2c9d3b484a747"
+        "12dd61a9843ccebb4547d3ebe2f6d030ca8f6988d22f8fad19c0af93b4a97e95"
       ]
     },
-    "androidx.lifecycle:lifecycle-livedata:2.9.0": {
-      "pomSha256": "87056d33c5acdddde61b7b44599872b5b7271be27e140a393ca688d456aef908",
+    "androidx.lifecycle:lifecycle-livedata:2.10.0": {
+      "pomSha256": "b6b93686c55a1ca8ec20e7d84a5fe341267e5dac6e390fb1cca398383111eb08",
       "artifacts": [
-        "46382ddfba348db97846cfa81d67d72304dc156bb96224358b429fe748bc6ab4"
+        "3e8c009fc88da1c52e4ed05a81269d5ac9bd405046f300307f5e3a17e201a6df"
       ]
     },
-    "androidx.lifecycle:lifecycle-process:2.9.0": {
-      "pomSha256": "ad86f00646155856b83456ed6f04c3165c4f9205088d555b93c7e7deaf560916",
+    "androidx.lifecycle:lifecycle-process:2.10.0": {
+      "pomSha256": "a2c3062320873f9ac29ded1d9ca4a2415529c2e4568d53b5f2b813ec52adc664",
       "artifacts": [
-        "c15ce972cc28936a596a9cd256b32f22768a61d5dd810fa56ba945522a0ee7a5"
+        "10bb5bb12773dca11d8343c014cfd17dfb40967d6ece37e8f15d04d8ceb0775c"
       ]
     },
-    "androidx.lifecycle:lifecycle-runtime-android:2.9.0": {
-      "pomSha256": "5db05802cf540514dcc2ea581a4f67f996546cba568d9bb14bf273b29cd0233c",
+    "androidx.lifecycle:lifecycle-runtime-android:2.10.0": {
+      "pomSha256": "e97ee01daf6f4dccb900bdb7672baab5ad3c7c25c45491fdccf5eba33b6eafff",
       "artifacts": [
-        "d4223ae6a8447677267dff22863b6d6988ca68b4d27ca6d74b81046b04794257"
+        "2193a1573d623f37b20c7d27d1a8f903a72f651cc6f32e5794f85dda744fee75"
       ]
     },
-    "androidx.lifecycle:lifecycle-runtime-compose-android:2.9.0": {
-      "pomSha256": "e3dbf11d16a7872fa98add5916522f4b179eb3d5f4fc1e04748d38f5910df060",
+    "androidx.lifecycle:lifecycle-runtime-compose-android:2.10.0": {
+      "pomSha256": "807830efa27130649286b0061c972ad9dc0b1a61d1bfc2d71a2e8ddf71f62bc5",
       "artifacts": [
-        "5f68bcea0cf1daac5320a2fd57157237e30945cf7e6586717fbc714b35b32e6f"
+        "46e996d526829596f6db4626169a967f056fde7103507ff596bcd177b73c3675"
       ]
     },
-    "androidx.lifecycle:lifecycle-runtime-compose:2.9.0": {
-      "pomSha256": "5d48bc6e62c8075b3b30bc9f12fc0c376a69a95388f47a442117bc6b18392099",
+    "androidx.lifecycle:lifecycle-runtime-compose:2.10.0": {
+      "pomSha256": "0f790ce151911010d537cd20452675017ff25fdff1fb5cdf499bf3a05ad42caa",
       "artifacts": []
     },
-    "androidx.lifecycle:lifecycle-runtime-ktx-android:2.9.0": {
-      "pomSha256": "8dd817a9b6767b2b9e93698bda6b6c9dd72306a530c028f807bcdf36b31cb119",
+    "androidx.lifecycle:lifecycle-runtime-ktx-android:2.10.0": {
+      "pomSha256": "5c1a269dd0f0ace87f22832883b898bd7b4252d6a87f04c17347d83e3128660e",
       "artifacts": [
-        "333fa2ce6db70ac372b791dfeba99c02c0d97b1a8b4ab4a84d4762466d12b207"
+        "871883703339f87284d232cb436e317c6f4af5612d92b43f27c6b13b92109fa7"
       ]
     },
-    "androidx.lifecycle:lifecycle-runtime-ktx:2.9.0": {
-      "pomSha256": "b4545401dbd055fd04903d4698623d5bb406dde2e32800d80a61e5824f477da9",
+    "androidx.lifecycle:lifecycle-runtime-ktx:2.10.0": {
+      "pomSha256": "060ad1753381e7af9d7a5b89829f394ef6fd47f77e31ba4c812462bc37bda618",
       "artifacts": []
     },
-    "androidx.lifecycle:lifecycle-runtime:2.9.0": {
-      "pomSha256": "d0142198185e44992924aa0e8c67b0795b127139203abc8715957c56756957f8",
+    "androidx.lifecycle:lifecycle-runtime:2.10.0": {
+      "pomSha256": "4a8b5eec54d5ecdf099ea53b2e4e9f24db2967ea5d393097b6a6c549ed69308d",
       "artifacts": []
     },
-    "androidx.lifecycle:lifecycle-service:2.9.0": {
-      "pomSha256": "6838189383bee6e2e448b54c4aa72fe3929a81eff2ccc569dfdd2beca4898f5e",
+    "androidx.lifecycle:lifecycle-service:2.10.0": {
+      "pomSha256": "2de9428f9e1a3f71fa209658213d2d85f75877761cc1fd20a8c9b2b54aa7078a",
       "artifacts": [
-        "c78580ca38cd14e474323861ebe822d04c04231cb7e59b24de801406a511376a"
+        "60bea13bbea42b6aa007e5a48c0b432c9b3dd05887482a43baa8f5a9042dc2e2"
       ]
     },
-    "androidx.lifecycle:lifecycle-viewmodel-android:2.9.0": {
-      "pomSha256": "75d3a8e143aaaf489b07434c4e30030942b1a82a699b229bf887377b603c3f91",
+    "androidx.lifecycle:lifecycle-viewmodel-android:2.10.0": {
+      "pomSha256": "0aa171a50f50a85c90687ad82dcd37f31afdd1bfd2463c215d1322960e51e228",
       "artifacts": [
-        "fa9d7511a8fe0d5edc53099706d64f37621dcfeb9f2c557369ed83645fc87a23"
+        "9303287030027ca0b8cf98a748ddeb121ec1bfa1312c0069428e4765bbabce78"
       ]
     },
-    "androidx.lifecycle:lifecycle-viewmodel-ktx:2.9.0": {
-      "pomSha256": "99c4a88d509f4c43a681d14d20948182641691b74f6dd6c4d6996caabbd4c677",
+    "androidx.lifecycle:lifecycle-viewmodel-ktx:2.10.0": {
+      "pomSha256": "e139dbb1a00ce08aaed86557aa968eec7151d6d4b304c324e2e572275aacd908",
       "artifacts": [
-        "af42fd84f4e52b44dcabaf9ecf94120553929bc1a059beb2240a9ec1dbee814f"
+        "54295ac86b67886dc0613e38f621c531995d0662005fc763e340e19a90994f84"
       ]
     },
-    "androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.9.0": {
-      "pomSha256": "02f383e140adfc2bd5c94e15ec994d9069a4d4538a3700f5cf31b2774f156768",
+    "androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.10.0": {
+      "pomSha256": "5fcd429ba57e1dde1b438534e53c23d6274d234e33c748963f6faa9f81933c87",
       "artifacts": [
-        "db367838716e55866823c6deed62fcec23fce487bf2a8fa565a36f149ab3d1ef"
+        "19404239fa584322c2f81e9659e162bc011b746d29dc950a11d260624d83225e"
       ]
     },
-    "androidx.lifecycle:lifecycle-viewmodel-savedstate:2.9.0": {
-      "pomSha256": "76ca959ea12a33a3c608fd1f2448a48909d38e930d8f38c580374ea60f1a38cc",
+    "androidx.lifecycle:lifecycle-viewmodel-savedstate:2.10.0": {
+      "pomSha256": "59656ffcae1e0e147043b0d6d89966a5f96752f05291ebfa028406ed94444dd1",
       "artifacts": []
     },
-    "androidx.lifecycle:lifecycle-viewmodel:2.9.0": {
-      "pomSha256": "f49d4b68b6854111e4d193c90c9a4b75840ad2f373b2ed1842cb56ac50b6a846",
+    "androidx.lifecycle:lifecycle-viewmodel:2.10.0": {
+      "pomSha256": "1d860aff0ca598d48e8e83da3f4e6769078498574a18d3b889ec2b8c4090b198",
       "artifacts": [
-        "cab404b05d5faed209104a2aef14c0cbb316ab9fabe4a8f037b043e5d2f43435"
+        "4b809cf9eb7323d200504e95921feb777ff080215cadb8237742d5ed0ba5b792"
       ]
     },
     "androidx.loader:loader:1.0.0": {
@@ -546,20 +556,30 @@
       "pomSha256": "0f13072c552ae6171780ecfb746bee061769fc17ca215455d548dc3384553b37",
       "artifacts": []
     },
-    "androidx.savedstate:savedstate-android:1.3.0": {
-      "pomSha256": "22ebd3d8b1e2c8bfa0ded23fe2f0179961683daa25b476deb991350c6ca94c38",
+    "androidx.savedstate:savedstate-android:1.4.0": {
+      "pomSha256": "b44b215b4cce24ca64b5faa58ff463f4b91abc02af95ba405ade488828f4f779",
       "artifacts": [
-        "210b6909bbd515dbf415905cbb220fca93a87fa546838f754077ebc8e0488590"
+        "1656ce62cd233d488bdbbd42e533b80b22435b7a690acae6dbe7302392512c14"
       ]
     },
-    "androidx.savedstate:savedstate-ktx:1.3.0": {
-      "pomSha256": "757560e597520f07044b1e033bbde439bf1fbe47eec916186735eed0999cd3e7",
+    "androidx.savedstate:savedstate-compose-android:1.4.0": {
+      "pomSha256": "de19831dabb84a4d0e120e86dceb08cf62c08606b5d99e91a8f8e6b4a4658883",
       "artifacts": [
-        "45c5f6412840f50de7bf7d9b1c4a8c81ea236832487a1138cb320b8c997416f2"
+        "0f0ae3032d6c6eea834ee22179c8976160d09d841d30e47f53f56b1b3438774b"
       ]
     },
-    "androidx.savedstate:savedstate:1.3.0": {
-      "pomSha256": "dc5a6c42f3f4ecd3747f6dfece0cdf68b67842c70945686af17c74030df9e515",
+    "androidx.savedstate:savedstate-compose:1.4.0": {
+      "pomSha256": "b15f47b42585442c9b6a9d416afc30782c69dbf9a5760a2c37175f0024f0d17e",
+      "artifacts": []
+    },
+    "androidx.savedstate:savedstate-ktx:1.4.0": {
+      "pomSha256": "b085af7cc4bb297ed0f25ca85d3629613ab253c0b532684c6cf77c2aee7471c5",
+      "artifacts": [
+        "23593939446bc5a154a1e35fddd87b82f19e2adf072207f115bf29a8b431c1d3"
+      ]
+    },
+    "androidx.savedstate:savedstate:1.4.0": {
+      "pomSha256": "d2b68a2d0cc76f23cebc6d4ea9bbf2d63fb536ffd94e05514ad9da6c5f530492",
       "artifacts": []
     },
     "androidx.sqlite:sqlite-android:2.6.2": {
@@ -592,10 +612,10 @@
       "pomSha256": "ed8ff01ea1ae7c9903126a8217e6b0d849cfc2cdf198d0ee93513d96b700f41c",
       "artifacts": []
     },
-    "androidx.startup:startup-runtime:1.1.1": {
-      "pomSha256": "f4114b5c6859bb1bc3caf281cb6d6f25998fa7f7292c64ceaea74a93210e746b",
+    "androidx.startup:startup-runtime:1.2.0": {
+      "pomSha256": "69594163d8bb148df97a9fbb5aa8a92486bb8961db5f73871b8a84122616593b",
       "artifacts": [
-        "e0a6329a371262fe4c450372b70fdaf33b769ef6917094723787cfce896b1dd3"
+        "f51d361d17b30b09cfb9e2aebf301d113f99437cbf462a066092795fb60eddd2"
       ]
     },
     "androidx.tracing:tracing-android:2.0.1": {
@@ -774,20 +794,24 @@
         "c6edddfcc8eff42a1604c8577fcfa4b4ffd9f252122c52ea36cfe7967f512f71"
       ]
     },
-    "com.squareup.okhttp3:okhttp:4.12.0": {
-      "pomSha256": "7c737040a9419522e7c50cc027416a70fe7c7629e52b219935ade6b4119c7d38",
+    "com.squareup.okhttp3:okhttp-android:5.5.1": {
+      "pomSha256": "d9aa6a615a54146f08ce0e298b382e79ebe310161992040b07ed52ed29de8c3b",
       "artifacts": [
-        "b1050081b14bb7a3a7e55a4d3ef01b5dcfabc453b4573a4fc019767191d5f4e0"
+        "ce00fd7751cf7e4f28ba73a0287b3cc0c62b8b83f038e428592eeef189513ee1"
       ]
     },
-    "com.squareup.okio:okio-jvm:3.17.0": {
-      "pomSha256": "e4e44237a66f4091bc0f5b1d5a2bbe228ac014ab3c0f918cd6fc02ba31999030",
+    "com.squareup.okhttp3:okhttp:5.5.1": {
+      "pomSha256": "a834a8f02cbcaaf6a3968b439596e14d528a32160d4b235d95f2ab51163bbf2f",
+      "artifacts": []
+    },
+    "com.squareup.okio:okio-jvm:3.18.1": {
+      "pomSha256": "6457712bf7dfdfa0d1b25a303600288c34a1ff8613d55c24c8c99bcc63301dd0",
       "artifacts": [
-        "3b13dcc3e1573047c2d507fc4f7fcb0bb0cbcd9d395da21d20e09406e2cd6a73"
+        "b97b640557a650d15411f2be29aef558c4e422a83653cb18ba494311dbed18be"
       ]
     },
-    "com.squareup.okio:okio:3.17.0": {
-      "pomSha256": "15b4831e84f5ca52dd37c1d6e1709a2907e2e9bc2a9c3ea13f282031de0c0135",
+    "com.squareup.okio:okio:3.18.1": {
+      "pomSha256": "3320a24236b2b43db1515b56587b18a8a1cdf238f4465e20e3e19e5f4fd10214",
       "artifacts": []
     },
     "javax.inject:javax.inject:1": {
@@ -796,26 +820,14 @@
         "91c77044a50c481636c32d916fd89c9118a72195390452c81065080f957de7ff"
       ]
     },
-    "org.jetbrains.kotlin:kotlin-stdlib-common:2.5.0": {
-      "pomSha256": "5c115eace44cb28b2299a5391c880563ceedf0a24f40a7513083bda00771eba9",
+    "org.jetbrains.kotlin:kotlin-stdlib-common:2.4.21": {
+      "pomSha256": "60202e87f3805501876594c34ada636b7d337a462516edc138428a6ce1296c15",
       "artifacts": []
     },
-    "org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.21": {
-      "pomSha256": "9bb107d5d5e3930bc5977f007a43cd20b7d24d91b1c1e528ea6ee0f248f14d36",
+    "org.jetbrains.kotlin:kotlin-stdlib:2.4.21": {
+      "pomSha256": "b92b23ec9c444b2578b9852447565efc72c24b3ea77b4c3bf4e644f685eeef07",
       "artifacts": [
-        "33d148db0e11debd0d90677d28242bced907f9c77730000fd597867089039d86"
-      ]
-    },
-    "org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.21": {
-      "pomSha256": "3839d728d7c309a5c368b0270b44b4f1c7878ff5ca5d32a9a204faa3491459d8",
-      "artifacts": [
-        "3db752a30074f06ee6c57984aa6f27da44f4d2bbc7f5442651f6988f1cb2b7d7"
-      ]
-    },
-    "org.jetbrains.kotlin:kotlin-stdlib:2.5.0": {
-      "pomSha256": "973b92508b62cc1571f5aad582a8e1c0702b7fc327ff06c40ba488e0272cb292",
-      "artifacts": [
-        "6163cdd7e635d01bf9f0329f9b4e7f67bb46454497c235e82d129fee470183a7"
+        "bd8250210584cb659847dce9cda660f8e9906e5def7fbebcea93dc6dcb6a88a3"
       ]
     },
     "org.jetbrains.kotlinx:atomicfu-jvm:0.28.0": {
@@ -886,10 +898,10 @@
         "c0fd543d17fbd3b7c2e946515caf2d53b602f0eac1438ad4dca731d9a508af79"
       ]
     },
-    "org.maplibre.gl:android-sdk:13.4.1": {
-      "pomSha256": "57cd9e5f5597369c24084da088e6a0305207865d5f4f074b105d4a2c5384cd72",
+    "org.maplibre.gl:android-sdk:13.8.1": {
+      "pomSha256": "5a682f3443d68c883757d12f1e7c91940e704d8814448d97b9afeecba2af8ed3",
       "artifacts": [
-        "7d9b9f568ef4d9b07d20ab6dd9feb94801a74573d5828dcf84ee71dfb9545275"
+        "02fc9c5cb33f61068667df7d01011e7f872fe5203c6ae6da228b33fb3b1228d0"
       ]
     },
     "org.maplibre.gl:maplibre-android-gestures:0.0.4": {

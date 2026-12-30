@@ -8,7 +8,7 @@ plugins { alias(libs.plugins.android.application); alias(libs.plugins.kotlin.com
 apply(from = rootProject.file("gradle/runtime-notices.gradle.kts"))
 android {
     namespace = "com.bontecou.whereday"
-    compileSdk = 36
+    compileSdk = 37
     ndkVersion = libs.versions.ndk.get()
     defaultConfig {
         // Setup links for ScrawlKit (the scrawl build type): `scrawl link --scheme wheredayscrawl`.
@@ -67,7 +67,7 @@ android {
     sourceSets.getByName("mapQa").assets.srcDir(layout.buildDirectory.dir("generated/runtime-notices/debug").get().asFile)
     sourceSets.getByName("scrawl") {
         assets.srcDir(layout.buildDirectory.dir("generated/runtime-notices/debug").get().asFile)
-        java.srcDir("src/debug/kotlin")
+        kotlin.srcDir("src/debug/kotlin")
         manifest.srcFile("src/scrawl/AndroidManifest.xml")
     }
 }
