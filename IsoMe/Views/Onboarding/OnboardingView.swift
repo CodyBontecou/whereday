@@ -40,6 +40,12 @@ extension RecordingDetail {
     }
 }
 
+/// What setup preselects for the recording detail. Picking intents never changes it: "Every step"
+/// stops all recording after 2 hours, so only a deliberate tap chooses it.
+enum OnboardingRecordingDetailRule {
+    static func preselected(for intents: Set<OnboardingIntent>) -> RecordingDetail { .routes }
+}
+
 /// First run, "Page One": learn to read a page, then write the first line of yours.
 struct OnboardingView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -86,9 +92,8 @@ struct OnboardingView: View {
         _storeManager = ObservedObject(initialValue: storeManager)
         _checkout = StateObject(wrappedValue: OnboardingCheckout(store: storeManager))
         _step = State(initialValue: Self.initialStepFromLaunchArguments())
-        let intents = OnboardingIntentStore.load()
-        _intents = State(initialValue: intents)
-        _recordingDetail = State(initialValue: intents.contains(.routes) ? .everyStep : .routes)
+        _intents = State(initialValue: OnboardingIntentStore.load())
+        _recordingDetail = State(initialValue: OnboardingRecordingDetailRule.preselected(for: OnboardingIntentStore.load()))
     }
 
     private static func initialStepFromLaunchArguments() -> OnboardingStep {
@@ -426,10 +431,8 @@ struct OnboardingView: View {
     private func toggle(_ intent: OnboardingIntent) {
         if intents.contains(intent) {
             intents.remove(intent)
-            if intent == .routes { recordingDetail = .routes }
         } else {
             intents.insert(intent)
-            if intent == .routes { recordingDetail = .everyStep }
         }
     }
 
@@ -534,7 +537,7 @@ struct OnboardingView: View {
         switch detail {
         case .places: "Lightest on battery. Where you stopped, roughly how you got there."
         case .routes: "Every visit and the streets between them. 25 m detail."
-        case .everyStep: "For hikes and runs. Turns itself off after 2 hours."
+        case .everyStep: "For one hike or run. All recording stops after 2 hours, until you start it again."
         }
     }
 
@@ -945,6 +948,9 @@ struct OnboardingView: View {
                     .accessibilityHidden(true)
                 }
                 note(Text("Places, distance and photos fill in as you go."))
+                if recordingDetail == .everyStep {
+                    note(Text(Self.everyStepStartNote))
+                }
             }
             .padding(20)
             .background(RoundedRectangle(cornerRadius: 16).fill(TE.card))
@@ -1021,14 +1027,23 @@ struct OnboardingView: View {
             }
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("onboarding-trial-done")
-            Text(locationManager.hasLocationPermission
-                 ? "Recording starts now. Go about your day; Whereday writes it down."
-                 : "Allow location in iPhone Settings and Whereday starts writing your days.")
+            Text(trialDoneMessage)
                 .foregroundStyle(TE.textMuted)
                 .fixedSize(horizontal: false, vertical: true)
             recapToggle
         }
     }
+
+    private var trialDoneMessage: LocalizedStringKey {
+        if !locationManager.hasLocationPermission {
+            return "Allow location in iPhone Settings and Whereday starts writing your days."
+        }
+        return recordingDetail == .everyStep ? Self.everyStepStartNote
+            : "Recording starts now. Go about your day; Whereday writes it down."
+    }
+
+    static let everyStepStartNote: LocalizedStringKey =
+        "Recording starts now and stops after 2 hours. Start it again from the map, or choose Places + routes in Settings to record all day."
 
     private var trialDoneKicker: String {
         guard case let .done(completion) = checkout.phase else { return "" }

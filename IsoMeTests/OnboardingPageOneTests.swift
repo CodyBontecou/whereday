@@ -123,4 +123,23 @@ final class OnboardingPageOneTests: XCTestCase {
             XCTAssertEqual(bundle.localizedString(forKey: "Write page one", value: nil, table: nil), "Write page one", locale)
         }
     }
+
+    // MARK: Recording detail
+
+    func testEveryIntentCombinationPreselectsPlacesPlusRoutesWithoutAutoStop() {
+        let all = OnboardingIntent.allCases
+        for mask in 0..<(1 << all.count) {
+            let intents = Set(all.enumerated().filter { mask & (1 << $0.offset) != 0 }.map(\.element))
+            let detail = OnboardingRecordingDetailRule.preselected(for: intents)
+            XCTAssertEqual(detail, .routes, "\(intents)")
+            XCTAssertEqual(detail.stopAfterHours, 0, "\(intents)")
+            let manager = makeIsolatedLocationManager()
+            detail.apply(to: manager)
+            XCTAssertEqual(manager.stopAfterHours, 0, "\(intents)")
+        }
+    }
+
+    func testEveryStepStillAutoStopsAfterTwoHours() {
+        XCTAssertEqual(RecordingDetail.everyStep.stopAfterHours, 2)
+    }
 }

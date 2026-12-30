@@ -113,9 +113,48 @@ final class LocationManager: NSObject, ObservableObject {
         }
     }
 
+    /// Whether recording access is confirmed. Tests replace it.
+    var hasRecordingAccess: () -> Bool = { StoreManager.shared.canTrack }
+
+    static let startWhenLocationAllowedKey = "startRecordingWhenLocationAllowed"
+
+    /// Setup finished with recording access but without location permission: recording starts once,
+    /// as soon as location is allowed. Cleared by a manual start or stop, when access ends, and on Erase All Data.
+    @Published private(set) var startsWhenLocationAllowed = false
+
+    /// Arms the flag for someone who just finished setup. Does nothing without recording access, with
+    /// permission already granted, or while recording.
+    func armStartWhenLocationAllowed() {
+        guard hasRecordingAccess(), !hasLocationPermission, !isTrackingEnabled else { return }
+        setStartsWhenLocationAllowed(true)
+    }
+
+    func clearStartWhenLocationAllowed() {
+        setStartsWhenLocationAllowed(false)
+    }
+
+    private func setStartsWhenLocationAllowed(_ value: Bool) {
+        guard startsWhenLocationAllowed != value else { return }
+        startsWhenLocationAllowed = value
+        if value {
+            defaults.set(true, forKey: Self.startWhenLocationAllowedKey)
+        } else {
+            defaults.removeObject(forKey: Self.startWhenLocationAllowedKey)
+        }
+    }
+
+    /// Starts recording once when the flag is set, location is allowed and recording access is confirmed.
+    func startIfWaitingForLocation() {
+        guard startsWhenLocationAllowed, hasLocationPermission, hasRecordingAccess() else { return }
+        setStartsWhenLocationAllowed(false)
+        guard !isTrackingEnabled else { return }
+        startTracking(reason: .permissionGranted)
+    }
+
     /// Drops the persisted active-session pointer, e.g. after Erase All Data deleted the session it named.
     func forgetActiveRecordingSession() {
         activeRecordingSessionID = nil
+        clearStartWhenLocationAllowed()
     }
 
     private var usesMetricDistanceUnits: Bool {
@@ -163,6 +202,7 @@ final class LocationManager: NSObject, ObservableObject {
         let store = StoreManager.shared
         resumeAfterAccessResolution = defaults.bool(forKey: "isTrackingEnabled")
         isTrackingEnabled = resumeAfterAccessResolution && store.canTrack
+        startsWhenLocationAllowed = defaults.bool(forKey: Self.startWhenLocationAllowedKey)
         accessObserver = store.objectWillChange.sink { [weak self] in
             Task { @MainActor in
                 guard let self else { return }
@@ -172,8 +212,11 @@ final class LocationManager: NSObject, ObservableObject {
                         self.resumeAfterAccessResolution = false
                         self.startTracking(reason: .relaunch)
                     }
+                    self.startIfWaitingForLocation()
                 } else if self.isTrackingEnabled {
                     self.stopTracking(reason: .accessEnded)
+                } else if store.hasResolvedEntitlements {
+                    self.clearStartWhenLocationAllowed()
                 }
                 if Self.shared === self { SharedRecordingControl.shared.flush() }
             }
@@ -221,6 +264,8 @@ final class LocationManager: NSObject, ObservableObject {
         if isTrackingEnabled && hasLocationPermission {
             startTracking(reason: .relaunch)
         }
+        // Permission may have been granted while the app was closed.
+        startIfWaitingForLocation()
     }
 
     /// Whether a paired Apple Watch may stand by (#173): recording here with
@@ -357,11 +402,12 @@ final class LocationManager: NSObject, ObservableObject {
     }
 
     func startTracking() {
+        clearStartWhenLocationAllowed()
         startTracking(reason: .user)
     }
 
     private func startTracking(reason: TrackingChangeReason) {
-        guard StoreManager.shared.canTrack else {
+        guard hasRecordingAccess() else {
             NotificationCenter.default.post(name: .trackingAccessRequired, object: nil)
             return
         }
@@ -413,11 +459,13 @@ final class LocationManager: NSObject, ObservableObject {
     }
 
     func stopTracking() {
+        clearStartWhenLocationAllowed()
         stopTracking(reason: .user)
     }
 
     private func stopTracking(reason: TrackingChangeReason) {
         resumeAfterAccessResolution = false
+        if reason == .accessEnded { clearStartWhenLocationAllowed() }
         let control = SharedRecordingControl.shared
         let endedAt = control.isApplying && control.intent?.isRecording == false
             ? (control.intent?.changedAt ?? Date()) : Date()
@@ -1457,6 +1505,7 @@ extension LocationManager: CLLocationManagerDelegate {
                 // Reattach the CL APIs once permission lands
                 startTracking(reason: .permissionGranted)
             }
+            startIfWaitingForLocation()
         }
     }
 

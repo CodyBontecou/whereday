@@ -11,7 +11,7 @@
 #     so it is not optional). To replay twice, reinstall the app (and re-grant location)
 #     between runs; `devicepool reset` leaves the next run a fresh install.
 # Side effects (synthetic data only): saves a SavedPlace "Home" at the simulated fix,
-# persists onboardingIntents=days,routes, applies the Every step recording preset,
+# persists onboardingIntents=days,routes, applies the Places + routes recording preset (no auto-stop),
 # sets hasCompletedOnboarding, starts tracking, and turns the evening recap on (Every evening
 # at 9 PM; a request is scheduled only once something has been recorded). Reset afterwards with
 # `devicepool reset <udid> --bundle com.bontecou.isome`.
@@ -112,8 +112,8 @@ steps:
       condition: visible
       selector:
         text: Back for the night
-  - echo: "Scrub: tap Got it at (0.5, 0.912); expect Pick a pen with Every step
-      preselected by the routes intent."
+  - echo: "Scrub: tap Got it at (0.5, 0.912); expect Pick a pen with Places + routes
+      preselected (the routes intent no longer picks Every step)."
   - tool: gesture-tap
     args: { x: 0.5, y: 0.912 }
   - tool: await-ui-element
@@ -126,7 +126,7 @@ steps:
     args:
       condition: visible
       selector:
-        text: detailed track with every step
+        text: three stops joined by the streets between them
   - echo: "Pen: tap Use this pen at (0.5, 0.912); expect location access (Always
       pre-granted, so the primary reads Continue)."
   - tool: gesture-tap

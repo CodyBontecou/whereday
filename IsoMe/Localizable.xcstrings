@@ -189263,6 +189263,46 @@
           }
         }
       }
+    },
+    "For one hike or run. All recording stops after 2 hours, until you start it again." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For one hike or run. All recording stops after 2 hours, until you start it again."
+          }
+        }
+      }
+    },
+    "Recording starts now and stops after 2 hours. Start it again from the map, or choose Places + routes in Settings to record all day." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recording starts now and stops after 2 hours. Start it again from the map, or choose Places + routes in Settings to record all day."
+          }
+        }
+      }
+    },
+    "Recording hasn't started" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recording hasn't started"
+          }
+        }
+      }
+    },
+    "Allow location and Whereday starts writing your days." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow location and Whereday starts writing your days."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"
