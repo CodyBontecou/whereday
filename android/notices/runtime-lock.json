@@ -592,10 +592,10 @@
       "pomSha256": "ed8ff01ea1ae7c9903126a8217e6b0d849cfc2cdf198d0ee93513d96b700f41c",
       "artifacts": []
     },
-    "androidx.startup:startup-runtime:1.1.1": {
-      "pomSha256": "f4114b5c6859bb1bc3caf281cb6d6f25998fa7f7292c64ceaea74a93210e746b",
+    "androidx.startup:startup-runtime:1.2.0": {
+      "pomSha256": "69594163d8bb148df97a9fbb5aa8a92486bb8961db5f73871b8a84122616593b",
       "artifacts": [
-        "e0a6329a371262fe4c450372b70fdaf33b769ef6917094723787cfce896b1dd3"
+        "f51d361d17b30b09cfb9e2aebf301d113f99437cbf462a066092795fb60eddd2"
       ]
     },
     "androidx.tracing:tracing-android:2.0.1": {
@@ -774,20 +774,24 @@
         "c6edddfcc8eff42a1604c8577fcfa4b4ffd9f252122c52ea36cfe7967f512f71"
       ]
     },
-    "com.squareup.okhttp3:okhttp:4.12.0": {
-      "pomSha256": "7c737040a9419522e7c50cc027416a70fe7c7629e52b219935ade6b4119c7d38",
+    "com.squareup.okhttp3:okhttp-android:5.5.1": {
+      "pomSha256": "d9aa6a615a54146f08ce0e298b382e79ebe310161992040b07ed52ed29de8c3b",
       "artifacts": [
-        "b1050081b14bb7a3a7e55a4d3ef01b5dcfabc453b4573a4fc019767191d5f4e0"
+        "ce00fd7751cf7e4f28ba73a0287b3cc0c62b8b83f038e428592eeef189513ee1"
       ]
     },
-    "com.squareup.okio:okio-jvm:3.17.0": {
-      "pomSha256": "e4e44237a66f4091bc0f5b1d5a2bbe228ac014ab3c0f918cd6fc02ba31999030",
+    "com.squareup.okhttp3:okhttp:5.5.1": {
+      "pomSha256": "a834a8f02cbcaaf6a3968b439596e14d528a32160d4b235d95f2ab51163bbf2f",
+      "artifacts": []
+    },
+    "com.squareup.okio:okio-jvm:3.18.1": {
+      "pomSha256": "6457712bf7dfdfa0d1b25a303600288c34a1ff8613d55c24c8c99bcc63301dd0",
       "artifacts": [
-        "3b13dcc3e1573047c2d507fc4f7fcb0bb0cbcd9d395da21d20e09406e2cd6a73"
+        "b97b640557a650d15411f2be29aef558c4e422a83653cb18ba494311dbed18be"
       ]
     },
-    "com.squareup.okio:okio:3.17.0": {
-      "pomSha256": "15b4831e84f5ca52dd37c1d6e1709a2907e2e9bc2a9c3ea13f282031de0c0135",
+    "com.squareup.okio:okio:3.18.1": {
+      "pomSha256": "3320a24236b2b43db1515b56587b18a8a1cdf238f4465e20e3e19e5f4fd10214",
       "artifacts": []
     },
     "javax.inject:javax.inject:1": {
@@ -799,18 +803,6 @@
     "org.jetbrains.kotlin:kotlin-stdlib-common:2.4.21": {
       "pomSha256": "60202e87f3805501876594c34ada636b7d337a462516edc138428a6ce1296c15",
       "artifacts": []
-    },
-    "org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.21": {
-      "pomSha256": "9bb107d5d5e3930bc5977f007a43cd20b7d24d91b1c1e528ea6ee0f248f14d36",
-      "artifacts": [
-        "33d148db0e11debd0d90677d28242bced907f9c77730000fd597867089039d86"
-      ]
-    },
-    "org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.21": {
-      "pomSha256": "3839d728d7c309a5c368b0270b44b4f1c7878ff5ca5d32a9a204faa3491459d8",
-      "artifacts": [
-        "3db752a30074f06ee6c57984aa6f27da44f4d2bbc7f5442651f6988f1cb2b7d7"
-      ]
     },
     "org.jetbrains.kotlin:kotlin-stdlib:2.4.21": {
       "pomSha256": "b92b23ec9c444b2578b9852447565efc72c24b3ea77b4c3bf4e644f685eeef07",

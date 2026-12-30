@@ -1,7 +1,7 @@
 plugins { alias(libs.plugins.android.library); alias(libs.plugins.ksp) }
 android {
     namespace = "com.bontecou.whereday.data"
-    compileSdk = 36
+    compileSdk = 37
     defaultConfig { minSdk = 29; testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner" }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
     sourceSets.getByName("androidTest").assets.srcDir("$projectDir/schemas")

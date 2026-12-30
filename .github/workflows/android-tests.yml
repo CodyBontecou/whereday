@@ -74,7 +74,7 @@ jobs:
       # Gradle dependencies, plugins and wrapper come from the cache (written by main runs, read by pull requests)
       # instead of the network: uncached runs failed when the plugin portal or Maven Central blipped (KSP plugin not
       # found, 2026-12-06).
-      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4.4.3
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
       # Robolectric downloads its android-all jars from Maven Central at test time, outside Gradle's cache; a failed
       # download failed whole test classes (MavenArtifactFetcher, 2026-12-06).
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -85,7 +85,7 @@ jobs:
       - name: Put the runner's Android command-line tools on PATH
         run: echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
       - name: Install compile SDK
-        run: sdkmanager 'platforms;android-36' 'build-tools;35.0.0' "ndk;$(python3 scripts/verify_native_provenance.py --print-ndk-version)"
+        run: sdkmanager 'platforms;android-37.0' 'build-tools;35.0.0' "ndk;$(python3 scripts/verify_native_provenance.py --print-ndk-version)"
       - name: Verify domains, formats and Android build
         run: ./gradlew :domain:test :export:test :export:streamingImportBudgetTest :export:googleTimelineImportBudgetTest :export:streamingGpxBudgetTest :export:streamingKmlBudgetTest :export:streamingJsonLocationBudgetTest :export:streamingMarkdownBudgetTest :billing:test :platform:testDebugUnitTest :geography:test :geography-assets:test :app:testDebugUnitTest :app:lintDebug :app:assembleDebug --no-daemon
       # CI retries a failed JVM test once (android/build.gradle.kts); list the ones that passed only on retry.
