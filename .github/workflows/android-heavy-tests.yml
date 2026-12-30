@@ -44,7 +44,7 @@ jobs:
       - name: Put the runner's Android command-line tools on PATH
         run: echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
       - name: Install compile SDK
-        run: sdkmanager 'platforms;android-36' 'build-tools;35.0.0'
+        run: sdkmanager 'platforms;android-37' 'build-tools;35.0.0'
       - name: Record the runner's CPU
         run: lscpu | grep -E 'Model name|^CPU\(s\)'
       - name: Run the instrumented UI selection (one shard)
@@ -100,7 +100,7 @@ jobs:
       - name: Put the runner's Android command-line tools on PATH
         run: echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
       - name: Install compile SDK
-        run: sdkmanager 'platforms;android-36' 'build-tools;35.0.0'
+        run: sdkmanager 'platforms;android-37' 'build-tools;35.0.0'
       - name: Record the runner's CPU
         run: lscpu | grep -E 'Model name|^CPU\(s\)'
       - name: Run synthetic persistence, migration and country-analysis regressions
@@ -150,7 +150,7 @@ jobs:
       - name: Put the runner's Android command-line tools on PATH
         run: echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
       - name: Install compile SDK
-        run: sdkmanager 'platforms;android-36' 'build-tools;35.0.0'
+        run: sdkmanager 'platforms;android-37' 'build-tools;35.0.0'
       - name: Record the runner's CPU
         run: lscpu | grep -E 'Model name|^CPU\(s\)'
       - name: Review, import, deduplicate and clear one million records per format
@@ -194,7 +194,7 @@ jobs:
       - name: Put the runner's Android command-line tools on PATH
         run: echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
       - name: Install compile SDK
-        run: sdkmanager 'platforms;android-36' 'build-tools;35.0.0'
+        run: sdkmanager 'platforms;android-37' 'build-tools;35.0.0'
       - name: Sample viewport markers from one million synthetic disk records
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
@@ -233,7 +233,7 @@ jobs:
       - name: Put the runner's Android command-line tools on PATH
         run: echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
       - name: Install compile SDK
-        run: sdkmanager 'platforms;android-36' 'build-tools;35.0.0'
+        run: sdkmanager 'platforms;android-37' 'build-tools;35.0.0'
       - name: Verify real location-service process and reboot recovery
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:

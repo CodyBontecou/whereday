@@ -5,7 +5,7 @@ fun configString(value:String):String {
 }
 android {
     namespace = "com.bontecou.whereday.platform"
-    compileSdk = 36
+    compileSdk = 37
     defaultConfig { minSdk = 29; testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner" }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
     sourceSets.getByName("main").assets.srcDir(layout.buildDirectory.dir("generated/geography-assets").get().asFile)
@@ -13,7 +13,7 @@ android {
     // AGP 9 compiles .kt files only from kotlin source directories; from java.srcDir they are skipped without a warning.
     sourceSets.getByName("test").kotlin.srcDir("src/sharedTest/kotlin")
     sourceSets.getByName("androidTest").kotlin.srcDir("src/sharedTest/kotlin")
-    // AGP 9 runs library unit tests at compileSdk (36), which Robolectric only supports on Java 21; the other tests here pin SDK 35.
+    // AGP 9 runs library unit tests at compileSdk (37), which Robolectric only supports on Java 21; the other tests here pin SDK 35.
     testOptions { targetSdk = 35; unitTests.isIncludeAndroidResources = true }
     buildFeatures { buildConfig=true }
     // Play's in-app review is on in release and off in debug (mapQa and scrawl fall back to debug).
@@ -65,7 +65,7 @@ dependencies {
     testImplementation(libs.junit)
     testImplementation("org.robolectric:robolectric:4.18.1")
     testImplementation("androidx.sqlite:sqlite-framework:2.6.2")
-    testImplementation("com.squareup.okhttp3:mockwebserver:4.12.0")
+    testImplementation("com.squareup.okhttp3:mockwebserver:5.5.1")
     androidTestImplementation(libs.junit)
     androidTestImplementation(libs.kotlinx.coroutines.test)
     androidTestImplementation("androidx.work:work-testing:2.12.0")
