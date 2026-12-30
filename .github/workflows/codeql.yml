@@ -94,7 +94,7 @@ jobs:
       - name: Install compile SDK
         if: matrix.language == 'java-kotlin'
         working-directory: android
-        run: sdkmanager 'platforms;android-37' 'build-tools;35.0.0' "ndk;$(python3 scripts/verify_native_provenance.py --print-ndk-version)"
+        run: sdkmanager 'platforms;android-37.0' 'build-tools;35.0.0' "ndk;$(python3 scripts/verify_native_provenance.py --print-ndk-version)"
 
       # swift: the runner's default Xcode, as in xcodebuild-tests.yml.
       - name: Show Xcode version
