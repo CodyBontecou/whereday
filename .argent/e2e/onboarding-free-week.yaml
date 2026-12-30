@@ -8,8 +8,8 @@
 #   - The local StoreKit catalog active with no purchases and purchase dialogs off:
 #     `scripts/qa-storekit-session.sh <udid>`. It installs the Debug build and launches it once
 #     as the test host, which also fixes the cohort as "new" before location is granted.
-#   - Then location "Always" granted (argent settings-permissions grant location-always) and the
-#     simulator location set to a fixed synthetic point:
+#   - The test grants location "Always" itself (bootstrap steps). The simulator location must be
+#     set to a fixed synthetic point:
 #     `xcrun simctl location <udid> set 37.3349,-122.0090`.
 #   - Notifications never asked: the run answers the system notification alert, which must
 #     appear only on the "You're in" screen.
