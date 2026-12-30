@@ -65350,76 +65350,6 @@
         }
       }
     },
-    "Export Failed" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "فشل التصدير"
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "রপ্তানি ব্যর্থ হয়েছে"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Export Failed"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Error de exportación"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Échec de l’exportation"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "निर्यात विफल"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "書き出しに失敗しました"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Eksport nie powiódł się"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Falha na exportação"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ошибка экспорта"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "导出失败"
-          }
-        }
-      }
-    },
     "EXPORT FAILED" : {
       "localizations" : {
         "ar" : {
@@ -189260,6 +189190,246 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在你允许通知之前，提醒无法显示。打开 iOS 设置。"
+          }
+        }
+      }
+    },
+    "One complete copy to keep safe or move to another phone." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One complete copy to keep safe or move to another phone."
+          }
+        }
+      }
+    },
+    "EVERYTHING, IN ONE COPY" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EVERYTHING, IN ONE COPY"
+          }
+        }
+      }
+    },
+    "Back up journal" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back up journal"
+          }
+        }
+      }
+    },
+    "Location points" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Location points"
+          }
+        }
+      }
+    },
+    "Saved places" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saved places"
+          }
+        }
+      }
+    },
+    "Photo matches" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photo matches"
+          }
+        }
+      }
+    },
+    "Country stays" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Country stays"
+          }
+        }
+      }
+    },
+    "A backup is one complete copy of everything Clear all data erases. Export filters and field choices never trim it." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A backup is one complete copy of everything Clear all data erases. Export filters and field choices never trim it."
+          }
+        }
+      }
+    },
+    "To restore it, choose Import a file in Settings, on this iPhone or a new one. Records that are already there are skipped." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To restore it, choose Import a file in Settings, on this iPhone or a new one. Records that are already there are skipped."
+          }
+        }
+      }
+    },
+    "Large journals are split into numbered files. Keep every file together; a restore needs all of them." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Large journals are split into numbered files. Keep every file together; a restore needs all of them."
+          }
+        }
+      }
+    },
+    "Photo matches keep references to the original photos, not the image files." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photo matches keep references to the original photos, not the image files."
+          }
+        }
+      }
+    },
+    "Backups need an active Whereday plan. Restoring a backup is free." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Backups need an active Whereday plan. Restoring a backup is free."
+          }
+        }
+      }
+    },
+    "Create backup" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create backup"
+          }
+        }
+      }
+    },
+    "Share…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share…"
+          }
+        }
+      }
+    },
+    "Save to Files" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save to Files"
+          }
+        }
+      }
+    },
+    "Reading your journal…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reading your journal…"
+          }
+        }
+      }
+    },
+    "Writing the backup…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Writing the backup…"
+          }
+        }
+      }
+    },
+    "%@ files. Keep them together." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ files. Keep them together."
+          }
+        }
+      }
+    },
+    "Backup shared" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Backup shared"
+          }
+        }
+      }
+    },
+    "Backup saved" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Backup saved"
+          }
+        }
+      }
+    },
+    "Backup ready" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Backup ready"
+          }
+        }
+      }
+    },
+    "BACKUP FAILED · NO FILE WAS KEPT" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BACKUP FAILED · NO FILE WAS KEPT"
+          }
+        }
+      }
+    },
+    "This iPhone doesn't have enough free space for the backup. Free up some space and try again." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This iPhone doesn't have enough free space for the backup. Free up some space and try again."
+          }
+        }
+      }
+    },
+    "The backup couldn't be created. Try again." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The backup couldn't be created. Try again."
           }
         }
       }

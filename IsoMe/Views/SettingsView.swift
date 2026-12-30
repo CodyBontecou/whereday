@@ -18,14 +18,15 @@ struct SettingsView: View {
     @State private var showingMyselfClaim = false
     @State private var showingPaywall = false
     @State private var showingClearConfirmation = false
-    @State private var exportAfterClearSheet = false
+    @State private var backupAfterClearSheet = false
+    @State private var showingBackupBeforeClear = false
+    @State private var confirmClearAfterBackup = false
     @State private var showingReleaseNotes = false
     @State private var showingImportPicker = false
     @State private var importFileSelection: ImportFileSelection?
     @State private var importErrorMessage: String?
     @State private var showingImportError = false
     @State private var reopenImportPicker = false
-    @State private var exportErrorMessage: String?
     @State private var selectedPane: SettingsPane = .plan
 
     @Environment(\.scenePhase) private var scenePhase
@@ -71,16 +72,6 @@ struct SettingsView: View {
                 Text(message)
             }
         }
-        .alert("Export Failed", isPresented: Binding(
-            get: { exportErrorMessage != nil },
-            set: { if !$0 { exportErrorMessage = nil } }
-        )) {
-            Button("OK", role: .cancel) {}
-        } message: {
-            if let exportErrorMessage {
-                Text(exportErrorMessage)
-            }
-        }
         .fileImporter(
             isPresented: $showingImportPicker,
             allowedContentTypes: [.json, .commaSeparatedText, UTType(filenameExtension: "md") ?? .plainText],
@@ -120,46 +111,42 @@ struct SettingsView: View {
             WhatsNewSheet(releases: IsoMeReleaseNotes.history, mode: .history)
         }
         .sheet(isPresented: $showingClearConfirmation, onDismiss: {
-            if exportAfterClearSheet {
-                exportAfterClearSheet = false
-                exportEverything()
+            if backupAfterClearSheet {
+                backupAfterClearSheet = false
+                backUpBeforeClearing()
             }
         }) {
             ClearDataSheet(
                 visitCount: viewModel.allVisits.count,
                 pointCount: viewModel.totalLocationPointCount,
                 earliestDate: viewModel.allVisits.map(\.arrivedAt).min(),
-                onExportFirst: { exportAfterClearSheet = true },
+                onExportFirst: { backupAfterClearSheet = true },
                 onErase: { viewModel.clearAllData() }
             )
         }
-    }
-
-    /// The pre-erase backup includes every model Clear All Data removes. Archive
-    /// exports intentionally remain independent of this lossless restore format.
-    private func exportEverything() {
-        guard storeManager.canExport else {
-            showingPaywall = true
-            return
-        }
-        do {
-            let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
-            let files = try viewModel.exportBackup(to: directory)
-            let activity = UIActivityViewController(activityItems: files, applicationActivities: nil)
-            activity.completionWithItemsHandler = { _, completed, _, _ in
-                Task { @MainActor in
-                    try? FileManager.default.removeItem(at: directory)
-                    guard completed else { return }
+        .sheet(isPresented: $showingBackupBeforeClear, onDismiss: {
+            if confirmClearAfterBackup {
+                confirmClearAfterBackup = false
+                showingClearConfirmation = true
+            }
+        }) {
+            NavigationStack {
+                JournalBackupView(viewModel: viewModel) {
                     // Not a review moment: the destructive Clear All Data confirmation follows.
                     AppReviewPromptCoordinator.shared.recordSuccess(.backupBeforeClear)
-                    LogManager.shared.info("Exported complete backup before clearing", category: .export)
-                    showingClearConfirmation = true
+                    confirmClearAfterBackup = true
+                    showingBackupBeforeClear = false
                 }
             }
-            ExportService.presentShareSheet(activity, from: nil)
-        } catch {
-            LogManager.shared.error("Backup failed · \(error.localizedDescription)", category: .export)
-            exportErrorMessage = error.localizedDescription
+        }
+    }
+
+    /// The pre-erase backup is the same one Back up journal makes. Once it's delivered, the clear confirmation returns.
+    private func backUpBeforeClearing() {
+        if storeManager.canExport {
+            showingBackupBeforeClear = true
+        } else {
+            showingPaywall = true
         }
     }
 
@@ -310,7 +297,7 @@ struct SettingsView: View {
         }
     }
 
-    /// The wide layout's "Import a file" page: what's on this iPhone, the importer, and clearing it.
+    /// The wide layout's "Import a file" page: what's on this iPhone, backing it up, the importer, and clearing it.
     private var importCard: some View {
         BackPageCard {
             BackPageCountGrid(counts: [
@@ -320,11 +307,28 @@ struct SettingsView: View {
             .padding(16)
 
             BackPageDivider()
+            backupRow
+
+            BackPageDivider()
             importRow
 
             BackPageDivider()
             clearDataRow
         }
+    }
+
+    private var backupRow: some View {
+        NavigationLink {
+            JournalBackupView(viewModel: viewModel)
+        } label: {
+            BackPageRowLabel(
+                title: Text("Back up journal"),
+                subtitle: Text("One complete copy to keep safe or move to another phone."),
+                minHeight: 64
+            )
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("settings-backup")
     }
 
     private var importRow: some View {
@@ -655,6 +659,9 @@ struct SettingsView: View {
                 (viewModel.totalLocationPointCount, "POINTS")
             ])
             .padding(16)
+
+            BackPageDivider()
+            backupRow
 
             BackPageDivider()
             importRow
