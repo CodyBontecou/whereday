@@ -53,10 +53,21 @@ class VisitOverlapFlowTest {
             },null,mode=ManualVisitMode.current)
         }}
     }
+    /** Closes the IME after text entry and waits until it is gone, so the editor has stopped resizing before the next scroll or tap. */
+    private fun settleKeyboard() {
+        androidx.test.espresso.Espresso.closeSoftKeyboard()
+        compose.waitUntil(10_000) {
+            var shown=true
+            compose.runOnUiThread {shown=androidx.core.view.ViewCompat.getRootWindowInsets(compose.activity.window.decorView)?.isVisible(androidx.core.view.WindowInsetsCompat.Type.ime())==true}
+            !shown
+        }
+        compose.waitForIdle()
+    }
     private fun fill() {
         compose.onNodeWithTag("visit-name").performTextReplacement("Candidate QA")
         compose.onNodeWithTag("visit-latitude").performScrollTo().performTextReplacement("18")
         compose.onNodeWithTag("visit-longitude").performScrollTo().performTextReplacement("-66")
+        settleKeyboard()
     }
     private fun review() {
         compose.onNodeWithTag("visit-save").performClick()
@@ -133,7 +144,7 @@ class VisitOverlapFlowTest {
     @Test fun notesOnAnAlreadyOverlappingManualVisitDoNotRequireAnotherAdmission()=runBlocking {
         val original=conflict.copy(id="original",arrivedAt=now.minusSeconds(7200),name="Original QA")
         graph.history.dao.put(VisitRow(original));show(original)
-        compose.onNodeWithTag("visit-notes").performScrollTo().performTextReplacement("Only QA notes")
+        compose.onNodeWithTag("visit-notes").performScrollTo().performTextReplacement("Only QA notes");settleKeyboard()
         compose.onNodeWithTag("visit-save").performClick();awaitClosed()
         compose.onNodeWithTag("visit-overlap-save").assertDoesNotExist()
         assertEquals(original.copy(notes="Only QA notes",updatedAt=graph.history.dao.visit(original.id)!!.value.updatedAt),graph.history.dao.visit(original.id)!!.value)
@@ -142,7 +153,7 @@ class VisitOverlapFlowTest {
     @Test fun nativeCheckoutClosesAnOverlappingManualVisitAndPreservesStoredMetadata()=runBlocking {
         val original=conflict.copy(id="original",arrivedAt=now.minusSeconds(7200),name="Original QA",notes="Stored QA notes",departureInferred=true)
         graph.history.dao.put(VisitRow(original));show(original)
-        compose.onNodeWithTag("visit-notes").performScrollTo().performTextReplacement("Unsaved QA draft")
+        compose.onNodeWithTag("visit-notes").performScrollTo().performTextReplacement("Unsaved QA draft");settleKeyboard()
         compose.onNodeWithTag("visit-checkout").performScrollTo().assertIsDisplayed().performClick();awaitClosed()
         val saved=graph.history.dao.visit(original.id)!!.value
         assertNotNull(saved.departedAt);assertTrue(saved.departedAt!!>=now);assertTrue(saved.departedAt!!<=Instant.now())
