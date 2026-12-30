@@ -74,7 +74,7 @@ jobs:
       # Gradle dependencies, plugins and wrapper come from the cache (written by main runs, read by pull requests)
       # instead of the network: uncached runs failed when the plugin portal or Maven Central blipped (KSP plugin not
       # found, 2026-12-06).
-      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4.4.3
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
       # Robolectric downloads its android-all jars from Maven Central at test time, outside Gradle's cache; a failed
       # download failed whole test classes (MavenArtifactFetcher, 2026-12-06).
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
