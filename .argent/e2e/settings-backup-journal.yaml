@@ -2,7 +2,8 @@
 # creates "Whereday Backup.json" and hands it to the system Files picker. Canceling the picker keeps
 # the finished backup ready to share or save.
 # Prerequisites: an iOS simulator with a Debug install, portrait, English.
-# Side effects (synthetic data only): --seed-screenshot-data replaces all data with the synthetic
+# Side effects (synthetic data only): the notification prompt is answered Don't Allow;
+# --seed-screenshot-data replaces all data with the synthetic
 # screenshot days. Nothing is saved to Files.
 version: 3
 requires:
@@ -23,6 +24,14 @@ steps:
           - (en)
           - -AppleLocale
           - en_US
+  - echo: The unit tests can leave the system notification prompt over the app. Answer Don't Allow;
+      with no prompt the block is skipped.
+  - await: { exists: { id: gearshape }, timeout: 20000 }
+  - await: { idle: true, timeout: 20000 }
+  - when: { visible: { text: Would Like to Send You Notifications } }
+    steps:
+      - tap: { text: { equals: Don’t Allow } }
+      - await: { hidden: { text: Would Like to Send You Notifications } }
   - await:
       visible:
         id: gearshape

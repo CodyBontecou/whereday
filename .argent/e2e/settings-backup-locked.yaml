@@ -3,7 +3,8 @@
 # --use-storekit turns off the Debug build's automatic unlock and the legacy cohort launch value stands for
 # someone with preserved free tracking, the only people whose export is locked.
 # Prerequisites: an iOS simulator with a Debug install and no Whereday purchase, portrait, English.
-# Side effects (synthetic data only): --seed-screenshot-data replaces all data with the synthetic
+# Side effects (synthetic data only): the notification prompt is answered Don't Allow;
+# --seed-screenshot-data replaces all data with the synthetic
 # screenshot days. Nothing is bought.
 version: 3
 requires:
@@ -27,6 +28,14 @@ steps:
           - (en)
           - -AppleLocale
           - en_US
+  - echo: The unit tests can leave the system notification prompt over the app. Answer Don't Allow;
+      with no prompt the block is skipped.
+  - await: { exists: { id: gearshape }, timeout: 20000 }
+  - await: { idle: true, timeout: 20000 }
+  - when: { visible: { text: Would Like to Send You Notifications } }
+    steps:
+      - tap: { text: { equals: Don’t Allow } }
+      - await: { hidden: { text: Would Like to Send You Notifications } }
   - await:
       visible:
         id: gearshape

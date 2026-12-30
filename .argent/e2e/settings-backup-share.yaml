@@ -1,0 +1,77 @@
+# Settings > Back up journal > Share (#608): the system share sheet opens above the Settings sheet with the
+# backup file. Dismissing it keeps "Backup ready", and Share and Save to Files both still work.
+# Prerequisites: an iOS simulator with a Debug install, portrait, English.
+# Side effects (synthetic data only): the notification prompt is answered Don't Allow;
+# --seed-screenshot-data replaces all data with the synthetic screenshot days. Nothing is shared or saved.
+# Coordinate exception: the share sheet has no close button on iPhone, so it is dismissed by tapping the
+# dimmed area above it at (0.5, 0.3).
+version: 3
+requires:
+  platform: ios
+steps:
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --seed-screenshot-data
+          - --default-tab=2
+          - -Notelet.LatestSeenAppVersion
+          - "2.0"
+          - -recapReminder.frequency
+          - "off"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - echo: The unit tests can leave the system notification prompt over the app. Answer Don't Allow;
+      with no prompt the block is skipped.
+  - await: { exists: { id: gearshape }, timeout: 20000 }
+  - await: { idle: true, timeout: 20000 }
+  - when: { visible: { text: Would Like to Send You Notifications } }
+    steps:
+      - tap: { text: { equals: Don’t Allow } }
+      - await: { hidden: { text: Would Like to Send You Notifications } }
+  - await:
+      visible:
+        id: gearshape
+      timeout: 20000
+  - tap:
+      id: gearshape
+  - scroll-to:
+      target:
+        id: settings-backup
+      direction: down
+  - tap:
+      id: settings-backup
+  - await:
+      visible:
+        text: "132"
+        id: backup-count-visits
+  - tap:
+      id: backup-create
+  - await:
+      visible:
+        text: Whereday Backup.json
+      timeout: 20000
+  - scroll-to: { target: { id: backup-share } }
+  - tap: { id: backup-share }
+  - await: { visible: { id: activityCollectionView }, timeout: 20000 }
+  - await: { visible: { id: LP.CaptionBar.TopCaption, text: Whereday Backup }, timeout: 20000 }
+  - await: { idle: true }
+  - tap: { x: 0.5, y: 0.3 }
+  - await: { hidden: { id: activityCollectionView } }
+  - assert: { visible: { id: backup-ready, text: Backup ready } }
+  - echo: Share still works after the sheet was dismissed.
+  - tap: { id: backup-share }
+  - await: { visible: { id: activityCollectionView }, timeout: 20000 }
+  - await: { idle: true }
+  - tap: { x: 0.5, y: 0.3 }
+  - await: { hidden: { id: activityCollectionView } }
+  - echo: Save to Files still works too.
+  - tap: { id: backup-save }
+  - await: { visible: { id: DOCPicker.actionButton }, timeout: 20000 }
+  - await: { idle: true }
+  - tap: { text: { equals: Cancel } }
+  - await: { hidden: { id: DOCPicker.actionButton } }
+  - assert: { visible: { id: backup-ready, text: Backup ready } }
