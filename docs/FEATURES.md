@@ -210,7 +210,7 @@ The feature-by-feature free/paid labels below are the August 2026 baseline. They
 - Tracking: master toggle, permission status + open-settings, distance filter, stop-after, location names (network geocoding toggle).
 - Inferred outings: include/gap/min-duration/min-points (see TRK-6).
 - Live Activity toggle (default on). Units: metric/US (default metric; watch derives from locale). Map display: visit suggestions (off), show GPS glitches (off).
-- Data: counts, **Clear All Data** (no range deletion UI), Import file (JSON/CSV/MD; see EXP-6).
+- Data: counts, **Back up journal** (paid like export; one complete JSON backup with all six record types, shared or saved to Files, restored through Import file), **Clear All Data** (no range deletion UI), Import file (JSON/CSV/MD; see EXP-6).
 - Purchase section: status/unlock/restore (paid). Support: logs, Discord. About: version, on-device storage note, feedback email (mailto with diagnostics footer), privacy/terms links.
 
 ### J. Platform & Business (PLT / MON / ANL)
