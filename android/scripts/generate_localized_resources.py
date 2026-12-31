@@ -127,6 +127,21 @@ def android_text(text):
     return text.replace("\\", "\\\\").replace("'", "\\'").replace('"', '\\"')
 
 
+def selected_entries(pack, catalog):
+    """The catalog entries a pack uses, with only English and the pack's own language.
+
+    Their hash marks coverage.json stale when a translation this pack ships changes. Other languages added to the
+    same entries (isobot's i18n train fills the Apple catalog) don't change what Android ships.
+    """
+    languages = {"en", pack.get("catalogLocale", pack["locale"])}
+    return {
+        key: {**catalog["strings"][key], "localizations": {
+            language: unit for language, unit in catalog["strings"][key].get("localizations", {}).items() if language in languages
+        }}
+        for key in sorted(set(pack["catalog"].values()))
+    }
+
+
 def generate(source, pack, catalog):
     aliases = pack["catalog"]
     overrides = pack["translations"]
@@ -185,7 +200,7 @@ def main():
         module_outputs = split_generated(text, modules)
         for module, generated in module_outputs.items():
             outputs[RESOURCE_ROOTS[module] / f"values-{locale}" / "generated.xml"] = generated
-        selected_catalog = {key: catalog["strings"][key] for key in sorted(set(pack["catalog"].values()))}
+        selected_catalog = selected_entries(pack, catalog)
         digest = lambda value: hashlib.sha256(value.encode()).hexdigest()
         report["locales"][locale] = {
             "resourceCount": len(source), "catalogAliases": len(pack["catalog"]),
