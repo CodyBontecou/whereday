@@ -22,7 +22,7 @@ The feature-by-feature free/paid labels below are the August 2026 baseline. They
 | Target | Bundle ID | Platform | Role |
 |---|---|---|---|
 | IsoMe | `com.bontecou.isome` | iOS 17+ | Main app (all UI, tracking engine, export) |
-| IsoMeWidgetExtension | `com.bontecou.isome.Widget` | iOS | Live Activity only (no home-screen widget) |
+| IsoMeWidgetExtension | `com.bontecou.isome.Widget` | iOS | Live Activity and Home Screen widgets |
 | IsoMeWatch | `com.bontecou.isome.watchkitapp` | watchOS 10+ | Independent watch tracking app (`WKRunsIndependentlyOfCompanionApp=true`) |
 | IsoMeWatchWidgetExtension | `com.bontecou.isome.watchkitapp.Widget` | watchOS | Watch complications (4 accessory families) |
 | worker/scheduled-notifications | `isome-scheduled-notifications.costream.workers.dev` | Cloudflare | APNs scheduler for scheduled exports (routing-only) |
@@ -199,7 +199,9 @@ The feature-by-feature free/paid labels below are the August 2026 baseline. They
 **WID-2 Watch complications** — free · watchOS
 - 4 families (circular = status + visit count; rectangular = status/place/visits/distance/auto-off-left; inline = one-line summary; corner = icon + count). Timeline: 5 min while tracking, 15 min idle; authoritative refresh on every data sync.
 
-**WID-3 (absent) iOS home-screen widget** — none exists; the iOS widget extension is Live-Activity-only.
+**WID-3 Home Screen widgets (iOS)** — free
+- Today's places (medium), Day dial (small), Recording (small), Atlas (medium), drawn from App Group snapshots the app writes.
+- Recording: whether recording is on, a self-updating elapsed time, and Start or Stop. A tap opens `whereday://recording/start` or `/stop`, which asks in the app before anything changes; plan and permission checks are the app's own. Before the app has published anything it only offers Open.
 
 ### I. Onboarding, Settings & Shell (ONB / SET)
 
