@@ -61,6 +61,9 @@ steps:
       - tap: { text: Add Widget }
       - await: { visible: { text: Search Widgets }, timeout: 20000 }
       - type: { into: { role: AXTextField }, text: Whereday, submit: false }
+      - echo: Whereday must be in the gallery. "No Results" here means the simulator's widget service is off (see Prerequisites).
+      - await: { visible: { text: { equals: Whereday }, role: AXButton }, timeout: 30000 }
+      - await: { idle: true }
       - tap: { text: { equals: Whereday }, role: AXButton }
       - await: { visible: { text: page 1 of 4 } }
       - swipe: { from: { x: 0.85, y: 0.55 }, to: { x: 0.15, y: 0.55 } }
