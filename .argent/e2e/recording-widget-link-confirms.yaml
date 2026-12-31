@@ -3,10 +3,10 @@
 # without closing it, and asking for what is already so says so. The test sends the exact URLs a widget tap
 # sends; the widget itself is not driven here (the springboard cannot be driven reliably on the runner).
 #
-# Prerequisites: an iOS simulator with a Debug install of Whereday, location "Always" granted
-# (`xcrun simctl privacy <udid> grant location-always com.bontecou.isome`), notifications already answered and
-# whereday:// links already allowed (see the coordinate exceptions in atlas-widget-link-opens-atlas).
-# Side effects: --seed-screenshot-data replaces all data with synthetic sample days; recording ends off.
+# Prerequisites: an iOS simulator with a Debug install of Whereday, clean or used before. The notification and
+# location prompts are answered when they appear, so nothing needs granting first. Location must not be denied.
+# Side effects: --seed-screenshot-data replaces all data with synthetic sample days; recording ends off;
+# notifications are denied and location is allowed while using the app if iOS asks.
 version: 3
 requires:
   platform: ios
@@ -16,6 +16,15 @@ steps:
       ios:
         app: com.bontecou.isome
         args: ["--seed-screenshot-data", "--disable-debug-gestures", "-Notelet.LatestSeenAppVersion", "99", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+  # An unanswered system prompt from an earlier run stays over the map, even after a reinstall.
+  - when: { visible: { text: to use your location } }
+    steps:
+      - tap: { text: Allow While Using App }
+      - await: { hidden: { text: to use your location } }
+  - when: { visible: { text: Would Like to Send You Notifications } }
+    steps:
+      - tap: { text: { equals: Don’t Allow } }
+      - await: { hidden: { text: Would Like to Send You Notifications } }
   - await: { visible: { id: main-tab-map } }
   - await: { visible: { text: Start tracking } }
   - echo: Over an open sheet, Cancel leaves the sheet and recording as they were.
@@ -42,6 +51,23 @@ steps:
   - await: { visible: { text: "Start recording?" } }
   - await: { idle: true }
   - tap: { text: Start recording, role: button }
+  # The first start on an install brings up a system prompt, sometimes only after a few seconds.
+  - wait: 4000
+  - when: { visible: { text: to use your location } }
+    steps:
+      - echo: Location was never asked for. Allowing it doesn't start recording by itself, so ask again.
+      - tap: { text: Allow While Using App }
+      - await: { hidden: { text: to use your location } }
+      - tool: open-url
+        args: { url: "whereday://recording/start" }
+      - await: { visible: { text: "Start recording?" } }
+      - await: { idle: true }
+      - tap: { text: Start recording, role: button }
+      - wait: 4000
+  - when: { visible: { text: Would Like to Send You Notifications } }
+    steps:
+      - tap: { text: { equals: Don’t Allow } }
+      - await: { hidden: { text: Would Like to Send You Notifications } }
   - await: { visible: { text: Stop tracking } }
   - echo: Stop, confirmed.
   - tool: open-url

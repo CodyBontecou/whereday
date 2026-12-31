@@ -11,14 +11,22 @@ enum RecordingConfirmation: Equatable {
     case locationOff
 
     /// Without access to a plan, Start is still offered: confirming it shows the plans, like Start on the map.
-    init(action: RecordingLinkAction, isRecording: Bool, canTrack: Bool, authorization: CLAuthorizationStatus) {
+    init(action: RecordingLinkAction, state: LocationManager.RecordingState, canTrack: Bool,
+         authorization: CLAuthorizationStatus) {
         switch action {
-        case .stop: self = isRecording ? .stop : .alreadyStopped
-        case .start where isRecording: self = .alreadyRecording
+        // An interrupted recording can still be ended, or it would resume once location is allowed again.
+        case .stop: self = state == .stopped ? .alreadyStopped : .stop
+        case .start where state == .recording: self = .alreadyRecording
         case .start:
             let isOff = authorization == .denied || authorization == .restricted
             self = canTrack && isOff ? .locationOff : .start
         }
+    }
+
+    @MainActor
+    init(action: RecordingLinkAction, manager: LocationManager, canTrack: Bool) {
+        self.init(action: action, state: manager.recordingState, canTrack: canTrack,
+                  authorization: manager.authorizationStatus)
     }
 
     var title: String {
@@ -78,25 +86,20 @@ struct RecordingConfirmationPresenter: ViewModifier {
 
     private func ask(_ action: RecordingLinkAction) {
         let manager = viewModel.locationManager
-        let confirmation = RecordingConfirmation(
-            action: action,
-            isRecording: manager.isTrackingEnabled,
-            canTrack: StoreManager.shared.canTrack,
-            authorization: manager.authorizationStatus
-        )
+        let confirmation = RecordingConfirmation(action: action, manager: manager, canTrack: StoreManager.shared.canTrack)
         typealias Choice = RecordingAlertWindow.Choice
         let cancel = Choice(title: String(localized: "Cancel"), style: .cancel)
         let choices: [Choice] = switch confirmation {
         case .start:
             [cancel, Choice(title: String(localized: "Start recording"), isPreferred: true) {
                 // Something else may have started it while the question was open.
-                guard !manager.isTrackingEnabled else { return }
+                guard manager.recordingState != .recording else { return }
                 onConfirm()
                 viewModel.startTracking()
             }]
         case .stop:
             [cancel, Choice(title: String(localized: "Stop recording"), style: .destructive) {
-                guard manager.isTrackingEnabled else { return }
+                guard manager.recordingState != .stopped else { return }
                 onConfirm()
                 viewModel.stopTracking()
             }]

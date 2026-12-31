@@ -230,6 +230,20 @@ final class LocationManager: NSObject, ObservableObject {
         }
     }
 
+    /// The one definition of recording behind the Recording widget and the confirmation its link opens.
+    enum RecordingState {
+        case recording
+        /// Tracking is on but location isn't allowed: nothing is recorded. The session stays open and
+        /// tracking resumes once location is allowed again.
+        case interrupted
+        case stopped
+    }
+
+    var recordingState: RecordingState {
+        guard isTrackingEnabled else { return .stopped }
+        return hasLocationPermission ? .recording : .interrupted
+    }
+
     /// Whether a paired Apple Watch may stand by (#173): recording here with
     /// permission and access, so this iPhone collects the fixes itself.
     var isRecordingForHandoff: Bool {
@@ -1434,8 +1448,7 @@ final class LocationManager: NSObject, ObservableObject {
     /// knows when a recording resumed at launch really started.
     func publishRecordingWidgetSnapshot() {
         guard modelContext != nil else { return }
-        // With location turned off nothing is recorded, although tracking resumes once it's allowed again.
-        let isRecording = isTrackingEnabled && hasLocationPermission
+        let isRecording = recordingState == .recording
         RecordingWidgetSnapshot(isRecording: isRecording, startedAt: isRecording ? trackingStartTime : nil)
             .publish(to: recordingWidgetDefaults)
     }
