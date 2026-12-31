@@ -1,0 +1,150 @@
+# The small Recording widget on the Home Screen: it is added from the widget gallery, shows Not recording with a
+# Start pill, changes to Recording with a running timer and a Stop pill after a start in the app, and tapping it
+# opens the matching question in the app. The snapshots fail if the status, timer or pill gets clipped.
+#
+# Prerequisites: an iPhone 17 simulator (the baselines' size, English) with a Debug install of Whereday, clean or
+# used before, and the default two Home Screen pages. The simulator must run the system's widget service: one
+# slimmed with simslim needs `simslim enable <udid> widgets` first, or no widget is ever drawn. Location must not
+# be denied; the location and notification prompts are answered when they appear.
+# Side effects: --seed-screenshot-data replaces all data with synthetic sample days; the widget stays on the last
+# Home Screen page (a later run reuses it); notifications are denied and location is allowed once if iOS
+# asks; recording ends off.
+#
+# The selectors read one app at a time, so the test names SpringBoard after going Home and Whereday after a widget
+# tap has already brought it up.
+#
+# Coordinate exceptions: the long press on empty Home Screen space and the swipes between pages have no element.
+version: 3
+requires:
+  platform: ios
+steps:
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args: ["--seed-screenshot-data", "--disable-debug-gestures", "-Notelet.LatestSeenAppVersion", "99", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+  # Allow Once: after "Allow While Using App", iOS asks again about background use, at any moment and over the Home
+  # Screen, where the runner can't read it.
+  # An unanswered system prompt from an earlier run stays over the map, even after a reinstall.
+  - when: { visible: { text: to use your location } }
+    steps:
+      - tap: { text: Allow Once }
+      - await: { hidden: { text: to use your location } }
+  - when: { visible: { text: to also use your location } }
+    steps:
+      - tap: { text: Change to Always Allow }
+      - await: { hidden: { text: to also use your location } }
+  - when: { visible: { text: Would Like to Send You Notifications } }
+    steps:
+      - tap: { text: { equals: Don’t Allow } }
+      - await: { hidden: { text: Would Like to Send You Notifications } }
+  - await: { visible: { id: main-tab-map } }
+  - await: { visible: { text: Start tracking } }
+
+  - echo: Go to the last Home Screen page. Home from another page goes to the first one.
+  - tool: button
+    args: { button: home }
+  - tool: launch-app
+    args: { bundleId: com.apple.springboard }
+  - await: { idle: true }
+  - tool: button
+    args: { button: home }
+  - await: { idle: true }
+  - swipe: { from: { x: 0.85, y: 0.6 }, to: { x: 0.15, y: 0.6 } }
+  - await: { visible: { id: Whereday } }
+
+  - echo: Add the widget from the gallery, unless an earlier run did.
+  - when: { hidden: { text: Places + routes } }
+    steps:
+      - long-press: { on: { x: 0.5, y: 0.65 }, duration: 1800 }
+      - tap: { text: { equals: Edit }, role: AXButton }
+      - tap: { text: Add Widget }
+      - await: { visible: { text: Search Widgets }, timeout: 20000 }
+      - type: { into: { role: AXTextField }, text: Whereday, submit: false }
+      - tap: { text: { equals: Whereday }, role: AXButton }
+      - await: { visible: { text: page 1 of 4 } }
+      - swipe: { from: { x: 0.85, y: 0.55 }, to: { x: 0.15, y: 0.55 } }
+      - await: { visible: { text: page 2 of 4 } }
+      - swipe: { from: { x: 0.85, y: 0.55 }, to: { x: 0.15, y: 0.55 } }
+      - await: { visible: { text: Start or stop recording. } }
+      - await: { idle: true }
+      - tap: { text: Add Widget, role: AXButton }
+      - await: { hidden: { text: Start or stop recording. } }
+      - tap: { text: { equals: Done }, role: AXButton }
+      - await: { hidden: { text: { equals: Done }, role: AXButton } }
+      # After a fresh install iOS's widget service (chronod) loses track of the app for about half a minute from here:
+      # it misses the app going to the background and holds back every reload, so a start in the app wouldn't show.
+      - wait: 45000
+
+  - echo: Not recording, with Start.
+  - await: { visible: { text: { equals: Not recording }, within: { id: Whereday } }, timeout: 20000 }
+  - await: { visible: { text: { equals: "Not recording, Places + routes, Start recording" }, role: AXButton } }
+  - await: { idle: true }
+  - snapshot: { name: not-recording, cropOn: { id: Whereday, has: { text: Places + routes } }, maxMismatch: 0.5 }
+
+  - echo: Tapping it asks to start. Cancel changes nothing.
+  - tap: { text: { equals: "Not recording, Places + routes, Start recording" }, role: AXButton }
+  - tool: await-ui-element
+    args: { condition: visible, selector: { text: "Start recording?" }, timeoutMs: 10000 }
+  - tool: launch-app
+    args: { bundleId: com.bontecou.isome }
+  - await: { visible: { text: "Start recording?" } }
+  - await: { idle: true }
+  - tap: { text: Cancel }
+  - await: { hidden: { text: "Start recording?" } }
+
+  - echo: Start in the app.
+  - await: { visible: { text: Start tracking } }
+  - tap: { text: Start tracking }
+  # The first start on an install brings up a system prompt, sometimes only after a few seconds.
+  - wait: 4000
+  - when: { visible: { text: to use your location } }
+    steps:
+      - echo: Location was never asked for. Allowing it doesn't start recording by itself, so start again.
+      - tap: { text: Allow Once }
+      - await: { hidden: { text: to use your location } }
+      - await: { visible: { text: Start tracking } }
+      - tap: { text: Start tracking }
+      - wait: 4000
+  - when: { visible: { text: Would Like to Send You Notifications } }
+    steps:
+      - tap: { text: { equals: Don’t Allow } }
+      - await: { hidden: { text: Would Like to Send You Notifications } }
+  - await: { visible: { text: Stop tracking } }
+
+  - echo: The widget changes to Recording, with a running timer and Stop.
+  - tool: button
+    args: { button: home }
+  - tool: launch-app
+    args: { bundleId: com.apple.springboard }
+  - await: { visible: { text: { equals: Recording }, within: { id: Whereday } }, timeout: 20000 }
+  - assert: { hidden: { text: Not recording } }
+  - await: { visible: { text: { matches: '^Recording, 0:[0-2]\d, Places \+ routes, Stop recording$' }, role: AXButton } }
+  - await: { visible: { text: { matches: '^0:[3-5]\d$' }, within: { id: Whereday } }, timeout: 35000 }
+  # The digits can differ by a second or two between runs, so the status and the pill are also compared on their own.
+  - snapshot: { name: recording, cropOn: { id: Whereday, has: { text: Places + routes } }, maxMismatch: 0.8 }
+  - snapshot: { name: recording-status, cropOn: { text: { equals: Recording }, role: AXStaticText, within: { id: Whereday } }, maxMismatch: 0.5 }
+  - snapshot: { name: stop-pill, cropOn: { text: Stop recording, role: AXButton }, maxMismatch: 0.5 }
+
+  - echo: Tapping it asks to stop. Confirming brings the widget back to Not recording.
+  - tap: { text: "Places + routes, Stop recording", role: AXButton }
+  - tool: await-ui-element
+    args: { condition: visible, selector: { text: "Stop recording?" }, timeoutMs: 10000 }
+  - tool: launch-app
+    args: { bundleId: com.bontecou.isome }
+  - await: { visible: { text: "Stop recording?" } }
+  - await: { idle: true }
+  - tap: { text: { equals: Stop recording }, role: button }
+  - await: { visible: { text: Start tracking } }
+  - tool: button
+    args: { button: home }
+  - tool: launch-app
+    args: { bundleId: com.apple.springboard }
+  - await: { visible: { text: { equals: "Not recording, Places + routes, Start recording" }, role: AXButton }, timeout: 20000 }
+shutdown:
+  - tool: launch-app
+    args: { bundleId: com.bontecou.isome }
+  - await: { visible: { id: main-tab-map } }
+  - when: { visible: { text: Stop tracking } }
+    steps:
+      - tap: { text: Stop tracking }

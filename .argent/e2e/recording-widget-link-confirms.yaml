@@ -1,12 +1,12 @@
 # The Recording Home Screen widget's links (whereday://recording/start and /stop, set with widgetURL) ask first
 # and only then start or stop recording: Cancel changes nothing, the question goes on top of an open sheet
 # without closing it, and asking for what is already so says so. The test sends the exact URLs a widget tap
-# sends; the widget itself is not driven here (the springboard cannot be driven reliably on the runner).
+# sends; recording-widget-home-screen taps the widget itself.
 #
 # Prerequisites: an iOS simulator with a Debug install of Whereday, clean or used before. The notification and
 # location prompts are answered when they appear, so nothing needs granting first. Location must not be denied.
 # Side effects: --seed-screenshot-data replaces all data with synthetic sample days; recording ends off;
-# notifications are denied and location is allowed while using the app if iOS asks.
+# notifications are denied and location is allowed once if iOS asks.
 version: 3
 requires:
   platform: ios
@@ -16,11 +16,16 @@ steps:
       ios:
         app: com.bontecou.isome
         args: ["--seed-screenshot-data", "--disable-debug-gestures", "-Notelet.LatestSeenAppVersion", "99", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+  # Allow Once, so iOS doesn't ask again later about background use, over whatever runs next.
   # An unanswered system prompt from an earlier run stays over the map, even after a reinstall.
   - when: { visible: { text: to use your location } }
     steps:
-      - tap: { text: Allow While Using App }
+      - tap: { text: Allow Once }
       - await: { hidden: { text: to use your location } }
+  - when: { visible: { text: to also use your location } }
+    steps:
+      - tap: { text: Change to Always Allow }
+      - await: { hidden: { text: to also use your location } }
   - when: { visible: { text: Would Like to Send You Notifications } }
     steps:
       - tap: { text: { equals: Don’t Allow } }
@@ -56,7 +61,7 @@ steps:
   - when: { visible: { text: to use your location } }
     steps:
       - echo: Location was never asked for. Allowing it doesn't start recording by itself, so ask again.
-      - tap: { text: Allow While Using App }
+      - tap: { text: Allow Once }
       - await: { hidden: { text: to use your location } }
       - tool: open-url
         args: { url: "whereday://recording/start" }
