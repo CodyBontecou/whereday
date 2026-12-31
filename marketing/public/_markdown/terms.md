@@ -8,11 +8,11 @@ April 8, 2026
 
 Updated
 
-October 29, 2026
+December 30, 2026
 
 Scope
 
-Whereday — iOS & watchOS
+Whereday — iOS, watchOS & Android
 
 Please read these Terms of Service ("Terms") carefully before using the Whereday mobile application ("the App"). By downloading or using the App, you agree to be bound by these Terms.
 
@@ -22,15 +22,17 @@ By accessing or using Whereday, you agree to these Terms. If you do not agree, d
 
 ## 02 — Description of Service
 
-Whereday is a location journal for iPhone and Apple Watch. It records visits and routes on your devices and lets you export saved records. No Whereday account is required for tracking, and Whereday does not operate a server archive of your location history. Purchases, restoration, subscription status, maps, and optional technical services may require a network connection.
+Whereday is a location journal for iPhone, Apple Watch, and Android. It records visits and routes on your devices and lets you export saved records. No Whereday account is required for tracking, and Whereday does not operate a server archive of your location history. Purchases, restoration, subscription status, maps, and optional technical services may require a network connection.
 
-The App uses Apple's [Standard Licensed Application End User License Agreement](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/). These terms supplement that agreement for Whereday's services and purchases; they do not replace applicable open-source licenses or mandatory consumer rights.
+On iPhone and Apple Watch, the App uses Apple's [Standard Licensed Application End User License Agreement](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/). These terms supplement that agreement for Whereday's services and purchases; they do not replace applicable open-source licenses or mandatory consumer rights.
 
 ## 03 — Privacy
 
 Your location history is stored on your devices, not in a Whereday location archive. Optional exports, Apple services, export scheduling, and technical services in earlier app versions have the behavior described in our [Privacy Policy](https://whereday.com/privacy). Version 1.8 disables onboarding/purchase analytics and the optional myself.md claim feature.
 
 ## 04 — Access, Purchases, and Subscriptions
+
+This section first covers App Store purchases for iPhone and Apple Watch. Android purchases are covered under "Google Play purchases (Android)". "Prices and refunds" applies to both.
 
 ### Existing access
 
@@ -58,9 +60,21 @@ Family products share eligible access with up to five other members through Appl
 
 Users who joined under the subscription model can still view and export existing records after trial/subscription expiry, but cannot start new recording or add manual visits without active access. Expiry alone does not delete their records. Existing users retain their free tracking and earlier export requirements. Restoring purchases restores access, not deleted journal data.
 
+### Google Play purchases (Android)
+
+On Android, Whereday offers a weekly subscription, a yearly subscription, and a separate one-time Lifetime purchase. All are bought through Google Play. Android has no Family plans and no Family Lifetime Upgrade. You need an eligible trial or valid purchase to start recording, export files, or create a backup.
+
+Eligible weekly and yearly subscriptions offer a 7-day free trial. Google Play determines eligibility. Lifetime has no trial and does not renew. Unless canceled, subscriptions renew automatically through Google Play at the price and interval it shows before you confirm.
+
+Manage or cancel in your Google Play subscription settings. If you cancel before the trial ends, you will not be charged. If you cancel later, access continues until the end of the current period. Deleting the app or buying Lifetime does not cancel a subscription. Refunds are handled through Google Play and follow its policies and applicable law.
+
+Each Google Play purchase works on up to five devices. Our [Privacy Policy](https://whereday.com/privacy) describes how purchases are verified.
+
+If your Android access ends, your existing records stay on your device and you can still view them. You need an active plan to start recording, export files, or create a backup.
+
 ### Prices and refunds
 
-The App Store confirmation controls the product, price, currency, tax, and renewal terms. These terms do not announce a future price increase or guarantee a price across storefronts. Apple handles payments and refunds; contact Whereday support for access-recognition problems. Nothing here limits mandatory consumer rights.
+The App Store or Google Play confirmation controls the product, price, currency, tax, and renewal terms. These terms do not announce a future price increase or guarantee a price across storefronts. Apple or Google Play handles payments and refunds, depending on where you bought; contact Whereday support for access-recognition problems. Nothing here limits mandatory consumer rights.
 
 ## 05 — Acceptable Use
 
@@ -95,7 +109,7 @@ We reserve the right to modify these Terms at any time. Changes will be posted o
 
 ## 11 — Termination
 
-You may stop using Whereday at any time. Cancel auto-renewing subscriptions separately in your Apple Account subscription settings; deleting the app does not cancel billing. Any discontinuation or material change remains subject to applicable law and existing purchase rights. These terms do not remove the retained tracking access or earlier lifetime entitlements described above.
+You may stop using Whereday at any time. Cancel auto-renewing subscriptions separately in your Apple Account or Google Play subscription settings; deleting the app does not cancel billing. Any discontinuation or material change remains subject to applicable law and existing purchase rights. These terms do not remove the retained tracking access or earlier lifetime entitlements described above.
 
 ## 12 — Governing Law
 
