@@ -39,6 +39,22 @@ version: 1
 requires:
   platform: ios
 steps:
+  - echo: "Start from the default text size, whatever an earlier run left behind."
+  - tool: system-settings
+    args:
+      settings: { textSize: large }
+  - echo: "Open the app once so the test starts with a launch, then wipe what an earlier run left
+      in this install (tracking, onboarding and permission state would change what the launches
+      below show). The launches that follow start from a clean first launch."
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - -launchGuard.unconfirmedLaunches
+          - "0"
+  - tool: clear-app-data
+    args: { bundleId: com.bontecou.isome }
   - echo: "Bootstrap: the app is already installed and has launched once (the StoreKit session
       host), so the cohort is new; grant location Always now (the grant ends that run)."
   - launch:
@@ -46,6 +62,8 @@ steps:
       ios:
         app: com.bontecou.isome
         args:
+          - -launchGuard.unconfirmedLaunches
+          - "0"
           - --use-storekit
   - echo: "Stay open past the launch guard's 10 s settle delay so this launch counts as finished."
   - tool: await-screen-idle
@@ -57,6 +75,8 @@ steps:
       ios:
         app: com.bontecou.isome
         args:
+          - -launchGuard.unconfirmedLaunches
+          - "0"
           - --use-storekit
           - -hasCompletedOnboarding
           - NO

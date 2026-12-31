@@ -36,12 +36,31 @@ version: 1
 requires:
   platform: ios
 steps:
+  - echo: "Start from the default text size, whatever an earlier run left behind."
+  - tool: system-settings
+    args:
+      settings: { textSize: large }
+  - echo: "Open the app once so the test starts with a launch, then wipe what an earlier run left
+      in this install (tracking, onboarding and permission state would change what the launches
+      below show). The launches that follow start from a clean first launch."
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - -launchGuard.unconfirmedLaunches
+          - "0"
+  - tool: clear-app-data
+    args: { bundleId: com.bontecou.isome }
   - echo: "Bootstrap: open the fresh install once so the app exists on the device, then grant
       location Always (the grant ends that run), so the real launch below finds it already allowed."
   - launch:
       native: com.bontecou.isome
       ios:
         app: com.bontecou.isome
+        args:
+          - -launchGuard.unconfirmedLaunches
+          - "0"
   - tool: settings-permissions
     args: { action: grant, permission: location-always, bundleId: com.bontecou.isome }
   - launch:
@@ -49,6 +68,8 @@ steps:
       ios:
         app: com.bontecou.isome
         args:
+          - -launchGuard.unconfirmedLaunches
+          - "0"
           - -hasCompletedOnboarding
           - NO
           - --onboarding-page=0

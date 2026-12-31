@@ -14,12 +14,31 @@ version: 1
 requires:
   platform: ios
 steps:
+  - echo: "Start from the default text size, whatever an earlier run left behind."
+  - tool: system-settings
+    args:
+      settings: { textSize: large }
+  - echo: "Open the app once so the test starts with a launch, then wipe what an earlier run left
+      in this install (tracking, onboarding and permission state would change what the launches
+      below show). The launches that follow start from a clean first launch."
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - -launchGuard.unconfirmedLaunches
+          - "0"
+  - tool: clear-app-data
+    args: { bundleId: com.bontecou.isome }
   - echo: "Bootstrap: open the app once and reset its location permission, so a grant left by an
       earlier test on the same simulator can't leak in (the reset ends that run)."
   - launch:
       native: com.bontecou.isome
       ios:
         app: com.bontecou.isome
+        args:
+          - -launchGuard.unconfirmedLaunches
+          - "0"
   - echo: "Stay open past the launch guard's 10 s settle delay, so this launch counts as finished
       (two unfinished launches in a row pause recording and show a notice)."
   - tool: await-screen-idle
@@ -31,6 +50,8 @@ steps:
       ios:
         app: com.bontecou.isome
         args:
+          - -launchGuard.unconfirmedLaunches
+          - "0"
           - -hasCompletedOnboarding
           - NO
           - --onboarding-page=9
@@ -88,6 +109,8 @@ steps:
       ios:
         app: com.bontecou.isome
         args:
+          - -launchGuard.unconfirmedLaunches
+          - "0"
           - -Notelet.LatestSeenAppVersion
           - "2.0"
           - -AppleLanguages

@@ -21,11 +21,25 @@ steps:
   - tool: system-settings
     args:
       settings: { textSize: large }
+  - echo: "Open the app once so the test starts with a launch, then wipe what an earlier run left
+      in this install (tracking, onboarding and permission state would change what the launches
+      below show). The launches that follow start from a clean first launch."
   - launch:
       native: com.bontecou.isome
       ios:
         app: com.bontecou.isome
         args:
+          - -launchGuard.unconfirmedLaunches
+          - "0"
+  - tool: clear-app-data
+    args: { bundleId: com.bontecou.isome }
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - -launchGuard.unconfirmedLaunches
+          - "0"
           - -hasCompletedOnboarding
           - NO
           - --onboarding-page=9
@@ -53,6 +67,8 @@ steps:
       ios:
         app: com.bontecou.isome
         args:
+          - -launchGuard.unconfirmedLaunches
+          - "0"
           - -hasCompletedOnboarding
           - NO
           - --onboarding-page=9
@@ -112,6 +128,8 @@ steps:
       ios:
         app: com.bontecou.isome
         args:
+          - -launchGuard.unconfirmedLaunches
+          - "0"
           - -Notelet.LatestSeenAppVersion
           - "2.0"
           - -AppleLanguages
