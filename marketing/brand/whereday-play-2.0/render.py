@@ -38,9 +38,9 @@ SHOTS = [
     *[(f"Tab10{name}", "tablet-10", f"{n:02d}-{name.lower()}", 2560, 1600) for n, name in
       enumerate(["Today", "Atlas", "Night"], start=1)],
 ]
-# Corrections to the design's English, applied to every language including en. New installs need a
-# plan before they can use the app at all, so the store art must not promise anything free.
-DESIGN_FIXES = {"Recording, imports and export previews are free.": "Every plan includes exports."}
+# Corrections to the design's English, applied to every language including en. Recording needs a
+# plan, but exports never do, so the store art says so.
+DESIGN_FIXES = {"Recording, imports and export previews are free.": "Exports are always free."}
 TRANSLATIONS = HERE / "translations"
 LOCALES = sorted(path.stem for path in TRANSLATIONS.glob("*.json"))
 # BCP 47 language for <html lang>, which picks the right system fallback fonts.
