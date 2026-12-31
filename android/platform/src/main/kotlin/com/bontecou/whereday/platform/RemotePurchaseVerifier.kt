@@ -17,10 +17,12 @@ import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 
 /** [productId] is the one-time Lifetime unlock; [subscriptionId] holds the weekly and yearly base plans. */
-data class PurchaseConfiguration(val productId:String=BuildConfig.PURCHASE_PRODUCT_ID,val subscriptionId:String=BuildConfig.SUBSCRIPTION_PRODUCT_ID,val endpoint:String=BuildConfig.PURCHASE_VERIFIER_URL,val publicKey:String=BuildConfig.PURCHASE_VERIFIER_PUBLIC_KEY,val cloudProjectNumber:Long=BuildConfig.PLAY_CLOUD_PROJECT_NUMBER) {
+data class PurchaseConfiguration(val productId:String=BuildConfig.PURCHASE_PRODUCT_ID,val subscriptionId:String=BuildConfig.SUBSCRIPTION_PRODUCT_ID,val endpoint:String=BuildConfig.PURCHASE_VERIFIER_URL,val publicKey:String=BuildConfig.PURCHASE_VERIFIER_PUBLIC_KEY,val cloudProjectNumber:Long=BuildConfig.PLAY_CLOUD_PROJECT_NUMBER,
+    /** QA only ([QaExpiredPlan]): sell plans although this disposable build has no verifier, so it behaves like a store build whose plan ended. */
+    val forceConfigured:Boolean=false) {
     /** Every product that grants access, Lifetime first. */
     val productIds get()=listOf(productId,subscriptionId)
-    val configured:Boolean get()=runCatching {
+    val configured:Boolean get()=forceConfigured || runCatching {
         val uri=URI(endpoint)
         require(uri.scheme=="https" && !uri.host.isNullOrBlank() && uri.rawUserInfo==null && uri.query==null && uri.fragment==null)
         require(productIds.all {it.matches(Regex("[a-z0-9_.]{1,200}"))} && productId!=subscriptionId && cloudProjectNumber>0)

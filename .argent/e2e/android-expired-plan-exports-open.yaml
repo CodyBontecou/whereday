@@ -1,0 +1,50 @@
+# android-expired-plan-exports-open (#618): with Play billing configured and no verified plan (a store build whose plan ended), exports stay
+# open and only tracking asks for a plan. Archive shows Share / Save as with no lock and no "See plans"; the Backup screen offers "Back up
+# journal" with no lock or plan button; the country page and the Webhook and Automatic exports screens show no plan prompt. Share
+# opens the system share sheet (not the paywall). Starting a recording opens the paywall.
+# Prerequisites: the disposable QA package com.bontecou.whereday.mapqa (never com.bontecou.whereday) installed from the mapQa build on an
+# English Android emulator with no network needed. DemoExpiredPlanActivity (mapQa-only) skips onboarding, seeds a synthetic week and makes
+# the billing session enforced with no grant (QaExpiredPlan marker in the package's own files directory).
+# Side effects (QA package only): erases all its data, leaves the sample week and the expired-plan marker in place.
+version: 3
+requires:
+  platform: android
+steps:
+  - launch: com.bontecou.whereday.mapqa
+  - echo: Fresh install state, then the sample week with an expired plan.
+  - tool: clear-app-data
+    args: { bundleId: com.bontecou.whereday.mapqa }
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+      activity: com.bontecou.whereday.DemoExpiredPlanActivity
+  - await: { visible: { id: navigation-archive }, timeout: 30000 }
+  - tap: { id: navigation-archive }
+  - echo: Archive exports carry no lock and no plan prompt.
+  - await: { visible: { id: export-share }, timeout: 10000 }
+  - await: { visible: { id: export-save-as } }
+  - await: { hidden: { id: export-locked } }
+  - await: { hidden: { text: "See plans" } }
+  - tap: { id: export-share }
+  - echo: Share does the export and opens the share sheet, not the paywall.
+  - await: { hidden: { id: paywall }, timeout: 5000 }
+  - await: { hidden: { id: export-locked } }
+  - tool: button
+    args: { button: back }
+  - echo: Settings > Back up journal offers the backup, no lock, no plan button.
+  - await: { visible: { id: archive-settings }, timeout: 30000 }
+  - tap: { id: archive-settings }
+  - await: { visible: { id: settings-screen } }
+  - scroll-to: { target: { text: Back up journal }, direction: down }
+  - tap: { id: settings-backup }
+  - await: { visible: { id: backup-screen } }
+  - await: { visible: { id: history-export-open } }
+  - await: { hidden: { id: backup-locked } }
+  - await: { hidden: { id: backup-plans } }
+  - await: { hidden: { text: "See plans" } }
+  - echo: Tapping Back up journal opens the delivery sheet, still no paywall.
+  - tap: { id: history-export-open }
+  - await: { visible: { id: history-export-share }, timeout: 10000 }
+  - await: { hidden: { id: paywall } }
+  - tool: button
+    args: { button: back }

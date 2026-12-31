@@ -18,7 +18,7 @@ class PurchaseController(private val context: Context,
     /** A checkout that Play completed and the verifier confirmed; restores and refreshes never report here. */
     private val onPurchased:()->Unit={}) {
     private val scope=CoroutineScope(SupervisorJob()+Dispatchers.IO)
-    private val configuration=PurchaseConfiguration()
+    private val configuration=PurchaseConfiguration(forceConfigured=QaExpiredPlan.requested(context))
     private val identity=PurchaseIdentity()
     private val refreshes=Channel<Unit>(Channel.CONFLATED)
     private val checkout=MutableStateFlow(false)
