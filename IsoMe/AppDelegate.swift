@@ -140,6 +140,8 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
 
     func applicationWillTerminate(_ application: UIApplication) {
         // Swiped away in the App Switcher: say so if that just ended a recording.
-        TrackingClosedAlert.appWillTerminate(isRecording: LocationManager.shared?.isRecordingForHandoff ?? false)
+        let isRecording = LocationManager.shared?.isRecordingForHandoff ?? false
+        if isRecording { RecordingWidgetSnapshot.stopped.publish() }
+        TrackingClosedAlert.appWillTerminate(isRecording: isRecording)
     }
 }

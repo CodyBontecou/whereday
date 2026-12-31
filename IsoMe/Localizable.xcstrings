@@ -154502,7 +154502,6 @@
       }
     },
     "Start recording" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -196354,6 +196353,86 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "无法创建备份。请重试。"
+          }
+        }
+      }
+    },
+    "Start recording?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start recording?"
+          }
+        }
+      }
+    },
+    "Stop recording?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop recording?"
+          }
+        }
+      }
+    },
+    "Recording is already active" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recording is already active"
+          }
+        }
+      }
+    },
+    "Recording is stopped" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recording is stopped"
+          }
+        }
+      }
+    },
+    "Whereday will save your location while recording, including with the screen off. You can stop at any time." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whereday will save your location while recording, including with the screen off. You can stop at any time."
+          }
+        }
+      }
+    },
+    "End the current recording and keep its saved history." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "End the current recording and keep its saved history."
+          }
+        }
+      }
+    },
+    "Open the map to check your journal." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open the map to check your journal."
+          }
+        }
+      }
+    },
+    "Stop recording" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop recording"
           }
         }
       }

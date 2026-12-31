@@ -23,7 +23,7 @@ struct SplitVisitTests {
         let suiteName = "IsoMeTests.SplitVisit.\(UUID().uuidString)"
         let defaults = UserDefaults(suiteName: suiteName)!
         defaults.removePersistentDomain(forName: suiteName)
-        let manager = LocationManager(defaults: defaults, registersAsShared: false)
+        let manager = LocationManager(defaults: defaults, registersAsShared: false, recordingWidgetDefaults: defaults)
         manager.setModelContext(context)
         return manager
     }
