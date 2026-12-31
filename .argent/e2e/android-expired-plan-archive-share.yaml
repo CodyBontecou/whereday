@@ -1,0 +1,36 @@
+# android-expired-plan-archive-share (#618): with an expired plan, Archive's Share is not locked and exports: no lock, no "See plans", the
+# system share sheet opens (the app is covered, so its elements leave the tree), and after the sheet is dismissed Archive is usable again
+# with no paywall shown. The sheet's own buttons can't be read by automation, so it is dismissed with Back after it has settled.
+# Prerequisites: the disposable QA package com.bontecou.whereday.mapqa (never com.bontecou.whereday) installed from the mapQa build on an
+# English Android emulator, no network needed. DemoExpiredPlanActivity (mapQa-only) skips onboarding, seeds a synthetic week and makes the
+# billing session enforced with no plan (QaExpiredPlan: an in-memory flag, nothing written, gone when the process ends).
+# The test clears app data first, so every run starts as a fresh install.
+# Side effects (QA package only): erases its data and leaves the sample week; shares nothing (the sheet is dismissed).
+version: 3
+requires:
+  platform: android
+steps:
+  - launch: com.bontecou.whereday.mapqa
+  - tool: clear-app-data
+    args: { bundleId: com.bontecou.whereday.mapqa }
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+      activity: com.bontecou.whereday.DemoExpiredPlanActivity
+  - await: { visible: { id: navigation-archive }, timeout: 30000 }
+  - tap: { id: navigation-archive }
+  - await: { visible: { id: export-share }, timeout: 10000 }
+  - await: { visible: { id: export-save-as } }
+  - await: { hidden: { id: export-locked } }
+  - await: { hidden: { text: "See plans" } }
+  - echo: Share prepares the export and the system share sheet takes over; the app's own Share button is gone from the tree.
+  - tap: { id: export-share }
+  - await: { hidden: { id: export-share }, timeout: 20000 }
+  - wait: 2500
+  - tool: button
+    args: { button: back }
+  - echo: Back in the app: Archive is interactive again and no paywall appeared.
+  - await: { visible: { id: archive-settings }, timeout: 10000 }
+  - await: { visible: { id: export-share } }
+  - await: { hidden: { id: paywall } }
+  - await: { hidden: { id: export-locked } }

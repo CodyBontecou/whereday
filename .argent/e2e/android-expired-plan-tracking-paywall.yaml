@@ -1,0 +1,45 @@
+# android-expired-plan-tracking-paywall (#618): with an expired plan, tracking still needs a plan: Start recording on the Map opens the
+# paywall (paywall, paywall-pager), and so does turning on visit monitoring in Settings. Closing it leaves the app usable.
+# Prerequisites: the disposable QA package com.bontecou.whereday.mapqa (never com.bontecou.whereday) installed from the mapQa build on an
+# English Android emulator, no network needed. DemoExpiredPlanActivity (mapQa-only) skips onboarding, seeds a synthetic week and makes the
+# billing session enforced with no plan (QaExpiredPlan: an in-memory flag, nothing written, gone when the process ends).
+# The test clears app data first, so every run starts as a fresh install.
+# Location permission is granted through the settings-permissions tool so Visits only's Start is enabled; the grant is part of the cleared
+# package's state.
+# Side effects (QA package only): erases its data, grants it location, leaves the sample week. Nothing is recorded.
+version: 3
+requires:
+  platform: android
+steps:
+  - launch: com.bontecou.whereday.mapqa
+  - tool: clear-app-data
+    args: { bundleId: com.bontecou.whereday.mapqa }
+  - tool: settings-permissions
+    args: { action: grant, permission: location, bundleId: com.bontecou.whereday.mapqa }
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+      activity: com.bontecou.whereday.DemoExpiredPlanActivity
+  - await: { visible: { id: navigation-map }, timeout: 30000 }
+  - tap: { id: navigation-map }
+  - await: { visible: { id: recording-start }, timeout: 10000 }
+  - tap: { id: recording-start }
+  - await: { visible: { id: paywall }, timeout: 10000 }
+  - await: { visible: { id: paywall-pager } }
+  - tap: { id: paywall-close }
+  - await: { hidden: { id: paywall } }
+  - echo: Visit monitoring: Settings > Visits only > Start opens the paywall too.
+  - tap: { id: navigation-archive }
+  - await: { visible: { id: archive-settings }, timeout: 10000 }
+  - tap: { id: archive-settings }
+  - await: { visible: { id: settings-screen } }
+  - scroll-to: { target: { text: Visits only }, direction: down }
+  - tap: { text: Visits only }
+  - await: { visible: { id: visits-only-screen } }
+  - await: { visible: { id: visits-start } }
+  - tap: { id: visits-start }
+  - await: { visible: { id: paywall }, timeout: 10000 }
+  - await: { visible: { id: paywall-pager } }
+  - tap: { id: paywall-close }
+  - await: { hidden: { id: paywall } }
+  - await: { visible: { id: visits-status } }
