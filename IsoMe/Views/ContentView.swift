@@ -72,6 +72,10 @@ struct ContentView: View {
                     } else {
                         OnboardingView(viewModel: viewModel) { shouldStartTracking, opensImport in
                             pendingTrackingStart = shouldStartTracking
+                            // Import never arms it. Finishing setup without location waits for permission.
+                            if !shouldStartTracking, !opensImport {
+                                locationManager?.armStartWhenLocationAllowed()
+                            }
                             startsOnArchive = opensImport
                             hasCompletedOnboarding = true
                         }

@@ -494,6 +494,48 @@ struct MapPeekCard: View {
     }
 }
 
+// MARK: - Recording waiting for location
+
+/// Setup finished without location: recording starts by itself once location is allowed.
+struct MapRecordingWaitingCard: View {
+    let onAllowLocation: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            VStack(alignment: .leading, spacing: 3) {
+                Text("Recording hasn't started")
+                    .font(WheredayFont.serif(size: 22, relativeTo: .title2))
+                    .foregroundStyle(TE.textPrimary)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text("Allow location and Whereday starts writing your days.")
+                    .font(.footnote)
+                    .foregroundStyle(TE.textMuted)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityAddTraits(.isHeader)
+
+            Button(action: onAllowLocation) {
+                Text("Allow location")
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(MapHomeStyle.invertedText)
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .padding(.horizontal, 12)
+                    .background(Capsule().fill(MapHomeStyle.invertedFill))
+                    .contentShape(Capsule())
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("map-allow-location")
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .mapCard(cornerRadius: 22)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("map-recording-waiting-card")
+    }
+}
+
 // MARK: - Are you here?
 
 /// The old current-place suggestion, as a card: "ARE YOU HERE? · 6 MIN", the place, how far it is,
