@@ -207,7 +207,7 @@ class DemoStationaryHoldActivity:DemoStationaryRecordingActivity() {
     override val moveAfterRest get()=false
 }
 /** QA-only: the sample week with Play billing configured and no verified plan, like a store build after a plan ended.
- *  Start it in a fresh process (the e2e test clears app data first). */
+ *  The state lasts for this process only; nothing is written. */
 class DemoExpiredPlanActivity:DemoJournalActivity() {override val expiredPlan get()=true}
 /** QA-only: replaces the journal with the Places library fixture (4 saved places, one unsaved spot) and opens the app. */
 class DemoPlacesActivity:DemoJournalActivity() {override val placesDemo:Boolean get()=true}

@@ -1,11 +1,12 @@
 # android-expired-plan-exports-open (#618): with Play billing configured and no verified plan (a store build whose plan ended), exports stay
 # open and only tracking asks for a plan. Archive shows Share / Save as with no lock and no "See plans"; the Backup screen offers "Back up
-# journal" with no lock or plan button; the country page and the Webhook and Automatic exports screens show no plan prompt. Share
-# opens the system share sheet (not the paywall). Starting a recording opens the paywall.
+# journal" with no lock or plan button. Share
+# opens the system share sheet (not the paywall). Starting a recording from the map opens the paywall.
 # Prerequisites: the disposable QA package com.bontecou.whereday.mapqa (never com.bontecou.whereday) installed from the mapQa build on an
 # English Android emulator with no network needed. DemoExpiredPlanActivity (mapQa-only) skips onboarding, seeds a synthetic week and makes
-# the billing session enforced with no grant (QaExpiredPlan marker in the package's own files directory).
-# Side effects (QA package only): erases all its data, leaves the sample week and the expired-plan marker in place.
+# the billing session enforced with no grant (QaExpiredPlan, an in-memory flag).
+# Side effects (QA package only): erases all its data and leaves the sample week. The expired-plan state is in memory only, so it ends with
+# the process; the next normal launch is an ordinary mapQa build. The country CSV and a file export are covered by ExpiredPlanExportFlowTest.
 version: 3
 requires:
   platform: android
@@ -42,9 +43,28 @@ steps:
   - await: { hidden: { id: backup-locked } }
   - await: { hidden: { id: backup-plans } }
   - await: { hidden: { text: "See plans" } }
-  - echo: Tapping Back up journal opens the delivery sheet, still no paywall.
+  - echo: Tapping Back up journal opens the delivery sheet (its own window, tagged for automation), still no paywall.
   - tap: { id: history-export-open }
   - await: { visible: { id: history-export-share }, timeout: 10000 }
+  - await: { visible: { id: history-export-save } }
+  - await: { hidden: { id: paywall } }
+  - echo: Share prepares the backup and hands it to the system share sheet. The app's sheet closes with no failure notice and no paywall.
+  - tap: { id: history-export-share }
+  - await: { hidden: { id: history-export-share }, timeout: 60000 }
+  - await: { hidden: { id: history-export-notice } }
   - await: { hidden: { id: paywall } }
   - tool: button
     args: { button: back }
+  - echo: Tracking still needs a plan, so starting a recording opens the paywall.
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+      activity: com.bontecou.whereday.DemoExpiredPlanActivity
+  - await: { visible: { id: navigation-map }, timeout: 30000 }
+  - tap: { id: navigation-map }
+  - await: { visible: { id: recording-start }, timeout: 10000 }
+  - tap: { id: recording-start }
+  - await: { visible: { id: paywall }, timeout: 10000 }
+  - await: { visible: { id: paywall-pager } }
+  - tap: { id: paywall-close }
+  - await: { hidden: { id: paywall } }

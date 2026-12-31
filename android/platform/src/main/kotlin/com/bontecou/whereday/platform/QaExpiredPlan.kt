@@ -1,14 +1,14 @@
 package com.bontecou.whereday.platform
 
 import android.content.Context
-import java.io.File
 
 /** QA only: makes the disposable mapQa package (applicationId ending ".mapqa", never a store build) behave like a store build whose
- *  plan ended: billing configured, no verified grant. Inert in every other package. Read once, when a PurchaseController is created. */
+ *  plan ended: billing configured, no verified grant. The flag lives in memory only, so nothing persists: it ends with the process
+ *  and a fresh launch is a normal build. Inert in every other package. Read when a PurchaseController is created. */
 object QaExpiredPlan {
-    private fun marker(context:Context)=File(context.filesDir,"qa-expired-plan")
+    @Volatile private var on=false
     private fun allowed(context:Context)=context.packageName.endsWith(".mapqa")
-    fun request(context:Context) {if(allowed(context)) marker(context).writeText("expired")}
-    fun clear(context:Context) {if(allowed(context)) marker(context).delete()}
-    fun requested(context:Context)=allowed(context) && marker(context).exists()
+    fun request(context:Context) {if(allowed(context)) on=true}
+    fun clear() {on=false}
+    fun requested(context:Context)=on && allowed(context)
 }

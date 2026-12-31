@@ -118,7 +118,8 @@ import kotlinx.coroutines.*
         if(picker.request==null && pickerNotice!=null) ExportLink(stringResource(R.string.export_delivery_discard),pickerController::discardInterrupted,Modifier.testTag("history-export-discard"))
     }
     if(sheet) WorkspaceModalBottomSheet(onDismissRequest={job?.cancel();sheet=false}) {
-        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal=20.dp,vertical=16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)) {
+        // The sheet is its own window: the outer testTagsAsResourceId does not reach it, so UI automation needs it here too.
+        Column(Modifier.semantics {testTagsAsResourceId=true}.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal=20.dp,vertical=16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)) {
             Text(stringResource(R.string.export_redesign_eyebrow).uppercase(),style=WdType.eyebrow,color=wd.textMuted)
             Text(label,style=WdType.title2,color=wd.textPrimary,modifier=Modifier.semantics {heading()})
             ExportBody(stringResource(R.string.export_delivery_help_free))

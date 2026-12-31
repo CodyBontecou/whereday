@@ -34,7 +34,7 @@ class ExpiredPlanExportFlowTest {
         Unit
     }
     @After fun cleanup()=runBlocking {
-        QaExpiredPlan.clear(target)
+        QaExpiredPlan.clear()
         if(::graph.isInitialized) graph.photoPlaces.clearCache {withContext(Dispatchers.IO) {graph.database.clearAllTables()}}
         Unit
     }
