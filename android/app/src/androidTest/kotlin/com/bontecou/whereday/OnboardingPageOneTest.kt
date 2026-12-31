@@ -133,6 +133,8 @@ class OnboardingPageOneTest {
         compose.onNode(hasTestTag("onboarding-format-markdown") and isNotSelected(),useUnmergedTree=true).assertIsDisplayed()
         // Exports never need a plan, so the note has no plan sentence.
         compose.onNodeWithText(target.getString(R.string.onboarding_export_note_free),substring=true).assertExists()
+        // The old note said exports come with a plan; they never need one.
+        compose.onNodeWithText("included with every Whereday plan",substring=true).assertDoesNotExist()
     }
     @Test fun eveningRecapNeedsNotificationsAndIsPartOfTheDecision() {
         val decisions=mutableListOf<OnboardingDecision>()
