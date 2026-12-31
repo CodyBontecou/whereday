@@ -1,0 +1,80 @@
+# Whereday opens normally after years of Google Timeline history are imported.
+# Launch once compared every visit with every other, which froze the app for over a minute on each open
+# until iOS killed it (#490, #637). The simulator doesn't enforce iOS's launch time limit, so a freeze
+# shows up here as Home not appearing within 20 seconds, about when iOS would kill the app on a phone.
+#
+# --debug-import-file=device-years (Debug builds only) opens Settings' import review on a synthetic
+# five-year file (9,125 visits, 109,500 path points), so no system file picker is involved.
+#
+# Coordinate taps: the import controls are only reachable by recorded points (see
+# google-import-sentinel-segments-skipped.yaml). The tap at (0.316, 0.593) answers Don't Allow to a
+# notification prompt, and lands on empty map when there is none.
+#
+# Prerequisites: an iOS simulator with a Debug install, portrait, English.
+# Side effects (synthetic data only): --seed-screenshot-data replaces all data with the synthetic
+# screenshot days; the test then adds the five years of synthetic history.
+version: 1
+requires:
+  platform: ios
+steps:
+  - echo: Import five years of synthetic Google Timeline history.
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --seed-screenshot-data
+          - --debug-import-file=device-years
+          - -Notelet.LatestSeenAppVersion
+          - "2.0"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - await: { idle: true }
+  - tap: { x: 0.316, y: 0.593 }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: map-peek-card
+      timeoutMs: 20000
+  - tap: { x: 0.838, y: 0.922 }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: archive-listening-link
+      timeoutMs: 10000
+  - tap: { x: 0.885, y: 0.117 }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: import-include-visits
+      timeoutMs: 60000
+  - tap: { x: 0.5, y: 0.862 }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: import-completion-summary
+      timeoutMs: 90000
+  - echo: Reopen the app; Home appears before iOS would have given up on it.
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - -Notelet.LatestSeenAppVersion
+          - "2.0"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: map-peek-card
+      timeoutMs: 20000

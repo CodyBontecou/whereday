@@ -1640,9 +1640,10 @@ struct FolderPicker: UIViewControllerRepresentable {
 
 #if DEBUG
 extension SettingsView {
-    /// QA only (`--debug-import-file=device-sentinel|takeout-sentinel|malformed|unrelated`): a synthetic
-    /// file under the app's temp directory. The sentinel files hold one valid 2020 visit plus an
-    /// epoch-zero and a year-9999 segment; the others must be rejected with an error.
+    /// QA only (`--debug-import-file=device-sentinel|takeout-sentinel|malformed|unrelated|device-years`): a
+    /// synthetic file under the app's temp directory. The sentinel files hold one valid 2020 visit plus an
+    /// epoch-zero and a year-9999 segment; malformed and unrelated must be rejected with an error.
+    /// device-years is five years of history: 9,125 visits with 12 path points between each.
     static func debugImportFile(kind: String) -> ImportFileSelection? {
         func device(_ start: String, _ end: String) -> [String: Any] {
             ["startTime": start, "endTime": end,
@@ -1664,6 +1665,24 @@ extension SettingsView {
                 takeout("2020-01-01T10:00:00Z", "2020-01-01T11:00:00Z"),
                 takeout("1970-01-01T00:00:00Z", "2020-01-01T11:00:00Z"),
                 takeout("2020-01-01T10:00:00Z", "9999-12-31T23:59:59Z")]])
+        case "device-years":
+            let format = Date.ISO8601FormatStyle()
+            let gap = 86_400.0 / 5
+            let first = Date().addingTimeInterval(-Double(5 * 365 + 2) * 86_400)
+            var segments: [[String: Any]] = []
+            for index in 0..<(5 * 365 * 5) {
+                let arrival = first.addingTimeInterval(Double(index) * gap)
+                let departure = arrival.addingTimeInterval(7_200), next = arrival.addingTimeInterval(gap)
+                let latitude = 37 + Double(index % 400) * 0.01
+                segments.append(["startTime": arrival.formatted(format), "endTime": departure.formatted(format),
+                                 "visit": ["topCandidate": ["placeLocation": "geo:\(latitude),-122.4"]]])
+                segments.append(["startTime": departure.formatted(format), "endTime": next.formatted(format),
+                                 "timelinePath": (0..<12).map { step in
+                                     ["point": "geo:\(latitude + Double(step) * 0.0008),-122.4",
+                                      "time": departure.addingTimeInterval(Double(step) * 840).formatted(format)]
+                                 }])
+            }
+            data = try? JSONSerialization.data(withJSONObject: ["semanticSegments": segments])
         case "malformed": data = Data("{\"locations\": [".utf8)
         case "unrelated": data = try? JSONSerialization.data(withJSONObject: ["unrelated": [1, 2, 3]])
         default: data = nil
