@@ -22,6 +22,7 @@ extension XCTestCase {
     /// A LocationManager that keeps its state in its own suite and never replaces `LocationManager.shared`.
     @MainActor
     func makeIsolatedLocationManager(defaults: UserDefaults? = nil) -> LocationManager {
-        LocationManager(defaults: defaults ?? makeIsolatedDefaults(), registersAsShared: false)
+        let defaults = defaults ?? makeIsolatedDefaults()
+        return LocationManager(defaults: defaults, registersAsShared: false, recordingWidgetDefaults: defaults)
     }
 }
