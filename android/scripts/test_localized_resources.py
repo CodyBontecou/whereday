@@ -1,5 +1,5 @@
 import unittest
-from generate_localized_resources import load_pack, generate, signature, validate, merge_defaults, split_generated
+from generate_localized_resources import load_pack, generate, signature, validate, merge_defaults, split_generated, selected_entries
 
 
 class LocalizedResourcesTest(unittest.TestCase):
@@ -27,6 +27,15 @@ class LocalizedResourcesTest(unittest.TestCase):
             generate({"map": "Map"}, pack, catalog)
         with self.assertRaises(ValueError):
             generate({"map": "Map", "new": "New"}, pack, catalog)
+
+    def test_other_languages_in_the_catalog_do_not_make_a_pack_stale(self):
+        pack = {"locale": "pt-rBR", "catalogLocale": "pt-BR", "catalog": {"map": "Map"}, "translations": {}}
+        unit = lambda value: {"stringUnit": {"state": "translated", "value": value}}
+        entry = lambda **more: {"strings": {"Map": {"localizations": {"pt-BR": unit("Mapa"), **more}}}}
+        before = selected_entries(pack, entry())
+        self.assertEqual(before, selected_entries(pack, entry(da=unit("Kort"))))
+        self.assertNotEqual(before, selected_entries(pack, entry(en=unit("Chart"))))
+        self.assertNotEqual(before, selected_entries(pack, {"strings": {"Map": {"localizations": {"pt-BR": unit("Plano")}}}}))
 
     def test_duplicate_pack_keys_fail(self):
         self.assertEqual(load_pack('{"locale": "es", "translations": {"a": "A"}}')["locale"], "es")
