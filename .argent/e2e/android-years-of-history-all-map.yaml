@@ -1,0 +1,26 @@
+# Five years of recorded history (9,125 unnamed visits, 109,500 points): after a cold start the map home appears, and All
+# covers the whole history (it used to stop at its last 400 days) without the screen freezing or "Loading" staying up.
+# Prerequisites: the disposable QA package com.bontecou.whereday.mapqa (never com.bontecou.whereday) on an English Android
+# device or emulator. DemoYearsRecordedActivity (mapQa-only) skips onboarding and seeds the history (under a minute).
+# Side effects (QA package only): replaces the QA package's history with that synthetic history.
+version: 1
+requires:
+  platform: android
+steps:
+  - echo: Seed five years of history; the map home opens when it is done.
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+      activity: com.bontecou.whereday.DemoYearsRecordedActivity
+  - await: { visible: { id: map-header-title }, timeout: 180000 }
+  - echo: Cold start the app itself (not the seeder) on that history.
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+  - await: { visible: { id: map-header-title }, timeout: 15000 }
+  - await: { visible: { id: map-range-all }, timeout: 5000 }
+  - echo: All loads every year; each visit is in the total.
+  - tap: { id: map-range-all }
+  - await: { visible: { text: { matches: ".*9,?125 VISITS.*" } }, timeout: 20000 }
+  - await: { hidden: { id: map-loading }, timeout: 5000 }
+  - await: { visible: { text: { matches: ".*182[67] DAYS.*" } }, timeout: 5000 }
