@@ -297,16 +297,15 @@ steps:
       Expect the map."
   - tool: gesture-tap
     args: { x: 0.5, y: 0.912 }
-  - tool: await-ui-element
-    args:
-      condition: visible
-      selector:
-        text: Would Like to Send You Notifications
-  - echo: "Let the system alert finish appearing before tapping Allow; an early tap
-      can land while it animates in and be dropped."
-  - await: { idle: true }
-  - tool: gesture-tap
-    args: { x: 0.684, y: 0.592 }
+  - echo: "iOS asks for notifications only the first time on an install (clearing app data does not
+      reset it), so answer the alert only if it is on screen. Let it finish appearing first; an
+      early tap can land while it animates in and be dropped."
+  - tool: await-screen-idle
+    args: { minStableMs: 1500, timeoutMs: 8000 }
+  - when: { hidden: { text: Stop tracking } }
+    steps:
+      - tool: gesture-tap
+        args: { x: 0.684, y: 0.592 }
   - tool: await-ui-element
     args:
       condition: visible
