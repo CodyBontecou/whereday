@@ -1,28 +1,29 @@
-# Page One onboarding for a new user, cover to a StoreKit free-trial purchase and the map with
-# recording on, on an iOS pool simulator (iPhone 18 Pro, portrait, default text size, English).
+# Page One onboarding for a new user, cover to the free-week offer (the Start my free week button),
+# on an iOS pool simulator (iPhone 18 Pro, portrait, default text size, English). The flow stops
+# before the purchase.
 #
-# The purchase step needs the local StoreKit session below; a simulator without it can't run this
-# flow (the purchase can't be faked from YAML). The "You're in" Every step note is therefore covered
-# by a unit test instead: OnboardingPageOneTests.testYoureInScreenWarnsOnlyWhenEveryStepIsRecording.
+# What this flow no longer covers, and where it is covered now (a purchase can't be faked from
+# YAML and needs a local StoreKit session that the runner doesn't prepare):
+#   - The free trial starting, the "You're in" screen and its Every step note:
+#     OnboardingPageOneTests.testYoureInScreenWarnsOnlyWhenEveryStepIsRecording, and
+#     LocationManagerTrackingTests (StoreKit-driven access, see below).
+#   - Recording starting once access is confirmed after the trial, with Places + routes and no
+#     auto-stop, and the waiting flag when location isn't allowed:
+#     LocationManagerTrackingTests, StoreKitTest section (SKTestSession on IsoMe.storekit), plus
+#     the existing late-access and permission tests in the same file.
+#   - Setup finishing with recording on and the map: onboarding-page-one.yaml and
+#     onboarding-every-step-note.yaml (legacy cohort, access already in place), and
+#     onboarding-allow-location-later-starts-recording.yaml.
+# This flow keeps: the Places + routes pen preselected when "Record runs and hikes" is picked, the
+# free-week offer with its timeline and plans, and the All plans and Family sheet.
 #
-# Prerequisites (set before the run; the test does not change them):
-#   - A FRESH install that is NOT in the legacy cohort: no -hasCompletedOnboarding launch
-#     argument, and location not granted before the app's first launch (either one puts the
-#     install in the free legacy cohort, which never sees the free week).
-#   - The local StoreKit catalog active with no purchases and purchase dialogs off:
-#     `scripts/qa-storekit-session.sh <udid>`. It installs the Debug build and launches it once
-#     as the test host, which also fixes the cohort as "new" before location is granted.
-#   - The test grants location "Always" itself (bootstrap steps). No simulated GPS fix is needed:
-#     the stamp step is skipped, so no place is saved.
-#   - Notifications never asked: the run answers the system notification alert, which must
-#     appear only on the "You're in" screen.
-#   Reset before a second run with `devicepool reset <udid> --bundle com.bontecou.isome`, then
-#   repeat the steps above.
-# Side effects (synthetic data and the local StoreKit catalog only): applies the Places + routes recording preset (no auto-stop), starts a 7-day free trial of
-# Individual Yearly in the local StoreKit session (not the App Store sandbox), grants
-# notifications, schedules the trial reminder (Day 5), turns the evening recap on (Every evening
-# at 9 PM; its request exists only once something is recorded), sets hasCompletedOnboarding and
-# starts tracking.
+# Prerequisites: a FRESH install that is NOT in the legacy cohort: no -hasCompletedOnboarding
+# launch argument, and location not granted before the app's first launch (either one puts the
+# install in the free legacy cohort, which never sees the free week). The test's first launches
+# and its clear-app-data step handle this; the test grants location "Always" itself. No
+# StoreKit session is needed: the plans and prices come from the Debug build's StoreKit catalog.
+# Side effects (synthetic data only): persists onboardingIntents=days,routes and applies the
+# Places + routes recording preset; it doesn't start a trial or tracking.
 #
 # Coordinate exceptions: the SwiftUI controls carry accessibilityIdentifiers (onboarding-next,
 # onboarding-start-trial, onboarding-all-plans, paywall-audience-family, paywall-close, ...),
@@ -30,11 +31,10 @@
 # AXButton/AXScrollArea nodes, so the recorder could only derive role-only selectors. Each tap
 # therefore keeps the point it was recorded at (accessibility frame centres on a 402x874 pt
 # iPhone 18 Pro) and is followed by an accessibility-tree check of its outcome (raw
-# await-ui-element, which reads the tree that carries the ids). The notification Allow button
-# is a SpringBoard alert. Prices checked in the sheet come from IsoMe.storekit.
+# await-ui-element, which reads the tree that carries the ids). Prices checked in the sheet
+# come from IsoMe.storekit.
 #
-# -Notelet.LatestSeenAppVersion 2.0 suppresses the "What's new" sheet for app version 2.0 so the
-# map is visible after onboarding; update it when MARKETING_VERSION changes.
+# -Notelet.LatestSeenAppVersion 2.0 suppresses the "What's new" sheet for app version 2.0 ; update it when MARKETING_VERSION changes.
 version: 1
 requires:
   platform: ios
@@ -140,6 +140,12 @@ steps:
       selector:
         identifier: onboarding-step-3
   - await: { idle: true }
+  - echo: "Pen: Places + routes is preselected although Record runs and hikes is picked."
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: three stops joined by the streets between them
   - echo: "Pen: tap Use this pen at (0.5, 0.912); expect location access (Always
       pre-granted, so the primary reads Continue)."
   - tool: gesture-tap
@@ -272,57 +278,3 @@ steps:
         identifier: onboarding-start-trial
       expectedText: Start my free week
   - await: { idle: true }
-  - echo: "Free week: tap Start my free week at (0.5, 0.754). The local StoreKit session
-      has purchase dialogs off, so the Yearly free trial starts without a sheet;
-      expect the You're in screen."
-  - tool: gesture-tap
-    args: { x: 0.5, y: 0.754 }
-  - tool: await-ui-element
-    args:
-      condition: visible
-      selector:
-        identifier: onboarding-trial-done
-      timeoutMs: 20000
-  - await: { idle: true }
-  - echo: "You're in: the Evening recap toggle is shown, on by default."
-  - tool: await-ui-element
-    args:
-      condition: text
-      selector:
-        identifier: onboarding-recap-toggle
-      expectedText: Evening recap
-  - echo: "You're in: keep Evening recap on and tap Open today's map at (0.5,
-      0.912). Only now does iOS ask for notifications (trial reminder and the
-      evening recap); Allow at (0.684, 0.592) is a system alert with no app selector.
-      Expect the map."
-  - tool: gesture-tap
-    args: { x: 0.5, y: 0.912 }
-  - echo: "iOS asks for notifications only the first time on an install (clearing app data does not
-      reset it), so answer the alert only if it is on screen. Let it finish appearing first; an
-      early tap can land while it animates in and be dropped."
-  - tool: await-screen-idle
-    args: { minStableMs: 1500, timeoutMs: 8000 }
-  - when: { hidden: { text: Stop tracking } }
-    steps:
-      - tool: gesture-tap
-        args: { x: 0.684, y: 0.592 }
-  - tool: await-ui-element
-    args:
-      condition: visible
-      selector:
-        identifier: main-tab-map
-      timeoutMs: 15000
-  - await: { idle: true }
-  - echo: "Map: recording is on (the Stop tracking control is shown) and onboarding
-      is gone."
-  - tool: await-ui-element
-    args:
-      condition: visible
-      selector:
-        text: Stop tracking
-      timeoutMs: 10000
-  - tool: await-ui-element
-    args:
-      condition: hidden
-      selector:
-        identifier: onboarding-trial-done
