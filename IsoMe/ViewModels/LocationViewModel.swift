@@ -22,6 +22,7 @@ final class LocationViewModel {
     var locationManager: LocationManager
     private var modelContext: ModelContext
     private let timelineImportService: TimelineImportService
+    private let journalBackupService: JournalBackupService
 
     // Cached data
     var todayVisits: [Visit] = []
@@ -129,6 +130,7 @@ final class LocationViewModel {
     ) {
         self.modelContext = modelContext
         self.timelineImportService = TimelineImportService(container: modelContext.container)
+        self.journalBackupService = JournalBackupService(container: modelContext.container)
         self.locationManager = locationManager
         self.photoAuthorizationProvider = photoAuthorizationProvider
         self.accessiblePhotoIdentifiersProvider = accessiblePhotoIdentifiersProvider
@@ -1707,8 +1709,21 @@ final class LocationViewModel {
         return result
     }
 
-    func exportBackup(to directory: URL) throws -> [URL] {
-        try WheredayBackupService.exportFiles(context: modelContext, directory: directory)
+    // MARK: - Backup
+
+    func backupCounts() async throws -> WheredayBackup.Counts {
+        try savePendingChangesForBackup()
+        return try await journalBackupService.counts()
+    }
+
+    func makeBackup(progress: @escaping @Sendable (JournalBackupProgress) -> Void) async throws -> JournalBackup {
+        try savePendingChangesForBackup()
+        return try await journalBackupService.makeBackup(progress: progress)
+    }
+
+    /// The backup worker reads storage in its own context, so edits still waiting for autosave go first.
+    private func savePendingChangesForBackup() throws {
+        if modelContext.hasChanges { try modelContext.save() }
     }
 
     // MARK: - Clear Data
