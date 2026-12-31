@@ -103,6 +103,13 @@ private class JournalMapRenderer {
     /** An outing's "Fit route" frames its route; a stay far off the route would shrink it to a dot. */
     var fitRouteOnly=false
     private val homeImages=mutableMapOf<String,android.graphics.Bitmap>()
+    /** What each source of the current style last received. Every recomposition updates the map, and with years of history
+     *  encoding thousands of unchanged pins each time froze the screen. */
+    private val published=HashMap<String,Any>()
+    private fun publish(style:Style,source:String,content:Any,json:()->String) {
+        if(published[source]==content) return
+        style.getSourceAs<GeoJsonSource>(source)?.let {it.setGeoJson(json());published[source]=content}
+    }
     /** Insets (px) that fitting keeps clear of floating chrome: left, top, right, bottom. */
     var chromePadding:IntArray?=null
         set(value) {
@@ -154,7 +161,7 @@ private class JournalMapRenderer {
         val target=map ?: return
         val styleKey="paper:online=$online:dark=$dark"
         if(requestedStyle != styleKey) {
-            requestedStyle=styleKey; error=false;loadedPhotoIcons.clear();renderedPhotoClusters=null;homeImages.clear()
+            requestedStyle=styleKey; error=false;loadedPhotoIcons.clear();renderedPhotoClusters=null;homeImages.clear();published.clear()
             val builder=Style.Builder().fromJson(styleJson(online,dark))
             target.setStyle(builder) { style ->
                 if(map!==target || disposed || requestedStyle!=styleKey) return@setStyle
@@ -199,6 +206,7 @@ private class JournalMapRenderer {
                 style.addLayer(CircleLayer("journal-selected-point","journal-points").withProperties(circleColor(ink.highlight),circleRadius(8f),circleStrokeColor(ink.paper),circleStrokeWidth(3f),visibility(Property.NONE)))
                 style.addLayer(CircleLayer("journal-selected-outlier","journal-outliers").withProperties(circleColor(ink.highlight),circleRadius(9f),circleStrokeColor(ink.paper),circleStrokeWidth(3f),visibility(Property.NONE)))
                 MapHomeLayers.install(style,ink)
+                published.clear()
                 update()
                 if(!fitted && (this.points.isNotEmpty() || this.visits.isNotEmpty() || this.photos.isNotEmpty())) fit()
             }
@@ -214,20 +222,23 @@ private class JournalMapRenderer {
         style.getSourceAs<GeoJsonSource>("journal-road-route")?.setGeoJson(JSONObject().put("type","Feature").put("properties",JSONObject()).put("geometry",JSONObject().put("type","MultiLineString").put("coordinates",coordinateLines(roadGeometry.roads))).toString())
         fun features(coordinates:List<Pair<Coordinate,String>>):String=JSONObject().put("type","FeatureCollection").put("features",JSONArray(coordinates.map {(c,id)->JSONObject().put("type","Feature").put("properties",JSONObject().put("id",id)).put("geometry",JSONObject().put("type","Point").put("coordinates",JSONArray(listOf(c.longitude,c.latitude))))})).toString()
         fun set(source:String,values:List<Pair<Coordinate,String>>) {style.getSourceAs<GeoJsonSource>(source)?.setGeoJson(features(values))}
-        set("journal-points",markerPoints.filterNot {it.outlier}.map {it.coordinate to it.id})
-        set("journal-outliers",markerPoints.filter {it.outlier}.map {it.coordinate to it.id})
+        publish(style,"journal-points",markerPoints) {features(markerPoints.filterNot {it.outlier}.map {it.coordinate to it.id})}
+        publish(style,"journal-outliers",markerPoints) {features(markerPoints.filter {it.outlier}.map {it.coordinate to it.id})}
         for(name in listOf("journal-selected-point","journal-selected-outlier")) style.getLayerAs<CircleLayer>(name)?.let {layer->
             selectedPointId?.let {layer.setFilter(Expression.eq(Expression.get("id"),Expression.literal(it)))}
             layer.setProperties(visibility(if(selectedPointId!=null && markerPoints.any {it.id==selectedPointId}) Property.VISIBLE else Property.NONE))
         }
         val homeMarkers=home?.markers
-        if(homeMarkers==null) set("journal-visits",presentation.visits.map {it.coordinate to it.id})
-        else style.getSourceAs<GeoJsonSource>("journal-visits")?.setGeoJson(JSONObject().put("type","FeatureCollection").put("features",JSONArray(homeMarkers.map {marker->
+        if(homeMarkers==null) publish(style,"journal-visits",presentation.visits) {features(presentation.visits.map {it.coordinate to it.id})}
+        else publish(style,"journal-visits",homeMarkers) {JSONObject().put("type","FeatureCollection").put("features",JSONArray(homeMarkers.map {marker->
             JSONObject().put("type","Feature").put("properties",JSONObject().put("id",marker.id).put("color",inks.hex(marker.color)).put("radius",marker.radius.toDouble())
                 .put("stroke",3.0).put("opacity",marker.opacity.toDouble()))
                 .put("geometry",JSONObject().put("type","Point").put("coordinates",JSONArray(listOf(marker.coordinate.longitude,marker.coordinate.latitude))))
-        })).toString())
-        MapHomeLayers.publish(style,home,inks,homeImages,::labelGoesLeft)
+        })).toString()}
+        val homeRender=home ?: MapHomeRender()
+        if(published["home"]!=homeRender) {
+            MapHomeLayers.publish(style,home,inks,homeImages,::labelGoesLeft);published["home"]=homeRender
+        } else if(homeRender.labelsFlip) MapHomeLayers.publishLabels(style,home,::labelGoesLeft)
         style.getLayerAs<CircleLayer>("journal-focused-visit")?.let {layer->
             visitFocus?.let {layer.setFilter(Expression.eq(Expression.get("id"),Expression.literal(it.id)))}
             // The home map marks a focused visit with its own pin and dashed radius instead.
@@ -292,7 +303,7 @@ private class JournalMapRenderer {
     }
     /** Fit the next data that arrives (a new home range), as the first load does. */
     fun refitOnNextData() {fitted=false;autoFitted=true}
-    fun republishLabels() {if(!disposed) map?.style?.let {MapHomeLayers.publishLabels(it,home,::labelGoesLeft)}}
+    fun republishLabels() {if(!disposed && home?.labelsFlip==true) map?.style?.let {MapHomeLayers.publishLabels(it,home,::labelGoesLeft)}}
     private fun applyVisitFocus() {
         val focus=visitFocus ?: return
         if(focus==appliedVisitFocus || visits.none {it.id==focus.id}) return

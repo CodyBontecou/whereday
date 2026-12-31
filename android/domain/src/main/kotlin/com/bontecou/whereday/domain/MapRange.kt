@@ -47,14 +47,15 @@ class DayDistanceAccumulator(private val zone:ZoneId) {
 }
 
 object MapRangeAggregation {
-    /** Every day from the first to the last of the range, so empty days still get a chip. */
+    /** A century: longer spans only come from All's open start or a fix with a broken clock. */
+    private const val MAX_DAYS=36_525L
+    /** Every day from the first to the last of the range, so empty days still get a chip. All begins at the first recorded day. */
     fun days(range:HistoryRange,zone:ZoneId,now:Instant,firstRecorded:Instant?):List<LocalDate> {
         val upper=minOf(range.until.minusMillis(1),now).atZone(zone).toLocalDate()
         val lowerInstant=maxOf(range.from,firstRecorded ?: range.from)
         var lower=lowerInstant.atZone(zone).toLocalDate()
         if(lower>upper) lower=upper
-        // All-time ranges can span years; the strip shows the most recent 400 days at most.
-        if(java.time.temporal.ChronoUnit.DAYS.between(lower,upper)>399) lower=upper.minusDays(399)
+        if(java.time.temporal.ChronoUnit.DAYS.between(lower,upper)>=MAX_DAYS) lower=if(firstRecorded==null) upper else upper.minusDays(MAX_DAYS-1)
         return generateSequence(lower) {it.plusDays(1)}.takeWhile {it<=upper}.toList()
     }
 
@@ -77,16 +78,17 @@ object MapRangeAggregation {
             }
         }
         val days=rangeDays.map {day->
-            val story=DayStory.build(day,zone,overlapping[day].orEmpty(),emptyList(),now,0.0)
-            MapRangeDay(day,distances[day] ?: 0.0,byDay[day].orEmpty().size,story.placeCount,pointCounts[day] ?: 0,story.places)
+            val dayPlaces=overlapping[day]?.let {DayStory.build(day,zone,it,emptyList(),now,0.0).places}.orEmpty()
+            MapRangeDay(day,distances[day] ?: 0.0,byDay[day].orEmpty().size,dayPlaces.size,pointCounts[day] ?: 0,dayPlaces)
         }
+        // The range days whose Today lists each place, so a stay begun before the range or ending at midnight adds no day.
+        val visitedDays=HashMap<String,Int>()
+        days.forEach {day->day.places.forEach {visitedDays.merge(it,1,Int::plus)}}
         val crossing=rangeDays.sumOf {crossings[it] ?: 0.0}
         val inks=PlaceInks.index(sorted)
         val places=sorted.groupBy(::placeKey).map {(key,stays)->
-            // The range days whose Today lists this place, so a stay begun before the range or ending at midnight adds no day.
-            val visitedDays=days.count {key in it.places}
             val latest=stays.last()
-            MapRangePlace(key,latest.name?.trim()?.takeIf {it.isNotEmpty()},latest.coordinate,visitedDays,stays.size,inks.getValue(key),latest)
+            MapRangePlace(key,latest.name?.trim()?.takeIf {it.isNotEmpty()},latest.coordinate,visitedDays[key] ?: 0,stays.size,inks.getValue(key),latest)
         }.sortedByDescending {it.days}
         return MapRangeSummary(days,places,crossing)
     }

@@ -54,6 +54,8 @@ internal data class MapHomeRender(
     /** Ranges mark places by visit-days; start and end flags would only add noise. */
     val hidesEndpoints:Boolean=false,
 ) {
+    /** Whether any label may change sides as the camera moves; count circles never do. */
+    val labelsFlip:Boolean=markers.any {it.iconLeft!=null}
     companion object {
         const val lineSource="home-lines";const val chipSource="home-chips";const val markerSource="journal-visits"
         const val labelSource="home-labels";const val nowSource="home-now";const val startSource="home-start";const val focusSource="home-focus"
