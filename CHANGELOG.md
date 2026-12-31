@@ -27,9 +27,14 @@ to the IsoMe target's resources; English is the fallback.
 
 ### Added
 - Turn on "Full routes" in Layers to see the detailed path you took, and Whereday will remember your choice.
+- Back up your full journal anytime with the new Back up journal option in Settings, then share the file or save it to Files.
+- See how many visits, points and other items your backup holds, along with how to restore it using Import.
+- If your access doesn't include export, the backup screen still shows what's in your journal and lets you see the plans that unlock it.
 
 ### Changed
 - The day map now shows each movement as a clean arc from where you started to where you ended up.
+- Creating a backup now shows its progress, can be cancelled, and tells you if storage is low or something goes wrong.
+- If you save a backup to Files while clearing all your data, you now return to the confirmation so you can decide what to do next.
 
 ## [2.0.6] - 2026-12-24
 
