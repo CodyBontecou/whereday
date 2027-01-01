@@ -68,6 +68,13 @@ def build():
         if acquisition not in content:
             page.write_text(content.replace('</body>', acquisition + '\n</body>'))
 
+    # Safari on iPhone and iPad draws Apple's Smart App Banner from this tag.
+    banner = '<meta name="apple-itunes-app" content="app-id=6761960794">'
+    for page in PUBLIC.rglob('*.html'):
+        content = page.read_text()
+        if banner not in content:
+            page.write_text(content.replace('</head>', banner + '\n</head>', 1))
+
     import json
     example = (PUBLIC / "samples/synthetic-app-export.gpx").read_text()
     (PUBLIC / "assets/gpx-demo.mjs").write_text("export const DEMO_GPX = " + json.dumps(example) + ";\n")
