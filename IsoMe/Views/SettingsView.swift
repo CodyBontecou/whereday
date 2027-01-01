@@ -1666,7 +1666,8 @@ extension SettingsView {
                 takeout("1970-01-01T00:00:00Z", "2020-01-01T11:00:00Z"),
                 takeout("2020-01-01T10:00:00Z", "9999-12-31T23:59:59Z")]])
         case "device-years":
-            let format = Date.ISO8601FormatStyle()
+            let formatter = ISO8601DateFormatter()
+            func stamp(_ date: Date) -> String { formatter.string(from: date) }
             let gap = 86_400.0 / 5
             let first = Date().addingTimeInterval(-Double(5 * 365 + 2) * 86_400)
             var segments: [[String: Any]] = []
@@ -1674,12 +1675,12 @@ extension SettingsView {
                 let arrival = first.addingTimeInterval(Double(index) * gap)
                 let departure = arrival.addingTimeInterval(7_200), next = arrival.addingTimeInterval(gap)
                 let latitude = 37 + Double(index % 400) * 0.01
-                segments.append(["startTime": arrival.formatted(format), "endTime": departure.formatted(format),
+                segments.append(["startTime": stamp(arrival), "endTime": stamp(departure),
                                  "visit": ["topCandidate": ["placeLocation": "geo:\(latitude),-122.4"]]])
-                segments.append(["startTime": departure.formatted(format), "endTime": next.formatted(format),
+                segments.append(["startTime": stamp(departure), "endTime": stamp(next),
                                  "timelinePath": (0..<12).map { step in
                                      ["point": "geo:\(latitude + Double(step) * 0.0008),-122.4",
-                                      "time": departure.addingTimeInterval(Double(step) * 840).formatted(format)]
+                                      "time": stamp(departure.addingTimeInterval(Double(step) * 840))]
                                  }])
             }
             data = try? JSONSerialization.data(withJSONObject: ["semanticSegments": segments])
