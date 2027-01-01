@@ -4,7 +4,8 @@
 # Prerequisites: an iOS simulator with a Debug install, portrait, English.
 # Side effects (synthetic data only): --seed-screenshot-data --seed-watch-false-stops replaces all
 # data with 3 untouched short Watch stops, 1 named short stop, 1 20-minute stay and 20 route
-# points; the notification prompt is answered Don't Allow.
+# points; the location prompt is answered Allow While Using App and the
+# notification prompt Don't Allow.
 version: 3
 requires:
   platform: ios
@@ -27,6 +28,10 @@ steps:
           - en_US
   - await: { exists: { id: gearshape }, timeout: 20000 }
   - await: { idle: true, timeout: 20000 }
+  - when: { visible: { text: to use your location } }
+    steps:
+      - tap: { text: Allow While Using App }
+      - await: { hidden: { text: to use your location } }
   - when: { visible: { text: Would Like to Send You Notifications } }
     steps:
       - tap: { text: { equals: Don’t Allow } }
