@@ -1281,6 +1281,49 @@ final class LocationViewModelPointScalingTests: XCTestCase {
         )
     }
 
+    /// A Google Timeline import can add thousands of visits. Launch compared every one with every other,
+    /// which blocked the main thread for over a minute, and iOS killed the app on every open.
+    func testLaunchStaysFastWithYearsOfImportedVisits() throws {
+        let container = try makeInMemoryContainer()
+        let context = container.mainContext
+        let start = fixtureDate(dayOffset: 0)
+        for index in 0..<9_000 {
+            let arrival = start.addingTimeInterval(-Double(index) * 4 * 3_600)
+            context.insert(Visit(latitude: 37 + Double(index % 400) * 0.01, longitude: -122, arrivedAt: arrival,
+                                 departedAt: arrival.addingTimeInterval(7_200), source: .imported))
+        }
+        try context.save()
+
+        let began = Date()
+        let model = makeViewModel(container: container)
+        XCTAssertLessThan(Date().timeIntervalSince(began), 10, "Took about 70 s when every pair was compared")
+        XCTAssertEqual(model.allVisits.count, 9_000)
+    }
+
+    func testReconciliationMergesOnlyNearbyAutomaticVisitsAcrossImportedOnes() throws {
+        let container = try makeInMemoryContainer()
+        let context = container.mainContext
+        let start = fixtureDate(dayOffset: 0)
+        func add(_ source: VisitSource, from: Double, to: Double, note: String) {
+            context.insert(Visit(latitude: 37, longitude: -122, arrivedAt: start.addingTimeInterval(from * 60),
+                                 departedAt: start.addingTimeInterval(to * 60), notes: note, source: source))
+        }
+        add(.automatic, from: 0, to: 600, note: "long stay")
+        add(.imported, from: 5, to: 20, note: "imported a")
+        add(.imported, from: 6, to: 20, note: "imported b")
+        add(.automatic, from: 300, to: 310, note: "inside the long stay")
+        add(.automatic, from: 625, to: 640, note: "25 min after it")
+        add(.automatic, from: 700, to: 710, note: "an hour later")
+        try context.save()
+
+        let model = makeViewModel(container: container)
+
+        XCTAssertEqual(model.allVisits.reversed().map { $0.notes ?? "" }, [
+            "long stay\n\ninside the long stay\n\n25 min after it", "imported a", "imported b", "an hour later"
+        ])
+        XCTAssertEqual(model.allVisits.last?.departedAt, start.addingTimeInterval(640 * 60))
+    }
+
     @discardableResult
     private func insertPointHistory(
         count: Int,

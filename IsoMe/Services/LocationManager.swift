@@ -1124,20 +1124,27 @@ final class LocationManager: NSObject, ObservableObject {
         context: ModelContext,
         referenceDate: Date
     ) -> Int {
-        var keptVisits: [Visit] = []
-        var deletedVisitIDs = Set<UUID>()
+        // Only automatic visits can merge, so imported history is left out: comparing every visit with
+        // every other froze launch for over a minute after a large import, until iOS killed the app.
+        // `candidates` holds the kept visits a later arrival could still match, in order.
+        var candidates: [Visit] = []
         var mergeCount = 0
 
-        for visit in chronologicalVisits where !deletedVisitIDs.contains(visit.id) {
-            if let duplicateVisit = keptVisits.first(where: {
+        for visit in chronologicalVisits where visit.source == .automatic {
+            // Arrivals only get later, so a visit that is too far back for this one is for the rest too.
+            let arrivedAt = visit.arrivedAt
+            candidates.removeAll { kept in
+                arrivedAt.timeIntervalSince(kept.arrivedAt) > visitArrivalMatchTolerance
+                    && arrivedAt.timeIntervalSince(kept.departedAt ?? referenceDate) > duplicateVisitMergeGap
+            }
+            if let duplicateVisit = candidates.first(where: {
                 shouldMergeDuplicateVisits($0, visit, referenceDate: referenceDate)
             }) {
                 mergeVisit(visit, into: duplicateVisit)
                 context.delete(visit)
-                deletedVisitIDs.insert(visit.id)
                 mergeCount += 1
             } else {
-                keptVisits.append(visit)
+                candidates.append(visit)
             }
         }
 
