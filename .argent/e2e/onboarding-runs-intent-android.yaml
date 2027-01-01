@@ -1,0 +1,42 @@
+# Choosing "Record runs and hikes" in Android setup keeps the recommended Places + routes pen selected (#624).
+# Every step stays on the pen step, with its 2-hour limit worded for setup; picking it by hand survives going
+# back and toggling the intent. Stops at the permission step, so nothing is recorded.
+# Prerequisites: a FRESH, unonboarded install of the disposable QA package com.bontecou.whereday.mapqa
+# (never the owner's com.bontecou.whereday) on an English API 35 pool emulator.
+# Side effects (QA package only): none persisted until the last step, which is never confirmed.
+# Not recorded with the Argent recorder in this environment (no device here): written by hand from the
+# selectors of onboarding-page-one-android.yaml; record it on a pool emulator before relying on it.
+version: 1
+requires:
+  platform: android
+steps:
+  - echo: Fresh mapQa install. Launch; expect the Page One cover dial.
+  - launch: com.bontecou.whereday.mapqa
+  - await: { visible: { id: onboarding-cover-dial }, timeout: 20000 }
+  - await: { idle: true }
+  - tap: { id: onboarding-continue }
+  - await: { visible: { id: onboarding-intent-days } }
+  - await: { idle: true }
+  - echo: Add "Record runs and hikes", then continue through the time-of-day step to the pen step.
+  - tap: { id: onboarding-intent-routes }
+  - tap: { id: onboarding-continue }
+  - await: { visible: { id: onboarding-scrub } }
+  - tap: { id: onboarding-continue }
+  - await: { visible: { id: onboarding-pen-preview } }
+  - await: { idle: true }
+  - echo: Places + routes (recommended) is the selected pen; Every step states its 2-hour switch.
+  - await: { visible: { text: joined along the streets } }
+  - await: { visible: { text: After 2 hours, switches to Places + routes. } }
+  - echo: Pick Every step by hand, go back, turn the intent off and on again; the hand-picked pen stays.
+  - tap: { id: onboarding-preset-every_step }
+  - await: { visible: { text: step-by-step track } }
+  - tap: { id: onboarding-back }
+  - tap: { id: onboarding-back }
+  - await: { visible: { id: onboarding-intent-routes } }
+  - tap: { id: onboarding-intent-routes }
+  - tap: { id: onboarding-intent-routes }
+  - tap: { id: onboarding-continue }
+  - await: { visible: { id: onboarding-scrub } }
+  - tap: { id: onboarding-continue }
+  - await: { visible: { id: onboarding-pen-preview } }
+  - await: { visible: { text: step-by-step track } }

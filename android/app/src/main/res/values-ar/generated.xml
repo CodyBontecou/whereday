@@ -1061,7 +1061,7 @@
     <string name="onboarding_location_allowed">الوصول إلى الموقع مسموح به.</string>
     <string name="onboarding_location_missing">لم يُمنح الوصول إلى الموقع.</string>
     <string name="onboarding_not_now">ليس الآن</string>
-    <string name="onboarding_pen_every_step">للمشي الطويل والجري. يتوقف تلقائيًا بعد ساعتين.</string>
+    <string name="onboarding_pen_every_step">للرحلات والجري. بعد ساعتين يتحول إلى الأماكن + المسارات.</string>
     <string name="onboarding_pen_kicker">تفاصيل التسجيل</string>
     <string name="onboarding_pen_places">الأخف على البطارية. أين توقفت، وكيف وصلت إليه تقريبًا.</string>
     <string name="onboarding_pen_preview_custom">معاينة المسار لإعدادات التسجيل المخصصة لديك.</string>

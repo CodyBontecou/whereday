@@ -55,7 +55,7 @@
     <string name="onboarding_pen_tag_every_step">5 m · 2 h</string>
     <string name="onboarding_pen_places">Lightest on battery. Where you stopped, roughly how you got there.</string>
     <string name="onboarding_pen_routes">Every visit and the streets between them. 25 m detail.</string>
-    <string name="onboarding_pen_every_step">For hikes and runs. Turns itself off after 2 hours.</string>
+    <string name="onboarding_pen_every_step">For hikes and runs. After 2 hours, switches to Places + routes.</string>
     <string name="onboarding_pen_preview_places">Route preview: three stops joined by a few sparse points.</string>
     <string name="onboarding_pen_preview_routes">Route preview: three stops joined along the streets.</string>
     <string name="onboarding_pen_preview_every_step">Route preview: three stops joined by a dense, step-by-step track.</string>

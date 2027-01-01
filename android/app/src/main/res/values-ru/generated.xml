@@ -1007,7 +1007,7 @@
     <string name="onboarding_location_allowed">Доступ к местоположению разрешён.</string>
     <string name="onboarding_location_missing">Доступ к местоположению не предоставлен.</string>
     <string name="onboarding_not_now">Не сейчас</string>
-    <string name="onboarding_pen_every_step">Для походов и пробежек. Отключается сама через 2 часа.</string>
+    <string name="onboarding_pen_every_step">Для походов и пробежек. Через 2 часа переключается на «Места + маршруты».</string>
     <string name="onboarding_pen_kicker">Детализация записи</string>
     <string name="onboarding_pen_places">Меньше всего расходует заряд. Где вы останавливались и примерно как добрались.</string>
     <string name="onboarding_pen_preview_custom">Предпросмотр маршрута для ваших настроек записи.</string>

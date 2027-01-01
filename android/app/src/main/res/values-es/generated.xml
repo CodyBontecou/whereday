@@ -953,7 +953,7 @@
     <string name="onboarding_location_allowed">Se ha concedido acceso a la ubicación.</string>
     <string name="onboarding_location_missing">No se ha concedido acceso a la ubicación.</string>
     <string name="onboarding_not_now">Ahora no</string>
-    <string name="onboarding_pen_every_step">Para rutas de senderismo y carreras. Se apaga solo tras 2 horas.</string>
+    <string name="onboarding_pen_every_step">Para rutas de senderismo y carreras. Tras 2 horas, cambia a Lugares + rutas.</string>
     <string name="onboarding_pen_kicker">Nivel de detalle de grabación</string>
     <string name="onboarding_pen_places">El que menos batería gasta. Dónde paraste y, a grandes rasgos, cómo llegaste.</string>
     <string name="onboarding_pen_preview_custom">Vista previa de la ruta con tus ajustes de grabación personalizados.</string>

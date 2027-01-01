@@ -953,7 +953,7 @@
     <string name="onboarding_location_allowed">লোকেশন অ্যাক্সেস অনুমোদিত।</string>
     <string name="onboarding_location_missing">লোকেশন অ্যাক্সেস দেওয়া হয়নি।</string>
     <string name="onboarding_not_now">এখন নয়</string>
-    <string name="onboarding_pen_every_step">হাইক ও দৌড়ের জন্য। ২ ঘণ্টা পরে নিজে থেকে বন্ধ হয়ে যায়।</string>
+    <string name="onboarding_pen_every_step">হাইক ও দৌড়ের জন্য। ২ ঘণ্টা পরে জায়গা + রুটে বদলে যায়।</string>
     <string name="onboarding_pen_kicker">রেকর্ডিংয়ের বিস্তারিত</string>
     <string name="onboarding_pen_places">ব্যাটারিতে সবচেয়ে হালকা। কোথায় থেমেছেন, আর মোটামুটি কীভাবে সেখানে পৌঁছেছেন।</string>
     <string name="onboarding_pen_preview_custom">আপনার কাস্টম রেকর্ডিং সেটিংসের জন্য রুটের প্রিভিউ।</string>

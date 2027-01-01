@@ -22,7 +22,7 @@ class OnboardingPageOneTest {
     private fun next()=compose.onNodeWithTag("onboarding-continue").performScrollTo().performClick()
     private fun at(step:OnboardingStep)=compose.onNodeWithTag("onboarding-progress").assertContentDescriptionEquals(target.getString(R.string.onboarding_step_count,step.ordinal+1,10))
 
-    @Test fun intentsPersistAndRunsPreselectEveryStep() {
+    @Test fun intentsPersistAndRunsKeepPlacesPlusRoutes() {
         val saved=mutableListOf<Set<OnboardingIntent>>();val presets=mutableListOf<RecordingPreset>()
         compose.setContent {MaterialTheme {Onboarding({},{},initialPreset=RecordingPreset.routes,choosePreset={presets+=it},
             services=OnboardingServices(saveIntents={saved+=it})) {}}}
@@ -37,6 +37,22 @@ class OnboardingPageOneTest {
         compose.onNodeWithTag("onboarding-scrub").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.SetProgress) {it(12f)}
         compose.onNodeWithText(target.getString(R.string.onboarding_sample_office)).assertIsDisplayed()
         next();at(OnboardingStep.pen)
+        compose.onNodeWithTag("onboarding-preset-routes").assertIsOn()
+        compose.onNodeWithTag("onboarding-preset-every_step").assertIsOff()
+        next();assertEquals(listOf(RecordingPreset.routes),presets)
+    }
+    @Test fun togglingTheRunsIntentKeepsAHandPickedPen() {
+        val presets=mutableListOf<RecordingPreset>()
+        compose.setContent {MaterialTheme {Onboarding({},{},initialPreset=RecordingPreset.routes,choosePreset={presets+=it}) {}}}
+        next();compose.onNodeWithTag("onboarding-intent-routes").performScrollTo().performClick()
+        next();next();at(OnboardingStep.pen)
+        compose.onNodeWithTag("onboarding-preset-every_step").performScrollTo().performClick().assertIsOn()
+        compose.onNodeWithText(target.getString(R.string.onboarding_pen_every_step)).assertIsDisplayed()
+        compose.onNodeWithTag("onboarding-back").performScrollTo().performClick()
+        compose.onNodeWithTag("onboarding-back").performScrollTo().performClick();at(OnboardingStep.intent)
+        compose.onNodeWithTag("onboarding-intent-routes").performScrollTo().performClick().assertIsOff()
+        compose.onNodeWithTag("onboarding-intent-routes").performClick().assertIsOn()
+        next();next();at(OnboardingStep.pen)
         compose.onNodeWithTag("onboarding-preset-every_step").assertIsOn()
         next();assertEquals(listOf(RecordingPreset.everyStep),presets)
     }

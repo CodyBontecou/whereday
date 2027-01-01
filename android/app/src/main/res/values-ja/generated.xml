@@ -926,7 +926,7 @@
     <string name="onboarding_location_allowed">位置情報へのアクセスが許可されています。</string>
     <string name="onboarding_location_missing">位置情報へのアクセスが許可されていません。</string>
     <string name="onboarding_not_now">今はしない</string>
-    <string name="onboarding_pen_every_step">ハイキングやランニング向け。2時間後に自動でオフになります。</string>
+    <string name="onboarding_pen_every_step">ハイキングやランニング向け。2時間後に「場所＋ルート」に切り替わります。</string>
     <string name="onboarding_pen_kicker">記録の詳細度</string>
     <string name="onboarding_pen_places">バッテリー消費が最小。立ち寄った場所と、おおよその移動手段。</string>
     <string name="onboarding_pen_preview_custom">カスタムの記録設定でのルートのプレビュー。</string>
