@@ -16,7 +16,10 @@ version: 1
 requires:
   platform: android
 steps:
-  - echo: Fresh disposable mapQa install (no location or notification grants). Launch; expect the Page One cover dial.
+  - launch: com.bontecou.whereday.mapqa
+  - echo: Wipe what an earlier run left (onboarding, grants), then launch a first-run app; expect the Page One cover dial.
+  - tool: clear-app-data
+    args: { bundleId: com.bontecou.whereday.mapqa }
   - launch: com.bontecou.whereday.mapqa
   - await: { visible: { id: onboarding-cover-dial }, timeout: 20000 }
   - await: { idle: true }
