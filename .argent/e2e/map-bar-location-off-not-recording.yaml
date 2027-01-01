@@ -8,7 +8,7 @@
 # -isTrackingEnabled YES starts with tracking on. The location permission is set through the test.
 # Side effects (synthetic data only): replaces all data with sample days; tracking is left on;
 # location ends allowed. The permission change ends the running app, so each state is a relaunch.
-version: 1
+version: 3
 requires:
   platform: ios
 steps:
