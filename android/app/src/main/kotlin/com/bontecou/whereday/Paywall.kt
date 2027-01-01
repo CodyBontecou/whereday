@@ -62,8 +62,8 @@ internal data class PaywallReview(val quote:String,val reviewer:String,val ratin
 /** Reviews shown on the first page. Empty until real, permitted quotes exist; the card is hidden while empty. */
 internal val paywallReviews:List<PaywallReview> = emptyList()
 
-/** Where the paywall opened: export entry points lead with formats; [gate] follows onboarding and cannot be dismissed. */
-internal enum class PaywallEntry {tracking,export,gate}
+/** Where the paywall opened: [tracking] is the plan carousel; [gate] follows onboarding and cannot be dismissed. */
+internal enum class PaywallEntry {tracking,gate}
 
 private enum class PaywallPage {promise,freeWeek,plans}
 
@@ -78,7 +78,7 @@ internal val BillingState.trialProduct:StoreProduct? get()=(product(StorePlan.ye
 internal fun defaultPlan(available:List<StorePlan>,chosen:StorePlan?):StorePlan?=
     chosen?.takeIf {it in available} ?: listOf(StorePlan.yearly,StorePlan.weekly,StorePlan.lifetime).firstOrNull {it in available}
 
-/** The full-screen plan carousel opened from tracking and export entry points. */
+/** The full-screen plan carousel opened from tracking entry points. */
 @Composable internal fun PaywallDialog(purchase:BillingState,checkout:Boolean,buy:(StorePlan)->Unit,restore:()->Unit,dismiss:()->Unit,
     entry:PaywallEntry=PaywallEntry.tracking,reviews:List<PaywallReview> = paywallReviews,source:com.bontecou.whereday.platform.PurchaseSource?=null) {
     Dialog(dismiss,DialogProperties(usePlatformDefaultWidth=false,decorFitsSystemWindows=false)) {
@@ -116,7 +116,7 @@ internal fun defaultPlan(available:List<StorePlan>,chosen:StorePlan?):StorePlan?
             Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal=20.dp).padding(top=20.dp,bottom=24.dp)
                 .testTag("paywall-page-${index+1}"),verticalArrangement=Arrangement.spacedBy(20.dp)) {
                 when(pages[index]) {
-                    PaywallPage.promise->if(entry==PaywallEntry.export) PaywallExportPage() else PaywallPromisePage(reviews)
+                    PaywallPage.promise->PaywallPromisePage(reviews)
                     PaywallPage.freeWeek->PaywallFreeWeekPage(trial!!)
                     PaywallPage.plans->PaywallPlansPage(purchase,selected) {selectedName=it.name}
                 }
@@ -153,43 +153,6 @@ internal fun defaultPlan(available:List<StorePlan>,chosen:StorePlan?):StorePlan?
         PaywallBenefit(Icons.Outlined.Route,R.string.paywall_benefit_daily_title,R.string.paywall_benefit_daily_body)
         PaywallBenefit(Icons.Outlined.CalendarMonth,R.string.paywall_benefit_revisit_title,R.string.paywall_benefit_revisit_body)
         PaywallBenefit(Icons.Outlined.Lock,R.string.paywall_benefit_private_title,R.string.paywall_benefit_private_body)
-    }
-}
-
-private data class FormatChip(val name:String,val ink:Int)
-private val formatChips=listOf(FormatChip("GPX",0),FormatChip("GeoJSON",1),FormatChip("KML",0),FormatChip("CSV",3),
-    FormatChip("JSON",3),FormatChip("Markdown",0),FormatChip("OwnTracks",2),FormatChip("Overland",2))
-
-@Composable private fun formatInk(index:Int):Pair<Color,Color> {
-    val border=wd.placeInks[index]
-    val text=when {index==0->wd.textPrimary;index==1->wd.inkRust;wd.dark->border;else->lerp(border,Color.Black,0.33f)}
-    return border to text
-}
-
-@Composable private fun ColumnScope.PaywallExportPage() {
-    val columns=if(LocalDensity.current.fontScale>=1.5f) 2 else 4
-    val summary=stringResource(R.string.paywall_export_formats,formatChips.joinToString {it.name})
-    WdCard(Modifier.testTag("paywall-formats").clearAndSetSemantics {contentDescription=summary}) {
-        Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
-            formatChips.chunked(columns).forEach {row->
-                Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
-                    row.forEach {chip->
-                        val (border,text)=formatInk(chip.ink)
-                        val shape=RoundedCornerShape(8.dp)
-                        Box(Modifier.weight(1f).heightIn(min=36.dp).clip(shape).border(1.dp,border,shape).padding(horizontal=2.dp,vertical=6.dp),
-                            contentAlignment=Alignment.Center) {
-                            Text(chip.name,style=WdType.caption2.copy(fontWeight=FontWeight.Medium),color=text,maxLines=1,softWrap=false)
-                        }
-                    }
-                }
-            }
-        }
-    }
-    PaywallTitle(R.string.paywall_export_title_lead,R.string.paywall_export_title_emphasis,size=36)
-    Column(verticalArrangement=Arrangement.spacedBy(16.dp)) {
-        PaywallBenefit(Icons.Outlined.Download,R.string.paywall_benefit_zip_title,R.string.paywall_benefit_zip_body)
-        PaywallBenefit(Icons.Outlined.FolderOpen,R.string.paywall_benefit_automatic_title,R.string.paywall_benefit_automatic_body)
-        PaywallBenefit(Icons.Outlined.Link,R.string.paywall_benefit_webhooks_title,R.string.paywall_benefit_webhooks_body)
     }
 }
 
@@ -262,7 +225,7 @@ private val formatChips=listOf(FormatChip("GPX",0),FormatChip("GeoJSON",1),Forma
     StorePlan.lifetime->stringResource(R.string.paywall_plan_lifetime_detail)
 }
 
-private val includedRows=listOf(R.string.paywall_included_recording,R.string.paywall_included_formats,R.string.paywall_included_automatic,R.string.paywall_included_webhooks)
+private val includedRows=listOf(R.string.paywall_included_recording)
 
 @Composable private fun ColumnScope.PaywallPlansPage(purchase:BillingState,selected:StorePlan?,select:(StorePlan)->Unit) {
     PaywallTitle(markedUp(R.string.paywall_plans_title))

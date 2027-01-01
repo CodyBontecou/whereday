@@ -105,11 +105,11 @@ class ExportDeliveryFlowTest {
         assertTrue(prepared.files.single().file.exists())
         graph.exports.clearCache()
     }
-    @Test fun purchaseGateHasLocalizedFailureAndDoesNotStageAFile() {
-        // Configured billing without a grant: the gate refuses as BillingSession.requireAccess does there.
+    @Test fun aRefusedAccessCheckHasALocalizedFailureThatNeverMentionsAPlanAndDoesNotStageAFile() {
+        // Exports no longer need a plan, but a refusing check (an access error from the engine) must still fail cleanly without a plan sentence.
         val gated=ExportFiles(target,graph.database) {throw com.bontecou.whereday.billing.VerifiedAccessRequired()}
         show {gated.prepareCountryDays(CountryDayBounds())};open();action("history-export-save")
-        compose.onNodeWithTag("history-export-sheet-notice").assertTextEquals("Para exportar se necesita un plan de Whereday activo: Semanal, Anual o De por vida. Las importaciones y las vistas previas de exportación son gratuitas.")
+        compose.onNodeWithTag("history-export-sheet-notice").assertTextEquals("No se ha podido terminar el guardado. Reanuda o elige otro destino; comprueba si hay un archivo incompleto en el destino anterior.")
         assertNull(runBlocking {graph.exports.pickerState()})
         assertTrue(File(target.cacheDir,"exports").listFiles().orEmpty().isEmpty())
         assertEquals(1,runBlocking {graph.history.dao.stays().size})

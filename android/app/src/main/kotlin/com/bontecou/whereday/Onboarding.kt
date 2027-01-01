@@ -238,7 +238,7 @@ internal class OnboardingServices(
                         access?.let {RecordingAccessNotice(it,onAccessOptions,location=false,notifications=true,contentPadding=PaddingValues(0.dp),deniedOnly=true)}
                     }
                     // Only a build that sells plans says exports come with one.
-                    OnboardingStep.export->ExportStep(format,plans=offer?.state?.enforced==true) {formatKey=it.key}
+                    OnboardingStep.export->ExportStep(format) {formatKey=it.key}
                     OnboardingStep.tonight->if(finale==OnboardingFinale.freeWeek) {
                         val stampedName=savedName ?: placeName?.takeIf {it.saves && fix!=null}?.let {stringResource(it.label)}
                         FreeWeekStep(offer!!,chosenPlan,{planKey=it.name},now,recapTime,

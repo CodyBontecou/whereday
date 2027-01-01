@@ -1,12 +1,12 @@
 package com.bontecou.whereday
 
-import com.bontecou.whereday.billing.AccessState
-import com.bontecou.whereday.billing.BillingState
 import com.bontecou.whereday.export.ExportFormat
 import com.bontecou.whereday.export.HistoryImportProblem
 import com.bontecou.whereday.export.HistoryImportRecordKind
 import org.junit.Assert.*
 import org.junit.Test
+import com.bontecou.whereday.billing.*
+import kotlinx.coroutines.runBlocking
 
 class ArchiveStateTest {
     @Test fun historyIsLoadingUntilTheFirstCountArrives() {
@@ -16,27 +16,32 @@ class ArchiveStateTest {
         assertEquals(ArchiveHistory.stored,archiveHistory(25))
     }
 
-    @Test fun onlyStatesThatNeedAPurchaseLockDelivery() {
-        assertTrue(exportDeliveryLocked(AccessState.free))
-        assertTrue(exportDeliveryLocked(AccessState.pending))
-        assertTrue(exportDeliveryLocked(AccessState.unavailable))
-        // Delivery refreshes access itself, so these still try and report a visible notice if they fail.
-        assertFalse(exportDeliveryLocked(AccessState.active))
-        assertFalse(exportDeliveryLocked(AccessState.checking))
-        assertFalse(exportDeliveryLocked(AccessState.verificationRequired))
+    /** Play billing configured, nothing purchased and no cached grant: a plan that ended, offline (no call may reach Play or the verifier). */
+    private fun expiredPlan()=BillingSession(listOf("lifetime","individual"),true,
+        object:PurchaseStore {override suspend fun snapshot():StoreSnapshot=error("An export must not query Play")},
+        object:PurchaseVerifier {override suspend fun verify(purchase:StorePurchase):PurchaseVerification=error("An export must not call the verifier")},
+        {error("No lease to check")},object:GrantCache {
+            override suspend fun load():CachedGrant?=null
+            override suspend fun save(value:CachedGrant) {}
+            override suspend fun clear() {}
+        })
+
+    @Test fun anExpiredPlanKeepsFileExportCountryCsvAndBackupOpenWithoutAPurchaseCheck()=runBlocking {
+        val session=expiredPlan()
+        // File export (share, save, folder), the country CSV and backups all deliver through ExportFiles' fileExport check.
+        listOf(Capability.fileExport,Capability.scheduledExport,Capability.webhook,Capability.historyImport,Capability.preview).forEach {capability->
+            session.requireAccess(capability);session.requireAccessWithRefresh(capability);assertTrue("$capability",session.hasAccess(capability))
+        }
+        // Nothing to lock or sell on those screens: the billing state carries no per-export lock any more.
+        assertFalse(session.state.value.unlocked)
     }
 
-    @Test fun unconfiguredBillingNeverLocksExportWhileConfiguredBillingWithoutAGrantDoes() {
-        // Without the purchase verifier every capability is free, so Share / Save never show a lock, in any state.
-        AccessState.entries.forEach {access->assertFalse(access.name,exportDeliveryLocked(BillingState(access,enforced=false)))}
-        assertFalse(exportDeliveryLocked(BillingState(AccessState.unavailable,enforced=false)))
-        assertTrue(BillingState(AccessState.unavailable,enforced=false).unlocked)
-        // Configured billing without a grant keeps them locked, exactly as before.
-        assertTrue(exportDeliveryLocked(BillingState(AccessState.free,enforced=true)))
-        assertTrue(exportDeliveryLocked(BillingState(AccessState.pending,enforced=true)))
-        assertFalse(BillingState(AccessState.free,enforced=true).unlocked)
-        assertFalse(exportDeliveryLocked(BillingState(AccessState.active,enforced=true)))
-        assertTrue(BillingState(AccessState.active,enforced=true).unlocked)
+    @Test fun anExpiredPlanStillRefusesRecordingAndVisitMonitoringSoTheyOpenThePaywall()=runBlocking {
+        val session=expiredPlan()
+        assertTrue(session.state.value.trackingLocked)
+        // MainActivity and VisitMonitoringScreen catch exactly this exception to open the paywall.
+        try {session.requireAccess(Capability.recording);fail("Recording must need a plan")} catch(_:VerifiedAccessRequired) {}
+        try {session.requireAccessWithRefresh(Capability.recording);fail("Visit monitoring must need a plan")} catch(_:Exception) {}
     }
 
     @Test fun everyFormatHasAProductNameRatherThanItsEnumName() {

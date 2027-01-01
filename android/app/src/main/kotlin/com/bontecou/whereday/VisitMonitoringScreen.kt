@@ -24,6 +24,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
@@ -90,7 +92,7 @@ import kotlinx.coroutines.*
     val running=mode==VisitMonitoringMode.balanced || mode==VisitMonitoringMode.route
     val preparing=busy || mode==VisitMonitoringMode.preparing
     val card=Modifier.padding(horizontal=16.dp)
-    Column(Modifier.fillMaxSize().background(wd.surface).testTag("visits-only-screen").verticalScroll(rememberScrollState()).padding(bottom=32.dp)) {
+    Column(Modifier.fillMaxSize().background(wd.surface).semantics {testTagsAsResourceId=true}.testTag("visits-only-screen").verticalScroll(rememberScrollState()).padding(bottom=32.dp)) {
         SettingsBackHeader(stringResource(R.string.visits_title),stringResource(R.string.common_back),back)
         Text(stringResource(R.string.visits_explanation),Modifier.padding(horizontal=20.dp),style=MaterialTheme.typography.bodyMedium,color=wd.textMuted)
         WdCard(card.padding(top=16.dp)) {

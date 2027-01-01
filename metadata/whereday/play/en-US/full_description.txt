@@ -26,7 +26,7 @@ IMPORT, EXPORT AND BACKUP
 • Back up your whole journal to a file, and restore it on Android or iPhone
 
 PLANS
-Choose a plan to start recording: Weekly or Yearly, with a 7-day free trial for new subscribers, or Lifetime, a one-time purchase. Every plan includes exports and backups. Subscriptions renew automatically until canceled; manage or cancel them in Google Play. Deleting the app or buying Lifetime does not cancel a subscription.
+Choose a plan to start recording: Weekly or Yearly, with a 7-day free trial for new subscribers, or Lifetime, a one-time purchase. A plan is only needed to record. Exporting and backing up your records is always free. Subscriptions renew automatically until canceled; manage or cancel them in Google Play. Deleting the app or buying Lifetime does not cancel a subscription.
 
 Ending a subscription does not delete your records; they stay on your device.
 

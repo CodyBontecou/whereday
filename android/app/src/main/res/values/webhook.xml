@@ -97,7 +97,6 @@
     <string name="webhook_reset_confirm">Reset webhooks</string>
     <string name="webhook_show">Show %1$s</string>
     <string name="webhook_hide">Hide %1$s</string>
-    <string name="webhook_purchase_body">Webhooks are included with every Whereday plan: Weekly, Yearly or Lifetime. Imports and previews remain free.</string>
     <string name="webhook_verified">Purchase verified</string>
     <string name="webhook_restore">Restore purchases</string>
     <string name="webhook_validation_https">Use an HTTPS endpoint URL.</string>
@@ -112,11 +111,11 @@
     <string name="webhook_validation_header_name">Choose a valid authentication header name.</string>
     <string name="webhook_validation_url_length">Webhook URL is too long.</string>
     <string name="webhook_failure_preferences">Webhook preferences could not be loaded. Try reopening the app.</string>
-    <string name="webhook_failure_background_plan">Background webhook delivery is paused. Check your Whereday plan and settings, then retry.</string>
+    <string name="webhook_failure_background_plan">Background webhook delivery is paused. Check your settings, then retry.</string>
     <string name="webhook_failure_changed">Webhook settings changed. Reload them before saving.</string>
     <string name="webhook_failure_unavailable">Webhook settings could not be opened. Reset them before configuring delivery again.</string>
     <string name="webhook_failure_fields">Check the webhook URL and authentication fields.</string>
-    <string name="webhook_failure_work_plan">Webhook work could not finish. Check your Whereday plan and settings, then retry.</string>
+    <string name="webhook_failure_work_plan">Webhook work could not finish. Check your settings, then retry.</string>
     <string name="webhook_notice_saved">Webhook settings saved.</string>
     <string name="webhook_notice_disabled">Webhooks disabled. Queued webhook data was removed.</string>
     <string name="webhook_notice_reset">Webhook settings and queued data reset.</string>

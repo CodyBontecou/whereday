@@ -247,8 +247,8 @@ class ExportOptionsFlowTest {
         compose.onNodeWithTag("export-access-buy").assertTextEquals("Ver planes").assertIsNotEnabled()
         action("export-access-restore");assertEquals(1,restores);assertTrue(bought.isEmpty())
         compose.runOnIdle {purchase=purchase.copy(access=AccessState.free,notice=null)}
-        // The card opens the plan carousel, which leads with export formats here; only the carousel's Buy starts checkout.
-        action("export-access-buy");assertTrue(bought.isEmpty());compose.onNodeWithTag("paywall-formats").assertExists()
+        // The card opens the plan carousel; only the carousel's Buy starts checkout.
+        action("export-access-buy");assertTrue(bought.isEmpty());compose.onNodeWithTag("paywall").assertExists()
         compose.onNodeWithTag("paywall-buy").assertIsEnabled().performClick();assertEquals(listOf(StorePlan.yearly),bought)
         compose.runOnIdle {checkout=true};compose.onNodeWithTag("export-access-buy").assertIsNotEnabled();compose.onNodeWithTag("export-access-restore").assertIsNotEnabled()
         compose.onNodeWithTag("paywall-buy").assertIsNotEnabled();compose.onNodeWithTag("paywall-restore").assertIsNotEnabled()

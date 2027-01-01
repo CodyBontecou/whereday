@@ -191,7 +191,7 @@
     <string name="settings_plan_kicker_none">Whereday plans</string>
     <string name="settings_plan_title_none">Choose a plan</string>
     <string name="settings_plan_title_subscription">Subscription</string>
-    <string name="settings_plan_body_none">Recording, every export format and automation. Subscriptions start with a free week.</string>
+    <string name="settings_plan_body_none">Recording and visit monitoring. Subscriptions start with a free week.</string>
     <string name="settings_plan_body_subscription">Renews automatically. Change plan or manage in Google Play.</string>
     <string name="settings_plan_body_ending">Ends with this period. Manage in Google Play.</string>
 

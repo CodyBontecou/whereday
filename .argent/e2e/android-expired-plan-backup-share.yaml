@@ -1,0 +1,47 @@
+# android-expired-plan-backup-share (#618): with an expired plan, Settings > Back up journal > Back up journal shows the delivery sheet (Share,
+# Save as), Share prepares the backup and the system share sheet takes over, with no lock, no plan button, no failure notice and no
+# paywall. After the sheet is dismissed the Backup screen is usable again.
+# Prerequisites: the disposable QA package com.bontecou.whereday.mapqa (never com.bontecou.whereday) installed from the mapQa build on an
+# English Android emulator, no network needed. DemoExpiredPlanActivity (mapQa-only) skips onboarding, seeds a synthetic week and makes the
+# billing session enforced with no plan (QaExpiredPlan: an in-memory flag, nothing written, gone when the process ends).
+# The test clears app data first, so every run starts as a fresh install.
+# Side effects (QA package only): erases its data and leaves the sample week; shares nothing (the sheet is dismissed).
+version: 3
+requires:
+  platform: android
+steps:
+  - launch: com.bontecou.whereday.mapqa
+  - tool: clear-app-data
+    args: { bundleId: com.bontecou.whereday.mapqa }
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+      activity: com.bontecou.whereday.DemoExpiredPlanActivity
+  - await: { visible: { id: navigation-archive }, timeout: 30000 }
+  - tap: { id: navigation-archive }
+  - await: { visible: { id: archive-settings }, timeout: 10000 }
+  - tap: { id: archive-settings }
+  - await: { visible: { id: settings-screen } }
+  - scroll-to: { target: { id: settings-backup }, direction: down }
+  - tap: { id: settings-backup }
+  - await: { visible: { id: backup-screen } }
+  - await: { visible: { id: history-export-open } }
+  - await: { hidden: { id: backup-locked } }
+  - await: { hidden: { id: backup-plans } }
+  - await: { hidden: { text: "See plans" } }
+  - tap: { id: history-export-open }
+  - echo: The delivery sheet (its own window) offers Share and Save as.
+  - await: { visible: { id: history-export-share }, timeout: 10000 }
+  - await: { visible: { id: history-export-save } }
+  - await: { hidden: { id: paywall } }
+  - tap: { id: history-export-share }
+  - echo: The system share sheet covers the app; the delivery sheet is gone from the tree.
+  - await: { hidden: { id: history-export-share }, timeout: 60000 }
+  - wait: 2500
+  - tool: button
+    args: { button: back }
+  - echo: Back in the app: the Backup screen is usable, with no failure notice and no paywall.
+  - await: { visible: { id: backup-screen }, timeout: 10000 }
+  - await: { visible: { id: history-export-open } }
+  - await: { hidden: { id: history-export-notice } }
+  - await: { hidden: { id: paywall } }

@@ -16,7 +16,7 @@ TWÓJ DZIENNIK LOKALIZACJI
 • Eksportuj do JSON, CSV, Markdown, GPX, KML, GeoJSON, OwnTracks lub Overland
 
 PLANY
-Aby rozpocząć zapis, wybierz plan: Tygodniowy lub Roczny, z 7-dniowym bezpłatnym okresem próbnym dla nowych subskrybentów, albo Dożywotni, czyli jednorazowy zakup. Każdy plan obejmuje eksporty. Subskrypcje odnawiają się automatycznie do czasu anulowania; zarządzaj nimi lub anuluj je w Google Play. Usunięcie aplikacji ani zakup planu Dożywotniego nie anuluje subskrypcji.
+Aby rozpocząć zapis, wybierz plan: Tygodniowy lub Roczny, z 7-dniowym bezpłatnym okresem próbnym dla nowych subskrybentów, albo Dożywotni, czyli jednorazowy zakup. Plan jest potrzebny tylko do nagrywania. Eksportowanie i tworzenie kopii zapasowych zapisów jest zawsze bezpłatne. Subskrypcje odnawiają się automatycznie do czasu anulowania; zarządzaj nimi lub anuluj je w Google Play. Usunięcie aplikacji ani zakup planu Dożywotniego nie anuluje subskrypcji.
 
 Zakończenie subskrypcji nie usuwa Twoich zapisów; pozostają one na Twoim urządzeniu.
 

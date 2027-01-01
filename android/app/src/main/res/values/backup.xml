@@ -7,8 +7,6 @@
     <string name="backup_parts_help">Large journals are split into numbered files. Keep every file together; a restore needs all of them.</string>
     <string name="backup_photos_help">Photo matches keep references to the original photos, not the image files.</string>
     <string name="backup_create">Create backup</string>
-    <string name="backup_locked">Backups need an active Whereday plan: Weekly, Yearly or Lifetime. Restoring a backup is free.</string>
-    <string name="backup_plans">See plans</string>
     <string name="backup_before_clear_title">Back up before clearing</string>
     <string name="backup_before_clear_body">Share or save the backup first. Then continue to erase the journal on this phone.</string>
     <string name="backup_continue_clear">Continue to Clear All Data</string>

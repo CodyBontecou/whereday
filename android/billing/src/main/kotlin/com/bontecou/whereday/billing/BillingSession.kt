@@ -54,7 +54,7 @@ data class BillingState(val access: AccessState=AccessState.checking,val product
     fun product(plan:StorePlan)=products.firstOrNull { it.plan==plan }
     /** Builds without Play billing keep recording free; only configured builds put tracking behind access. */
     val trackingLocked get()=enforced && access!=AccessState.active
-    /** Whether paid features (exports, scheduled exports, webhooks, recording) are open now. A build without Play billing
+    /** Whether paid features (recording and visit monitoring) are open now. A build without Play billing
      *  (debug and QA builds; release builds refuse to build without the verifier) opens everything, so nothing reads as locked. */
     val unlocked get()=!enforced || access==AccessState.active
 }
@@ -162,6 +162,7 @@ class BillingSession(private val productIds: List<String>,private val configured
         }
     }
     fun notice(value:BillingNotice) { mutable.value=mutable.value.copy(notice=value) }
-    // Recording, exports and webhooks are paid once Play billing is configured; history, imports and previews never are.
-    companion object { private val FREE_CAPABILITIES=setOf(Capability.historyImport,Capability.preview) }
+    // Only tracking (Capability.recording) needs a plan once Play billing is configured. Exports, scheduled exports and webhooks
+    // work on what is already recorded, so people can always get their data out; imports and previews are free too.
+    companion object { private val FREE_CAPABILITIES=setOf(Capability.historyImport,Capability.preview,Capability.fileExport,Capability.scheduledExport,Capability.webhook) }
 }

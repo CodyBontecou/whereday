@@ -24,9 +24,13 @@ open class DemoJournalActivity:androidx.activity.ComponentActivity() {
     protected open val placesDemo:Boolean get()=false
     /** Subclasses seed only today's four stops of different lengths (see [seedShortStops]). */
     protected open val shortStops:Boolean get()=false
+    /** Subclass: behave like a store build whose plan ended (see [com.bontecou.whereday.platform.QaExpiredPlan]). */
+    protected open val expiredPlan:Boolean get()=false
     override fun onCreate(state:android.os.Bundle?) {
         super.onCreate(state)
         check(packageName.endsWith(".mapqa")) {"Demo data is for the disposable QA package only"}
+        // Before the first AppGraph: the billing session reads it once per process.
+        if(expiredPlan) com.bontecou.whereday.platform.QaExpiredPlan.request(this)
         val graph=AppGraph.from(this)
         lifecycleScope.launch {
             graph.journalClear.clear().join()
@@ -202,5 +206,8 @@ open class DemoStationaryRecordingActivity:androidx.activity.ComponentActivity()
 class DemoStationaryHoldActivity:DemoStationaryRecordingActivity() {
     override val moveAfterRest get()=false
 }
+/** QA-only: the sample week with Play billing configured and no verified plan, like a store build after a plan ended.
+ *  The state lasts for this process only; nothing is written. */
+class DemoExpiredPlanActivity:DemoJournalActivity() {override val expiredPlan get()=true}
 /** QA-only: replaces the journal with the Places library fixture (4 saved places, one unsaved spot) and opens the app. */
 class DemoPlacesActivity:DemoJournalActivity() {override val placesDemo:Boolean get()=true}

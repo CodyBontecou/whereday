@@ -16,7 +16,7 @@ VOTRE JOURNAL DE DÉPLACEMENTS
 • Exportez en JSON, CSV, Markdown, GPX, KML, GeoJSON, OwnTracks ou Overland
 
 FORMULES
-Choisissez une formule pour commencer à enregistrer : Hebdomadaire ou Annuelle, avec un essai gratuit de 7 jours pour les nouveaux abonnés, ou À vie, un achat unique. Chaque formule inclut les exports. Les abonnements se renouvellent automatiquement jusqu’à leur résiliation ; gérez-les ou résiliez-les dans Google Play. Supprimer l’application ou acheter la formule À vie ne résilie pas un abonnement.
+Choisissez une formule pour commencer à enregistrer : Hebdomadaire ou Annuelle, avec un essai gratuit de 7 jours pour les nouveaux abonnés, ou À vie, un achat unique. Une formule n’est nécessaire que pour enregistrer. Exporter et sauvegarder vos données est toujours gratuit. Les abonnements se renouvellent automatiquement jusqu’à leur résiliation ; gérez-les ou résiliez-les dans Google Play. Supprimer l’application ou acheter la formule À vie ne résilie pas un abonnement.
 
 La fin d’un abonnement ne supprime pas vos données ; elles restent sur votre appareil.
 

@@ -63,7 +63,7 @@ import com.bontecou.whereday.billing.SubscriptionSummary
             item {WdSectionHeader(stringResource(R.string.subscription_ended_works))}
             item {SubscriptionList(card,Icons.Outlined.CheckCircle,wd.success,listOf(R.string.subscription_ended_work_browse,R.string.subscription_ended_work_import,R.string.subscription_ended_work_preview))}
             item {WdSectionHeader(stringResource(R.string.subscription_ended_needs))}
-            item {SubscriptionList(card,Icons.Outlined.Lock,wd.textMuted,listOf(R.string.retention_stop_recording,R.string.retention_stop_export,R.string.retention_stop_automatic))}
+            item {SubscriptionList(card,Icons.Outlined.Lock,wd.textMuted,listOf(R.string.retention_stop_recording))}
             item {Column(card.padding(top=24.dp),verticalArrangement=Arrangement.spacedBy(10.dp)) {
                 WdButton(stringResource(R.string.subscription_ended_see_plans),seePlans,Modifier.testTag("subscription-see-plans"),emphasis=WdEmphasis.primary)
                 Text(stringResource(SubscriptionText.endedFootnote(trialAvailable)),Modifier.padding(horizontal=4.dp),style=MaterialTheme.typography.bodySmall,color=wd.textMuted)
@@ -149,7 +149,7 @@ import com.bontecou.whereday.billing.SubscriptionSummary
             .padding(start=20.dp,end=20.dp,bottom=24.dp),verticalArrangement=Arrangement.spacedBy(14.dp)) {
             Text(stringResource(R.string.retention_title),Modifier.semantics {heading()},style=WdType.title.copy(fontWeight=FontWeight.Normal),color=wd.textPrimary)
             Text(stringResource(R.string.retention_lead),style=MaterialTheme.typography.bodyMedium.copy(fontSize=15.sp,lineHeight=21.sp),color=wd.textMuted)
-            BeforeYouGoGroup(R.string.retention_stops,Icons.Outlined.RemoveCircleOutline,wd.inkRust,listOf(R.string.retention_stop_recording,R.string.retention_stop_export,R.string.retention_stop_automatic))
+            BeforeYouGoGroup(R.string.retention_stops,Icons.Outlined.RemoveCircleOutline,wd.inkRust,listOf(R.string.retention_stop_recording))
             BeforeYouGoGroup(R.string.retention_keeps,Icons.Outlined.CheckCircle,wd.success,listOf(R.string.retention_keep_journal,R.string.retention_keep_browse,R.string.retention_keep_free))
             // Equal weight: two 56dp pills side by side, stacked at large text so neither label is cut.
             val stacked=LocalDensity.current.fontScale>=1.3f
