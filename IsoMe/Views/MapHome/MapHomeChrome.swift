@@ -218,14 +218,18 @@ struct MapRecordingBar: View {
     let onPrimaryTap: () -> Void
     @State private var pulses = false
 
+    /// Tracking is on but location isn't allowed, so nothing is being recorded.
+    private var isInterrupted: Bool { isTracking && locationManager.recordingState == .interrupted }
+    private var isRecording: Bool { isTracking && !isInterrupted }
+
     var body: some View {
         HStack(spacing: 10) {
             Circle()
                 .fill(isTracking ? MapHomeStyle.vermilion : TE.textMuted.opacity(0.5))
                 .frame(width: 9, height: 9)
-                .background(Circle().fill(TE.liveDot.opacity(isTracking ? 0.3 : 0)).padding(-4))
-                .opacity(isTracking && pulses ? 0.45 : 1)
-                .animation(isTracking && !reduceMotion ? .easeInOut(duration: 1.2).repeatForever(autoreverses: true) : nil, value: pulses)
+                .background(Circle().fill(TE.liveDot.opacity(isRecording ? 0.3 : 0)).padding(-4))
+                .opacity(isRecording && pulses ? 0.45 : 1)
+                .animation(isRecording && !reduceMotion ? .easeInOut(duration: 1.2).repeatForever(autoreverses: true) : nil, value: pulses)
                 .accessibilityHidden(true)
 
             TimelineView(.periodic(from: .now, by: 1)) { _ in
@@ -301,13 +305,14 @@ struct MapRecordingBar: View {
 
     private var headline: String {
         guard isTracking else { return String(localized: "STANDBY") }
+        if isInterrupted { return String(localized: "NOT RECORDING · LOCATION OFF") }
         let points = viewModel.sessionLocationPoints.count.formatted()
         return String(localized: "RECORDING · \(points) PTS")
     }
 
     /// Which device records when Apple Watch is in the loop (#173).
     private var watchLine: String? {
-        guard isTracking else { return nil }
+        guard isRecording else { return nil }
         switch handoff.watchRole() {
         case .standingBy?: return String(localized: "ON IPHONE · WATCH ON STANDBY")
         case .recording?: return String(localized: "ON IPHONE AND WATCH")
@@ -317,6 +322,7 @@ struct MapRecordingBar: View {
 
     private var detail: String {
         guard isTracking else { return String(localized: "TAP TO START RECORDING") }
+        if isInterrupted { return String(localized: "ALLOW LOCATION TO RESUME") }
         if let remaining = locationManager.remainingTime {
             return String(localized: "AUTO-OFF IN \(Self.clock(remaining))")
         }
