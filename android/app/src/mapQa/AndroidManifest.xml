@@ -27,6 +27,8 @@
         <activity android:name=".DemoOutingMetricsImperialLargeActivity" android:exported="true" />
         <activity android:name=".DemoOutingStationaryActivity" android:exported="true" />
         <activity android:name=".DemoOutingLongActivity" android:exported="true" />
+        <activity android:name=".DemoRecordingLimitActivity" android:exported="true" />
+        <activity android:name=".DemoSetupRecordingLimitActivity" android:exported="true" />
         <activity android:name=".SwitchLifetimeDemoActivity" android:exported="true" />
         <activity android:name=".SwitchLifetimeEndingDemoActivity" android:exported="true" />
         <activity android:name=".SubscriptionPreviewActivity" android:exported="true" android:permission="android.permission.DUMP">

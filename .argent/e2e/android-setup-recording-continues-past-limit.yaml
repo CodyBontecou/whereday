@@ -1,0 +1,30 @@
+# Android: a recording started from setup with Every step keeps going when its 2-hour limit ends (#624). It switches to
+# Places + routes in place: the recording stays on, the deadline is cleared, the auto-stop setting becomes Never (0 hours),
+# the foreground "recording" notification stays and no "Recording stopped" notification is posted.
+# Prerequisites: the disposable QA package com.bontecou.whereday.mapqa (never com.bontecou.whereday) installed on an
+# English API 33+ emulator. DemoRecordingLimitActivity (mapQa-only) skips onboarding, empties the journal, starts a scripted
+# recording and shortens its deadline to about 12 s; its screen reports the recording, deadline and posted notifications.
+# Side effects (QA package only): clears its journal, grants it location and notifications, leaves a scripted recording
+# running or stopped.
+version: 1
+requires:
+  platform: android
+steps:
+  - launch: com.bontecou.whereday.mapqa
+  - echo: Grant location and notifications so the recording service may start and post.
+  - tool: settings-permissions
+    args: { action: grant, permission: location, bundleId: com.bontecou.whereday.mapqa }
+  - tool: settings-permissions
+    args: { action: grant, permission: notifications, bundleId: com.bontecou.whereday.mapqa }
+  - echo: Seed an onboarded app and start the scripted recording with the deadline shortened to about 12 s.
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+      activity: com.bontecou.whereday.DemoSetupRecordingLimitActivity
+  - await: { visible: { id: qa-limit-state }, timeout: 30000 }
+  - await: { visible: { text: { matches: ".*recording=on deadline=set.*" } }, timeout: 30000 }
+  - echo: The deadline passes; the same recording is still on with no deadline, the auto-stop is 0 and only the recording notification exists.
+  - await: { visible: { text: { matches: ".*recording=on deadline=none stopAfterHours=0 recordingNotes=1 stoppedNotes=0.*" } }, timeout: 60000 }
+  - echo: Still recording well after the limit (no late stop, no stopped note).
+  - wait: 12000
+  - await: { visible: { text: { matches: ".*recording=on deadline=none stopAfterHours=0 recordingNotes=1 stoppedNotes=0.*" } } }
