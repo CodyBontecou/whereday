@@ -1,0 +1,32 @@
+# On All with unnamed stops, nearby stops share one circle; tapping it opens the latest stop there (as a named place does),
+# and pan and zoom still work afterwards.
+# Prerequisites: the disposable QA package com.bontecou.whereday.mapqa (never com.bontecou.whereday) on an English Android
+# emulator in portrait. DemoYearsRecordedActivity (mapQa-only) skips onboarding and seeds five years of unnamed stops.
+# Side effects (QA package only): replaces the QA package's history with that synthetic history.
+version: 1
+requires:
+  platform: android
+steps:
+  - echo: Seed five years of unnamed stops; the map home opens when it is done.
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+      activity: com.bontecou.whereday.DemoYearsRecordedActivity
+  - await: { visible: { id: map-header-title }, timeout: 180000 }
+  - tap: { id: map-range-all }
+  - await: { visible: { text: { matches: ".*9,?125 VISITS.*" } }, timeout: 20000 }
+  - await: { hidden: { id: map-loading }, timeout: 5000 }
+  - echo: Tap the shared circle in the middle of the fitted map; the latest stop there opens.
+  - tool: gesture-tap
+    args: { x: 0.5, y: 0.4 }
+  - await: { visible: { id: map-visit-sheet }, timeout: 10000 }
+  - tap: { id: map-visit-close }
+  - echo: Panning and pinch zoom still work and the map stays on All.
+  - tool: gesture-swipe
+    args: { fromX: 0.7, fromY: 0.4, toX: 0.3, toY: 0.3 }
+  - await: { idle: true }
+  - tool: gesture-pinch
+    args: { centerX: 0.5, centerY: 0.4, startDistance: 0.15, endDistance: 0.6 }
+  - await: { idle: true }
+  - await: { visible: { text: { matches: ".*9,?125 VISITS.*" } }, timeout: 5000 }
+  - await: { visible: { id: map-scale }, timeout: 5000 }

@@ -1,0 +1,36 @@
+# After a cold launch on five years of history, the launch's duplicate-stop check does not block the UI, and merges nothing
+# it should not: recorded (unnamed) stops stay 9,125 and imported, named stops stay 9,125 too.
+# Prerequisites: the disposable QA package com.bontecou.whereday.mapqa (never com.bontecou.whereday) on an English Android
+# emulator in portrait. DemoYearsRecordedActivity / DemoYearsImportedActivity (mapQa-only) skip onboarding and seed the history.
+# Side effects (QA package only): replaces the QA package's history with each synthetic history in turn.
+version: 1
+requires:
+  platform: android
+steps:
+  - echo: Recorded history, cold start on the app itself.
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+      activity: com.bontecou.whereday.DemoYearsRecordedActivity
+  - await: { visible: { id: map-header-title }, timeout: 180000 }
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+  - await: { visible: { id: map-header-title }, timeout: 15000 }
+  - echo: The UI answers while the check runs.
+  - tap: { id: map-range-all }
+  - await: { visible: { text: { matches: ".*9,?125 VISITS.*" } }, timeout: 20000 }
+  - await: { hidden: { id: map-loading }, timeout: 5000 }
+  - echo: Imported, named history, cold start on the app itself.
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+      activity: com.bontecou.whereday.DemoYearsImportedActivity
+  - await: { visible: { id: map-header-title }, timeout: 180000 }
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+  - await: { visible: { id: map-header-title }, timeout: 15000 }
+  - tap: { id: map-range-all }
+  - await: { visible: { text: { matches: ".*9,?125 VISITS.*" } }, timeout: 20000 }
+  - await: { hidden: { id: map-loading }, timeout: 5000 }
