@@ -19,7 +19,7 @@ steps:
       native: com.bontecou.isome
       ios:
         app: com.bontecou.isome
-        args: ["--seed-screenshot-data", "--disable-debug-gestures", "-isTrackingEnabled", "YES", "-Notelet.LatestSeenAppVersion", "99", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        args: ["-launchGuard.unconfirmedLaunches", "0", "--seed-screenshot-data", "--disable-debug-gestures", "-isTrackingEnabled", "YES", "-Notelet.LatestSeenAppVersion", "99", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
   - when: { visible: { text: to use your location } }
     steps:
       - tap: { text: Allow While Using App }
@@ -40,7 +40,7 @@ steps:
       native: com.bontecou.isome
       ios:
         app: com.bontecou.isome
-        args: ["--disable-debug-gestures", "-isTrackingEnabled", "YES", "-Notelet.LatestSeenAppVersion", "99", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        args: ["-launchGuard.unconfirmedLaunches", "0", "--disable-debug-gestures", "-isTrackingEnabled", "YES", "-Notelet.LatestSeenAppVersion", "99", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
   - await: { visible: { id: main-tab-map } }
   - await: { visible: { text: Not recording. Location is off. } }
   - await: { hidden: { text: Session summary } }
@@ -51,7 +51,7 @@ steps:
       native: com.bontecou.isome
       ios:
         app: com.bontecou.isome
-        args: ["--disable-debug-gestures", "-isTrackingEnabled", "YES", "-Notelet.LatestSeenAppVersion", "99", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        args: ["-launchGuard.unconfirmedLaunches", "0", "--disable-debug-gestures", "-isTrackingEnabled", "YES", "-Notelet.LatestSeenAppVersion", "99", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
   - await: { visible: { id: main-tab-map } }
   - await: { visible: { text: Session summary } }
   - await: { hidden: { text: Not recording. Location is off. } }
