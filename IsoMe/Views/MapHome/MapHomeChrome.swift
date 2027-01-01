@@ -258,8 +258,11 @@ struct MapRecordingBar: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel(isTracking ? Text("Session summary") : Text("Tracking is off."))
-            .accessibilityValue(isTracking
+            .accessibilityIdentifier("map-recording-status")
+            .accessibilityLabel(isInterrupted
+                ? Text("Not recording. Location is off.")
+                : (isTracking ? Text("Session summary") : Text("Tracking is off.")))
+            .accessibilityValue(isInterrupted ? String(localized: "Allow location to resume.") : isTracking
                 ? [viewModel.sessionAccessibilitySummary, watchLine].compactMap { $0 }.joined(separator: ". ")
                 : "")
 

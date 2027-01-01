@@ -1,0 +1,53 @@
+# While tracking is on but location is turned off, the map's recording bar says it isn't recording
+# ("NOT RECORDING · LOCATION OFF" over "ALLOW LOCATION TO RESUME": no point count, running timer,
+# AUTO-OFF countdown or pulsing dot); allowing location again brings back "RECORDING · N PTS".
+# The bar's one accessibility element (id map-recording-status) carries the same state as its label.
+#
+# Prerequisites: Whereday Debug build on an iOS pool simulator (iPhone 18 Pro, portrait, English).
+# Works on a freshly installed app: --seed-screenshot-data skips onboarding and loads sample days,
+# -isTrackingEnabled YES starts with tracking on. The location permission is set through the test.
+# Side effects (synthetic data only): replaces all data with sample days; tracking is left on;
+# location ends allowed. The permission change ends the running app, so each state is a relaunch.
+version: 1
+requires:
+  platform: ios
+steps:
+  - echo: Location allowed and tracking on; expect the bar recording.
+  - tool: settings-permissions
+    args: { action: grant, permission: location-always, bundleId: com.bontecou.isome }
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args: ["--seed-screenshot-data", "--disable-debug-gestures", "-isTrackingEnabled", "YES", "-Notelet.LatestSeenAppVersion", "99", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+  - when: { visible: { text: Would Like to Send You Notifications } }
+    steps:
+      - tap: { text: { equals: Don’t Allow } }
+      - await: { hidden: { text: Would Like to Send You Notifications } }
+  - await: { visible: { id: main-tab-map } }
+  - await: { visible: { id: map-recording-status } }
+  - await: { visible: { text: Session summary } }
+  - await: { visible: { text: Stop tracking } }
+  - await: { hidden: { text: Not recording. Location is off. } }
+  - echo: Turn location off for the app and return; expect the bar to say it isn't recording.
+  - tool: settings-permissions
+    args: { action: deny, permission: location, bundleId: com.bontecou.isome }
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args: ["--disable-debug-gestures", "-isTrackingEnabled", "YES", "-Notelet.LatestSeenAppVersion", "99", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+  - await: { visible: { id: main-tab-map } }
+  - await: { visible: { text: Not recording. Location is off. } }
+  - await: { hidden: { text: Session summary } }
+  - echo: Turn location back on; expect recording again.
+  - tool: settings-permissions
+    args: { action: grant, permission: location-always, bundleId: com.bontecou.isome }
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args: ["--disable-debug-gestures", "-isTrackingEnabled", "YES", "-Notelet.LatestSeenAppVersion", "99", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+  - await: { visible: { id: main-tab-map } }
+  - await: { visible: { text: Session summary } }
+  - await: { hidden: { text: Not recording. Location is off. } }
