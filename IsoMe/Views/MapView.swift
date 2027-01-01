@@ -707,6 +707,12 @@ struct LocationMapView: View {
         VStack(alignment: .trailing, spacing: 8) {
             photoPlacesPrompt(photoDetails: photoDetails)
 
+            if locationManager.startsWhenLocationAllowed && !isTracking {
+                MapRecordingWaitingCard(onAllowLocation: allowLocationForRecording)
+                    .frame(maxWidth: 440)
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+            }
+
             if shouldShowCurrentPlacePrompt {
                 currentPlaceCard
                     .transition(.move(edge: .bottom).combined(with: .opacity))
@@ -746,6 +752,15 @@ struct LocationMapView: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .trailing)
+    }
+
+    /// The system prompt if iOS hasn't asked yet, otherwise this app's page in iPhone Settings.
+    private func allowLocationForRecording() {
+        if locationManager.authorizationStatus == .notDetermined {
+            locationManager.requestWhenInUseAuthorization()
+        } else if let url = URL(string: UIApplication.openSettingsURLString) {
+            UIApplication.shared.open(url)
+        }
     }
 
     private var currentPlaceCard: some View {

@@ -90,7 +90,7 @@ For a checked desktop file workflow, use the [Markdown handoff guide](https://wh
 The companion watchOS app records GPS points without the iPhone nearby and queues them for later transfer through WatchConnectivity. Check the phone copy after reconnecting; follow the [Watch recording and sync reference](https://whereday.com/docs/apple-watch/). App Groups support local shared data, not transport between the two devices.
 
 ### Widgets
-iOS lock screen widget via Live Activities and watchOS complications for quick tracking status.
+iOS Home Screen widgets (today's places, day dial, recording with Start or Stop, Atlas), a Lock Screen Live Activity, and watchOS complications for quick tracking status.
 
 ## Pricing
 

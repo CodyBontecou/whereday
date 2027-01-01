@@ -7,6 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		607A00000000000000000004 /* RecordingWidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 607A00000000000000000001 /* RecordingWidgetSnapshot.swift */; };
+		607A00000000000000000005 /* RecordingWidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 607A00000000000000000001 /* RecordingWidgetSnapshot.swift */; };
+		607A00000000000000000006 /* RecordingConfirmation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 607A00000000000000000002 /* RecordingConfirmation.swift */; };
+		607A00000000000000000007 /* RecordingWidgetTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 607A00000000000000000003 /* RecordingWidgetTests.swift */; };
 		E1A1E000000000000000000E /* MileageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1A1E000000000000000000D /* MileageTests.swift */; };
 		E1A1E000000000000000000C /* MileageReportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1A1E000000000000000000B /* MileageReportService.swift */; };
 		E1A1E000000000000000000A /* MileageReportOptions.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1A1E0000000000000000009 /* MileageReportOptions.swift */; };
@@ -31,6 +35,7 @@
 		0D1D00000000000000000102 /* DayDistanceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D1D00000000000000000002 /* DayDistanceTests.swift */; };
 		0B0A00000000000000000108 /* StoreKitQASessionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B0A00000000000000000008 /* StoreKitQASessionTests.swift */; };
 		0B0A00000000000000000F08 /* SwitchToLifetimeStoreKitTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B0A00000000000000000F00 /* SwitchToLifetimeStoreKitTests.swift */; };
+		0B0A00000000000000000F6B /* OnboardingTrialRecordingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B0A00000000000000000F6A /* OnboardingTrialRecordingTests.swift */; };
 		F8AA00000000000000000001 /* MonthRecapTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8AA00000000000000000002 /* MonthRecapTests.swift */; };
         CB1030000000000000000001 /* OnboardingLaunchConfigurationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB1030000000000000000002 /* OnboardingLaunchConfigurationTests.swift */; };
 		CA1029B00000000000000001 /* RetiredAnalyticsCleanup.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA1029A00000000000000001 /* RetiredAnalyticsCleanup.swift */; };
@@ -337,6 +342,9 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		607A00000000000000000001 /* RecordingWidgetSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingWidgetSnapshot.swift; sourceTree = "<group>"; };
+		607A00000000000000000002 /* RecordingConfirmation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingConfirmation.swift; sourceTree = "<group>"; };
+		607A00000000000000000003 /* RecordingWidgetTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingWidgetTests.swift; sourceTree = "<group>"; };
 		E1A1E000000000000000000D /* MileageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MileageTests.swift; sourceTree = "<group>"; };
 		E1A1E000000000000000000B /* MileageReportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MileageReportService.swift; sourceTree = "<group>"; };
 		E1A1E0000000000000000009 /* MileageReportOptions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MileageReportOptions.swift; sourceTree = "<group>"; };
@@ -361,6 +369,7 @@
 		0D1D00000000000000000002 /* DayDistanceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayDistanceTests.swift; sourceTree = "<group>"; };
 		0B0A00000000000000000008 /* StoreKitQASessionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreKitQASessionTests.swift; sourceTree = "<group>"; };
 		0B0A00000000000000000F00 /* SwitchToLifetimeStoreKitTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwitchToLifetimeStoreKitTests.swift; sourceTree = "<group>"; };
+		0B0A00000000000000000F6A /* OnboardingTrialRecordingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingTrialRecordingTests.swift; sourceTree = "<group>"; };
 		F8AA00000000000000000002 /* MonthRecapTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonthRecapTests.swift; sourceTree = "<group>"; };
         CB1030000000000000000002 /* OnboardingLaunchConfigurationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingLaunchConfigurationTests.swift; sourceTree = "<group>"; };
 		CA1029A00000000000000001 /* RetiredAnalyticsCleanup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RetiredAnalyticsCleanup.swift; sourceTree = "<group>"; };
@@ -729,6 +738,7 @@
 				C0DE0001212F000000000001 /* RecordingSession.swift */,
 				C0DE0101212F000000000101 /* PhotoMoment.swift */,
 				A100001A212F00000000001A /* LocationActivityAttributes.swift */,
+				607A00000000000000000001 /* RecordingWidgetSnapshot.swift */,
 				A1000030212F000000000030 /* ExportOptions.swift */,
 				F1000001212F000000000001 /* FilenameTemplate.swift */,
 			);
@@ -787,6 +797,7 @@
 				BC7E16B16123499F8142E3B2 /* SavedPlaceEditorView.swift */,
 				A117468AA8E34CF7907B6A48 /* SavedLocationsView.swift */,
 				A1000002212F000000000002 /* ContentView.swift */,
+				607A00000000000000000002 /* RecordingConfirmation.swift */,
 				BEE50001212F000000000001 /* ReleaseNotes.swift */,
 				A100000B212F00000000000B /* MapView.swift */,
 				ADF133209E6CDFA1F75C5AE0 /* MapVisitSheet.swift */,
@@ -930,6 +941,7 @@
 				C0DE05010000000000000001 /* Fixtures */,
 				A06500000000000000000001 /* PhotoMapMarkerTests.swift */,
 				C0DE0304212F000000000304 /* CountryDayTests.swift */,
+				607A00000000000000000003 /* RecordingWidgetTests.swift */,
 				C0DE04020000000000000001 /* WatchLocationSyncTests.swift */,
 				D1730000000000000000C001 /* RecordingHandoffTests.swift */,
 				CA1E00860000000000000004 /* CalendarEventDraftTests.swift */,
@@ -946,6 +958,7 @@
 				0D1D00000000000000000002 /* DayDistanceTests.swift */,
 				0B0A00000000000000000008 /* StoreKitQASessionTests.swift */,
 				0B0A00000000000000000F00 /* SwitchToLifetimeStoreKitTests.swift */,
+				0B0A00000000000000000F6A /* OnboardingTrialRecordingTests.swift */,
 				EB20DB41562641EE9CE37203 /* SavedPlaceImportTests.swift */,
 				3F25E12BEE074B0EA5988F1D /* SavedPlaceManagementTests.swift */,
 				D5E7A1580000000000000058 /* ExportRoundTripTests.swift */,
@@ -1336,6 +1349,8 @@
 				CA1E00860000000000000001 /* CalendarEventEditor.swift in Sources */,
 				A100000D212F00010000000D /* VisitDetailView.swift in Sources */,
 				A100001A212F00010000001A /* LocationActivityAttributes.swift in Sources */,
+				607A00000000000000000004 /* RecordingWidgetSnapshot.swift in Sources */,
+				607A00000000000000000006 /* RecordingConfirmation.swift in Sources */,
 				A100001B212F00010000001B /* LiveActivityManager.swift in Sources */,
 				A100001C212F00010000001C /* SharedLocationData.swift in Sources */,
 				B05100000000000000000002 /* PaidTrackingMigration.swift in Sources */,
@@ -1399,6 +1414,7 @@
 				A2000001212F000100000001 /* IsoMeWidgetBundle.swift in Sources */,
 				A2000002212F000100000002 /* IsoMeLiveActivity.swift in Sources */,
 				A2000003212F000100000003 /* LocationActivityAttributes.swift in Sources */,
+				607A00000000000000000005 /* RecordingWidgetSnapshot.swift in Sources */,
 				A200001E212F00010000001E /* DistanceFormatter.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1443,6 +1459,7 @@
 				C4A9E1000000000000000006 /* ChangelogParserTests.swift in Sources */,
 				A06500000000000000000002 /* PhotoMapMarkerTests.swift in Sources */,
 				C0DE0304212F000100000304 /* CountryDayTests.swift in Sources */,
+				607A00000000000000000007 /* RecordingWidgetTests.swift in Sources */,
 				C0DE04020000000000000002 /* WatchLocationSyncTests.swift in Sources */,
 				D1730000000000000000C002 /* RecordingHandoffTests.swift in Sources */,
 				CA1E00860000000000000003 /* CalendarEventDraftTests.swift in Sources */,
@@ -1459,6 +1476,7 @@
 				0D1D00000000000000000102 /* DayDistanceTests.swift in Sources */,
 				0B0A00000000000000000108 /* StoreKitQASessionTests.swift in Sources */,
 				0B0A00000000000000000F08 /* SwitchToLifetimeStoreKitTests.swift in Sources */,
+				0B0A00000000000000000F6B /* OnboardingTrialRecordingTests.swift in Sources */,
 				A857B5F352054A2C9C6AEA1D /* SavedPlaceImportTests.swift in Sources */,
 				54EC7C2E1B7D4635BF1F1422 /* SavedPlaceManagementTests.swift in Sources */,
 				D5E7A1580000000000000158 /* ExportRoundTripTests.swift in Sources */,

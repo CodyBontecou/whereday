@@ -119,6 +119,11 @@ struct IsoMeApp: App {
             manualVisitRouter.open(url)
         case "stop":
             NotificationCenter.default.post(name: .stopTracking, object: nil)
+        case RecordingLinkAction.host:
+            // During setup the link just opens the app; setup asks about recording itself.
+            if let action = RecordingLinkAction(url: url), UserDefaults.standard.bool(forKey: "hasCompletedOnboarding") {
+                RecordingConfirmationRequest.shared.open(action)
+            }
         case "atlas":
             if let tab = MainTabOpenRequest.tab(forHost: url.host) { MainTabOpenRequest.shared.open(tab) }
         default:

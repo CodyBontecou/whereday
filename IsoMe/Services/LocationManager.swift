@@ -113,9 +113,48 @@ final class LocationManager: NSObject, ObservableObject {
         }
     }
 
+    /// Whether recording access is confirmed. Tests replace it.
+    var hasRecordingAccess: () -> Bool = { StoreManager.shared.canTrack }
+
+    static let startWhenLocationAllowedKey = "startRecordingWhenLocationAllowed"
+
+    /// Setup finished with recording access but without location permission: recording starts once,
+    /// as soon as location is allowed. Cleared by a manual start or stop, when access ends, and on Erase All Data.
+    @Published private(set) var startsWhenLocationAllowed = false
+
+    /// Arms the flag for someone who just finished setup. Does nothing without recording access, with
+    /// permission already granted, or while recording.
+    func armStartWhenLocationAllowed() {
+        guard hasRecordingAccess(), !hasLocationPermission, !isTrackingEnabled else { return }
+        setStartsWhenLocationAllowed(true)
+    }
+
+    func clearStartWhenLocationAllowed() {
+        setStartsWhenLocationAllowed(false)
+    }
+
+    private func setStartsWhenLocationAllowed(_ value: Bool) {
+        guard startsWhenLocationAllowed != value else { return }
+        startsWhenLocationAllowed = value
+        if value {
+            defaults.set(true, forKey: Self.startWhenLocationAllowedKey)
+        } else {
+            defaults.removeObject(forKey: Self.startWhenLocationAllowedKey)
+        }
+    }
+
+    /// Starts recording once when the flag is set, location is allowed and recording access is confirmed.
+    func startIfWaitingForLocation() {
+        guard startsWhenLocationAllowed, hasLocationPermission, hasRecordingAccess() else { return }
+        setStartsWhenLocationAllowed(false)
+        guard !isTrackingEnabled else { return }
+        startTracking(reason: .permissionGranted)
+    }
+
     /// Drops the persisted active-session pointer, e.g. after Erase All Data deleted the session it named.
     func forgetActiveRecordingSession() {
         activeRecordingSessionID = nil
+        clearStartWhenLocationAllowed()
     }
 
     private var usesMetricDistanceUnits: Bool {
@@ -137,14 +176,19 @@ final class LocationManager: NSObject, ObservableObject {
     /// Where tracking state and preferences persist. The app uses `.standard`; tests pass a suite of their own
     /// so they never touch the host app's `isTrackingEnabled` or `activeRecordingSessionID`.
     private let defaults: UserDefaults
+    /// Where the Recording widget's snapshot goes: the App Group, except in tests.
+    private let recordingWidgetDefaults: UserDefaults?
 
     /// - Parameters:
     ///   - defaults: Storage for `isTrackingEnabled`, `activeRecordingSessionID`, `stopAfterHours`,
     ///     `distanceFilter`, `isLiveActivityEnabled`, and the preferences this manager reads.
     ///   - registersAsShared: Whether this instance becomes `LocationManager.shared`. Tests pass `false`
-    ///     so a test manager never replaces the host app's.
-    init(defaults: UserDefaults = .standard, registersAsShared: Bool = true) {
+    ///     so a test manager never replaces the host app's, and never hears from the device's Core Location.
+    ///   - recordingWidgetDefaults: Where the Recording widget reads its snapshot.
+    init(defaults: UserDefaults = .standard, registersAsShared: Bool = true,
+         recordingWidgetDefaults: UserDefaults? = UserDefaults(suiteName: RecordingWidgetSnapshot.appGroupIdentifier)) {
         self.defaults = defaults
+        self.recordingWidgetDefaults = recordingWidgetDefaults
         super.init()
         if registersAsShared {
             Self.shared = self
@@ -154,7 +198,9 @@ final class LocationManager: NSObject, ObservableObject {
                 self?.applySharedRecordingIntent(intent) ?? false
             }
         }
-        locationManager.delegate = self
+        // A test manager only gets the fixes its test hands it: with location allowed on the simulator, the
+        // device's own fixes and permission callbacks would otherwise start tracking and mix in.
+        if registersAsShared { locationManager.delegate = self }
         locationManager.allowsBackgroundLocationUpdates = true
         locationManager.pausesLocationUpdatesAutomatically = false
         locationManager.desiredAccuracy = kCLLocationAccuracyBest
@@ -163,6 +209,7 @@ final class LocationManager: NSObject, ObservableObject {
         let store = StoreManager.shared
         resumeAfterAccessResolution = defaults.bool(forKey: "isTrackingEnabled")
         isTrackingEnabled = resumeAfterAccessResolution && store.canTrack
+        startsWhenLocationAllowed = defaults.bool(forKey: Self.startWhenLocationAllowedKey)
         accessObserver = store.objectWillChange.sink { [weak self] in
             Task { @MainActor in
                 guard let self else { return }
@@ -172,8 +219,11 @@ final class LocationManager: NSObject, ObservableObject {
                         self.resumeAfterAccessResolution = false
                         self.startTracking(reason: .relaunch)
                     }
+                    self.startIfWaitingForLocation()
                 } else if self.isTrackingEnabled {
                     self.stopTracking(reason: .accessEnded)
+                } else if store.hasResolvedEntitlements {
+                    self.clearStartWhenLocationAllowed()
                 }
                 if Self.shared === self { SharedRecordingControl.shared.flush() }
             }
@@ -221,6 +271,22 @@ final class LocationManager: NSObject, ObservableObject {
         if isTrackingEnabled && hasLocationPermission {
             startTracking(reason: .relaunch)
         }
+        // Permission may have been granted while the app was closed.
+        startIfWaitingForLocation()
+    }
+
+    /// The one definition of recording behind the Recording widget and the confirmation its link opens.
+    enum RecordingState {
+        case recording
+        /// Tracking is on but location isn't allowed: nothing is recorded. The session stays open and
+        /// tracking resumes once location is allowed again.
+        case interrupted
+        case stopped
+    }
+
+    var recordingState: RecordingState {
+        guard isTrackingEnabled else { return .stopped }
+        return hasLocationPermission ? .recording : .interrupted
     }
 
     /// Whether a paired Apple Watch may stand by (#173): recording here with
@@ -235,6 +301,7 @@ final class LocationManager: NSObject, ObservableObject {
         self.modelContext = context
         reconcileOpenVisits()
         reconcileRecordingSessions()
+        publishRecordingWidgetSnapshot()
         if Self.shared === self { SharedRecordingControl.shared.flush() }
     }
 
@@ -357,11 +424,12 @@ final class LocationManager: NSObject, ObservableObject {
     }
 
     func startTracking() {
+        clearStartWhenLocationAllowed()
         startTracking(reason: .user)
     }
 
     private func startTracking(reason: TrackingChangeReason) {
-        guard StoreManager.shared.canTrack else {
+        guard hasRecordingAccess() else {
             NotificationCenter.default.post(name: .trackingAccessRequired, object: nil)
             return
         }
@@ -413,11 +481,13 @@ final class LocationManager: NSObject, ObservableObject {
     }
 
     func stopTracking() {
+        clearStartWhenLocationAllowed()
         stopTracking(reason: .user)
     }
 
     private func stopTracking(reason: TrackingChangeReason) {
         resumeAfterAccessResolution = false
+        if reason == .accessEnded { clearStartWhenLocationAllowed() }
         let control = SharedRecordingControl.shared
         let endedAt = control.isApplying && control.intent?.isRecording == false
             ? (control.intent?.changedAt ?? Date()) : Date()
@@ -1364,6 +1434,8 @@ final class LocationManager: NSObject, ObservableObject {
     func syncDataToWatch() {
         guard let context = modelContext else { return }
 
+        publishRecordingWidgetSnapshot()
+
         // Get today's date range
         let calendar = Calendar.current
         let startOfToday = calendar.startOfDay(for: Date())
@@ -1420,6 +1492,15 @@ final class LocationManager: NSObject, ObservableObject {
         WidgetCenter.shared.reloadAllTimelines()
     }
 
+    /// Tells the Recording widget whether recording is on and since when. Waits for the journal, which
+    /// knows when a recording resumed at launch really started.
+    func publishRecordingWidgetSnapshot() {
+        guard modelContext != nil else { return }
+        let isRecording = recordingState == .recording
+        RecordingWidgetSnapshot(isRecording: isRecording, startedAt: isRecording ? trackingStartTime : nil)
+            .publish(to: recordingWidgetDefaults)
+    }
+
     /// Asks the Atlas widget helper to refresh, at most every 10 minutes while tracking;
     /// other country-day changes call `AtlasWidgetPublisher.requestRefresh()` themselves.
     private func publishAtlasWidgetSnapshotIfDue(now: Date = Date()) {
@@ -1450,6 +1531,7 @@ extension LocationManager: CLLocationManagerDelegate {
 
             if previousStatus != authorizationStatus || previousAccuracy != accuracyAuthorization {
                 Self.logAuthorizationChange(status: authorizationStatus, accuracy: accuracyAuthorization)
+                publishRecordingWidgetSnapshot()
             }
 
             if Self.shared === self { SharedRecordingControl.shared.flush() }
@@ -1457,6 +1539,7 @@ extension LocationManager: CLLocationManagerDelegate {
                 // Reattach the CL APIs once permission lands
                 startTracking(reason: .permissionGranted)
             }
+            startIfWaitingForLocation()
         }
     }
 
