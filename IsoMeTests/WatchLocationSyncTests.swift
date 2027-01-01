@@ -84,9 +84,12 @@ final class WatchLocationSyncTests: XCTestCase {
 
     func testRecordedPlacesSurviveRelaunchAndEncodeForPhone() throws {
         var state = WatchLocationSyncState(deviceID: UUID())
-        XCTAssertTrue(state.recordPoint(point(seconds: 0)))
+        XCTAssertFalse(state.recordPoint(point(seconds: 0)))
+        // The pending stay survives a relaunch before it lasts long enough.
+        state = try JSONDecoder().decode(WatchLocationSyncState.self, from: JSONEncoder().encode(state))
         XCTAssertFalse(state.recordPoint(point(seconds: 10, latitude: 35.00001)))
-        XCTAssertTrue(state.recordPoint(point(seconds: 60, latitude: 35.002)))
+        XCTAssertTrue(state.recordPoint(point(seconds: 360)))
+        XCTAssertTrue(state.recordPoint(point(seconds: 420, latitude: 35.002)))
         let restored = try JSONDecoder().decode(
             WatchLocationSyncState.self, from: JSONEncoder().encode(state)
         )
@@ -98,22 +101,22 @@ final class WatchLocationSyncTests: XCTestCase {
         let received = try JSONDecoder().decode(
             WatchLocationSyncPayload.self, from: JSONEncoder().encode(payload)
         )
-        XCTAssertEqual(received.visits.count, 2)
+        XCTAssertEqual(received.visits.count, 1)
         XCTAssertEqual(received.visits[0].arrivedAt, start)
-        XCTAssertEqual(received.visits[0].departedAt, start.addingTimeInterval(60))
-        XCTAssertNil(received.visits[1].departedAt)
-        XCTAssertEqual(received.points.count, 3)
+        XCTAssertEqual(received.visits[0].departedAt, start.addingTimeInterval(420))
+        XCTAssertEqual(received.points.count, 4)
     }
 
     func testArrivalAckDoesNotDiscardDepartureRecordedInFlight() throws {
         var state = WatchLocationSyncState(deviceID: UUID())
         state.recordPoint(point(seconds: 0))
+        state.recordPoint(point(seconds: 360))
         let arrival = transfer(state, sequence: 1)
         state.pendingTransfers.append(arrival)
-        state.recordPoint(point(seconds: 60, latitude: 35.002))
+        state.recordPoint(point(seconds: 420, latitude: 35.002))
         let closedVisit = state.visits[0]
         state.acknowledge(arrival)
-        XCTAssertEqual(state.visits.count, 2)
+        XCTAssertEqual(state.visits.count, 1)
         XCTAssertEqual(state.visits[0], closedVisit)
         XCTAssertEqual(state.points.count, 1)
 
@@ -122,8 +125,7 @@ final class WatchLocationSyncTests: XCTestCase {
         let departure = transfer(state, sequence: 2)
         state.pendingTransfers.append(departure)
         state.acknowledge(departure)
-        XCTAssertEqual(state.visits.count, 1)
-        XCTAssertNil(state.visits[0].departedAt)
+        XCTAssertTrue(state.visits.isEmpty)
         XCTAssertTrue(state.points.isEmpty)
     }
 
@@ -131,11 +133,12 @@ final class WatchLocationSyncTests: XCTestCase {
         var state = WatchLocationSyncState(deviceID: UUID())
         state.sessions = [.init(id: sessionID, startedAt: start, endedAt: nil)]
         state.recordPoint(point(seconds: 0))
+        state.recordPoint(point(seconds: 360))
         let arrival = transfer(state, sequence: 1)
-        state.endVisit(at: start.addingTimeInterval(30))
-        state.sessions[0].endedAt = start.addingTimeInterval(30)
+        state.endVisit(at: start.addingTimeInterval(400))
+        state.sessions[0].endedAt = start.addingTimeInterval(400)
         state.acknowledge(arrival)
-        XCTAssertEqual(state.visits[0].departedAt, start.addingTimeInterval(30))
+        XCTAssertEqual(state.visits[0].departedAt, start.addingTimeInterval(400))
         XCTAssertEqual(state.sessions.count, 1)
         state.acknowledge(transfer(state, sequence: 2))
         XCTAssertTrue(state.visits.isEmpty)
@@ -145,15 +148,16 @@ final class WatchLocationSyncTests: XCTestCase {
     func testOutOfOrderAcknowledgementsKeepOtherTransferSnapshots() {
         var state = WatchLocationSyncState(deviceID: UUID())
         state.recordPoint(point(seconds: 0))
+        state.recordPoint(point(seconds: 360))
         let first = transfer(state, sequence: 1)
-        state.recordPoint(point(seconds: 60, latitude: 35.002))
+        state.recordPoint(point(seconds: 420, latitude: 35.002))
         let second = transfer(state, sequence: 2)
         state.pendingTransfers = [first, second]
         state.acknowledge(second)
         XCTAssertEqual(state.pendingTransfers.map(\.sequence), [1])
         state.acknowledge(first)
         XCTAssertTrue(state.pendingTransfers.isEmpty)
-        XCTAssertEqual(state.visits.count, 1)
+        XCTAssertTrue(state.visits.isEmpty)
         XCTAssertEqual(state.lastAckedSequence, 2)
     }
 
@@ -164,32 +168,35 @@ final class WatchLocationSyncTests: XCTestCase {
         """
         var state = try JSONDecoder().decode(WatchLocationSyncState.self, from: Data(json.utf8))
         state.recordPoint(point(seconds: 0))
-        state.endVisit(at: start.addingTimeInterval(10))
+        state.recordPoint(point(seconds: 360))
+        state.endVisit(at: start.addingTimeInterval(400))
         state.acknowledge(state.pendingTransfers[0])
         XCTAssertEqual(state.visits.count, 1)
-        XCTAssertEqual(state.points.count, 1)
+        XCTAssertEqual(state.points.count, 2)
     }
 
     func testOlderLocationCannotCloseVisitBeforeArrival() {
         var state = WatchLocationSyncState(deviceID: UUID())
-        state.recordPoint(point(seconds: 60))
-        XCTAssertFalse(state.recordPoint(point(seconds: 0, latitude: 35.002)))
+        state.recordPoint(point(seconds: 0))
+        state.recordPoint(point(seconds: 360))
+        XCTAssertFalse(state.recordPoint(point(seconds: -60, latitude: 35.002)))
         XCTAssertEqual(state.visits.count, 1)
         XCTAssertNil(state.visits[0].departedAt)
     }
 
     func testUpgradeRecoversVisitsFromLegacyQueuedPointsOnce() throws {
         var state = WatchLocationSyncState(deviceID: UUID())
-        state.points = [point(seconds: 0), point(seconds: 60, latitude: 35.002)]
+        state.points = [point(seconds: 0), point(seconds: 360), point(seconds: 420, latitude: 35.002),
+                        point(seconds: 1000, latitude: 35.002)]
         var json = try XCTUnwrap(JSONSerialization.jsonObject(with: JSONEncoder().encode(state)) as? [String: Any])
         json.removeValue(forKey: "visitRecordingVersion")
         let recovered = try JSONDecoder().decode(
             WatchLocationSyncState.self, from: JSONSerialization.data(withJSONObject: json)
         )
         XCTAssertEqual(recovered.visits.count, 2)
-        XCTAssertEqual(recovered.points.count, 2)
-        XCTAssertEqual(recovered.visits[0].departedAt, start.addingTimeInterval(60))
-        XCTAssertEqual(recovered.visits[1].departedAt, start.addingTimeInterval(60))
+        XCTAssertEqual(recovered.points.count, 4)
+        XCTAssertEqual(recovered.visits[0].departedAt, start.addingTimeInterval(420))
+        XCTAssertEqual(recovered.visits[1].departedAt, start.addingTimeInterval(1000))
         let restored = try JSONDecoder().decode(WatchLocationSyncState.self, from: JSONEncoder().encode(recovered))
         XCTAssertEqual(restored.visits, recovered.visits)
     }
@@ -197,15 +204,81 @@ final class WatchLocationSyncTests: XCTestCase {
     func testModernQueueDoesNotRecreateVisitsFromRemainingBatchedPoints() throws {
         var state = WatchLocationSyncState(deviceID: UUID())
         state.recordPoint(point(seconds: 0))
-        state.endVisit(at: start.addingTimeInterval(60))
+        state.recordPoint(point(seconds: 360))
+        state.endVisit(at: start.addingTimeInterval(400))
         var firstBatch = transfer(state, sequence: 1)
         // Simulate a payload whose visit is included but whose point is in a later batch.
         firstBatch.pointIDs = []
         state.acknowledge(firstBatch)
         XCTAssertTrue(state.visits.isEmpty)
-        XCTAssertEqual(state.points.count, 1)
+        XCTAssertEqual(state.points.count, 2)
         let restored = try JSONDecoder().decode(WatchLocationSyncState.self, from: JSONEncoder().encode(state))
         XCTAssertTrue(restored.visits.isEmpty)
+    }
+
+    // MARK: - #620 false stops
+
+    private func walk(_ state: inout WatchLocationSyncState, from: Double, to: Double, step: Double = 10) {
+        // ~1.4 m/s northwards, a fix every `step` seconds.
+        for t in stride(from: from, through: to, by: step) {
+            state.recordPoint(point(seconds: t, latitude: 35 + t * 1.4 / 111_000))
+        }
+    }
+
+    func testSteadyMovementProducesNoVisitsAndKeepsEveryPoint() {
+        var state = WatchLocationSyncState(deviceID: UUID())
+        walk(&state, from: 0, to: 600)
+        XCTAssertTrue(state.visits.isEmpty)
+        XCTAssertEqual(state.points.count, 61)
+        state.endVisit(at: start.addingTimeInterval(600))
+        XCTAssertTrue(state.visits.isEmpty, "a recording that ends while moving leaves no 0-minute visit")
+        XCTAssertEqual(state.points.count, 61)
+    }
+
+    func testMoveStayMoveProducesExactlyOneVisitWithCorrectTimes() {
+        var state = WatchLocationSyncState(deviceID: UUID())
+        walk(&state, from: 0, to: 300)
+        let stopLatitude = 35 + 300 * 1.4 / 111_000
+        // Stay put for 8 minutes with GPS jitter of a few metres.
+        for t in stride(from: 310.0, through: 780, by: 10) {
+            let jitter = (Int(t) / 10 % 2 == 0 ? 1 : -1) * 0.00003
+            state.recordPoint(point(seconds: t, latitude: stopLatitude + jitter))
+        }
+        XCTAssertEqual(state.visits.count, 1, "jitter during the stay does not split it")
+        XCTAssertNil(state.visits[0].departedAt)
+        walk2(&state, latitude: stopLatitude, from: 790, to: 1200)
+        state.endVisit(at: start.addingTimeInterval(1200))
+        XCTAssertEqual(state.visits.count, 1)
+        // The stop began at t=300; the arrival is within one 50 m settle step of it.
+        XCTAssertGreaterThanOrEqual(state.visits[0].arrivedAt, start.addingTimeInterval(260))
+        XCTAssertLessThanOrEqual(state.visits[0].arrivedAt, start.addingTimeInterval(300))
+        let departure = state.visits[0].departedAt ?? .distantPast
+        XCTAssertGreaterThan(departure, start.addingTimeInterval(780))
+        XCTAssertLessThan(departure, start.addingTimeInterval(900))
+        XCTAssertEqual(state.points.count, 31 + 48 + 42)
+    }
+
+    private func walk2(_ state: inout WatchLocationSyncState, latitude: Double, from: Double, to: Double) {
+        for t in stride(from: from, through: to, by: 10) {
+            state.recordPoint(point(seconds: t, latitude: latitude + (t - from + 10) * 1.4 / 111_000))
+        }
+    }
+
+    func testStayShorterThanMinimumIsNotAVisit() {
+        var state = WatchLocationSyncState(deviceID: UUID())
+        state.recordPoint(point(seconds: 0))
+        state.recordPoint(point(seconds: 120))
+        state.endVisit(at: start.addingTimeInterval(200))
+        XCTAssertTrue(state.visits.isEmpty)
+    }
+
+    func testStayEndedByStoppingBeforeAnotherPointStillCounts() {
+        var state = WatchLocationSyncState(deviceID: UUID())
+        state.recordPoint(point(seconds: 0))
+        state.recordPoint(point(seconds: 200))
+        state.endVisit(at: start.addingTimeInterval(400))
+        XCTAssertEqual(state.visits.count, 1)
+        XCTAssertEqual(state.visits[0].departedAt, start.addingTimeInterval(400))
     }
 
     private func point(seconds: TimeInterval, latitude: Double = 35) -> WatchLocationSyncPoint {
@@ -433,9 +506,11 @@ final class WatchLocationSyncImportTests: XCTestCase {
         var queue = WatchLocationSyncState(deviceID: UUID())
         let start = Date(timeIntervalSince1970: 1_800_000_000)
         let sessionID = UUID()
-        queue.recordPoint(.init(id: UUID(), sessionID: sessionID, latitude: 35,
-                                longitude: 139, timestamp: start, altitude: nil,
-                                speed: nil, horizontalAccuracy: 5))
+        for seconds in [0.0, 360] {
+            queue.recordPoint(.init(id: UUID(), sessionID: sessionID, latitude: 35,
+                                    longitude: 139, timestamp: start.addingTimeInterval(seconds), altitude: nil,
+                                    speed: nil, horizontalAccuracy: 5))
+        }
         func payload(sequence: Int, includePoints: Bool) -> WatchLocationSyncPayload {
             WatchLocationSyncPayload(deviceID: queue.deviceID, sequence: sequence,
                                      isTrackingEnabled: true, activeSessionID: sessionID,
@@ -446,21 +521,94 @@ final class WatchLocationSyncImportTests: XCTestCase {
         XCTAssertTrue(receiver.importPayload(arrival).succeeded)
         XCTAssertEqual(receiver.importPayload(arrival).importedVisitCount, 0)
         XCTAssertEqual(try container.mainContext.fetchCount(FetchDescriptor<Visit>()), 1)
-        XCTAssertEqual(try container.mainContext.fetchCount(FetchDescriptor<LocationPoint>()), 1)
+        XCTAssertEqual(try container.mainContext.fetchCount(FetchDescriptor<LocationPoint>()), 2)
 
-        queue.endVisit(at: start.addingTimeInterval(60))
+        queue.endVisit(at: start.addingTimeInterval(600))
         let refreshed = expectation(forNotification: .watchLocationDataImported, object: nil)
         let departure = payload(sequence: 2, includePoints: false)
         XCTAssertTrue(receiver.importPayload(departure).succeeded)
         wait(for: [refreshed], timeout: 1)
         let visit = try XCTUnwrap(container.mainContext.fetch(FetchDescriptor<Visit>()).first)
         XCTAssertEqual(visit.id, queue.visits[0].id)
-        XCTAssertEqual(visit.departedAt, start.addingTimeInterval(60))
+        XCTAssertEqual(visit.departedAt, start.addingTimeInterval(600))
 
         // A delayed arrival payload must not reopen a completed visit.
         XCTAssertTrue(receiver.importPayload(arrival).succeeded)
-        XCTAssertEqual(visit.departedAt, start.addingTimeInterval(60))
+        XCTAssertEqual(visit.departedAt, start.addingTimeInterval(600))
         XCTAssertEqual(try container.mainContext.fetchCount(FetchDescriptor<Visit>()), 1)
+    }
+
+    // MARK: - #620 false stops from an older Watch
+
+    private func oldWatchPayload(stops: [WatchLocationSyncVisit], sequence: Int = 1) -> WatchLocationSyncPayload {
+        WatchLocationSyncPayload(deviceID: UUID(), sequence: sequence, isTrackingEnabled: true,
+                                 activeSessionID: nil, sessions: [], points: [], visits: stops)
+    }
+
+    private func stop(at seconds: Double, minutes: Double?) -> WatchLocationSyncVisit {
+        let start = Date(timeIntervalSince1970: 1_800_000_000).addingTimeInterval(seconds)
+        return WatchLocationSyncVisit(id: UUID(), latitude: 35 + seconds / 100_000, longitude: 139,
+                                      arrivedAt: start, departedAt: minutes.map { start.addingTimeInterval($0 * 60) },
+                                      horizontalAccuracy: 5)
+    }
+
+    func testImportSkipsClosedStopsShorterThanMinimumStay() throws {
+        let container = try snapshotContainer()
+        let receiver = WatchLocationSyncReceiver()
+        receiver.configure(modelContainer: container, activatesConnectivity: false)
+        let falseStops = (0..<8).map { stop(at: Double($0) * 20, minutes: 0) }
+        let real = stop(at: 1000, minutes: 12)
+        let ack = receiver.importPayload(oldWatchPayload(stops: falseStops + [real]))
+        XCTAssertTrue(ack.succeeded)
+        XCTAssertEqual(ack.importedVisitCount, 1)
+        let visits = try container.mainContext.fetch(FetchDescriptor<Visit>())
+        XCTAssertEqual(visits.map(\.id), [real.id])
+    }
+
+    func testOldWatchArrivalThenShortDeparturePurgesTheStopAndRedeliveryDoesNotRecreateIt() throws {
+        let container = try snapshotContainer()
+        let receiver = WatchLocationSyncReceiver()
+        receiver.configure(modelContainer: container, activatesConnectivity: false)
+        var falseStop = stop(at: 0, minutes: nil)
+        XCTAssertEqual(receiver.importPayload(oldWatchPayload(stops: [falseStop])).importedVisitCount, 1)
+        falseStop.departedAt = falseStop.arrivedAt.addingTimeInterval(30)
+        XCTAssertTrue(receiver.importPayload(oldWatchPayload(stops: [falseStop], sequence: 2)).succeeded)
+        XCTAssertEqual(try container.mainContext.fetchCount(FetchDescriptor<Visit>()), 0)
+        XCTAssertTrue(receiver.importPayload(oldWatchPayload(stops: [falseStop], sequence: 2)).succeeded)
+        XCTAssertEqual(try container.mainContext.fetchCount(FetchDescriptor<Visit>()), 0)
+    }
+
+    func testCleanupRemovesOnlyUntouchedShortWatchVisitsAndIsRepeatable() throws {
+        let container = try snapshotContainer()
+        let context = container.mainContext
+        func watchVisit(_ seconds: Double, minutes: Double?) -> Visit {
+            let dto = stop(at: seconds, minutes: minutes)
+            let visit = Visit(id: dto.id, latitude: dto.latitude, longitude: dto.longitude,
+                              arrivedAt: dto.arrivedAt, departedAt: dto.departedAt)
+            visit.recordedOnWatch = true
+            context.insert(visit)
+            return visit
+        }
+        let removable = watchVisit(0, minutes: 0)
+        let named = watchVisit(100, minutes: 1); named.customName = "Cafe"
+        let noted = watchVisit(200, minutes: 1); noted.notes = "keep"
+        let confirmed = watchVisit(300, minutes: 1); confirmed.confirmationStatus = .confirmed
+        let saved = watchVisit(400, minutes: 1); saved.placeSource = .userEntered
+        let manual = watchVisit(500, minutes: 1); manual.source = .manual
+        let long = watchVisit(600, minutes: 10)
+        let open = watchVisit(700, minutes: nil)
+        let phone = Visit(latitude: 35, longitude: 139, arrivedAt: Date(timeIntervalSince1970: 1_800_000_000),
+                          departedAt: Date(timeIntervalSince1970: 1_800_000_030))
+        context.insert(phone)
+        context.insert(LocationPoint(latitude: 35, longitude: 139, timestamp: removable.arrivedAt, horizontalAccuracy: 5))
+        try context.save()
+
+        XCTAssertEqual(try WatchFalseStopCleanup.falseStops(in: context).map(\.id), [removable.id])
+        XCTAssertEqual(try WatchFalseStopCleanup.remove(in: context), 1)
+        XCTAssertEqual(try WatchFalseStopCleanup.remove(in: context), 0)
+        let left = Set(try context.fetch(FetchDescriptor<Visit>()).map(\.id))
+        XCTAssertEqual(left, Set([named, noted, confirmed, saved, manual, long, open, phone].map(\.id)))
+        XCTAssertEqual(try context.fetchCount(FetchDescriptor<LocationPoint>()), 1)
     }
 }
 #endif

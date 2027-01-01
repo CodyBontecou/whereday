@@ -262,7 +262,9 @@ final class RecordingHandoffTests: XCTestCase {
         var queue = WatchLocationSyncState(deviceID: UUID())
         // Two back-to-back stays 120 m apart: within the duplicate distance, but distinct.
         queue.recordPoint(point(0, latitude: 35))
+        queue.recordPoint(point(400, latitude: 35))
         queue.recordPoint(point(600, latitude: 35.00108))
+        queue.recordPoint(point(1000, latitude: 35.00108))
         queue.endVisit(at: t0.addingTimeInterval(1200))
         let ack = receiver.importPayload(try XCTUnwrap(queue.makePayload()))
         XCTAssertEqual(ack.importedVisitCount, 2)
@@ -284,6 +286,7 @@ final class RecordingHandoffTests: XCTestCase {
         try context.save()
         var queue = WatchLocationSyncState(deviceID: UUID())
         queue.recordPoint(point(60))
+        queue.recordPoint(point(400))
         XCTAssertEqual(receiver.importPayload(try XCTUnwrap(queue.makePayload())).mergedVisitCount, 1)
         XCTAssertEqual(store.phoneVisitID(forWatchVisit: queue.visits[0].id), phoneVisit.id)
 

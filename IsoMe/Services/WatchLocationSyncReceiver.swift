@@ -18,7 +18,10 @@ final class WatchLocationSyncReceiver: NSObject, ObservableObject {
         if visitObservers.isEmpty {
             for name in [Notification.Name.manualVisitsChanged, .watchLocationDataImported, .appDidBecomeActive] {
                 visitObservers.append(NotificationCenter.default.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
-                    Task { @MainActor in self?.publishManualVisitSnapshot() }
+                    Task { @MainActor in
+                        self?.publishManualVisitSnapshot()
+                        if name == .appDidBecomeActive { LocationManager.shared?.geocodePendingWatchVisits() }
+                    }
                 })
             }
         }
@@ -256,6 +259,7 @@ final class WatchLocationSyncReceiver: NSObject, ObservableObject {
             var mergedPointCount = 0
             var mergedVisitCount = 0
             var updatedVisit = false
+            var skippedFalseStopCount = 0
             // Moments this iPhone recorded itself are stored once: its own points win.
             let redundantPointIDs = RecordingOverlapMerge.redundantPointIDs(payload.points, coverage: handoff.coverage)
 
@@ -311,6 +315,13 @@ final class WatchLocationSyncReceiver: NSObject, ObservableObject {
 
             for visitDTO in payload.visits {
                 if let visit = try visit(withID: visitDTO.id, in: modelContext) {
+                    defer {
+                        // An older Watch closes a false stop after sending its arrival (#620).
+                        if WatchFalseStopCleanup.isFalseStop(visit) {
+                            modelContext.delete(visit)
+                            updatedVisit = true
+                        }
+                    }
                     if visit.arrivedAt > visitDTO.arrivedAt {
                         visit.arrivedAt = visitDTO.arrivedAt
                         updatedVisit = true
@@ -327,6 +338,10 @@ final class WatchLocationSyncReceiver: NSObject, ObservableObject {
                             updatedVisit = true
                         }
                     }
+                } else if WatchFalseStopCleanup.isShortStay(arrivedAt: visitDTO.arrivedAt, departedAt: visitDTO.departedAt) {
+                    // An older Watch saves a stop every 100 m of movement; never store those (#620).
+                    skippedFalseStopCount += 1
+                    continue
                 } else if let target = try phoneVisit(duplicating: visitDTO, in: modelContext) {
                     // The iPhone recorded this stay too: keep one visit and let the
                     // Watch fill only what the iPhone missed.
@@ -358,6 +373,14 @@ final class WatchLocationSyncReceiver: NSObject, ObservableObject {
             }
 
             try modelContext.save()
+
+            if skippedFalseStopCount > 0 {
+                LogManager.shared.info(
+                    "Apple Watch: skipped \(skippedFalseStopCount) stops shorter than the minimum stay",
+                    category: .watch
+                )
+            }
+            if importedVisitCount > 0 || updatedVisit { LocationManager.shared?.geocodePendingWatchVisits() }
 
             if mergedPointCount > 0 || mergedVisitCount > 0 {
                 LogManager.shared.info(
@@ -640,4 +663,41 @@ extension WatchLocationSyncReceiver: WCSessionDelegate {
 
 extension Notification.Name {
     static let watchLocationDataImported = Notification.Name("watchLocationDataImported")
+}
+
+/// Stops an older Apple Watch saved every 100 m of movement (#620): too short
+/// to be a visit by the rules both devices share.
+enum WatchFalseStopCleanup {
+    static func isShortStay(arrivedAt: Date, departedAt: Date?) -> Bool {
+        guard let departedAt else { return false }
+        return departedAt.timeIntervalSince(arrivedAt) < WatchStayRules.minimumStay
+    }
+
+    /// Recorded by the Watch, closed before the minimum stay, and never touched by the person.
+    /// Visits the Watch stop was folded into (recordedOnWatch nil) are never matched.
+    static func isFalseStop(_ visit: Visit) -> Bool {
+        guard visit.recordedOnWatch == true,
+              isShortStay(arrivedAt: visit.arrivedAt, departedAt: visit.departedAt),
+              visit.source == .automatic, visit.confirmationStatus == .unconfirmed,
+              visit.placeSource != .userEntered,
+              visit.originalLatitude == nil, visit.originalLocationName == nil,
+              visit.normalizedCustomName == nil,
+              visit.notes?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ?? true
+        else { return false }
+        return true
+    }
+
+    static func falseStops(in context: ModelContext) throws -> [Visit] {
+        let predicate = #Predicate<Visit> { $0.recordedOnWatch == true && $0.departedAt != nil }
+        return try context.fetch(FetchDescriptor<Visit>(predicate: predicate)).filter(isFalseStop)
+    }
+
+    /// Deletes matching visits only; route points stay. Running it again finds nothing.
+    @discardableResult
+    static func remove(in context: ModelContext) throws -> Int {
+        let stops = try falseStops(in: context)
+        stops.forEach(context.delete)
+        if !stops.isEmpty { try context.save() }
+        return stops.count
+    }
 }
