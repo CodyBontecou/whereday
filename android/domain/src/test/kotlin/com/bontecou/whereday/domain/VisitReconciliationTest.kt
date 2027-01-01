@@ -53,6 +53,43 @@ class VisitReconciliationTest {
         assertFalse(VisitReconciliation.shouldMerge(first,other.copy(arrivedAt=other.arrivedAt.plusSeconds(1)),now) {_,_->99.0})
         assertFalse(VisitReconciliation.shouldMerge(first,first,now))
     }
+    /** The plain rule the sweep replaces: the first earlier surviving stop, in order, that matches. */
+    private fun everyPair(visits:List<Visit>,now:Instant):List<Visit> {
+        val kept=mutableListOf<Visit>()
+        visits.forEach {source->
+            val index=kept.indexOfFirst {VisitReconciliation.shouldMerge(it,source,now)}
+            if(index<0) kept+=source else kept[index]=VisitReconciliation.merge(kept[index],source)
+        }
+        return kept
+    }
+    @Test fun oneSweepMergesExactlyWhatComparingEveryPairDoes() {
+        var merges=0
+        repeat(200) {seed->
+            val random=kotlin.random.Random(seed);var time=1_000_000L
+            val visits=List(150) {n->
+                time+=random.nextLong(0,4000)
+                val length=when(random.nextInt(10)) {0->null;1->random.nextLong(20_000,200_000);else->random.nextLong(0,3000)}
+                Visit("v%03d".format(n),Coordinate(18.0+random.nextInt(4)*0.0005,-66.0),Instant.ofEpochSecond(time),length?.let {Instant.ofEpochSecond(time+it)},
+                    name=listOf(null,"Cafe","Gym").random(random),notes=if(random.nextInt(4)==0) "note $n" else null,
+                    source=if(random.nextInt(4)==0) VisitSource.imported else VisitSource.automatic,confirmation=Confirmation.entries.random(random))
+            }.sortedWith(compareBy({it.arrivedAt},{it.id}))
+            // Some stops arrive after "now", as with a clock that was set back.
+            val at=Instant.ofEpochSecond(time-random.nextLong(0,20_000))
+            val sweep=DuplicateVisitSweep(at);val swept=LinkedHashMap<String,Visit>()
+            visits.forEach {visit->val merged=sweep.merge(visit);if(merged==null) swept[visit.id]=visit else {swept[merged.id]=merged;merges++}}
+            assertEquals("seed $seed",everyPair(visits,at),swept.values.toList())
+        }
+        assertTrue(merges>1000)
+    }
+    @Test(timeout=10_000) fun yearsOfRecordedStopsAreSweptInOnePass() {
+        var distances=0
+        val sweep=DuplicateVisitSweep(Instant.ofEpochSecond(2_000_000_000)) {a,b->distances++;a.distanceTo(b)}
+        repeat(100_000) {n->
+            val arrived=Instant.ofEpochSecond(n*10_000L)
+            assertNull(sweep.merge(Visit("v$n",Coordinate(18.0,-66.0),arrived,arrived.plusSeconds(3600))))
+        }
+        assertEquals("Stops hours apart are never even compared",0,distances)
+    }
     @Test fun inferredDeparturesUseNextArrivalAndClampFutureFallback() {
         val first=visit().copy(departedAt=null)
         assertEquals(first.arrivedAt.plusSeconds(100),VisitReconciliation.inferredDeparture(first,first.arrivedAt.plusSeconds(100),now))

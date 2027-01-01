@@ -187,10 +187,38 @@ class MapFirstHomeTest {
         assertEquals("p0",capped.getValue(day).first().id);assertEquals("p999",capped.getValue(day).last().id)
     }
 
-    @Test fun allTimeRangesListAtMostFourHundredDays() {
-        val now=at(12)
-        val days=MapRangeAggregation.days(HistoryRange(Instant.EPOCH,now),zone,now,Instant.EPOCH)
-        assertEquals(400,days.size);assertEquals(day,days.last())
+    @Test fun allTimeCoversEveryYearFromTheFirstRecordedDay() {
+        val now=at(12);val all=HistoryRange(Instant.parse("0001-01-01T00:00:00Z"),now)
+        val first=day.minusDays(1825)
+        val days=MapRangeAggregation.days(all,zone,now,first.atTime(9,0).toInstant(zone))
+        assertEquals(1826,days.size);assertEquals(first,days.first());assertEquals(day,days.last())
+        // Nothing recorded yet reads as today, never as the start of the calendar; one broken clock cannot list millennia.
+        assertEquals(listOf(day),MapRangeAggregation.days(all,zone,now,null))
+        assertEquals(36_525,MapRangeAggregation.days(all,zone,now,Instant.parse("0100-01-01T00:00:00Z")).size)
+    }
+
+    @Test(timeout=20_000) fun yearsOfUnnamedStopsAreCountedInFullAndQuickly() {
+        val now=at(23);val first=day.minusDays(1824)
+        val visits=(0 until 1825).flatMap {d->(0 until 5).map {n->
+            val arrived=first.plusDays(d.toLong()).atTime(6+n*3,0).toInstant(zone)
+            Visit("stop-$d-$n",Coordinate(37.7+n*0.02,-122.4),arrived,arrived.plusSeconds(3600))
+        }}
+        val summary=MapRangeAggregation.summarize(HistoryRange(Instant.parse("0001-01-01T00:00:00Z"),now),zone,now,visits,emptyMap())
+        assertEquals(1825,summary.days.size);assertEquals(9125,summary.visitCount)
+        // Five spots, each a single circle counting its days, rather than 9,125 circles reading "1".
+        assertEquals(List(5) {1825 to 1825},summary.places.map {it.days to it.visits})
+        assertEquals("stop-1824-0",summary.places.single {it.coordinate.latitude==37.7}.visit.id)
+    }
+
+    @Test fun onlyNearbyUnnamedStopsShareACircle() {
+        fun stop(id:String,hour:Int,coordinate:Coordinate,name:String?=null)=Visit(id,coordinate,at(hour),at(hour).plusSeconds(600),name=name)
+        val range=HistoryRange.days(day,day.plusDays(1),zone)
+        fun places(vararg visits:Visit)=MapRangeAggregation.summarize(range,zone,at(23),visits.toList(),emptyMap()).places.map {it.key to it.visits}.toSet()
+        // About 90 m and 130 m north of the first; a named place keeps its own circle.
+        assertEquals(setOf("a" to 2,"c" to 1,"Cafe" to 1),places(stop("a",6,Coordinate(18.0,-66.0)),stop("b",8,Coordinate(18.0008,-66.0)),
+            stop("c",10,Coordinate(17.9988,-66.0)),stop("d",12,Coordinate(18.0,-66.0),"Cafe")))
+        // The same 90 m eastwards near the pole spans far more longitude.
+        assertEquals(setOf("a" to 2),places(stop("a",6,Coordinate(70.0,25.0)),stop("b",8,Coordinate(70.0,25.0023))))
     }
 
     @Test fun replayAdvancesByItsSpeedAndStopsAtTheEnd() {

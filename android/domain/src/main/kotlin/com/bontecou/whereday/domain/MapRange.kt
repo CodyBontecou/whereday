@@ -47,14 +47,15 @@ class DayDistanceAccumulator(private val zone:ZoneId) {
 }
 
 object MapRangeAggregation {
-    /** Every day from the first to the last of the range, so empty days still get a chip. */
+    /** A century: longer spans only come from All's open start or a fix with a broken clock. */
+    private const val MAX_DAYS=36_525L
+    /** Every day from the first to the last of the range, so empty days still get a chip. All begins at the first recorded day. */
     fun days(range:HistoryRange,zone:ZoneId,now:Instant,firstRecorded:Instant?):List<LocalDate> {
         val upper=minOf(range.until.minusMillis(1),now).atZone(zone).toLocalDate()
         val lowerInstant=maxOf(range.from,firstRecorded ?: range.from)
         var lower=lowerInstant.atZone(zone).toLocalDate()
         if(lower>upper) lower=upper
-        // All-time ranges can span years; the strip shows the most recent 400 days at most.
-        if(java.time.temporal.ChronoUnit.DAYS.between(lower,upper)>399) lower=upper.minusDays(399)
+        if(java.time.temporal.ChronoUnit.DAYS.between(lower,upper)>=MAX_DAYS) lower=if(firstRecorded==null) upper else upper.minusDays(MAX_DAYS-1)
         return generateSequence(lower) {it.plusDays(1)}.takeWhile {it<=upper}.toList()
     }
 
@@ -77,18 +78,40 @@ object MapRangeAggregation {
             }
         }
         val days=rangeDays.map {day->
-            val story=DayStory.build(day,zone,overlapping[day].orEmpty(),emptyList(),now,0.0)
-            MapRangeDay(day,distances[day] ?: 0.0,byDay[day].orEmpty().size,story.placeCount,pointCounts[day] ?: 0,story.places)
+            val dayPlaces=overlapping[day]?.let {DayStory.build(day,zone,it,emptyList(),now,0.0).places}.orEmpty()
+            MapRangeDay(day,distances[day] ?: 0.0,byDay[day].orEmpty().size,dayPlaces.size,pointCounts[day] ?: 0,dayPlaces)
         }
+        // The range days whose Today lists each place, so a stay begun before the range or ending at midnight adds no day.
+        val spots=unnamedSpots(sorted)
+        val visitedDays=HashMap<String,Int>()
+        days.forEach {day->day.places.mapTo(HashSet()) {spots[it] ?: it}.forEach {visitedDays.merge(it,1,Int::plus)}}
         val crossing=rangeDays.sumOf {crossings[it] ?: 0.0}
         val inks=PlaceInks.index(sorted)
-        val places=sorted.groupBy(::placeKey).map {(key,stays)->
-            // The range days whose Today lists this place, so a stay begun before the range or ending at midnight adds no day.
-            val visitedDays=days.count {key in it.places}
+        val places=sorted.groupBy {visit->placeKey(visit).let {spots[it] ?: it}}.map {(key,stays)->
             val latest=stays.last()
-            MapRangePlace(key,latest.name?.trim()?.takeIf {it.isNotEmpty()},latest.coordinate,visitedDays,stays.size,inks.getValue(key),latest)
+            MapRangePlace(key,latest.name?.trim()?.takeIf {it.isNotEmpty()},latest.coordinate,visitedDays[key] ?: 0,stays.size,inks.getValue(key),latest)
         }.sortedByDescending {it.days}
         return MapRangeSummary(days,places,crossing)
+    }
+
+    /** Unnamed stops within 100 m of an earlier one share its circle, as visits to one named place do. Without this, years of
+     *  unnamed history stack thousands of "1" circles on the same few spots. Maps each such stop's id to its spot's first stop. */
+    private fun unnamedSpots(sorted:List<Visit>):Map<String,String> {
+        val cell=0.001 // Just over 100 m of latitude.
+        val grid=HashMap<Pair<Long,Long>,MutableList<Visit>>()
+        fun row(latitude:Double)=kotlin.math.floor(latitude/cell).toLong()
+        // Columns narrow towards the poles, so each row measures longitude at its own latitude.
+        fun column(row:Long,longitude:Double)=kotlin.math.floor(longitude*kotlin.math.cos(Math.toRadians(row*cell))/cell).toLong()
+        val spots=HashMap<String,String>()
+        for(visit in sorted) {
+            if(!visit.name.isNullOrBlank()) continue
+            val at=visit.coordinate;val home=row(at.latitude)
+            val near=(home-1..home+1).flatMap {r->val c=column(r,at.longitude);(c-1..c+1).flatMap {grid[r to it].orEmpty()}}
+                .map {it to it.coordinate.distanceTo(at)}.filter {it.second<=100}.minByOrNull {it.second}?.first
+            if(near==null) grid.getOrPut(home to column(home,at.longitude)) {mutableListOf()}+=visit
+            spots[visit.id]=(near ?: visit).id
+        }
+        return spots
     }
 
     /** Keeps at most [limit] fixes of one day's path, always including both ends, so 30D/All stays light to draw. */
