@@ -169,13 +169,14 @@ private data class ReusablePlaceReview(val candidate:SavedPlace,val existing:Lis
             } finally {busy=false}
         }
     }
-    fun persist(value:Visit,reuse:SavedPlaceReuseSave?=null,remember:Boolean=false,allowOverlap:Boolean=false,key:VisitSaveKey=saveKey) {
+    fun persist(value:Visit,reuse:SavedPlaceReuseSave?=null,remember:Boolean=false,allowOverlap:Boolean=false,key:VisitSaveKey=saveKey,confirming:Boolean=false) {
         if(!interactive() || busy || currentKey()!=key) return
         busy=true;error=null;overlapReview=null
         scope.launch {
             try {
                 val trim=trimOverlaps?.takeIf {visit==null && !allowOverlap}
                 if(trim!=null) trim(value,reuse) else save(value,reuse,remember,allowOverlap)
+                if(confirming) graph.succeeded(com.bontecou.whereday.domain.ReviewSuccess.visitConfirmed)
                 dismiss()
             }
             catch(e:Exception) {
@@ -194,7 +195,7 @@ private data class ReusablePlaceReview(val candidate:SavedPlace,val existing:Lis
             val key=draft to confirm
             val value=attempted?.takeIf {it.first==key}?.second ?: draft.build(visit,Instant.now(),confirm,mode).also {attempted=key to it}
             val reuse=if(needsReuse) saveKey.reuse ?: throw VisitEditorInputError(R.string.visit_error_reuse) else null
-            persist(value,reuse,draft.remembersPlace(visit,confirm))
+            persist(value,reuse,draft.remembersPlace(visit,confirm),confirming=confirm && visit?.confirmation==Confirmation.unconfirmed && value.confirmation==Confirmation.confirmed)
         } catch(e:IllegalArgumentException) {
             error=context.getString(when(e) {
             is InvalidVisitDraft->when(e.problem) {

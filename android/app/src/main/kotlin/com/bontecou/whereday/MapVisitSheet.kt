@@ -120,6 +120,7 @@ internal data class VisitCandidate(val id:String,val name:String,val address:Str
                         val updated=if(pick!=null) visit.correct(pick.coordinate,pick.name,pick.address,now)
                             else visit.copy(confirmation=Confirmation.confirmed,confirmedAt=visit.confirmedAt ?: now,updatedAt=now)
                         graph.history.saveVisit(updated,visit)
+                        if(visit.confirmation==Confirmation.unconfirmed) graph.succeeded(com.bontecou.whereday.domain.ReviewSuccess.visitConfirmed)
                         onClose()
                     } catch(e:CancellationException) {throw e} catch(_:Exception) {failed=true} finally {busy=false}
                 }

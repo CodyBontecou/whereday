@@ -126,7 +126,7 @@ internal suspend fun loadMonthRecap(graph:AppGraph,month:YearMonth,zone:ZoneId=Z
 }
 
 /** The Month recap board: a shareable paper card of small day dials and four figures, with no coordinates. */
-@Composable internal fun MonthRecapScreen(graph:AppGraph,metric:Boolean,onDone:()->Unit) {
+@Composable internal fun MonthRecapScreen(graph:AppGraph,metric:Boolean,onDone:(recordedDays:Int)->Unit) {
     val current=remember {YearMonth.now()}
     var offset by rememberSaveable {mutableIntStateOf(0)}
     val month=current.minusMonths(offset.toLong())
@@ -137,10 +137,12 @@ internal suspend fun loadMonthRecap(graph:AppGraph,month:YearMonth,zone:ZoneId=Z
     val scope=rememberCoroutineScope()
     val layer=rememberGraphicsLayer()
     val shareTitle=stringResource(R.string.recap_share)
-    androidx.activity.compose.BackHandler(onBack=onDone)
+    /** Days recorded in the recap on screen; 0 while loading or after a failed load. */
+    val close={onDone(recap?.recordedDays ?: 0)}
+    androidx.activity.compose.BackHandler(onBack=close)
     Column(Modifier.fillMaxSize().background(wd.container).semantics {testTagsAsResourceId=true}.testTag("month-recap")) {
         Row(Modifier.fillMaxWidth().statusBarsPadding().height(64.dp).padding(horizontal=4.dp),verticalAlignment=Alignment.CenterVertically) {
-            WdIconButton(Icons.AutoMirrored.Outlined.ArrowBack,stringResource(R.string.recap_done),onDone,Modifier.testTag("recap-close"))
+            WdIconButton(Icons.AutoMirrored.Outlined.ArrowBack,stringResource(R.string.recap_done),close,Modifier.testTag("recap-close"))
             Text(stringResource(R.string.recap_title),Modifier.weight(1f).semantics {heading()},style=MaterialTheme.typography.titleLarge.copy(fontFamily=androidx.compose.ui.text.font.FontFamily.Default,fontWeight=FontWeight.Normal,fontSize=22.sp),color=wd.textPrimary)
             WdIconButton(Icons.AutoMirrored.Outlined.KeyboardArrowLeft,stringResource(R.string.recap_previous),{offset++},Modifier.testTag("recap-previous"))
             WdIconButton(Icons.AutoMirrored.Outlined.KeyboardArrowRight,stringResource(R.string.recap_next),{if(offset>0) offset--},Modifier.testTag("recap-next"),enabled=offset>0)
@@ -162,7 +164,7 @@ internal suspend fun loadMonthRecap(graph:AppGraph,month:YearMonth,zone:ZoneId=Z
                         .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION),shareTitle))
                 }
             }},Modifier.weight(1f).heightIn(min=56.dp).testTag("recap-share"),emphasis=WdEmphasis.primary,enabled=recap!=null,icon=Icons.Outlined.Share)
-            WdButton(stringResource(R.string.recap_done),onDone,Modifier.width(IntrinsicSize.Max).heightIn(min=56.dp))
+            WdButton(stringResource(R.string.recap_done),close,Modifier.width(IntrinsicSize.Max).heightIn(min=56.dp))
         }
     }
 }

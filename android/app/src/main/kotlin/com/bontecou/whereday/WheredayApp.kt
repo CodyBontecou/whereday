@@ -246,7 +246,10 @@ internal fun WheredayApp(graph: AppGraph, journal: JournalViewModel, onRecord: (
                         // The map runs full-bleed under the status bar and the floating tab bar; its chrome keeps clear of both.
                         if(mapShown) CompositionLocalProvider(LocalMapChromePadding provides padding,LocalTabBarHidden provides tabBarHidden) {Box(Modifier.fillMaxSize()) {mapPage()}}
                         else Box(Modifier.padding(padding).consumeWindowInsets(padding).fillMaxSize()) {CompositionLocalProvider(LocalJournalRail provides railed) {
-                            if(recapOpen) MonthRecapScreen(graph,current.metric) {recapOpen=false}
+                            if(recapOpen) MonthRecapScreen(graph,current.metric) {days->
+                                recapOpen=false
+                                if(days>=com.bontecou.whereday.domain.MONTH_RECAP_MIN_DAYS) graph.succeeded(com.bontecou.whereday.domain.ReviewSuccess.monthRecap)
+                            }
                             else if(MainTabs.at(tab)==MainTab.settings || MainTabs.at(tab)==MainTab.archive && archiveSettings) settingsPage()
                             else when(MainTabs.at(tab)) {
                                 MainTab.map->timelinePage()

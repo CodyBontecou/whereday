@@ -4,10 +4,16 @@ import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
 
+const val MONTH_RECAP_MIN_DAYS=3
+
 /** A finished task that may lead to a review request. Mirrors iOS `AppReviewPromptSuccess`: only work the person
  * chose to do and saw succeed qualifies; backups, scheduled or background work never do. */
 enum class ReviewSuccess(val qualifies:Boolean) {
     countryDaysExport(true),fileExport(true),outingExport(true),historyImport(true),
+    /** The person tapped "Confirm visit" on a detected visit and the save succeeded. Not a correction, edit or manual visit. */
+    visitConfirmed(true),
+    /** The person closed a month recap that showed at least [MONTH_RECAP_MIN_DAYS] recorded days. */
+    monthRecap(true),
     /** Starts [ReviewMilestone.purchaseQuietPeriod] instead of asking: no request on or right after the purchase sheet.
      * Android-only difference from iOS, where a purchase is a qualifying success. */
     purchase(false),
