@@ -86,7 +86,12 @@ struct SettingsView: View {
                 importFileSelection = Self.debugGoogleRawImport()
             } else if let kind = ProcessInfo.processInfo.arguments.first(where: { $0.hasPrefix("--debug-import-file=") })?
                 .dropFirst("--debug-import-file=".count), importFileSelection == nil {
-                importFileSelection = Self.debugImportFile(kind: String(kind))
+                // Generated off the main thread: device-years is ~240,000 timestamps, and Settings can be
+                // built at launch (rail layouts), so doing it inline would keep Home from rendering.
+                let kind = String(kind)
+                importFileSelection = await Task.detached(priority: .userInitiated) {
+                    Self.debugImportFile(kind: kind)
+                }.value
             }
         }
         #endif
@@ -1644,7 +1649,7 @@ extension SettingsView {
     /// synthetic file under the app's temp directory. The sentinel files hold one valid 2020 visit plus an
     /// epoch-zero and a year-9999 segment; malformed and unrelated must be rejected with an error.
     /// device-years is five years of history: 9,125 visits with 12 path points between each.
-    static func debugImportFile(kind: String) -> ImportFileSelection? {
+    nonisolated static func debugImportFile(kind: String) -> ImportFileSelection? {
         func device(_ start: String, _ end: String) -> [String: Any] {
             ["startTime": start, "endTime": end,
              "visit": ["topCandidate": ["placeLocation": "geo:37.7,-122.4", "placeName": "Sample cafe"]]]
@@ -1689,7 +1694,7 @@ extension SettingsView {
         default: data = nil
         }
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("debug-import-\(kind).json")
-        guard let data, (try? data.write(to: url)) != nil else { return nil }
+        guard let data, (try? data.write(to: url, options: .atomic)) != nil else { return nil }
         return ImportFileSelection(urls: [url])
     }
 
