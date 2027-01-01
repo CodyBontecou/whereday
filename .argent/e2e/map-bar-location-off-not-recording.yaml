@@ -12,9 +12,6 @@ version: 3
 requires:
   platform: ios
 steps:
-  - echo: Location allowed and tracking on; expect the bar recording.
-  - tool: settings-permissions
-    args: { action: grant, permission: location-always, bundleId: com.bontecou.isome }
   - launch:
       native: com.bontecou.isome
       ios:
@@ -30,6 +27,15 @@ steps:
       - await: { hidden: { text: Would Like to Send You Notifications } }
   - await: { visible: { id: main-tab-map } }
   - await: { visible: { id: map-recording-status } }
+  - echo: Make sure location is allowed whatever an earlier run left, then relaunch.
+  - tool: settings-permissions
+    args: { action: grant, permission: location-always, bundleId: com.bontecou.isome }
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args: ["-launchGuard.unconfirmedLaunches", "0", "--disable-debug-gestures", "-isTrackingEnabled", "YES", "-Notelet.LatestSeenAppVersion", "99", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+  - await: { visible: { id: main-tab-map } }
   - await: { visible: { text: Session summary } }
   - await: { visible: { text: Stop tracking } }
   - await: { hidden: { text: Not recording. Location is off. } }
