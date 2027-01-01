@@ -20,6 +20,10 @@ steps:
       ios:
         app: com.bontecou.isome
         args: ["--seed-screenshot-data", "--disable-debug-gestures", "-isTrackingEnabled", "YES", "-Notelet.LatestSeenAppVersion", "99", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+  - when: { visible: { text: to use your location } }
+    steps:
+      - tap: { text: Allow While Using App }
+      - await: { hidden: { text: to use your location } }
   - when: { visible: { text: Would Like to Send You Notifications } }
     steps:
       - tap: { text: { equals: Don’t Allow } }
