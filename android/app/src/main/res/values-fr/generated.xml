@@ -980,7 +980,7 @@
     <string name="onboarding_location_allowed">L’accès à la localisation est autorisé.</string>
     <string name="onboarding_location_missing">L’accès à la localisation n’est pas accordé.</string>
     <string name="onboarding_not_now">Pas maintenant</string>
-    <string name="onboarding_pen_every_step">Pour les randonnées et les courses. S’éteint tout seul après 2 heures.</string>
+    <string name="onboarding_pen_every_step">Pour les randonnées et les courses. Après 2 heures, passe à Lieux + trajets.</string>
     <string name="onboarding_pen_kicker">Niveau de détail de l’enregistrement</string>
     <string name="onboarding_pen_places">Le plus économe en batterie. Où vous vous êtes arrêté, et à peu près comment vous y êtes allé.</string>
     <string name="onboarding_pen_preview_custom">Aperçu du trajet avec vos réglages d’enregistrement personnalisés.</string>

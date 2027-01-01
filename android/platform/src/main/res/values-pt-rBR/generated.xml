@@ -49,6 +49,9 @@
     <string name="recap_weekly_body">%1$s, %2$s e %3$s. Toque para ver a semana.</string>
     <string name="recap_weekly_body_no_countries">%1$s e %2$s. Toque para ver a semana.</string>
     <string name="recap_weekly_title">Sua semana</string>
+    <string name="recording_limit_channel">Gravação parada</string>
+    <string name="recording_limit_text">O limite de %1$d h foi atingido. Toque para gravar novamente.</string>
+    <string name="recording_limit_title">Gravação parada</string>
     <string name="trial_reminder_body_weekly">Seu plano do Whereday começa por %1$s por semana. Cancele antes disso no Google Play e você não será cobrado.</string>
     <string name="trial_reminder_body_yearly">Seu plano do Whereday começa por %1$s por ano. Cancele antes disso no Google Play e você não será cobrado.</string>
     <string name="trial_reminder_channel">Lembretes do teste grátis</string>

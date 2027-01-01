@@ -39,6 +39,9 @@
     <string name="recap_weekly_body">%1$s，%2$s，%3$s。轻点即可查看这一周。</string>
     <string name="recap_weekly_body_no_countries">%1$s，%2$s。轻点即可查看这一周。</string>
     <string name="recap_weekly_title">你的一周</string>
+    <string name="recording_limit_channel">记录已停止</string>
+    <string name="recording_limit_text">已达到 %1$d 小时的上限。点按即可重新记录。</string>
+    <string name="recording_limit_title">记录已停止</string>
     <string name="trial_reminder_body_weekly">你的 Whereday 方案将以每周 %1$s 开始。在此之前于 Google Play 中取消，就不会被收费。</string>
     <string name="trial_reminder_body_yearly">你的 Whereday 方案将以每年 %1$s 开始。在此之前于 Google Play 中取消，就不会被收费。</string>
     <string name="trial_reminder_channel">免费试用提醒</string>

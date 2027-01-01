@@ -10,6 +10,7 @@ import androidx.core.content.ContextCompat
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.conflate
+import com.bontecou.whereday.data.AppSettings
 import com.bontecou.whereday.domain.PointSummary
 import com.bontecou.whereday.domain.RecordingInterruption
 import com.bontecou.whereday.domain.RouteSampler
@@ -111,6 +112,8 @@ class RecordingService : Service() {
                 graph.history.markInterrupted(RecordingInterruption.processInterrupted.code)
                 val recording=graph.history.start(settings.stopAfterHours,locationBootCount(this@RecordingService),settings.defaultTravelModeChoice)
                 startedAt=recording.sessionId?.let {graph.history.dao.session(it)?.value?.startedAt}
+                // The first recording from setup keeps going at its limit; a restart (process death, reboot) carries that over.
+                recording.sessionId?.let {id->graph.preferences.update {it.claimingSetupSwitch(id)}}
                 metric=settings.metric
                 // Each attachment gets its own sampler. A sampling change mid-recording re-attaches
                 // the source, as iOS applies new settings to its live location manager.
@@ -169,25 +172,28 @@ class RecordingService : Service() {
                 }
                 // Presets and Settings apply to the running recording, as on iOS: sampling changes
                 // re-attach the source, and auto-stop is re-derived from the session's start.
+                var applied=settings
+                suspend fun applyChange(next:AppSettings) {
+                    commands.withLock {
+                        if(epoch!=generation) return@withLock
+                        try {
+                            if(next.stopAfterHours!=applied.stopAfterHours) graph.history.updateDeadline(sessionId,next.stopAfterHours)
+                            if(next.routeSampling!=applied.routeSampling || next.saveBatteryWhenStill!=applied.saveBatteryWhenStill) {
+                                // Turning the switch off while resting brings the route request back at once.
+                                val wasResting=restingNow
+                                source.stop();attach(next.routeSampling,next.saveBatteryWhenStill)
+                                if(wasResting) ActivityLog.process.record(AppEvent.gpsBackOn)
+                            }
+                            applied=next
+                        }
+                        catch(e:CancellationException) {throw e}
+                        catch(_:Exception) {finish(RecordingInterruption.locationUnavailable,startId)}
+                    }
+                }
                 settingsJob?.cancel();settingsJob=scope.launch {
-                    var applied=settings
                     graph.preferences.settings.collect {next->
                         if(next.routeSampling==applied.routeSampling && next.stopAfterHours==applied.stopAfterHours && next.saveBatteryWhenStill==applied.saveBatteryWhenStill) return@collect
-                        commands.withLock {
-                            if(epoch!=generation) return@withLock
-                            try {
-                                if(next.stopAfterHours!=applied.stopAfterHours) graph.history.updateDeadline(sessionId,next.stopAfterHours)
-                                if(next.routeSampling!=applied.routeSampling || next.saveBatteryWhenStill!=applied.saveBatteryWhenStill) {
-                                    // Turning the switch off while resting brings the route request back at once.
-                                    val wasResting=restingNow
-                                    source.stop();attach(next.routeSampling,next.saveBatteryWhenStill)
-                                    if(wasResting) ActivityLog.process.record(AppEvent.gpsBackOn)
-                                }
-                                applied=next
-                            }
-                            catch(e:CancellationException) {throw e}
-                            catch(_:Exception) {finish(RecordingInterruption.locationUnavailable,startId)}
-                        }
+                        applyChange(next)
                     }
                 }
                 ticker?.cancel();ticker=scope.launch {
@@ -195,8 +201,25 @@ class RecordingService : Service() {
                         val state=graph.history.dao.recording()
                         val allowed=ContextCompat.checkSelfPermission(this@RecordingService,Manifest.permission.ACCESS_COARSE_LOCATION)==PackageManager.PERMISSION_GRANTED ||
                             ContextCompat.checkSelfPermission(this@RecordingService,Manifest.permission.ACCESS_FINE_LOCATION)==PackageManager.PERMISSION_GRANTED
-                        if(!allowed || state?.requested!=true || state.deadline?.let {Instant.now()>=it}==true) {
-                            commands.withLock {if(epoch==generation) finish(if(!allowed) RecordingInterruption.permissionRemoved else null,startId)};break
+                        val limitReached=state?.deadline?.let {Instant.now()>=it}==true
+                        if(allowed && state?.requested==true && limitReached) {
+                            // A recording from setup switches to Places + routes through the settings path above instead of stopping.
+                            if(graph.preferences.settings.first().switchingAtLimit(sessionId)!=null) {
+                                graph.preferences.update {current->current.switchingAtLimit(sessionId) ?: current}
+                                applyChange(graph.preferences.settings.first())
+                                continue
+                            }
+                        }
+                        if(!allowed || state?.requested!=true || limitReached) {
+                            commands.withLock {
+                                if(epoch!=generation) return@withLock
+                                // Only a timed stop posts the note: not a stop by the person, lost permission or an ended plan.
+                                val limitHours=if(allowed && limitReached) graph.preferences.settings.first().stopAfterHours else 0
+                                val notify=limitHours>0 && RecordingLimitNotification.allowed(this@RecordingService) &&
+                                    graph.purchases.hasAccess(com.bontecou.whereday.billing.Capability.recording)
+                                finish(if(!allowed) RecordingInterruption.permissionRemoved else null,startId)
+                                if(notify) RecordingLimitNotification.post(this@RecordingService,limitHours)
+                            };break
                         }
                         val elapsed=startedAt?.let {Duration.between(it,Instant.now()).seconds.coerceAtLeast(0)} ?: 0
                         val remaining=state.deadline?.let {Duration.between(Instant.now(),it)}

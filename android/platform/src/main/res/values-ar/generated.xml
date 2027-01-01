@@ -64,6 +64,9 @@
     <string name="recap_weekly_body">%1$s و%2$s و%3$s. اضغط لرؤية الأسبوع.</string>
     <string name="recap_weekly_body_no_countries">%1$s و%2$s. اضغط لرؤية الأسبوع.</string>
     <string name="recap_weekly_title">أسبوعك</string>
+    <string name="recording_limit_channel">توقّف التسجيل</string>
+    <string name="recording_limit_text">تم بلوغ حدّك البالغ %1$d ساعة. اضغط للتسجيل مرة أخرى.</string>
+    <string name="recording_limit_title">توقّف التسجيل</string>
     <string name="trial_reminder_body_weekly">تبدأ خطة Whereday الخاصة بك بسعر %1$s أسبوعيًا. ألغِ قبل ذلك في Google Play ولن يُخصم منك أي مبلغ.</string>
     <string name="trial_reminder_body_yearly">تبدأ خطة Whereday الخاصة بك بسعر %1$s سنويًا. ألغِ قبل ذلك في Google Play ولن يُخصم منك أي مبلغ.</string>
     <string name="trial_reminder_channel">تذكيرات الفترة التجريبية المجانية</string>

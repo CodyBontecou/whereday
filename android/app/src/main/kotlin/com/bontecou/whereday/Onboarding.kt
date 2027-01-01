@@ -214,7 +214,7 @@ internal class OnboardingServices(
                     OnboardingStep.intent->IntentStep(intents,enabled=!busy) {choice,on->
                         val next=if(on) intents+choice else intents-choice
                         intentKeys=OnboardingIntent.encode(next).joinToString(",")
-                        if(choice==OnboardingIntent.routes) presetKey=(if(on) RecordingPreset.everyStep else RecordingPreset.routes).key
+                        // Recording runs and hikes no longer changes the pen: the recommended preset stays, and a hand-picked one is kept.
                     }
                     OnboardingStep.scrub->ScrubStep(hour) {hour=it}
                     OnboardingStep.pen->PenStep(preset,enabled=!busy) {presetKey=it.key}

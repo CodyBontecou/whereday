@@ -1007,7 +1007,7 @@
     <string name="onboarding_location_allowed">Dostęp do lokalizacji jest przyznany.</string>
     <string name="onboarding_location_missing">Dostęp do lokalizacji nie jest przyznany.</string>
     <string name="onboarding_not_now">Nie teraz</string>
-    <string name="onboarding_pen_every_step">Na wędrówki i biegi. Wyłącza się samo po 2 godzinach.</string>
+    <string name="onboarding_pen_every_step">Na wędrówki i biegi. Po 2 godzinach przełącza się na Miejsca + trasy.</string>
     <string name="onboarding_pen_kicker">Szczegółowość rejestrowania</string>
     <string name="onboarding_pen_places">Najmniej obciąża baterię. Gdzie się zatrzymałeś i mniej więcej jak tam dotarłeś.</string>
     <string name="onboarding_pen_preview_custom">Podgląd trasy dla twoich własnych ustawień rejestrowania.</string>

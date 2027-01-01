@@ -1,7 +1,7 @@
 {
   "locale": "b+zh+Hans",
   "catalogLocale": "zh-Hans",
-  "defaultSourceSha256": "f5cd4abacd811be180e5f17681bd58e68a54232812f13da234e95adc9d52f3b6",
+  "defaultSourceSha256": "1549c5de397256ffdf67685a082173bfcf5b1affb41e7ca4b691e148c985ea6b",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -935,7 +935,7 @@
     "onboarding_location_allowed": "已允许位置访问。",
     "onboarding_location_missing": "未授予位置访问权限。",
     "onboarding_not_now": "暂不",
-    "onboarding_pen_every_step": "适合徒步和跑步。2 小时后自动关闭。",
+    "onboarding_pen_every_step": "适合徒步和跑步。2 小时后切换为“地点 + 路线”。",
     "onboarding_pen_kicker": "记录详细程度",
     "onboarding_pen_places": "最省电。记下你停留的地方，以及大致的出行方式。",
     "onboarding_pen_preview_custom": "你的自定义记录设置的路线预览。",
@@ -2269,6 +2269,9 @@
     "archive_recipes_example_daily": "每日笔记",
     "archive_recipes_example_weekly": "每周 GPX",
     "archive_recipes_full": "最多可保留 %1$s 个配方。请删除一个后再保存新的配方。",
-    "archive_recipes_error": "无法更新已保存的配方。请重试。"
+    "archive_recipes_error": "无法更新已保存的配方。请重试。",
+    "recording_limit_channel": "记录已停止",
+    "recording_limit_text": "已达到 %1$d 小时的上限。点按即可重新记录。",
+    "recording_limit_title": "记录已停止"
   }
 }

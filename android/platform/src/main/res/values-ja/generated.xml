@@ -39,6 +39,9 @@
     <string name="recap_weekly_body">%1$s、%2$s、%3$s。タップして1週間を見る。</string>
     <string name="recap_weekly_body_no_countries">%1$s、%2$s。タップして1週間を見る。</string>
     <string name="recap_weekly_title">今週のまとめ</string>
+    <string name="recording_limit_channel">記録を停止しました</string>
+    <string name="recording_limit_text">%1$d時間の上限に達しました。タップしてもう一度記録します。</string>
+    <string name="recording_limit_title">記録を停止しました</string>
     <string name="trial_reminder_body_weekly">Whereday のプランが週 %1$s で始まります。それまでに Google Play でキャンセルすれば、料金は請求されません。</string>
     <string name="trial_reminder_body_yearly">Whereday のプランが年 %1$s で始まります。それまでに Google Play でキャンセルすれば、料金は請求されません。</string>
     <string name="trial_reminder_channel">無料トライアルのリマインダー</string>

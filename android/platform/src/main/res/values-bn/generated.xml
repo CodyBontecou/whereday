@@ -44,6 +44,9 @@
     <string name="recap_weekly_body">%1$s, %2$s এবং %3$s। সপ্তাহটি দেখতে ট্যাপ করুন।</string>
     <string name="recap_weekly_body_no_countries">%1$s এবং %2$s। সপ্তাহটি দেখতে ট্যাপ করুন।</string>
     <string name="recap_weekly_title">আপনার সপ্তাহ</string>
+    <string name="recording_limit_channel">রেকর্ডিং বন্ধ হয়েছে</string>
+    <string name="recording_limit_text">আপনার %1$d ঘণ্টার সীমা পূর্ণ হয়েছে। আবার রেকর্ড করতে ট্যাপ করুন।</string>
+    <string name="recording_limit_title">রেকর্ডিং বন্ধ হয়েছে</string>
     <string name="trial_reminder_body_weekly">আপনার Whereday প্ল্যান সপ্তাহে %1$s দিয়ে শুরু হবে। এর আগে Google Play-এ বাতিল করলে আপনাকে চার্জ করা হবে না।</string>
     <string name="trial_reminder_body_yearly">আপনার Whereday প্ল্যান বছরে %1$s দিয়ে শুরু হবে। এর আগে Google Play-এ বাতিল করলে আপনাকে চার্জ করা হবে না।</string>
     <string name="trial_reminder_channel">বিনামূল্যের ট্রায়ালের রিমাইন্ডার</string>

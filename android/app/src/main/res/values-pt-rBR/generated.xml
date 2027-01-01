@@ -980,7 +980,7 @@
     <string name="onboarding_location_allowed">O acesso à localização está permitido.</string>
     <string name="onboarding_location_missing">O acesso à localização não foi concedido.</string>
     <string name="onboarding_not_now">Agora não</string>
-    <string name="onboarding_pen_every_step">Para trilhas e corridas. Desliga sozinho após 2 horas.</string>
+    <string name="onboarding_pen_every_step">Para trilhas e corridas. Após 2 horas, muda para Lugares + rotas.</string>
     <string name="onboarding_pen_kicker">Nível de detalhe da gravação</string>
     <string name="onboarding_pen_places">O mais leve para a bateria. Onde você parou e, mais ou menos, como chegou lá.</string>
     <string name="onboarding_pen_preview_custom">Prévia da rota para suas configurações de gravação personalizadas.</string>

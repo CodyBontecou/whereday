@@ -12,6 +12,12 @@ enum class RecordingPreset(val key:String,val distanceMeters:Int,val stopAfterHo
     /** Every step: a point about every 5 m, stopping on its own after 2 h. */
     everyStep("every_step",5,2);
 
+    /**
+     * What a recording started from setup switches to when this preset's auto-stop ends, instead of stopping:
+     * Every step (2 h) becomes Places + routes with no auto-stop. Null for presets that never stop on their own.
+     */
+    val afterAutoStop get()=if(stopAfterHours>0) routes else null
+
     /** Presets are distance-based; choosing one leaves any time-based sampling. */
     val samplingMode get()=RouteSamplingMode.distance
 

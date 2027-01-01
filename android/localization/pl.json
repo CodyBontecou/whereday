@@ -1,6 +1,6 @@
 {
   "locale": "pl",
-  "defaultSourceSha256": "f5cd4abacd811be180e5f17681bd58e68a54232812f13da234e95adc9d52f3b6",
+  "defaultSourceSha256": "1549c5de397256ffdf67685a082173bfcf5b1affb41e7ca4b691e148c985ea6b",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -1018,7 +1018,7 @@
     "onboarding_location_allowed": "Dostęp do lokalizacji jest przyznany.",
     "onboarding_location_missing": "Dostęp do lokalizacji nie jest przyznany.",
     "onboarding_not_now": "Nie teraz",
-    "onboarding_pen_every_step": "Na wędrówki i biegi. Wyłącza się samo po 2 godzinach.",
+    "onboarding_pen_every_step": "Na wędrówki i biegi. Po 2 godzinach przełącza się na Miejsca + trasy.",
     "onboarding_pen_kicker": "Szczegółowość rejestrowania",
     "onboarding_pen_places": "Najmniej obciąża baterię. Gdzie się zatrzymałeś i mniej więcej jak tam dotarłeś.",
     "onboarding_pen_preview_custom": "Podgląd trasy dla twoich własnych ustawień rejestrowania.",
@@ -2454,6 +2454,9 @@
     "archive_recipes_example_daily": "Notatka dzienna",
     "archive_recipes_example_weekly": "Tygodniowy GPX",
     "archive_recipes_full": "Możesz zachować maksymalnie %1$s szablonów. Usuń jeden, aby zapisać kolejny.",
-    "archive_recipes_error": "Nie udało się zaktualizować zapisanych szablonów. Spróbuj ponownie."
+    "archive_recipes_error": "Nie udało się zaktualizować zapisanych szablonów. Spróbuj ponownie.",
+    "recording_limit_channel": "Nagrywanie zatrzymane",
+    "recording_limit_text": "Osiągnięto limit %1$d godz. Dotknij, aby nagrywać ponownie.",
+    "recording_limit_title": "Nagrywanie zatrzymane"
   }
 }
