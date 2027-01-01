@@ -21,9 +21,12 @@ steps:
     args: { x: 0.5, y: 0.4 }
   - await: { visible: { id: map-visit-sheet }, timeout: 10000 }
   - tap: { id: map-visit-close }
-  - echo: Panning still works and the map stays on All.
+  - echo: Panning and pinch zoom still work and the map stays on All.
   - tool: gesture-swipe
     args: { fromX: 0.7, fromY: 0.4, toX: 0.3, toY: 0.3 }
+  - await: { idle: true }
+  - tool: gesture-pinch
+    args: { centerX: 0.5, centerY: 0.4, startDistance: 0.15, endDistance: 0.6 }
   - await: { idle: true }
   - await: { visible: { text: { matches: ".*9,?125 VISITS.*" } }, timeout: 5000 }
   - await: { visible: { id: map-scale }, timeout: 5000 }
