@@ -926,7 +926,7 @@
     <string name="onboarding_location_allowed">已允许位置访问。</string>
     <string name="onboarding_location_missing">未授予位置访问权限。</string>
     <string name="onboarding_not_now">暂不</string>
-    <string name="onboarding_pen_every_step">适合徒步和跑步。2 小时后自动关闭。</string>
+    <string name="onboarding_pen_every_step">适合徒步和跑步。2 小时后切换为“地点 + 路线”。</string>
     <string name="onboarding_pen_kicker">记录详细程度</string>
     <string name="onboarding_pen_places">最省电。记下你停留的地方，以及大致的出行方式。</string>
     <string name="onboarding_pen_preview_custom">你的自定义记录设置的路线预览。</string>

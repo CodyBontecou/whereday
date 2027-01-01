@@ -54,6 +54,9 @@
     <string name="recap_weekly_body">%1$s, %2$s и %3$s. Нажмите, чтобы открыть неделю.</string>
     <string name="recap_weekly_body_no_countries">%1$s и %2$s. Нажмите, чтобы открыть неделю.</string>
     <string name="recap_weekly_title">Ваша неделя</string>
+    <string name="recording_limit_channel">Запись остановлена</string>
+    <string name="recording_limit_text">Достигнут лимит в %1$d ч. Нажмите, чтобы записать снова.</string>
+    <string name="recording_limit_title">Запись остановлена</string>
     <string name="trial_reminder_body_weekly">Ваш тариф Whereday начнётся по цене %1$s в неделю. Отмените до этого в Google Play, и плата не будет списана.</string>
     <string name="trial_reminder_body_yearly">Ваш тариф Whereday начнётся по цене %1$s в год. Отмените до этого в Google Play, и плата не будет списана.</string>
     <string name="trial_reminder_channel">Напоминания о пробном периоде</string>

@@ -13,6 +13,8 @@ import kotlinx.coroutines.flow.map
  * cleared (which also deletes the journal). It is replaced with fresh settings instead.
  */
 internal val settingsCorruptionHandler=ReplaceFileCorruptionHandler {AppPreferences.recoveredPreferences()}
+/** [AppSettings.setupSwitch] before the service has started the setup recording. */
+const val SETUP_SWITCH_PENDING="pending"
 /** The stored value of the Automatic default transport mode. */
 const val AUTOMATIC_TRAVEL_MODE="automatic"
 private val Context.preferenceStore by preferencesDataStore("settings",corruptionHandler=settingsCorruptionHandler)
@@ -44,7 +46,23 @@ data class AppSettings(val onboarded: Boolean = false, val appearance: String = 
     /** Archive's saved export recipes as JSON (iOS exportSavedRecipes). */
     val exportRecipes:String?=null,
     /** Set once the example recipes were added, so deleted examples stay deleted (iOS exportSeededExampleRecipes). */
-    val exportRecipesSeeded:Boolean=false) {
+    val exportRecipesSeeded:Boolean=false,
+    /**
+     * The first recording started from setup, while its preset (Every step) still has an auto-stop: [SETUP_SWITCH_PENDING]
+     * until the service starts it, then that session's id. When that auto-stop ends the recording switches to
+     * [com.bontecou.whereday.domain.RecordingPreset.afterAutoStop] instead of stopping. Any other preset or auto-stop
+     * choice drops it (see [withoutStaleSetupSwitch]); null for every other recording.
+     */
+    val setupSwitch:String?=null) {
+    /** A hand-made preset or auto-stop (Settings, the listening screen) wins over the pending setup switch. */
+    fun withoutStaleSetupSwitch()=if(setupSwitch!=null && recordingPreset?.afterAutoStop==null) copy(setupSwitch=null) else this
+    /** Setup chose a preset: arm the switch when it would otherwise stop the recording after 2 hours. Finishing without recording clears it. */
+    fun armingSetupSwitch()=copy(setupSwitch=if(recordingPreset?.afterAutoStop!=null) SETUP_SWITCH_PENDING else null)
+    /** The service started [sessionId]: the armed switch (or one left by a session a restart interrupted) belongs to it. */
+    fun claimingSetupSwitch(sessionId:String)=if(setupSwitch!=null && recordingPreset?.afterAutoStop!=null) copy(setupSwitch=sessionId) else copy(setupSwitch=null)
+    /** The settings after the setup recording [sessionId] reaches its limit, or null when it must stop as usual. */
+    fun switchingAtLimit(sessionId:String):AppSettings?=
+        if(setupSwitch==sessionId) recordingPreset?.afterAutoStop?.let {applying(it).copy(setupSwitch=null)} else null
     /** The mode new outings start with; null (Automatic) keeps inferring it from GPS speed. */
     val defaultTravelModeChoice get()=com.bontecou.whereday.domain.TravelMode.entries.firstOrNull {it.name==defaultTravelMode}
     /** The evening recap as the scheduler reads it; an unset frequency is Off. */
@@ -141,6 +159,7 @@ class AppPreferences internal constructor(private val store:DataStore<Preference
         val defaultTravelMode=stringPreferencesKey("defaultTravelMode")
         val exportRecipes=stringPreferencesKey("export_recipes_v1")
         val exportRecipesSeeded=booleanPreferencesKey("export_recipes_seeded")
+        val setupSwitch=stringPreferencesKey("setup_recording_switch")
     }
     private fun read(p: Preferences) = AppSettings(p[Keys.onboarded] ?: false, p[Keys.appearance] ?: "system", p[Keys.metric] ?: true, p[Keys.distance] ?: 5, p[Keys.hours] ?: 0, p[Keys.geocoding] ?: true, p[Keys.folder],
         p[Keys.inferred] ?: true,p[Keys.inferredGap] ?: 30,p[Keys.inferredDuration] ?: 0,p[Keys.inferredPoints] ?: 1,p[Keys.exports],p[Keys.outliers] ?: false,p[Keys.photoEpoch].orEmpty(),p[Keys.photos] ?: false,p[Keys.photoImages] ?: true,p[Keys.photoLocations] ?: false,p[Keys.autoPhotos] ?: false,p[Keys.roadDisplay] ?: false,p[Keys.roadRevision].orEmpty(),p[Keys.photoDots] ?: false,p[Keys.accessGate] ?: false,
@@ -149,11 +168,11 @@ class AppPreferences internal constructor(private val store:DataStore<Preference
         p[Keys.onboardingIntents],p[Keys.recapFrequency],p[Keys.recapMinute]?.takeIf {it in 0 until 24*60} ?: com.bontecou.whereday.domain.RecapSettings.DEFAULT_MINUTE,
         p[Keys.recapQuiet] ?: true,p[Keys.recapNames] ?: false,p[Keys.dismissedPhotoVisits].orEmpty(),p[Keys.saveBatteryWhenStill] ?: false,
         p[Keys.defaultTravelMode]?.takeIf {stored->com.bontecou.whereday.domain.TravelMode.entries.any {it.name==stored}} ?: AUTOMATIC_TRAVEL_MODE,
-        p[Keys.exportRecipes],p[Keys.exportRecipesSeeded] ?: false)
+        p[Keys.exportRecipes],p[Keys.exportRecipesSeeded] ?: false,p[Keys.setupSwitch]?.takeIf {it.length in 1..64})
     val settings = store.data.map(::read)
     suspend fun update(transform: (AppSettings) -> AppSettings) { store.edit { p ->
         val previous=read(p)
-        val value=transform(previous)
+        val value=transform(previous).withoutStaleSetupSwitch()
         p[Keys.onboarded] = value.onboarded; p[Keys.appearance] = value.appearance; p[Keys.metric] = value.metric
         require(value.distanceFilter in listOf(5, 10, 25, 50, 100, 200))
         require(value.stopAfterHours in listOf(0, 1, 2, 4, 8, 12))
@@ -178,6 +197,7 @@ class AppPreferences internal constructor(private val store:DataStore<Preference
         require(value.exportRecipes==null || value.exportRecipes.length<=1_048_576)
         value.exportRecipes?.let {p[Keys.exportRecipes]=it} ?: p.remove(Keys.exportRecipes)
         p[Keys.exportRecipesSeeded]=value.exportRecipesSeeded
+        value.setupSwitch?.let {p[Keys.setupSwitch]=it} ?: p.remove(Keys.setupSwitch)
         // Revision ownership belongs to this atomic edit, never to a caller's copied snapshot.
         if(value.networkGeocoding!=previous.networkGeocoding || value.roadDisplayEnabled!=previous.roadDisplayEnabled) {
             val revision=java.util.UUID.randomUUID().toString()

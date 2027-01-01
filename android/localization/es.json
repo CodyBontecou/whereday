@@ -1,6 +1,6 @@
 {
   "locale": "es",
-  "defaultSourceSha256": "f5cd4abacd811be180e5f17681bd58e68a54232812f13da234e95adc9d52f3b6",
+  "defaultSourceSha256": "1549c5de397256ffdf67685a082173bfcf5b1affb41e7ca4b691e148c985ea6b",
   "catalog": {
     "common_continue": "Continue",
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
@@ -966,7 +966,7 @@
     "onboarding_location_allowed": "Se ha concedido acceso a la ubicación.",
     "onboarding_location_missing": "No se ha concedido acceso a la ubicación.",
     "onboarding_not_now": "Ahora no",
-    "onboarding_pen_every_step": "Para rutas de senderismo y carreras. Se apaga solo tras 2 horas.",
+    "onboarding_pen_every_step": "Para rutas de senderismo y carreras. Tras 2 horas, cambia a Lugares + rutas.",
     "onboarding_pen_kicker": "Nivel de detalle de grabación",
     "onboarding_pen_places": "El que menos batería gasta. Dónde paraste y, a grandes rasgos, cómo llegaste.",
     "onboarding_pen_preview_custom": "Vista previa de la ruta con tus ajustes de grabación personalizados.",
@@ -2330,6 +2330,9 @@
     "archive_recipes_example_daily": "Nota diaria",
     "archive_recipes_example_weekly": "GPX semanal",
     "archive_recipes_full": "Puedes guardar hasta %1$s recetas. Elimina una para guardar otra.",
-    "archive_recipes_error": "No se han podido actualizar las recetas guardadas. Inténtalo de nuevo."
+    "archive_recipes_error": "No se han podido actualizar las recetas guardadas. Inténtalo de nuevo.",
+    "recording_limit_channel": "Grabación detenida",
+    "recording_limit_text": "Se alcanzó tu límite de %1$d hora(s). Toca para grabar de nuevo.",
+    "recording_limit_title": "Grabación detenida"
   }
 }

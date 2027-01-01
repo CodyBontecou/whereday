@@ -953,7 +953,7 @@
     <string name="onboarding_location_allowed">स्थान एक्सेस की अनुमति है।</string>
     <string name="onboarding_location_missing">स्थान एक्सेस नहीं दिया गया है।</string>
     <string name="onboarding_not_now">अभी नहीं</string>
-    <string name="onboarding_pen_every_step">हाइक और दौड़ के लिए। 2 घंटे बाद खुद बंद हो जाता है।</string>
+    <string name="onboarding_pen_every_step">हाइक और दौड़ के लिए। 2 घंटे बाद स्थान + रूट पर बदल जाता है।</string>
     <string name="onboarding_pen_kicker">रिकॉर्डिंग विवरण</string>
     <string name="onboarding_pen_places">बैटरी पर सबसे हल्का। आप कहाँ रुके, और मोटे तौर पर वहाँ कैसे पहुँचे।</string>
     <string name="onboarding_pen_preview_custom">आपकी कस्टम रिकॉर्डिंग सेटिंग्स के लिए रूट पूर्वावलोकन।</string>

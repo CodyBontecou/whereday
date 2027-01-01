@@ -41,6 +41,17 @@ class HistoryRepositoryTest {
         assertEquals(listOf(CountryPresence("PR",day,true,false)),repo.readCountryDays().days)
         assertEquals(1102L,repo.dao.totalPointCount())
     }
+    @Test fun clearingTheAutoStopKeepsTheSessionRunning() = runBlocking {
+        val started=repo.start(2)
+        assertEquals(clock.now.plusSeconds(7200),started.deadline)
+        repo.updateDeadline(started.sessionId!!,0)
+        val row=repo.dao.recording()!!
+        assertTrue(row.requested);assertEquals(started.sessionId,row.sessionId);assertNull(row.deadline)
+        assertEquals(1,repo.dao.openSessionCount())
+        // Another session's id changes nothing.
+        repo.updateDeadline("other",4)
+        assertNull(repo.dao.recording()!!.deadline)
+    }
     @Test fun concurrentStartsProduceOneSessionAndStopClosesIt() = runBlocking {
         val starts=(1..20).map { async(Dispatchers.Default) { repo.start(1) } }.awaitAll()
         assertEquals(1,starts.map { it.sessionId }.distinct().size)

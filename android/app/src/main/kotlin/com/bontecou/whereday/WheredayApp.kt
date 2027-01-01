@@ -100,14 +100,14 @@ internal fun WheredayApp(graph: AppGraph, journal: JournalViewModel, onRecord: (
             // The last step sells the free week through the same PurchaseController as every paywall; unconfigured billing keeps the tonight step.
             val offer=OnboardingOffer(purchase,checkout,{buy(it,PurchaseSource.onboarding)},{graph.purchases.restore(PurchaseSource.onboarding)},graph.purchases::refresh)
             JournalWorkspaceFrame(false,primary={Onboarding(onRequestLocation,onRequestNotifications,graph.milestones,onboardingAuthorization,access,onAccessOptions,
-                current.onboardingPreset,{preset->graph.settingsActions.update {it.applying(preset)}},services,OnboardingIntent.decode(current.onboardingIntents),offer=offer,recapTime=current.recap.time) {decision->
+                current.onboardingPreset,{preset->graph.settingsActions.update {it.applying(preset).armingSetupSwitch()}},services,OnboardingIntent.decode(current.onboardingIntents),offer=offer,recapTime=current.recap.time) {decision->
                 val start=decision.start
                 val deferred=start && purchase.trackingLocked
                 if(deferred) startAfterAccess=true
                 completeOnboarding(start && !deferred,onOnboardingStart,{
                     // Finishing through the free week already chose a plan, so the separate post-onboarding paywall never shows for this install.
                     graph.preferences.update {latest->latest.copy(onboarded=true,accessGateCleared=latest.accessGateCleared || decision.trial,
-                        recapFrequency=OnboardingRecap.frequency(decision).key)}
+                        recapFrequency=OnboardingRecap.frequency(decision).key).let {if(start) it else it.copy(setupSwitch=null)}}
                     scheduleRecap(onboardingContext,graph.preferences,onboarding=decision.recap)
                 }) {
                     // Counted once the finish is saved, outside the onboarding screen that this save removes.
