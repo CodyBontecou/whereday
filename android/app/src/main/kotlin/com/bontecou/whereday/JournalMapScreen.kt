@@ -31,8 +31,10 @@ import com.bontecou.whereday.data.RecordingRow
 import com.bontecou.whereday.domain.*
 import com.bontecou.whereday.platform.AppGraph
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
@@ -89,9 +91,10 @@ internal val LocalTabBarHidden=compositionLocalOf<MutableState<Boolean>?> {null}
     val story=remember(window,firstDay,now.epochSecond/60) {window?.takeIf {!multiDay}?.let {DayStory.build(firstDay,zone,it.visits,it.points,now,it.summary.distanceMeters)}}
     // One per-day scan per selection; Room invalidation (not the live clock tick) refreshes it.
     val totals by remember(selected.copy(visitFocus=null),multiDay) {if(multiDay) graph.history.observeDayTotals({selected.range(Instant.now(),zone)},zone) else flowOf(null)}.collectAsStateWithLifecycle(initialValue=null)
-    val summary=remember(window,totals,multiDay) {if(!multiDay || window==null) null else MapRangeAggregation.summarize(range,zone,now,window.visits,totals?.distances.orEmpty(),totals?.counts.orEmpty(),totals?.crossings.orEmpty())}
+    val grouped=rememberRangeGrouping(selected.copy(visitFocus=null),window?.takeIf {multiDay},totals,zone)
+    val summary=grouped?.summary
     val activeDay=selectedDay?.let(LocalDate::parse) ?: summary?.latestActiveDay
-    val dayPaths=remember(window,multiDay) {if(multiDay && window!=null) MapRangeAggregation.dayPaths(window.points,zone) else emptyMap()}
+    val dayPaths=grouped?.dayPaths.orEmpty()
     val quickVisit=quickVisitId?.let {id->window?.visits?.firstOrNull {it.id==id}}
     val candidates=rememberVisitCandidates(graph,quickVisit)
 
@@ -141,9 +144,9 @@ internal val LocalTabBarHidden=compositionLocalOf<MutableState<Boolean>?> {null}
         // Header card and range chips.
         Column(Modifier.align(Alignment.TopCenter).padding(top=top+8.dp,start=12.dp,end=12.dp).widthIn(max=560.dp)
             .onHeight {headerHeight=with(density) {it.toDp()}},verticalArrangement=Arrangement.spacedBy(6.dp)) {
-            MapHomeHeader(headerKicker(range,multiDay,summary?.days?.firstOrNull()?.day ?: firstDay,summary?.days?.lastOrNull()?.day ?: lastDay,locale,zone,now),headerTitle(selected,firstDay,lastDay,today,locale),{searching=true})
+            MapHomeHeader(if(selected.preset=="All" && summary==null) "" else headerKicker(range,multiDay,summary?.days?.firstOrNull()?.day ?: firstDay,summary?.days?.lastOrNull()?.day ?: lastDay,locale,zone,now),headerTitle(selected,firstDay,lastDay,today,locale),{searching=true})
             MapRangeChips(selected.preset,{preset->quickVisitId=null;model.mapSelection.value=MapSelection(preset)},{custom=true})
-            if(state is WindowState.Loading) Row(Modifier.wdFloating(CircleShape,colors,4.dp).padding(horizontal=12.dp,vertical=8.dp).testTag("map-loading"),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+            if(state is WindowState.Loading || (multiDay && window!=null && summary==null)) Row(Modifier.wdFloating(CircleShape,colors,4.dp).padding(horizontal=12.dp,vertical=8.dp).testTag("map-loading"),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)) {
                 CircularProgressIndicator(Modifier.size(14.dp),color=colors.accent,trackColor=colors.dialTrack,strokeWidth=2.dp)
                 Text(stringResource(R.string.map_loading_history),style=WdType.caption2,color=colors.textMuted)
             }
@@ -247,6 +250,22 @@ internal val LocalTabBarHidden=compositionLocalOf<MutableState<Boolean>?> {null}
             is MapSearchResult.Stop->{model.showVisitOnMap(result.visit);quickVisitId=result.visit.id}
         }
     }
+}
+
+/** A multi-day range grouped into days, places and paths for [window]. */
+private class RangeGrouping(val window:HistoryWindow,val summary:MapRangeSummary,val dayPaths:Map<LocalDate,List<TrackPoint>>)
+/** Years of history take a while to group, so it happens off the main thread. The last result for this [selection] stays up
+ *  while newer history is grouped; null until the first one is ready. */
+@Composable private fun rememberRangeGrouping(selection:MapSelection,window:HistoryWindow?,totals:com.bontecou.whereday.data.DayTotals?,zone:ZoneId):RangeGrouping? {
+    var grouped by remember(selection,zone) {mutableStateOf<RangeGrouping?>(null)}
+    LaunchedEffect(selection,zone,window,totals) {
+        val previous=grouped
+        grouped=if(window==null) null else withContext(Dispatchers.Default) {
+            RangeGrouping(window,MapRangeAggregation.summarize(window.range,zone,Instant.now(),window.visits,totals?.distances.orEmpty(),totals?.counts.orEmpty(),totals?.crossings.orEmpty()),
+                previous?.takeIf {it.window===window}?.dayPaths ?: MapRangeAggregation.dayPaths(window.points,zone))
+        }
+    }
+    return grouped
 }
 
 private fun Modifier.onHeight(block:(Int)->Unit)=this.onSizeChanged {block(it.height)}

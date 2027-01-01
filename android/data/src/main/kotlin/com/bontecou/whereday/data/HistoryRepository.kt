@@ -197,7 +197,7 @@ class HistoryRepository(val database: HistoryDatabase, private val clock: Clock 
             closeVisitsBefore(detected.arrivedAt)
             val match = dao.places().map { it.value }.filter { it.coordinate.distanceTo(detected.coordinate) <= it.radius }.minByOrNull { it.coordinate.distanceTo(detected.coordinate) }
             val visit = if (match == null) detected else detected.copy(name = match.name, address = match.address, confirmation = Confirmation.confirmed, placeSource = "userEntered", placeDistanceMeters = match.coordinate.distanceTo(detected.coordinate))
-            val duplicate=duplicateVisit(visit,clock.instant(),priorOnly=false)
+            val duplicate=duplicateVisit(visit,clock.instant())
             val saved=duplicate?.let {VisitReconciliation.merge(it,visit)} ?: visit
             dao.put(VisitRow(saved))
             return transition.state.copy(visitId=saved.id)
@@ -227,13 +227,15 @@ class HistoryRepository(val database: HistoryDatabase, private val clock: Clock 
             }
             var page=dao.exportFirstVisits(Instant.ofEpochMilli(Long.MIN_VALUE),Instant.ofEpochMilli(Long.MAX_VALUE))
             var state=dao.dwell()?.state
+            // Years of history: compare each stop only with the few earlier ones it could still touch, never with all of them.
+            val sweep=DuplicateVisitSweep(now,SavedPlaceRepository(database)::distance)
             while(page.isNotEmpty()) {
                 for(row in page) {
                     currentCoroutineContext().ensureActive()
-                    val source=dao.visit(row.value.id)?.value ?: continue
-                    val target=duplicateVisit(source,now,priorOnly=true) ?: continue
-                    dao.put(VisitRow(VisitReconciliation.merge(target,source)));dao.deleteVisit(source.id)
-                    if(state?.visitId==source.id) state=state!!.copy(visitId=target.id)
+                    val source=row.value
+                    val merged=sweep.merge(source) ?: continue
+                    dao.put(VisitRow(merged));dao.deleteVisit(source.id)
+                    if(state?.visitId==source.id) state=state!!.copy(visitId=merged.id)
                     changed++
                 }
                 val last=page.last().value
@@ -258,14 +260,14 @@ class HistoryRepository(val database: HistoryDatabase, private val clock: Clock 
             currentCoroutineContext().ensureActive()
         }
     }
-    private suspend fun duplicateVisit(source:Visit,now:Instant,priorOnly:Boolean):Visit? {
+    private suspend fun duplicateVisit(source:Visit,now:Instant):Visit? {
         if(source.source!=VisitSource.automatic) return null
         fun shifted(at:Instant,seconds:Long)=at.plusSeconds(seconds).coerceIn(Instant.ofEpochMilli(Long.MIN_VALUE),Instant.ofEpochMilli(Long.MAX_VALUE))
         var after:Visit?=null
         val distance=SavedPlaceRepository(database)::distance
         while(true) {
             currentCoroutineContext().ensureActive()
-            val page=dao.duplicateVisitCandidates(source.id,source.arrivedAt,priorOnly,
+            val page=dao.duplicateVisitCandidates(source.id,
                 maxOf(shifted(source.arrivedAt,900),shifted(source.departedAt ?: now,1800)),
                 shifted(source.arrivedAt,-900),shifted(source.arrivedAt,-1800),now,
                 source.coordinate.latitude-0.001,source.coordinate.latitude+0.001,after?.arrivedAt,after?.id.orEmpty())
