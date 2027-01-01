@@ -753,6 +753,10 @@ private enum ScreenshotFeatureDemoSeeder {
 
         do {
             try clearExistingData(in: context)
+            if ProcessInfo.processInfo.arguments.contains("--seed-watch-false-stops") {
+                try seedWatchFalseStops(in: context)
+                return
+            }
             if ProcessInfo.processInfo.arguments.contains("--seed-continuous-recording-data") {
                 try seedContinuousRecording(in: context)
                 return
@@ -950,6 +954,31 @@ private enum ScreenshotFeatureDemoSeeder {
                                       altitude: 12, speed: 0, horizontalAccuracy: 6, isOutlier: fix.isOutlier)
             context.insert(point)
         }
+    }
+
+    /// Apple Watch visits for the false-stop cleanup check (#620): three untouched stops under
+    /// the minimum stay (removable), a named short stop and a 20-minute stay (both kept), and 20 route points.
+    private static func seedWatchFalseStops(in context: ModelContext) throws {
+        let day = Calendar.current.startOfDay(for: Date()).addingTimeInterval(-86_400)
+        func watchVisit(_ offset: TimeInterval, seconds: TimeInterval, name: String? = nil) {
+            let arrival = day.addingTimeInterval(9 * 3600 + offset)
+            let visit = Visit(latitude: 37.79 + offset / 1_000_000, longitude: -122.40,
+                              arrivedAt: arrival, departedAt: arrival.addingTimeInterval(seconds),
+                              customName: name, geocodingCompleted: true)
+            visit.recordedOnWatch = true
+            context.insert(visit)
+        }
+        for index in 0..<3 { watchVisit(Double(index) * 60, seconds: 20) }
+        watchVisit(600, seconds: 30, name: "Named stop")
+        watchVisit(1200, seconds: 1200)
+        for index in 0..<20 {
+            context.insert(LocationPoint(latitude: 37.79 + Double(index) / 10_000, longitude: -122.40,
+                                         timestamp: day.addingTimeInterval(9 * 3600 + Double(index) * 10),
+                                         horizontalAccuracy: 5))
+        }
+        UserDefaults.standard.set(false, forKey: "webhook.enabled")
+        WebhookManager.shared.isEnabled = false
+        try context.save()
     }
 
     /// Reproduces a 1,000-hour journal without a private customer export.
