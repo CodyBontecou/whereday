@@ -1,19 +1,23 @@
 # Whereday opens normally after years of Google Timeline history are imported.
 # Launch once compared every visit with every other, which froze the app for over a minute on each open
 # until iOS killed it (#490, #637). The simulator doesn't enforce iOS's launch time limit, so a freeze
-# shows up here as Home not appearing within 20 seconds, about when iOS would kill the app on a phone.
+# shows up here as the reopen failing: the app isn't in the foreground when the launch step gives up, or Home
+# doesn't appear within 20 seconds after it, about when iOS would kill the app on a phone.
 #
 # --debug-import-file=device-years (Debug builds only) opens Settings' import review on a synthetic
 # five-year file (9,125 visits, 109,500 path points), so no system file picker is involved.
 #
-# Coordinate taps: the import controls are only reachable by recorded points (see
-# google-import-sentinel-segments-skipped.yaml). The tap at (0.316, 0.593) answers Don't Allow to a
-# notification prompt, and lands on empty map when there is none.
+# The file is generated off the main thread once Settings opens; the import review can't appear until it
+# is complete, so waiting for the review also waits for the file. The reopen passes no import argument.
+#
+# The unit tests can leave two system prompts on the simulator, location and notifications, one over the
+# other. They cover Home and hide it from the checks, so the test answers Don't Allow to each first, in
+# either order; with no prompt those blocks are skipped. Every tap goes by identifier or fixed English text.
 #
 # Prerequisites: an iOS simulator with a Debug install, portrait, English.
 # Side effects (synthetic data only): --seed-screenshot-data replaces all data with the synthetic
 # screenshot days; the test then adds the five years of synthetic history.
-version: 1
+version: 3
 requires:
   platform: ios
 steps:
@@ -31,29 +35,40 @@ steps:
           - (en)
           - -AppleLocale
           - en_US
-  - await: { idle: true }
-  - tap: { x: 0.316, y: 0.593 }
+  - await: { idle: true, timeout: 20000 }
+  - when: { visible: { text: to use your location } }
+    steps:
+      - tap: { text: { equals: Don’t Allow } }
+      - await: { hidden: { text: to use your location } }
+  - when: { visible: { text: Would Like to Send You Notifications } }
+    steps:
+      - tap: { text: { equals: Don’t Allow } }
+      - await: { hidden: { text: Would Like to Send You Notifications } }
+  - when: { visible: { text: to use your location } }
+    steps:
+      - tap: { text: { equals: Don’t Allow } }
+      - await: { hidden: { text: to use your location } }
   - tool: await-ui-element
     args:
       condition: visible
       selector:
         identifier: map-peek-card
-      timeoutMs: 20000
-  - tap: { x: 0.838, y: 0.922 }
+      timeoutMs: 60000
+  - tap: { id: main-tab-archive }
   - tool: await-ui-element
     args:
       condition: visible
       selector:
         identifier: archive-listening-link
       timeoutMs: 10000
-  - tap: { x: 0.885, y: 0.117 }
+  - tap: { role: Button, text: { equals: Settings } }
   - tool: await-ui-element
     args:
       condition: visible
       selector:
         identifier: import-include-visits
       timeoutMs: 60000
-  - tap: { x: 0.5, y: 0.862 }
+  - tap: { role: Button, text: { equals: Import selected records } }
   - tool: await-ui-element
     args:
       condition: visible
