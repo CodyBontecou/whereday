@@ -1,0 +1,95 @@
+# Whereday opens normally after years of Google Timeline history are imported.
+# Launch once compared every visit with every other, which froze the app for over a minute on each open
+# until iOS killed it (#490, #637). The simulator doesn't enforce iOS's launch time limit, so a freeze
+# shows up here as the reopen failing: the app isn't in the foreground when the launch step gives up, or Home
+# doesn't appear within 20 seconds after it, about when iOS would kill the app on a phone.
+#
+# --debug-import-file=device-years (Debug builds only) opens Settings' import review on a synthetic
+# five-year file (9,125 visits, 109,500 path points), so no system file picker is involved.
+#
+# The file is generated off the main thread once Settings opens; the import review can't appear until it
+# is complete, so waiting for the review also waits for the file. The reopen passes no import argument.
+#
+# The unit tests can leave two system prompts on the simulator, location and notifications, one over the
+# other. They cover Home and hide it from the checks, so the test answers Don't Allow to each first, in
+# either order; with no prompt those blocks are skipped. Every tap goes by identifier or fixed English text.
+#
+# Prerequisites: an iOS simulator with a Debug install, portrait, English.
+# Side effects (synthetic data only): --seed-screenshot-data replaces all data with the synthetic
+# screenshot days; the test then adds the five years of synthetic history.
+version: 3
+requires:
+  platform: ios
+steps:
+  - echo: Import five years of synthetic Google Timeline history.
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --seed-screenshot-data
+          - --debug-import-file=device-years
+          - -Notelet.LatestSeenAppVersion
+          - "2.0"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - await: { idle: true, timeout: 20000 }
+  - when: { visible: { text: to use your location } }
+    steps:
+      - tap: { text: { equals: Don’t Allow } }
+      - await: { hidden: { text: to use your location } }
+  - when: { visible: { text: Would Like to Send You Notifications } }
+    steps:
+      - tap: { text: { equals: Don’t Allow } }
+      - await: { hidden: { text: Would Like to Send You Notifications } }
+  - when: { visible: { text: to use your location } }
+    steps:
+      - tap: { text: { equals: Don’t Allow } }
+      - await: { hidden: { text: to use your location } }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: map-peek-card
+      timeoutMs: 60000
+  - tap: { id: main-tab-archive }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: archive-listening-link
+      timeoutMs: 10000
+  - tap: { role: Button, text: { equals: Settings } }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: import-include-visits
+      timeoutMs: 60000
+  - tap: { role: Button, text: { equals: Import selected records } }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: import-completion-summary
+      timeoutMs: 90000
+  - echo: Reopen the app; Home appears before iOS would have given up on it.
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - -Notelet.LatestSeenAppVersion
+          - "2.0"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: map-peek-card
+      timeoutMs: 20000
