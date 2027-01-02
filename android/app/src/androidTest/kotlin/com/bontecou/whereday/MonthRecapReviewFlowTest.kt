@@ -52,15 +52,14 @@ class MonthRecapReviewFlowTest {
     private fun present(matcher:SemanticsMatcher)=compose.onAllNodes(matcher).fetchSemanticsNodes(atLeastOneRootRequired=false).isNotEmpty()
     private fun await(matcher:SemanticsMatcher) {compose.waitUntil(15_000) {present(matcher)}}
     private fun awaitGone(tag:String) {compose.waitUntil(15_000) {!present(hasTestTag(tag))}}
-    /** Opens the recap from Atlas and goes back [months] months, waiting for that month's card. */
+    /** Opens the recap from Atlas and goes back [months] months, waiting for every month's card on the way. */
     private fun openRecap(months:Int=1) {
         compose.onNodeWithTag("navigation-atlas").performClick();await(hasTestTag("atlas-screen"))
         compose.onNode(hasText(context.getString(R.string.recap_title)) and hasClickAction()).performClick()
-        await(hasTestTag("month-recap"))
-        repeat(months) {compose.onNodeWithTag("recap-previous").performClick()}
-        val days=if(months==1) 3 else 2
-        await(hasTestTag("recap-days") and hasText(context.resources.getQuantityString(R.plurals.recap_days,days,"$days").uppercase()))
+        awaitDays(0)
+        for(days in listOf(3,2).take(months)) {compose.onNodeWithTag("recap-previous").performClick();awaitDays(days)}
     }
+    private fun awaitDays(days:Int)=await(hasTestTag("recap-days") and hasText(context.resources.getQuantityString(R.plurals.recap_days,days,"$days").uppercase()))
     /** Moment ids are consecutive, so a marker sent before and after [leave] counts what it recorded even if a value was conflated. */
     private fun recordedBy(leave:()->Unit):List<ReviewSuccess> {
         val first=mark();leave();compose.waitForIdle();Thread.sleep(500);val last=mark()

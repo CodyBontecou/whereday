@@ -131,7 +131,11 @@ internal suspend fun loadMonthRecap(graph:AppGraph,month:YearMonth,zone:ZoneId=Z
     var offset by rememberSaveable {mutableIntStateOf(0)}
     val month=current.minusMonths(offset.toLong())
     var recap by remember {mutableStateOf<MonthRecap?>(null)}
-    LaunchedEffect(month) {recap=null;recap=runCatching {load(month)}.getOrNull()}
+    LaunchedEffect(month) {
+        recap=null
+        // A month left while loading must end here: as a failed load it would clear the month that replaced it.
+        recap=try {load(month)} catch(e:kotlinx.coroutines.CancellationException) {throw e} catch(_:Exception) {null}
+    }
     val locale=LocalConfiguration.current.locales[0] ?: Locale.getDefault()
     val context=LocalContext.current
     val scope=rememberCoroutineScope()

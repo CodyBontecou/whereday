@@ -9,6 +9,7 @@ import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.test.espresso.Espresso
 import androidx.test.platform.app.InstrumentationRegistry
+import com.bontecou.whereday.data.PlaceRow
 import com.bontecou.whereday.data.VisitRow
 import com.bontecou.whereday.domain.*
 import com.bontecou.whereday.platform.*
@@ -113,6 +114,33 @@ class ReviewMomentsTest {
         tag("visit-save").performClick();awaitClosed()
         assertEquals(1L,runBlocking {graph.history.dao.totalVisitCount()});assertTrue(successes.isEmpty())
     }
+    @Test fun editorDeletingADetectedVisitRecordsNone() {
+        editor(detected);text(R.string.visit_delete_action).performScrollTo().performClick()
+        text(R.string.visit_delete).performClick();awaitClosed()
+        assertNull(stored());assertTrue(successes.isEmpty())
+    }
+    /** A split marks the detected visit confirmed, but it corrects it. */
+    @Test fun editorSplittingADetectedVisitRecordsNone() {
+        runBlocking {graph.history.dao.put(PlaceRow(SavedPlace("split-place","Split QA place",candidate.coordinate)))}
+        editor(detected);tag("visit-split").performScrollTo().performClick()
+        tag("visit-split-saved").performScrollTo().performClick()
+        compose.waitUntil(10_000) {compose.onAllNodesWithText("Split QA place",substring=true).fetchSemanticsNodes().isNotEmpty()}
+        compose.onNodeWithText("Split QA place",substring=true).performClick()
+        tag("visit-split-confirm").performClick();awaitClosed()
+        assertEquals(2L,runBlocking {graph.history.dao.totalVisitCount()})
+        assertEquals(Confirmation.confirmed,stored()!!.confirmation);assertTrue(successes.isEmpty())
+    }
+    @Test fun editorConfirmationCanceledWhileSavingRecordsNone() {
+        val started=CompletableDeferred<Unit>();val canceled=CompletableDeferred<Unit>()
+        compose.setContent {MaterialTheme {
+            if(showing.value) VisitEditor(graph,detected,{fail("A canceled save must not finish")},{_,_,_,_->
+                started.complete(Unit);try {awaitCancellation()} finally {canceled.complete(Unit)}
+            },null,onSuccess={successes+=it})
+        }}
+        editorConfirm().performClick();compose.waitUntil(10_000) {started.isCompleted}
+        compose.runOnIdle {showing.value=false};compose.waitUntil(10_000) {canceled.isCompleted}
+        compose.waitForIdle();assertTrue(successes.isEmpty())
+    }
 
     // Map sheet
     @Test fun mapSheetConfirmingADetectedVisitRecordsOneSuccessAfterItSaved() {
@@ -169,6 +197,18 @@ class ReviewMomentsTest {
         recap {if(it==current) days(it,3) else awaitCancellation()}
         tag("recap-previous").performClick();compose.waitForIdle();tag("recap-close").performClick();compose.waitForIdle()
         assertEquals(listOf(0),closes);assertTrue(successes.isEmpty())
+    }
+    /** Regression: a canceled load that ends late cleared the month that had replaced it, which then closed as 0 days. */
+    @Test fun aMonthLeftWhileLoadingDoesNotClearTheOneOnScreen() {
+        val current=YearMonth.now();val release=CompletableDeferred<Unit>();val ended=CompletableDeferred<Unit>()
+        recap {
+            if(it!=current) days(it,3)
+            else try {awaitCancellation()} finally {withContext(NonCancellable) {release.await()};ended.complete(Unit)}
+        }
+        tag("recap-previous").performClick();compose.waitUntil(5000) {compose.onAllNodesWithTag("recap-card").fetchSemanticsNodes().isNotEmpty()}
+        release.complete(Unit);compose.waitUntil(5000) {ended.isCompleted};compose.waitForIdle()
+        tag("recap-card").assertExists();tag("recap-close").performClick();compose.waitForIdle()
+        assertEquals(listOf(3),closes)
     }
     @Test fun recapRemovedWithoutAnExplicitCloseRecordsNone() {
         recap {days(it,3)};compose.runOnIdle {showing.value=false};compose.waitForIdle()
