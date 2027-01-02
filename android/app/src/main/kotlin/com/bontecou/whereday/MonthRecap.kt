@@ -126,19 +126,20 @@ internal suspend fun loadMonthRecap(graph:AppGraph,month:YearMonth,zone:ZoneId=Z
 }
 
 /** The Month recap board: a shareable paper card of small day dials and four figures, with no coordinates. */
-@Composable internal fun MonthRecapScreen(graph:AppGraph,metric:Boolean,onDone:(recordedDays:Int)->Unit) {
+@Composable internal fun MonthRecapScreen(graph:AppGraph,metric:Boolean,load:suspend (YearMonth)->MonthRecap={loadMonthRecap(graph,it)},onDone:(recordedDays:Int)->Unit) {
     val current=remember {YearMonth.now()}
     var offset by rememberSaveable {mutableIntStateOf(0)}
     val month=current.minusMonths(offset.toLong())
     var recap by remember {mutableStateOf<MonthRecap?>(null)}
-    LaunchedEffect(month) {recap=null;recap=runCatching {loadMonthRecap(graph,month)}.getOrNull()}
+    LaunchedEffect(month) {recap=null;recap=runCatching {load(month)}.getOrNull()}
     val locale=LocalConfiguration.current.locales[0] ?: Locale.getDefault()
     val context=LocalContext.current
     val scope=rememberCoroutineScope()
     val layer=rememberGraphicsLayer()
     val shareTitle=stringResource(R.string.recap_share)
-    /** Days recorded in the recap on screen; 0 while loading or after a failed load. */
-    val close={onDone(recap?.recordedDays ?: 0)}
+    // Only the back arrow, Done and system back close through here, at most once. Leaving any other way just removes the screen.
+    var closed by remember {mutableStateOf(false)}
+    val close={if(!closed) {closed=true;onDone(ReviewMoments.recapDays(recap,month))}}
     androidx.activity.compose.BackHandler(onBack=close)
     Column(Modifier.fillMaxSize().background(wd.container).semantics {testTagsAsResourceId=true}.testTag("month-recap")) {
         Row(Modifier.fillMaxWidth().statusBarsPadding().height(64.dp).padding(horizontal=4.dp),verticalAlignment=Alignment.CenterVertically) {

@@ -53,7 +53,9 @@ private data class ReusablePlaceReview(val candidate:SavedPlace,val existing:Lis
     /** New stops only: saves while trimming overlapped stays in one transaction, as iOS ManualVisitSheet does. Null keeps both visits on overlap review. */
     trimOverlaps:(suspend (Visit,SavedPlaceReuseSave?)->Unit)?=null,
     /** Hands the maps intent to the system; false when no app handles it. Tests replace it to capture the intent. */
-    launchMaps:((android.content.Intent)->Boolean)?=null) {
+    launchMaps:((android.content.Intent)->Boolean)?=null,
+    /** Called once after the explicit, unchanged confirmation of a detected visit has saved. */
+    onSuccess:(ReviewSuccess)->Unit=graph::succeeded) {
     BlockVisitLinks()
     val context=LocalContext.current
     fun failure(error:Exception,fallback:Int)=context.getString(when(error) {is VisitChanged->R.string.visit_error_changed;is SavedPlacesChanged->R.string.visit_error_places_changed;else->fallback})
@@ -169,14 +171,14 @@ private data class ReusablePlaceReview(val candidate:SavedPlace,val existing:Lis
             } finally {busy=false}
         }
     }
-    fun persist(value:Visit,reuse:SavedPlaceReuseSave?=null,remember:Boolean=false,allowOverlap:Boolean=false,key:VisitSaveKey=saveKey,confirming:Boolean=false) {
+    fun persist(value:Visit,reuse:SavedPlaceReuseSave?=null,remember:Boolean=false,allowOverlap:Boolean=false,key:VisitSaveKey=saveKey,success:ReviewSuccess?=null) {
         if(!interactive() || busy || currentKey()!=key) return
         busy=true;error=null;overlapReview=null
         scope.launch {
             try {
                 val trim=trimOverlaps?.takeIf {visit==null && !allowOverlap}
                 if(trim!=null) trim(value,reuse) else save(value,reuse,remember,allowOverlap)
-                if(confirming) graph.succeeded(com.bontecou.whereday.domain.ReviewSuccess.visitConfirmed)
+                success?.let(onSuccess)
                 dismiss()
             }
             catch(e:Exception) {
@@ -195,7 +197,7 @@ private data class ReusablePlaceReview(val candidate:SavedPlace,val existing:Lis
             val key=draft to confirm
             val value=attempted?.takeIf {it.first==key}?.second ?: draft.build(visit,Instant.now(),confirm,mode).also {attempted=key to it}
             val reuse=if(needsReuse) saveKey.reuse ?: throw VisitEditorInputError(R.string.visit_error_reuse) else null
-            persist(value,reuse,draft.remembersPlace(visit,confirm),confirming=confirm && visit?.confirmation==Confirmation.unconfirmed && value.confirmation==Confirmation.confirmed)
+            persist(value,reuse,draft.remembersPlace(visit,confirm),success=ReviewMoments.visitSave(visit,confirmTapped=confirm,edited=dirty))
         } catch(e:IllegalArgumentException) {
             error=context.getString(when(e) {
             is InvalidVisitDraft->when(e.problem) {

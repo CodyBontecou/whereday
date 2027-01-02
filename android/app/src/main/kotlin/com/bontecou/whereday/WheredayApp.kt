@@ -233,6 +233,7 @@ internal fun WheredayApp(graph: AppGraph, journal: JournalViewModel, onRecord: (
                     tab=MainTabs.index(resolved.tab);archiveSettings=resolved.settings
                 }
                 val selectTab:(Int)->Unit={index->tab=index;archiveSettings=false;recapOpen=false;if(MainTabs.at(index)==MainTab.map) timelineOpen=false}
+                // Only for a recap left open behind another page (a visit link); the visible one handles back itself, as a close.
                 BackHandler(enabled=recapOpen) {recapOpen=false}
                 Row(Modifier.fillMaxSize()) {
                     // On the rail, Atlas's Month recap is the rail's FAB, as in the Material 3 layout.
@@ -248,7 +249,7 @@ internal fun WheredayApp(graph: AppGraph, journal: JournalViewModel, onRecord: (
                         else Box(Modifier.padding(padding).consumeWindowInsets(padding).fillMaxSize()) {CompositionLocalProvider(LocalJournalRail provides railed) {
                             if(recapOpen) MonthRecapScreen(graph,current.metric) {days->
                                 recapOpen=false
-                                if(days>=com.bontecou.whereday.domain.MONTH_RECAP_MIN_DAYS) graph.succeeded(com.bontecou.whereday.domain.ReviewSuccess.monthRecap)
+                                ReviewMoments.recapClose(days)?.let(graph::succeeded)
                             }
                             else if(MainTabs.at(tab)==MainTab.settings || MainTabs.at(tab)==MainTab.archive && archiveSettings) settingsPage()
                             else when(MainTabs.at(tab)) {

@@ -56,7 +56,9 @@ internal data class VisitCandidate(val id:String,val name:String,val address:Str
 }
 
 /** M5: VisitQuickView over the focused map: status, name and times, "Where were you?" and Not here / Details / Confirm. */
-@Composable internal fun MapVisitSheet(graph:AppGraph,visit:Visit,candidates:List<VisitCandidate>,metric:Boolean,onClose:()->Unit,onNotHere:()->Unit,onDetails:()->Unit,modifier:Modifier=Modifier) {
+@Composable internal fun MapVisitSheet(graph:AppGraph,visit:Visit,candidates:List<VisitCandidate>,metric:Boolean,onClose:()->Unit,onNotHere:()->Unit,onDetails:()->Unit,modifier:Modifier=Modifier,
+    /** Called once after the explicit, unchanged confirmation of a detected visit has saved. */
+    onSuccess:(ReviewSuccess)->Unit=graph::succeeded) {
     val colors=wd
     val locale=LocalConfiguration.current.locales[0] ?: Locale.getDefault()
     val scope=rememberCoroutineScope()
@@ -112,15 +114,18 @@ internal data class VisitCandidate(val id:String,val name:String,val address:Str
             WdButton(stringResource(R.string.map_home_details),onDetails,Modifier.weight(1f).heightIn(min=46.dp).testTag("map-visit-details"),enabled=!busy)
             val confirmed=visit.confirmation!=Confirmation.unconfirmed && chosen==null
             WdButton(stringResource(R.string.map_home_confirm),{
+                if(busy) return@WdButton
                 busy=true;failed=false
+                // Decided at the tap: with another place chosen this button corrects the visit, and never counts as confirming it.
+                val success=ReviewMoments.visitSave(visit,confirmTapped=true,edited=chosen!=null)
+                val pick=candidates.firstOrNull {it.id==chosen}
                 scope.launch {
                     try {
                         val now=Instant.now()
-                        val pick=candidates.firstOrNull {it.id==chosen}
                         val updated=if(pick!=null) visit.correct(pick.coordinate,pick.name,pick.address,now)
                             else visit.copy(confirmation=Confirmation.confirmed,confirmedAt=visit.confirmedAt ?: now,updatedAt=now)
                         graph.history.saveVisit(updated,visit)
-                        if(visit.confirmation==Confirmation.unconfirmed) graph.succeeded(com.bontecou.whereday.domain.ReviewSuccess.visitConfirmed)
+                        success?.let(onSuccess)
                         onClose()
                     } catch(e:CancellationException) {throw e} catch(_:Exception) {failed=true} finally {busy=false}
                 }
