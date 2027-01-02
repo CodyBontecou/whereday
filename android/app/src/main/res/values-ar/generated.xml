@@ -537,7 +537,7 @@
     <string name="geo_license_boundaries">ترخيص بيانات المناطق الزمنية</string>
     <string name="geo_license_boundary_disclosure">حدود المناطق الزمنية © OpenStreetMap contributors، يوزّعها timezone-boundary-builder وTimeshape بموجب Open Database License 1.0. الحدود مضمّنة في التطبيق؛ ولا يرسل البحث عن المنطقة الزمنية أي إحداثيات عبر الشبكة.</string>
     <string name="geo_license_boundary_source">بيانات الحدود ومصدرها</string>
-    <string name="geo_license_geocoder_disclosure">يستخدم البحث عن الدولة ونص البحث عن الأماكن المُرسَل والبحث عن عنوان الدبوس المحدد خدمةَ الترميز الجغرافي في Android عندما تفعّل الترميز الجغرافي عبر الشبكة وتطلب بحثًا. يعتمد التوفر والدقة على مزوّد الجهاز. لا يقرأ البحث موقع الجهاز ولا سجل اليوميات. تبقى الإحداثيات المسجّلة وتصحيحات المستخدم في يومياتك.</string>
+    <string name="geo_license_geocoder_disclosure">يستخدم البحث عن الدولة ونص البحث عن الأماكن المُرسَل والبحث عن عنوان الدبوس المحدد خدمةَ الترميز الجغرافي في Android عندما تفعّل الترميز الجغرافي عبر الشبكة وتطلب بحثًا. وعندما يكون الترميز الجغرافي عبر الشبكة مفعّلًا، يرسل فتح ملخص الشهر أيضًا إحداثيات زيارات ذلك الشهر إلى هذه الخدمة لعدّ المدن. يعتمد التوفر والدقة على مزوّد الجهاز. لا يقرأ البحث موقع الجهاز ولا سجل اليوميات. تبقى الإحداثيات المسجّلة وتصحيحات المستخدم في يومياتك.</string>
     <string name="geo_license_geometry">ترخيص محرك الهندسة</string>
     <string name="geo_license_link_failed">تعذّر فتح رابط المصدر. حاول مجددًا عند توفر متصفح.</string>
     <string name="geo_license_load_failed">تعذّر فتح هذا الترخيص. حاول مجددًا.</string>
@@ -980,7 +980,7 @@
     <string name="nearby_title">الشركات القريبة</string>
     <string name="nearby_unavailable">البحث عن الشركات القريبة غير مُعدّ في هذا الإصدار.</string>
     <string name="nearby_use">استخدام هذا النشاط التجاري</string>
-    <string name="network_geocoding_disclosure">يرسل البحث عن الأماكن النص المُرسَل؛ ويمكن لعمليات البحث عن الدولة والعنوان إرسال الإحداثيات إلى خدمة الترميز الجغرافي في جهازك. ترسل عمليات البحث عن الشركات القريبة إحداثيات الزيارة المحددة والنطاق واللغة وفئات الأماكن إلى Geoapify. يؤدي تعطيل الترميز الجغرافي عبر الشبكة إلى إيقاف عمليات البحث هذه وتحليل الدول؛ ويبقى التسجيل واختيار الدبوس دون اتصال والإقامات اليدوية متاحة.</string>
+    <string name="network_geocoding_disclosure">يرسل البحث عن الأماكن النص المُرسَل؛ ويمكن لعمليات البحث عن الدولة والعنوان إرسال الإحداثيات إلى خدمة الترميز الجغرافي في جهازك. وعندما يكون الترميز الجغرافي عبر الشبكة مفعّلًا، يرسل فتح ملخص الشهر أيضًا إحداثيات زيارات ذلك الشهر إلى هذه الخدمة لعدّ المدن. ترسل عمليات البحث عن الشركات القريبة إحداثيات الزيارة المحددة والنطاق واللغة وفئات الأماكن إلى Geoapify. يؤدي تعطيل الترميز الجغرافي عبر الشبكة إلى إيقاف عمليات البحث هذه وتحليل الدول؛ ويبقى التسجيل واختيار الدبوس دون اتصال والإقامات اليدوية متاحة.</string>
     <string name="onboarding_allow_later">يمكنك السماح بالموقع لاحقًا في الإعدادات. يمكنك استخدام بقية Whereday دون بدء تسجيل.</string>
     <string name="onboarding_allow_location">السماح بالموقع</string>
     <string name="onboarding_allow_notifications">السماح بالإشعارات</string>
@@ -1543,6 +1543,14 @@
     <string name="place_search_title">ابحث عن الأماكن</string>
     <string name="recap_biggest">أكبر يوم</string>
     <string name="recap_biggest_distance">أكبر يوم · %1$s</string>
+    <plurals name="recap_cities">
+        <item quantity="zero">%s مدينة</item>
+        <item quantity="one">%s مدينة</item>
+        <item quantity="two">%s مدينتان</item>
+        <item quantity="few">%s مدن</item>
+        <item quantity="many">%s مدينة</item>
+        <item quantity="other">%s مدينة</item>
+    </plurals>
     <plurals name="recap_days">
         <item quantity="zero">%s يوم</item>
         <item quantity="one">%s يوم</item>
@@ -1553,6 +1561,8 @@
     </plurals>
     <string name="recap_dials_description">أقراص يومية صغيرة لكل يوم من %1$s، ملوّنة حسب المكان</string>
     <string name="recap_done">تم</string>
+    <string name="recap_headline">%1$s، %2$s، %3$s.</string>
+    <string name="recap_headline_short">%1$s، %2$s.</string>
     <string name="recap_new_places">أماكن جديدة</string>
     <string name="recap_next">الشهر التالي</string>
     <string name="recap_previous">الشهر السابق</string>

@@ -35,7 +35,7 @@ class MonthRecapReviewFlowTest {
         check(context.packageName=="com.bontecou.whereday.mapqa")
         runBlocking {
             graph.journalClear.clear().join()
-            graph.preferences.update {it.copy(onboarded=true)}
+            graph.preferences.update {it.copy(onboarded=true,networkGeocoding=false)}
             for((back,days) in listOf(1L to 3,2L to 2)) for(day in 1..days) {
                 val start=YearMonth.now().minusMonths(back).atDay(day*5).atTime(10,0).atZone(ZoneId.systemDefault()).toInstant()
                 graph.history.dao.put(VisitRow(Visit("recap-$back-$day",Coordinate(18.0,-66.0),start,start.plusSeconds(3600),"Recap QA $day")))
@@ -59,7 +59,7 @@ class MonthRecapReviewFlowTest {
         awaitDays(0)
         for(days in listOf(3,2).take(months)) {compose.onNodeWithTag("recap-previous").performClick();awaitDays(days)}
     }
-    private fun awaitDays(days:Int)=await(hasTestTag("recap-days") and hasText(context.resources.getQuantityString(R.plurals.recap_days,days,"$days").uppercase()))
+    private fun awaitDays(days:Int)=await(hasTestTag("recap-headline") and hasText(context.resources.getQuantityString(R.plurals.recap_days,days,"$days"),substring=true))
     /** Moment ids are consecutive, so a marker sent before and after [leave] counts what it recorded even if a value was conflated. */
     private fun recordedBy(leave:()->Unit):List<ReviewSuccess> {
         val first=mark();leave();compose.waitForIdle();Thread.sleep(500);val last=mark()

@@ -1,6 +1,6 @@
 {
   "locale": "fr",
-  "defaultSourceSha256": "1549c5de397256ffdf67685a082173bfcf5b1affb41e7ca4b691e148c985ea6b",
+  "defaultSourceSha256": "4812d6bd08fd5dd4cda9bfc44f2cfcbfafc677db1766115a663527a8e9632eee",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -508,7 +508,7 @@
     "geo_license_boundaries": "Licence des données de fuseaux horaires",
     "geo_license_boundary_disclosure": "Frontières des fuseaux horaires © contributeurs OpenStreetMap, distribuées par timezone-boundary-builder et Timeshape sous l’Open Database License 1.0. Les frontières sont intégrées à l’application ; la recherche de fuseau horaire n’envoie aucune coordonnée sur le réseau.",
     "geo_license_boundary_source": "Données de frontières et source",
-    "geo_license_geocoder_disclosure": "La recherche de pays, le texte de recherche de lieu saisi et la recherche d’adresse de l’épingle sélectionnée utilisent le service de géocodage d’Android lorsque vous activez le géocodage réseau et demandez une recherche. La disponibilité et la précision dépendent du fournisseur de l’appareil. La recherche ne lit ni la position de l’appareil ni l’historique du journal. Les coordonnées enregistrées et vos corrections restent dans votre journal.",
+    "geo_license_geocoder_disclosure": "La recherche de pays, le texte de recherche de lieu saisi et la recherche d’adresse de l’épingle sélectionnée utilisent le service de géocodage d’Android lorsque vous activez le géocodage réseau et demandez une recherche. Lorsque le géocodage réseau est activé, l’ouverture d’un bilan du mois envoie aussi à ce service des coordonnées des visites de ce mois pour compter les villes. La disponibilité et la précision dépendent du fournisseur de l’appareil. La recherche ne lit ni la position de l’appareil ni l’historique du journal. Les coordonnées enregistrées et vos corrections restent dans votre journal.",
     "geo_license_geometry": "Licence du moteur géométrique",
     "geo_license_link_failed": "Impossible d’ouvrir le lien source. Réessayez quand un navigateur sera disponible.",
     "geo_license_load_failed": "Impossible d’ouvrir cette licence. Réessayez.",
@@ -887,7 +887,7 @@
     "nearby_title": "Entreprises à proximité",
     "nearby_unavailable": "La recherche d’entreprises à proximité n’est pas configurée dans cette version.",
     "nearby_use": "Utiliser cette entreprise",
-    "network_geocoding_disclosure": "La recherche de lieu envoie le texte saisi ; les recherches de pays et d’adresse peuvent envoyer des coordonnées au service de géocodage de votre appareil. Les recherches d’entreprises à proximité envoient à Geoapify les coordonnées de la visite sélectionnée, le rayon, la langue et des catégories de lieux. Désactiver le géocodage réseau arrête ces recherches et l’analyse des pays ; l’enregistrement, la sélection d’épingle hors ligne et les séjours manuels restent disponibles.",
+    "network_geocoding_disclosure": "La recherche de lieu envoie le texte saisi ; les recherches de pays et d’adresse peuvent envoyer des coordonnées au service de géocodage de votre appareil. Lorsque le géocodage réseau est activé, l’ouverture d’un bilan du mois envoie aussi à ce service des coordonnées des visites de ce mois pour compter les villes. Les recherches d’entreprises à proximité envoient à Geoapify les coordonnées de la visite sélectionnée, le rayon, la langue et des catégories de lieux. Désactiver le géocodage réseau arrête ces recherches et l’analyse des pays ; l’enregistrement, la sélection d’épingle hors ligne et les séjours manuels restent disponibles.",
     "notification_recording_at": "À %1$s depuis %2$s",
     "notification_recording_channel": "Enregistrement de la position",
     "notification_recording_countdown_detail": "%1$s · %2$s",
@@ -2395,6 +2395,13 @@
     "archive_recipes_error": "Impossible de mettre à jour les recettes enregistrées. Réessayez.",
     "recording_limit_channel": "Enregistrement arrêté",
     "recording_limit_text": "Votre limite de %1$d h a été atteinte. Touchez pour enregistrer à nouveau.",
-    "recording_limit_title": "Enregistrement arrêté"
+    "recording_limit_title": "Enregistrement arrêté",
+    "recap_cities": {
+      "one": "%s ville",
+      "many": "%s villes",
+      "other": "%s villes"
+    },
+    "recap_headline": "%1$s, %2$s, %3$s.",
+    "recap_headline_short": "%1$s, %2$s."
   }
 }

@@ -167,6 +167,14 @@
         <item quantity="one">%s day</item>
         <item quantity="other">%s days</item>
     </plurals>
+    <plurals name="recap_cities">
+        <item quantity="one">%s city</item>
+        <item quantity="other">%s cities</item>
+    </plurals>
+    <!-- %1$s: "19 days"; %2$s: "12 places"; %3$s: "3 cities" or "2 countries". -->
+    <string name="recap_headline">%1$s, %2$s, %3$s.</string>
+    <!-- The same when no city or country is known. -->
+    <string name="recap_headline_short">%1$s, %2$s.</string>
 
     <!-- Archive -->
     <string name="archive_recipe_sentence">Export my %1$s as %2$s, %3$s.</string>

@@ -1,6 +1,6 @@
 {
   "locale": "pl",
-  "defaultSourceSha256": "1549c5de397256ffdf67685a082173bfcf5b1affb41e7ca4b691e148c985ea6b",
+  "defaultSourceSha256": "4812d6bd08fd5dd4cda9bfc44f2cfcbfafc677db1766115a663527a8e9632eee",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -519,7 +519,7 @@
     "geo_license_boundaries": "Licencja danych stref czasowych",
     "geo_license_boundary_disclosure": "Granice stref czasowych © współtwórcy OpenStreetMap, rozpowszechniane przez timezone-boundary-builder i Timeshape na licencji Open Database License 1.0. Granice są dołączone do aplikacji; wyszukiwanie strefy czasowej nie wysyła współrzędnych przez sieć.",
     "geo_license_boundary_source": "Dane granic i źródło",
-    "geo_license_geocoder_disclosure": "Wyszukiwanie kraju, wpisanego tekstu wyszukiwania miejsc i adresu wybranej pinezki korzysta z usługi geokodowania Androida, gdy włączysz geokodowanie sieciowe i poprosisz o wyszukanie. Dostępność i dokładność zależą od dostawcy na urządzeniu. Wyszukiwanie nie odczytuje lokalizacji urządzenia ani historii dziennika. Zarejestrowane współrzędne i poprawki użytkownika pozostają w Twoim dzienniku.",
+    "geo_license_geocoder_disclosure": "Wyszukiwanie kraju, wpisanego tekstu wyszukiwania miejsc i adresu wybranej pinezki korzysta z usługi geokodowania Androida, gdy włączysz geokodowanie sieciowe i poprosisz o wyszukanie. Gdy geokodowanie sieciowe jest włączone, otwarcie podsumowania miesiąca również wysyła do tej usługi współrzędne wizyt z tego miesiąca, aby policzyć miasta. Dostępność i dokładność zależą od dostawcy na urządzeniu. Wyszukiwanie nie odczytuje lokalizacji urządzenia ani historii dziennika. Zarejestrowane współrzędne i poprawki użytkownika pozostają w Twoim dzienniku.",
     "geo_license_geometry": "Licencja silnika geometrii",
     "geo_license_link_failed": "Nie udało się otworzyć linku do źródła. Spróbuj ponownie, gdy przeglądarka będzie dostępna.",
     "geo_license_load_failed": "Nie udało się otworzyć tej licencji. Spróbuj ponownie.",
@@ -913,7 +913,7 @@
     "nearby_title": "Miejsca w pobliżu",
     "nearby_unavailable": "Wyszukiwanie firm w pobliżu nie jest skonfigurowane w tej wersji.",
     "nearby_use": "Użyj tej firmy",
-    "network_geocoding_disclosure": "Wyszukiwanie miejsc wysyła wpisany tekst; wyszukiwanie kraju i adresu może wysyłać współrzędne do usługi geokodowania urządzenia. Wyszukiwanie firm w pobliżu wysyła współrzędne wybranej wizyty, promień, język i kategorie miejsc do Geoapify. Wyłączenie geokodowania sieciowego zatrzymuje te wyszukiwania i analizę krajów; rejestrowanie, wybór pinezki offline i ręczne pobyty pozostają dostępne.",
+    "network_geocoding_disclosure": "Wyszukiwanie miejsc wysyła wpisany tekst; wyszukiwanie kraju i adresu może wysyłać współrzędne do usługi geokodowania urządzenia. Gdy geokodowanie sieciowe jest włączone, otwarcie podsumowania miesiąca również wysyła do tej usługi współrzędne wizyt z tego miesiąca, aby policzyć miasta. Wyszukiwanie firm w pobliżu wysyła współrzędne wybranej wizyty, promień, język i kategorie miejsc do Geoapify. Wyłączenie geokodowania sieciowego zatrzymuje te wyszukiwania i analizę krajów; rejestrowanie, wybór pinezki offline i ręczne pobyty pozostają dostępne.",
     "notification_recording_at": "W: %1$s od %2$s",
     "notification_recording_channel": "Rejestrowanie lokalizacji",
     "notification_recording_countdown_detail": "%1$s · %2$s",
@@ -2457,6 +2457,14 @@
     "archive_recipes_error": "Nie udało się zaktualizować zapisanych szablonów. Spróbuj ponownie.",
     "recording_limit_channel": "Nagrywanie zatrzymane",
     "recording_limit_text": "Osiągnięto limit %1$d godz. Dotknij, aby nagrywać ponownie.",
-    "recording_limit_title": "Nagrywanie zatrzymane"
+    "recording_limit_title": "Nagrywanie zatrzymane",
+    "recap_cities": {
+      "one": "%s miasto",
+      "few": "%s miasta",
+      "many": "%s miast",
+      "other": "%s miasta"
+    },
+    "recap_headline": "%1$s, %2$s, %3$s.",
+    "recap_headline_short": "%1$s, %2$s."
   }
 }

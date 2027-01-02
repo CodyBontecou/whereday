@@ -8,7 +8,7 @@ August 22, 2026
 
 Updated
 
-December 12, 2026
+January 2, 2027
 
 Scope
 
@@ -49,7 +49,7 @@ The App may make network requests in the following circumstances:
 The Android app keeps your journal on your device in the same way. Android cloud backup and device-to-device transfer are turned off for its data. It makes these network requests:
 
 - Street map tiles (on by default): the home map loads street tiles from OpenFreeMap (tiles.openfreemap.org). Each request names the map area being shown, which can reveal the approximate or precise area you are looking at, along with your IP address. No journal records are sent. Turn this off in Map → Layers → Street map.
-- Place names and search (on by default): when you search for a place or look up the address of a pin, the text you typed or that one coordinate is sent to your device's geocoding service, which is Google's on most Android devices. If you run a country analysis, the coordinates in the selected history are sent the same way. Turn this off in Settings → Network geocoding.
+- Place names and search (on by default): when you search for a place or look up the address of a pin, the text you typed or that one coordinate is sent to your device's geocoding service, which is Google's on most Android devices. If you run a country analysis, the coordinates in the selected history are sent the same way. Opening a month recap also sends coordinates of that month's visits, one for each area of about 1 km, to count the cities you visited. The city names are kept on your device. Turn this off in Settings → Network geocoding.
 - Google Play purchases: subscriptions and Lifetime are bought through Google Play Billing. Whereday never receives your payment details.
 - Purchase verification: to unlock paid features, the app sends your Google Play purchase token, the product ID, a public key created on your device for this installation, a signature, and a Google Play Integrity token to our purchase verifier, a Cloudflare-hosted service. The verifier checks the purchase with Google Play and the integrity token with Google, then returns a short-lived signed pass the app keeps on the device. It stores one-time challenges for five minutes, and SHA-256 hashes of the purchase token and device key with the date first seen, to limit each purchase to five devices. Those hashes have no automatic expiry. It stores no location data, account, name, or email.
 - Device location: the app reads your position from Android's location services (Google Play services' fused location provider). Whereday itself does not send that position anywhere except as listed here.

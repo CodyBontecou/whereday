@@ -2,16 +2,16 @@
   "scope": "All currently externalized app/platform strings/plurals; hardcoded UI and other languages remain incomplete",
   "locales": {
     "ar": {
-      "resourceCount": 2144,
+      "resourceCount": 2147,
       "catalogAliases": 15,
-      "defaultSha256": "1549c5de397256ffdf67685a082173bfcf5b1affb41e7ca4b691e148c985ea6b",
-      "inputSha256": "e2b80f6e7431c0a488eae49f3feb9aee8146435c11485ad4fa2333127d16e79e",
+      "defaultSha256": "4812d6bd08fd5dd4cda9bfc44f2cfcbfafc677db1766115a663527a8e9632eee",
+      "inputSha256": "48e92e30d3ef548334dcc8171575fd3e1086e12c66ab783f9de65168f0cb472d",
       "selectedCatalogSha256": "d3197e1471d09ed8eaf4b5b7b2173995c3cb0882c7c4a460bc8c75c93e44ffe7",
-      "outputSha256": "9565df5d13ab34e3e05679520d1f44a49388b293b15ad07d2126956709c4cd99",
+      "outputSha256": "3d48a6d3990a04f786d4db5e3ae1495e6d7eabb1fb5b828019cfa924192e31b6",
       "modules": {
         "app": {
-          "resourceCount": 2103,
-          "outputSha256": "d6fb2f8a22654035fa800c6457ee0be645f7975ca87d5b346799b10670b4ea92"
+          "resourceCount": 2106,
+          "outputSha256": "0fce8c14b3945dfaf4e5796d4f57ac93b4f75b292ad4f3365b003134077940f2"
         },
         "platform": {
           "resourceCount": 41,
@@ -20,16 +20,16 @@
       }
     },
     "b+zh+Hans": {
-      "resourceCount": 2144,
+      "resourceCount": 2147,
       "catalogAliases": 15,
-      "defaultSha256": "1549c5de397256ffdf67685a082173bfcf5b1affb41e7ca4b691e148c985ea6b",
-      "inputSha256": "b40cdab87ebbf1800d60a2735d642f8ee73d8257e8981ea6df9e746f4542907f",
+      "defaultSha256": "4812d6bd08fd5dd4cda9bfc44f2cfcbfafc677db1766115a663527a8e9632eee",
+      "inputSha256": "51c7221360255074d36020ff300855d830344cee48bf8bec26f372e78b5c0b84",
       "selectedCatalogSha256": "e76cffe0b8790a0841bfd3a6117635ee202f31c2a5197a40f1c339c3012b1879",
-      "outputSha256": "36d70b408f2c911447f4e060b5e73e2aaa474d5267bca165d4179d07de4ad533",
+      "outputSha256": "99d31136c3034e5472c12fbac84ff459603eb277f25b585281e56564fdedaa5d",
       "modules": {
         "app": {
-          "resourceCount": 2103,
-          "outputSha256": "52194725d99e76e6d1142d103facae6bb634ff89b907981b2659d797526ffa52"
+          "resourceCount": 2106,
+          "outputSha256": "5b86fbb7f7d57eb2662c00eb148905e5e0e21fa85efbc459e9196545218e725f"
         },
         "platform": {
           "resourceCount": 41,
@@ -38,16 +38,16 @@
       }
     },
     "bn": {
-      "resourceCount": 2144,
+      "resourceCount": 2147,
       "catalogAliases": 15,
-      "defaultSha256": "1549c5de397256ffdf67685a082173bfcf5b1affb41e7ca4b691e148c985ea6b",
-      "inputSha256": "f9769864c24d70f998fad56467f8ef086ef79085a748a08e9f864ac8496551f0",
+      "defaultSha256": "4812d6bd08fd5dd4cda9bfc44f2cfcbfafc677db1766115a663527a8e9632eee",
+      "inputSha256": "fc6fafe3f167a4671aadc5028e0046f6e60e3f37d8e24c7c88512dad3361f655",
       "selectedCatalogSha256": "16d2acfd63dcbeaf53b92da68680168f95679008d4cedc8e32e064128a07f188",
-      "outputSha256": "ffde3231cbdab77eacb2d5c6f88e0562d8e0417989dfb06918893d0391872af4",
+      "outputSha256": "fe448938e5db03c4a56a513997c1bf0f13ad877d5e7925a1f812e2df768c09b4",
       "modules": {
         "app": {
-          "resourceCount": 2103,
-          "outputSha256": "71fcc24664c291ab7bfc6580eec28833e4ea8f0900082dc23009e0503401c5cf"
+          "resourceCount": 2106,
+          "outputSha256": "8c8cd4f711283fa55573519e9a41fab61a37c8f2c17291fc377eccb6096b1c06"
         },
         "platform": {
           "resourceCount": 41,
@@ -56,16 +56,16 @@
       }
     },
     "es": {
-      "resourceCount": 2144,
+      "resourceCount": 2147,
       "catalogAliases": 20,
-      "defaultSha256": "1549c5de397256ffdf67685a082173bfcf5b1affb41e7ca4b691e148c985ea6b",
-      "inputSha256": "334d83ea64917e7cc554ba4a646dab23916f7c7c2fcb2e8d26f263b8ea7b1a91",
+      "defaultSha256": "4812d6bd08fd5dd4cda9bfc44f2cfcbfafc677db1766115a663527a8e9632eee",
+      "inputSha256": "afefa4755ae0ab478be317afa38f744ebea38bb0b92fd7616345b1a7046cd50e",
       "selectedCatalogSha256": "5eba7377d5ca70ea5569553776f5aca30a9386c90d2b359e6655fb9fa3afa917",
-      "outputSha256": "d15fcb11c42b4f09fa9dad8577d51bcd475fb66a80aa46ba007d5f1e6f99c04a",
+      "outputSha256": "e6159c8e10c7a6cac61e7c15eb56d600b1f94afa934a865bfdbf7d8661de261a",
       "modules": {
         "app": {
-          "resourceCount": 2103,
-          "outputSha256": "ec25e60ef42d7c7cb6dfb7b9d357391834ee1c87b867c23763fa7f74400f8569"
+          "resourceCount": 2106,
+          "outputSha256": "47ea3389720448b841d1ef374dd5580d931ddbce7ea2fcd2fa6986fde947ce9c"
         },
         "platform": {
           "resourceCount": 41,
@@ -74,16 +74,16 @@
       }
     },
     "fr": {
-      "resourceCount": 2144,
+      "resourceCount": 2147,
       "catalogAliases": 15,
-      "defaultSha256": "1549c5de397256ffdf67685a082173bfcf5b1affb41e7ca4b691e148c985ea6b",
-      "inputSha256": "158f7b525a3d872204f2c99b596c4c48b41be7da3b4d0ea56087f74599a4b8ac",
+      "defaultSha256": "4812d6bd08fd5dd4cda9bfc44f2cfcbfafc677db1766115a663527a8e9632eee",
+      "inputSha256": "8050b609293e0908f641d19f8427729db8d59059c28a0af99764fc851405c215",
       "selectedCatalogSha256": "69fd25e01303bba6c1027b6b4a055ba22b5adb4fda555f0e505f586bc0bc9b76",
-      "outputSha256": "dd3b438d4426ba48de6c84795d5a7abccccbbca245dbdfc80c77e68f2b4bc4eb",
+      "outputSha256": "753b08ab4ce147976512de95d45bd1d26ee88f1a9acb9a2653d2cc45d5ba5d2d",
       "modules": {
         "app": {
-          "resourceCount": 2103,
-          "outputSha256": "c4057ea3bdd3f067a7cfab93b52b71dfa12e2b55d7b940d9da45abb2382acfa0"
+          "resourceCount": 2106,
+          "outputSha256": "56de1fd1e1652245e246049ab501ef969230cde1030911b803dadabf1e5309b5"
         },
         "platform": {
           "resourceCount": 41,
@@ -92,16 +92,16 @@
       }
     },
     "hi": {
-      "resourceCount": 2144,
+      "resourceCount": 2147,
       "catalogAliases": 15,
-      "defaultSha256": "1549c5de397256ffdf67685a082173bfcf5b1affb41e7ca4b691e148c985ea6b",
-      "inputSha256": "b473f4b0fc71949a4ee402fcbaadb2021f8ea82017d250ad43bccddcc6f7be25",
+      "defaultSha256": "4812d6bd08fd5dd4cda9bfc44f2cfcbfafc677db1766115a663527a8e9632eee",
+      "inputSha256": "ece51e1d30276b56514f6a957f73004db48594844fb7c0a1bf66ad7d084d0d90",
       "selectedCatalogSha256": "6d58ea9b4b0a534202d29fbe14065d86c3576c9857a685b09312cf8e9d9ba335",
-      "outputSha256": "0448e173c5b8814be4a2d8810559d22fe72b2c15f79ab6e37e1b237df72df78f",
+      "outputSha256": "04c32ff269675c0ddb01f6e5d8893174f9a01f59a1c5a3a82c334d029444201b",
       "modules": {
         "app": {
-          "resourceCount": 2103,
-          "outputSha256": "bc2f88d3847fb48a9e254faf3e2c1bfc1cfa1e867740caae5a3374483cd1f503"
+          "resourceCount": 2106,
+          "outputSha256": "283bda4ea78db03a39a5e740ab14e8c5c5d7d8d2a42b1490d22fbc0344c5110f"
         },
         "platform": {
           "resourceCount": 41,
@@ -110,16 +110,16 @@
       }
     },
     "ja": {
-      "resourceCount": 2144,
+      "resourceCount": 2147,
       "catalogAliases": 15,
-      "defaultSha256": "1549c5de397256ffdf67685a082173bfcf5b1affb41e7ca4b691e148c985ea6b",
-      "inputSha256": "4c999a1b9878504a637002cad6d131271b52fe8c3186acaa5f9d92a1e0cb5c3f",
+      "defaultSha256": "4812d6bd08fd5dd4cda9bfc44f2cfcbfafc677db1766115a663527a8e9632eee",
+      "inputSha256": "7fef4ebd74d43ee89aedfca0012c28cb37c064fed098e939a7732ff51a985573",
       "selectedCatalogSha256": "4c3a2c65f35e01b5a12fade410863469a29cda58b26680800184b02ace58812a",
-      "outputSha256": "d535225ec41dc14aecd09804bab0ccaccee65bc44e5bcf6b14c0627f86148411",
+      "outputSha256": "13efcd7f02cf8e0cd1ca161b8f8f4139bf81f6235377ec709f26a4e8fd72ebf9",
       "modules": {
         "app": {
-          "resourceCount": 2103,
-          "outputSha256": "a655e1b7b875a5633fb420a5a2e14fdc3c25fc64cb1d46fbc1b2aa0039483e4d"
+          "resourceCount": 2106,
+          "outputSha256": "f457a9da1f8fddddc85c782ed6c35710730c8ab85345eb76e6e986b9374757e1"
         },
         "platform": {
           "resourceCount": 41,
@@ -128,16 +128,16 @@
       }
     },
     "pl": {
-      "resourceCount": 2144,
+      "resourceCount": 2147,
       "catalogAliases": 15,
-      "defaultSha256": "1549c5de397256ffdf67685a082173bfcf5b1affb41e7ca4b691e148c985ea6b",
-      "inputSha256": "ac2f13f89995ff1bdda15739e4301f31192a60dba1ba43ddb77a72389708b3c5",
+      "defaultSha256": "4812d6bd08fd5dd4cda9bfc44f2cfcbfafc677db1766115a663527a8e9632eee",
+      "inputSha256": "d73c22eb912190661b8c0134ea65b7bb4dc625a8d3080038a865ae8fe8c9c6e1",
       "selectedCatalogSha256": "d31de838e73850bb3737f1eaf18ac2fde7ff2f9f30b0b146085ee4fab19d678d",
-      "outputSha256": "4db22cdbf9b80a247f9c6f14c9784eee17dc6065d9f56d18f9c3ee8c6eb85183",
+      "outputSha256": "a2fa160bb7f5b7d0875cdb6864e967c7cdca9cf3a7ecc397d677eae51c8e1193",
       "modules": {
         "app": {
-          "resourceCount": 2103,
-          "outputSha256": "9523fcf0829c63f9bcf36f4147ec1e4121e4d86e0c3baea04e59a1c4ee945147"
+          "resourceCount": 2106,
+          "outputSha256": "6d62b08a67d3686efcdfcd3b411c92375abd66d84ea4f3f578b5a53fa2209a00"
         },
         "platform": {
           "resourceCount": 41,
@@ -146,16 +146,16 @@
       }
     },
     "pt-rBR": {
-      "resourceCount": 2144,
+      "resourceCount": 2147,
       "catalogAliases": 15,
-      "defaultSha256": "1549c5de397256ffdf67685a082173bfcf5b1affb41e7ca4b691e148c985ea6b",
-      "inputSha256": "6e6480bf4a8580bfdc6c78bb31170f4caf2032bb3c9632b5f2964c8bb5476e81",
+      "defaultSha256": "4812d6bd08fd5dd4cda9bfc44f2cfcbfafc677db1766115a663527a8e9632eee",
+      "inputSha256": "7224c2dc5b75ba97689888a8414960e6334229723c3c929ad3ddd35163abde1d",
       "selectedCatalogSha256": "491d565fe89f306773a973f286acdcc33da31f7aa9aeda02ba21357232454d54",
-      "outputSha256": "3a95e88d1eba9bab9e4a94d499c659c2e9a74845e4585a6839cafc383074781b",
+      "outputSha256": "d7c9547d509a0b9da65e33d54ffdc4ef8b0f643c705829693a57529bd4e20439",
       "modules": {
         "app": {
-          "resourceCount": 2103,
-          "outputSha256": "a795431c31afade8660bbd586020b996346c3427b090d401168f0464e0b511e7"
+          "resourceCount": 2106,
+          "outputSha256": "07aa1695613eb18b47f6a097efc0cb7ae9d3e19ffb92dbebb9824df5c531fa1f"
         },
         "platform": {
           "resourceCount": 41,
@@ -164,16 +164,16 @@
       }
     },
     "ru": {
-      "resourceCount": 2144,
+      "resourceCount": 2147,
       "catalogAliases": 15,
-      "defaultSha256": "1549c5de397256ffdf67685a082173bfcf5b1affb41e7ca4b691e148c985ea6b",
-      "inputSha256": "51f319dd16965cd3f44363ae831e541b64dcfa4e0415823e06e7e5f68354268e",
+      "defaultSha256": "4812d6bd08fd5dd4cda9bfc44f2cfcbfafc677db1766115a663527a8e9632eee",
+      "inputSha256": "5e5cdb7a24b72407a614f8dbef9ef3a9d8dfe05ed5fd255047a6a97d42b522cd",
       "selectedCatalogSha256": "1bf5a3fc7ac8e43f34f2f23e51d904d6800ecea9515ceea996e2e50d57bc59b8",
-      "outputSha256": "944fbb0e0d6301719542d5f3f86e9969c0037bc0ba6fbb735938a8d3e7512331",
+      "outputSha256": "23f8f30c3cf336f341d5ab990f80311d1197b11d58da86da587b53f1de1703ce",
       "modules": {
         "app": {
-          "resourceCount": 2103,
-          "outputSha256": "d6fbf7725c93b444b7ae01f0f4600513d791c2d359ba9888217a0aa1b7ce0240"
+          "resourceCount": 2106,
+          "outputSha256": "7a244433c6364b0e40a0268f9e0f14356d0a172741e634db0806155035f2fdaa"
         },
         "platform": {
           "resourceCount": 41,

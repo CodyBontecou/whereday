@@ -9,7 +9,7 @@
     <string name="geo_license_geometry">Geometry engine license</string>
     <string name="geo_license_boundary_source">Boundary data and source</string>
     <string name="geo_license_timeshape_source">Timeshape source and packaged data</string>
-    <string name="geo_license_geocoder_disclosure">Country, submitted place-search text and selected-pin address lookup use Android’s geocoding service when you enable network geocoding and request a lookup. Availability and accuracy depend on the device’s provider. Search does not read device location or journal history. Recorded coordinates and user corrections remain in your journal.</string>
+    <string name="geo_license_geocoder_disclosure">Country, submitted place-search text and selected-pin address lookup use Android’s geocoding service when you enable network geocoding and request a lookup. While network geocoding is on, opening a month recap also sends that service coordinates of the month’s visits to count cities. Availability and accuracy depend on the device’s provider. Search does not read device location or journal history. Recorded coordinates and user corrections remain in your journal.</string>
     <string name="geo_license_loading">Loading license…</string>
     <string name="geo_license_load_failed">This license could not be opened. Try again.</string>
     <string name="geo_license_retry">Try again</string>

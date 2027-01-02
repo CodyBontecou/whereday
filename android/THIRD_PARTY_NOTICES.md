@@ -2,7 +2,7 @@
 
 ## Geographic lookup behavior
 
-Country lookup uses the device-provided Android Geocoder only during user-requested analysis with network geocoding enabled. Geographic time zones use bundled boundaries, independently of the phone time zone or a country-to-single-zone shortcut. Successful exact-coordinate results and retry deadlines stay in app-private storage.
+Country lookup uses the device-provided Android Geocoder only during user-requested analysis with network geocoding enabled. Opening a month recap also uses it, while network geocoding is enabled, to look up the cities of that month's visits. Geographic time zones use bundled boundaries, independently of the phone time zone or a country-to-single-zone shortcut. Successful exact-coordinate results and retry deadlines stay in app-private storage.
 
 ## Boundary data and reproducible packaging
 

@@ -12,7 +12,7 @@
     <string name="nearby_close">Close nearby search</string>
     <string name="nearby_attribution">Powered by Geoapify</string>
     <string name="nearby_osm">© OpenStreetMap contributors</string>
-    <string name="network_geocoding_disclosure">Place search sends submitted text; country and address lookups can send coordinates to your device’s geocoding service. Nearby business searches send the selected visit coordinates, radius, language and place categories to Geoapify. Disabling network geocoding stops these lookups and country analysis; recording, offline pin selection and manual stays remain available.</string>
+    <string name="network_geocoding_disclosure">Place search sends submitted text; country and address lookups can send coordinates to your device’s geocoding service. While network geocoding is on, opening a month recap also sends that service coordinates of the month’s visits to count cities. Nearby business searches send the selected visit coordinates, radius, language and place categories to Geoapify. Disabling network geocoding stops these lookups and country analysis; recording, offline pin selection and manual stays remain available.</string>
     <string name="nearby_filter">Filter businesses</string>
     <string name="nearby_filter_clear">Clear business filter</string>
     <string name="nearby_filter_empty">No nearby businesses match “%1$s”.</string>
