@@ -107,7 +107,12 @@ class MaterialRedesignModelsTest {
         assertEquals(PlaceRhythm.Leaning.weekday to PlaceRhythm.Part.midday,rhythm.summary)
         assertEquals("1h",PlaceRhythm.duration(java.time.Duration.ofMinutes(60)));assertEquals("1h 11m",PlaceRhythm.duration(java.time.Duration.ofMinutes(71)))
         assertEquals("2d 1h",PlaceRhythm.duration(java.time.Duration.ofHours(49)))
-        val place=com.bontecou.whereday.domain.SavedPlace("p","Cafe",here,radius=60.0)
-        assertEquals(4,PlaceRhythm.visitsFor(place,visits+Visit("far",Coordinate(37.01,-122.0),Instant.parse("2026-10-30T10:00:00Z"))).size)
+    }
+
+    @Test fun lastVisitIsAWeekdayThenADateThenAYear() {
+        val today=LocalDate.parse("2026-01-10")
+        assertEquals("EEE",lastVisitSkeleton(LocalDate.parse("2026-01-04"),today))
+        assertEquals("MMMd",lastVisitSkeleton(LocalDate.parse("2026-01-03"),today))
+        assertEquals("yMMMd",lastVisitSkeleton(LocalDate.parse("2025-12-31"),today))
     }
 }

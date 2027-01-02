@@ -1,6 +1,6 @@
 {
   "locale": "es",
-  "defaultSourceSha256": "4812d6bd08fd5dd4cda9bfc44f2cfcbfafc677db1766115a663527a8e9632eee",
+  "defaultSourceSha256": "c1be765d71b72c1f94f21d38f0f58936ccf745d31e2ebfcf1d0f00f4bf9fb23e",
   "catalog": {
     "common_continue": "Continue",
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
@@ -1618,7 +1618,6 @@
     "saved_empty": "Aún no hay lugares guardados. Añade un lugar o importa un archivo CSV.",
     "saved_import_csv": "Importar CSV",
     "saved_no_match": "Ningún lugar guardado coincide con la búsqueda.",
-    "saved_radius": "Radio de coincidencia: %1$s m",
     "saved_title": "Lugares guardados",
     "settings_add_place": "Añadir lugar guardado",
     "settings_allow_geocoding": "Permitir la geocodificación en línea",
@@ -2339,6 +2338,26 @@
       "other": "%s ciudades"
     },
     "recap_headline": "%1$s, %2$s, %3$s.",
-    "recap_headline_short": "%1$s, %2$s."
+    "recap_headline_short": "%1$s, %2$s.",
+    "saved_row_here_now": "Aquí ahora",
+    "saved_row_last_today": "Última visita: hoy",
+    "saved_row_last_yesterday": "Última visita: ayer",
+    "saved_row_last": "Última visita: %1$s",
+    "saved_row_no_visits": "Aún no hay visitas",
+    "place_detail_merge_hint": "El lugar que elijas se eliminará. Sus visitas, tipo, dirección y nota se unirán a “%1$s”.",
+    "place_detail_merge_radius": "El radio de coincidencia aumenta a %1$s.",
+    "place_detail_merge_far": "Los lugares están demasiado lejos para un solo círculo, así que solo se mueven las visitas con el nombre de “%1$s”.",
+    "places_visited_eyebrow": {
+      "one": "%1$d visitado",
+      "other": "%1$d visitados"
+    },
+    "place_visit_count": {
+      "one": "%1$d visita",
+      "other": "%1$d visitas"
+    },
+    "place_day_count": {
+      "one": "%1$d día",
+      "other": "%1$d días"
+    }
   }
 }

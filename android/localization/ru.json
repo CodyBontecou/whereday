@@ -1,6 +1,6 @@
 {
   "locale": "ru",
-  "defaultSourceSha256": "4812d6bd08fd5dd4cda9bfc44f2cfcbfafc677db1766115a663527a8e9632eee",
+  "defaultSourceSha256": "c1be765d71b72c1f94f21d38f0f58936ccf745d31e2ebfcf1d0f00f4bf9fb23e",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -1712,7 +1712,6 @@
     "saved_empty": "Сохранённых мест пока нет. Добавьте место или импортируйте CSV-файл.",
     "saved_import_csv": "Импорт CSV",
     "saved_no_match": "Нет сохранённых мест, соответствующих поиску.",
-    "saved_radius": "Радиус совпадения: %1$s м",
     "saved_title": "Сохранённые места",
     "settings_add_place": "Добавить сохранённое место",
     "settings_allow_geocoding": "Разрешить сетевое геокодирование",
@@ -2465,6 +2464,32 @@
       "other": "%s города"
     },
     "recap_headline": "%1$s, %2$s, %3$s.",
-    "recap_headline_short": "%1$s, %2$s."
+    "recap_headline_short": "%1$s, %2$s.",
+    "saved_row_here_now": "Сейчас здесь",
+    "saved_row_last_today": "Последнее посещение: сегодня",
+    "saved_row_last_yesterday": "Последнее посещение: вчера",
+    "saved_row_last": "Последнее посещение: %1$s",
+    "saved_row_no_visits": "Посещений пока нет",
+    "place_detail_merge_hint": "Выбранное место будет удалено. Его посещения, тип, адрес и заметка перейдут к месту «%1$s».",
+    "place_detail_merge_radius": "Радиус совпадения увеличится до %1$s.",
+    "place_detail_merge_far": "Места слишком далеко друг от друга для одного круга, поэтому перенесутся только посещения с названием «%1$s».",
+    "places_visited_eyebrow": {
+      "one": "Посещено: %1$d",
+      "few": "Посещено: %1$d",
+      "many": "Посещено: %1$d",
+      "other": "Посещено: %1$d"
+    },
+    "place_visit_count": {
+      "one": "%1$d посещение",
+      "few": "%1$d посещения",
+      "many": "%1$d посещений",
+      "other": "%1$d посещения"
+    },
+    "place_day_count": {
+      "one": "%1$d день",
+      "few": "%1$d дня",
+      "many": "%1$d дней",
+      "other": "%1$d дня"
+    }
   }
 }

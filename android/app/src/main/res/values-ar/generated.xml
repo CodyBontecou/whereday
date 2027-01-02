@@ -1472,6 +1472,14 @@
     <string name="photo_title">صور</string>
     <string name="photo_unavailable">الصورة غير متاحة</string>
     <string name="photo_unavailable_access">غير متاحة · أعد التحديد لاستعادة الوصول</string>
+    <plurals name="place_day_count">
+        <item quantity="zero">%1$d يوم</item>
+        <item quantity="one">%1$d يوم</item>
+        <item quantity="two">%1$d يومان</item>
+        <item quantity="few">%1$d أيام</item>
+        <item quantity="many">%1$d يومًا</item>
+        <item quantity="other">%1$d يوم</item>
+    </plurals>
     <string name="place_detail_add_note">إضافة ملاحظة</string>
     <string name="place_detail_edit">تعديل</string>
     <string name="place_detail_edit_note">تعديل الملاحظة</string>
@@ -1482,7 +1490,10 @@
     <string name="place_detail_merge_confirm_body">الزيارات التي ستنضم إلى “%2$s”: %1$d. سيُحذف “%3$s”. لا يمكن التراجع عن هذا.</string>
     <string name="place_detail_merge_confirm_title">دمج “%1$s” في “%2$s”؟</string>
     <string name="place_detail_merge_error">تعذّر دمج هذين المكانين. حاول مرة أخرى.</string>
+    <string name="place_detail_merge_far">المكانان متباعدان جدًا لدائرة واحدة، لذا لن تُنقل إلا الزيارات المسمّاة باسم “%1$s”.</string>
+    <string name="place_detail_merge_hint">يُزال المكان الذي تختاره. تنضم زياراته ونوعه وعنوانه وملاحظته إلى “%1$s”.</string>
     <string name="place_detail_merge_pick">أي مكان تريد دمجه في هذا المكان؟</string>
+    <string name="place_detail_merge_radius">يتّسع نطاق المطابقة إلى %1$s.</string>
     <string name="place_detail_no_visits">لا زيارات هنا بعد. تظهر هنا الزيارات الواقعة داخل نطاق المطابقة.</string>
     <string name="place_detail_radius">نطاق المطابقة %1$d م</string>
     <string name="place_detail_recent">الأحدث</string>
@@ -1541,6 +1552,22 @@
     <string name="place_search_submit">بحث</string>
     <string name="place_search_timeout">انتهت مهلة البحث عن الأماكن. حاول مجددًا أو اختر الإحداثيات دون اتصال.</string>
     <string name="place_search_title">ابحث عن الأماكن</string>
+    <plurals name="place_visit_count">
+        <item quantity="zero">%1$d زيارة</item>
+        <item quantity="one">%1$d زيارة</item>
+        <item quantity="two">%1$d زيارتان</item>
+        <item quantity="few">%1$d زيارات</item>
+        <item quantity="many">%1$d زيارة</item>
+        <item quantity="other">%1$d زيارة</item>
+    </plurals>
+    <plurals name="places_visited_eyebrow">
+        <item quantity="zero">تمت زيارة %1$d</item>
+        <item quantity="one">تمت زيارة %1$d</item>
+        <item quantity="two">تمت زيارة %1$d</item>
+        <item quantity="few">تمت زيارة %1$d</item>
+        <item quantity="many">تمت زيارة %1$d</item>
+        <item quantity="other">تمت زيارة %1$d</item>
+    </plurals>
     <string name="recap_biggest">أكبر يوم</string>
     <string name="recap_biggest_distance">أكبر يوم · %1$s</string>
     <plurals name="recap_cities">
@@ -1841,7 +1868,11 @@
     <string name="saved_kind_other">أخرى</string>
     <string name="saved_kind_work">العمل</string>
     <string name="saved_no_match">لا توجد أماكن محفوظة تطابق بحثك.</string>
-    <string name="saved_radius">نطاق المطابقة: %1$s م</string>
+    <string name="saved_row_here_now">هنا الآن</string>
+    <string name="saved_row_last">آخر زيارة: %1$s</string>
+    <string name="saved_row_last_today">آخر زيارة اليوم</string>
+    <string name="saved_row_last_yesterday">آخر زيارة أمس</string>
+    <string name="saved_row_no_visits">لا زيارات بعد</string>
     <string name="saved_save_place">حفظ المكان</string>
     <string name="saved_sort_alphabetical">أ–ي</string>
     <string name="saved_sort_most_visited">الأكثر زيارة</string>

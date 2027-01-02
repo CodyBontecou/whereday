@@ -1,6 +1,7 @@
 package com.bontecou.whereday.domain
 
 import java.time.Instant
+import java.time.ZoneId
 
 enum class PlacesFilter {mostVisited,recent,unsaved,alphabetical}
 
@@ -12,6 +13,8 @@ class PlaceVisitIndex(places:List<SavedPlace>,visits:List<Visit>) {
         for(visit in visits) {
             var best:SavedPlace?=null;var bestDistance=Double.POSITIVE_INFINITY
             for(place in places) {
+                // A degree of latitude is at least 110.5 km, so a cheap check skips most places.
+                if(Math.abs(place.coordinate.latitude-visit.coordinate.latitude)*110_000>place.radius) continue
                 val distance=place.coordinate.distanceTo(visit.coordinate)
                 if(distance<=place.radius && distance<bestDistance) {best=place;bestDistance=distance}
             }
@@ -24,14 +27,14 @@ class PlaceVisitIndex(places:List<SavedPlace>,visits:List<Visit>) {
 
 /** A spot visited at least three times with no saved place around it (iOS UnsavedPlaceSuggestion). */
 data class UnsavedPlaceSuggestion(val id:String,val name:String,val address:String?,val coordinate:Coordinate,val visitCount:Int,val lastVisit:Instant) {
+    /** This spot's visits that still match no saved place. */
+    fun visits(index:PlaceVisitIndex):List<Visit> = index.unmatched.filter {gridKey(it)==id}
     companion object {
         private const val STEP=0.0014
         /** The ~150 m grid cell a visit falls in; suggestions are keyed by it. */
         fun gridKey(visit:Visit):String="${Math.round(visit.coordinate.latitude/STEP)}:${Math.round(visit.coordinate.longitude/STEP)}"
         private fun displayName(visit:Visit):String=visit.name?.trim()?.takeIf {it.isNotEmpty()} ?: visit.address?.trim()?.takeIf {it.isNotEmpty()}
             ?: "%.4f, %.4f".format(java.util.Locale.ROOT,visit.coordinate.latitude,visit.coordinate.longitude)
-        fun visits(suggestion:UnsavedPlaceSuggestion,places:List<SavedPlace>,visits:List<Visit>):List<Visit> =
-            PlaceVisitIndex(places,visits).unmatched.filter {gridKey(it)==suggestion.id}
         /** `visits` are expected newest first. */
         fun suggestions(visits:List<Visit>,minimumVisits:Int=3,limit:Int=12):List<UnsavedPlaceSuggestion> =
             visits.groupBy(::gridKey).mapNotNull {(key,group)->
@@ -45,10 +48,30 @@ data class UnsavedPlaceSuggestion(val id:String,val name:String,val address:Stri
     }
 }
 
-/** The Places list order (iOS PlacesLibrary.sorted): Home pinned first, then by filter. */
+/** The line under a place's name in the Places list (iOS SavedLocationsView.placeRow). */
+sealed interface PlaceRowDetail {
+    data class Address(val text:String):PlaceRowDetail
+    data object HereNow:PlaceRowDetail
+    data class LastVisit(val arrivedAt:Instant):PlaceRowDetail
+    data object NoVisits:PlaceRowDetail
+}
+
+/** The Places list (iOS PlacesLibrary): its order, with Home pinned first, and what each row and the header count. */
 class PlacesLibrary(val places:List<SavedPlace>,visits:List<Visit>,private val compareNames:Comparator<String> = String.CASE_INSENSITIVE_ORDER) {
     val index=PlaceVisitIndex(places,visits.sortedByDescending {it.arrivedAt})
     val suggestions=UnsavedPlaceSuggestion.suggestions(index.unmatched)
+    /** Saved places with at least one visit, plus every distinct unsaved spot you've stopped at. */
+    val visitedPlaceCount=places.count {index.visits(it).isNotEmpty()}+index.unmatched.distinctBy {UnsavedPlaceSuggestion.gridKey(it)}.size
+    private val currentVisitId=visits.filter {it.departedAt==null}.maxByOrNull {it.arrivedAt}?.id
+    /** Home keeps its address; other places say when you were last there. */
+    fun detail(place:SavedPlace):PlaceRowDetail {
+        val address=place.address?.takeIf {it.isNotEmpty()}?.let {PlaceRowDetail.Address(it)}
+        if(place.kind==SavedPlaceKind.home && address!=null) return address
+        val last=index.visits(place).firstOrNull() ?: return address ?: PlaceRowDetail.NoVisits
+        return if(last.id==currentVisitId) PlaceRowDetail.HereNow else PlaceRowDetail.LastVisit(last.arrivedAt)
+    }
+    /** Home counts the distinct days you arrived there, not individual visits. */
+    fun dayCount(place:SavedPlace,zone:ZoneId):Int=index.visits(place).distinctBy {it.arrivedAt.atZone(zone).toLocalDate()}.size
     fun sorted(filter:PlacesFilter):List<SavedPlace> {
         val byName=Comparator<SavedPlace> {a,b->compareNames.compare(a.name,b.name).takeIf {it!=0} ?: a.id.compareTo(b.id)}
         val ordered=when(filter) {
@@ -62,7 +85,7 @@ class PlacesLibrary(val places:List<SavedPlace>,visits:List<Visit>,private val c
 
 /** What merging `removed` into `kept` changes (iOS SavedPlaceMergePlan). Visits inside the removed radius join the kept place. */
 data class SavedPlaceMergePlan(val keptId:String,val removedId:String,val keptName:String,val removedName:String,
-    val movedVisitIds:Set<String>,val renamedVisitIds:Set<String>,val mergedRadius:Double,val coversRemovedPlace:Boolean) {
+    val movedVisitIds:Set<String>,val renamedVisitIds:Set<String>,val mergedRadius:Double,val radiusGrows:Boolean,val coversRemovedPlace:Boolean) {
     /** Visits the merge affects, inside the removed place or renamed elsewhere; the confirmation shows this count. */
     val affectedVisitCount:Int get()=(movedVisitIds+renamedVisitIds).size
     companion object {
@@ -77,8 +100,8 @@ data class SavedPlaceMergePlan(val keptId:String,val removedId:String,val keptNa
             // Elsewhere the same name can belong to another branch, so only a name the user entered follows the merge there.
             val renamed=visits.filter {matches(it.name,oldName) && (it.placeSource=="userEntered" || it.id in moved)}.map {it.id}.toSet()
             val needed=kept.coordinate.distanceTo(removed.coordinate)+removed.radius
-            return SavedPlaceMergePlan(kept.id,removed.id,kept.name.trim(),oldName,moved,renamed,
-                minOf(maximumRadius,maxOf(kept.radius,Math.ceil(needed))),needed<=maximumRadius)
+            val radius=minOf(maximumRadius,maxOf(kept.radius,Math.ceil(needed)))
+            return SavedPlaceMergePlan(kept.id,removed.id,kept.name.trim(),oldName,moved,renamed,radius,radius>kept.radius,needed<=maximumRadius)
         }
         /** The kept place after absorbing the removed one: its kind, address and notes fill gaps. */
         fun mergedPlace(kept:SavedPlace,removed:SavedPlace,plan:SavedPlaceMergePlan):SavedPlace {

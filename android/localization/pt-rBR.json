@@ -1,7 +1,7 @@
 {
   "locale": "pt-rBR",
   "catalogLocale": "pt-BR",
-  "defaultSourceSha256": "4812d6bd08fd5dd4cda9bfc44f2cfcbfafc677db1766115a663527a8e9632eee",
+  "defaultSourceSha256": "c1be765d71b72c1f94f21d38f0f58936ccf745d31e2ebfcf1d0f00f4bf9fb23e",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -1664,7 +1664,6 @@
     "saved_empty": "Nenhum lugar salvo ainda. Adicione um lugar ou importe um arquivo CSV.",
     "saved_import_csv": "Importar CSV",
     "saved_no_match": "Nenhum lugar salvo corresponde à sua busca.",
-    "saved_radius": "Raio de correspondência: %1$s m",
     "saved_title": "Lugares salvos",
     "settings_add_place": "Adicionar lugar salvo",
     "settings_allow_geocoding": "Permitir geocodificação pela rede",
@@ -2403,6 +2402,29 @@
       "other": "%s cidades"
     },
     "recap_headline": "%1$s, %2$s, %3$s.",
-    "recap_headline_short": "%1$s, %2$s."
+    "recap_headline_short": "%1$s, %2$s.",
+    "saved_row_here_now": "Aqui agora",
+    "saved_row_last_today": "Última visita: hoje",
+    "saved_row_last_yesterday": "Última visita: ontem",
+    "saved_row_last": "Última visita: %1$s",
+    "saved_row_no_visits": "Nenhuma visita ainda",
+    "place_detail_merge_hint": "O lugar escolhido será removido. As visitas, o tipo, o endereço e a nota dele passam para “%1$s”.",
+    "place_detail_merge_radius": "O raio de correspondência aumenta para %1$s.",
+    "place_detail_merge_far": "Os lugares estão longe demais para um único círculo, então só as visitas com o nome “%1$s” serão movidas.",
+    "places_visited_eyebrow": {
+      "one": "%1$d visitado",
+      "many": "%1$d visitados",
+      "other": "%1$d visitados"
+    },
+    "place_visit_count": {
+      "one": "%1$d visita",
+      "many": "%1$d visitas",
+      "other": "%1$d visitas"
+    },
+    "place_day_count": {
+      "one": "%1$d dia",
+      "many": "%1$d dias",
+      "other": "%1$d dias"
+    }
   }
 }

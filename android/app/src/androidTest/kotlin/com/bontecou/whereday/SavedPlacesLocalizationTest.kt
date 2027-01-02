@@ -113,7 +113,7 @@ class SavedPlacesLocalizationTest {
         waitText("1 de 1 lugar guardado")
         val saved=graph.history.dao.places().single().value
         assertEquals("CAFÉ QA",saved.name);assertEquals(Coordinate(18.25,-66.5),saved.coordinate);assertEquals(250.5,saved.radius,0.0)
-        waitText("Radio de coincidencia: 250,5 m")
+        waitText("Original address QA")
         compose.onNodeWithTag("saved-places-search").performScrollTo().performTextInput("cafe")
         waitText("CAFÉ QA");click("Borrar búsqueda");click("CAFÉ QA")
         // A place opens its detail first; Edit opens the editor.

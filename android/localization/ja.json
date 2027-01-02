@@ -1,6 +1,6 @@
 {
   "locale": "ja",
-  "defaultSourceSha256": "4812d6bd08fd5dd4cda9bfc44f2cfcbfafc677db1766115a663527a8e9632eee",
+  "defaultSourceSha256": "c1be765d71b72c1f94f21d38f0f58936ccf745d31e2ebfcf1d0f00f4bf9fb23e",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -1565,7 +1565,6 @@
     "saved_empty": "まだ保存した場所はありません。場所を追加するか、CSV ファイルをインポートしてください。",
     "saved_import_csv": "CSVをインポート",
     "saved_no_match": "検索に一致する保存した場所はありません。",
-    "saved_radius": "一致半径: %1$s m",
     "saved_title": "保存した場所",
     "settings_add_place": "保存する場所を追加",
     "settings_allow_geocoding": "ネットワークジオコーディングを許可",
@@ -2276,6 +2275,23 @@
       "other": "%s都市"
     },
     "recap_headline": "%1$s、%2$s、%3$s。",
-    "recap_headline_short": "%1$s、%2$s。"
+    "recap_headline_short": "%1$s、%2$s。",
+    "saved_row_here_now": "滞在中",
+    "saved_row_last_today": "前回の訪問: 今日",
+    "saved_row_last_yesterday": "前回の訪問: 昨日",
+    "saved_row_last": "前回の訪問: %1$s",
+    "saved_row_no_visits": "まだ訪問はありません",
+    "place_detail_merge_hint": "選んだ場所は削除されます。その訪問、種類、住所、メモは「%1$s」に統合されます。",
+    "place_detail_merge_radius": "一致半径が%1$sに広がります。",
+    "place_detail_merge_far": "場所が離れすぎていて1つの円に収まらないため、「%1$s」の名前が付いた訪問のみが移動します。",
+    "places_visited_eyebrow": {
+      "other": "%1$d 件訪問済み"
+    },
+    "place_visit_count": {
+      "other": "訪問%1$d件"
+    },
+    "place_day_count": {
+      "other": "%1$d日"
+    }
   }
 }

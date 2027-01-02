@@ -1,6 +1,6 @@
 {
   "locale": "pl",
-  "defaultSourceSha256": "4812d6bd08fd5dd4cda9bfc44f2cfcbfafc677db1766115a663527a8e9632eee",
+  "defaultSourceSha256": "c1be765d71b72c1f94f21d38f0f58936ccf745d31e2ebfcf1d0f00f4bf9fb23e",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -1712,7 +1712,6 @@
     "saved_empty": "Brak zapisanych miejsc. Dodaj miejsce lub zaimportuj plik CSV.",
     "saved_import_csv": "Importuj CSV",
     "saved_no_match": "Żadne zapisane miejsca nie pasują do wyszukiwania.",
-    "saved_radius": "Promień dopasowania: %1$s m",
     "saved_title": "Zapisane miejsca",
     "settings_add_place": "Dodaj zapisane miejsce",
     "settings_allow_geocoding": "Zezwól na geokodowanie sieciowe",
@@ -2465,6 +2464,32 @@
       "other": "%s miasta"
     },
     "recap_headline": "%1$s, %2$s, %3$s.",
-    "recap_headline_short": "%1$s, %2$s."
+    "recap_headline_short": "%1$s, %2$s.",
+    "saved_row_here_now": "Tu teraz",
+    "saved_row_last_today": "Ostatnia wizyta: dzisiaj",
+    "saved_row_last_yesterday": "Ostatnia wizyta: wczoraj",
+    "saved_row_last": "Ostatnia wizyta: %1$s",
+    "saved_row_no_visits": "Brak wizyt",
+    "place_detail_merge_hint": "Wybrane miejsce zostanie usunięte. Jego wizyty, rodzaj, adres i notatka zostaną połączone z „%1$s”.",
+    "place_detail_merge_radius": "Promień dopasowania zwiększy się do %1$s.",
+    "place_detail_merge_far": "Miejsca są zbyt oddalone, by objąć je jednym okręgiem, więc przeniesione zostaną tylko wizyty o nazwie „%1$s”.",
+    "places_visited_eyebrow": {
+      "one": "%1$d odwiedzone",
+      "few": "%1$d odwiedzone",
+      "many": "%1$d odwiedzonych",
+      "other": "%1$d odwiedzonego"
+    },
+    "place_visit_count": {
+      "one": "%1$d wizyta",
+      "few": "%1$d wizyty",
+      "many": "%1$d wizyt",
+      "other": "%1$d wizyty"
+    },
+    "place_day_count": {
+      "one": "%1$d dzień",
+      "few": "%1$d dni",
+      "many": "%1$d dni",
+      "other": "%1$d dnia"
+    }
   }
 }

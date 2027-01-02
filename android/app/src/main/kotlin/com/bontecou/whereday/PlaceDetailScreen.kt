@@ -5,6 +5,8 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -12,6 +14,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material3.Icon
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.TextButton
@@ -40,11 +44,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import com.bontecou.whereday.domain.PlaceVisitIndex
 import com.bontecou.whereday.domain.SavedPlace
+import com.bontecou.whereday.domain.UnsavedPlaceSuggestion
 import com.bontecou.whereday.domain.Visit
 import com.bontecou.whereday.platform.AppGraph
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import java.text.NumberFormat
 import java.time.DayOfWeek
 import java.time.Duration
 import java.time.Instant
@@ -112,8 +119,6 @@ internal class PlaceRhythm(visits:List<Visit>,now:Instant,private val zone:ZoneI
         return leaning to part
     }
     companion object {
-        /** Visits whose position lies inside the place's match radius. */
-        fun visitsFor(place:SavedPlace,visits:List<Visit>)=visits.filter {it.coordinate.distanceTo(place.coordinate)<=place.radius}
         fun duration(value:Duration):String {
             val minutes=maxOf(0,value.toMinutes())
             if(minutes<60) return "${minutes}m"
@@ -125,17 +130,15 @@ internal class PlaceRhythm(visits:List<Visit>,now:Instant,private val zone:ZoneI
     }
 }
 
-/** The Place board (iOS PlaceDetailView): map, name, actions, the three figures, the weekday × hour rhythm and recent visits. */
-@Composable internal fun PlaceDetailScreen(graph:AppGraph,place:SavedPlace,back:()->Unit,edit:()->Unit,places:List<SavedPlace> = emptyList(),unsaved:Boolean=false,onSaved:()->Unit={},openVisit:(Visit)->Unit) {
+/**
+ * The Place board (iOS PlaceDetailView): map, name, actions, the three figures, the weekday × hour rhythm and recent visits.
+ * [index] is the library's own, so a visit counts for one place only and the totals match the list; null while it loads.
+ */
+@Composable internal fun PlaceDetailScreen(graph:AppGraph,place:SavedPlace,index:PlaceVisitIndex?,back:()->Unit,edit:()->Unit,places:List<SavedPlace> = emptyList(),unsaved:UnsavedPlaceSuggestion?=null,metric:Boolean=true,onSaved:()->Unit={},openVisit:(Visit)->Unit) {
     BackHandler(onBack=back)
     val zone=ZoneId.systemDefault()
     val locale=LocalConfiguration.current.locales[0] ?: Locale.getDefault()
-    var visits by remember {mutableStateOf<List<Visit>?>(null)}
-    LaunchedEffect(place) {
-        visits=runCatching {withContext(Dispatchers.IO) {
-            PlaceRhythm.visitsFor(place,graph.history.dao.rangeVisits(Instant.EPOCH,Instant.now().plusSeconds(1)).map {it.value})
-        }}.getOrDefault(emptyList())
-    }
+    val visits=remember(index,place.id,unsaved?.id) {index?.let {if(unsaved==null) it.visits(place) else unsaved.visits(it)}}
     val scope=rememberCoroutineScope()
     var renaming by rememberSaveable {mutableStateOf(false)}
     var draftName by rememberSaveable {mutableStateOf("")}
@@ -150,27 +153,26 @@ internal class PlaceRhythm(visits:List<Visit>,now:Instant,private val zone:ZoneI
         working=true;failure=null
         scope.launch {try {block();after()} catch(e:Exception) {if(e is CancellationException) throw e;failure=if(e is SavedPlacesChanged) R.string.saved_changed else error} finally {working=false}}
     }
-    val now=remember {Instant.now()}
-    val rhythm=remember(visits) {visits?.let {PlaceRhythm(it,now,zone)}}
+    val rhythm=remember(visits) {visits?.let {PlaceRhythm(it,Instant.now(),zone)}}
     val ink=placeInk(place.id)
-    PlaceDetailDialogs(graph,place,places,noting,draftNote,{draftNote=it},{noting=false},merging,{merging=false},pending,{pending=it},{error,after,block->run(error,after,block)})
+    PlaceDetailDialogs(graph,place,places,index,metric,noting,draftNote,{draftNote=it},{noting=false},merging,{merging=false},pending,{pending=it},{error,after,block->run(error,after,block)})
     Column(Modifier.fillMaxSize().background(wd.surface).verticalScroll(rememberScrollState()).semantics {testTagsAsResourceId=true}.testTag("place-detail")) {
         Row(Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal=12.dp,vertical=8.dp),verticalAlignment=Alignment.CenterVertically) {
             WdBackChip(stringResource(R.string.shell_places),back,Modifier.testTag("place-detail-back"))
             Spacer(Modifier.weight(1f))
-            if(unsaved) WdExtendedFab(stringResource(R.string.saved_save_place),Icons.Outlined.Add,{run(R.string.place_detail_save_error,onSaved) {graph.savedPlaces.save(place,null)}},Modifier.testTag("place-detail-save"))
+            if(unsaved!=null) WdExtendedFab(stringResource(R.string.saved_save_place),Icons.Outlined.Add,{run(R.string.place_detail_save_error,onSaved) {graph.savedPlaces.save(place,null)}},Modifier.testTag("place-detail-save"))
             else WdExtendedFab(stringResource(R.string.place_detail_edit),Icons.Outlined.Edit,edit,Modifier.testTag("place-detail-edit"))
         }
         // A still sketch of the match radius in the place's ink; the journal map shows the real streets.
         PlaceRadiusSketch(ink,place.radius,Modifier.padding(horizontal=16.dp).fillMaxWidth().height(180.dp))
         Column(Modifier.padding(start=20.dp,end=20.dp,top=20.dp),verticalArrangement=Arrangement.spacedBy(4.dp)) {
-            Text(if(unsaved) stringResource(R.string.saved_unsaved_label).uppercase() else place.kind?.let {stringResource(it.label).uppercase()} ?: stringResource(R.string.place_detail_kind).uppercase(),style=WdType.caption2.copy(letterSpacing=0.127.em),color=wd.textMuted)
+            Text(if(unsaved!=null) stringResource(R.string.saved_unsaved_label).uppercase() else place.kind?.let {stringResource(it.label).uppercase()} ?: stringResource(R.string.place_detail_kind).uppercase(),style=WdType.caption2.copy(letterSpacing=0.127.em),color=wd.textMuted)
             Text(place.name,style=WdType.pageTitle.copy(fontSize=34.sp,lineHeight=40.sp),color=wd.textPrimary,modifier=Modifier.semantics {heading()})
             place.address?.let {Text(it,style=MaterialTheme.typography.bodyMedium,color=wd.textMuted)}
             Text(stringResource(R.string.place_detail_radius,place.radius.toInt()),style=WdType.caption2,color=wd.textMuted)
             if(!place.notes.isNullOrBlank()) Text(place.notes.orEmpty(),Modifier.padding(top=8.dp).testTag("place-notes"),style=MaterialTheme.typography.bodyMedium,color=wd.textPrimary)
         }
-        if(!unsaved) {
+        if(unsaved==null) {
             Row(Modifier.padding(horizontal=16.dp).padding(top=12.dp).horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
                 WdChip(stringResource(R.string.place_detail_rename),false,{draftName=place.name;renaming=true},Modifier.heightIn(min=44.dp).testTag("place-rename"),enabled=!working)
                 WdChip(stringResource(if(place.notes.isNullOrBlank()) R.string.place_detail_add_note else R.string.place_detail_edit_note),false,{draftNote=place.notes.orEmpty();noting=true},Modifier.heightIn(min=44.dp).testTag("place-note"),enabled=!working)
@@ -187,7 +189,7 @@ internal class PlaceRhythm(visits:List<Visit>,now:Instant,private val zone:ZoneI
         if(value==null) WdLoading() else {
             Row(Modifier.padding(horizontal=16.dp).padding(top=16.dp).fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(wd.containerLow).padding(horizontal=20.dp,vertical=16.dp),
                 horizontalArrangement=Arrangement.spacedBy(8.dp)) {
-                PlaceFigure(java.text.NumberFormat.getIntegerInstance(locale).format(value.visitCount),stringResource(R.string.place_detail_visits),Modifier.weight(1f))
+                PlaceFigure(java.text.NumberFormat.getIntegerInstance(locale).format(value.visitCount),stringResource(R.string.place_detail_visits),Modifier.weight(1f),Modifier.testTag("place-figure-visits"))
                 PlaceFigure(value.typicalStay?.let {PlaceRhythm.duration(it)} ?: "—",stringResource(R.string.place_detail_typical),Modifier.weight(1f))
                 PlaceFigure(PlaceRhythm.hours(value.timeThisYear),stringResource(R.string.place_detail_this_year,LocalDate.now(zone).year),Modifier.weight(1f))
             }
@@ -218,7 +220,7 @@ internal class PlaceRhythm(visits:List<Visit>,now:Instant,private val zone:ZoneI
                     hours.forEach {hour->Text(if(hour in setOf(7,11,15,19,22)) "$hour" else "",Modifier.weight(1f),style=WdType.caption2.copy(fontSize=10.sp),color=wd.textMuted)}
                 }
             }
-            val recent=visits.orEmpty().sortedByDescending {it.arrivedAt}.take(5)
+            val recent=visits.orEmpty().take(5)
             Column(Modifier.padding(horizontal=16.dp).padding(top=12.dp,bottom=24.dp).fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(wd.containerLow).padding(vertical=8.dp)) {
                 Text(stringResource(R.string.place_detail_recent).uppercase(),Modifier.padding(horizontal=20.dp,vertical=8.dp),style=WdType.eyebrow,color=wd.textMuted)
                 if(recent.isEmpty()) Text(stringResource(R.string.place_detail_no_visits),Modifier.padding(horizontal=20.dp,vertical=8.dp),style=MaterialTheme.typography.bodyMedium,color=wd.textMuted)
@@ -235,32 +237,62 @@ internal class PlaceRhythm(visits:List<Visit>,now:Instant,private val zone:ZoneI
 }
 
 /** Note editor and merge flow for [PlaceDetailScreen]. */
-@Composable private fun PlaceDetailDialogs(graph:AppGraph,place:SavedPlace,places:List<SavedPlace>,noting:Boolean,draftNote:String,setNote:(String)->Unit,closeNote:()->Unit,
+@Composable private fun PlaceDetailDialogs(graph:AppGraph,place:SavedPlace,places:List<SavedPlace>,index:PlaceVisitIndex?,metric:Boolean,noting:Boolean,draftNote:String,setNote:(String)->Unit,closeNote:()->Unit,
     merging:Boolean,closeMerge:()->Unit,pending:Pair<SavedPlace,SavedPlaceMergePlan>?,setPending:(Pair<SavedPlace,SavedPlaceMergePlan>?)->Unit,run:(Int,()->Unit,suspend ()->Unit)->Unit) {
     if(noting) WorkspaceAlertDialog(onDismissRequest=closeNote,title={Text(stringResource(if(place.notes.isNullOrBlank()) R.string.place_detail_add_note else R.string.place_detail_edit_note),style=WdType.title2)},
         text={OutlinedTextField(draftNote,setNote,minLines=3,colors=wdTextFieldColors(),modifier=Modifier.fillMaxWidth().semantics {testTagsAsResourceId=true}.testTag("place-note-field"))},
         confirmButton={TextButton(modifier=Modifier.semantics {testTagsAsResourceId=true}.testTag("place-note-save"),onClick={run(R.string.place_detail_save_error,closeNote) {graph.savedPlaces.save(place.copy(notes=draftNote.trim().ifEmpty {null}),place)}}) {Text(stringResource(R.string.visit_save),fontWeight=FontWeight.SemiBold)}},
         dismissButton={TextButton(onClick=closeNote) {Text(stringResource(R.string.visit_cancel),color=wd.textMuted)}})
     if(merging && pending==null) WorkspaceAlertDialog(onDismissRequest=closeMerge,title={Text(stringResource(R.string.place_detail_merge_pick),style=WdType.title2)},
-        text={Column(Modifier.verticalScroll(rememberScrollState())) {
-            places.filter {it.id!=place.id}.sortedBy {it.name.lowercase()}.forEach {other->
-                Text(other.name,Modifier.fillMaxWidth().clickable(role=Role.Button) {
-                    run(R.string.place_detail_merge_error,{}) {
-                        val visits=graph.history.dao.rangeVisits(Instant.EPOCH,Instant.now().plusSeconds(86_400)).map {it.value}
-                        setPending(other to SavedPlaceMergePlan.build(place,other,places,visits))
-                    }
-                }.heightIn(min=48.dp).padding(vertical=12.dp).semantics {testTagsAsResourceId=true}.testTag("place-merge-${other.id}"),style=MaterialTheme.typography.bodyLarge,color=wd.textPrimary)
+        text={PlaceMergePicker(place,places,index,metric) {other->
+            run(R.string.place_detail_merge_error,{}) {
+                val plan=withContext(Dispatchers.Default) {
+                    SavedPlaceMergePlan.build(place,other,places,graph.history.dao.rangeVisits(Instant.EPOCH,Instant.now().plusSeconds(86_400)).map {it.value})
+                }
+                setPending(other to plan)
             }
         }},confirmButton={},dismissButton={TextButton(onClick=closeMerge) {Text(stringResource(R.string.visit_cancel),color=wd.textMuted)}})
     pending?.let {(other,plan)->WorkspaceAlertDialog(onDismissRequest={setPending(null);closeMerge()},title={Text(stringResource(R.string.place_detail_merge_confirm_title,plan.removedName,plan.keptName),style=WdType.title2)},
-        text={Text(stringResource(R.string.place_detail_merge_confirm_body,plan.affectedVisitCount,plan.keptName,plan.removedName),color=wd.textPrimary)},
+        text={Column(Modifier.verticalScroll(rememberScrollState()).semantics {testTagsAsResourceId=true},verticalArrangement=Arrangement.spacedBy(12.dp)) {
+            if(plan.radiusGrows) Text(stringResource(R.string.place_detail_merge_radius,stringResource(R.string.nearby_meters,NumberFormat.getIntegerInstance(LocalConfiguration.current.locales[0] ?: Locale.getDefault()).format(plan.mergedRadius))),Modifier.testTag("place-merge-radius"),color=wd.textPrimary)
+            if(!plan.coversRemovedPlace) Text(stringResource(R.string.place_detail_merge_far,plan.removedName),Modifier.testTag("place-merge-far"),color=wd.inkRust)
+            // Last, because it ends with "This can't be undone."
+            Text(stringResource(R.string.place_detail_merge_confirm_body,plan.affectedVisitCount,plan.keptName,plan.removedName),color=wd.textPrimary)
+        }},
         confirmButton={TextButton(modifier=Modifier.semantics {testTagsAsResourceId=true}.testTag("place-merge-confirm"),onClick={run(R.string.place_detail_merge_error,{setPending(null);closeMerge()}) {graph.savedPlaces.merge(place,other)}}) {Text(stringResource(R.string.place_detail_merge_action),color=wd.inkRust,fontWeight=FontWeight.SemiBold)}},
         dismissButton={TextButton(onClick={setPending(null);closeMerge()}) {Text(stringResource(R.string.visit_cancel),color=wd.textMuted)}})}
 }
 
-@Composable private fun PlaceFigure(value:String,label:String,modifier:Modifier) {
+/** Picks the saved place to fold into [place], nearest first, with its distance and visit count (iOS PlaceMergePicker). */
+@Composable private fun PlaceMergePicker(place:SavedPlace,places:List<SavedPlace>,index:PlaceVisitIndex?,metric:Boolean,pick:(SavedPlace)->Unit) {
+    val locale=LocalConfiguration.current.locales[0] ?: Locale.getDefault()
+    var query by rememberSaveable {mutableStateOf("")}
+    val others=remember(place,places) {places.filter {it.id!=place.id}.map {it to place.coordinate.distanceTo(it.coordinate)}.sortedBy {it.second}}
+    val matches=remember(others,query,locale) {val key=savedPlaceSearchKey(query.trim(),locale);others.filter {key in savedPlaceSearchKey(it.first.name,locale)}}
+    Column(Modifier.semantics {testTagsAsResourceId=true},verticalArrangement=Arrangement.spacedBy(8.dp)) {
+        OutlinedTextField(query,{query=it},placeholder={Text(stringResource(R.string.visit_saved_search))},singleLine=true,colors=wdTextFieldColors(),
+            leadingIcon={Icon(Icons.Outlined.Search,null,tint=wd.textMuted)},modifier=Modifier.fillMaxWidth().testTag("place-merge-search"))
+        LazyColumn(Modifier.weight(1f,fill=false).testTag("place-merge-list")) {
+            if(matches.isEmpty()) item {Text(stringResource(R.string.saved_no_match),Modifier.padding(vertical=12.dp),style=MaterialTheme.typography.bodyMedium,color=wd.textMuted)}
+            items(matches,key={it.first.id}) {(other,distance)->
+                Row(Modifier.fillMaxWidth().clickable(role=Role.Button) {pick(other)}.testTag("place-merge-${other.id}").heightIn(min=56.dp).padding(vertical=8.dp),
+                    horizontalArrangement=Arrangement.spacedBy(12.dp),verticalAlignment=Alignment.CenterVertically) {
+                    Box(Modifier.size(12.dp).clip(CircleShape).background(placeInk(other.id)))
+                    Column(Modifier.weight(1f)) {
+                        Text(other.name,style=MaterialTheme.typography.bodyLarge,color=wd.textPrimary)
+                        Text(stringResource(R.string.nearby_distance,nearbyDistanceText(distance,metric,locale)),style=WdType.caption,color=wd.textMuted)
+                    }
+                    index?.let {Text(placeVisitCount(it.visits(other).size),style=WdType.caption,color=wd.textMuted)}
+                }
+            }
+        }
+        Text(stringResource(R.string.place_detail_merge_hint,place.name),style=WdType.caption,color=wd.textMuted)
+    }
+}
+
+@Composable private fun PlaceFigure(value:String,label:String,modifier:Modifier,valueModifier:Modifier=Modifier) {
     Column(modifier,verticalArrangement=Arrangement.spacedBy(2.dp)) {
-        Text(value,style=WdType.figure.copy(fontSize=28.sp),color=wd.textPrimary,maxLines=1)
+        Text(value,valueModifier,style=WdType.figure.copy(fontSize=28.sp),color=wd.textPrimary,maxLines=1)
         Text(label.uppercase(),style=WdType.caption2.copy(fontSize=10.sp,letterSpacing=0.1.em),color=wd.textMuted,maxLines=2)
     }
 }

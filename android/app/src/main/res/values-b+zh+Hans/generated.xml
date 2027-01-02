@@ -1292,6 +1292,9 @@
     <string name="photo_title">照片</string>
     <string name="photo_unavailable">照片不可用</string>
     <string name="photo_unavailable_access">不可用 · 重新选择以恢复访问</string>
+    <plurals name="place_day_count">
+        <item quantity="other">%1$d 天</item>
+    </plurals>
     <string name="place_detail_add_note">添加备注</string>
     <string name="place_detail_edit">编辑</string>
     <string name="place_detail_edit_note">编辑备注</string>
@@ -1302,7 +1305,10 @@
     <string name="place_detail_merge_confirm_body">%1$d 次到访将并入“%2$s”，“%3$s”将被删除。此操作无法撤销。</string>
     <string name="place_detail_merge_confirm_title">将“%1$s”合并到“%2$s”？</string>
     <string name="place_detail_merge_error">无法合并这些地点。请重试。</string>
+    <string name="place_detail_merge_far">这些地点相距太远，无法用一个圆圈涵盖，因此只会移动以“%1$s”命名的到访。</string>
+    <string name="place_detail_merge_hint">你选择的地点将被移除。它的到访、类型、地址和备注将并入“%1$s”。</string>
     <string name="place_detail_merge_pick">要将哪个地点合并到此地点？</string>
+    <string name="place_detail_merge_radius">匹配半径将扩大到 %1$s。</string>
     <string name="place_detail_no_visits">这里还没有到访。匹配半径内的到访会显示在这里。</string>
     <string name="place_detail_radius">匹配半径 %1$d 米</string>
     <string name="place_detail_recent">最近</string>
@@ -1361,6 +1367,12 @@
     <string name="place_search_submit">搜索</string>
     <string name="place_search_timeout">地点搜索超时。请重试或离线选择坐标。</string>
     <string name="place_search_title">搜索地点</string>
+    <plurals name="place_visit_count">
+        <item quantity="other">%1$d 次到访</item>
+    </plurals>
+    <plurals name="places_visited_eyebrow">
+        <item quantity="other">到访过 %1$d 个</item>
+    </plurals>
     <string name="recap_biggest">最丰富的一天</string>
     <string name="recap_biggest_distance">最丰富的一天 · %1$s</string>
     <plurals name="recap_cities">
@@ -1606,7 +1618,11 @@
     <string name="saved_kind_other">其他</string>
     <string name="saved_kind_work">工作</string>
     <string name="saved_no_match">没有与你的搜索匹配的已保存地点。</string>
-    <string name="saved_radius">匹配半径：%1$s 米</string>
+    <string name="saved_row_here_now">现在在这里</string>
+    <string name="saved_row_last">上次到访：%1$s</string>
+    <string name="saved_row_last_today">上次到访：今天</string>
+    <string name="saved_row_last_yesterday">上次到访：昨天</string>
+    <string name="saved_row_no_visits">尚无到访</string>
     <string name="saved_save_place">保存位置</string>
     <string name="saved_sort_alphabetical">A–Z</string>
     <string name="saved_sort_most_visited">最常到访</string>

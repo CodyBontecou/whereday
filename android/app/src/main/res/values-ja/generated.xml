@@ -1292,6 +1292,9 @@
     <string name="photo_title">写真</string>
     <string name="photo_unavailable">写真を利用できません</string>
     <string name="photo_unavailable_access">利用不可 · アクセスを回復するには選び直してください</string>
+    <plurals name="place_day_count">
+        <item quantity="other">%1$d日</item>
+    </plurals>
     <string name="place_detail_add_note">メモを追加</string>
     <string name="place_detail_edit">編集</string>
     <string name="place_detail_edit_note">メモを編集</string>
@@ -1302,7 +1305,10 @@
     <string name="place_detail_merge_confirm_body">%1$d件の訪問が「%2$s」に移り、「%3$s」は削除されます。この操作は取り消せません。</string>
     <string name="place_detail_merge_confirm_title">「%1$s」を「%2$s」に統合しますか？</string>
     <string name="place_detail_merge_error">これらの場所を統合できませんでした。もう一度お試しください。</string>
+    <string name="place_detail_merge_far">場所が離れすぎていて1つの円に収まらないため、「%1$s」の名前が付いた訪問のみが移動します。</string>
+    <string name="place_detail_merge_hint">選んだ場所は削除されます。その訪問、種類、住所、メモは「%1$s」に統合されます。</string>
     <string name="place_detail_merge_pick">どの場所をこの場所に統合しますか？</string>
+    <string name="place_detail_merge_radius">一致半径が%1$sに広がります。</string>
     <string name="place_detail_no_visits">ここにはまだ訪問がありません。照合半径内の訪問がここに表示されます。</string>
     <string name="place_detail_radius">一致半径 %1$d m</string>
     <string name="place_detail_recent">最近</string>
@@ -1361,6 +1367,12 @@
     <string name="place_search_submit">検索</string>
     <string name="place_search_timeout">場所の検索がタイムアウトしました。もう一度試すか、オフラインで座標を選択してください。</string>
     <string name="place_search_title">場所を検索</string>
+    <plurals name="place_visit_count">
+        <item quantity="other">訪問%1$d件</item>
+    </plurals>
+    <plurals name="places_visited_eyebrow">
+        <item quantity="other">%1$d 件訪問済み</item>
+    </plurals>
     <string name="recap_biggest">最も活動した日</string>
     <string name="recap_biggest_distance">最も活動した日 · %1$s</string>
     <plurals name="recap_cities">
@@ -1606,7 +1618,11 @@
     <string name="saved_kind_other">その他</string>
     <string name="saved_kind_work">職場</string>
     <string name="saved_no_match">検索に一致する保存した場所はありません。</string>
-    <string name="saved_radius">一致半径: %1$s m</string>
+    <string name="saved_row_here_now">滞在中</string>
+    <string name="saved_row_last">前回の訪問: %1$s</string>
+    <string name="saved_row_last_today">前回の訪問: 今日</string>
+    <string name="saved_row_last_yesterday">前回の訪問: 昨日</string>
+    <string name="saved_row_no_visits">まだ訪問はありません</string>
     <string name="saved_save_place">場所を保存</string>
     <string name="saved_sort_alphabetical">A–Z</string>
     <string name="saved_sort_most_visited">よく訪れる順</string>

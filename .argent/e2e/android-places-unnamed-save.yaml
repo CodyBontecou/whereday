@@ -1,37 +1,51 @@
 # Android Places: opens on Most visited, switches to Recent and A–Z; the "Unnamed · N" chip lists the unsaved spot, its
-# detail is marked UNSAVED, and Save place adds it to the list (iOS parity, #482).
-# Prerequisites: the disposable QA package com.bontecou.whereday.mapqa on an English Android emulator, freshly installed.
-# DemoPlacesActivity (mapQa-only) skips onboarding and replaces the journal with four saved places (Demo Home, Beta Cafe 3 visits,
-# Zeta Gym 2 visits, Alpha Studio 1 visit 150 m from the gym) plus "Corner Bakery", a spot visited 3 times that matches no place.
-# Side effects (QA package only): replaces its journal with the Places fixture and saves "Corner Bakery" as a place.
-version: 1
+# detail is marked UNSAVED, and Save place moves it into the saved list (iOS parity, #482).
+# Prerequisites: the disposable QA package com.bontecou.whereday.mapqa (never com.bontecou.whereday) installed from the mapQa build on
+# an English Android emulator. Any earlier state is fine: the test clears the package's data first. DemoPlacesActivity (mapQa-only) then
+# skips onboarding and seeds six saved places (Demo Home 1 day, Beta Cafe 3 visits, Zeta Gym 2 visits, Alpha Studio 1 visit 142 m from the
+# gym, Harbor Library with an open visit, Empty Park never visited) plus "Corner Bakery", a spot visited 3 times that matches no place.
+# A newly booted emulator can show "Digital Wellbeing isn't responding" over the app; the test closes that, never one about Whereday.
+# Side effects (QA package only): erases all its data, then seeds the Places fixture and saves "Corner Bakery" as a place.
+version: 3
 requires:
   platform: android
 steps:
+  - launch: com.bontecou.whereday.mapqa
+  - echo: Start as a fresh install, whatever an earlier run left, then seed the sample places.
+  - tool: clear-app-data
+    args: { bundleId: com.bontecou.whereday.mapqa }
   - tool: restart-app
     args:
       bundleId: com.bontecou.whereday.mapqa
       activity: com.bontecou.whereday.DemoPlacesActivity
+  - await: { visible: { text: { matches: '^Map$|^(?!Whereday).* isn.t responding$' } }, timeout: 30000 }
+  - when: { visible: { text: { matches: '^(?!Whereday).* isn.t responding$' } } }
+    steps:
+      - tap: { id: aerr_close }
+      - await: { hidden: { id: aerr_close }, timeout: 10000 }
   - await: { visible: { id: navigation-places }, timeout: 30000 }
   - tap: { id: navigation-places }
-  - await: { visible: { id: saved-sort-mostVisited }, timeout: 15000 }
-  - await: { visible: { id: saved-place-00000000-0000-0000-0000-000000000001 } }
+  - await: { visible: { id: saved-place-00000000-0000-0000-0000-000000000003 }, timeout: 15000 }
+  - assert: { visible: { id: saved-sort-mostVisited, selected: true } }
+  - assert: { hidden: { text: Corner Bakery } }
   - tap: { id: saved-sort-recent }
-  - await: { visible: { id: saved-place-00000000-0000-0000-0000-000000000003 }, timeout: 10000 }
+  - await: { visible: { id: saved-sort-recent, selected: true }, timeout: 10000 }
   - tap: { id: saved-sort-alphabetical }
-  - await: { visible: { id: saved-place-00000000-0000-0000-0000-000000000004 }, timeout: 10000 }
+  - await: { visible: { id: saved-sort-alphabetical, selected: true }, timeout: 10000 }
+  - assert: { visible: { id: saved-place-00000000-0000-0000-0000-000000000004 } }
   - tap: { id: saved-sort-mostVisited }
-  - await: { visible: { id: saved-place-00000000-0000-0000-0000-000000000002 }, timeout: 10000 }
-  - await: { visible: { text: { matches: ".*Unnamed.*1.*" } }, timeout: 15000 }
+  - await: { visible: { id: saved-sort-mostVisited, selected: true }, timeout: 10000 }
+  - assert: { visible: { text: Unnamed · 1 } }
   - tap: { id: saved-sort-unsaved }
   - await: { visible: { text: Corner Bakery }, timeout: 10000 }
   - tap: { text: Corner Bakery }
-  - await: { visible: { text: UNSAVED }, timeout: 10000 }
+  - await: { visible: { text: { equals: UNSAVED } }, timeout: 10000 }
   - await: { visible: { id: place-detail-save }, timeout: 10000 }
   - tap: { id: place-detail-save }
   - await: { visible: { id: place-rename }, timeout: 15000 }
   - assert: { hidden: { id: place-detail-save } }
   - tap: { id: place-detail-back }
-  - await: { visible: { id: saved-places-sort }, timeout: 10000 }
-  - await: { visible: { text: Corner Bakery }, timeout: 10000 }
+  - await: { visible: { text: { matches: '^7 (saved|SAVED) · 6 (visited|VISITED)$' } }, timeout: 10000 }
+  - assert: { visible: { id: saved-sort-mostVisited, selected: true } }
+  - assert: { visible: { text: Corner Bakery } }
   - assert: { hidden: { id: saved-sort-unsaved } }

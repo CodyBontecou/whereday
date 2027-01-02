@@ -1,0 +1,52 @@
+# Android Places QA fixture: DemoPlacesActivity reaches the main app, tab bar visible within 30 s, on a cleared install and again over
+# existing data, which it replaces instead of adding to.
+# Prerequisites: the disposable QA package com.bontecou.whereday.mapqa (never com.bontecou.whereday) installed from the mapQa build on
+# an English Android emulator. Any earlier state is fine: the test clears the package's data first. DemoPlacesActivity (mapQa-only) then
+# skips onboarding and seeds six saved places (Demo Home 1 day, Beta Cafe 3 visits, Zeta Gym 2 visits, Alpha Studio 1 visit 142 m from the
+# gym, Harbor Library with an open visit, Empty Park never visited) plus "Corner Bakery", a spot visited 3 times that matches no place.
+# A newly booted emulator can show "Digital Wellbeing isn't responding" over the app; the test closes that, never one about Whereday.
+# Side effects (QA package only): erases all its data, then leaves the Places fixture.
+version: 3
+requires:
+  platform: android
+steps:
+  - launch: com.bontecou.whereday.mapqa
+  - echo: Start as a fresh install, whatever an earlier run left, then seed the sample places.
+  - tool: clear-app-data
+    args: { bundleId: com.bontecou.whereday.mapqa }
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+      activity: com.bontecou.whereday.DemoPlacesActivity
+  - await: { visible: { text: { matches: '^Map$|^(?!Whereday).* isn.t responding$' } }, timeout: 30000 }
+  - when: { visible: { text: { matches: '^(?!Whereday).* isn.t responding$' } } }
+    steps:
+      - tap: { id: aerr_close }
+      - await: { hidden: { id: aerr_close }, timeout: 10000 }
+  - await: { visible: { id: navigation-places }, timeout: 30000 }
+  - tap: { id: navigation-places }
+  - await: { visible: { id: saved-place-00000000-0000-0000-0000-000000000003 }, timeout: 15000 }
+  - await: { visible: { text: { matches: '^6 (saved|SAVED) · 6 (visited|VISITED)$' } }, timeout: 15000 }
+  - echo: Save the unnamed spot, so the second run starts over different data.
+  - tap: { id: saved-sort-unsaved }
+  - tap: { text: Corner Bakery }
+  - await: { visible: { id: place-detail-save }, timeout: 10000 }
+  - tap: { id: place-detail-save }
+  - await: { visible: { id: place-rename }, timeout: 15000 }
+  - tap: { id: place-detail-back }
+  - await: { visible: { text: { matches: '^7 (saved|SAVED) · 6 (visited|VISITED)$' } }, timeout: 15000 }
+  - echo: Run the fixture again over that data.
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+      activity: com.bontecou.whereday.DemoPlacesActivity
+  - await: { visible: { text: { matches: '^Map$|^(?!Whereday).* isn.t responding$' } }, timeout: 30000 }
+  - when: { visible: { text: { matches: '^(?!Whereday).* isn.t responding$' } } }
+    steps:
+      - tap: { id: aerr_close }
+      - await: { hidden: { id: aerr_close }, timeout: 10000 }
+  - await: { visible: { id: navigation-places }, timeout: 30000 }
+  - tap: { id: navigation-places }
+  - await: { visible: { id: saved-place-00000000-0000-0000-0000-000000000003 }, timeout: 15000 }
+  - await: { visible: { text: { matches: '^6 (saved|SAVED) · 6 (visited|VISITED)$' } }, timeout: 15000 }
+  - assert: { visible: { id: saved-sort-unsaved } }

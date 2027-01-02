@@ -1400,6 +1400,12 @@
     <string name="photo_title">Фотографии</string>
     <string name="photo_unavailable">Фото недоступно</string>
     <string name="photo_unavailable_access">Недоступно · выберите снова, чтобы восстановить доступ</string>
+    <plurals name="place_day_count">
+        <item quantity="one">%1$d день</item>
+        <item quantity="few">%1$d дня</item>
+        <item quantity="many">%1$d дней</item>
+        <item quantity="other">%1$d дня</item>
+    </plurals>
     <string name="place_detail_add_note">Добавить заметку</string>
     <string name="place_detail_edit">Изменить</string>
     <string name="place_detail_edit_note">Изменить заметку</string>
@@ -1410,7 +1416,10 @@
     <string name="place_detail_merge_confirm_body">Посещений перейдёт в «%2$s»: %1$d. Место «%3$s» будет удалено. Это нельзя отменить.</string>
     <string name="place_detail_merge_confirm_title">Объединить «%1$s» с «%2$s»?</string>
     <string name="place_detail_merge_error">Не удалось объединить эти места. Попробуйте ещё раз.</string>
+    <string name="place_detail_merge_far">Места слишком далеко друг от друга для одного круга, поэтому перенесутся только посещения с названием «%1$s».</string>
+    <string name="place_detail_merge_hint">Выбранное место будет удалено. Его посещения, тип, адрес и заметка перейдут к месту «%1$s».</string>
     <string name="place_detail_merge_pick">Какое место объединить с этим?</string>
+    <string name="place_detail_merge_radius">Радиус совпадения увеличится до %1$s.</string>
     <string name="place_detail_no_visits">Здесь пока нет посещений. Посещения в радиусе совпадения появятся здесь.</string>
     <string name="place_detail_radius">Радиус совпадения %1$d м</string>
     <string name="place_detail_recent">Недавние</string>
@@ -1469,6 +1478,18 @@
     <string name="place_search_submit">Найти</string>
     <string name="place_search_timeout">Время поиска мест истекло. Повторите попытку или выберите координаты офлайн.</string>
     <string name="place_search_title">Поиск мест</string>
+    <plurals name="place_visit_count">
+        <item quantity="one">%1$d посещение</item>
+        <item quantity="few">%1$d посещения</item>
+        <item quantity="many">%1$d посещений</item>
+        <item quantity="other">%1$d посещения</item>
+    </plurals>
+    <plurals name="places_visited_eyebrow">
+        <item quantity="one">Посещено: %1$d</item>
+        <item quantity="few">Посещено: %1$d</item>
+        <item quantity="many">Посещено: %1$d</item>
+        <item quantity="other">Посещено: %1$d</item>
+    </plurals>
     <string name="recap_biggest">Самый насыщенный день</string>
     <string name="recap_biggest_distance">Самый насыщенный день · %1$s</string>
     <plurals name="recap_cities">
@@ -1747,7 +1768,11 @@
     <string name="saved_kind_other">Другое</string>
     <string name="saved_kind_work">Работа</string>
     <string name="saved_no_match">Нет сохранённых мест, соответствующих поиску.</string>
-    <string name="saved_radius">Радиус совпадения: %1$s м</string>
+    <string name="saved_row_here_now">Сейчас здесь</string>
+    <string name="saved_row_last">Последнее посещение: %1$s</string>
+    <string name="saved_row_last_today">Последнее посещение: сегодня</string>
+    <string name="saved_row_last_yesterday">Последнее посещение: вчера</string>
+    <string name="saved_row_no_visits">Посещений пока нет</string>
     <string name="saved_save_place">Сохранить место</string>
     <string name="saved_sort_alphabetical">А–Я</string>
     <string name="saved_sort_most_visited">Чаще всего</string>

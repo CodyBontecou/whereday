@@ -1,17 +1,31 @@
 # Android Places: on a place's detail, Rename, Add note, a kind from the editor and Merge… work; after a merge the removed
-# place is gone, and the rename and note persist after relaunch (iOS parity, #482).
-# Prerequisites: the disposable QA package com.bontecou.whereday.mapqa on an English Android emulator, freshly installed.
-# DemoPlacesActivity (mapQa-only) skips onboarding and replaces the journal with four saved places (Demo Home, Beta Cafe 3 visits,
-# Zeta Gym 2 visits, Alpha Studio 1 visit 150 m from the gym) plus "Corner Bakery", a spot visited 3 times that matches no place.
-# Side effects (QA package only): renames Zeta Gym, sets its note and kind, and merges Alpha Studio into it.
-version: 1
+# place is gone, and the rename, note, kind and merge persist after relaunch (iOS parity, #482).
+# Prerequisites: the disposable QA package com.bontecou.whereday.mapqa (never com.bontecou.whereday) installed from the mapQa build on
+# an English Android emulator. Any earlier state is fine: the test clears the package's data first. DemoPlacesActivity (mapQa-only) then
+# skips onboarding and seeds six saved places (Demo Home 1 day, Beta Cafe 3 visits, Zeta Gym 2 visits, Alpha Studio 1 visit 142 m from the
+# gym, Harbor Library with an open visit, Empty Park never visited) plus "Corner Bakery", a spot visited 3 times that matches no place.
+# A newly booted emulator can show "Digital Wellbeing isn't responding" over the app; the test closes that, never one about Whereday.
+# Gboard can open its one-time stylus tutorial over a focused field on a new emulator and swallow the typing. Guards can't see it, so
+# when the field didn't take the text, the test relaunches the app and types once more; the check after that is unconditional.
+# Side effects (QA package only): erases all its data, then seeds the Places fixture, renames
+# Zeta Gym, sets its note and kind, and merges Alpha Studio into it.
+version: 3
 requires:
   platform: android
 steps:
+  - launch: com.bontecou.whereday.mapqa
+  - echo: Start as a fresh install, whatever an earlier run left, then seed the sample places.
+  - tool: clear-app-data
+    args: { bundleId: com.bontecou.whereday.mapqa }
   - tool: restart-app
     args:
       bundleId: com.bontecou.whereday.mapqa
       activity: com.bontecou.whereday.DemoPlacesActivity
+  - await: { visible: { text: { matches: '^Map$|^(?!Whereday).* isn.t responding$' } }, timeout: 30000 }
+  - when: { visible: { text: { matches: '^(?!Whereday).* isn.t responding$' } } }
+    steps:
+      - tap: { id: aerr_close }
+      - await: { hidden: { id: aerr_close }, timeout: 10000 }
   - await: { visible: { id: navigation-places }, timeout: 30000 }
   - tap: { id: navigation-places }
   - await: { visible: { id: saved-place-00000000-0000-0000-0000-000000000003 }, timeout: 15000 }
@@ -20,24 +34,52 @@ steps:
   - tap: { id: place-rename }
   - await: { visible: { id: place-rename-field }, timeout: 10000 }
   - tap: { id: place-rename-field }
+  - wait: 2000
   - tool: keyboard
-    args: { text: " Club" }
+    args: { text: Zeta Gym Club, clear: true }
+  - when: { hidden: { id: place-rename-field, text: { equals: Zeta Gym Club } } }
+    steps:
+      - launch: com.bontecou.whereday.mapqa
+      - await: { visible: { id: navigation-places }, timeout: 30000 }
+      - tap: { id: navigation-places }
+      - tap: { id: saved-place-00000000-0000-0000-0000-000000000003 }
+      - tap: { id: place-rename }
+      - tap: { id: place-rename-field }
+      - wait: 2000
+      - tool: keyboard
+        args: { text: Zeta Gym Club, clear: true }
+  - await: { visible: { id: place-rename-field, text: { equals: Zeta Gym Club } }, timeout: 10000 }
   - tap: { id: place-rename-save }
-  - await: { visible: { text: Zeta Gym Club }, timeout: 10000 }
+  - await: { hidden: { id: place-rename-field }, timeout: 10000 }
+  - await: { visible: { text: { equals: Zeta Gym Club } }, timeout: 10000 }
   - tap: { id: place-note }
   - await: { visible: { id: place-note-field }, timeout: 10000 }
   - tap: { id: place-note-field }
+  - wait: 2000
   - tool: keyboard
-    args: { text: Bring towel }
+    args: { text: Bring towel, clear: true }
+  - when: { hidden: { id: place-note-field, text: { equals: Bring towel } } }
+    steps:
+      - launch: com.bontecou.whereday.mapqa
+      - await: { visible: { id: navigation-places }, timeout: 30000 }
+      - tap: { id: navigation-places }
+      - tap: { id: saved-place-00000000-0000-0000-0000-000000000003 }
+      - tap: { id: place-note }
+      - tap: { id: place-note-field }
+      - wait: 2000
+      - tool: keyboard
+        args: { text: Bring towel, clear: true }
+  - await: { visible: { id: place-note-field, text: { equals: Bring towel } }, timeout: 10000 }
   - tap: { id: place-note-save }
-  - await: { visible: { id: place-notes }, timeout: 10000 }
-  - assert: { text: { in: { id: place-notes }, equals: Bring towel } }
+  - await: { text: { in: { id: place-notes }, equals: Bring towel }, timeout: 10000 }
   - echo: Set a kind in the editor; the detail's eyebrow shows it.
+  - assert: { hidden: { text: { equals: WORK } } }
   - tap: { id: place-detail-edit }
   - await: { visible: { id: saved-kind-work }, timeout: 10000 }
   - tap: { id: saved-kind-work }
   - tap: { id: saved-editor-save }
-  - await: { visible: { text: WORK }, timeout: 15000 }
+  - await: { hidden: { id: saved-editor-save }, timeout: 15000 }
+  - await: { visible: { text: { equals: WORK } }, timeout: 15000 }
   - echo: Merge Alpha Studio into this place and confirm.
   - tap: { id: place-merge }
   - await: { visible: { id: place-merge-00000000-0000-0000-0000-000000000004 }, timeout: 10000 }
@@ -50,8 +92,17 @@ steps:
   - await: { hidden: { id: saved-place-00000000-0000-0000-0000-000000000004 }, timeout: 10000 }
   - echo: Relaunch the app itself (not the seeder); the changes persist.
   - launch: com.bontecou.whereday.mapqa
+  - await: { visible: { text: { matches: '^Map$|^(?!Whereday).* isn.t responding$' } }, timeout: 30000 }
+  - when: { visible: { text: { matches: '^(?!Whereday).* isn.t responding$' } } }
+    steps:
+      - tap: { id: aerr_close }
+      - await: { hidden: { id: aerr_close }, timeout: 10000 }
   - await: { visible: { id: navigation-places }, timeout: 30000 }
   - tap: { id: navigation-places }
+  - await: { visible: { id: saved-place-00000000-0000-0000-0000-000000000003 }, timeout: 15000 }
+  - assert: { hidden: { id: saved-place-00000000-0000-0000-0000-000000000004 } }
   - tap: { id: saved-place-00000000-0000-0000-0000-000000000003 }
-  - await: { visible: { text: Zeta Gym Club }, timeout: 10000 }
+  - await: { visible: { text: { equals: Zeta Gym Club } }, timeout: 10000 }
   - assert: { text: { in: { id: place-notes }, equals: Bring towel } }
+  - assert: { visible: { text: { equals: WORK } } }
+  - assert: { visible: { text: Match radius 242 m } }
