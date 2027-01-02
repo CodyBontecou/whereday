@@ -264,10 +264,10 @@ enum StationaryPolicy {
     static let defaultsKey = "saveBatteryWhenStill"
     static let defaultEnabled = false
     /// How long the phone must stay within `restRadius` before the GPS rests.
-    static let dwell: TimeInterval = 5 * 60
+    static let dwell: TimeInterval = WatchStayRules.minimumStay
     static let restRadius: CLLocationDistance = 50
     /// Leaving this circle (Always access) wakes the app and resumes normal tracking.
-    static let geofenceRadius: CLLocationDistance = 100
+    static let geofenceRadius: CLLocationDistance = WatchStayRules.radius
     static let geofenceIdentifier = "whereday.stationary"
     /// Fixes less accurate than this say nothing about whether the phone moved.
     static let maxUsableAccuracy: CLLocationAccuracy = 100

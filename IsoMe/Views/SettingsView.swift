@@ -18,6 +18,8 @@ struct SettingsView: View {
     @State private var showingMyselfClaim = false
     @State private var showingPaywall = false
     @State private var showingClearConfirmation = false
+    @State private var watchFalseStopCount = 0
+    @State private var showingWatchCleanup = false
     @State private var backupAfterClearSheet = false
     @State private var showingBackupBeforeClear = false
     @State private var confirmClearAfterBackup = false
@@ -107,6 +109,19 @@ struct SettingsView: View {
             ImportPreviewView(urls: selection.urls, viewModel: viewModel) {
                 reopenImportPicker = true
             }
+        }
+        .task { watchFalseStopCount = viewModel.watchFalseStopCount() }
+        .confirmationDialog(
+            "Remove \(watchFalseStopCount) false stops?",
+            isPresented: $showingWatchCleanup, titleVisibility: .visible
+        ) {
+            Button("Remove \(watchFalseStopCount) stops", role: .destructive) {
+                viewModel.removeWatchFalseStops()
+                watchFalseStopCount = viewModel.watchFalseStopCount()
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("Only Apple Watch stops shorter than 5 minutes that you haven't named, noted or confirmed are removed. Route points stay.")
         }
         .sheet(isPresented: $showingMyselfClaim) { MyselfClaimView(app: "iso.me") }
         .sheet(isPresented: $showingPaywall) {
@@ -317,6 +332,8 @@ struct SettingsView: View {
             BackPageDivider()
             importRow
 
+            watchCleanupRow
+
             BackPageDivider()
             clearDataRow
         }
@@ -345,6 +362,22 @@ struct SettingsView: View {
             )
         }
         .buttonStyle(.plain)
+    }
+
+    /// Shown only when saved Watch stops shorter than the minimum stay exist (#620).
+    @ViewBuilder
+    private var watchCleanupRow: some View {
+        if watchFalseStopCount > 0 {
+            BackPageDivider()
+            Button { showingWatchCleanup = true } label: {
+                BackPageRowLabel(
+                    title: Text("Remove false Apple Watch stops"),
+                    subtitle: Text("Brief stops the Watch saved while you were moving. Route points are kept."),
+                    minHeight: 64
+                )
+            }
+            .buttonStyle(.plain)
+        }
     }
 
     private var clearDataRow: some View {
@@ -686,6 +719,8 @@ struct SettingsView: View {
                 BackPageRowLabel(title: Text("Shortcuts & Siri"))
             }
             .buttonStyle(.plain)
+
+            watchCleanupRow
 
             BackPageDivider()
             clearDataRow

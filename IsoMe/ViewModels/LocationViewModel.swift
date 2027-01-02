@@ -1726,6 +1726,22 @@ final class LocationViewModel {
         if modelContext.hasChanges { try modelContext.save() }
     }
 
+    // MARK: - Apple Watch false stops (#620)
+
+    func watchFalseStopCount() -> Int {
+        (try? WatchFalseStopCleanup.falseStops(in: modelContext).count) ?? 0
+    }
+
+    @discardableResult
+    func removeWatchFalseStops() -> Int {
+        let removed = (try? WatchFalseStopCleanup.remove(in: modelContext)) ?? 0
+        if removed > 0 {
+            AtlasWidgetPublisher.requestRefresh()
+            loadData()
+        }
+        return removed
+    }
+
     // MARK: - Clear Data
 
     func clearAllData() {

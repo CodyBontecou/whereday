@@ -80,6 +80,7 @@ final class LocationManager: NSObject, ObservableObject {
     private var currentLocationName: String?
     private var currentAddress: String?
     private var lastGeocodedLocation: CLLocation?
+    private var isGeocodingWatchVisits = false
     private var pendingManualLocationRequest = false
 
     // Sliding window of recently saved points for out-and-back spike detection
@@ -1364,7 +1365,26 @@ final class LocationManager: NSObject, ObservableObject {
 
     // MARK: - Geocoding
 
-    private func geocodeVisit(_ visit: Visit) async {
+    /// Names Apple Watch visits after import (#620). Saved places need no network;
+    /// a failed lookup (offline) leaves the visit pending, so the next import or
+    /// app launch tries again.
+    func geocodePendingWatchVisits() {
+        guard !isGeocodingWatchVisits, let context = modelContext else { return }
+        let predicate = #Predicate<Visit> { $0.recordedOnWatch == true && $0.geocodingCompleted == false }
+        guard let pending = try? context.fetch(FetchDescriptor<Visit>(predicate: predicate)),
+              !pending.isEmpty else { return }
+        isGeocodingWatchVisits = true
+        Task { @MainActor in
+            defer { isGeocodingWatchVisits = false }
+            for visit in pending where !visit.isDeleted && visit.modelContext != nil {
+                try? applySavedPlaceNameIfNeeded(to: visit, in: context)
+                if !visit.geocodingCompleted { await geocodeVisit(visit, retryOnFailure: true) }
+            }
+            try? context.save()
+        }
+    }
+
+    private func geocodeVisit(_ visit: Visit, retryOnFailure: Bool = false) async {
         guard !visit.geocodingCompleted else { return }
         guard allowNetworkGeocoding else { return }
 
@@ -1390,7 +1410,9 @@ final class LocationManager: NSObject, ObservableObject {
             try modelContext?.save()
             AtlasWidgetPublisher.requestRefresh()
         } catch {
-            // Mark as completed even on error to avoid retrying too often
+            // Mark as completed even on error to avoid retrying too often,
+            // except Watch visits, which wait for the phone to be online.
+            guard !retryOnFailure else { return }
             visit.geocodingCompleted = true
             try? modelContext?.save()
         }

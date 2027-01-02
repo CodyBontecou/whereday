@@ -1,0 +1,78 @@
+# Settings > "Remove false Apple Watch stops" (#620): with saved Watch visits shorter than the
+# minimum stay, the row shows; its dialog counts them (3), confirming removes them, the row
+# disappears, the route points (20) remain and 2 visits are left (the named short stop and
+# the 20-minute stay, which the cleanup must keep).
+# Prerequisites: an iOS simulator with a Debug install, portrait, English.
+# Side effects (synthetic data only): --seed-screenshot-data --seed-watch-false-stops replaces all
+# data with 3 untouched short Watch stops, 1 named short stop, 1 20-minute stay and 20 route
+# points; the location prompt is answered Allow While Using App and the
+# notification prompt Don't Allow.
+version: 3
+requires:
+  platform: ios
+steps:
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - --seed-screenshot-data
+          - --seed-watch-false-stops
+          - --default-tab=2
+          - -Notelet.LatestSeenAppVersion
+          - "2.0"
+          - -recapReminder.frequency
+          - "off"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - await: { exists: { id: gearshape }, timeout: 20000 }
+  - await: { idle: true, timeout: 20000 }
+  - when: { visible: { text: to use your location } }
+    steps:
+      - tap: { text: Allow While Using App }
+      - await: { hidden: { text: to use your location } }
+  - when: { visible: { text: Would Like to Send You Notifications } }
+    steps:
+      - tap: { text: { equals: Don’t Allow } }
+      - await: { hidden: { text: Would Like to Send You Notifications } }
+  - await:
+      visible:
+        id: gearshape
+      timeout: 20000
+  - tap:
+      id: gearshape
+  - scroll-to:
+      target:
+        text: Remove false Apple Watch stops
+      direction: down
+  - await:
+      visible:
+        text: Remove false Apple Watch stops
+  - echo: Five saved visits before the cleanup (3 false stops, the named short stop, the long stay)
+  - await:
+      visible:
+        text: "5"
+  - tap:
+      text: Remove false Apple Watch stops
+  - await:
+      visible:
+        text: Remove 3 false stops?
+  - await:
+      visible:
+        text: Remove 3 stops
+  - tap:
+      text:
+        equals: Remove 3 stops
+  - await:
+      hidden:
+        text: Remove false Apple Watch stops
+      timeout: 20000
+  - echo: The count grid now shows 2 visits (named short stop and long stay) and the 20 route points
+  - await:
+      visible:
+        text: "2"
+  - await:
+      visible:
+        text: "20"

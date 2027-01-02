@@ -1,6 +1,17 @@
 import CoreLocation
 import Foundation
 
+/// When a stay counts as a visit. The iPhone's stationary rule uses the same dwell time.
+enum WatchStayRules {
+    /// Least time spent in one place before it is a visit.
+    static let minimumStay: TimeInterval = 5 * 60
+    /// Moving this far from a stay's start ends it; GPS jitter inside it does not.
+    static let radius: Double = 100
+    /// Points this close together count as one place while a stay is still being confirmed,
+    /// which keeps the arrival time near the moment the wearer actually stopped.
+    static let settleRadius: Double = 50
+}
+
 struct WatchLocationSyncState: Codable {
     var deviceID: UUID
     var nextSequence: Int = 1
@@ -14,25 +25,50 @@ struct WatchLocationSyncState: Codable {
     /// Low-power fixes taken while the iPhone records (#173); never sent unless promoted.
     var standby = WatchStandbyBuffer()
     private var visitRecordingVersion = 1
+    /// A place the wearer reached but has not yet stayed at long enough to count as a visit.
+    private var visitCandidate: WatchLocationSyncVisit?
 
     /// Keep the open visit after acknowledging arrival so departure can follow.
+    /// A place becomes a visit only once the wearer stayed within
+    /// `WatchStayRules.radius` for `WatchStayRules.minimumStay`; until then it is
+    /// only a candidate, so steady movement never leaves 0-minute stops (#620).
+    /// Returns true when the visit list changed (a stay was confirmed or ended).
     @discardableResult
     mutating func recordPoint(_ point: WatchLocationSyncPoint) -> Bool {
         points.append(point)
+        let location = CLLocation(latitude: point.latitude, longitude: point.longitude)
         if let index = visits.lastIndex(where: { $0.departedAt == nil }) {
             let visit = visits[index]
             guard point.timestamp >= visit.arrivedAt else { return false }
             let origin = CLLocation(latitude: visit.latitude, longitude: visit.longitude)
-            let location = CLLocation(latitude: point.latitude, longitude: point.longitude)
-            guard location.distance(from: origin) >= 100 else { return false }
+            guard location.distance(from: origin) >= WatchStayRules.radius else { return false }
             visits[index].departedAt = point.timestamp
+            visitCandidate = candidate(at: point)
+            return true
         }
-        visits.append(WatchLocationSyncVisit(
+        guard let current = visitCandidate else {
+            visitCandidate = candidate(at: point)
+            return false
+        }
+        guard point.timestamp >= current.arrivedAt else { return false }
+        let origin = CLLocation(latitude: current.latitude, longitude: current.longitude)
+        guard location.distance(from: origin) < WatchStayRules.settleRadius else {
+            // Still moving: the earlier spot was only a waypoint.
+            visitCandidate = candidate(at: point)
+            return false
+        }
+        guard point.timestamp.timeIntervalSince(current.arrivedAt) >= WatchStayRules.minimumStay else { return false }
+        visits.append(current)
+        visitCandidate = nil
+        return true
+    }
+
+    private func candidate(at point: WatchLocationSyncPoint) -> WatchLocationSyncVisit {
+        WatchLocationSyncVisit(
             id: UUID(), latitude: point.latitude, longitude: point.longitude,
             arrivedAt: point.timestamp, departedAt: nil,
             horizontalAccuracy: point.horizontalAccuracy
-        ))
-        return true
+        )
     }
 
     /// The Watch takes over recording: keep the standby fixes the iPhone did not cover.
@@ -45,7 +81,17 @@ struct WatchLocationSyncState: Codable {
         return promoted.count
     }
 
+    /// Recording ended: close the open visit. A candidate that did not last the
+    /// minimum stay is dropped, so starting or stopping while moving saves no stop.
     mutating func endVisit(at date: Date) {
+        if let current = visitCandidate {
+            visitCandidate = nil
+            if date.timeIntervalSince(current.arrivedAt) >= WatchStayRules.minimumStay {
+                var stay = current
+                stay.departedAt = date
+                visits.append(stay)
+            }
+        }
         guard let index = visits.lastIndex(where: { $0.departedAt == nil }) else { return }
         visits[index].departedAt = max(visits[index].arrivedAt, date)
     }
@@ -117,6 +163,7 @@ struct WatchLocationSyncState: Codable {
         case lastAckedSequence
         case standby
         case visitRecordingVersion
+        case visitCandidate
     }
 
     init(from decoder: Decoder) throws {
@@ -131,6 +178,7 @@ struct WatchLocationSyncState: Codable {
         lastTransferDate = try container.decodeIfPresent(Date.self, forKey: .lastTransferDate)
         lastAckedSequence = try container.decodeIfPresent(Int.self, forKey: .lastAckedSequence)
         standby = try container.decodeIfPresent(WatchStandbyBuffer.self, forKey: .standby) ?? WatchStandbyBuffer()
+        visitCandidate = try container.decodeIfPresent(WatchLocationSyncVisit.self, forKey: .visitCandidate)
         let previousVersion = try container.decodeIfPresent(Int.self, forKey: .visitRecordingVersion) ?? 0
         if previousVersion == 0, visits.isEmpty, !points.isEmpty {
             // Older releases retained route points but never created visits.
