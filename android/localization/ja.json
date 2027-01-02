@@ -1,6 +1,6 @@
 {
   "locale": "ja",
-  "defaultSourceSha256": "8d2367363ee39b1157d8ce25ff24c1fa16c6c1e668e128b1ec53b6e73d49615e",
+  "defaultSourceSha256": "4812d6bd08fd5dd4cda9bfc44f2cfcbfafc677db1766115a663527a8e9632eee",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -486,7 +486,7 @@
     "geo_license_boundaries": "タイムゾーンデータのライセンス",
     "geo_license_boundary_disclosure": "タイムゾーンの境界 © OpenStreetMap contributors。timezone-boundary-builder と Timeshape により Open Database License 1.0 の下で配布されています。境界データはアプリに同梱されており、タイムゾーンの検索で座標がネットワークに送信されることはありません。",
     "geo_license_boundary_source": "境界データとソース",
-    "geo_license_geocoder_disclosure": "国、送信した場所の検索テキスト、選択したピンの住所の検索には、ネットワークジオコーディングを有効にして検索を実行したときに Android のジオコーディングサービスが使われます。利用可否と精度はデバイスのプロバイダによって異なります。検索でデバイスの位置やジャーナルの履歴が読み取られることはありません。記録された座標とユーザーによる修正はジャーナルに残ります。",
+    "geo_license_geocoder_disclosure": "国、送信した場所の検索テキスト、選択したピンの住所の検索には、ネットワークジオコーディングを有効にして検索を実行したときに Android のジオコーディングサービスが使われます。ネットワークジオコーディングがオンのときに月のまとめを開くと、都市を数えるために、その月の訪問の座標もこのサービスに送信されます。利用可否と精度はデバイスのプロバイダによって異なります。検索でデバイスの位置やジャーナルの履歴が読み取られることはありません。記録された座標とユーザーによる修正はジャーナルに残ります。",
     "geo_license_geometry": "ジオメトリエンジンのライセンス",
     "geo_license_link_failed": "ソースのリンクを開けませんでした。ブラウザが使えるときにもう一度お試しください。",
     "geo_license_load_failed": "このライセンスを開けませんでした。もう一度お試しください。",
@@ -835,7 +835,7 @@
     "nearby_title": "近くのお店",
     "nearby_unavailable": "このビルドでは近くのお店の検索が設定されていません。",
     "nearby_use": "このお店を使用",
-    "network_geocoding_disclosure": "場所の検索では入力したテキストが送信され、国や住所の検索では座標がデバイスのジオコーディングサービスに送信されることがあります。近くのお店の検索では、選択した訪問の座標、半径、言語、場所のカテゴリが Geoapify に送信されます。ネットワークジオコーディングを無効にすると、これらの検索と国の分析が停止します。記録、オフラインでのピンの選択、手動の滞在は引き続き利用できます。",
+    "network_geocoding_disclosure": "場所の検索では入力したテキストが送信され、国や住所の検索では座標がデバイスのジオコーディングサービスに送信されることがあります。ネットワークジオコーディングがオンのときに月のまとめを開くと、都市を数えるために、その月の訪問の座標もこのサービスに送信されます。近くのお店の検索では、選択した訪問の座標、半径、言語、場所のカテゴリが Geoapify に送信されます。ネットワークジオコーディングを無効にすると、これらの検索と国の分析が停止します。記録、オフラインでのピンの選択、手動の滞在は引き続き利用できます。",
     "notification_recording_at": "%2$s から %1$s に滞在中",
     "notification_recording_channel": "位置の記録",
     "notification_recording_countdown_detail": "%1$s · %2$s",

@@ -482,7 +482,7 @@
     <string name="geo_license_boundaries">时区数据许可</string>
     <string name="geo_license_boundary_disclosure">时区边界 © OpenStreetMap 贡献者，由 timezone-boundary-builder 和 Timeshape 依据 Open Database License 1.0 分发。边界数据内置于应用中；时区查询不会通过网络发送任何坐标。</string>
     <string name="geo_license_boundary_source">边界数据和来源</string>
-    <string name="geo_license_geocoder_disclosure">当你启用网络地理编码并发起查询时，国家识别、提交的地点搜索文本以及所选图钉的地址查询会使用 Android 的地理编码服务。可用性和准确性取决于设备的服务提供商。搜索不会读取设备位置或日志历史。记录的坐标和你的更正仍保留在你的日志中。</string>
+    <string name="geo_license_geocoder_disclosure">当你启用网络地理编码并发起查询时，国家识别、提交的地点搜索文本以及所选图钉的地址查询会使用 Android 的地理编码服务。网络地理编码开启时，打开月度回顾也会将该月到访的坐标发送给该服务，以统计城市数量。可用性和准确性取决于设备的服务提供商。搜索不会读取设备位置或日志历史。记录的坐标和你的更正仍保留在你的日志中。</string>
     <string name="geo_license_geometry">几何引擎许可</string>
     <string name="geo_license_link_failed">无法打开来源链接。请在有可用浏览器时重试。</string>
     <string name="geo_license_load_failed">无法打开此许可。请重试。</string>
@@ -845,7 +845,7 @@
     <string name="nearby_title">附近企业</string>
     <string name="nearby_unavailable">此版本未配置附近商家搜索。</string>
     <string name="nearby_use">使用此商家</string>
-    <string name="network_geocoding_disclosure">地点搜索会发送你提交的文本；国家和地址查询可能会将坐标发送到你设备的地理编码服务。附近商家搜索会将所选到访的坐标、半径、语言和地点类别发送给 Geoapify。停用网络地理编码会停止这些查询和国家分析；记录、离线图钉选择和手动停留仍然可用。</string>
+    <string name="network_geocoding_disclosure">地点搜索会发送你提交的文本；国家和地址查询可能会将坐标发送到你设备的地理编码服务。网络地理编码开启时，打开月度回顾也会将该月到访的坐标发送给该服务，以统计城市数量。附近商家搜索会将所选到访的坐标、半径、语言和地点类别发送给 Geoapify。停用网络地理编码会停止这些查询和国家分析；记录、离线图钉选择和手动停留仍然可用。</string>
     <string name="onboarding_allow_later">你可以稍后在“设置”中允许位置访问。即使不开始记录，你也可以使用 Whereday 的其他功能。</string>
     <string name="onboarding_allow_location">允许访问位置</string>
     <string name="onboarding_allow_notifications">允许通知</string>
