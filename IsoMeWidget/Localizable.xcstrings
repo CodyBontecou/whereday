@@ -727,6 +727,24 @@
             }
           }
         },
+        "hi" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@ में %lld दिन रिकॉर्ड किया गया"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@ में %lld दिन रिकॉर्ड किए गए"
+                }
+              }
+            }
+          }
+        },
         "hu" : {
           "variations" : {
             "plural" : {
