@@ -1328,6 +1328,10 @@
     <string name="photo_title">ফটো</string>
     <string name="photo_unavailable">ফটো উপলব্ধ নেই</string>
     <string name="photo_unavailable_access">উপলব্ধ নেই · অ্যাক্সেস ফিরিয়ে আনতে আবার বেছে নিন</string>
+    <plurals name="place_day_count">
+        <item quantity="one">%1$d দিন</item>
+        <item quantity="other">%1$d দিন</item>
+    </plurals>
     <string name="place_detail_add_note">নোট যোগ করুন</string>
     <string name="place_detail_edit">সম্পাদনা করুন</string>
     <string name="place_detail_edit_note">নোট সম্পাদনা করুন</string>
@@ -1338,7 +1342,10 @@
     <string name="place_detail_merge_confirm_body">%1$dটি ভিজিট “%2$s”-এ যোগ হবে এবং “%3$s” মুছে যাবে। এটি পূর্বাবস্থায় ফেরানো যাবে না।</string>
     <string name="place_detail_merge_confirm_title">“%1$s”-কে “%2$s”-এর সঙ্গে একত্র করবেন?</string>
     <string name="place_detail_merge_error">জায়গাগুলো একত্র করা যায়নি। আবার চেষ্টা করুন।</string>
+    <string name="place_detail_merge_far">জায়গা দুটি এক বৃত্তে ধরার পক্ষে অনেক দূরে, তাই শুধু “%1$s” নামের ভিজিটগুলো সরানো হবে।</string>
+    <string name="place_detail_merge_hint">আপনার বেছে নেওয়া জায়গাটি সরানো হবে। এর ভিজিট, ধরন, ঠিকানা ও নোট “%1$s”-এর সঙ্গে যুক্ত হবে।</string>
     <string name="place_detail_merge_pick">কোন জায়গাটি এটির সঙ্গে একত্র করবেন?</string>
+    <string name="place_detail_merge_radius">মিল-ব্যাসার্ধ বেড়ে %1$s হবে।</string>
     <string name="place_detail_no_visits">এখানে এখনো কোনো ভিজিট নেই। ম্যাচ ব্যাসার্ধের ভেতরের ভিজিট এখানে দেখা যাবে।</string>
     <string name="place_detail_radius">মিল-ব্যাসার্ধ %1$d m</string>
     <string name="place_detail_recent">সাম্প্রতিক</string>
@@ -1397,6 +1404,14 @@
     <string name="place_search_submit">খুঁজুন</string>
     <string name="place_search_timeout">জায়গা খোঁজার সময় শেষ হয়েছে। আবার চেষ্টা করুন বা অফলাইনে স্থানাঙ্ক বেছে নিন।</string>
     <string name="place_search_title">জায়গা খুঁজুন</string>
+    <plurals name="place_visit_count">
+        <item quantity="one">%1$dটি ভিজিট</item>
+        <item quantity="other">%1$dটি ভিজিট</item>
+    </plurals>
+    <plurals name="places_visited_eyebrow">
+        <item quantity="one">%1$dটিতে গেছেন</item>
+        <item quantity="other">%1$dটিতে গেছেন</item>
+    </plurals>
     <string name="recap_biggest">সবচেয়ে বড় দিন</string>
     <string name="recap_biggest_distance">সবচেয়ে বড় দিন · %1$s</string>
     <plurals name="recap_days">
@@ -1647,7 +1662,11 @@
     <string name="saved_kind_other">অন্যান্য</string>
     <string name="saved_kind_work">কর্মস্থল</string>
     <string name="saved_no_match">আপনার খোঁজার সাথে কোনো সংরক্ষিত জায়গা মেলেনি।</string>
-    <string name="saved_radius">মিল-ব্যাসার্ধ: %1$s m</string>
+    <string name="saved_row_here_now">এখন এখানে</string>
+    <string name="saved_row_last">শেষ ভিজিট %1$s</string>
+    <string name="saved_row_last_today">শেষ ভিজিট আজ</string>
+    <string name="saved_row_last_yesterday">শেষ ভিজিট গতকাল</string>
+    <string name="saved_row_no_visits">এখনো কোনো ভিজিট নেই</string>
     <string name="saved_save_place">স্থান সংরক্ষণ করুন</string>
     <string name="saved_sort_alphabetical">A–Z</string>
     <string name="saved_sort_most_visited">সবচেয়ে বেশি যাওয়া</string>

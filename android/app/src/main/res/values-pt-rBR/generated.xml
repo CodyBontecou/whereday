@@ -1364,6 +1364,11 @@
     <string name="photo_title">Fotos</string>
     <string name="photo_unavailable">Foto indisponível</string>
     <string name="photo_unavailable_access">Indisponível · selecione de novo para restaurar o acesso</string>
+    <plurals name="place_day_count">
+        <item quantity="one">%1$d dia</item>
+        <item quantity="many">%1$d dias</item>
+        <item quantity="other">%1$d dias</item>
+    </plurals>
     <string name="place_detail_add_note">Adicionar nota</string>
     <string name="place_detail_edit">Editar</string>
     <string name="place_detail_edit_note">Editar nota</string>
@@ -1374,7 +1379,10 @@
     <string name="place_detail_merge_confirm_body">Visitas que passam para “%2$s”: %1$d. “%3$s” será excluído. Isso não pode ser desfeito.</string>
     <string name="place_detail_merge_confirm_title">Mesclar “%1$s” com “%2$s”?</string>
     <string name="place_detail_merge_error">Não foi possível mesclar estes lugares. Tente novamente.</string>
+    <string name="place_detail_merge_far">Os lugares estão longe demais para um único círculo, então só as visitas com o nome “%1$s” serão movidas.</string>
+    <string name="place_detail_merge_hint">O lugar escolhido será removido. As visitas, o tipo, o endereço e a nota dele passam para “%1$s”.</string>
     <string name="place_detail_merge_pick">Qual lugar mesclar com este?</string>
+    <string name="place_detail_merge_radius">O raio de correspondência aumenta para %1$s.</string>
     <string name="place_detail_no_visits">Nenhuma visita aqui ainda. As visitas dentro do raio de associação aparecem aqui.</string>
     <string name="place_detail_radius">Raio de correspondência de %1$d m</string>
     <string name="place_detail_recent">Recentes</string>
@@ -1433,6 +1441,16 @@
     <string name="place_search_submit">Buscar</string>
     <string name="place_search_timeout">A busca de lugares expirou. Tente novamente ou escolha coordenadas offline.</string>
     <string name="place_search_title">Buscar lugares</string>
+    <plurals name="place_visit_count">
+        <item quantity="one">%1$d visita</item>
+        <item quantity="many">%1$d visitas</item>
+        <item quantity="other">%1$d visitas</item>
+    </plurals>
+    <plurals name="places_visited_eyebrow">
+        <item quantity="one">%1$d visitado</item>
+        <item quantity="many">%1$d visitados</item>
+        <item quantity="other">%1$d visitados</item>
+    </plurals>
     <string name="recap_biggest">Maior dia</string>
     <string name="recap_biggest_distance">Maior dia · %1$s</string>
     <plurals name="recap_days">
@@ -1693,7 +1711,11 @@
     <string name="saved_kind_other">Outro</string>
     <string name="saved_kind_work">Trabalho</string>
     <string name="saved_no_match">Nenhum lugar salvo corresponde à sua busca.</string>
-    <string name="saved_radius">Raio de correspondência: %1$s m</string>
+    <string name="saved_row_here_now">Aqui agora</string>
+    <string name="saved_row_last">Última visita: %1$s</string>
+    <string name="saved_row_last_today">Última visita: hoje</string>
+    <string name="saved_row_last_yesterday">Última visita: ontem</string>
+    <string name="saved_row_no_visits">Nenhuma visita ainda</string>
     <string name="saved_save_place">Salvar lugar</string>
     <string name="saved_sort_alphabetical">A–Z</string>
     <string name="saved_sort_most_visited">Mais visitados</string>

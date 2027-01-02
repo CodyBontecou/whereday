@@ -1,0 +1,46 @@
+# Android Places: each row shows its visit count and last visit, Here now for an open visit, and days for Home; the header counts
+# saved and visited places. Merge… searches, shows distance and visits, and warns about the radius and far places (iOS parity, #605).
+# Prerequisites: the disposable QA package com.bontecou.whereday.mapqa on an English Android emulator, freshly installed.
+# DemoPlacesActivity (mapQa-only) skips onboarding and replaces the journal with six saved places (Demo Home 1 day, Beta Cafe 3 visits,
+# Zeta Gym 2 visits, Alpha Studio 1 visit 142 m from the gym, Harbor Library with an open visit, Empty Park never visited) plus an unsaved spot.
+# Side effects (QA package only): merges Alpha Studio into Zeta Gym.
+version: 1
+requires:
+  platform: android
+steps:
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+      activity: com.bontecou.whereday.DemoPlacesActivity
+  - await: { visible: { id: navigation-places }, timeout: 30000 }
+  - tap: { id: navigation-places }
+  - await: { visible: { text: { matches: "6 (saved|SAVED) · 6 (visited|VISITED)" } }, timeout: 15000 }
+  - await: { visible: { text: { matches: ".*1 day.*" } } }
+  - await: { visible: { text: { matches: ".*3 visits.*" } } }
+  - await: { visible: { text: { matches: ".*Last visit yesterday.*" } } }
+  - await: { visible: { text: { matches: ".*Here now.*" } } }
+  - echo: The detail shows the same count as the row.
+  - tap: { id: saved-place-00000000-0000-0000-0000-000000000003 }
+  - await: { visible: { id: place-figure-visits }, timeout: 10000 }
+  - assert: { text: { in: { id: place-figure-visits }, equals: "2" } }
+  - echo: A far place warns that one circle can't cover both; cancel keeps it.
+  - tap: { id: place-merge }
+  - await: { visible: { id: place-merge-search }, timeout: 10000 }
+  - tap: { id: place-merge-search }
+  - tool: keyboard
+    args: { text: harbor }
+  - await: { hidden: { id: place-merge-00000000-0000-0000-0000-000000000004 }, timeout: 10000 }
+  - tap: { id: place-merge-00000000-0000-0000-0000-000000000005 }
+  - await: { visible: { id: place-merge-far }, timeout: 10000 }
+  - tap: { text: Cancel }
+  - await: { hidden: { id: place-merge-far }, timeout: 10000 }
+  - echo: A nearby place shows the radius the merge leads to.
+  - tap: { id: place-merge }
+  - await: { visible: { id: place-merge-00000000-0000-0000-0000-000000000004 }, timeout: 10000 }
+  - tap: { id: place-merge-00000000-0000-0000-0000-000000000004 }
+  - await: { visible: { id: place-merge-radius }, timeout: 10000 }
+  - assert: { text: { in: { id: place-merge-radius }, equals: The match radius grows to 242 m. } }
+  - tap: { id: place-merge-confirm }
+  - await: { hidden: { id: place-merge-confirm }, timeout: 10000 }
+  - await: { visible: { text: Match radius 242 m }, timeout: 10000 }
+  - assert: { text: { in: { id: place-figure-visits }, equals: "3" } }

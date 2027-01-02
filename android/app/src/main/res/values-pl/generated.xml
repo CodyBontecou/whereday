@@ -1400,6 +1400,12 @@
     <string name="photo_title">Zdjęcia</string>
     <string name="photo_unavailable">Zdjęcie niedostępne</string>
     <string name="photo_unavailable_access">Niedostępne · wybierz ponownie, aby przywrócić dostęp</string>
+    <plurals name="place_day_count">
+        <item quantity="one">%1$d dzień</item>
+        <item quantity="few">%1$d dni</item>
+        <item quantity="many">%1$d dni</item>
+        <item quantity="other">%1$d dnia</item>
+    </plurals>
     <string name="place_detail_add_note">Dodaj notatkę</string>
     <string name="place_detail_edit">Edytuj</string>
     <string name="place_detail_edit_note">Edytuj notatkę</string>
@@ -1410,7 +1416,10 @@
     <string name="place_detail_merge_confirm_body">Wizyty przenoszone do „%2$s”: %1$d. Miejsce „%3$s” zostanie usunięte. Tej operacji nie można cofnąć.</string>
     <string name="place_detail_merge_confirm_title">Scalić „%1$s” z „%2$s”?</string>
     <string name="place_detail_merge_error">Nie udało się scalić tych miejsc. Spróbuj ponownie.</string>
+    <string name="place_detail_merge_far">Miejsca są zbyt oddalone, by objąć je jednym okręgiem, więc przeniesione zostaną tylko wizyty o nazwie „%1$s”.</string>
+    <string name="place_detail_merge_hint">Wybrane miejsce zostanie usunięte. Jego wizyty, rodzaj, adres i notatka zostaną połączone z „%1$s”.</string>
     <string name="place_detail_merge_pick">Które miejsce scalić z tym?</string>
+    <string name="place_detail_merge_radius">Promień dopasowania zwiększy się do %1$s.</string>
     <string name="place_detail_no_visits">Nie ma tu jeszcze wizyt. Pojawią się tu wizyty w promieniu dopasowania.</string>
     <string name="place_detail_radius">Promień dopasowania %1$d m</string>
     <string name="place_detail_recent">Ostatnie</string>
@@ -1469,6 +1478,18 @@
     <string name="place_search_submit">Szukaj</string>
     <string name="place_search_timeout">Upłynął limit czasu wyszukiwania miejsc. Spróbuj ponownie lub wybierz współrzędne offline.</string>
     <string name="place_search_title">Szukaj miejsc</string>
+    <plurals name="place_visit_count">
+        <item quantity="one">%1$d wizyta</item>
+        <item quantity="few">%1$d wizyty</item>
+        <item quantity="many">%1$d wizyt</item>
+        <item quantity="other">%1$d wizyty</item>
+    </plurals>
+    <plurals name="places_visited_eyebrow">
+        <item quantity="one">%1$d odwiedzone</item>
+        <item quantity="few">%1$d odwiedzone</item>
+        <item quantity="many">%1$d odwiedzonych</item>
+        <item quantity="other">%1$d odwiedzonego</item>
+    </plurals>
     <string name="recap_biggest">Najbardziej aktywny dzień</string>
     <string name="recap_biggest_distance">Najbardziej aktywny dzień · %1$s</string>
     <plurals name="recap_days">
@@ -1739,7 +1760,11 @@
     <string name="saved_kind_other">Inne</string>
     <string name="saved_kind_work">Praca</string>
     <string name="saved_no_match">Żadne zapisane miejsca nie pasują do wyszukiwania.</string>
-    <string name="saved_radius">Promień dopasowania: %1$s m</string>
+    <string name="saved_row_here_now">Tu teraz</string>
+    <string name="saved_row_last">Ostatnia wizyta: %1$s</string>
+    <string name="saved_row_last_today">Ostatnia wizyta: dzisiaj</string>
+    <string name="saved_row_last_yesterday">Ostatnia wizyta: wczoraj</string>
+    <string name="saved_row_no_visits">Brak wizyt</string>
     <string name="saved_save_place">Zapisz miejsce</string>
     <string name="saved_sort_alphabetical">A–Z</string>
     <string name="saved_sort_most_visited">Najczęściej odwiedzane</string>

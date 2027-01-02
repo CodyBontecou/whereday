@@ -1,6 +1,6 @@
 {
   "locale": "bn",
-  "defaultSourceSha256": "1549c5de397256ffdf67685a082173bfcf5b1affb41e7ca4b691e148c985ea6b",
+  "defaultSourceSha256": "c67f2d97fd2d90f67c49c69761d130a80580e086369c7c1dc72edafb6b78b7d1",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -1614,7 +1614,6 @@
     "saved_empty": "এখনো কোনো সংরক্ষিত জায়গা নেই। একটি জায়গা যোগ করুন বা CSV ফাইল আমদানি করুন।",
     "saved_import_csv": "CSV আমদানি করুন",
     "saved_no_match": "আপনার খোঁজার সাথে কোনো সংরক্ষিত জায়গা মেলেনি।",
-    "saved_radius": "মিল-ব্যাসার্ধ: %1$s m",
     "saved_title": "সংরক্ষিত জায়গা",
     "settings_add_place": "সংরক্ষিত জায়গা যোগ করুন",
     "settings_allow_geocoding": "নেটওয়ার্ক জিওকোডিংয়ের অনুমতি দিন",
@@ -2333,6 +2332,26 @@
     "archive_recipes_error": "সংরক্ষিত রেসিপি আপডেট করা যায়নি। আবার চেষ্টা করুন।",
     "recording_limit_channel": "রেকর্ডিং বন্ধ হয়েছে",
     "recording_limit_text": "আপনার %1$d ঘণ্টার সীমা পূর্ণ হয়েছে। আবার রেকর্ড করতে ট্যাপ করুন।",
-    "recording_limit_title": "রেকর্ডিং বন্ধ হয়েছে"
+    "recording_limit_title": "রেকর্ডিং বন্ধ হয়েছে",
+    "saved_row_here_now": "এখন এখানে",
+    "saved_row_last_today": "শেষ ভিজিট আজ",
+    "saved_row_last_yesterday": "শেষ ভিজিট গতকাল",
+    "saved_row_last": "শেষ ভিজিট %1$s",
+    "saved_row_no_visits": "এখনো কোনো ভিজিট নেই",
+    "place_detail_merge_hint": "আপনার বেছে নেওয়া জায়গাটি সরানো হবে। এর ভিজিট, ধরন, ঠিকানা ও নোট “%1$s”-এর সঙ্গে যুক্ত হবে।",
+    "place_detail_merge_radius": "মিল-ব্যাসার্ধ বেড়ে %1$s হবে।",
+    "place_detail_merge_far": "জায়গা দুটি এক বৃত্তে ধরার পক্ষে অনেক দূরে, তাই শুধু “%1$s” নামের ভিজিটগুলো সরানো হবে।",
+    "places_visited_eyebrow": {
+      "one": "%1$dটিতে গেছেন",
+      "other": "%1$dটিতে গেছেন"
+    },
+    "place_visit_count": {
+      "one": "%1$dটি ভিজিট",
+      "other": "%1$dটি ভিজিট"
+    },
+    "place_day_count": {
+      "one": "%1$d দিন",
+      "other": "%1$d দিন"
+    }
   }
 }

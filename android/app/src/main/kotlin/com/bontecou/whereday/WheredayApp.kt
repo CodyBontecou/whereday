@@ -256,7 +256,7 @@ internal fun WheredayApp(graph: AppGraph, journal: JournalViewModel, onRecord: (
                                 MainTab.map->timelinePage()
                                 else->tabState.SaveableStateProvider(tab) {when(MainTabs.at(tab)) {
                                     MainTab.atlas->AtlasScreen(graph,onMonthRecap=if(railed) null else {{recapOpen=true}})
-                                    MainTab.places->SavedPlacesScreen(graph,places.map {it.value},null)
+                                    MainTab.places->SavedPlacesScreen(graph,places.map {it.value},null,metric=current.metric)
                                     MainTab.archive->ExportScreen(graph,onSettings=if(railed) null else ({archiveSettings=true}))
                                     MainTab.settings,MainTab.map->Unit
                                 }}

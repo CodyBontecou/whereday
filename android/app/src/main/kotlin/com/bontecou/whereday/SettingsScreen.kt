@@ -94,7 +94,7 @@ internal enum class SettingsDestination {whatsNew,listening,support,countries,li
         SettingsDestination.automation->{AutomationScreen(graph,back);return}
         SettingsDestination.webhooks->{WebhookScreen(graph,back);return}
         SettingsDestination.photos->{PhotosScreen(graph,back=back);return}
-        SettingsDestination.places->{SavedPlacesScreen(graph,places,back);return}
+        SettingsDestination.places->{SavedPlacesScreen(graph,places,back,metric=settings.metric);return}
         SettingsDestination.subscription->{
             val checkout by graph.purchases.checkoutInFlight.collectAsStateWithLifecycle()
             val activity=androidx.activity.compose.LocalActivity.current

@@ -1,6 +1,6 @@
 {
   "locale": "ru",
-  "defaultSourceSha256": "1549c5de397256ffdf67685a082173bfcf5b1affb41e7ca4b691e148c985ea6b",
+  "defaultSourceSha256": "c67f2d97fd2d90f67c49c69761d130a80580e086369c7c1dc72edafb6b78b7d1",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -1712,7 +1712,6 @@
     "saved_empty": "Сохранённых мест пока нет. Добавьте место или импортируйте CSV-файл.",
     "saved_import_csv": "Импорт CSV",
     "saved_no_match": "Нет сохранённых мест, соответствующих поиску.",
-    "saved_radius": "Радиус совпадения: %1$s м",
     "saved_title": "Сохранённые места",
     "settings_add_place": "Добавить сохранённое место",
     "settings_allow_geocoding": "Разрешить сетевое геокодирование",
@@ -2457,6 +2456,32 @@
     "archive_recipes_error": "Не удалось обновить сохранённые рецепты. Повторите попытку.",
     "recording_limit_channel": "Запись остановлена",
     "recording_limit_text": "Достигнут лимит в %1$d ч. Нажмите, чтобы записать снова.",
-    "recording_limit_title": "Запись остановлена"
+    "recording_limit_title": "Запись остановлена",
+    "saved_row_here_now": "Сейчас здесь",
+    "saved_row_last_today": "Последнее посещение: сегодня",
+    "saved_row_last_yesterday": "Последнее посещение: вчера",
+    "saved_row_last": "Последнее посещение: %1$s",
+    "saved_row_no_visits": "Посещений пока нет",
+    "place_detail_merge_hint": "Выбранное место будет удалено. Его посещения, тип, адрес и заметка перейдут к месту «%1$s».",
+    "place_detail_merge_radius": "Радиус совпадения увеличится до %1$s.",
+    "place_detail_merge_far": "Места слишком далеко друг от друга для одного круга, поэтому перенесутся только посещения с названием «%1$s».",
+    "places_visited_eyebrow": {
+      "one": "Посещено: %1$d",
+      "few": "Посещено: %1$d",
+      "many": "Посещено: %1$d",
+      "other": "Посещено: %1$d"
+    },
+    "place_visit_count": {
+      "one": "%1$d посещение",
+      "few": "%1$d посещения",
+      "many": "%1$d посещений",
+      "other": "%1$d посещения"
+    },
+    "place_day_count": {
+      "one": "%1$d день",
+      "few": "%1$d дня",
+      "many": "%1$d дней",
+      "other": "%1$d дня"
+    }
   }
 }

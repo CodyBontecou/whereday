@@ -1328,6 +1328,10 @@
     <string name="photo_title">तस्वीरें</string>
     <string name="photo_unavailable">फ़ोटो उपलब्ध नहीं</string>
     <string name="photo_unavailable_access">उपलब्ध नहीं · एक्सेस बहाल करने के लिए फिर से चुनें</string>
+    <plurals name="place_day_count">
+        <item quantity="one">%1$d दिन</item>
+        <item quantity="other">%1$d दिन</item>
+    </plurals>
     <string name="place_detail_add_note">नोट जोड़ें</string>
     <string name="place_detail_edit">बदलें</string>
     <string name="place_detail_edit_note">नोट बदलें</string>
@@ -1338,7 +1342,10 @@
     <string name="place_detail_merge_confirm_body">“%2$s” में जुड़ने वाली विज़िट: %1$d। “%3$s” हटा दी जाएगी। इसे पूर्ववत नहीं किया जा सकता।</string>
     <string name="place_detail_merge_confirm_title">“%1$s” को “%2$s” में मिलाएँ?</string>
     <string name="place_detail_merge_error">इन जगहों को मिलाया नहीं जा सका। फिर से कोशिश करें।</string>
+    <string name="place_detail_merge_far">जगहें एक घेरे के लिए बहुत दूर हैं, इसलिए सिर्फ़ “%1$s” नाम वाली विज़िट ही जाएँगी।</string>
+    <string name="place_detail_merge_hint">आप जो जगह चुनेंगे वह हट जाएगी। उसकी विज़िट, प्रकार, पता और नोट “%1$s” में जुड़ जाएँगे।</string>
     <string name="place_detail_merge_pick">किस जगह को इसमें मिलाना है?</string>
+    <string name="place_detail_merge_radius">मिलान दायरा बढ़कर %1$s हो जाएगा।</string>
     <string name="place_detail_no_visits">यहाँ अभी कोई विज़िट नहीं। मिलान दायरे के अंदर की विज़िट यहाँ दिखती हैं।</string>
     <string name="place_detail_radius">मिलान दायरा %1$d m</string>
     <string name="place_detail_recent">हाल की</string>
@@ -1397,6 +1404,14 @@
     <string name="place_search_submit">खोजें</string>
     <string name="place_search_timeout">जगह खोज का समय समाप्त हो गया। फिर कोशिश करें या ऑफ़लाइन निर्देशांक चुनें।</string>
     <string name="place_search_title">जगहें खोजें</string>
+    <plurals name="place_visit_count">
+        <item quantity="one">%1$d विज़िट</item>
+        <item quantity="other">%1$d विज़िट</item>
+    </plurals>
+    <plurals name="places_visited_eyebrow">
+        <item quantity="one">%1$d देखी गई</item>
+        <item quantity="other">%1$d देखी गईं</item>
+    </plurals>
     <string name="recap_biggest">सबसे बड़ा दिन</string>
     <string name="recap_biggest_distance">सबसे बड़ा दिन · %1$s</string>
     <plurals name="recap_days">
@@ -1647,7 +1662,11 @@
     <string name="saved_kind_other">अन्य</string>
     <string name="saved_kind_work">काम</string>
     <string name="saved_no_match">कोई सहेजी गई जगह आपकी खोज से मेल नहीं खाती।</string>
-    <string name="saved_radius">मिलान दायरा: %1$s m</string>
+    <string name="saved_row_here_now">अभी यहाँ</string>
+    <string name="saved_row_last">पिछली विज़िट %1$s</string>
+    <string name="saved_row_last_today">पिछली विज़िट आज</string>
+    <string name="saved_row_last_yesterday">पिछली विज़िट कल</string>
+    <string name="saved_row_no_visits">अभी कोई विज़िट नहीं</string>
     <string name="saved_save_place">स्थान सहेजें</string>
     <string name="saved_sort_alphabetical">A–Z</string>
     <string name="saved_sort_most_visited">सबसे ज़्यादा देखी गई</string>

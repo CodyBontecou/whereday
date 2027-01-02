@@ -1328,6 +1328,10 @@
     <string name="photo_title">Fotos</string>
     <string name="photo_unavailable">Foto no disponible</string>
     <string name="photo_unavailable_access">No disponible · vuelve a seleccionarla para restaurar el acceso</string>
+    <plurals name="place_day_count">
+        <item quantity="one">%1$d día</item>
+        <item quantity="other">%1$d días</item>
+    </plurals>
     <string name="place_detail_add_note">Añadir nota</string>
     <string name="place_detail_edit">Editar</string>
     <string name="place_detail_edit_note">Editar nota</string>
@@ -1338,7 +1342,10 @@
     <string name="place_detail_merge_confirm_body">Visitas que pasan a “%2$s”: %1$d. “%3$s” se eliminará. No se puede deshacer.</string>
     <string name="place_detail_merge_confirm_title">¿Fusionar “%1$s” con “%2$s”?</string>
     <string name="place_detail_merge_error">No se pudieron fusionar estos lugares. Inténtalo de nuevo.</string>
+    <string name="place_detail_merge_far">Los lugares están demasiado lejos para un solo círculo, así que solo se mueven las visitas con el nombre de “%1$s”.</string>
+    <string name="place_detail_merge_hint">El lugar que elijas se eliminará. Sus visitas, tipo, dirección y nota se unirán a “%1$s”.</string>
     <string name="place_detail_merge_pick">¿Qué lugar quieres fusionar con este?</string>
+    <string name="place_detail_merge_radius">El radio de coincidencia aumenta a %1$s.</string>
     <string name="place_detail_no_visits">Aún no hay visitas aquí. Las visitas dentro del radio de coincidencia aparecen aquí.</string>
     <string name="place_detail_radius">Radio de coincidencia %1$d m</string>
     <string name="place_detail_recent">Recientes</string>
@@ -1397,6 +1404,14 @@
     <string name="place_search_submit">Buscar</string>
     <string name="place_search_timeout">Se agotó el tiempo de búsqueda. Inténtalo de nuevo o elige coordenadas sin conexión.</string>
     <string name="place_search_title">Buscar lugares</string>
+    <plurals name="place_visit_count">
+        <item quantity="one">%1$d visita</item>
+        <item quantity="other">%1$d visitas</item>
+    </plurals>
+    <plurals name="places_visited_eyebrow">
+        <item quantity="one">%1$d visitado</item>
+        <item quantity="other">%1$d visitados</item>
+    </plurals>
     <string name="recap_biggest">Día más largo</string>
     <string name="recap_biggest_distance">Día más largo · %1$s</string>
     <plurals name="recap_days">
@@ -1647,7 +1662,11 @@
     <string name="saved_kind_other">Otro</string>
     <string name="saved_kind_work">Trabajo</string>
     <string name="saved_no_match">Ningún lugar guardado coincide con la búsqueda.</string>
-    <string name="saved_radius">Radio de coincidencia: %1$s m</string>
+    <string name="saved_row_here_now">Aquí ahora</string>
+    <string name="saved_row_last">Última visita: %1$s</string>
+    <string name="saved_row_last_today">Última visita: hoy</string>
+    <string name="saved_row_last_yesterday">Última visita: ayer</string>
+    <string name="saved_row_no_visits">Aún no hay visitas</string>
     <string name="saved_save_place">Guardar lugar</string>
     <string name="saved_sort_alphabetical">A–Z</string>
     <string name="saved_sort_most_visited">Más visitados</string>

@@ -1,5 +1,6 @@
 package com.bontecou.whereday
 
+import android.text.format.DateFormat
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -52,14 +53,17 @@ import kotlinx.coroutines.*
 import java.io.ByteArrayOutputStream
 import java.text.Collator
 import java.text.Normalizer
+import java.time.LocalDate
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 
-private class PlacesListing(val places:List<SavedPlace>,val suggestions:List<UnsavedPlaceSuggestion>,val allSuggestions:List<UnsavedPlaceSuggestion>)
+private class PlacesListing(val library:PlacesLibrary,val places:List<SavedPlace>,val suggestions:List<UnsavedPlaceSuggestion>)
 private class PlaceReadError(val resource:Int):IllegalArgumentException()
 private data class PlaceReview(val preview:SavedPlaceImportPreview,val existing:List<SavedPlace>,val policy:SavedPlaceDuplicatePolicy,val plan:SavedPlaceImportPlan)
 
-@Composable fun SavedPlacesScreen(graph:AppGraph,places:List<SavedPlace>,back:(()->Unit)?,showAddFab:Boolean=true) {
+@Composable fun SavedPlacesScreen(graph:AppGraph,places:List<SavedPlace>,back:(()->Unit)?,showAddFab:Boolean=true,metric:Boolean=true) {
     val context=LocalContext.current;val scope=rememberCoroutineScope()
     val locale=LocalConfiguration.current.locales[0] ?: Locale.getDefault()
     fun number(value:Double)=NumberFormat.getNumberInstance(locale).apply {maximumFractionDigits=2}.format(value)
@@ -71,7 +75,7 @@ private data class PlaceReview(val preview:SavedPlaceImportPreview,val existing:
     var sortName by rememberSaveable {mutableStateOf(PlacesFilter.mostVisited.name)}
     val sort=PlacesFilter.valueOf(sortName)
     var unsavedId by rememberSaveable {mutableStateOf<String?>(null)}
-    val visitRows by graph.history.dao.observeVisits().collectAsStateWithLifecycle(emptyList())
+    val visitRows by graph.history.dao.observeVisits().collectAsStateWithLifecycle(null)
     var openedVisit by rememberSaveable(stateSaver=VisitEditorVisitSaver) {mutableStateOf<com.bontecou.whereday.domain.Visit?>(null)}
     val importReview=graph.savedPlaceImportReview
     val preview by importReview.preview.collectAsStateWithLifecycle()
@@ -163,19 +167,22 @@ private data class PlaceReview(val preview:SavedPlaceImportPreview,val existing:
         }}) {Text(stringResource(R.string.saved_csv_commit),fontWeight=FontWeight.SemiBold)}},dismissButton={TextButton(onClick={if(busy) job?.cancel() else confirmation=null}) {Text(stringResource(if(busy) R.string.saved_csv_cancel else R.string.visit_cancel),color=wd.textMuted)}})}
         return
     }
-    val listing by produceState<PlacesListing?>(null,places,visitRows,query,locale,sort) {
-        value=null
+    // Matching visits to places is the slow part, so searching and sorting reuse it; the last result stays up while it updates.
+    val library by produceState<PlacesLibrary?>(null,places,visitRows,locale) {
+        val visits=visitRows ?: return@produceState
+        value=withContext(Dispatchers.Default) {PlacesLibrary(places,visits.map {it.value},Collator.getInstance(locale)::compare)}
+    }
+    val listing by produceState<PlacesListing?>(null,library,query,locale,sort) {
+        val library=library ?: return@produceState
         value=withContext(Dispatchers.Default) {
             fun searchable(value:String)=savedPlaceSearchKey(value,locale)
-            val key=searchable(query.trim());val collator=Collator.getInstance(locale)
-            val library=PlacesLibrary(places,visitRows.map {it.value},collator::compare)
+            val key=searchable(query.trim())
             fun hit(name:String,address:String?)=key.isEmpty() || key in searchable(name) || key in searchable(address.orEmpty())
             val order=library.sorted(if(sort==PlacesFilter.unsaved) PlacesFilter.mostVisited else sort)
-            PlacesListing(order.filter {ensureActive();hit(it.name,it.address)},library.suggestions.filter {hit(it.name,it.address)},library.suggestions)
+            PlacesListing(library,order.filter {ensureActive();hit(it.name,it.address)},library.suggestions.filter {hit(it.name,it.address)})
         }
     }
-    val knownSuggestions=remember {mutableStateListOf<UnsavedPlaceSuggestion>()}
-    listing?.let {if(knownSuggestions.toList()!=it.allSuggestions) {knownSuggestions.clear();knownSuggestions.addAll(it.allSuggestions)}}
+    val suggestions=library?.suggestions.orEmpty()
     val filtered=listing?.let {if(sort==PlacesFilter.unsaved) emptyList() else it.places}
     val shownSuggestions=if(sort==PlacesFilter.unsaved) listing?.suggestions.orEmpty() else emptyList()
     Box(Modifier.fillMaxSize().background(wd.surface)) {
@@ -183,8 +190,9 @@ private data class PlaceReview(val preview:SavedPlaceImportPreview,val existing:
     if(back!=null || busy) PlacesBackBar(stringResource(if(busy) R.string.saved_csv_cancel else R.string.saved_back_settings),::leave) else Spacer(Modifier.statusBarsPadding())
     val importCsv={pickerTicket=importReview.begin();picker.launch(arrayOf("text/*","application/csv","application/octet-stream"))}
     LazyColumn(Modifier.fillMaxSize().semantics {testTagsAsResourceId=true}.testTag("saved-places-content"),contentPadding=PaddingValues(bottom=if(showAddFab) 104.dp else 32.dp)) {
-        // The Places board: tracked count over the serif title, with CSV import behind the header's overflow action.
-        item {WdPageHeader(stringResource(R.string.saved_title),eyebrow=pluralStringResource(R.plurals.redesign_places_saved_eyebrow,places.size,places.size)) {
+        // The Places board: saved and visited place counts over the serif title, with CSV import behind the header's overflow action.
+        item {WdPageHeader(stringResource(R.string.saved_title),eyebrow=listOfNotNull(pluralStringResource(R.plurals.redesign_places_saved_eyebrow,places.size,places.size),
+            library?.visitedPlaceCount?.let {pluralStringResource(R.plurals.places_visited_eyebrow,it,it)}).joinToString(" · ")) {
             WdIconButton(Icons.Outlined.UploadFile,stringResource(R.string.saved_import_csv),importCsv,Modifier.testTag("saved-places-import"),enabled=!busy)
         }}
         item {OutlinedTextField(query,{query=it},placeholder={Text(stringResource(R.string.visit_saved_search))},singleLine=true,shape=RoundedCornerShape(28.dp),
@@ -194,7 +202,7 @@ private data class PlaceReview(val preview:SavedPlaceImportPreview,val existing:
             if(query.isNotEmpty()) TextButton(onClick={query=""}) {Text(stringResource(R.string.visit_saved_clear),style=WdType.caption.copy(fontWeight=FontWeight.SemiBold),color=wd.accent)}
         })}
         item {Row(Modifier.padding(top=12.dp).horizontalScroll(rememberScrollState()).padding(horizontal=16.dp).testTag("saved-places-sort"),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
-            val unnamed=listing?.allSuggestions?.size ?: knownSuggestions.size
+            val unnamed=suggestions.size
             listOf(PlacesFilter.mostVisited to stringResource(R.string.saved_sort_most_visited),PlacesFilter.recent to stringResource(R.string.saved_sort_recent),
                 PlacesFilter.unsaved to stringResource(R.string.saved_sort_unnamed,unnamed),PlacesFilter.alphabetical to stringResource(R.string.saved_sort_alphabetical))
                 .filter {it.first!=PlacesFilter.unsaved || unnamed>0 || sort==PlacesFilter.unsaved}
@@ -229,15 +237,19 @@ private data class PlaceReview(val preview:SavedPlaceImportPreview,val existing:
             item {Text(pluralStringResource(R.plurals.saved_count,places.size,matches.size,places.size),Modifier.padding(start=20.dp,end=20.dp,top=20.dp,bottom=8.dp),style=WdType.eyebrow,color=wd.textMuted)}
             itemsIndexed(matches,key={_,it->it.id}) {index,place ->
                 val ink=placeInk(place.id)
+                // The library that made this list, so its counts and order always belong together.
+                val counted=checkNotNull(listing).library
                 Row(Modifier.padding(horizontal=16.dp).settingsSegment(index==0,index==matches.lastIndex).clickable(enabled=!busy,role=Role.Button) {detailId=place.id}.testTag("saved-place-${place.id}")
                     .heightIn(min=72.dp).padding(start=16.dp,end=20.dp,top=8.dp,bottom=8.dp),horizontalArrangement=Arrangement.spacedBy(16.dp),verticalAlignment=Alignment.CenterVertically) {
                     Box(Modifier.size(40.dp).clip(CircleShape).background(ink.copy(alpha=0.16f)),contentAlignment=Alignment.Center) {
                         Icon(place.kind.icon(),place.kind?.let {stringResource(it.label)},Modifier.size(20.dp),tint=ink)
                     }
                     Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(2.dp)) {
-                        Text(place.name,style=WdType.title3.copy(fontWeight=FontWeight.Normal,lineHeight=26.sp),color=wd.textPrimary);place.address?.let {Text(it,style=MaterialTheme.typography.bodyMedium,color=wd.textMuted)}
+                        Text(place.name,style=WdType.title3.copy(fontWeight=FontWeight.Normal,lineHeight=26.sp),color=wd.textPrimary)
+                        Text(placeRowDetail(counted.detail(place),locale),Modifier.testTag("saved-place-detail-${place.id}"),style=MaterialTheme.typography.bodyMedium,color=wd.textMuted)
                     }
-                    Text(stringResource(R.string.saved_radius,number(place.radius)),style=WdType.caption,color=wd.textMuted)
+                    Text(if(place.kind==SavedPlaceKind.home) counted.dayCount(place,ZoneId.systemDefault()).let {pluralStringResource(R.plurals.place_day_count,it,it)}
+                        else placeVisitCount(counted.index.visits(place).size),Modifier.testTag("saved-place-count-${place.id}"),style=WdType.caption,color=wd.textMuted)
                 }
             }
         }
@@ -247,11 +259,11 @@ private data class PlaceReview(val preview:SavedPlaceImportPreview,val existing:
         Modifier.align(Alignment.BottomEnd).padding(16.dp).testTag("saved-places-add"))
     // The place detail covers the library inside the same box, whatever column hosts this screen.
     places.find {it.id==detailId}?.let {place->
-        Box(Modifier.fillMaxSize()) {PlaceDetailScreen(graph,place,{detailId=null},{editing=place},places=places) {openedVisit=it}}
+        Box(Modifier.fillMaxSize()) {PlaceDetailScreen(graph,place,library?.index,{detailId=null},{editing=place},places=places,metric=metric) {openedVisit=it}}
     }
-    knownSuggestions.find {it.id==unsavedId}?.let {suggestion->
+    suggestions.find {it.id==unsavedId}?.let {suggestion->
         val draft=remember(suggestion.id) {SavedPlace(java.util.UUID.nameUUIDFromBytes(suggestion.id.toByteArray()).toString(),suggestion.name,suggestion.coordinate,suggestion.address)}
-        Box(Modifier.fillMaxSize()) {PlaceDetailScreen(graph,draft,{unsavedId=null},{},places=places,unsaved=true,onSaved={unsavedId=null;detailId=draft.id;sortName=PlacesFilter.mostVisited.name}) {openedVisit=it}}
+        Box(Modifier.fillMaxSize()) {PlaceDetailScreen(graph,draft,library?.index,{unsavedId=null},{},places=places,unsaved=suggestion,onSaved={unsavedId=null;detailId=draft.id;sortName=PlacesFilter.mostVisited.name}) {openedVisit=it}}
     }
     }
     openedVisit?.let {visit->key(visit.id) {
@@ -263,6 +275,30 @@ private data class PlaceReview(val preview:SavedPlaceImportPreview,val existing:
             PlaceEditor(expected,{adding=false;editing=null},{graph.savedPlaces.save(it,expected)},expected?.let {place->{graph.savedPlaces.delete(place)}})
         }
     }
+}
+
+/** "3 visits", for a place in the library and in the merge picker. */
+@Composable internal fun placeVisitCount(count:Int)=pluralStringResource(R.plurals.place_visit_count,count,count)
+
+@Composable private fun placeRowDetail(detail:PlaceRowDetail,locale:Locale):String=when(detail) {
+    is PlaceRowDetail.Address->detail.text
+    PlaceRowDetail.HereNow->stringResource(R.string.saved_row_here_now)
+    PlaceRowDetail.NoVisits->stringResource(R.string.saved_row_no_visits)
+    is PlaceRowDetail.LastVisit->{
+        val day=detail.arrivedAt.atZone(ZoneId.systemDefault()).toLocalDate();val today=LocalDate.now()
+        when(day) {
+            today->stringResource(R.string.saved_row_last_today)
+            today.minusDays(1)->stringResource(R.string.saved_row_last_yesterday)
+            else->stringResource(R.string.saved_row_last,day.format(DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale,lastVisitSkeleton(day,today)),locale)))
+        }
+    }
+}
+
+/** A weekday within the past week, then the date, with its year once that differs (iOS relativeDay). */
+internal fun lastVisitSkeleton(day:LocalDate,today:LocalDate)=when {
+    day>today.minusDays(7)->"EEE"
+    day.year==today.year->"MMMd"
+    else->"yMMMd"
 }
 
 /** A stable place ink per saved place, matching the iOS dial and map colors. */

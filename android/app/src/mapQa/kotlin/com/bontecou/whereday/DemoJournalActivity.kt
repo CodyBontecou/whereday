@@ -29,7 +29,8 @@ open class DemoJournalActivity:androidx.activity.ComponentActivity() {
         check(packageName.endsWith(".mapqa")) {"Demo data is for the disposable QA package only"}
         val graph=AppGraph.from(this)
         lifecycleScope.launch {
-            graph.journalClear.clear().join()
+            // During the startup check clear() only returns that check, so the last demo's rows would stay.
+            graph.journalClear.awaitReady();graph.journalClear.clear().join()
             if(placesDemo) withContext(Dispatchers.IO) {seedPlaces(graph)}
             else if(shortStops) withContext(Dispatchers.IO) {seedShortStops(graph)}
             else if(!(intent.getBooleanExtra("clear",false) || googleImport!=null)) withContext(Dispatchers.IO) {seed(graph)}
@@ -72,13 +73,14 @@ open class DemoJournalActivity:androidx.activity.ComponentActivity() {
         graph.historyImports.select(com.bontecou.whereday.platform.AndroidHistoryImportInput(this,android.net.Uri.fromFile(file)),locale=java.util.Locale.US,zone=ZoneId.of("UTC"))
     }
 
-    /** Four saved places with known visit counts and recency, plus an unsaved spot visited three times. */
+    /** Six saved places with known visit counts and recency (one open visit, one place never visited), plus an unsaved spot visited three times. */
     private suspend fun seedPlaces(graph:AppGraph) {
         val dao=graph.history.dao
         val now=Instant.now()
         fun place(n:Int,name:String,kind:SavedPlaceKind?,lat:Double,lon:Double)=SavedPlace("00000000-0000-0000-0000-00000000000$n",name,Coordinate(lat,lon),radius=100.0,kind=kind)
         listOf(place(1,"Demo Home",SavedPlaceKind.home,37.7000,-122.4000),place(2,"Beta Cafe",SavedPlaceKind.cafe,37.7100,-122.4100),
-            place(3,"Zeta Gym",SavedPlaceKind.gym,37.7200,-122.4200),place(4,"Alpha Studio",null,37.7210,-122.4210)).forEach {dao.put(PlaceRow(it))}
+            place(3,"Zeta Gym",SavedPlaceKind.gym,37.7200,-122.4200),place(4,"Alpha Studio",null,37.7210,-122.4210),
+            place(5,"Harbor Library",null,37.9700,-122.5300),place(6,"Empty Park",null,37.7300,-122.4300)).forEach {dao.put(PlaceRow(it))}
         var serial=0
         suspend fun visits(name:String,lat:Double,lon:Double,daysBack:List<Long>) = daysBack.forEach {days->
             val arrived=now.minus(Duration.ofDays(days))
@@ -88,6 +90,7 @@ open class DemoJournalActivity:androidx.activity.ComponentActivity() {
         visits("Beta Cafe",37.7100,-122.4100,listOf(10,9,8))
         visits("Zeta Gym",37.7200,-122.4200,listOf(2,1))
         visits("Alpha Studio",37.7210,-122.4210,listOf(4))
+        dao.put(VisitRow(Visit("demo-places-open",Coordinate(37.9700,-122.5300),now.minus(Duration.ofMinutes(5)),name="Harbor Library",source=VisitSource.automatic,confirmation=Confirmation.confirmed)))
         visits("Corner Bakery",37.7500,-122.4500,listOf(7,6,5))
     }
 
@@ -202,5 +205,5 @@ open class DemoStationaryRecordingActivity:androidx.activity.ComponentActivity()
 class DemoStationaryHoldActivity:DemoStationaryRecordingActivity() {
     override val moveAfterRest get()=false
 }
-/** QA-only: replaces the journal with the Places library fixture (4 saved places, one unsaved spot) and opens the app. */
+/** QA-only: replaces the journal with the Places library fixture (6 saved places, one unsaved spot) and opens the app. */
 class DemoPlacesActivity:DemoJournalActivity() {override val placesDemo:Boolean get()=true}

@@ -1,7 +1,7 @@
 {
   "locale": "b+zh+Hans",
   "catalogLocale": "zh-Hans",
-  "defaultSourceSha256": "1549c5de397256ffdf67685a082173bfcf5b1affb41e7ca4b691e148c985ea6b",
+  "defaultSourceSha256": "c67f2d97fd2d90f67c49c69761d130a80580e086369c7c1dc72edafb6b78b7d1",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -1566,7 +1566,6 @@
     "saved_empty": "暂无已保存的地点。添加一个地点或导入 CSV 文件。",
     "saved_import_csv": "导入 CSV",
     "saved_no_match": "没有与你的搜索匹配的已保存地点。",
-    "saved_radius": "匹配半径：%1$s 米",
     "saved_title": "已保存的地点",
     "settings_add_place": "添加已保存的地点",
     "settings_allow_geocoding": "允许网络地理编码",
@@ -2272,6 +2271,23 @@
     "archive_recipes_error": "无法更新已保存的配方。请重试。",
     "recording_limit_channel": "记录已停止",
     "recording_limit_text": "已达到 %1$d 小时的上限。点按即可重新记录。",
-    "recording_limit_title": "记录已停止"
+    "recording_limit_title": "记录已停止",
+    "saved_row_here_now": "现在在这里",
+    "saved_row_last_today": "上次到访：今天",
+    "saved_row_last_yesterday": "上次到访：昨天",
+    "saved_row_last": "上次到访：%1$s",
+    "saved_row_no_visits": "尚无到访",
+    "place_detail_merge_hint": "你选择的地点将被移除。它的到访、类型、地址和备注将并入“%1$s”。",
+    "place_detail_merge_radius": "匹配半径将扩大到 %1$s。",
+    "place_detail_merge_far": "这些地点相距太远，无法用一个圆圈涵盖，因此只会移动以“%1$s”命名的到访。",
+    "places_visited_eyebrow": {
+      "other": "到访过 %1$d 个"
+    },
+    "place_visit_count": {
+      "other": "%1$d 次到访"
+    },
+    "place_day_count": {
+      "other": "%1$d 天"
+    }
   }
 }

@@ -1,8 +1,8 @@
 # Android Places: opens on Most visited, switches to Recent and A–Z; the "Unnamed · N" chip lists the unsaved spot, its
 # detail is marked UNSAVED, and Save place adds it to the list (iOS parity, #482).
 # Prerequisites: the disposable QA package com.bontecou.whereday.mapqa on an English Android emulator, freshly installed.
-# DemoPlacesActivity (mapQa-only) skips onboarding and replaces the journal with four saved places (Demo Home, Beta Cafe 3 visits,
-# Zeta Gym 2 visits, Alpha Studio 1 visit 150 m from the gym) plus "Corner Bakery", a spot visited 3 times that matches no place.
+# DemoPlacesActivity (mapQa-only) skips onboarding and replaces the journal with six saved places (Demo Home, Beta Cafe 3 visits,
+# Zeta Gym 2 visits, Alpha Studio 1 visit 150 m from the gym, Harbor Library with an open visit, Empty Park never visited) plus "Corner Bakery", a spot visited 3 times that matches no place.
 # Side effects (QA package only): replaces its journal with the Places fixture and saves "Corner Bakery" as a place.
 version: 1
 requires:

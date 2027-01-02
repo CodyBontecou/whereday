@@ -6,7 +6,6 @@
     <string name="saved_import_csv">Import CSV</string>
     <string name="saved_empty">No saved places yet. Add a place or import a CSV file.</string>
     <string name="saved_no_match">No saved places match your search.</string>
-    <string name="saved_radius">Match radius: %1$s m</string>
     <string name="saved_changed">Saved places changed. Review the updated list before saving or importing.</string>
     <string name="saved_editor_add">Save a place</string>
     <string name="saved_editor_edit">Edit saved place</string>
@@ -22,6 +21,11 @@
     <string name="saved_sort_unnamed">Unnamed · %1$d</string>
     <string name="saved_sort_alphabetical">A–Z</string>
     <string name="saved_unsaved_visits">%1$d visits</string>
+    <string name="saved_row_here_now">Here now</string>
+    <string name="saved_row_last_today">Last visit today</string>
+    <string name="saved_row_last_yesterday">Last visit yesterday</string>
+    <string name="saved_row_last">Last visit %1$s</string>
+    <string name="saved_row_no_visits">No visits yet</string>
     <string name="saved_unsaved_label">Unsaved</string>
     <string name="saved_save_place">Save place</string>
     <string name="place_detail_rename">Rename</string>
@@ -31,6 +35,9 @@
     <string name="place_detail_merge_pick">Merge which place into this one?</string>
     <string name="place_detail_merge_confirm_title">Merge “%1$s” into “%2$s”?</string>
     <string name="place_detail_merge_confirm_body">%1$d visits join “%2$s”, and “%3$s” is deleted. This can’t be undone.</string>
+    <string name="place_detail_merge_hint">The place you pick is removed. Its visits, type, address and note join “%1$s”.</string>
+    <string name="place_detail_merge_radius">The match radius grows to %1$s.</string>
+    <string name="place_detail_merge_far">The places are too far apart for one circle, so only visits named after “%1$s” move.</string>
     <string name="place_detail_merge_action">Merge</string>
     <string name="place_detail_merge_error">Couldn’t merge these places. Try again.</string>
     <string name="place_detail_save_error">Couldn’t save the change. Try again.</string>
@@ -91,6 +98,18 @@
     <plurals name="saved_count">
         <item quantity="one">%1$d of %2$d saved place</item>
         <item quantity="other">%1$d of %2$d saved places</item>
+    </plurals>
+    <plurals name="places_visited_eyebrow">
+        <item quantity="one">%1$d visited</item>
+        <item quantity="other">%1$d visited</item>
+    </plurals>
+    <plurals name="place_visit_count">
+        <item quantity="one">%1$d visit</item>
+        <item quantity="other">%1$d visits</item>
+    </plurals>
+    <plurals name="place_day_count">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
     </plurals>
     <plurals name="saved_csv_valid_rows">
         <item quantity="one">%1$d valid row</item>
