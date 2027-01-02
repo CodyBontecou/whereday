@@ -14,13 +14,15 @@ import java.time.YearMonth
 import java.time.ZoneId
 
 /** QA-only (mapQa): replaces this disposable package's journal with a synthetic last month for the Month recap: nights at Home,
- *  workdays at an office, three unnamed stops, a place with a very long name and two days across a border (network lookups off). */
+ *  workdays at an office, three unnamed stops, a place with a very long name, all in San Francisco, and two days in Vancouver (network lookups off). */
 class DemoMonthRecapActivity:androidx.activity.ComponentActivity() {
     override fun onCreate(state:android.os.Bundle?) {
         super.onCreate(state)
         check(packageName.endsWith(".mapqa")) {"Demo data is for the disposable QA package only"}
         val graph=AppGraph.from(this)
         lifecycleScope.launch {
+            // While the startup check runs, clear() only returns that check, and an earlier run's city names would stay.
+            graph.journalClear.awaitReady()
             graph.journalClear.clear().join()
             withContext(Dispatchers.IO) {seed(graph)}
             graph.preferences.update {it.copy(onboarded=true,accessGateCleared=true,networkGeocoding=false,inferredEnabled=false,metric=true)}
@@ -43,7 +45,7 @@ class DemoMonthRecapActivity:androidx.activity.ComponentActivity() {
             else stay("The Neighborhood Community Garden and Reading Room on Dolores Street",garden,day,10,16)
             (0..6).forEach {graph.history.dao.put(PointRow(TrackPoint("demo-recap-point-$n-$it",Coordinate(37.7449+it*0.0025*(1+n%4),-122.4156),at(day,8).plusSeconds(it*300L),10.0),null))}
         }
-        for(n in 21..23) stay(null,Coordinate(37.70+n*0.01,-122.45),month.atDay(n),12,13)
+        for(n in 21..23) stay(null,Coordinate(37.74+(n-20)*0.01,-122.45),month.atDay(n),12,13)
         for(n in 25..26) stay("Hotel",Coordinate(49.2827,-123.1207),month.atDay(n),15,22,country="CA")
     }
 }
