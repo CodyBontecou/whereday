@@ -44,6 +44,9 @@ class ReviewMilestoneTest {
     @Test fun onlyChosenSuccessesQualify() {
         assertEquals(setOf(ReviewSuccess.backup,ReviewSuccess.scheduledExport,ReviewSuccess.purchase),ReviewSuccess.entries.filterNot {it.qualifies}.toSet())
     }
+    @Test fun visitConfirmationAndMonthRecapQualify() {
+        assertTrue(ReviewSuccess.visitConfirmed.qualifies);assertTrue(ReviewSuccess.monthRecap.qualifies)
+    }
     @Test fun aPurchaseHoldsRequestsForTwentyFourHours() {
         val used=ReviewMilestone().used(day).used(day.plusDays(1));val bought=used.purchased(now)
         assertFalse(bought.eligible("1.0",now));assertFalse(bought.eligible("1.0",now.plus(ReviewMilestone.purchaseQuietPeriod).minusSeconds(1)))

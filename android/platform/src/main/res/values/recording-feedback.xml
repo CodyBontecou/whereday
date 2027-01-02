@@ -21,4 +21,8 @@
     <string name="notification_recording_since">Recording since %1$s</string>
     <string name="notification_recording_stop_full">Stop recording</string>
     <string name="notification_recording_log_stop">Log a stop</string>
+    <string name="recording_limit_channel">Recording stopped</string>
+    <string name="recording_limit_title">Recording stopped</string>
+    <!-- %1$d: the auto-stop limit in hours, e.g. 2. -->
+    <string name="recording_limit_text">Your %1$d-hour limit was reached. Tap to record again.</string>
 </resources>

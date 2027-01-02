@@ -207,8 +207,8 @@ interface HistoryDao {
     suspend fun staleOpenVisitPage(exceptId:String,afterTime:Instant?,afterId:String):List<VisitRow>
     @Query("SELECT MIN(value_arrivedAt) FROM visits WHERE value_arrivedAt>:after")
     suspend fun nextVisitArrival(after:Instant):Instant?
-    @Query("SELECT * FROM visits WHERE value_source='automatic' AND value_id!=:id AND (:priorOnly=0 OR (value_arrivedAt,value_id)<(:arrival,:id)) AND value_arrivedAt<=:latestArrival AND (value_arrivedAt>=:nearArrival OR COALESCE(value_departedAt,:now)>=:earliestDeparture) AND CAST(substr(value_coordinate,1,instr(value_coordinate,'|')-1) AS REAL) BETWEEN :south AND :north AND (:afterTime IS NULL OR (value_arrivedAt,value_id)>(:afterTime,:afterId)) ORDER BY value_arrivedAt,value_id LIMIT 500")
-    suspend fun duplicateVisitCandidates(id:String,arrival:Instant,priorOnly:Boolean,latestArrival:Instant,nearArrival:Instant,earliestDeparture:Instant,now:Instant,south:Double,north:Double,afterTime:Instant?,afterId:String):List<VisitRow>
+    @Query("SELECT * FROM visits WHERE value_source='automatic' AND value_id!=:id AND value_arrivedAt<=:latestArrival AND (value_arrivedAt>=:nearArrival OR COALESCE(value_departedAt,:now)>=:earliestDeparture) AND CAST(substr(value_coordinate,1,instr(value_coordinate,'|')-1) AS REAL) BETWEEN :south AND :north AND (:afterTime IS NULL OR (value_arrivedAt,value_id)>(:afterTime,:afterId)) ORDER BY value_arrivedAt,value_id LIMIT 500")
+    suspend fun duplicateVisitCandidates(id:String,latestArrival:Instant,nearArrival:Instant,earliestDeparture:Instant,now:Instant,south:Double,north:Double,afterTime:Instant?,afterId:String):List<VisitRow>
     @Query("SELECT * FROM visits WHERE value_departedAt IS NULL AND value_source='manual' ORDER BY value_arrivedAt DESC,value_id DESC LIMIT 2")
     suspend fun manualCheckoutCandidates():List<VisitRow>
     @Query("SELECT * FROM visits WHERE value_departedAt IS NULL AND value_source='manual' AND (:afterTime IS NULL OR (value_arrivedAt,value_id)<(:afterTime,:afterId)) ORDER BY value_arrivedAt DESC,value_id DESC LIMIT 500")

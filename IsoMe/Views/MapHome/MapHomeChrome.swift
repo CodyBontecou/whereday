@@ -218,14 +218,18 @@ struct MapRecordingBar: View {
     let onPrimaryTap: () -> Void
     @State private var pulses = false
 
+    /// Tracking is on but location isn't allowed, so nothing is being recorded.
+    private var isInterrupted: Bool { isTracking && locationManager.recordingState == .interrupted }
+    private var isRecording: Bool { isTracking && !isInterrupted }
+
     var body: some View {
         HStack(spacing: 10) {
             Circle()
                 .fill(isTracking ? MapHomeStyle.vermilion : TE.textMuted.opacity(0.5))
                 .frame(width: 9, height: 9)
-                .background(Circle().fill(TE.liveDot.opacity(isTracking ? 0.3 : 0)).padding(-4))
-                .opacity(isTracking && pulses ? 0.45 : 1)
-                .animation(isTracking && !reduceMotion ? .easeInOut(duration: 1.2).repeatForever(autoreverses: true) : nil, value: pulses)
+                .background(Circle().fill(TE.liveDot.opacity(isRecording ? 0.3 : 0)).padding(-4))
+                .opacity(isRecording && pulses ? 0.45 : 1)
+                .animation(isRecording && !reduceMotion ? .easeInOut(duration: 1.2).repeatForever(autoreverses: true) : nil, value: pulses)
                 .accessibilityHidden(true)
 
             TimelineView(.periodic(from: .now, by: 1)) { _ in
@@ -254,8 +258,11 @@ struct MapRecordingBar: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel(isTracking ? Text("Session summary") : Text("Tracking is off."))
-            .accessibilityValue(isTracking
+            .accessibilityIdentifier("map-recording-status")
+            .accessibilityLabel(isInterrupted
+                ? Text("Not recording. Location is off.")
+                : (isTracking ? Text("Session summary") : Text("Tracking is off.")))
+            .accessibilityValue(isInterrupted ? String(localized: "Allow location to resume.") : isTracking
                 ? [viewModel.sessionAccessibilitySummary, watchLine].compactMap { $0 }.joined(separator: ". ")
                 : "")
 
@@ -301,13 +308,14 @@ struct MapRecordingBar: View {
 
     private var headline: String {
         guard isTracking else { return String(localized: "STANDBY") }
+        if isInterrupted { return String(localized: "NOT RECORDING · LOCATION OFF") }
         let points = viewModel.sessionLocationPoints.count.formatted()
         return String(localized: "RECORDING · \(points) PTS")
     }
 
     /// Which device records when Apple Watch is in the loop (#173).
     private var watchLine: String? {
-        guard isTracking else { return nil }
+        guard isRecording else { return nil }
         switch handoff.watchRole() {
         case .standingBy?: return String(localized: "ON IPHONE · WATCH ON STANDBY")
         case .recording?: return String(localized: "ON IPHONE AND WATCH")
@@ -317,6 +325,7 @@ struct MapRecordingBar: View {
 
     private var detail: String {
         guard isTracking else { return String(localized: "TAP TO START RECORDING") }
+        if isInterrupted { return String(localized: "ALLOW LOCATION TO RESUME") }
         if let remaining = locationManager.remainingTime {
             return String(localized: "AUTO-OFF IN \(Self.clock(remaining))")
         }
@@ -491,6 +500,48 @@ struct MapPeekCard: View {
         .accessibilityValue("\(content.kicker), \(content.title). \(content.value), \(content.caption)")
         .accessibilityAddTraits(.isButton)
         .accessibilityIdentifier("map-peek-card")
+    }
+}
+
+// MARK: - Recording waiting for location
+
+/// Setup finished without location: recording starts by itself once location is allowed.
+struct MapRecordingWaitingCard: View {
+    let onAllowLocation: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            VStack(alignment: .leading, spacing: 3) {
+                Text("Recording hasn't started")
+                    .font(WheredayFont.serif(size: 22, relativeTo: .title2))
+                    .foregroundStyle(TE.textPrimary)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text("Allow location and Whereday starts writing your days.")
+                    .font(.footnote)
+                    .foregroundStyle(TE.textMuted)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityAddTraits(.isHeader)
+
+            Button(action: onAllowLocation) {
+                Text("Allow location")
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(MapHomeStyle.invertedText)
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .padding(.horizontal, 12)
+                    .background(Capsule().fill(MapHomeStyle.invertedFill))
+                    .contentShape(Capsule())
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("map-allow-location")
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .mapCard(cornerRadius: 22)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("map-recording-waiting-card")
     }
 }
 

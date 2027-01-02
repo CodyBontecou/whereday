@@ -1,0 +1,28 @@
+# Android Month recap facts (iOS parity, #606): the card says how many days, places and countries last month had and lists the
+# three places with the most hours; three unnamed stops count as one place, and a very long name stays on one line.
+# Prerequisites: the disposable QA package com.bontecou.whereday.mapqa (never com.bontecou.whereday) installed from the mapQa
+# build on an English Android emulator, phone width.
+# Side effects (QA package only): DemoMonthRecapActivity replaces its journal with a synthetic month, skips onboarding and turns
+# network geocoding off, so the count shows countries, not cities.
+version: 3
+requires:
+  platform: android
+steps:
+  - launch: com.bontecou.whereday.mapqa
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+      activity: com.bontecou.whereday.DemoMonthRecapActivity
+  - await: { visible: { id: navigation-atlas }, timeout: 30000 }
+  - tap: { id: navigation-atlas }
+  - await: { visible: { id: atlas-month-recap }, timeout: 10000 }
+  - tap: { id: atlas-month-recap }
+  - await: { visible: { id: recap-previous }, timeout: 10000 }
+  - tap: { id: recap-previous }
+  - await: { visible: { id: recap-headline, text: "25 days, 5 places, 2 countries." }, timeout: 15000 }
+  - echo: The top places sit below the dials and the four figures.
+  - scroll-to: { target: { id: recap-place-2 } }
+  - await: { visible: { text: "Home" }, timeout: 5000 }
+  - await: { visible: { text: "Mission Office" } }
+  - await: { visible: { text: "The Neighborhood Community Garden and Reading Room on Dolores Street" } }
+  - await: { hidden: { id: recap-place-3 } }

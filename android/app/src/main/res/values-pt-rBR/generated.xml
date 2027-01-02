@@ -504,7 +504,7 @@
     <string name="geo_license_boundaries">Licença dos dados de fuso horário</string>
     <string name="geo_license_boundary_disclosure">Limites de fuso horário © colaboradores do OpenStreetMap, distribuídos por timezone-boundary-builder e Timeshape sob a Open Database License 1.0. Os limites vêm incluídos no app; a consulta de fuso horário não envia coordenadas pela rede.</string>
     <string name="geo_license_boundary_source">Dados de limites e fonte</string>
-    <string name="geo_license_geocoder_disclosure">A consulta de país, o texto enviado na busca de lugares e a consulta de endereço do alfinete selecionado usam o serviço de geocodificação do Android quando você ativa a geocodificação pela rede e solicita uma consulta. A disponibilidade e a precisão dependem do provedor do dispositivo. A busca não lê a localização do dispositivo nem o histórico do diário. As coordenadas registradas e as correções do usuário continuam no seu diário.</string>
+    <string name="geo_license_geocoder_disclosure">A consulta de país, o texto enviado na busca de lugares e a consulta de endereço do alfinete selecionado usam o serviço de geocodificação do Android quando você ativa a geocodificação pela rede e solicita uma consulta. Com a geocodificação pela rede ativada, abrir um resumo do mês também envia a esse serviço coordenadas das visitas daquele mês para contar as cidades. A disponibilidade e a precisão dependem do provedor do dispositivo. A busca não lê a localização do dispositivo nem o histórico do diário. As coordenadas registradas e as correções do usuário continuam no seu diário.</string>
     <string name="geo_license_geometry">Licença do mecanismo de geometria</string>
     <string name="geo_license_link_failed">Não foi possível abrir o link da fonte. Tente novamente quando houver um navegador disponível.</string>
     <string name="geo_license_load_failed">Não foi possível abrir esta licença. Tente novamente.</string>
@@ -899,7 +899,7 @@
     <string name="nearby_title">Empresas próximas</string>
     <string name="nearby_unavailable">A busca de empresas próximas não está configurada nesta versão.</string>
     <string name="nearby_use">Usar esta empresa</string>
-    <string name="network_geocoding_disclosure">A busca de lugares envia o texto digitado; as consultas de país e endereço podem enviar coordenadas ao serviço de geocodificação do seu dispositivo. As buscas de empresas próximas enviam as coordenadas da visita selecionada, o raio, o idioma e categorias de lugar ao Geoapify. Desativar a geocodificação pela rede interrompe essas consultas e a análise de países; a gravação, a seleção de alfinete offline e as estadias manuais continuam disponíveis.</string>
+    <string name="network_geocoding_disclosure">A busca de lugares envia o texto digitado; as consultas de país e endereço podem enviar coordenadas ao serviço de geocodificação do seu dispositivo. Com a geocodificação pela rede ativada, abrir um resumo do mês também envia a esse serviço coordenadas das visitas daquele mês para contar as cidades. As buscas de empresas próximas enviam as coordenadas da visita selecionada, o raio, o idioma e categorias de lugar ao Geoapify. Desativar a geocodificação pela rede interrompe essas consultas e a análise de países; a gravação, a seleção de alfinete offline e as estadias manuais continuam disponíveis.</string>
     <string name="onboarding_allow_later">Você pode permitir a localização depois nas Configurações. Você pode usar o resto do Whereday sem iniciar uma gravação.</string>
     <string name="onboarding_allow_location">Permitir localização</string>
     <string name="onboarding_allow_notifications">Permitir notificações</string>
@@ -980,7 +980,7 @@
     <string name="onboarding_location_allowed">O acesso à localização está permitido.</string>
     <string name="onboarding_location_missing">O acesso à localização não foi concedido.</string>
     <string name="onboarding_not_now">Agora não</string>
-    <string name="onboarding_pen_every_step">Para trilhas e corridas. Desliga sozinho após 2 horas.</string>
+    <string name="onboarding_pen_every_step">Para trilhas e corridas. Após 2 horas, muda para Lugares + rotas.</string>
     <string name="onboarding_pen_kicker">Nível de detalhe da gravação</string>
     <string name="onboarding_pen_places">O mais leve para a bateria. Onde você parou e, mais ou menos, como chegou lá.</string>
     <string name="onboarding_pen_preview_custom">Prévia da rota para suas configurações de gravação personalizadas.</string>
@@ -1435,6 +1435,11 @@
     <string name="place_search_title">Buscar lugares</string>
     <string name="recap_biggest">Maior dia</string>
     <string name="recap_biggest_distance">Maior dia · %1$s</string>
+    <plurals name="recap_cities">
+        <item quantity="one">%s cidade</item>
+        <item quantity="many">%s cidades</item>
+        <item quantity="other">%s cidades</item>
+    </plurals>
     <plurals name="recap_days">
         <item quantity="one">%s dia</item>
         <item quantity="many">%s dias</item>
@@ -1442,6 +1447,8 @@
     </plurals>
     <string name="recap_dials_description">Pequenos mostradores para cada dia de %1$s, coloridos por lugar</string>
     <string name="recap_done">Feito</string>
+    <string name="recap_headline">%1$s, %2$s, %3$s.</string>
+    <string name="recap_headline_short">%1$s, %2$s.</string>
     <string name="recap_new_places">Lugares novos</string>
     <string name="recap_next">Próximo mês</string>
     <string name="recap_previous">Mês anterior</string>

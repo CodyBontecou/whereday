@@ -22,7 +22,7 @@ The feature-by-feature free/paid labels below are the August 2026 baseline. They
 | Target | Bundle ID | Platform | Role |
 |---|---|---|---|
 | IsoMe | `com.bontecou.isome` | iOS 17+ | Main app (all UI, tracking engine, export) |
-| IsoMeWidgetExtension | `com.bontecou.isome.Widget` | iOS | Live Activity only (no home-screen widget) |
+| IsoMeWidgetExtension | `com.bontecou.isome.Widget` | iOS | Live Activity and Home Screen widgets |
 | IsoMeWatch | `com.bontecou.isome.watchkitapp` | watchOS 10+ | Independent watch tracking app (`WKRunsIndependentlyOfCompanionApp=true`) |
 | IsoMeWatchWidgetExtension | `com.bontecou.isome.watchkitapp.Widget` | watchOS | Watch complications (4 accessory families) |
 | worker/scheduled-notifications | `isome-scheduled-notifications.costream.workers.dev` | Cloudflare | APNs scheduler for scheduled exports (routing-only) |
@@ -199,7 +199,9 @@ The feature-by-feature free/paid labels below are the August 2026 baseline. They
 **WID-2 Watch complications** — free · watchOS
 - 4 families (circular = status + visit count; rectangular = status/place/visits/distance/auto-off-left; inline = one-line summary; corner = icon + count). Timeline: 5 min while tracking, 15 min idle; authoritative refresh on every data sync.
 
-**WID-3 (absent) iOS home-screen widget** — none exists; the iOS widget extension is Live-Activity-only.
+**WID-3 Home Screen widgets (iOS)** — free
+- Today's places (medium), Day dial (small), Recording (small), Atlas (medium), drawn from App Group snapshots the app writes.
+- Recording: whether recording is on, a self-updating elapsed time, and Start or Stop. A tap opens `whereday://recording/start` or `/stop`, which asks in the app before anything changes; plan and permission checks are the app's own. Before the app has published anything it only offers Open.
 
 ### I. Onboarding, Settings & Shell (ONB / SET)
 
@@ -217,7 +219,7 @@ The feature-by-feature free/paid labels below are the August 2026 baseline. They
 
 **PLT-1 Crash capture & recovery** — free: uncaught-exception handler persists crash log to UserDefaults; next launch shows "Previous Crash Detected" alert with copy-to-clipboard.
 
-**PLT-2 Review prompt** — free: `requestReview` about 1 s after a success the person chose, from the second day of use; at most once per version and 120 days apart. Successes: an export, a history import, a purchase, confirming a detected visit, closing a month recap with ≥3 recorded days. Skipped while anything else is on screen; an outing export or a confirmed visit waits for its sheet to close and is forgotten in the background. Never on launch or resume.
+**PLT-2 Review prompt** — free: `requestReview` about 1 s after a success the person chose, from the second day of use; at most once per version and 120 days apart. Successes: an export, a history import, a purchase, confirming a detected visit, closing a month recap with ≥3 recorded days. Skipped while anything else is on screen; an outing export or a confirmed visit waits for its sheet to close and is forgotten in the background. Never on launch or resume. Android now has the same two moments as iOS (a saved "Confirm visit" in the visit editor or map sheet, and closing a recap with ≥3 recorded days by back arrow, Done or system back).
 
 **PLT-3 In-app release notes** — free: Notelet-powered "What's new" sheet, versions 1.5.0→1.7.4, video + list items.
 

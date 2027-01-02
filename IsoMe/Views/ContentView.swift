@@ -72,6 +72,10 @@ struct ContentView: View {
                     } else {
                         OnboardingView(viewModel: viewModel) { shouldStartTracking, opensImport in
                             pendingTrackingStart = shouldStartTracking
+                            // Import never arms it. Finishing setup without location waits for permission.
+                            if !shouldStartTracking, !opensImport {
+                                locationManager?.armStartWhenLocationAllowed()
+                            }
                             startsOnArchive = opensImport
                             hasCompletedOnboarding = true
                         }
@@ -285,6 +289,7 @@ private struct MainTabView: View {
             selectedTab = tab.rawValue
             MainTabOpenRequest.shared.consume()
         }
+        .modifier(RecordingConfirmationPresenter(viewModel: viewModel, onConfirm: showMap))
         .onReceive(RecapOpenRequest.shared.$pending) { kind in
             // A tapped evening recap opens the map; MapView picks the range.
             guard kind != nil else { return }

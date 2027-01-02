@@ -167,6 +167,8 @@ dependencies {
     implementation(libs.maplibre)
     implementation(libs.window.manager)
     androidTestImplementation(libs.window.testing)
+    // Play's fake review manager; the app itself reaches Play only through :platform.
+    androidTestImplementation("com.google.android.play:review:2.0.2")
     implementation(libs.paging.compose)
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.compose.bom))

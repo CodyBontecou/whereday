@@ -1,0 +1,38 @@
+# Android: a timed recording (auto-stop set in Settings, not from setup) stops at its limit and posts exactly one "Recording stopped"
+# notification, "Your 1-hour limit was reached. Tap to record again."; tapping it opens the app with the Start recording? confirmation
+# and never restarts by itself.
+# Prerequisites: the disposable QA package com.bontecou.whereday.mapqa (never com.bontecou.whereday) installed on an
+# English API 33+ emulator. DemoRecordingLimitActivity (mapQa-only) skips onboarding, empties the journal, starts a scripted
+# recording and shortens its deadline to about 12 s; its screen reports the recording, deadline and posted notifications.
+# Side effects (QA package only): clears its journal, grants it location and notifications, leaves a scripted recording
+# running or stopped.
+version: 1
+requires:
+  platform: android
+steps:
+  - launch: com.bontecou.whereday.mapqa
+  - echo: Grant location and notifications so the recording service may start and post.
+  - tool: settings-permissions
+    args: { action: grant, permission: location, bundleId: com.bontecou.whereday.mapqa }
+  - tool: settings-permissions
+    args: { action: grant, permission: notifications, bundleId: com.bontecou.whereday.mapqa }
+  - echo: Seed an onboarded app and start the scripted recording with the deadline shortened to about 12 s.
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+      activity: com.bontecou.whereday.DemoRecordingLimitActivity
+  - await: { visible: { id: qa-limit-state }, timeout: 30000 }
+  - await: { visible: { text: { matches: ".*recording=on deadline=set.*" } }, timeout: 30000 }
+  - echo: The deadline passes; the recording stopped and exactly one stopped note is posted.
+  - await: { visible: { text: { matches: ".*recording=off deadline=none.*recordingNotes=0 stoppedNotes=1.*" } }, timeout: 60000 }
+  - echo: Pull the shade down; the quiet note shows its text.
+  - tool: gesture-swipe
+    args: { fromX: 0.5, fromY: 0.01, toX: 0.5, toY: 0.8, durationMs: 400 }
+  - await: { visible: { text: "Your 1-hour limit was reached. Tap to record again." }, timeout: 10000 }
+  - tap: { text: "Your 1-hour limit was reached. Tap to record again." }
+  - echo: The app opens the confirmation; nothing is recording yet.
+  - await: { visible: { text: "Start recording?" }, timeout: 45000 }
+  - await: { visible: { text: "Whereday will save your location while recording, including with the screen off. You can stop at any time." } }
+  - echo: Cancel leaves it stopped; the app never restarts without the person's tap.
+  - tap: { text: Cancel }
+  - await: { visible: { id: map-header-title }, timeout: 20000 }

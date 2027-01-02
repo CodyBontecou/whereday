@@ -482,7 +482,7 @@
     <string name="geo_license_boundaries">タイムゾーンデータのライセンス</string>
     <string name="geo_license_boundary_disclosure">タイムゾーンの境界 © OpenStreetMap contributors。timezone-boundary-builder と Timeshape により Open Database License 1.0 の下で配布されています。境界データはアプリに同梱されており、タイムゾーンの検索で座標がネットワークに送信されることはありません。</string>
     <string name="geo_license_boundary_source">境界データとソース</string>
-    <string name="geo_license_geocoder_disclosure">国、送信した場所の検索テキスト、選択したピンの住所の検索には、ネットワークジオコーディングを有効にして検索を実行したときに Android のジオコーディングサービスが使われます。利用可否と精度はデバイスのプロバイダによって異なります。検索でデバイスの位置やジャーナルの履歴が読み取られることはありません。記録された座標とユーザーによる修正はジャーナルに残ります。</string>
+    <string name="geo_license_geocoder_disclosure">国、送信した場所の検索テキスト、選択したピンの住所の検索には、ネットワークジオコーディングを有効にして検索を実行したときに Android のジオコーディングサービスが使われます。ネットワークジオコーディングがオンのときに月のまとめを開くと、都市を数えるために、その月の訪問の座標もこのサービスに送信されます。利用可否と精度はデバイスのプロバイダによって異なります。検索でデバイスの位置やジャーナルの履歴が読み取られることはありません。記録された座標とユーザーによる修正はジャーナルに残ります。</string>
     <string name="geo_license_geometry">ジオメトリエンジンのライセンス</string>
     <string name="geo_license_link_failed">ソースのリンクを開けませんでした。ブラウザが使えるときにもう一度お試しください。</string>
     <string name="geo_license_load_failed">このライセンスを開けませんでした。もう一度お試しください。</string>
@@ -845,7 +845,7 @@
     <string name="nearby_title">近くのお店</string>
     <string name="nearby_unavailable">このビルドでは近くのお店の検索が設定されていません。</string>
     <string name="nearby_use">このお店を使用</string>
-    <string name="network_geocoding_disclosure">場所の検索では入力したテキストが送信され、国や住所の検索では座標がデバイスのジオコーディングサービスに送信されることがあります。近くのお店の検索では、選択した訪問の座標、半径、言語、場所のカテゴリが Geoapify に送信されます。ネットワークジオコーディングを無効にすると、これらの検索と国の分析が停止します。記録、オフラインでのピンの選択、手動の滞在は引き続き利用できます。</string>
+    <string name="network_geocoding_disclosure">場所の検索では入力したテキストが送信され、国や住所の検索では座標がデバイスのジオコーディングサービスに送信されることがあります。ネットワークジオコーディングがオンのときに月のまとめを開くと、都市を数えるために、その月の訪問の座標もこのサービスに送信されます。近くのお店の検索では、選択した訪問の座標、半径、言語、場所のカテゴリが Geoapify に送信されます。ネットワークジオコーディングを無効にすると、これらの検索と国の分析が停止します。記録、オフラインでのピンの選択、手動の滞在は引き続き利用できます。</string>
     <string name="onboarding_allow_later">位置情報は後から設定で許可できます。記録を開始しなくても、Whereday のほかの機能は使用できます。</string>
     <string name="onboarding_allow_location">位置情報を許可</string>
     <string name="onboarding_allow_notifications">通知を許可</string>
@@ -926,7 +926,7 @@
     <string name="onboarding_location_allowed">位置情報へのアクセスが許可されています。</string>
     <string name="onboarding_location_missing">位置情報へのアクセスが許可されていません。</string>
     <string name="onboarding_not_now">今はしない</string>
-    <string name="onboarding_pen_every_step">ハイキングやランニング向け。2時間後に自動でオフになります。</string>
+    <string name="onboarding_pen_every_step">ハイキングやランニング向け。2時間後に「場所＋ルート」に切り替わります。</string>
     <string name="onboarding_pen_kicker">記録の詳細度</string>
     <string name="onboarding_pen_places">バッテリー消費が最小。立ち寄った場所と、おおよその移動手段。</string>
     <string name="onboarding_pen_preview_custom">カスタムの記録設定でのルートのプレビュー。</string>
@@ -1363,11 +1363,16 @@
     <string name="place_search_title">場所を検索</string>
     <string name="recap_biggest">最も活動した日</string>
     <string name="recap_biggest_distance">最も活動した日 · %1$s</string>
+    <plurals name="recap_cities">
+        <item quantity="other">%s都市</item>
+    </plurals>
     <plurals name="recap_days">
         <item quantity="other">%s 日</item>
     </plurals>
     <string name="recap_dials_description">%1$s の各日を表す小さなダイヤル。場所ごとに色付け</string>
     <string name="recap_done">完了</string>
+    <string name="recap_headline">%1$s、%2$s、%3$s。</string>
+    <string name="recap_headline_short">%1$s、%2$s。</string>
     <string name="recap_new_places">新しい場所</string>
     <string name="recap_next">次の月</string>
     <string name="recap_previous">前の月</string>

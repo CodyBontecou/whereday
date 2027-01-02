@@ -89,6 +89,30 @@ class ReviewMilestoneControllerTest {
             assertEquals(1,host.launches.get());assertEquals("1.1",store.value.requestedVersion)
         } finally {controller.close()}
     }
+    private val newSources=listOf(ReviewSuccess.visitConfirmed,ReviewSuccess.monthRecap)
+    @Test fun eachNewSourceRequestsOnceWhenEligible()=runBlocking {
+        for(source in newSources) {
+            val store=Store(ReviewMilestone(1,day));val controller=controller(store);val host=Host()
+            try {
+                controller.succeedAndWait(source);controller.maybeRequest(host)
+                assertEquals(source.name,1,host.launches.get());assertEquals("1.0",store.value.requestedVersion)
+                controller.succeedAndWait(source);controller.maybeRequest(host)
+                assertEquals("once per version",1,host.launches.get())
+            } finally {controller.close()}
+        }
+    }
+    @Test fun eachNewSourceIsBlockedOnTheFirstDayInsideTheCooldownAndAfterAPurchase()=runBlocking {
+        for(source in newSources) {
+            suspend fun blocked(initial:ReviewMilestone,version:String="1.0") {
+                val store=Store(initial);val controller=controller(store,version=version);val host=Host()
+                try {controller.succeedAndWait(source);controller.maybeRequest(host);assertEquals(source.name,0,host.prepares.get())} finally {controller.close()}
+            }
+            blocked(ReviewMilestone())
+            val clock=TestClock()
+            blocked(twoDays.claim("1.0",clock.time.minus(Duration.ofDays(119))),"1.1")
+            blocked(twoDays.purchased(clock.time.minus(Duration.ofHours(23))))
+        }
+    }
     @Test fun aSuccessBehindAnotherWindowWaitsBrieflyThenExpires()=runBlocking {
         val store=Store(twoDays);val clock=TestClock();val controller=controller(store,clock);val host=Host().apply {active=false}
         try {

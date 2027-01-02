@@ -100,14 +100,14 @@ internal fun WheredayApp(graph: AppGraph, journal: JournalViewModel, onRecord: (
             // The last step sells the free week through the same PurchaseController as every paywall; unconfigured billing keeps the tonight step.
             val offer=OnboardingOffer(purchase,checkout,{buy(it,PurchaseSource.onboarding)},{graph.purchases.restore(PurchaseSource.onboarding)},graph.purchases::refresh)
             JournalWorkspaceFrame(false,primary={Onboarding(onRequestLocation,onRequestNotifications,graph.milestones,onboardingAuthorization,access,onAccessOptions,
-                current.onboardingPreset,{preset->graph.settingsActions.update {it.applying(preset)}},services,OnboardingIntent.decode(current.onboardingIntents),offer=offer,recapTime=current.recap.time) {decision->
+                current.onboardingPreset,{preset->graph.settingsActions.update {it.applying(preset).armingSetupSwitch()}},services,OnboardingIntent.decode(current.onboardingIntents),offer=offer,recapTime=current.recap.time) {decision->
                 val start=decision.start
                 val deferred=start && purchase.trackingLocked
                 if(deferred) startAfterAccess=true
                 completeOnboarding(start && !deferred,onOnboardingStart,{
                     // Finishing through the free week already chose a plan, so the separate post-onboarding paywall never shows for this install.
                     graph.preferences.update {latest->latest.copy(onboarded=true,accessGateCleared=latest.accessGateCleared || decision.trial,
-                        recapFrequency=OnboardingRecap.frequency(decision).key)}
+                        recapFrequency=OnboardingRecap.frequency(decision).key).let {if(start) it else it.copy(setupSwitch=null)}}
                     scheduleRecap(onboardingContext,graph.preferences,onboarding=decision.recap)
                 }) {
                     // Counted once the finish is saved, outside the onboarding screen that this save removes.
@@ -233,6 +233,7 @@ internal fun WheredayApp(graph: AppGraph, journal: JournalViewModel, onRecord: (
                     tab=MainTabs.index(resolved.tab);archiveSettings=resolved.settings
                 }
                 val selectTab:(Int)->Unit={index->tab=index;archiveSettings=false;recapOpen=false;if(MainTabs.at(index)==MainTab.map) timelineOpen=false}
+                // Only for a recap left open behind another page (a visit link); the visible one handles back itself, as a close.
                 BackHandler(enabled=recapOpen) {recapOpen=false}
                 Row(Modifier.fillMaxSize()) {
                     // On the rail, Atlas's Month recap is the rail's FAB, as in the Material 3 layout.
@@ -246,7 +247,10 @@ internal fun WheredayApp(graph: AppGraph, journal: JournalViewModel, onRecord: (
                         // The map runs full-bleed under the status bar and the floating tab bar; its chrome keeps clear of both.
                         if(mapShown) CompositionLocalProvider(LocalMapChromePadding provides padding,LocalTabBarHidden provides tabBarHidden) {Box(Modifier.fillMaxSize()) {mapPage()}}
                         else Box(Modifier.padding(padding).consumeWindowInsets(padding).fillMaxSize()) {CompositionLocalProvider(LocalJournalRail provides railed) {
-                            if(recapOpen) MonthRecapScreen(graph,current.metric) {recapOpen=false}
+                            if(recapOpen) MonthRecapScreen(graph,current.metric) {days->
+                                recapOpen=false
+                                ReviewMoments.recapClose(days)?.let(graph::succeeded)
+                            }
                             else if(MainTabs.at(tab)==MainTab.settings || MainTabs.at(tab)==MainTab.archive && archiveSettings) settingsPage()
                             else when(MainTabs.at(tab)) {
                                 MainTab.map->timelinePage()

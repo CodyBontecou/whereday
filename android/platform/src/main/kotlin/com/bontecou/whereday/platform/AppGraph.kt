@@ -66,6 +66,8 @@ class AppGraph internal constructor(private val context: Context, roadDirections
     val photoLibrary=PhotoLibraryController(context.applicationContext,database,photos,photoSource,preferences)
     val automaticPhotos=AutomaticPhotoSync(context.applicationContext,preferences,photos,photoLibrary)
     val placeLookup=PlaceLookupService(GeoapifyPlaceLookup.configured(SystemPlaceLookup(context)),preferences.settings.map {it.networkGeocoding},{java.util.Locale.getDefault().toLanguageTag()},elapsedMillis={android.os.SystemClock.elapsedRealtime()})
+    /** Cities for the month recap's count; kept on the device and cleared with the journal. */
+    val cityNames=CityNames.system(context) {preferences.settings.first().networkGeocoding}
     val purchases = PurchaseController(context.applicationContext,{milestones}) {reviewMilestones.succeeded(com.bontecou.whereday.domain.ReviewSuccess.purchase)}
     val webhooks=WebhookCoordinator(context.applicationContext,database,purchases::requireAccess)
     val webhookWork=WebhookWorkScheduler(androidx.work.WorkManager.getInstance(context.applicationContext),webhooks)
@@ -88,6 +90,7 @@ class AppGraph internal constructor(private val context: Context, roadDirections
             automationController.clearAll()
             countryAnalysis.stopAndJoin()
             placeLookup.clearCache()
+            cityNames.clear()
             automaticExportController.clearAll()
             exports.clearCache()
             visitMonitoringCommands.stop()

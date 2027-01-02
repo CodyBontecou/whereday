@@ -5,7 +5,7 @@
 #   adb -s <serial> emu geo fix -122.4194 37.7749
 # Side effects (QA package only): grants foreground location, notifications and photo access to mapQa;
 # saves one place named "Home" at the simulated fix (default 150 m radius); turns on automatic photo
-# matching; persists the routes intent (and the Every step preset); turns on the evening recap (Settings ›
+# matching; persists the routes intent (the Places + routes preset stays); turns on the evening recap (Settings ›
 # Reminders: Every evening at 21:00) and queues its next run; marks onboarding complete; STARTS RECORDING at the
 # simulated fix ("Start recording immediately" is on by default since 2026-11-24; stop it or force-stop mapQa after).
 # The 2026-11-24 "Start my day" checks were added by hand and verified with the CLI runner: the live argent 0.33.0
@@ -16,7 +16,10 @@ version: 1
 requires:
   platform: android
 steps:
-  - echo: Fresh disposable mapQa install (no location or notification grants). Launch; expect the Page One cover dial.
+  - launch: com.bontecou.whereday.mapqa
+  - echo: Wipe what an earlier run left (onboarding, grants), then launch a first-run app; expect the Page One cover dial.
+  - tool: clear-app-data
+    args: { bundleId: com.bontecou.whereday.mapqa }
   - launch: com.bontecou.whereday.mapqa
   - await: { visible: { id: onboarding-cover-dial }, timeout: 20000 }
   - await: { idle: true }
@@ -41,8 +44,8 @@ steps:
   - tap: { id: onboarding-continue }
   - await: { visible: { id: onboarding-pen-preview } }
   - await: { idle: true }
-  - echo: The routes intent preselected the Every step pen; its preview describes the dense track.
-  - await: { visible: { text: step-by-step track } }
+  - echo: The routes intent leaves the Places + routes pen selected; its preview describes the street-following track.
+  - await: { visible: { text: joined along the streets } }
   - tap: { id: onboarding-continue }
   - await: { visible: { id: onboarding-perm-compare } }
   - await: { idle: true }

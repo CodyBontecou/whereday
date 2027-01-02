@@ -1,0 +1,67 @@
+# Android Month recap city count (iOS parity, #606): with Network geocoding off and no saved city names, last month's headline
+# ends in "2 countries."; with it on, opening the same month looks its cities up with the device's real geocoder and ends in
+# "2 cities."; after turning it off again and relaunching, the saved names still give "2 cities.".
+# Prerequisites: the disposable QA package com.bontecou.whereday.mapqa (never com.bontecou.whereday) installed from the mapQa
+# build on an English Android emulator, phone width, with internet access and a working system geocoder (a Google APIs or Play
+# image). Any earlier state is fine: DemoMonthRecapActivity (mapQa-only) skips onboarding, clears the journal and the saved
+# city names, turns network geocoding off and seeds a synthetic month in San Francisco and Vancouver.
+# Side effects (QA package only): replaces its journal, leaves network geocoding off and the two city names saved. Sends about
+# five public coordinates in those two cities to the system geocoder; no personal data.
+version: 3
+requires:
+  platform: android
+steps:
+  - launch: com.bontecou.whereday.mapqa
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+      activity: com.bontecou.whereday.DemoMonthRecapActivity
+  - await: { visible: { id: navigation-atlas }, timeout: 30000 }
+  - echo: Network geocoding off, nothing saved. The headline counts countries.
+  - tap: { id: navigation-atlas }
+  - await: { visible: { id: atlas-month-recap }, timeout: 10000 }
+  - tap: { id: atlas-month-recap }
+  - await: { visible: { id: recap-previous }, timeout: 10000 }
+  - tap: { id: recap-previous }
+  - await: { visible: { id: recap-headline, text: "25 days, 5 places, 2 countries." }, timeout: 15000 }
+  - echo: Turn Network geocoding on in Settings.
+  - tap: { id: navigation-archive }
+  - await: { visible: { id: archive-settings }, timeout: 10000 }
+  - tap: { id: archive-settings }
+  - await: { visible: { id: settings-screen }, timeout: 10000 }
+  - scroll-to: { target: { id: settings-geocoding } }
+  - await: { visible: { id: settings-geocoding, checked: false } }
+  - tap: { id: settings-geocoding }
+  - await: { visible: { id: settings-geocoding, checked: true }, timeout: 5000 }
+  - echo: The same month now looks its cities up, 1.5 s apart, and counts them instead.
+  - tap: { id: navigation-atlas }
+  - await: { visible: { id: atlas-month-recap }, timeout: 10000 }
+  - tap: { id: atlas-month-recap }
+  - await: { visible: { id: recap-previous }, timeout: 10000 }
+  - tap: { id: recap-previous }
+  - await: { visible: { id: recap-headline, text: "25 days, 5 places, 2 cities." }, timeout: 90000 }
+  - echo: Turn Network geocoding off and relaunch the app (not the seeder).
+  - tap: { id: navigation-archive }
+  - await: { visible: { id: archive-settings }, timeout: 10000 }
+  - tap: { id: archive-settings }
+  - await: { visible: { id: settings-screen }, timeout: 10000 }
+  - scroll-to: { target: { id: settings-geocoding } }
+  - await: { visible: { id: settings-geocoding, checked: true } }
+  - tap: { id: settings-geocoding }
+  - await: { visible: { id: settings-geocoding, checked: false }, timeout: 5000 }
+  - tool: restart-app
+    args: { bundleId: com.bontecou.whereday.mapqa }
+  - await: { visible: { id: navigation-archive }, timeout: 30000 }
+  - echo: It is still off, and the saved names still give the city count.
+  - tap: { id: navigation-archive }
+  - await: { visible: { id: archive-settings }, timeout: 10000 }
+  - tap: { id: archive-settings }
+  - await: { visible: { id: settings-screen }, timeout: 10000 }
+  - scroll-to: { target: { id: settings-geocoding } }
+  - await: { visible: { id: settings-geocoding, checked: false } }
+  - tap: { id: navigation-atlas }
+  - await: { visible: { id: atlas-month-recap }, timeout: 10000 }
+  - tap: { id: atlas-month-recap }
+  - await: { visible: { id: recap-previous }, timeout: 10000 }
+  - tap: { id: recap-previous }
+  - await: { visible: { id: recap-headline, text: "25 days, 5 places, 2 cities." }, timeout: 15000 }

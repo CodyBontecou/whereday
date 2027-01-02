@@ -376,4 +376,93 @@ final class LocationManagerTrackingTests: XCTestCase {
             try await Task.sleep(nanoseconds: 10_000_000)
         }
     }
+
+    // MARK: - Start when location is allowed (#610)
+
+    private func makeWaitingManager(access: Bool = true) -> LocationManager {
+        let waiting = makeIsolatedLocationManager(defaults: defaults)
+        waiting.hasRecordingAccess = { access }
+        waiting.authorizationStatus = .notDetermined // the simulator may already allow the host app
+        waiting.armStartWhenLocationAllowed()
+        return waiting
+    }
+
+    func testPermissionGrantedLaterStartsRecordingOnce() {
+        let waiting = makeWaitingManager()
+        XCTAssertTrue(waiting.startsWhenLocationAllowed)
+        waiting.startIfWaitingForLocation()
+        XCTAssertFalse(waiting.isTrackingEnabled, "No permission yet")
+
+        waiting.authorizationStatus = .authorizedWhenInUse
+        waiting.startIfWaitingForLocation()
+        XCTAssertTrue(waiting.isTrackingEnabled)
+        XCTAssertFalse(waiting.startsWhenLocationAllowed)
+        XCTAssertNil(defaults.object(forKey: LocationManager.startWhenLocationAllowedKey))
+
+        waiting.stopTracking()
+        waiting.startIfWaitingForLocation()
+        XCTAssertFalse(waiting.isTrackingEnabled, "Never starts a second time")
+        waiting.stopTracking()
+    }
+
+    func testDoesNotStartWithoutAccessUntilAccessArrives() {
+        var access = true
+        let waiting = makeIsolatedLocationManager(defaults: defaults)
+        waiting.hasRecordingAccess = { access }
+        waiting.authorizationStatus = .notDetermined // the simulator may already allow the host app
+        waiting.armStartWhenLocationAllowed()
+        XCTAssertTrue(waiting.startsWhenLocationAllowed)
+
+        // Permission arrives before StoreKit has confirmed access.
+        access = false
+        waiting.authorizationStatus = .authorizedWhenInUse
+        waiting.startIfWaitingForLocation()
+        XCTAssertFalse(waiting.isTrackingEnabled)
+        XCTAssertTrue(waiting.startsWhenLocationAllowed, "Waits for StoreKit")
+
+        access = true // StoreKit answers after the permission callback
+        waiting.startIfWaitingForLocation()
+        XCTAssertTrue(waiting.isTrackingEnabled)
+        XCTAssertFalse(waiting.startsWhenLocationAllowed)
+        waiting.stopTracking()
+    }
+
+    func testArmingNeedsAccessAndMissingPermission() {
+        let noAccess = makeWaitingManager(access: false)
+        XCTAssertFalse(noAccess.startsWhenLocationAllowed)
+
+        let allowed = makeIsolatedLocationManager(defaults: makeIsolatedDefaults())
+        allowed.authorizationStatus = .authorizedAlways
+        allowed.hasRecordingAccess = { true }
+        allowed.authorizationStatus = .authorizedAlways
+        allowed.armStartWhenLocationAllowed()
+        XCTAssertFalse(allowed.startsWhenLocationAllowed)
+    }
+
+    func testExistingUsersNeverHaveTheFlag() {
+        XCTAssertFalse(manager.startsWhenLocationAllowed)
+        manager.authorizationStatus = .authorizedWhenInUse
+        manager.startIfWaitingForLocation()
+        XCTAssertFalse(manager.isTrackingEnabled)
+        manager.authorizationStatus = .notDetermined
+    }
+
+    func testManualStopStartAndEraseClearTheFlag() {
+        let stopped = makeWaitingManager()
+        stopped.stopTracking()
+        XCTAssertFalse(stopped.startsWhenLocationAllowed)
+
+        let started = makeWaitingManager()
+        started.startTracking() // no permission: asks for it, but the person acted
+        XCTAssertFalse(started.startsWhenLocationAllowed)
+
+        let erased = makeWaitingManager()
+        erased.forgetActiveRecordingSession()
+        XCTAssertFalse(erased.startsWhenLocationAllowed)
+    }
+
+    func testFlagIsSavedForTheNextLaunch() {
+        _ = makeWaitingManager()
+        XCTAssertTrue(defaults.bool(forKey: LocationManager.startWhenLocationAllowedKey))
+    }
 }

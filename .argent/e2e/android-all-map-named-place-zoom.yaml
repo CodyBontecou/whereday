@@ -1,0 +1,36 @@
+# On All with named places (imported history), tapping a named circle opens its latest stop, and pinch zoom and pan still
+# work after that: the scale bar changes as the camera zooms in and out. The label's side (left or right of its pin) is
+# drawn into the map image and is not in the accessibility tree, so this test does not assert the side.
+# Prerequisites: the disposable QA package com.bontecou.whereday.mapqa (never com.bontecou.whereday) on an English Android
+# emulator in portrait. DemoYearsImportedActivity (mapQa-only) skips onboarding and seeds five years of named stops.
+# Side effects (QA package only): replaces the QA package's history with that synthetic history.
+version: 1
+requires:
+  platform: android
+steps:
+  - echo: Seed five years of named stops; the map home opens when it is done.
+  - tool: restart-app
+    args:
+      bundleId: com.bontecou.whereday.mapqa
+      activity: com.bontecou.whereday.DemoYearsImportedActivity
+  - await: { visible: { id: map-header-title }, timeout: 180000 }
+  - tap: { id: map-range-all }
+  - await: { visible: { text: { matches: ".*9,?125 VISITS.*" } }, timeout: 20000 }
+  - await: { hidden: { id: map-loading }, timeout: 5000 }
+  - echo: Tap the named circle in the middle of the fitted map; its latest stop opens.
+  - tool: gesture-tap
+    args: { x: 0.5, y: 0.4 }
+  - await: { visible: { id: map-visit-sheet }, timeout: 10000 }
+  - tap: { id: map-visit-close }
+  - echo: Pinch zoom in; the scale bar changes.
+  - tool: gesture-pinch
+    args: { centerX: 0.5, centerY: 0.4, startDistance: 0.15, endDistance: 0.6 }
+  - await: { idle: true }
+  - await: { visible: { id: map-scale }, timeout: 5000 }
+  - echo: Pan, then pinch out; the map still answers and All is still selected.
+  - tool: gesture-swipe
+    args: { fromX: 0.7, fromY: 0.4, toX: 0.3, toY: 0.3 }
+  - tool: gesture-pinch
+    args: { centerX: 0.5, centerY: 0.4, startDistance: 0.6, endDistance: 0.15 }
+  - await: { idle: true }
+  - await: { visible: { text: { matches: ".*9,?125 VISITS.*" } }, timeout: 5000 }

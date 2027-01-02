@@ -7,6 +7,7 @@ struct IsoMeWidgetBundle: WidgetBundle {
     var body: some Widget {
         TimelineStripWidget()
         DayDialWidget()
+        RecordingWidget()
         AtlasWidget()
         IsoMeLiveActivity()
     }
@@ -382,6 +383,125 @@ struct DayDialWidgetView: View {
     }
 }
 
+// MARK: - Small: recording
+
+struct RecordingProvider: TimelineProvider {
+    func placeholder(in context: Context) -> RecordingEntry {
+        RecordingEntry(date: Date(), snapshot: .stopped)
+    }
+
+    func getSnapshot(in context: Context, completion: @escaping (RecordingEntry) -> Void) {
+        // The widget gallery shows the widget as it looks once Whereday is set up.
+        let snapshot = RecordingWidgetSnapshot.load() ?? (context.isPreview ? .stopped : nil)
+        completion(RecordingEntry(date: Date(), snapshot: snapshot))
+    }
+
+    func getTimeline(in context: Context, completion: @escaping (Timeline<RecordingEntry>) -> Void) {
+        completion(RecordingEntry.timeline(snapshot: .load(), now: Date()))
+    }
+}
+
+struct RecordingWidget: Widget {
+    var body: some WidgetConfiguration {
+        StaticConfiguration(kind: RecordingWidgetSnapshot.widgetKind, provider: RecordingProvider()) { entry in
+            RecordingWidgetView(entry: entry)
+                // A small widget is one tap target. The link opens a confirmation in the app; it never starts or stops by itself.
+                .widgetURL(entry.action?.url)
+                .containerBackground(WidgetTE.adaptive(0x1E2B45, 0x18213A), for: .widget)
+        }
+        .configurationDisplayName("Recording")
+        .description("Start or stop recording.")
+        .supportedFamilies([.systemSmall])
+    }
+}
+
+struct RecordingWidgetView: View {
+    let entry: RecordingEntry
+    @Environment(\.widgetRenderingMode) private var renderingMode
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack(spacing: 6) {
+                if case .recording = entry.state {
+                    Circle()
+                        .fill(WidgetTE.Night.inkRust)
+                        .frame(width: 8, height: 8)
+                        .accessibilityHidden(true)
+                }
+                status
+                    .font(WidgetTE.mono(size: 10, relativeTo: .caption2))
+                    .tracking(1)
+                    .textCase(.uppercase)
+                    .foregroundStyle(WidgetTE.Night.label)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+            }
+
+            if case .recording(let since?) = entry.state {
+                Text(since, style: .timer)
+                    .font(WidgetTE.editorial(size: 28, relativeTo: .title))
+                    .monospacedDigit()
+                    .foregroundStyle(WidgetTE.Night.textPrimary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.5)
+            }
+
+            detail
+                .font(.caption)
+                .foregroundStyle(WidgetTE.Night.label)
+                .lineLimit(2)
+                .minimumScaleFactor(0.8)
+
+            Spacer(minLength: 0)
+
+            button
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isButton)
+        .accessibilityHint(entry.action == nil ? Text(verbatim: "") : Text("Opens Whereday to confirm"))
+    }
+
+    private var status: Text {
+        switch entry.state {
+        case .recording: Text("Recording")
+        case .stopped: Text("Not recording")
+        case .unknown: Text(verbatim: "Whereday")
+        }
+    }
+
+    private var detail: Text {
+        entry.state == .unknown ? Text("Open the app to set up recording.") : Text("Places + routes")
+    }
+
+    @ViewBuilder
+    private var button: some View {
+        switch entry.action {
+        case .start: pill("Start").accessibilityLabel(Text("Start recording"))
+        case .stop: pill("Stop").accessibilityLabel(Text("Stop recording"))
+        case nil: pill("Open")
+        }
+    }
+
+    private func pill(_ title: LocalizedStringKey) -> some View {
+        // Tinted Home Screens draw every color as one tint: an outline keeps the label readable there.
+        let isFullColor = renderingMode == .fullColor
+        return Text(title)
+            .font(.subheadline.weight(.medium))
+            .lineLimit(1)
+            .minimumScaleFactor(0.75)
+            .foregroundStyle(isFullColor ? WidgetTE.fixed(0x1E2B45) : WidgetTE.Night.textPrimary)
+            .frame(maxWidth: .infinity, minHeight: 38)
+            .background {
+                if isFullColor {
+                    Capsule().fill(WidgetTE.Night.textPrimary)
+                } else {
+                    Capsule().strokeBorder(WidgetTE.Night.textPrimary, lineWidth: 1)
+                }
+            }
+    }
+}
+
 // MARK: - Atlas
 
 /// Country inks, in the Atlas tab's order (home first). Mirrors `CountryAtlas.inks`, which lives in the app target.
@@ -545,6 +665,14 @@ private extension TodayWidgetSnapshot {
     DayDialWidget()
 } timeline: {
     TodayEntry(date: .now, snapshot: .preview)
+}
+
+#Preview("Recording", as: .systemSmall) {
+    RecordingWidget()
+} timeline: {
+    RecordingEntry(date: .now, snapshot: RecordingWidgetSnapshot(isRecording: true, startedAt: .now.addingTimeInterval(-4_350)))
+    RecordingEntry(date: .now, snapshot: .stopped)
+    RecordingEntry(date: .now, snapshot: nil)
 }
 
 #Preview("Atlas", as: .systemMedium) {

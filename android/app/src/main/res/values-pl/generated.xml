@@ -515,7 +515,7 @@
     <string name="geo_license_boundaries">Licencja danych stref czasowych</string>
     <string name="geo_license_boundary_disclosure">Granice stref czasowych © współtwórcy OpenStreetMap, rozpowszechniane przez timezone-boundary-builder i Timeshape na licencji Open Database License 1.0. Granice są dołączone do aplikacji; wyszukiwanie strefy czasowej nie wysyła współrzędnych przez sieć.</string>
     <string name="geo_license_boundary_source">Dane granic i źródło</string>
-    <string name="geo_license_geocoder_disclosure">Wyszukiwanie kraju, wpisanego tekstu wyszukiwania miejsc i adresu wybranej pinezki korzysta z usługi geokodowania Androida, gdy włączysz geokodowanie sieciowe i poprosisz o wyszukanie. Dostępność i dokładność zależą od dostawcy na urządzeniu. Wyszukiwanie nie odczytuje lokalizacji urządzenia ani historii dziennika. Zarejestrowane współrzędne i poprawki użytkownika pozostają w Twoim dzienniku.</string>
+    <string name="geo_license_geocoder_disclosure">Wyszukiwanie kraju, wpisanego tekstu wyszukiwania miejsc i adresu wybranej pinezki korzysta z usługi geokodowania Androida, gdy włączysz geokodowanie sieciowe i poprosisz o wyszukanie. Gdy geokodowanie sieciowe jest włączone, otwarcie podsumowania miesiąca również wysyła do tej usługi współrzędne wizyt z tego miesiąca, aby policzyć miasta. Dostępność i dokładność zależą od dostawcy na urządzeniu. Wyszukiwanie nie odczytuje lokalizacji urządzenia ani historii dziennika. Zarejestrowane współrzędne i poprawki użytkownika pozostają w Twoim dzienniku.</string>
     <string name="geo_license_geometry">Licencja silnika geometrii</string>
     <string name="geo_license_link_failed">Nie udało się otworzyć linku do źródła. Spróbuj ponownie, gdy przeglądarka będzie dostępna.</string>
     <string name="geo_license_load_failed">Nie udało się otworzyć tej licencji. Spróbuj ponownie.</string>
@@ -926,7 +926,7 @@
     <string name="nearby_title">Miejsca w pobliżu</string>
     <string name="nearby_unavailable">Wyszukiwanie firm w pobliżu nie jest skonfigurowane w tej wersji.</string>
     <string name="nearby_use">Użyj tej firmy</string>
-    <string name="network_geocoding_disclosure">Wyszukiwanie miejsc wysyła wpisany tekst; wyszukiwanie kraju i adresu może wysyłać współrzędne do usługi geokodowania urządzenia. Wyszukiwanie firm w pobliżu wysyła współrzędne wybranej wizyty, promień, język i kategorie miejsc do Geoapify. Wyłączenie geokodowania sieciowego zatrzymuje te wyszukiwania i analizę krajów; rejestrowanie, wybór pinezki offline i ręczne pobyty pozostają dostępne.</string>
+    <string name="network_geocoding_disclosure">Wyszukiwanie miejsc wysyła wpisany tekst; wyszukiwanie kraju i adresu może wysyłać współrzędne do usługi geokodowania urządzenia. Gdy geokodowanie sieciowe jest włączone, otwarcie podsumowania miesiąca również wysyła do tej usługi współrzędne wizyt z tego miesiąca, aby policzyć miasta. Wyszukiwanie firm w pobliżu wysyła współrzędne wybranej wizyty, promień, język i kategorie miejsc do Geoapify. Wyłączenie geokodowania sieciowego zatrzymuje te wyszukiwania i analizę krajów; rejestrowanie, wybór pinezki offline i ręczne pobyty pozostają dostępne.</string>
     <string name="onboarding_allow_later">Możesz zezwolić na lokalizację później w Ustawieniach. Z pozostałych funkcji Whereday możesz korzystać bez rozpoczynania rejestrowania.</string>
     <string name="onboarding_allow_location">Zezwól na lokalizację</string>
     <string name="onboarding_allow_notifications">Zezwól na powiadomienia</string>
@@ -1007,7 +1007,7 @@
     <string name="onboarding_location_allowed">Dostęp do lokalizacji jest przyznany.</string>
     <string name="onboarding_location_missing">Dostęp do lokalizacji nie jest przyznany.</string>
     <string name="onboarding_not_now">Nie teraz</string>
-    <string name="onboarding_pen_every_step">Na wędrówki i biegi. Wyłącza się samo po 2 godzinach.</string>
+    <string name="onboarding_pen_every_step">Na wędrówki i biegi. Po 2 godzinach przełącza się na Miejsca + trasy.</string>
     <string name="onboarding_pen_kicker">Szczegółowość rejestrowania</string>
     <string name="onboarding_pen_places">Najmniej obciąża baterię. Gdzie się zatrzymałeś i mniej więcej jak tam dotarłeś.</string>
     <string name="onboarding_pen_preview_custom">Podgląd trasy dla twoich własnych ustawień rejestrowania.</string>
@@ -1471,6 +1471,12 @@
     <string name="place_search_title">Szukaj miejsc</string>
     <string name="recap_biggest">Najbardziej aktywny dzień</string>
     <string name="recap_biggest_distance">Najbardziej aktywny dzień · %1$s</string>
+    <plurals name="recap_cities">
+        <item quantity="one">%s miasto</item>
+        <item quantity="few">%s miasta</item>
+        <item quantity="many">%s miast</item>
+        <item quantity="other">%s miasta</item>
+    </plurals>
     <plurals name="recap_days">
         <item quantity="one">%s dzień</item>
         <item quantity="few">%s dni</item>
@@ -1479,6 +1485,8 @@
     </plurals>
     <string name="recap_dials_description">Małe tarcze dla każdego dnia miesiąca %1$s, pokolorowane według miejsc</string>
     <string name="recap_done">Gotowe</string>
+    <string name="recap_headline">%1$s, %2$s, %3$s.</string>
+    <string name="recap_headline_short">%1$s, %2$s.</string>
     <string name="recap_new_places">Nowe miejsca</string>
     <string name="recap_next">Następny miesiąc</string>
     <string name="recap_previous">Poprzedni miesiąc</string>

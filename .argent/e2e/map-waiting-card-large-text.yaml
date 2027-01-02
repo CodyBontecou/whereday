@@ -1,0 +1,163 @@
+# The waiting card ("Recording hasn't started") at the largest accessibility text size: the card,
+# its text and its Allow location button are all on the map next to the recording bar. With
+# location denied, the button opens the app's page in iPhone Settings (it can't show the system
+# prompt again) (#610). A screen reader reads the card as one heading followed by the button.
+# Prerequisites: Whereday debug build on an iOS pool simulator (iPhone 18 Pro, portrait,
+# English), freshly installed: notifications never asked. The Debug build has the development
+# unlock, so recording access is in place. The test launches the last setup screen directly
+# (--onboarding-page=9), denies location itself, and sets and restores the device text size.
+# Side effects: sets hasCompletedOnboarding and arms startRecordingWhenLocationAllowed; denies
+# location for the app (ends the running app); changes the simulator text size to
+# accessibility-extra-extra-extra-large and sets it back to large at the end.
+# Layout (checked from the accessibility frames at this size): the card spans 0.48-0.65 of the
+# screen height with its text unclipped; the recording bar starts at 0.68, so they don't overlap.
+# Coordinate exceptions: Evening recap toggle and Start my day, as in
+# onboarding-finish-without-tracking.yaml (402x874 pt iPhone 18 Pro at the default text size).
+version: 1
+requires:
+  platform: ios
+steps:
+  - echo: "Start from the default text size, whatever an earlier run left behind."
+  - tool: system-settings
+    args:
+      settings: { textSize: large }
+  - echo: "Open the app once so the test starts with a launch, then wipe what an earlier run left
+      in this install (tracking, onboarding and permission state would change what the launches
+      below show). The launches that follow start from a clean first launch."
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - -launchGuard.unconfirmedLaunches
+          - "0"
+  - tool: clear-app-data
+    args: { bundleId: com.bontecou.isome }
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - -launchGuard.unconfirmedLaunches
+          - "0"
+          - -hasCompletedOnboarding
+          - NO
+          - --onboarding-page=9
+          - -isTrackingEnabled
+          - NO
+          - -Notelet.LatestSeenAppVersion
+          - "2.0"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+          - -webhook.enabled
+          - NO
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Your first place · since this morning
+      timeoutMs: 20000
+  - echo: "Deny location (this ends the running app), then open the last setup screen again."
+  - tool: settings-permissions
+    args: { action: deny, permission: location, bundleId: com.bontecou.isome }
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - -launchGuard.unconfirmedLaunches
+          - "0"
+          - -hasCompletedOnboarding
+          - NO
+          - --onboarding-page=9
+          - -isTrackingEnabled
+          - NO
+          - -Notelet.LatestSeenAppVersion
+          - "2.0"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+          - -webhook.enabled
+          - NO
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Your first place · since this morning
+      timeoutMs: 20000
+  - await: { idle: true }
+  - echo: "Start my day without location: turn off Evening recap at (0.85, 0.673), tap
+      Start my day at (0.5, 0.912); expect the map, tracking off, and the waiting card."
+  - tool: gesture-tap
+    args: { x: 0.85, y: 0.673 }
+  - tool: gesture-tap
+    args: { x: 0.5, y: 0.912 }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: main-tab-map
+      timeoutMs: 15000
+  - await: { idle: true }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Tracking is off.
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Recording hasn't started
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: map-allow-location
+  - echo: "Largest accessibility text size; the change needs an app restart."
+  - tool: system-settings
+    args:
+      settings: { textSize: accessibility-extra-extra-extra-large }
+  - tool: terminate-app
+    args: { bundleId: com.bontecou.isome }
+  - launch:
+      native: com.bontecou.isome
+      ios:
+        app: com.bontecou.isome
+        args:
+          - -launchGuard.unconfirmedLaunches
+          - "0"
+          - -Notelet.LatestSeenAppVersion
+          - "2.0"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+          - -webhook.enabled
+          - NO
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Recording hasn't started
+      timeoutMs: 20000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: map-allow-location
+  - echo: "Tap Allow location: location is denied, so iPhone Settings opens, not the prompt."
+  - tool: gesture-tap
+    args: { x: 0.5, y: 0.625 }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: com.apple.settings.primaryAppleAccount
+      timeoutMs: 10000
+  - tool: system-settings
+    args:
+      settings: { textSize: large }

@@ -23,6 +23,20 @@ default), `aspect=W:H`, `duration=M:SS`. Media paths are app bundle resources. T
 in `CHANGELOG.<language>.md` (for example `CHANGELOG.de.md`) next to this file and must be added
 to the IsoMe target's resources; English is the fallback.
 
+## [2.0.8] - 2027-01-02
+
+### Added
+- On Android, a quiet notification lets you know when a recording reaches its time limit, and you can tap it to record again.
+- On Android, Whereday may now ask for a rating after you confirm a visit or finish reading a month recap.
+
+### Changed
+- On Android, choosing "Record runs and hikes" during setup now keeps Places + routes selected, so recording doesn't stop after 2 hours.
+- On Android, if you pick Every step during setup, your first recording switches to Places + routes after 2 hours instead of stopping.
+
+### Fixed
+- On iPhone, the map's recording bar now tells you when location is off and nothing is being recorded, instead of looking like it's still tracking.
+- On Android, jumping to an earlier month while a month recap is still loading no longer leaves you with an endless spinner.
+
 ## [2.0.7] - 2026-12-30
 
 ### Added

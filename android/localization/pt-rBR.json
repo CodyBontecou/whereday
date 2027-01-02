@@ -1,7 +1,7 @@
 {
   "locale": "pt-rBR",
   "catalogLocale": "pt-BR",
-  "defaultSourceSha256": "f5cd4abacd811be180e5f17681bd58e68a54232812f13da234e95adc9d52f3b6",
+  "defaultSourceSha256": "4812d6bd08fd5dd4cda9bfc44f2cfcbfafc677db1766115a663527a8e9632eee",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -509,7 +509,7 @@
     "geo_license_boundaries": "Licença dos dados de fuso horário",
     "geo_license_boundary_disclosure": "Limites de fuso horário © colaboradores do OpenStreetMap, distribuídos por timezone-boundary-builder e Timeshape sob a Open Database License 1.0. Os limites vêm incluídos no app; a consulta de fuso horário não envia coordenadas pela rede.",
     "geo_license_boundary_source": "Dados de limites e fonte",
-    "geo_license_geocoder_disclosure": "A consulta de país, o texto enviado na busca de lugares e a consulta de endereço do alfinete selecionado usam o serviço de geocodificação do Android quando você ativa a geocodificação pela rede e solicita uma consulta. A disponibilidade e a precisão dependem do provedor do dispositivo. A busca não lê a localização do dispositivo nem o histórico do diário. As coordenadas registradas e as correções do usuário continuam no seu diário.",
+    "geo_license_geocoder_disclosure": "A consulta de país, o texto enviado na busca de lugares e a consulta de endereço do alfinete selecionado usam o serviço de geocodificação do Android quando você ativa a geocodificação pela rede e solicita uma consulta. Com a geocodificação pela rede ativada, abrir um resumo do mês também envia a esse serviço coordenadas das visitas daquele mês para contar as cidades. A disponibilidade e a precisão dependem do provedor do dispositivo. A busca não lê a localização do dispositivo nem o histórico do diário. As coordenadas registradas e as correções do usuário continuam no seu diário.",
     "geo_license_geometry": "Licença do mecanismo de geometria",
     "geo_license_link_failed": "Não foi possível abrir o link da fonte. Tente novamente quando houver um navegador disponível.",
     "geo_license_load_failed": "Não foi possível abrir esta licença. Tente novamente.",
@@ -888,7 +888,7 @@
     "nearby_title": "Empresas próximas",
     "nearby_unavailable": "A busca de empresas próximas não está configurada nesta versão.",
     "nearby_use": "Usar esta empresa",
-    "network_geocoding_disclosure": "A busca de lugares envia o texto digitado; as consultas de país e endereço podem enviar coordenadas ao serviço de geocodificação do seu dispositivo. As buscas de empresas próximas enviam as coordenadas da visita selecionada, o raio, o idioma e categorias de lugar ao Geoapify. Desativar a geocodificação pela rede interrompe essas consultas e a análise de países; a gravação, a seleção de alfinete offline e as estadias manuais continuam disponíveis.",
+    "network_geocoding_disclosure": "A busca de lugares envia o texto digitado; as consultas de país e endereço podem enviar coordenadas ao serviço de geocodificação do seu dispositivo. Com a geocodificação pela rede ativada, abrir um resumo do mês também envia a esse serviço coordenadas das visitas daquele mês para contar as cidades. As buscas de empresas próximas enviam as coordenadas da visita selecionada, o raio, o idioma e categorias de lugar ao Geoapify. Desativar a geocodificação pela rede interrompe essas consultas e a análise de países; a gravação, a seleção de alfinete offline e as estadias manuais continuam disponíveis.",
     "notification_recording_at": "Em %1$s desde %2$s",
     "notification_recording_channel": "Gravação de localização",
     "notification_recording_countdown_detail": "%1$s · %2$s",
@@ -991,7 +991,7 @@
     "onboarding_location_allowed": "O acesso à localização está permitido.",
     "onboarding_location_missing": "O acesso à localização não foi concedido.",
     "onboarding_not_now": "Agora não",
-    "onboarding_pen_every_step": "Para trilhas e corridas. Desliga sozinho após 2 horas.",
+    "onboarding_pen_every_step": "Para trilhas e corridas. Após 2 horas, muda para Lugares + rotas.",
     "onboarding_pen_kicker": "Nível de detalhe da gravação",
     "onboarding_pen_places": "O mais leve para a bateria. Onde você parou e, mais ou menos, como chegou lá.",
     "onboarding_pen_preview_custom": "Prévia da rota para suas configurações de gravação personalizadas.",
@@ -2393,6 +2393,16 @@
     "archive_recipes_example_daily": "Nota diária",
     "archive_recipes_example_weekly": "GPX semanal",
     "archive_recipes_full": "Você pode manter até %1$s receitas. Exclua uma para salvar outra.",
-    "archive_recipes_error": "Não foi possível atualizar as receitas salvas. Tente novamente."
+    "archive_recipes_error": "Não foi possível atualizar as receitas salvas. Tente novamente.",
+    "recording_limit_channel": "Gravação parada",
+    "recording_limit_text": "O limite de %1$d h foi atingido. Toque para gravar novamente.",
+    "recording_limit_title": "Gravação parada",
+    "recap_cities": {
+      "one": "%s cidade",
+      "many": "%s cidades",
+      "other": "%s cidades"
+    },
+    "recap_headline": "%1$s, %2$s, %3$s.",
+    "recap_headline_short": "%1$s, %2$s."
   }
 }
