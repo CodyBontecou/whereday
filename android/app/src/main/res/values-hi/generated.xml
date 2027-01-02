@@ -1399,12 +1399,18 @@
     <string name="place_search_title">जगहें खोजें</string>
     <string name="recap_biggest">सबसे बड़ा दिन</string>
     <string name="recap_biggest_distance">सबसे बड़ा दिन · %1$s</string>
+    <plurals name="recap_cities">
+        <item quantity="one">%s शहर</item>
+        <item quantity="other">%s शहर</item>
+    </plurals>
     <plurals name="recap_days">
         <item quantity="one">%s दिन</item>
         <item quantity="other">%s दिन</item>
     </plurals>
     <string name="recap_dials_description">%1$s के हर दिन के छोटे डायल, जगह के अनुसार रंगे</string>
     <string name="recap_done">हो गया</string>
+    <string name="recap_headline">%1$s, %2$s, %3$s।</string>
+    <string name="recap_headline_short">%1$s, %2$s।</string>
     <string name="recap_new_places">नई जगहें</string>
     <string name="recap_next">अगला महीना</string>
     <string name="recap_previous">पिछला महीना</string>

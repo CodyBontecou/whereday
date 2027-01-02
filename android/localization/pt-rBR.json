@@ -1,7 +1,7 @@
 {
   "locale": "pt-rBR",
   "catalogLocale": "pt-BR",
-  "defaultSourceSha256": "1549c5de397256ffdf67685a082173bfcf5b1affb41e7ca4b691e148c985ea6b",
+  "defaultSourceSha256": "8d2367363ee39b1157d8ce25ff24c1fa16c6c1e668e128b1ec53b6e73d49615e",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -2396,6 +2396,13 @@
     "archive_recipes_error": "Não foi possível atualizar as receitas salvas. Tente novamente.",
     "recording_limit_channel": "Gravação parada",
     "recording_limit_text": "O limite de %1$d h foi atingido. Toque para gravar novamente.",
-    "recording_limit_title": "Gravação parada"
+    "recording_limit_title": "Gravação parada",
+    "recap_cities": {
+      "one": "%s cidade",
+      "many": "%s cidades",
+      "other": "%s cidades"
+    },
+    "recap_headline": "%1$s, %2$s, %3$s.",
+    "recap_headline_short": "%1$s, %2$s."
   }
 }

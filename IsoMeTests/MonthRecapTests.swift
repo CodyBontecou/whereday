@@ -78,4 +78,34 @@ final class MonthRecapTests: XCTestCase {
         XCTAssertEqual(recap.recordedDays, 1)
         XCTAssertEqual(recap.biggestDay, date(3))
     }
+
+    /// The same month as sampleMonthMatchesIos in the Android app's MonthRecapTest.kt: change both together.
+    func testSampleMonthMatchesAndroid() {
+        func stay(_ start: Date, _ end: Date?, _ name: String?, latitude: Double, country: String, address: String? = nil) -> Visit {
+            let visit = Visit(latitude: latitude, longitude: -74, arrivedAt: start, departedAt: end, customName: name, address: address)
+            visit.countryCode = country
+            return visit
+        }
+        let visits = [
+            stay(date(31, month: 10, hour: 22), date(3, hour: 9), "Home", latitude: 40, country: "US"),
+            stay(date(5, hour: 12), date(5, hour: 13, minute: 30), "Cafe", latitude: 40, country: "US"),
+            stay(date(6, hour: 10), date(6, hour: 12), nil, latitude: 41, country: "US"),
+            stay(date(7, hour: 10), date(7, hour: 12), nil, latitude: 42, country: "US"),
+            stay(date(8, hour: 10), date(8, hour: 10, minute: 45), nil, latitude: 43, country: "CA", address: "12 Main Street"),
+            stay(date(29, hour: 20), date(30, hour: 8), "Home", latitude: 40, country: "US"),
+            stay(date(30, hour: 21), nil, "Hotel", latitude: 43, country: "CA"),
+        ]
+        let recap = MonthRecap(visits: visits, month: date(1),
+                               locality: { latitude, _ in latitude < 43 ? "New York" : "Toronto" },
+                               now: date(3, month: 12), calendar: calendar)
+        XCTAssertEqual(recap.recordedDays, 9)
+        XCTAssertEqual(recap.visitCount, 7)
+        XCTAssertEqual(recap.placeCount, 5)
+        XCTAssertEqual(recap.newPlaces, 4)
+        XCTAssertEqual(recap.countryCount, 2)
+        XCTAssertEqual(recap.cityCount, 2)
+        XCTAssertEqual(recap.biggestDay, date(30))
+        XCTAssertEqual(recap.topPlaces.map(\.name), ["Home", String(localized: "Unknown Location"), "Hotel"])
+        XCTAssertEqual(recap.topPlaces.map(\.duration), [70 * 3600, 4 * 3600, 3 * 3600])
+    }
 }

@@ -26,9 +26,15 @@ assets as `CHANGELOG.md` and `CHANGELOG.<language>.md` (`generateChangelogAssets
 
 ## [2.0.9]
 
+### Added
+- The month recap card now says how many days, places and cities or countries your month had, and lists the three places where you spent the most time.
+
 ### Changed
 - Setting up Whereday with "Record runs and hikes" now keeps Places + routes selected, and a recording started from setup with Every step switches to Places + routes after 2 hours instead of stopping.
 - A timed recording that reaches its limit now posts a quiet "Recording stopped" notification that opens the map so you can record again.
+
+### Fixed
+- The month recap no longer counts every unnamed visit as a new place.
 
 ## [2.0.6] - 2026-11-30
 

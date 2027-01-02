@@ -1399,12 +1399,18 @@
     <string name="place_search_title">জায়গা খুঁজুন</string>
     <string name="recap_biggest">সবচেয়ে বড় দিন</string>
     <string name="recap_biggest_distance">সবচেয়ে বড় দিন · %1$s</string>
+    <plurals name="recap_cities">
+        <item quantity="one">%sটি শহর</item>
+        <item quantity="other">%sটি শহর</item>
+    </plurals>
     <plurals name="recap_days">
         <item quantity="one">%s দিন</item>
         <item quantity="other">%s দিন</item>
     </plurals>
     <string name="recap_dials_description">%1$s-এর প্রতিটি দিনের ছোট দিনের ডায়াল, জায়গা অনুযায়ী রং করা</string>
     <string name="recap_done">সম্পন্ন</string>
+    <string name="recap_headline">%1$s, %2$s, %3$s।</string>
+    <string name="recap_headline_short">%1$s, %2$s।</string>
     <string name="recap_new_places">নতুন জায়গা</string>
     <string name="recap_next">পরের মাস</string>
     <string name="recap_previous">আগের মাস</string>

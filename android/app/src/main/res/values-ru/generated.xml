@@ -1471,6 +1471,12 @@
     <string name="place_search_title">Поиск мест</string>
     <string name="recap_biggest">Самый насыщенный день</string>
     <string name="recap_biggest_distance">Самый насыщенный день · %1$s</string>
+    <plurals name="recap_cities">
+        <item quantity="one">%s город</item>
+        <item quantity="few">%s города</item>
+        <item quantity="many">%s городов</item>
+        <item quantity="other">%s города</item>
+    </plurals>
     <plurals name="recap_days">
         <item quantity="one">%s день</item>
         <item quantity="few">%s дня</item>
@@ -1479,6 +1485,8 @@
     </plurals>
     <string name="recap_dials_description">Небольшие циферблаты для каждого дня %1$s, раскрашенные по местам</string>
     <string name="recap_done">Готово</string>
+    <string name="recap_headline">%1$s, %2$s, %3$s.</string>
+    <string name="recap_headline_short">%1$s, %2$s.</string>
     <string name="recap_new_places">Новые места</string>
     <string name="recap_next">Следующий месяц</string>
     <string name="recap_previous">Предыдущий месяц</string>

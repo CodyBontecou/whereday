@@ -1399,12 +1399,18 @@
     <string name="place_search_title">Buscar lugares</string>
     <string name="recap_biggest">Día más largo</string>
     <string name="recap_biggest_distance">Día más largo · %1$s</string>
+    <plurals name="recap_cities">
+        <item quantity="one">%s ciudad</item>
+        <item quantity="other">%s ciudades</item>
+    </plurals>
     <plurals name="recap_days">
         <item quantity="one">%s día</item>
         <item quantity="other">%s días</item>
     </plurals>
     <string name="recap_dials_description">Pequeñas esferas para cada día de %1$s, coloreadas por lugar</string>
     <string name="recap_done">Listo</string>
+    <string name="recap_headline">%1$s, %2$s, %3$s.</string>
+    <string name="recap_headline_short">%1$s, %2$s.</string>
     <string name="recap_new_places">Lugares nuevos</string>
     <string name="recap_next">Mes siguiente</string>
     <string name="recap_previous">Mes anterior</string>

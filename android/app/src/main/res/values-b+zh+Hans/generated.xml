@@ -1363,11 +1363,16 @@
     <string name="place_search_title">搜索地点</string>
     <string name="recap_biggest">最丰富的一天</string>
     <string name="recap_biggest_distance">最丰富的一天 · %1$s</string>
+    <plurals name="recap_cities">
+        <item quantity="other">%s 座城市</item>
+    </plurals>
     <plurals name="recap_days">
         <item quantity="other">%s 天</item>
     </plurals>
     <string name="recap_dials_description">%1$s 每一天的小日盘，按地点着色</string>
     <string name="recap_done">完毕</string>
+    <string name="recap_headline">%1$s，%2$s，%3$s。</string>
+    <string name="recap_headline_short">%1$s，%2$s。</string>
     <string name="recap_new_places">新地点</string>
     <string name="recap_next">下个月</string>
     <string name="recap_previous">上个月</string>

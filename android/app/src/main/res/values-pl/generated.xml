@@ -1471,6 +1471,12 @@
     <string name="place_search_title">Szukaj miejsc</string>
     <string name="recap_biggest">Najbardziej aktywny dzień</string>
     <string name="recap_biggest_distance">Najbardziej aktywny dzień · %1$s</string>
+    <plurals name="recap_cities">
+        <item quantity="one">%s miasto</item>
+        <item quantity="few">%s miasta</item>
+        <item quantity="many">%s miast</item>
+        <item quantity="other">%s miasta</item>
+    </plurals>
     <plurals name="recap_days">
         <item quantity="one">%s dzień</item>
         <item quantity="few">%s dni</item>
@@ -1479,6 +1485,8 @@
     </plurals>
     <string name="recap_dials_description">Małe tarcze dla każdego dnia miesiąca %1$s, pokolorowane według miejsc</string>
     <string name="recap_done">Gotowe</string>
+    <string name="recap_headline">%1$s, %2$s, %3$s.</string>
+    <string name="recap_headline_short">%1$s, %2$s.</string>
     <string name="recap_new_places">Nowe miejsca</string>
     <string name="recap_next">Następny miesiąc</string>
     <string name="recap_previous">Poprzedni miesiąc</string>

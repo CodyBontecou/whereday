@@ -1435,6 +1435,11 @@
     <string name="place_search_title">Buscar lugares</string>
     <string name="recap_biggest">Maior dia</string>
     <string name="recap_biggest_distance">Maior dia · %1$s</string>
+    <plurals name="recap_cities">
+        <item quantity="one">%s cidade</item>
+        <item quantity="many">%s cidades</item>
+        <item quantity="other">%s cidades</item>
+    </plurals>
     <plurals name="recap_days">
         <item quantity="one">%s dia</item>
         <item quantity="many">%s dias</item>
@@ -1442,6 +1447,8 @@
     </plurals>
     <string name="recap_dials_description">Pequenos mostradores para cada dia de %1$s, coloridos por lugar</string>
     <string name="recap_done">Feito</string>
+    <string name="recap_headline">%1$s, %2$s, %3$s.</string>
+    <string name="recap_headline_short">%1$s, %2$s.</string>
     <string name="recap_new_places">Lugares novos</string>
     <string name="recap_next">Próximo mês</string>
     <string name="recap_previous">Mês anterior</string>

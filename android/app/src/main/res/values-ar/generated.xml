@@ -1543,6 +1543,14 @@
     <string name="place_search_title">ابحث عن الأماكن</string>
     <string name="recap_biggest">أكبر يوم</string>
     <string name="recap_biggest_distance">أكبر يوم · %1$s</string>
+    <plurals name="recap_cities">
+        <item quantity="zero">%s مدينة</item>
+        <item quantity="one">%s مدينة</item>
+        <item quantity="two">%s مدينتان</item>
+        <item quantity="few">%s مدن</item>
+        <item quantity="many">%s مدينة</item>
+        <item quantity="other">%s مدينة</item>
+    </plurals>
     <plurals name="recap_days">
         <item quantity="zero">%s يوم</item>
         <item quantity="one">%s يوم</item>
@@ -1553,6 +1561,8 @@
     </plurals>
     <string name="recap_dials_description">أقراص يومية صغيرة لكل يوم من %1$s، ملوّنة حسب المكان</string>
     <string name="recap_done">تم</string>
+    <string name="recap_headline">%1$s، %2$s، %3$s.</string>
+    <string name="recap_headline_short">%1$s، %2$s.</string>
     <string name="recap_new_places">أماكن جديدة</string>
     <string name="recap_next">الشهر التالي</string>
     <string name="recap_previous">الشهر السابق</string>

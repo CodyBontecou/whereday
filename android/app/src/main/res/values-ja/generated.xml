@@ -1363,11 +1363,16 @@
     <string name="place_search_title">場所を検索</string>
     <string name="recap_biggest">最も活動した日</string>
     <string name="recap_biggest_distance">最も活動した日 · %1$s</string>
+    <plurals name="recap_cities">
+        <item quantity="other">%s都市</item>
+    </plurals>
     <plurals name="recap_days">
         <item quantity="other">%s 日</item>
     </plurals>
     <string name="recap_dials_description">%1$s の各日を表す小さなダイヤル。場所ごとに色付け</string>
     <string name="recap_done">完了</string>
+    <string name="recap_headline">%1$s、%2$s、%3$s。</string>
+    <string name="recap_headline_short">%1$s、%2$s。</string>
     <string name="recap_new_places">新しい場所</string>
     <string name="recap_next">次の月</string>
     <string name="recap_previous">前の月</string>

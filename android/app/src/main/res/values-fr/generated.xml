@@ -1435,6 +1435,11 @@
     <string name="place_search_title">Rechercher des lieux</string>
     <string name="recap_biggest">Plus grosse journée</string>
     <string name="recap_biggest_distance">Plus grosse journée · %1$s</string>
+    <plurals name="recap_cities">
+        <item quantity="one">%s ville</item>
+        <item quantity="many">%s villes</item>
+        <item quantity="other">%s villes</item>
+    </plurals>
     <plurals name="recap_days">
         <item quantity="one">%s jour</item>
         <item quantity="many">%s jours</item>
@@ -1442,6 +1447,8 @@
     </plurals>
     <string name="recap_dials_description">Petits cadrans pour chaque jour de %1$s, colorés par lieu</string>
     <string name="recap_done">OK</string>
+    <string name="recap_headline">%1$s, %2$s, %3$s.</string>
+    <string name="recap_headline_short">%1$s, %2$s.</string>
     <string name="recap_new_places">Nouveaux lieux</string>
     <string name="recap_next">Mois suivant</string>
     <string name="recap_previous">Mois précédent</string>

@@ -1,6 +1,6 @@
 {
   "locale": "es",
-  "defaultSourceSha256": "1549c5de397256ffdf67685a082173bfcf5b1affb41e7ca4b691e148c985ea6b",
+  "defaultSourceSha256": "8d2367363ee39b1157d8ce25ff24c1fa16c6c1e668e128b1ec53b6e73d49615e",
   "catalog": {
     "common_continue": "Continue",
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
@@ -2333,6 +2333,12 @@
     "archive_recipes_error": "No se han podido actualizar las recetas guardadas. Inténtalo de nuevo.",
     "recording_limit_channel": "Grabación detenida",
     "recording_limit_text": "Se alcanzó tu límite de %1$d hora(s). Toca para grabar de nuevo.",
-    "recording_limit_title": "Grabación detenida"
+    "recording_limit_title": "Grabación detenida",
+    "recap_cities": {
+      "one": "%s ciudad",
+      "other": "%s ciudades"
+    },
+    "recap_headline": "%1$s, %2$s, %3$s.",
+    "recap_headline_short": "%1$s, %2$s."
   }
 }

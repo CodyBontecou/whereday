@@ -1,7 +1,7 @@
 {
   "locale": "b+zh+Hans",
   "catalogLocale": "zh-Hans",
-  "defaultSourceSha256": "1549c5de397256ffdf67685a082173bfcf5b1affb41e7ca4b691e148c985ea6b",
+  "defaultSourceSha256": "8d2367363ee39b1157d8ce25ff24c1fa16c6c1e668e128b1ec53b6e73d49615e",
   "catalog": {
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
     "outing_day_scope": "The route, statistics, visits and exports here cover this day only.",
@@ -2272,6 +2272,11 @@
     "archive_recipes_error": "无法更新已保存的配方。请重试。",
     "recording_limit_channel": "记录已停止",
     "recording_limit_text": "已达到 %1$d 小时的上限。点按即可重新记录。",
-    "recording_limit_title": "记录已停止"
+    "recording_limit_title": "记录已停止",
+    "recap_cities": {
+      "other": "%s 座城市"
+    },
+    "recap_headline": "%1$s，%2$s，%3$s。",
+    "recap_headline_short": "%1$s，%2$s。"
   }
 }
