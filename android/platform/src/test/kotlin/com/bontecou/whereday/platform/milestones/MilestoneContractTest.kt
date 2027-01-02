@@ -73,6 +73,8 @@ class MilestoneContractTest {
         assertNull(MilestoneLabels.success(ReviewSuccess.scheduledExport))
         assertNull(MilestoneLabels.success(ReviewSuccess.backup))
         assertNull(MilestoneLabels.success(ReviewSuccess.purchase))
+        assertNull(MilestoneLabels.success(ReviewSuccess.visitConfirmed))
+        assertNull(MilestoneLabels.success(ReviewSuccess.monthRecap))
     }
 
     @Test fun onlyPlainMarketingVersionsAreSendable() {

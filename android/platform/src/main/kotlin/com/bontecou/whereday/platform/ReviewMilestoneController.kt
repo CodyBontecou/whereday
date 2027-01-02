@@ -68,7 +68,7 @@ fun interface ReviewPromptLaunch {suspend fun launch()}
 /** A qualifying success that the foreground Activity may turn into a review request once its window is clear. */
 data class ReviewSuccessMoment(val id:Long,val source:ReviewSuccess,val at:Instant)
 
-/** Requests come only from success moments (export, import), never from launch, resume or a purchase. */
+/** Requests come only from success moments (export, import, confirming a detected visit, closing a well-filled month recap), never from launch, resume or a purchase. */
 class ReviewMilestoneController(private val store:ReviewMilestoneStore,private val appVersion:String,private val clock:Clock=Clock.systemUTC(),
     private val zone:()->ZoneId={ZoneId.systemDefault()},private val unavailable:()->Unit={},
     /** A success that can't be shown in this window (another dialog stays up) is dropped; the next success can ask. */

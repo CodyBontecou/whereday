@@ -95,7 +95,7 @@ object MilestoneLabels {
     fun success(source:ReviewSuccess):MilestoneName?=when(source) {
         ReviewSuccess.countryDaysExport,ReviewSuccess.fileExport,ReviewSuccess.outingExport->MilestoneName.firstExport
         ReviewSuccess.historyImport->MilestoneName.firstImport
-        ReviewSuccess.purchase,ReviewSuccess.backup,ReviewSuccess.scheduledExport->null
+        ReviewSuccess.purchase,ReviewSuccess.backup,ReviewSuccess.scheduledExport,ReviewSuccess.visitConfirmed,ReviewSuccess.monthRecap->null
     }
 
     private val versionPattern=Regex("""^\d{1,3}\.\d{1,3}(\.\d{1,3})?$""")

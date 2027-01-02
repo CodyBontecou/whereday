@@ -20,7 +20,7 @@ object PlayReviews {
         else {@Suppress("DEPRECATION") context.packageManager.getInstallerPackageName(context.packageName)=="com.android.vending"}
     }.getOrDefault(false)
 }
-class PlayReviewHost internal constructor(private val activity:Activity,private val enabled:Boolean,private val manager:()->ReviewManager):ReviewPromptHost {
+class PlayReviewHost(private val activity:Activity,private val enabled:Boolean,private val manager:()->ReviewManager):ReviewPromptHost {
     constructor(activity:Activity):this(activity,PlayReviews.available && PlayReviews.installedFromPlay(activity),{ReviewManagerFactory.create(activity.applicationContext)})
     override fun ready()=enabled && !activity.isFinishing && !activity.isDestroyed && activity.hasWindowFocus() &&
         (activity as? LifecycleOwner)?.lifecycle?.currentState?.isAtLeast(Lifecycle.State.RESUMED)==true
