@@ -504,7 +504,7 @@
     <string name="geo_license_boundaries">Licence des données de fuseaux horaires</string>
     <string name="geo_license_boundary_disclosure">Frontières des fuseaux horaires © contributeurs OpenStreetMap, distribuées par timezone-boundary-builder et Timeshape sous l’Open Database License 1.0. Les frontières sont intégrées à l’application ; la recherche de fuseau horaire n’envoie aucune coordonnée sur le réseau.</string>
     <string name="geo_license_boundary_source">Données de frontières et source</string>
-    <string name="geo_license_geocoder_disclosure">La recherche de pays, le texte de recherche de lieu saisi et la recherche d’adresse de l’épingle sélectionnée utilisent le service de géocodage d’Android lorsque vous activez le géocodage réseau et demandez une recherche. La disponibilité et la précision dépendent du fournisseur de l’appareil. La recherche ne lit ni la position de l’appareil ni l’historique du journal. Les coordonnées enregistrées et vos corrections restent dans votre journal.</string>
+    <string name="geo_license_geocoder_disclosure">La recherche de pays, le texte de recherche de lieu saisi et la recherche d’adresse de l’épingle sélectionnée utilisent le service de géocodage d’Android lorsque vous activez le géocodage réseau et demandez une recherche. Lorsque le géocodage réseau est activé, l’ouverture d’un bilan du mois envoie aussi à ce service des coordonnées des visites de ce mois pour compter les villes. La disponibilité et la précision dépendent du fournisseur de l’appareil. La recherche ne lit ni la position de l’appareil ni l’historique du journal. Les coordonnées enregistrées et vos corrections restent dans votre journal.</string>
     <string name="geo_license_geometry">Licence du moteur géométrique</string>
     <string name="geo_license_link_failed">Impossible d’ouvrir le lien source. Réessayez quand un navigateur sera disponible.</string>
     <string name="geo_license_load_failed">Impossible d’ouvrir cette licence. Réessayez.</string>
@@ -899,7 +899,7 @@
     <string name="nearby_title">Entreprises à proximité</string>
     <string name="nearby_unavailable">La recherche d’entreprises à proximité n’est pas configurée dans cette version.</string>
     <string name="nearby_use">Utiliser cette entreprise</string>
-    <string name="network_geocoding_disclosure">La recherche de lieu envoie le texte saisi ; les recherches de pays et d’adresse peuvent envoyer des coordonnées au service de géocodage de votre appareil. Les recherches d’entreprises à proximité envoient à Geoapify les coordonnées de la visite sélectionnée, le rayon, la langue et des catégories de lieux. Désactiver le géocodage réseau arrête ces recherches et l’analyse des pays ; l’enregistrement, la sélection d’épingle hors ligne et les séjours manuels restent disponibles.</string>
+    <string name="network_geocoding_disclosure">La recherche de lieu envoie le texte saisi ; les recherches de pays et d’adresse peuvent envoyer des coordonnées au service de géocodage de votre appareil. Lorsque le géocodage réseau est activé, l’ouverture d’un bilan du mois envoie aussi à ce service des coordonnées des visites de ce mois pour compter les villes. Les recherches d’entreprises à proximité envoient à Geoapify les coordonnées de la visite sélectionnée, le rayon, la langue et des catégories de lieux. Désactiver le géocodage réseau arrête ces recherches et l’analyse des pays ; l’enregistrement, la sélection d’épingle hors ligne et les séjours manuels restent disponibles.</string>
     <string name="onboarding_allow_later">Vous pourrez autoriser la localisation plus tard dans les Paramètres. Vous pouvez utiliser le reste de Whereday sans lancer d’enregistrement.</string>
     <string name="onboarding_allow_location">Autoriser la localisation</string>
     <string name="onboarding_allow_notifications">Autoriser les notifications</string>
@@ -1453,6 +1453,11 @@
     </plurals>
     <string name="recap_biggest">Plus grosse journée</string>
     <string name="recap_biggest_distance">Plus grosse journée · %1$s</string>
+    <plurals name="recap_cities">
+        <item quantity="one">%s ville</item>
+        <item quantity="many">%s villes</item>
+        <item quantity="other">%s villes</item>
+    </plurals>
     <plurals name="recap_days">
         <item quantity="one">%s jour</item>
         <item quantity="many">%s jours</item>
@@ -1460,6 +1465,8 @@
     </plurals>
     <string name="recap_dials_description">Petits cadrans pour chaque jour de %1$s, colorés par lieu</string>
     <string name="recap_done">OK</string>
+    <string name="recap_headline">%1$s, %2$s, %3$s.</string>
+    <string name="recap_headline_short">%1$s, %2$s.</string>
     <string name="recap_new_places">Nouveaux lieux</string>
     <string name="recap_next">Mois suivant</string>
     <string name="recap_previous">Mois précédent</string>

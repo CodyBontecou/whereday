@@ -493,7 +493,7 @@
     <string name="geo_license_boundaries">समय-क्षेत्र डेटा लाइसेंस</string>
     <string name="geo_license_boundary_disclosure">समय-क्षेत्र सीमाएँ © OpenStreetMap योगदानकर्ता, Open Database License 1.0 के तहत timezone-boundary-builder और Timeshape द्वारा वितरित। सीमाएँ ऐप के साथ आती हैं; समय-क्षेत्र खोज नेटवर्क पर कोई निर्देशांक नहीं भेजती।</string>
     <string name="geo_license_boundary_source">सीमा डेटा और स्रोत</string>
-    <string name="geo_license_geocoder_disclosure">नेटवर्क जियोकोडिंग चालू करने और खोज का अनुरोध करने पर देश, भेजा गया जगह-खोज टेक्स्ट और चुने गए पिन के पते की खोज Android की जियोकोडिंग सेवा का उपयोग करती है। उपलब्धता और सटीकता डिवाइस के प्रदाता पर निर्भर करती है। खोज डिवाइस का स्थान या जर्नल इतिहास नहीं पढ़ती। रिकॉर्ड किए गए निर्देशांक और उपयोगकर्ता सुधार आपके जर्नल में रहते हैं।</string>
+    <string name="geo_license_geocoder_disclosure">नेटवर्क जियोकोडिंग चालू करने और खोज का अनुरोध करने पर देश, भेजा गया जगह-खोज टेक्स्ट और चुने गए पिन के पते की खोज Android की जियोकोडिंग सेवा का उपयोग करती है। नेटवर्क जियोकोडिंग चालू होने पर, महीने का सार खोलने से भी शहर गिनने के लिए उस महीने की विज़िट के निर्देशांक उस सेवा को भेजे जाते हैं। उपलब्धता और सटीकता डिवाइस के प्रदाता पर निर्भर करती है। खोज डिवाइस का स्थान या जर्नल इतिहास नहीं पढ़ती। रिकॉर्ड किए गए निर्देशांक और उपयोगकर्ता सुधार आपके जर्नल में रहते हैं।</string>
     <string name="geo_license_geometry">ज्यामिति इंजन लाइसेंस</string>
     <string name="geo_license_link_failed">स्रोत लिंक नहीं खुल सका। ब्राउज़र उपलब्ध होने पर फिर कोशिश करें।</string>
     <string name="geo_license_load_failed">यह लाइसेंस नहीं खुल सका। फिर कोशिश करें।</string>
@@ -872,7 +872,7 @@
     <string name="nearby_title">आस-पास के व्यवसाय</string>
     <string name="nearby_unavailable">इस बिल्ड में आस-पास के व्यवसाय की खोज कॉन्फ़िगर नहीं है।</string>
     <string name="nearby_use">यह व्यवसाय उपयोग करें</string>
-    <string name="network_geocoding_disclosure">जगह खोज भेजा गया टेक्स्ट भेजती है; देश और पते की खोज आपके डिवाइस की जियोकोडिंग सेवा को निर्देशांक भेज सकती है। आस-पास के व्यवसाय की खोज चुनी गई विज़िट के निर्देशांक, दायरा, भाषा और जगह की श्रेणियाँ Geoapify को भेजती है। नेटवर्क जियोकोडिंग बंद करने से ये खोजें और देश विश्लेषण रुक जाते हैं; रिकॉर्डिंग, ऑफ़लाइन पिन चयन और मैन्युअल ठहराव उपलब्ध रहते हैं।</string>
+    <string name="network_geocoding_disclosure">जगह खोज भेजा गया टेक्स्ट भेजती है; देश और पते की खोज आपके डिवाइस की जियोकोडिंग सेवा को निर्देशांक भेज सकती है। नेटवर्क जियोकोडिंग चालू होने पर, महीने का सार खोलने से भी शहर गिनने के लिए उस महीने की विज़िट के निर्देशांक उस सेवा को भेजे जाते हैं। आस-पास के व्यवसाय की खोज चुनी गई विज़िट के निर्देशांक, दायरा, भाषा और जगह की श्रेणियाँ Geoapify को भेजती है। नेटवर्क जियोकोडिंग बंद करने से ये खोजें और देश विश्लेषण रुक जाते हैं; रिकॉर्डिंग, ऑफ़लाइन पिन चयन और मैन्युअल ठहराव उपलब्ध रहते हैं।</string>
     <string name="onboarding_allow_later">आप बाद में सेटिंग्स में स्थान की अनुमति दे सकते हैं। रिकॉर्डिंग शुरू किए बिना भी आप बाकी Whereday उपयोग कर सकते हैं।</string>
     <string name="onboarding_allow_location">स्थान की अनुमति दें</string>
     <string name="onboarding_allow_notifications">सूचनाओं की अनुमति दें</string>
@@ -1414,12 +1414,18 @@
     </plurals>
     <string name="recap_biggest">सबसे बड़ा दिन</string>
     <string name="recap_biggest_distance">सबसे बड़ा दिन · %1$s</string>
+    <plurals name="recap_cities">
+        <item quantity="one">%s शहर</item>
+        <item quantity="other">%s शहर</item>
+    </plurals>
     <plurals name="recap_days">
         <item quantity="one">%s दिन</item>
         <item quantity="other">%s दिन</item>
     </plurals>
     <string name="recap_dials_description">%1$s के हर दिन के छोटे डायल, जगह के अनुसार रंगे</string>
     <string name="recap_done">हो गया</string>
+    <string name="recap_headline">%1$s, %2$s, %3$s।</string>
+    <string name="recap_headline_short">%1$s, %2$s।</string>
     <string name="recap_new_places">नई जगहें</string>
     <string name="recap_next">अगला महीना</string>
     <string name="recap_previous">पिछला महीना</string>

@@ -493,7 +493,7 @@
     <string name="geo_license_boundaries">টাইম জোন ডেটার লাইসেন্স</string>
     <string name="geo_license_boundary_disclosure">টাইম জোনের সীমানা © OpenStreetMap অবদানকারীরা, timezone-boundary-builder ও Timeshape দ্বারা Open Database License 1.0-এর অধীনে বিতরণ করা। সীমানাগুলো অ্যাপের সাথে সংযুক্ত; টাইম জোন খোঁজায় নেটওয়ার্কে কোনো স্থানাঙ্ক পাঠানো হয় না।</string>
     <string name="geo_license_boundary_source">সীমানার ডেটা ও উৎস</string>
-    <string name="geo_license_geocoder_disclosure">আপনি নেটওয়ার্ক জিওকোডিং চালু করে খোঁজার অনুরোধ করলে দেশ, জমা দেওয়া জায়গা-খোঁজার লেখা এবং নির্বাচিত পিনের ঠিকানা খোঁজায় Android-এর জিওকোডিং পরিষেবা ব্যবহার হয়। প্রাপ্যতা ও নির্ভুলতা ডিভাইসের প্রদানকারীর ওপর নির্ভর করে। খোঁজার সময় ডিভাইসের অবস্থান বা জার্নালের ইতিহাস পড়া হয় না। রেকর্ড করা স্থানাঙ্ক ও ব্যবহারকারীর সংশোধন আপনার জার্নালেই থাকে।</string>
+    <string name="geo_license_geocoder_disclosure">আপনি নেটওয়ার্ক জিওকোডিং চালু করে খোঁজার অনুরোধ করলে দেশ, জমা দেওয়া জায়গা-খোঁজার লেখা এবং নির্বাচিত পিনের ঠিকানা খোঁজায় Android-এর জিওকোডিং পরিষেবা ব্যবহার হয়। নেটওয়ার্ক জিওকোডিং চালু থাকলে মাসের সারসংক্ষেপ খুললেও শহর গোনার জন্য সেই মাসের ভিজিটগুলোর স্থানাঙ্ক ওই পরিষেবায় পাঠানো হয়। প্রাপ্যতা ও নির্ভুলতা ডিভাইসের প্রদানকারীর ওপর নির্ভর করে। খোঁজার সময় ডিভাইসের অবস্থান বা জার্নালের ইতিহাস পড়া হয় না। রেকর্ড করা স্থানাঙ্ক ও ব্যবহারকারীর সংশোধন আপনার জার্নালেই থাকে।</string>
     <string name="geo_license_geometry">জ্যামিতি ইঞ্জিনের লাইসেন্স</string>
     <string name="geo_license_link_failed">উৎসের লিংক খোলা যায়নি। ব্রাউজার উপলব্ধ হলে আবার চেষ্টা করুন।</string>
     <string name="geo_license_load_failed">এই লাইসেন্স খোলা যায়নি। আবার চেষ্টা করুন।</string>
@@ -872,7 +872,7 @@
     <string name="nearby_title">কাছাকাছি ব্যবসা</string>
     <string name="nearby_unavailable">এই বিল্ডে কাছাকাছি ব্যবসা খোঁজা কনফিগার করা নেই।</string>
     <string name="nearby_use">এই ব্যবসা ব্যবহার করুন</string>
-    <string name="network_geocoding_disclosure">জায়গা খোঁজায় জমা দেওয়া লেখা পাঠানো হয়; দেশ ও ঠিকানা খোঁজায় আপনার ডিভাইসের জিওকোডিং পরিষেবায় স্থানাঙ্ক পাঠানো হতে পারে। কাছাকাছি ব্যবসা খোঁজায় নির্বাচিত ভিজিটের স্থানাঙ্ক, ব্যাসার্ধ, ভাষা ও জায়গার ধরন Geoapify-তে পাঠানো হয়। নেটওয়ার্ক জিওকোডিং বন্ধ করলে এই খোঁজা ও দেশ বিশ্লেষণ বন্ধ হয়; রেকর্ডিং, অফলাইন পিন বাছাই ও ম্যানুয়াল অবস্থানকাল উপলব্ধ থাকে।</string>
+    <string name="network_geocoding_disclosure">জায়গা খোঁজায় জমা দেওয়া লেখা পাঠানো হয়; দেশ ও ঠিকানা খোঁজায় আপনার ডিভাইসের জিওকোডিং পরিষেবায় স্থানাঙ্ক পাঠানো হতে পারে। নেটওয়ার্ক জিওকোডিং চালু থাকলে মাসের সারসংক্ষেপ খুললেও শহর গোনার জন্য সেই মাসের ভিজিটগুলোর স্থানাঙ্ক ওই পরিষেবায় পাঠানো হয়। কাছাকাছি ব্যবসা খোঁজায় নির্বাচিত ভিজিটের স্থানাঙ্ক, ব্যাসার্ধ, ভাষা ও জায়গার ধরন Geoapify-তে পাঠানো হয়। নেটওয়ার্ক জিওকোডিং বন্ধ করলে এই খোঁজা ও দেশ বিশ্লেষণ বন্ধ হয়; রেকর্ডিং, অফলাইন পিন বাছাই ও ম্যানুয়াল অবস্থানকাল উপলব্ধ থাকে।</string>
     <string name="onboarding_allow_later">আপনি পরে সেটিংসে লোকেশনের অনুমতি দিতে পারেন। রেকর্ডিং শুরু না করেও Whereday-এর বাকি অংশ ব্যবহার করতে পারেন।</string>
     <string name="onboarding_allow_location">লোকেশনের অনুমতি দিন</string>
     <string name="onboarding_allow_notifications">নোটিফিকেশনের অনুমতি দিন</string>
@@ -1414,12 +1414,18 @@
     </plurals>
     <string name="recap_biggest">সবচেয়ে বড় দিন</string>
     <string name="recap_biggest_distance">সবচেয়ে বড় দিন · %1$s</string>
+    <plurals name="recap_cities">
+        <item quantity="one">%sটি শহর</item>
+        <item quantity="other">%sটি শহর</item>
+    </plurals>
     <plurals name="recap_days">
         <item quantity="one">%s দিন</item>
         <item quantity="other">%s দিন</item>
     </plurals>
     <string name="recap_dials_description">%1$s-এর প্রতিটি দিনের ছোট দিনের ডায়াল, জায়গা অনুযায়ী রং করা</string>
     <string name="recap_done">সম্পন্ন</string>
+    <string name="recap_headline">%1$s, %2$s, %3$s।</string>
+    <string name="recap_headline_short">%1$s, %2$s।</string>
     <string name="recap_new_places">নতুন জায়গা</string>
     <string name="recap_next">পরের মাস</string>
     <string name="recap_previous">আগের মাস</string>

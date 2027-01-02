@@ -1,6 +1,6 @@
 {
   "locale": "es",
-  "defaultSourceSha256": "c67f2d97fd2d90f67c49c69761d130a80580e086369c7c1dc72edafb6b78b7d1",
+  "defaultSourceSha256": "c1be765d71b72c1f94f21d38f0f58936ccf745d31e2ebfcf1d0f00f4bf9fb23e",
   "catalog": {
     "common_continue": "Continue",
     "outing_complete_explanation": "Open the complete outing to rename it, edit notes or delete it.",
@@ -501,7 +501,7 @@
     "geo_license_boundaries": "Licencia de los datos de zonas horarias",
     "geo_license_boundary_disclosure": "Límites de zonas horarias © colaboradores de OpenStreetMap, distribuidos por timezone-boundary-builder y Timeshape bajo la Open Database License 1.0. Los límites se incluyen en la app; la consulta de zonas horarias no envía coordenadas por la red.",
     "geo_license_boundary_source": "Datos y código fuente de los límites",
-    "geo_license_geocoder_disclosure": "Las consultas de países, del texto de búsqueda de lugares y de la dirección de un punto seleccionado usan el servicio de geocodificación de Android cuando activas la geocodificación en red y solicitas una consulta. La disponibilidad y la precisión dependen del proveedor del dispositivo. La búsqueda no lee la ubicación del dispositivo ni el historial del diario. Las coordenadas registradas y las correcciones se conservan en tu diario.",
+    "geo_license_geocoder_disclosure": "Las consultas de países, del texto de búsqueda de lugares y de la dirección de un punto seleccionado usan el servicio de geocodificación de Android cuando activas la geocodificación en red y solicitas una consulta. Con la geocodificación en red activada, al abrir un resumen del mes también se envían a ese servicio coordenadas de las visitas de ese mes para contar las ciudades. La disponibilidad y la precisión dependen del proveedor del dispositivo. La búsqueda no lee la ubicación del dispositivo ni el historial del diario. Las coordenadas registradas y las correcciones se conservan en tu diario.",
     "geo_license_geometry": "Licencia del motor geométrico",
     "geo_license_link_failed": "No se pudo abrir el enlace de la fuente. Inténtalo de nuevo cuando haya un navegador disponible.",
     "geo_license_load_failed": "No se pudo abrir esta licencia. Inténtalo de nuevo.",
@@ -865,7 +865,7 @@
     "nearby_title": "Negocios cercanos",
     "nearby_unavailable": "La búsqueda de negocios cercanos no está configurada en esta versión.",
     "nearby_use": "Usar este negocio",
-    "network_geocoding_disclosure": "La búsqueda de lugares envía el texto introducido; las consultas de países y direcciones pueden enviar coordenadas al servicio de geocodificación del dispositivo. Las búsquedas de negocios cercanos envían a Geoapify las coordenadas de la visita seleccionada, el radio, el idioma y las categorías de lugares. Desactivar la geocodificación en red detiene estas consultas y el análisis de países; la grabación, la selección de ubicaciones sin conexión y las visitas manuales siguen disponibles.",
+    "network_geocoding_disclosure": "La búsqueda de lugares envía el texto introducido; las consultas de países y direcciones pueden enviar coordenadas al servicio de geocodificación del dispositivo. Con la geocodificación en red activada, al abrir un resumen del mes también se envían a ese servicio coordenadas de las visitas de ese mes para contar las ciudades. Las búsquedas de negocios cercanos envían a Geoapify las coordenadas de la visita seleccionada, el radio, el idioma y las categorías de lugares. Desactivar la geocodificación en red detiene estas consultas y el análisis de países; la grabación, la selección de ubicaciones sin conexión y las visitas manuales siguen disponibles.",
     "notification_recording_at": "En %1$s desde %2$s",
     "notification_recording_channel": "Grabación de ubicación",
     "notification_recording_countdown_detail": "%1$s · %2$s",
@@ -2333,6 +2333,12 @@
     "recording_limit_channel": "Grabación detenida",
     "recording_limit_text": "Se alcanzó tu límite de %1$d hora(s). Toca para grabar de nuevo.",
     "recording_limit_title": "Grabación detenida",
+    "recap_cities": {
+      "one": "%s ciudad",
+      "other": "%s ciudades"
+    },
+    "recap_headline": "%1$s, %2$s, %3$s.",
+    "recap_headline_short": "%1$s, %2$s.",
     "saved_row_here_now": "Aquí ahora",
     "saved_row_last_today": "Última visita: hoy",
     "saved_row_last_yesterday": "Última visita: ayer",
